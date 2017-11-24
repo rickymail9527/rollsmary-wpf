@@ -246,8 +246,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     UcCRMBarAgentInfoViewModel.wLang1 = _rtn.wData.wLang1;
                     UcCRMBarAgentInfoViewModel.wNationality = _rtn.wData.wNationality;
                     //AgentProfile
-                    string wAgent_identity_dtl = _rtn.wData.wAgent_identity == "S" ? "S" : _rtn.wData.wAgent_identity_dtl; // S = 股東
-                    _rtn.wData.wAgentColor = AgentIdentityDtlLst.Options.Where(x => x.Key.Equals(wAgent_identity_dtl)).FirstOrDefault().wDescr;
+                    _rtn.wData.wAgentColor = AgentIdentityDtlLst.Options.Where(x => x.Key.Equals(_rtn.wData.wAgent_identity_dtl)).FirstOrDefault().wDescr;
                     UcCRMBarAgentProfileVM.AgentProfile = _rtn.wData;
                     //AgentBirth
                     UcCRMBarBirthdayViewModel.AgentBirth = _rtn.wData;

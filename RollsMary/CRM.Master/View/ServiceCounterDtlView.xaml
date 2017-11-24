@@ -225,6 +225,16 @@
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtHandlingFee}" />
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wHandlingFee, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAddress}" />
+                                <TextBox
+                                        Width="220"
+                                        Height="90"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        AcceptsReturn="True"                                      
+                                        Style="{StaticResource TextBoxMultiple}"
+                                        Text="{Binding ServiceCounterResultData.wAddress, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->

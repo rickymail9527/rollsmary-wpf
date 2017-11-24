@@ -146,6 +146,19 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
 
 
+
+        private ICommand _Change10KCommand;
+
+        public ICommand Change10KCommand {
+            get {
+                if (_Change10KCommand == null) {
+                    _Change10KCommand = new RelayCommand(() => OnChange10KCommand());
+                }
+                return _Change10KCommand;
+            }
+        }
+
+
         #endregion
 
 
@@ -235,6 +248,26 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
             }
         }
+
+
+        private bool __GamblingByYearMth10K = false;
+        public bool GamblingByYearMth10K {
+            get {
+                return __GamblingByYearMth10K;
+            }
+        }
+        public bool GamblingByYearMth100M {
+            get {
+                return !__GamblingByYearMth10K;
+            }
+        }
+
+        public string Change10KBtnStr {
+            get {
+                return __GamblingByYearMth10K ? "億位" : "萬位";
+            }
+        }
+
 
 
 
@@ -1186,7 +1219,19 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsShowCompFilter = !IsShowCompFilter;
         }
 
+        private void OnChange10KCommand() {
+
+            __GamblingByYearMth10K = !__GamblingByYearMth10K;
+            RaisePropertyChanged("GamblingByYearMth10K");
+            RaisePropertyChanged("GamblingByYearMth100M");
+            RaisePropertyChanged("Change10KBtnStr");
+
+        }
+
         private void SetGamblingData(List<GetMDWinLossMthDtl_MDDResult> pData) {
+
+            AgentGamblingByYearMthLstResult = new ObservableCollection<AgentGamblingByYearMthResult>();
+
             //Gridview
             foreach (GetMDWinLossMthDtl_MDDResult d in pData) {
                 //Header Year
@@ -1194,24 +1239,24 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     AgentGamblingByYearMthResult _tmp = AgentGamblingByYearMthLstResult.Where(r => r.wYear == d.wYear && r.wIsYear == "Y").FirstOrDefault();
                     switch (d.wShowType) {
                         case "A":
-                            _tmp.wARollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
-                            _tmp.wAWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            _tmp.wARollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wAWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
                             break;
                         case "B":
-                            _tmp.wBRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
-                            _tmp.wBWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            _tmp.wBRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wBWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
                             break;
                         case "C":
-                            _tmp.wCRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
-                            _tmp.wCWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            _tmp.wCRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wCWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
                             break;
                         case "T":
-                            _tmp.wTRollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
-                            _tmp.wTWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            _tmp.wTRollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wTWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
                             break;
                         case "Y":
-                            _tmp.wORollingSum = d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
-                            _tmp.wOWinLossSum = d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
+                            _tmp.wORollingSum += d.wAmountType == "Rolling" ? (decimal)d.wValue : 0;
+                            _tmp.wOWinLossSum += d.wAmountType == "WinLoss" ? (decimal)d.wValue : 0;
                             break;
                     }
                 } else {

@@ -1614,6 +1614,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wNickName { get; set; }
         public string wProvince { get; set; }
         public string wAgentType { get; set; }
+        public string wAgentIdentity { get; set; }
         public string wTeamFollow { get; set; }
         public DateTime? wCreateDate { get; set; }
         public decimal wBAmount { get; set; }

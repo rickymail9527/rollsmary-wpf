@@ -363,5 +363,26 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public RollsMary.Wcf.ResponseModels.Report.GetActiveRptRp ActiveRpt(RollsMary.Data.RequestModels.GetExcelExportRt rt) {
+            RollsMary.Wcf.ResponseModels.Report.GetActiveRptRp _rp = new RollsMary.Wcf.ResponseModels.Report.GetActiveRptRp();
+            try {
+                RollsMary.Data.Infos.ReportInfo _ri = new RollsMary.Data.Infos.ReportInfo();
+                _rp.pData = _ri.GetActiveReport(rt.wReportToken);
+                _rp.msg = "OK";
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarkeringService_ActiveRpt", _re, _exParam);
+                _rp.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarkeringService_ActiveRpt", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return _rp;
+        }
+
     }
 }

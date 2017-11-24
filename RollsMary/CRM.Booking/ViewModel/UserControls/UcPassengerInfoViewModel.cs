@@ -376,6 +376,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                 return __addPersonTravelDoccmd;
             }
         }
+        private ICommand __editPersonTravelDoccmd;
+        public ICommand EditPersonTravelDocCmd {
+            get {
+                if (__editPersonTravelDoccmd == null) {
+                    __editPersonTravelDoccmd = new RelayCommand<object>((param) => EditPassengerInfo(param));
+                }
+                return __editPersonTravelDoccmd;
+            }
+        }
 
         private ICommand __editClientCmd;
         public ICommand EditClientCmd {
@@ -1690,6 +1699,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                 result.wAgentCodeIn = ClientData.wAgentCodeIn;
             }
             ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
+            CreatePopup(typeof(PersonTravelDocDtlView), "PersonTravelDocDtlView", _param, true, ActionType.UPDATE);
+        }
+        private void EditPassengerInfo(object pRecord) {
+            GetPersonTravelDocListResult _personTravelResultData = new GetPersonTravelDocListResult();
+            _personTravelResultData = pRecord as GetPersonTravelDocListResult;
+            ModelBase _param = new ModelBase() { bData = _personTravelResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
             CreatePopup(typeof(PersonTravelDocDtlView), "PersonTravelDocDtlView", _param, true, ActionType.UPDATE);
         }
 

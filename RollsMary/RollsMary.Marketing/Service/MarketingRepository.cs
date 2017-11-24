@@ -280,5 +280,20 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
         #endregion "MD 客戶數據分析"
+
+        public async Task<GetActiveRptRp> GetActiveReport(string pToken) {
+            GetActiveRptRp _rtn = new GetActiveRptRp();
+            try {
+                using (var _client = CreateClient()) {
+                    GetExcelExportRt _rt = new GetExcelExportRt();
+                    _rt.wReportToken = pToken;
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.ActiveRptAsync(_rt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
     }
 }

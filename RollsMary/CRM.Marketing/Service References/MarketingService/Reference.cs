@@ -7336,6 +7336,27 @@ namespace CRM.Marketing.MarketingService {
         private string pAgentTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pAvgRollingAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pDateCycleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDateTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pExcludeExtGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pExcludeLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFmDatePeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pHasRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pManaualAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7343,6 +7364,15 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> pRollingMthCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRollingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDatePeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pTotalRollingAmtField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAccountType {
@@ -7375,6 +7405,76 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pAvgRollingAmt {
+            get {
+                return this.pAvgRollingAmtField;
+            }
+            set {
+                this.pAvgRollingAmtField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pDateCycle {
+            get {
+                return this.pDateCycleField;
+            }
+            set {
+                this.pDateCycleField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDateType {
+            get {
+                return this.pDateTypeField;
+            }
+            set {
+                this.pDateTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pExcludeExtGrp {
+            get {
+                return this.pExcludeExtGrpField;
+            }
+            set {
+                this.pExcludeExtGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pExcludeLineGrp {
+            get {
+                return this.pExcludeLineGrpField;
+            }
+            set {
+                this.pExcludeLineGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFmDatePeriod {
+            get {
+                return this.pFmDatePeriodField;
+            }
+            set {
+                this.pFmDatePeriodField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pHasRolling {
+            get {
+                return this.pHasRollingField;
+            }
+            set {
+                this.pHasRollingField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pManaualAgentCodeIn {
             get {
                 return this.pManaualAgentCodeInField;
@@ -7401,6 +7501,36 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pRollingMthCntField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRollingType {
+            get {
+                return this.pRollingTypeField;
+            }
+            set {
+                this.pRollingTypeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDatePeriod {
+            get {
+                return this.pToDatePeriodField;
+            }
+            set {
+                this.pToDatePeriodField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pTotalRollingAmt {
+            get {
+                return this.pTotalRollingAmtField;
+            }
+            set {
+                this.pTotalRollingAmtField = value;
             }
         }
     }

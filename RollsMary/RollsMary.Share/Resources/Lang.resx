@@ -3240,6 +3240,9 @@
   <data name="global_txtWinLoss10k" xml:space="preserve">
     <value>輸贏數(萬)</value>
   </data>
+  <data name="global_txtWinLoss100M" xml:space="preserve">
+    <value>輸贏數(億)</value>
+  </data>
   <data name="global_txtWinLoss_10K" xml:space="preserve">
     <value>輸贏數(萬)</value>
   </data>
@@ -8910,6 +8913,9 @@
   <data name="txtNoRolling" xml:space="preserve">
     <value>沒有轉碼數</value>
   </data>
+  <data name="txtHaveRolling" xml:space="preserve">
+    <value>有轉碼</value>
+  </data>
   <data name="txtNoSettingWithCurrency" xml:space="preserve">
     <value>未設有關貨幣表</value>
   </data>
@@ -11822,6 +11828,9 @@
   </data>
   <data name="txtTotalRolling" xml:space="preserve">
     <value>總轉碼</value>
+  </data>
+  <data name="txtAvgRolling" xml:space="preserve">
+    <value>平均轉碼</value>
   </data>
   <data name="txtTotalRolling10K" xml:space="preserve">
     <value>總轉碼(萬)</value>
@@ -23040,6 +23049,21 @@
   <data name="wCRM_O_RollingAmt" xml:space="preserve">
     <value>營運 轉碼(萬)</value>
   </data>
+  <data name="wCRM_A_RollingAmt100M" xml:space="preserve">
+    <value>A數 轉碼(億)</value>
+  </data>
+  <data name="wCRM_B_RollingAmt100M" xml:space="preserve">
+    <value>B數 轉碼(億)</value>
+  </data>
+  <data name="wCRM_C_RollingAmt100M" xml:space="preserve">
+    <value>人民幣 轉碼(億)</value>
+  </data>
+  <data name="wCRM_T_RollingAmt100M" xml:space="preserve">
+    <value>電投 轉碼(億)</value>
+  </data>
+  <data name="wCRM_O_RollingAmt100M" xml:space="preserve">
+    <value>營運 轉碼(億)</value>
+  </data>
   <data name="typePOPUPAGENTCONTACTLIST_Core" xml:space="preserve">
     <value>聯絡詳細</value>
   </data>
@@ -24089,5 +24113,23 @@
   </data>
   <data name="txtLeaveTimeWarning" xml:space="preserve">
     <value>離場只可選現在的時間或之前</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MACAU" xml:space="preserve">
+    <value>轉碼日結(澳門股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MANILA" xml:space="preserve">
+    <value>轉碼日結(菲律賓股東)</value>
+  </data>
+  <data name="SMS_SHAREROLLING_MIX" xml:space="preserve">
+    <value>轉碼日結(雙重股東)</value>
+  </data>
+  <data name="txtExcludeExtGrp" xml:space="preserve">
+    <value>不包外圍</value>
+  </data>
+  <data name="txtExcludeLineGrp" xml:space="preserve">
+    <value>不包線組</value>
+  </data>
+  <data name="txtDateType" xml:space="preserve">
+    <value>日期類別</value>
   </data>
 </root>

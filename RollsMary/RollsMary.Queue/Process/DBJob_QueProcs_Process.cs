@@ -181,7 +181,7 @@ namespace RollsMary.Queue {
                     //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
                     _infoDtl = "";
                     foreach (GetSMSRoomBooking_ReminderResult _rec in _smsRoomDataList) {
-                        _infoDtl += "\r\n" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
+                        _infoDtl += "\r\n" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip>";
                     }
                     _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
                     _smsRoomDataSet.wBookingInfo = _infoDtl;
@@ -222,7 +222,7 @@ namespace RollsMary.Queue {
                     //List<GetCRMDBLookupResult> _lookup = __info.GetCRMLookup(_lang);
                     _infoDtl = "";
                     foreach (GetSMSRoomBookingAgency_ReminderResult _rec in _smsRoomDataList) {
-                        _infoDtl += "\r\n<wtxtTravelAgency>" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip><wtxtComma>";
+                        _infoDtl += "\r\n<wtxtTravelAgency>" + _rec.wHotelName + " " + _rec.wNoOfRoom.ToString() + "<wtxtSubfixTrip>";
                     }
                     _smsRoomDataSet.wCheckInDateStr = ((DateTime)_smsRoomDataSet.wCheckInDate).ToString("yyyy-MM-dd");
                     _smsRoomDataSet.wBookingInfo = _infoDtl;
@@ -576,7 +576,7 @@ namespace RollsMary.Queue {
                     }
 
                     //wRoute
-                    _smsFerryDataSet.wRoute =  _routeFrom + " <wtxtTo>" + _routeTo;
+                    _smsFerryDataSet.wRoute =  _routeFrom + (_smsFerryDataSet.wIsTwoWay =='Y' ? "<wtxtFromTo>" :  " <wtxtTo>") + _routeTo;
                     
                     //wClass
                     _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");

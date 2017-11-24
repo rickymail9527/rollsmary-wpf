@@ -45,7 +45,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             try {
                 using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRptBookingHeli(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pSupplier, pRt.pRouteRid, pRt.pLangCode, ref pMsg).ToArray();
+                    list = dc.GetRptBookingHeli(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
@@ -75,11 +75,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             try {
                 using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRptBookingAirTicket(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pFDate, pRt.pTDate, pRt.pSupplierRid, pRt.pLangCode, ref pMsg).ToArray();
+                    list = dc.GetRptBookingAirTicket(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptBookingShowTicket", e);
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptBookingAirTicket", e);
             }
 
             return list;

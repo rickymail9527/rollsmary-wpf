@@ -574,7 +574,6 @@
 
                     </Border>
 
-                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <StackPanel.Resources>
                                 <ResourceDictionary>
@@ -667,219 +666,10 @@
                                         </StackPanel>
                                     </StackPanel>
 
-                                    <!--<StackPanel>
-                                        <dxg:GridControl x:Name="AgentGamblingGrid" ItemsSource="{Binding AgentGamblingByYearMthLst}" MaxHeight="{Binding PanelHeight}" Height="{Binding PanelHeight}" ScrollViewer.HorizontalScrollBarVisibility="Auto" >
-                                            <dxg:GridControl.Bands>
-                                                <dxg:GridControlBand  VisibleIndex="0">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#e2f7ff" />
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn Binding="{Binding RowData.Row.wYear}" GroupIndex="0" VisibleIndex="1" HeaderStyle="{StaticResource YearHeaderStyle}" SortOrder="Descending">
-                                                        <dxg:GridColumn.CellStyle>
-                                                            <Style TargetType="dxg:CellContentPresenter">
-                                                                <Setter Property="Background" Value="#e2f7ff"/>
-                                                            </Style>
-                                                        </dxg:GridColumn.CellStyle>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="{x:Static lang:Lang.wYear}" Binding="{Binding wYearMth}"  VisibleIndex="2" HeaderStyle="{StaticResource YearHeaderStyle}">
-                                                        <dxg:GridColumn.CellStyle>
-                                                            <Style TargetType="dxg:CellContentPresenter">
-                                                                <Setter Property="Background" Value="#e2f7ff"/>
-                                                            </Style>
-                                                        </dxg:GridColumn.CellStyle>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                                <dxg:GridControlBand Header="A" VisibleIndex="1">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#30a0db"/>
-                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn FieldName="wARollingSum" Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wARollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource AHeaderStyle}">
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wARollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="wAWinLossSum" Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wAWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource AHeaderStyle}">
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wAWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wAWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource AHeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wAWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                                <dxg:GridControlBand Header="B" VisibleIndex="2">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#255cbd"/>
-                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn FieldName="wBRollingSum" Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wBRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource BHeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wBRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="wBWinLossSum" Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wBWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource BHeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wBWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wBWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource BHeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wBWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                                <dxg:GridControlBand Header="C" VisibleIndex="3">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#7760b6"/>
-                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn FieldName="wCRollingSum" Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wCRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource CHeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wCRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="wCWinLossSum" Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wCWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource CHeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wCWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wCWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource CHeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wCWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                                <dxg:GridControlBand Header="{x:Static lang:Lang.typeTELEBET_ROOT_Core}"  VisibleIndex="4">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#b259ad"/>
-                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn FieldName="wTRollingSum" Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wTRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource THeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wTRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="wTWinLossSum"  Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wTWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource THeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wTWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wTWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource THeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wTWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                                <dxg:GridControlBand Header="{x:Static lang:Lang.GrpOperate}" VisibleIndex="5">
-                                                    <dxg:GridControlBand.HeaderStyle>
-                                                        <Style  TargetType="{x:Type dxg:BaseGridHeader}">
-                                                            <Setter Property="Background" Value="#450081"/>
-                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                                                        </Style>
-                                                    </dxg:GridControlBand.HeaderStyle>
-                                                    <dxg:GridColumn FieldName="wORollingSum" Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wORollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource OHeaderStyle}" >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wORollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn FieldName="wOWinLossSum" Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wOWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource OHeaderStyle}"  >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wOWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                    <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wOWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource OHeaderStyle}"   >
-                                                        <dxg:GridColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Text="{Binding RowData.Row.wOWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
-                                                            </DataTemplate>
-                                                        </dxg:GridColumn.CellTemplate>
-                                                    </dxg:GridColumn>
-                                                </dxg:GridControlBand>
-                                            </dxg:GridControl.Bands>
-                                            <dxg:GridControl.GroupSummary>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wARollingSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wAWinLossSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wBRollingSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wBWinLossSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wCRollingSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wCWinLossSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wTRollingSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wTWinLossSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wORollingSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                                <dxg:GridSummaryItem SummaryType="Sum" FieldName="wOWinLossSum" DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"/>
-                                            </dxg:GridControl.GroupSummary>
-                                            <dxg:GridControl.View>
-                                                <dxg:TableView UseLightweightTemplates ="None"
-                                                           AllowColumnFiltering="False"
-                                                           ShowGroupPanel="False"
-                                                               GroupSummaryDisplayMode="AlignByColumns"
-                                                           >
-                                                    <dxg:TableView.RuntimeLocalizationStrings>
-                                                        <dxg:GridRuntimeStringCollection>
-                                                            <dxg:RuntimeStringIdInfo Id="GridGroupRowDisplayTextFormat" Value="{}{1}"/>
-                                                        </dxg:GridRuntimeStringCollection>
-                                                    </dxg:TableView.RuntimeLocalizationStrings>
-                                                    -->
-                                    <!--Summary Style-->
-                                    <!--<dxg:TableView.GroupColumnSummaryContentStyle>
-                                                        <Style>
-                                                            
-                                                        </Style>
-                                                    </dxg:TableView.GroupColumnSummaryContentStyle>-->
-                                    <!--
-                                                    <dxg:TableView.GroupColumnSummaryItemTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding Value, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"></TextBlock>
-                                                        </DataTemplate>
-                                                    </dxg:TableView.GroupColumnSummaryItemTemplate>
-                                                </dxg:TableView>
-                                            </dxg:GridControl.View>
-                                        </dxg:GridControl>
-                                    </StackPanel>-->
+                             
                                     <StackPanel>
                                         <b:ListViewEx x:Name="lvCustomer" ItemsSource="{Binding AgentGamblingByYearMthDisplayLst}"
-                                               
+                                                b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True"
                                                 SelectionMode="Single" Tag="AgentGamblingByYearMthDisplayLst"
                                                 ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -893,7 +683,17 @@
                                             </i:Interaction.Triggers>
                                             <b:ListViewEx.View>
                                                 <GridView>
-                                                    <GridViewColumn Header="">
+                                                    <GridViewColumn>
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button
+                                                        Content="{Binding DataContext.Change10KBtnStr, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        DataContext="{Binding}"
+                                                        Command="{Binding DataContext.Change10KCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel Orientation="Horizontal">
@@ -908,38 +708,219 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wYearMthDisplay}" Header=""/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wARollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.wCRM_A_RollingAmt}" HeaderContainerStyle="{StaticResource AHeaderStyle}"/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wAWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.global_txtWinLoss10k}"  HeaderContainerStyle="{StaticResource AHeaderStyle}"/>
+                                                    
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource AHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_A_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_A_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wARollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wARollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource AHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wAWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wAWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                                                                                             
+                                                    
                                                     <GridViewColumn DisplayMemberBinding="{Binding wAWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource AHeaderStyle}"/>
 
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wBRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.wCRM_B_RollingAmt}"  HeaderContainerStyle="{StaticResource BHeaderStyle}"/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wBWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.global_txtWinLoss10k}"  HeaderContainerStyle="{StaticResource BHeaderStyle}"/>
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource BHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_B_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_B_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wBRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wBRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource BHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wBWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wBWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
                                                     <GridViewColumn DisplayMemberBinding="{Binding wBWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource BHeaderStyle}"/>
-                                                    
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wCRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.wCRM_C_RollingAmt}"  HeaderContainerStyle="{StaticResource CHeaderStyle}"/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wCWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.global_txtWinLoss10k}"  HeaderContainerStyle="{StaticResource CHeaderStyle}"/>
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource CHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_C_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_C_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wCRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wCRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource CHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wCWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wCWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
                                                     <GridViewColumn DisplayMemberBinding="{Binding wCWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource CHeaderStyle}"/>
-                                                    
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wTRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.wCRM_T_RollingAmt}"  HeaderContainerStyle="{StaticResource THeaderStyle}"/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wTWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.global_txtWinLoss10k}"  HeaderContainerStyle="{StaticResource THeaderStyle}"/>
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_T_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_T_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wTRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wTRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wTWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wTWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
                                                     <GridViewColumn DisplayMemberBinding="{Binding wTWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource THeaderStyle}"/>
-                                                    
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wORollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.wCRM_O_RollingAmt}"  HeaderContainerStyle="{StaticResource OHeaderStyle}"/>
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wOWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                    Header="{x:Static lang:Lang.global_txtWinLoss10k}"  HeaderContainerStyle="{StaticResource OHeaderStyle}"/>
+
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource OHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_O_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_O_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wORollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wORollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource OHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wOWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wOWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
                                                     <GridViewColumn DisplayMemberBinding="{Binding wOWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource OHeaderStyle}"/>
                                                 </GridView>
@@ -968,7 +949,6 @@
                                 </StackPanel>
                             </AdornerDecorator>
                         </StackPanel>
-                    </ScrollViewer>
                 </StackPanel>
             </AdornerDecorator>
         </StackPanel>

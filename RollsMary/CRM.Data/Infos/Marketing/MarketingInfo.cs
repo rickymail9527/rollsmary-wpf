@@ -859,7 +859,24 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetPromotionSMSAgentLst(pRt.pManaualAgentCodeIn, pRt.pAgentCodeIn, pRt.pRollingMthCnt, pRt.pRollingAmountOver, pRt.pAgentType, pRt.pAccountType).ToList();
+                    _rtnLst = _dc.GetPromotionSMSAgentLst(
+                        pRt.pManaualAgentCodeIn,
+                        pRt.pAgentCodeIn,
+                        pRt.pRollingMthCnt,
+                        pRt.pRollingAmountOver,
+                        pRt.pAgentType,
+                        pRt.pAccountType,
+                        pRt.pDateType,
+                        pRt.pFmDatePeriod,
+                        pRt.pToDatePeriod,
+                        pRt.pDateCycle,
+                        pRt.pHasRolling,
+                        pRt.pRollingType,
+                        pRt.pAvgRollingAmt,
+                        pRt.pTotalRollingAmt,
+                        pRt.pExcludeExtGrp,
+                        pRt.pExcludeLineGrp
+                        ).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

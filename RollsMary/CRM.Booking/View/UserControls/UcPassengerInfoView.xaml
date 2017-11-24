@@ -555,6 +555,18 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.EditPersonTravelDocCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
                                     <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.wEnglishName}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.wEnglishNamePinyin}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wIssueAt, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ID_ISSUE_PLACE'}" Header="{x:Static lang:Lang.wPlaceOfIssue}" />

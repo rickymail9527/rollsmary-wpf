@@ -753,6 +753,8 @@ namespace CRM.Booking.ViewModel {
 
                         IsShowFullDay = _getShowResult.wIsFullDay == 'Y';
                         wHaveTicket = _getShowResult.wHaveTicket;
+                        //預訂該表演時，直接default 該供應商
+                        SelectedSupplier = TravelAgencyLst.Where(obj => obj.Key == _getShowResult.wSupplier.ToString()).FirstOrDefault();
                     }
                 }
 

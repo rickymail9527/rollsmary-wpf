@@ -90,6 +90,7 @@
     <Compile Include="Provider\CitySuggestionProvider.cs" />
     <Compile Include="Provider\DepartureSuggestionProvider.cs" />
     <Compile Include="Provider\HotelCodeSuggestionProvider.cs" />
+    <Compile Include="Provider\PersonTraveIssueAtSuggestionProvider.cs" />
     <Compile Include="Provider\RouteHeliRegionSuggestionProvider.cs" />
     <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
     <Compile Include="Provider\TypeRegionSuggestionProvider.cs" />

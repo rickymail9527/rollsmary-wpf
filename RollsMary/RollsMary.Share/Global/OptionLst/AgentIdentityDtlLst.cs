@@ -9,7 +9,8 @@ namespace RollsMary.Share.Global.OptionLst {
 
         //wDescr = BG Color
         static AgentIdentityDtlLst() {
-            //__lst.Add(new Option() { Key = "S", Title = Lang.global_txtAgentTypeShare, wDescr = "#b9a46d" });
+            __lst.Add(new Option() { Key = "SHARE", Title = Lang.global_txtAgentTypeShare, wDescr = "#b9a46d" });
+            __lst.Add(new Option() { Key = "SEC_SHARE", Title = Lang.global_txtShareS2, wDescr = "#b9a46d" });
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.wAgent, wDescr = "#55b85d" });
             __lst.Add(new Option() { Key = "CREDIT_AGENT", Title = Lang.txtCreditAgent, wDescr = "#55b85d" });
             __lst.Add(new Option() { Key = "GAMBLERS", Title = Lang.txtPlayer, wDescr = "#f460b5" });

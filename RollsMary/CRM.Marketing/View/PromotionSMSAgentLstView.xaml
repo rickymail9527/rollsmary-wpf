@@ -71,65 +71,63 @@
             Text="{x:Static lang:Lang.typeCRM_PromotionSMSAgentLST_Core}" />
 
         <DockPanel>
-            <StackPanel
+            <DockPanel
                 Margin="5"
                 HorizontalAlignment="Stretch"
                 DockPanel.Dock="Top"
-                Orientation="Horizontal">
+                LastChildFill="False">
                 <!--  Search Panel  -->
                 <local:SearchPanelView
                     d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
                                                      Type=design:SearchPanelViewModel}"
                     DataContext="{Binding SearchPanelVM}"
-                    DockPanel.Dock="Top" />
+                    DockPanel.Dock="Left" />
 
                 <!--  Add Agent Manually  -->
-                <StackPanel>
-                    <Border
-                        Height="218"
-                        Margin="0,5,5,5"
-                        Style="{StaticResource BorderStyleSearchPanel}">
+                <Border
+                    MinHeight="218"
+                    Margin="0,5,5,5"
+                    Style="{StaticResource BorderStyleSearchPanel}">
+                    <StackPanel Margin="0,5">
                         <StackPanel Margin="0,5">
-                            <StackPanel Margin="0,5">
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    FontSize="18"
-                                    Text="{x:Static lang:Lang.global_addManually}" />
-                            </StackPanel>
-                            <Grid Margin="0,5">
-                                <uc:UcAgentListView Grid.ColumnSpan="6" DataContext="{Binding UcAgentListVM}" />
-                                <StackPanel
-                                    Margin="0,1,10,0"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Top"
-                                    Orientation="Horizontal">
-                                    <Button
-                                        Grid.Column="2"
-                                        Width="70"
-                                        Height="25"
-                                        Margin="5,0"
-                                        Padding="0"
-                                        VerticalAlignment="Top"
-                                        Command="{Binding ImportAgentCommand}"
-                                        Content="{x:Static lang:Lang.txtImportFromExcel}"
-                                        IsEnabled="{Binding wIsEnabled}"
-                                        Style="{StaticResource ButtonStyle_Global}" />
-                                    <Button
-                                        Grid.Column="4"
-                                        Width="70"
-                                        Height="25"
-                                        Padding="0"
-                                        VerticalAlignment="Top"
-                                        Command="{Binding DownloadAgentTemplateCommand}"
-                                        Content="{x:Static lang:Lang.txtDownloadTemplate}"
-                                        IsEnabled="{Binding wIsEnabled}"
-                                        Style="{StaticResource ButtonStyle_Global}" />
-                                </StackPanel>
-                            </Grid>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="18"
+                                Text="{x:Static lang:Lang.global_addManually}" />
                         </StackPanel>
-                    </Border>
-                </StackPanel>
-            </StackPanel>
+                        <Grid Margin="0,5">
+                            <uc:UcAgentListView Grid.ColumnSpan="6" DataContext="{Binding UcAgentListVM}" />
+                            <StackPanel
+                                Margin="0,1,10,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Orientation="Horizontal">
+                                <Button
+                                    Grid.Column="2"
+                                    Width="70"
+                                    Height="25"
+                                    Margin="5,0"
+                                    Padding="0"
+                                    VerticalAlignment="Top"
+                                    Command="{Binding ImportAgentCommand}"
+                                    Content="{x:Static lang:Lang.txtImportFromExcel}"
+                                    IsEnabled="{Binding wIsEnabled}"
+                                    Style="{StaticResource ButtonStyle_Global}" />
+                                <Button
+                                    Grid.Column="4"
+                                    Width="70"
+                                    Height="25"
+                                    Padding="0"
+                                    VerticalAlignment="Top"
+                                    Command="{Binding DownloadAgentTemplateCommand}"
+                                    Content="{x:Static lang:Lang.txtDownloadTemplate}"
+                                    IsEnabled="{Binding wIsEnabled}"
+                                    Style="{StaticResource ButtonStyle_Global}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
 
             <StackPanel
                 Margin="5"
