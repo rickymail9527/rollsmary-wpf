@@ -102,6 +102,16 @@ namespace CRM.Booking.ViewModel {
             get { return __isVisible; }
             set { Set(() => IsVisible, ref __isVisible, value); }
         }
+        private Option __selectedIssueAt;
+        public Option SelectedIssueAt {
+            get { return this.__selectedIssueAt; }
+            set {
+                Set(() => SelectedIssueAt, ref __selectedIssueAt, value);
+                if (PersonTravelResultData != null) {
+                    PersonTravelResultData.wIssueAt = value != null ? value.Key : string.Empty;
+                }
+            }
+        }
 
         public PersonTravelDocDtlViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
@@ -126,10 +136,17 @@ namespace CRM.Booking.ViewModel {
             PersonTravelResultData = (ParamIn.bData as GetPersonTravelDocListResult);
             if (PersonTravelResultData == null)
                 PersonTravelResultData = new GetPersonTravelDocListResult();
+
             PersonTravelResultData.wStatus = (char)Status.Active;
             LoadPersonTravelData();
+            if (ParamIn.bActionType.Equals(ActionType.UPDATE) && PersonTravelResultData != null) {
+                wExpiryDate = PersonTravelResultData.wExpiryDate;
+                if (PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0 && !string.IsNullOrEmpty(PersonTravelResultData.wIssueAt)) {
+                    SelectedIssueAt = PersonTraveIssueAt.Where(obj => obj.Key == PersonTravelResultData.wIssueAt).FirstOrDefault();
+                }
+            }
 
-            IsInitState = false;
+            //IsInitState = false;
             base.Preload();
         }
 
@@ -292,7 +309,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadPerson() {
+        private async void LoadPerson() {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             var request = new GetPersonRt {
                 pwAgentCodeIn = null,
@@ -302,7 +319,7 @@ namespace CRM.Booking.ViewModel {
                 pwLangCd = LoginInfo.wUsrSysLang
             };
 
-            var response = __repository.GetPerson(request);
+            var response = await __repository.GetPersonAsync(request);
 
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)

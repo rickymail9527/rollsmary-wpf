@@ -17080,6 +17080,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 平均轉碼.
+        /// </summary>
+        public static string txtAvgRolling {
+            get {
+                return ResourceManager.GetString("txtAvgRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to B佔%.
         /// </summary>
         public static string txtB_Hold {
@@ -22471,6 +22480,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 日期類別.
+        /// </summary>
+        public static string txtDateType {
+            get {
+                return ResourceManager.GetString("txtDateType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 天.
         /// </summary>
         public static string txtday {
@@ -23736,6 +23754,24 @@ namespace RollsMary.Share.Resources {
         public static string txtEXCLUDE_AGENT {
             get {
                 return ResourceManager.GetString("txtEXCLUDE_AGENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不包外圍.
+        /// </summary>
+        public static string txtExcludeExtGrp {
+            get {
+                return ResourceManager.GetString("txtExcludeExtGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不包線組.
+        /// </summary>
+        public static string txtExcludeLineGrp {
+            get {
+                return ResourceManager.GetString("txtExcludeLineGrp", resourceCulture);
             }
         }
         
@@ -25761,6 +25797,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHaveInterestAcctOnly {
             get {
                 return ResourceManager.GetString("txtHaveInterestAcctOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 有轉碼.
+        /// </summary>
+        public static string txtHaveRolling {
+            get {
+                return ResourceManager.GetString("txtHaveRolling", resourceCulture);
             }
         }
         

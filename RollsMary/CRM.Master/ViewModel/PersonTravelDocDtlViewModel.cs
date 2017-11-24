@@ -136,6 +136,16 @@ namespace CRM.Master.ViewModel {
                 RaisePropertyChanged("IsActive");
             }
         }
+        private Option __selectedIssueAt;
+        public Option SelectedIssueAt {
+            get { return this.__selectedIssueAt; }
+            set {
+                Set(() => SelectedIssueAt, ref __selectedIssueAt, value);
+                if (PersonTravelResultData != null) {
+                    PersonTravelResultData.wIssueAt = value != null ? value.Key : string.Empty;
+                }
+            }
+        }
 
         public PersonTravelDocDtlViewModel(IMasterRepository pRepository) {
             _repository = pRepository;
@@ -168,10 +178,14 @@ namespace CRM.Master.ViewModel {
             _oldPersonTravelDocResult = new GetPersonTravelDoc_MasterResult();
             PersonTravelResultData = new GetPersonTravelDoc_MasterResult();
             PersonTravelResultData.wStatus = (char)Status.Active;
+            _oldPersonTravelDocResult.wStatus = (char)Status.Active;
             GetPersonTravelDoc_MasterResult _personTravelDocResult = ParamIn.bData as GetPersonTravelDoc_MasterResult;
             if (_personTravelDocResult != null) {
                 PersonTravelResultData.wCName = _personTravelDocResult.wCName;
                 PersonTravelResultData.wEName = _personTravelDocResult.wEName;
+                _oldPersonTravelDocResult.wCName = _personTravelDocResult.wCName;
+                _oldPersonTravelDocResult.wEName = _personTravelDocResult.wEName;
+
             }
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -250,7 +264,11 @@ namespace CRM.Master.ViewModel {
             }
 
             LoadPersonTravelData();
-
+            if (ParamIn.bActionType.Equals(ActionType.UPDATE) && PersonTravelResultData != null) {
+                if (PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0 && !string.IsNullOrEmpty(PersonTravelResultData.wIssueAt)) {
+                    SelectedIssueAt = PersonTraveIssueAt.Where(obj => obj.Key == PersonTravelResultData.wIssueAt).FirstOrDefault();
+                }
+            }
 
             base.Preload();
         }
@@ -363,7 +381,12 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = ComparePersonTravelDocDtl();
             }
-            return base.Before_CloseCommand();
+            //return base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
+            if (!result) {
+                Run_Base_Command(CommandLst.SaveCommand);
+            }
+            return result;
         }
         #endregion
 

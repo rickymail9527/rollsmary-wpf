@@ -8913,6 +8913,9 @@
   <data name="txtNoRolling" xml:space="preserve">
     <value>沒有轉碼數</value>
   </data>
+  <data name="txtHaveRolling" xml:space="preserve">
+    <value>有轉碼</value>
+  </data>
   <data name="txtNoSettingWithCurrency" xml:space="preserve">
     <value>未設有關貨幣表</value>
   </data>
@@ -11825,6 +11828,9 @@
   </data>
   <data name="txtTotalRolling" xml:space="preserve">
     <value>總轉碼</value>
+  </data>
+  <data name="txtAvgRolling" xml:space="preserve">
+    <value>平均轉碼</value>
   </data>
   <data name="txtTotalRolling10K" xml:space="preserve">
     <value>總轉碼(萬)</value>
@@ -24116,5 +24122,14 @@
   </data>
   <data name="SMS_SHAREROLLING_MIX" xml:space="preserve">
     <value>轉碼日結(雙重股東)</value>
+  </data>
+  <data name="txtExcludeExtGrp" xml:space="preserve">
+    <value>不包外圍</value>
+  </data>
+  <data name="txtExcludeLineGrp" xml:space="preserve">
+    <value>不包線組</value>
+  </data>
+  <data name="txtDateType" xml:space="preserve">
+    <value>日期類別</value>
   </data>
 </root>

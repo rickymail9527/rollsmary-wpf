@@ -29,10 +29,6 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 msg = "The param of {pTDate} is empty or invalid";
             } else if (!@params.AllKeys.Contains("pDebitCounter") || string.IsNullOrWhiteSpace(@params["pDebitCounter"])) {
                 msg = "The param of {pDebitCounter} is required.";
-            } else if (!@params.AllKeys.Contains("pRequestCounter") || string.IsNullOrWhiteSpace(@params["pRequestCounter"])) {
-                msg = "The param of {pRequestCounter} is required.";
-            } else if (@params.AllKeys.Contains("pRoute") && !string.IsNullOrWhiteSpace(@params["pRoute"]) && !@params["pRoute"].IsNumber()) {
-                msg = "The param of {pRoute} is invalid.";
             } else {
                 //報表類型
                 string pReport = @params["pReport"];
@@ -44,37 +40,28 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 string pAgentCodeIn = @params.AllKeys.Contains("pAgentCodeIn") ? @params["pAgentCodeIn"] : null;
                 //扣數櫃檯
                 string pDebitCounter = @params["pDebitCounter"];
-                //要求服務櫃檯
-                string pRequestCounter = @params["pRequestCounter"];
                 //扣數日期開始
                 DateTime pFDate = DateTime.Parse(@params["pFDate"]).Date;
                 //扣數日期結束
                 DateTime pTDate = DateTime.Parse(@params["pTDate"]).Date.AddDays(1);
-                //供應商
-                string pSupplier = @params.AllKeys.Contains("pSupplier") ? @params["pSupplier"] : null;
-                //航線
-                long? pRouteRid = @params.AllKeys.Contains("pRoute") && !string.IsNullOrWhiteSpace(@params["pRoute"]) ? long.Parse(@params["pRoute"]) : default(long?);
 
                 //扣數日期開始不能大於扣數日期結束
                 if (pTDate.Subtract(pFDate).TotalDays < 0) {
                     msg = "The {pTDate} must equal or greater than {pFDate}.";
                 } else {
-                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pDebitCounter, pRequestCounter, pFDate, pTDate, pSupplier, pRouteRid, pLangCode, ref msg);
+                    buffer = this.Export(pReport, pCompMainNo, pAgentCodeIn, pDebitCounter, pFDate, pTDate, pLangCode, ref msg);
                 }
             }
 
             return new Tuple<string, byte[]>(msg, buffer);
         }
 
-        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pDebitCounter, string pRequestCounter, DateTime pFDate, DateTime pTDate, string pSupplier, long? pRouteRid, string pLangCode, ref string msg) {
+        private byte[] Export(string pReport, int pCompMainNo, string pAgentCodeIn, string pDebitCounter, DateTime pFDate, DateTime pTDate, string pLangCode, ref string msg) {
             var pRt = new GetRptBookingHeliRt {
                 pAgentCodeIn = pAgentCodeIn,
                 pDebitCounter = pDebitCounter,
-                pRequestCounter = pRequestCounter,
                 pFDate = pFDate,
                 pTDate = pTDate,
-                pSupplier = pSupplier,
-                pRouteRid = pRouteRid,
                 pLangCode = pLangCode
             };
             var list = new ExcelReportInfo().GetRptBookingHeli(pRt, ref msg);
@@ -101,56 +88,92 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     var item = list[i];
                     var row = i + 3;
 
+                    //預訂類型
+                    ws.Cells[row, 0].Value = item.wBookingType;
                     //訂單編號
-                    ws.Cells[row, 0].Value = item.BookingRefNo;
+                    ws.Cells[row, 1].Value = item.wRefNo;
                     //扣數日期
-                    ws.Cells[row, 1].Value = item.DebitDate.ToString("yyyy/MM/dd HH:mm");
-                    //扣數櫃檯
-                    ws.Cells[row, 2].Value = item.DebitCounterName;
-                    //要求櫃檯
-                    ws.Cells[row, 3].Value = item.ReqCounterName;
+                    ws.Cells[row, 2].Value = item.wDebitDt?.ToString("yyyy-MM-dd");
+                    //扣數場館
+                    ws.Cells[row, 3].Value = item.wDebitCounterName;
+                    //要求場館
+                    ws.Cells[row, 4].Value = item.wReqCounterName;
                     //扣數戶口
-                    ws.Cells[row, 4].Value = item.DebitAgentName;
+                    ws.Cells[row, 5].Value = item.wDebitAgentCode;
+                    //扣數戶口名稱
+                    ws.Cells[row, 6].Value = item.wDebitAgentName;
                     //使用戶口
-                    ws.Cells[row, 5].Value = item.CustomAgentName;
-                    //要求部門
-                    ws.Cells[row, 6].Value = item.ReqDeptName;
-                    //要求同事
-                    ws.Cells[row, 7].Value = item.ReqUsrName;
-                    //跟進戶口
-                    ws.Cells[row, 8].Value = item.FollowDeptName;
-                    //跟進同事
-                    ws.Cells[row, 9].Value = item.FollowUsrName;
-                    //代訂人
-                    ws.Cells[row, 10].Value = item.AssistantBooker;
-                    //代訂人電話
-                    ws.Cells[row, 11].Value = item.AssistantBookerPhone;
-                    //活動代碼
-                    ws.Cells[row, 12].Value = item.EventCode;
+                    ws.Cells[row, 7].Value = item.wReqAgentCode;
+                    //使用戶口名稱
+                    ws.Cells[row, 8].Value = item.wReqAgentName;
                     //供應商
-                    ws.Cells[row, 13].Value = item.SupplierName;
-                    //單號/確認號
-                    ws.Cells[row, 14].Value = item.OrderNo;
-                    //航線
-                    ws.Cells[row, 15].Value = item.RouteFromTo;
-                    //航班時間
-                    ws.Cells[row, 16].Value = item.HeliDateTime.ToString("yyyy/MM/dd HH:mm");
-                    //數量
-                    ws.Cells[row, 17].Value = item.TicketQuantity;
-                    //總值
-                    ws.Cells[row, 18].Value = item.TotalAmount;
-                    //消費額
-                    ws.Cells[row, 19].Value = item.ExpAmount;
+                    ws.Cells[row, 9].Value = item.wTranvalAgencyName;
                     //付款方式
-                    ws.Cells[row, 20].Value = item.PayName;
+                    ws.Cells[row, 10].Value = item.wPayMethod;
+                    //單號
+                    ws.Cells[row, 11].Value = item.wOrderNo;
                     //現金單號
-                    ws.Cells[row, 21].Value = item.ReceiptNo;
-                    //備註
-                    ws.Cells[row, 22].Value = item.Remark;
-                    //相關套票編號
-                    ws.Cells[row, 23].Value = item.TravePkgRefNo;
+                    ws.Cells[row, 12].Value = item.wReceiptNo;
+                    //總值
+                    ws.Cells[row, 13].Value = item.wAmountActual_CRM;
+                    //消費額
+                    ws.Cells[row, 14].Value = item.wAmount;
+                    //總成本
+                    ws.Cells[row, 15].Value = item.wTotalCost;
+                    //日期
+                    ws.Cells[row, 16].Value = item.wDateString;
+                    //數量
+                    ws.Cells[row, 17].Value = item.wQuantity;
+                    //航線
+                    ws.Cells[row, 18].Value = item.wRouteString;
+                    //船票類型
+                    ws.Cells[row, 19].Value = item.wTicketType;
+                    //酒店
+                    ws.Cells[row, 20].Value = item.wHotel;
+                    //明細
+                    ws.Cells[row, 21].Value = item.wDetail;
+                    //客人
+                    ws.Cells[row, 22].Value = item.wCustomer;
                     //訂單狀態
-                    ws.Cells[row, 24].Value = item.BookingStatus;
+                    ws.Cells[row, 23].Value = item.wBookingStatus;
+                    //備註
+                    ws.Cells[row, 24].Value = item.wRemark;
+                    //相關訂務
+                    ws.Cells[row, 25].Value = item.wRelatedBookingRefNo;
+                    //取消原因
+                    ws.Cells[row, 26].Value = item.wCancelReason;
+                    //跟進部門
+                    ws.Cells[row, 27].Value = item.wDeptFollowedName;
+                    //跟進同事
+                    ws.Cells[row, 28].Value = item.wStaffFollowedName;
+                    //代訂人
+                    ws.Cells[row, 29].Value = item.wAsstBooker;
+                    //代訂人電話
+                    ws.Cells[row, 30].Value = item.wAsstBookerTel;
+                    //代訂人電郵
+                    ws.Cells[row, 31].Value = item.wAssBookerEmail;
+                    //確認戶主/授權人
+                    ws.Cells[row, 32].Value = item.wApprovalAgentName;
+                    //活動代碼
+                    ws.Cells[row, 33].Value = item.wEventCode;
+                    //要求部門
+                    ws.Cells[row, 34].Value = item.wDeptReqName;
+                    //要求同事
+                    ws.Cells[row, 35].Value = item.wStaffReqName;
+                    //黑卡
+                    ws.Cells[row, 36].Value = item.wUseBlackCard;
+                    //旅遊套票
+                    ws.Cells[row, 37].Value = item.wTravelPkgRefNo;
+                    //消費分類
+                    ws.Cells[row, 38].Value = item.wExpCategory;
+                    //ORDER數
+                    ws.Cells[row, 39].Value = item.wSameDebitDtCnt;
+                    //按金
+                    ws.Cells[row, 40].Value = item.wIsDeposit;
+                    //建立日期
+                    ws.Cells[row, 41].Value = item.wCrtDt;
+
+                    ws.Rows[row].AutoFit();
                 }
 
                 if (excel.Worksheets.Count > 1)

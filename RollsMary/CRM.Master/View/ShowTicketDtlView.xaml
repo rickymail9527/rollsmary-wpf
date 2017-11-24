@@ -198,7 +198,7 @@
                                     Text="{Binding ShowResultData.wShowContent, Mode=TwoWay}"
                                     TextWrapping="Wrap"
                                     VerticalScrollBarVisibility="Visible" />
-                                <TextBlock Style="{StaticResource LabelStyle}" Visibility="Hidden">
+                                <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wSupplier}" />
                                 </TextBlock>
                                 <ComboBox
@@ -209,7 +209,7 @@
                                     ItemsSource="{Binding TravelAgencyLst}"
                                     SelectedValue="{Binding ShowResultData.wSupplier, Mode=TwoWay}"
                                     SelectedValuePath="Key"
-                                    Visibility="Hidden" />
+                                    />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->

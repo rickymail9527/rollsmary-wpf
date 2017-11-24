@@ -2712,7 +2712,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 GetAgentContractLstRp _docRp = await __repository.GetAgentContractLst(new GetAgentContractLstRt() {
                     pAgentCodeIn = AgentSummaryData.RowID.ToString(),
-                    pStatus = 'A',
+                    pStatus = ' ',
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
                     pPageSize = 9999
@@ -2726,20 +2726,24 @@ namespace RollsMary.Agent.ViewModel {
                     OrgRelatedFileTypeList = new ObservableCollection<Option>();
                     ObservableCollection<Option> _optLst = new ObservableCollection<Option>();
                     if (SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").Count() > 0) {
-                        foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
-                            OrgRelatedFileTypeList.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
-                            _optLst.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
-                        }
-                        var grp = _beGrpList.GroupBy(x => x.wType)
+                        var grp = _beGrpList.Where(x => x.wStatus == 'A').GroupBy(x => x.wType)
                                             .Select(g => new { grpKey = g.Key, Count = g.Count() });
 
-                        foreach (var item in _optLst.ToList()) {
-                            if (grp.Where(g => g.grpKey == item.Key).Any()) {
-                                item.Title += "(" + grp.Where(g => g.grpKey == item.Key).FirstOrDefault().Count.ToString() + ")";
-                            } else {
-                                item.Title += "(0)";
-                            }
+                        foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == "SIX_CONTRACTS").ToList()) {
+                            OrgRelatedFileTypeList.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode });
+                            _optLst.Add(new Option() { Title = item.wTitle, Key = item.wType + "_" + item.wCode, wDescr = (grp.Where(g => g.grpKey == item.wType + "_" + item.wCode).FirstOrDefault()) != null ? grp.Where(g => g.grpKey == item.wType + "_" + item.wCode).FirstOrDefault().Count.ToString() : 0.ToString() });
                         }
+                        //var grp = _beGrpList.Where(x => x.wStatus == 'A').GroupBy(x => x.wType)
+                        //                    .Select(g => new { grpKey = g.Key, Count = g.Count() });
+
+
+                        //foreach (var item in _optLst.ToList()) {
+                        //    if (grp.Where(g => g.grpKey == item.Key).Any()) {
+                        //        item.Title += "(" + grp.Where(g => g.grpKey == item.Key).FirstOrDefault().Count.ToString() + ")";
+                        //    } else {
+                        //        item.Title += "(0)";
+                        //    }
+                        //}
                         RelatedFileTypeList = _optLst;
                     }
                     AgentRelatedDocList = new ObservableCollection<GetAgentContractLstResult>(_lst);
@@ -3573,6 +3577,7 @@ namespace RollsMary.Agent.ViewModel {
                 wRefTable = doc.wRefTable,
                 wDocumentRid = doc.wDocumentRid,
                 wFileName = doc.wDocName,
+                wFileExt = doc.wDocExt,
                 wByteFile = doc.wFileData.Bytes,
                 pShowType = OrgRelatedFileTypeList,
                 bActionType = ActionType.EDIT

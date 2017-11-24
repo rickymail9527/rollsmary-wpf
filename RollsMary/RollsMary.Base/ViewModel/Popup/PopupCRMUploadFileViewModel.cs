@@ -96,6 +96,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 DocumentTypeLst = ((CRMUploadFileModel)ParamIn).pShowType.ToList();
                 UcDateVM.wDate = (((CRMUploadFileModel)ParamIn).wCompleteDt);
                 wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
+                wFilePath = (((CRMUploadFileModel)ParamIn).wFileName) + "." + (((CRMUploadFileModel)ParamIn).wFileExt);
 
                 IsVisFilePath = Visibility.Visible;
                 GetDocumentByRowIDRp _rp = __repository.GetDocumentByRowID(new GetDocumentByRowIDRt() { pAgentCodeIn = wAgentCodeIn, pRowID = wDocumentRid });

@@ -112,6 +112,16 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAddress }">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wAddress }"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wStatus"
                                 DisplayMemberBinding="{Binding wStatus, Converter={StaticResource StatusConverterKey}}"

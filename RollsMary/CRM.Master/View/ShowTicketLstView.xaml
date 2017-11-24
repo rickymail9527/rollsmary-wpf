@@ -81,6 +81,8 @@
                             </GridViewColumn>
                             <!--  表演場地  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wPerformanceArea}" Header="{x:Static lang:Lang.txtQueryPerformanceArea}" />
+                            <!--  供应商  -->
+                            <GridViewColumn DisplayMemberBinding="{Binding wSupplierName}" Header="{x:Static lang:Lang.txtQuerySupplier}" />
                             <!--  已有票  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryHaveTicket}">
                                 <GridViewColumn.CellTemplate>

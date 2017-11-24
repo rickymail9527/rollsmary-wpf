@@ -523,6 +523,7 @@ namespace CRM.Master.ViewModel {
                     //    SelectedRollexComp = RollexCompNoLst.Where(obj => obj.Key == ServiceCounterResultData.wRollexCompNo.ToString()).FirstOrDefault();
                     //}
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
+                    ServiceCounterResultData.wAddress = _serviceCounterResult.wAddress;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
                     UcAgentVM.IncludeTerminate = "Y";
@@ -641,6 +642,7 @@ namespace CRM.Master.ViewModel {
                     wStatus = ServiceCounterResultData.wStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
+                    wAddress = ServiceCounterResultData.wAddress
                 };
 
                 if (ServiceCounterContactData != null)

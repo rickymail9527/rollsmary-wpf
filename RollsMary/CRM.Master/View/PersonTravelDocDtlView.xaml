@@ -8,6 +8,7 @@
     xmlns:current="clr-namespace:CRM.Master.View"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
@@ -15,6 +16,7 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Master.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     mc:Ignorable="d ignore">
@@ -25,6 +27,12 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <providers:PersonTraveIssueAtSuggestionProvider x:Key="PersonTraveIssueAtSuggestionProvider" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
             </ResourceDictionary>
         </DockPanel.Resources>
         <StackPanel Margin="10,0,0,10" DockPanel.Dock="Top">
@@ -111,13 +119,33 @@
                                     <Run Text="{x:Static lang:Lang.wIssueAt}" />
                                     <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <ComboBox
+                                <!--<ComboBox
                                     Width="220"
                                     Margin="5,0,0,0"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding PersonTraveIssueAt}"
                                     SelectedValue="{Binding PersonTravelResultData.wIssueAt, Mode=TwoWay}"
-                                    SelectedValuePath="Key" />
+                                    SelectedValuePath="Key" />-->
+                                <editors:AutoCompleteTextBox
+                                    Width="220"
+                                    Height="26"
+                                    Margin="5,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    CharacterCasing="Upper"
+                                    DisplayMember="Title"
+                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                    MaxLength="50"
+                                    Provider="{StaticResource ResourceKey=PersonTraveIssueAtSuggestionProvider}"
+                                    Text=""
+                                    Watermark="">
+                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            Path="SelectedIssueAt"
+                                            UpdateSourceTrigger="PropertyChanged"
+                                            ValidatesOnDataErrors="True" />
+                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                </editors:AutoCompleteTextBox>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
