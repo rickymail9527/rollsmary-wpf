@@ -2039,5 +2039,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptMDAgentFollowMovementDtlResult> GetRptMDAgentFollowMovementDtl(long pAgentFollowTranRid, long pExportPDFBy, string pLineGrp, ref string pOutExportPDFVersion, ref DateTime? pOutExportPDFDate, ref string pOutExportPDFByCName) {
+            try {
+                List<GetRptMDAgentFollowMovementDtlResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDAgentFollowMovementDtl(pAgentFollowTranRid, pExportPDFBy, pLineGrp, ref pOutExportPDFVersion, ref pOutExportPDFDate, ref pOutExportPDFByCName).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

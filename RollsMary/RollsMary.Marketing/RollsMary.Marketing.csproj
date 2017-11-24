@@ -225,6 +225,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

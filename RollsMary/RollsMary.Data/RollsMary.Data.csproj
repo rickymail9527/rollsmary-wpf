@@ -700,6 +700,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptOutstandingCommission.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSalarySettlementLst.cs" />
@@ -1023,6 +1024,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptMarker_Summary.Designer.cs">
       <DependentUpon>AtRptMarker_Summary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptMDAgentFollowMovementDtl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptMDAgentFollowMovementDtl.designer.cs">
+      <DependentUpon>AtRptMDAgentFollowMovementDtl.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptMthEndExpenseTran.cs">
       <SubType>Component</SubType>
@@ -3935,6 +3942,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptMarker_Summary.resx">
       <DependentUpon>AtRptMarker_Summary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptMDAgentFollowMovementDtl.resx">
+      <DependentUpon>AtRptMDAgentFollowMovementDtl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptMthEndExpenseTran.resx">
       <DependentUpon>AtRptMthEndExpenseTran.cs</DependentUpon>

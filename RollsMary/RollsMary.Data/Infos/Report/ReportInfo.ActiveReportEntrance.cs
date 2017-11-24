@@ -267,6 +267,10 @@ namespace RollsMary.Data.Infos {
                 case "BATCHROVERPT":
                     _rpt = new RptBatchRoveReport(__valCollect);
                     break;
+                //[市場部系統]新代理跟進
+                case "AtRptMDAgentFollowReport":
+                    _rpt = new AtRptMDAgentFollowMovementDtlReport(__valCollect);
+                    break;
 
                 default:
                     //PrintTest("Error Param: " + __param + ":" + __token);
