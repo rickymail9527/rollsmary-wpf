@@ -1705,8 +1705,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (pRt.pLocation == "macau") {
                                         ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
                                     }
-                                    if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
-                                        ManageSMSTypeList.Add(_smsType);
+                                    //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
+                                    ManageSMSTypeList.Add(_smsType);
                                 } else {
                                     ManageSMSTypeList.Add(_smsType);
                                 }
