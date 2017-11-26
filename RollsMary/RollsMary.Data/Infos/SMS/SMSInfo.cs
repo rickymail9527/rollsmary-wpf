@@ -1636,6 +1636,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).FirstOrDefault();
                                 _dataHeader.wAgentCodeIn = pRt.pAgentCodeIn;
+                                _dataHeader.wIsAddCapital = pRt.pIsAddCapital;
 
                                 _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
                                 newCapitalStr = "";
@@ -1704,8 +1705,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     if (pRt.pLocation == "macau") {
                                         ManageSMSTypeList.Add(SMSTemplateType.SMS_GAMBLERS_FOLLOW.ToString());
                                     }
-                                    if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
-                                        ManageSMSTypeList.Add(_smsType);
+                                    //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I')
+                                    ManageSMSTypeList.Add(_smsType);
                                 } else {
                                     ManageSMSTypeList.Add(_smsType);
                                 }
@@ -1726,8 +1727,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataHeader.wIsGrpFirst == "Y" && IsMDDeptOnly == true)
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_FIRST);
 
-                                if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I') //#11697
-                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
+                                //if (_dataHeader.wLatestStatus != "O" || pRt.wActionType == 'I') //#11697
+                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
 
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
