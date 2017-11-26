@@ -161,5 +161,8 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public SMSAgentFollowUpdModel pSMSAgentFollowUpdModel { get; set; }
+
+        [DataMember]
+        public bool pIsAddCapital { get; set; }
     }
 }

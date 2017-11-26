@@ -1557,11 +1557,11 @@ namespace RollsMary.Place.ViewModel {
                             GetCustWinLossDataDiff();
                             if (IsUpdateDiffWithSMS()) {
                                 _diffStr = await GetCustWinLossSMSDiff();
-                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
+                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital);
                             }
                         } else {
                             //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
-                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
+                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital);
                         }
                     }
 
@@ -1857,7 +1857,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff) {
+        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff, bool pIsAddCapital) {
             try {
                 //if (__rt != null) {
                 //    long _tranRID = -1;
@@ -1889,6 +1889,7 @@ namespace RollsMary.Place.ViewModel {
                     _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                     _smsModel.pRolling = CapitalAmt * 10000;
                     _smsModel.pPrevStatus = PrevStatus;
+                    _smsModel.pIsAddCapital = pIsAddCapital;
                     //_smsModel.pSMSWinLossModel = pCustWinLossData.CastWithPropertyNames<SMSWinLossModel>();
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;
