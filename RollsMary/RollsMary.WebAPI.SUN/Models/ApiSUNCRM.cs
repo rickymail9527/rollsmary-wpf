@@ -489,10 +489,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wLastCheckinAmtHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_winloss_HKD")]
-        public decimal wwLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinWinLossHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_rolling_HKD")]
-        public decimal wLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinRollingHKD { get; set; }
 
         [JsonProperty(PropertyName = "comp_times")]
         public int wCRMCompTimes { get; set; }
