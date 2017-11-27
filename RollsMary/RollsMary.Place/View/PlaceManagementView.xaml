@@ -855,23 +855,57 @@
 
                                                                     <Button Grid.Column="0" Grid.Row="0" Command="{Binding Path=DataContext.AddWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                              CommandParameter="{Binding}"
-                                                                            Style="{StaticResource ButtonStyle_ListView_Plus}" />
+                                                                            Style="{StaticResource ButtonStyle_ListView_Plus}" IsEnabled="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
 
-                                                                    <Button Grid.Column="1" Grid.Row="0"
+                                                                <Button Grid.Column="1" Grid.Row="0"
                                                                         Command="{Binding Path=DataContext.CheckoutWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                         CommandParameter="{Binding}"
-                                                                        IsEnabled="{Binding GetRollTranInForPlaceByCageV2Data.wStatus_Place, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='C'}"
-                                                                        Style="{StaticResource GridCheckoutButton}" Margin="2,0,2,0"/>
+                                                                        
+                                                                        Margin="2,0,2,0">
+                                                                        <Button.Style>
+                                                                        <Style TargetType="Button" BasedOn="{StaticResource GridCheckoutButton}">
+                                                                            <Setter Property="IsEnabled" Value="False" />
+                                                                            <Style.Triggers>
+                                                                                
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="True" />
+                                                                                        <Condition Binding="{Binding GetRollTranInForPlaceByCageV2Data.wStatus_Place, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='C'}" Value="True" />
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                </MultiDataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
 
-                                                                    <Button Grid.Column="2" Grid.Row="0"
+                                                                </Button>
+
+                                                                <Button Grid.Column="2" Grid.Row="0"
                                                                         Command="{Binding Path=DataContext.SMSWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                         CommandParameter="{Binding}"
-                                                                        IsEnabled="{Binding GetRollTranInForPlaceByCageV2Data.wIsSmsEnabled, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}"
-                                                                        Style="{StaticResource GridSMSButton}"
                                                                         ToolTip="{x:Static lang:Lang.global_btnSMS}" Margin="2,0,2,0"
                                                                 
-                                                                />
-                                                                    <Button Grid.Column="3" Grid.Row="0"  Command="{Binding Path=DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+                                                                  >
+                                                                    <Button.Style>
+                                                                        <Style TargetType="Button" BasedOn="{StaticResource GridSMSButton}">
+                                                                            <Setter Property="IsEnabled" Value="False" />
+                                                                            <Style.Triggers>
+
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="True" />
+                                                                                        <Condition Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSmsEnabled, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="IsEnabled" Value="True" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Button.Style>
+
+
+                                                                </Button>
+                                                                
+                                                                <Button Grid.Column="3" Grid.Row="0"  Command="{Binding Path=DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
                                                                                 CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Handshake}" 
                                                                                     IsEnabled="{Binding IsEnableCalendar}"/>
 
@@ -1178,7 +1212,7 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <Button  Command="{Binding Path=DataContext.EditWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" 
+                                                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"  IsEnabled="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 />
 
                                                                                         </DataTemplate>
@@ -1191,7 +1225,8 @@
 
 
                                                                                             <ToggleButton ToolTip="{Binding wLikeRemark}" Style="{StaticResource ButtonStyle_ListView_Heart_Tools}"   
-                                                                                   Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  CommandParameter="{Binding}">
+                                                                                   Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  CommandParameter="{Binding}"
+                                                                                                          >
                                                                                                 <ToggleButton.Resources>
                                                                                                     <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
                                                                                                         <Setter Property="BorderBrush" Value="#6daded" />
@@ -1270,7 +1305,7 @@
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
                                                                                             <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Text="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                                                                <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                                                                Foreground="{Binding wWinLossTxtColor}" />
                                                                                             </StackPanel>
                                                                                         </DataTemplate>

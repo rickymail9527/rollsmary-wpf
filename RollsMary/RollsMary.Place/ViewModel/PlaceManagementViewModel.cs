@@ -204,6 +204,18 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private bool _wEnableEdit = false;
+        public bool wEnableEdit {
+            get {
+                return _wEnableEdit;
+            }
+            set {
+                Set(() => wEnableEdit, ref _wEnableEdit, value);
+
+
+            }
+        }
+
         private UcCompanyViewModel _UcCompanyVM;
         public UcCompanyViewModel UcCompanyVM {
             get {
@@ -592,6 +604,7 @@ namespace RollsMary.Place.ViewModel {
             LoadOperateNotifyCount();
             LoadPlaceNotifyCount();
 
+
         }
 
 
@@ -625,12 +638,18 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnShowTabCustomer(object pData) {
 
-            IsBusy = true;
+            //IsBusy = true;
+
             ((CustomerListItem)pData).IsShowTabCustomer = ((CustomerListItem)pData).IsShowTabCustomer != true ? true : false;
 
             (from p in ((CustomerListItem)pData).CustomerDataLst select p).ToList()
-                                                                           .ForEach(x => x.IsShowSubCustomer = ((CustomerListItem)pData).IsShowTabCustomer);
-            IsBusy = false;
+                                                                           .ForEach(
+                                                                                     x => {
+                                                                                         x.IsShowSubCustomer = ((CustomerListItem)pData).IsShowTabCustomer;
+                                                                                     });
+
+
+            //IsBusy = false;
 
         }
 
@@ -875,6 +894,8 @@ namespace RollsMary.Place.ViewModel {
 
                         GetDefaultPhoto();
 
+                        wEnableEdit = (LoginInfo.wCompNo == UcCompanyVM.wCompNo);
+
                         var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
 
                         Task.WaitAll(_Task_LoadCustomerPhoto);
@@ -910,7 +931,12 @@ namespace RollsMary.Place.ViewModel {
                 IsBusy = false;
             }
 
+
+
+
         }
+
+
 
         private void RefreshColor() {
 
@@ -1041,7 +1067,8 @@ namespace RollsMary.Place.ViewModel {
 
 
                 _datalst.Add(new CustomerDataItem {
-                    IsShowSubCustomer = false,
+                    //IsShowSubCustomer = false,
+                    IsShowSubCustomer = true,
                     RowID = item.RowID,
                     wCheckInInfo = GetCheckInInfo(item),
                     wWinLossColor = GetWinLossColor(item.wCustWinLoss),
@@ -1171,6 +1198,7 @@ namespace RollsMary.Place.ViewModel {
                     Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_CHECKOUT", m => {
                         Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_CHECKOUT");
                         LoadCustomer();
+
                     });
                     if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
                         GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
@@ -1837,7 +1865,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private bool _IsShowTabCustomer = false;
+        private bool _IsShowTabCustomer = true;
         public bool IsShowTabCustomer {
             get { return _IsShowTabCustomer; }
             set {
@@ -1845,6 +1873,10 @@ namespace RollsMary.Place.ViewModel {
                 OnPropertyChanged("IsShowTabCustomer");
             }
         }
+
+
+
+
 
         private SortingList _SortingList;
 
@@ -1872,7 +1904,7 @@ namespace RollsMary.Place.ViewModel {
 
 
 
-        private bool _IsShowSubCustomer;
+        private bool _IsShowSubCustomer = false;
         public bool IsShowSubCustomer {
             get { return _IsShowSubCustomer; }
             set {
