@@ -675,6 +675,7 @@
     <Content Include="ExcelTemplate\HotelCheckInRpt.xlsx" />
     <Content Include="ExcelTemplate\VoucherRpt.xlsx" />
     <Content Include="ExcelTemplate\CounterLogRpt.xlsx" />
+    <Content Include="ExcelTemplate\CheckFlightBookingExpenseRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>

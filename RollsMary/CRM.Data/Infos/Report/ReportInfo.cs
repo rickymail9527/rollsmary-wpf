@@ -209,6 +209,9 @@ namespace CRM.Data.Infos.Report {
                 case "CHECKBOOKINGEXPENSERPT":
                     report = new CheckBookingExpenseReport(@params);
                     break;
+                case "CHECKFLIGHTBOOKINGEXPENSERPT":
+                    report = new CheckFlightBookingExpenseReport(@params);
+                    break;
                 case "HOTELCHECKINRPT":
                     report = new HotelCheckInReport(@params);
                     break;
@@ -221,7 +224,6 @@ namespace CRM.Data.Infos.Report {
                 case "SERVERCOUNTERLOGRPT":
                     report = new ServiceCounterLogReport(@params);
                     break;
-
                 default:
                     break;
             }

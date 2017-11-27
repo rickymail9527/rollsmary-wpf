@@ -111,12 +111,17 @@
     <Compile Include="Global\OptionLst\IOUTypeColorList.cs" />
     <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LangOpLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowEditTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowMainInChargeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowApproveStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartAchieveColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartContactColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartMarkerColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartPlaceInColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartRollingColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDAgentFollowRecordTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />

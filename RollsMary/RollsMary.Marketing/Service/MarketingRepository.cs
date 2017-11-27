@@ -236,6 +236,130 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+        public async Task<GetTeamList_MarketingRp> GetTeamList_MarketingAsync(GetTeamList_MarketingRt pRt) {
+            GetTeamList_MarketingRp _rtn = new GetTeamList_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamList_MarketingAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamMemberList_MarketingRp> GetTeamMemberList_MarketingAsync(GetTeamMemberList_MarketingRt pRt) {
+            GetTeamMemberList_MarketingRp _rtn = new GetTeamMemberList_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamMemberList_MarketingAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt) {
+            GetTeamList_MarketingRp _rtn = new GetTeamList_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTeamList_Marketing(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt) {
+            GetTeamMemberList_MarketingRp _rtn = new GetTeamMemberList_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTeamMemberList_Marketing(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetMDAgentFollowMovementRp> GetMDAgentFollowMovementAsync(GetMDAgentFollowMovementRt pRt) {
+            GetMDAgentFollowMovementRp _rtn = new GetMDAgentFollowMovementRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDAgentFollowMovementAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMDAgentFollowMovementDtlRp> GetMDAgentFollowMovementDtlAsync(GetMDAgentFollowMovementDtlRt pRt) {
+            GetMDAgentFollowMovementDtlRp _rtn = new GetMDAgentFollowMovementDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDAgentFollowMovementDtlAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMDAgentFollowMovement_ByRowIDRp> GetMDAgentFollowMovement_ByRowIDAsync(GetMDAgentFollowMovement_ByRowIDRt pRt) {
+            GetMDAgentFollowMovement_ByRowIDRp _rtn = new GetMDAgentFollowMovement_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDAgentFollowMovement_ByRowIDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessMDAgentFollowMovement(SetProcessMDAgentFollowMovementRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessMDAgentFollowMovementAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetBaseRp> SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessMDAgentFollowMovementDtlAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
         #region "MD 客戶數據分析"
         public async Task<GetMD_AgentDataAnalysisRp> GetMD_AgentDataAnalysis(GetMD_AgentDataAnalysisRt pRt) {

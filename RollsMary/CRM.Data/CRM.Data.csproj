@@ -164,6 +164,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingAirTicketReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingCheckInServiceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckBookingExpenseReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\CheckFlightBookingExpenseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\FerryAllotmentTicketReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\HotelCheckInReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\ServiceCounterLogReport.cs" />
@@ -532,6 +533,7 @@
     <Compile Include="RequestModels\Report\GetExpenseType_ReportRt.cs" />
     <Compile Include="RequestModels\Report\GetFilterParamLstRt.cs" />
     <Compile Include="RequestModels\Report\GetRptCheckBookingExpenseRt.cs" />
+    <Compile Include="RequestModels\Report\GetRptCheckFlightBookingExpenseRt.cs" />
     <Compile Include="RequestModels\Report\GetRptCounterLogRt.cs" />
     <Compile Include="RequestModels\Report\GetRptFerryAllotmentTicketRt.cs" />
     <Compile Include="RequestModels\Report\GetRptHotelCheckInRt.cs" />
