@@ -62,6 +62,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public char pPrevStatus { get; set; }
 
+        public bool pIsAddCapital { get; set; }
+
         //Out Store Limit
         public string pToAgentCodeIn { get; set; }
         public long? pAuthBy { get; set; }
