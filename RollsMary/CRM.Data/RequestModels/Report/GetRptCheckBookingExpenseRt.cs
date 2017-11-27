@@ -10,14 +10,12 @@ namespace CRM.Data.RequestModels.Report {
         [DataMember]
         public string pDebitCounter { get; set; }
         [DataMember]
-        public string pRequestCounter { get; set; }
-        [DataMember]
         public string pBookingType { get; set; }
         [DataMember]
         public DateTime pFDate { get; set; }
         [DataMember]
         public DateTime pTDate { get; set; }
         [DataMember]
-        public string pLangCode { get; set; }
+        public string pLangCd { get; set; }
     }
 }

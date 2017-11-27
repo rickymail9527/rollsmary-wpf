@@ -24159,4 +24159,10 @@
   <data name="txtMDFilter_Account_Main_Structure_Inactive_StopM" xml:space="preserve">
     <value>戶口主結構 - 不活躍-停M</value>
   </data>
+  <data name="typeCHECKFLIGHTBOOKINGEXPENSERPT_Core" xml:space="preserve">
+    <value>直升機、機票對數表</value>
+  </data>
+  <data name="typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport" xml:space="preserve">
+    <value>直升機、機票對數表</value>
+  </data>
 </root>

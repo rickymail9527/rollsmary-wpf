@@ -47347,6 +47347,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 直升機、機票對數表.
+        /// </summary>
+        public static string typeCHECKFLIGHTBOOKINGEXPENSERPT_Core {
+            get {
+                return ResourceManager.GetString("typeCHECKFLIGHTBOOKINGEXPENSERPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 直升機、機票對數表.
+        /// </summary>
+        public static string typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport {
+            get {
+                return ResourceManager.GetString("typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 流動登機乘客資料.
         /// </summary>
         public static string typeCheckInPassengerInfoDtl_Core {
