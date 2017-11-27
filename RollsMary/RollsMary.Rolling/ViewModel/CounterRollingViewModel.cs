@@ -460,6 +460,7 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
                     __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+
                 }
                 SearchByRollingTranData();
             }
@@ -1380,12 +1381,15 @@ namespace RollsMary.Rolling.ViewModel {
                         __GuidType = "TRL";
 
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
-                        _cardCodeType = "BPLAY";
+
+                        _cardCodeType = ((Model.RollingModel)ParamIn).wCurrCode == "CNY" ? "BPLAY_CNY" : "BPLAY";
+
                         _refNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
                         __GuidType = "TBR";
 
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay") {
-                        _cardCodeType = "BPLAY";
+                        _cardCodeType = ((Model.RollingModel)ParamIn).wCurrCode == "CNY" ? "BPLAY_CNY" : "BPLAY";
+
                         _refNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
                         __GuidType = "BRL";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "CustExtRoll") {
@@ -1393,7 +1397,7 @@ namespace RollsMary.Rolling.ViewModel {
                         _refNo = ((Model.RollingModel)ParamIn).wCustExternalRollRowID.ToString();
                         __GuidType = "CER";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker") {
-                        _cardCodeType = "BPLAY";
+                        _cardCodeType = ((Model.RollingModel)ParamIn).wCurrCode == "CNY" ? "BPLAY_CNY" : "BPLAY";
                         __GuidType = "BGM";
                     }
 
@@ -1403,6 +1407,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pRefNo = _refNo,
                         pType = _cardCodeType
                     });
+
 
                     UcAgentVM.wCardCode = _lst.wLst.FirstOrDefault().wCardCode;
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
@@ -2988,6 +2993,13 @@ namespace RollsMary.Rolling.ViewModel {
                 wOperateRefNo = "";
                 wForeignRefNo = "";
                 wBPlayRefNo = "";
+
+                //Assign Back BPlay RefNo & Chip
+                if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" || ((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
+                    wBPlayRefNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
+                    wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                }
+
 
                 //if (RollingTranDtlData != null)
                 //    Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
