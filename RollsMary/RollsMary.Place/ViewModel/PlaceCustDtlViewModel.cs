@@ -1553,15 +1553,15 @@ namespace RollsMary.Place.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     if ((pSPActionType == 'I' || CustWinLossData.wStatus == 'C' || (pSPActionType == 'U' && (_isPotentialSMS || _isGamblersFollow)) || (pSPActionType == 'U' && _isAddCapital)) && pSPActionType != 'D') {
                         string _diffStr = "";
-                        if (PrevStatus == 'C') {
+                        if (PrevStatus == 'C' || (pSPActionType == 'U' && _isPotentialSMS && !_isAddCapital)) {
                             GetCustWinLossDataDiff();
-                            if (IsUpdateDiffWithSMS()) {
-                                _diffStr = await GetCustWinLossSMSDiff();
-                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
+                            if (IsUpdateDiffWithSMS() || (pSPActionType == 'U' && _isPotentialSMS && !_isAddCapital)) {
+                                _diffStr = await GetCustWinLossSMSDiff(_isPotentialSMS);
+                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital);
                             }
                         } else {
                             //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
-                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr);
+                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital);
                         }
                     }
 
@@ -1612,10 +1612,10 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async Task<string> GetCustWinLossSMSDiff() {
+        private async Task<string> GetCustWinLossSMSDiff(bool isPotentialSMS) {
             var _returnStr = "";
 
-            if (__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 && PrevStatus == 'C') {
+            if (__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 && (PrevStatus == 'C' || isPotentialSMS)) {
                 _returnStr += "----更正前內容----" + Environment.NewLine;
 
                 var preUpdDt = GetOrgValueByProp("wUpdDt", false) as DateTime?;
@@ -1857,7 +1857,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff) {
+        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff, bool pIsAddCapital) {
             try {
                 //if (__rt != null) {
                 //    long _tranRID = -1;
@@ -1889,6 +1889,7 @@ namespace RollsMary.Place.ViewModel {
                     _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                     _smsModel.pRolling = CapitalAmt * 10000;
                     _smsModel.pPrevStatus = PrevStatus;
+                    _smsModel.pIsAddCapital = pIsAddCapital;
                     //_smsModel.pSMSWinLossModel = pCustWinLossData.CastWithPropertyNames<SMSWinLossModel>();
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;

@@ -2781,4 +2781,11 @@
       <Column Name="wLeaveRemark_IPad" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetIpadCrashLog" Method="SetIpadCrashLog">
+    <Parameter Name="pException" Type="System.String" DbType="NVarChar(2000)" />
+    <Parameter Name="pCrashTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pUserName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(20)" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

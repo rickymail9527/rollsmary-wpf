@@ -127,6 +127,7 @@
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
     <Compile Include="Model\CalendarSelectedMessage.cs" />
+    <Compile Include="Model\Extend\GetMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Model\Extend\GetMD_AgentDataAnalysisResult.cs" />
     <Compile Include="Model\Extend\GetTrip_ByRowIDResult.cs" />
     <Compile Include="Model\Extend\GetTripListResult.cs" />
@@ -154,10 +155,13 @@
     <Compile Include="Service\MarketingRepository.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\MDWinLossViewModel.cs" />
     <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
+    <Compile Include="ViewModel\PupUp\MDAgentFollowPreviewViewModel.cs" />
     <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
     <Compile Include="ViewModel\TripDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowMovementViewModel.cs" />
     <Compile Include="ViewModel\TripLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\AccountDataAnalysisView.xaml.cs">
@@ -166,17 +170,26 @@
     <Compile Include="View\AgentMDLstView.xaml.cs">
       <DependentUpon>AgentMDLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\MDAgentFollowMovementDtlView.xaml.cs">
+      <DependentUpon>MDAgentFollowMovementDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\MDWinLossView.xaml.cs">
       <DependentUpon>MDWinLossView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MonthlyReportView.xaml.cs">
       <DependentUpon>MonthlyReportView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\PopUp\MDAgentFollowPreviewView.xaml.cs">
+      <DependentUpon>MDAgentFollowPreviewView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TripDtlRelateView.xaml.cs">
       <DependentUpon>TripDtlRelateView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TripDtlView.xaml.cs">
       <DependentUpon>TripDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentFollowMovementView.xaml.cs">
+      <DependentUpon>MDAgentFollowMovementView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
@@ -219,6 +232,12 @@
     <None Include="Service References\MarketingService\MarketingService8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -243,6 +262,15 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentCredit_AgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -253,6 +281,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentRollingAndWinLossRankRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MarketingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRp.datasource">
@@ -309,6 +343,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\MDAgentFollowMovementDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\MDWinLossView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -317,11 +355,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\PopUp\MDAgentFollowPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TripDtlRelateView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TripDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDAgentFollowMovementView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -348,6 +394,7 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

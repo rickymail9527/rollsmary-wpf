@@ -345,6 +345,123 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetTeamList_MarketingResult> GetTeamList_Marketing(GetTeamList_MarketingRt pRt, ref string pMsg) {
+            List<GetTeamList_MarketingResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetTeamList_Marketing(pRt.pTeamName, pRt.pDeptRID, pRt.pDeptCode, pRt.pLineGrp, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamList_Marketing", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTeamMemberList_MarketingResult> GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt, ref string pMsg) {
+            List<GetTeamMemberList_MarketingResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetTeamMemberList_Marketing(pRt.pTeamRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberList_Marketing", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetMDAgentFollowMovementResult> GetMDAgentFollowMovement(GetMDAgentFollowMovementRt pRt, ref string pMsg) {
+            List<GetMDAgentFollowMovementResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetMDAgentFollowMovement(pRt.pUsrRid, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDAgentFollowMovement", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDAgentFollowMovementDtlResult> GetMDAgentFollowMovementDtl(GetMDAgentFollowMovementDtlRt pRt, ref string pMsg) {
+            List<GetMDAgentFollowMovementDtlResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetMDAgentFollowMovementDtl(pRt.pAgentFollowTranRid, pRt.pUsrRid, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDAgentFollowMovementDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDAgentFollowMovement_ByRowIDResult> GetMDAgentFollowMovement_ByRowID(GetMDAgentFollowMovement_ByRowIDRt pRt, ref string pMsg) {
+            List<GetMDAgentFollowMovement_ByRowIDResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetMDAgentFollowMovement_ByRowID(pRt.pAgentFollowMovementRid, pRt.pUsrRid, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDAgentFollowMovement_ByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public void SetProcessMDAgentFollowMovement(SetProcessMDAgentFollowMovementRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowID = 0;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetMDAgentFollowMovement_ByRowIDResult>(pRt.pLst).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetProcessMDAgentFollowMovement(_pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref _rtnRowID, ref pErrCode, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetMDAgentFollowMovementDtlResult>(pRt.pLst).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetProcessMDAgentFollowMovementDtl(_pXML, pRt.pAgentFollowMovementRid, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

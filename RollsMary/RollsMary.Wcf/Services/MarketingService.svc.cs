@@ -384,5 +384,112 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+
+         public GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt) {
+             GetTeamList_MarketingRp _rp = new GetTeamList_MarketingRp();
+             string _msg = string.Empty;
+             try {
+                 MarketingInfo _info = new MarketingInfo();
+                 _rp.wLst = _info.GetTeamList_Marketing(pRt, ref _msg);
+                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                 _rp.wRecordCount = _rp.wLst.Count();
+             } catch (Exception _ex) {
+                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                 _rp.wLst = null;
+             }
+             return _rp;
+         }
+         public GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt) {
+             GetTeamMemberList_MarketingRp _rp = new GetTeamMemberList_MarketingRp();
+             string _msg = string.Empty;
+             try {
+                 MarketingInfo _info = new MarketingInfo();
+                 _rp.wLst = _info.GetTeamMemberList_Marketing(pRt, ref _msg);
+                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                 _rp.wRecordCount = _rp.wLst.Count();
+             } catch (Exception _ex) {
+                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                 _rp.wLst = null;
+             }
+             return _rp;
+         }
+
+
+        public GetMDAgentFollowMovementRp GetMDAgentFollowMovement(GetMDAgentFollowMovementRt pRt) {
+            GetMDAgentFollowMovementRp _rp = new GetMDAgentFollowMovementRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMDAgentFollowMovement(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMDAgentFollowMovementDtlRp GetMDAgentFollowMovementDtl(GetMDAgentFollowMovementDtlRt pRt) {
+            GetMDAgentFollowMovementDtlRp _rp = new GetMDAgentFollowMovementDtlRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMDAgentFollowMovementDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMDAgentFollowMovement_ByRowIDRp GetMDAgentFollowMovement_ByRowID(GetMDAgentFollowMovement_ByRowIDRt pRt) {
+            GetMDAgentFollowMovement_ByRowIDRp _rp = new GetMDAgentFollowMovement_ByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMDAgentFollowMovement_ByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public SetBaseRp SetProcessMDAgentFollowMovement(SetProcessMDAgentFollowMovementRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetProcessMDAgentFollowMovement(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+        public SetBaseRp SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
     }
 }
