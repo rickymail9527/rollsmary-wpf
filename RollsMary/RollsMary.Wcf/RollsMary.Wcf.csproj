@@ -135,9 +135,6 @@
     <Content Include="Services\TelebetService.svc" />
     <Content Include="Services\StoreService.svc" />
     <Content Include="Services\CoreService.svc" />
-    <Content Include="DBConfigForAll.config">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="ExcelTemplate\RptOperateCapitalTranMonthly.xlsx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -325,6 +322,7 @@
     <Content Include="ExcelTemplate\RptRoveCODReport.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV2.xlsx" />
     <Content Include="ExcelTemplate\RptAgentPointDtl.xlsx" />
+    <DesignData Include="DBConfigForAll.config" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -825,15 +823,20 @@
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovement_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamRolling_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamTarget_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeam_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgent_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlLst_ByTripRidRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />

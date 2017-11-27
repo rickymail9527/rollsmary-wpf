@@ -25,6 +25,10 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TripDtlViewModel>();
                 SimpleIoc.Default.Register<TripDtlRelateViewModel>();
                 SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
+                SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
+                SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
+                SimpleIoc.Default.Register<PopUp.MDAgentFollowPreviewViewModel>();
+
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -35,6 +39,9 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TripDtlViewModel>();
                 SimpleIoc.Default.Register<TripDtlRelateViewModel>();
                 SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
+                SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
+                SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
+                SimpleIoc.Default.Register<PopUp.MDAgentFollowPreviewViewModel>();
 
             }
 
@@ -97,6 +104,26 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static MDAgentFollowMovementViewModel MDAgentFollowMovementView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentFollowMovementViewModel>(pKey);
+            MDAgentFollowMovementViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MDAgentFollowMovementDtlViewModel MDAgentFollowMovementDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentFollowMovementDtlViewModel>(pKey);
+            MDAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopUp.MDAgentFollowPreviewViewModel MDAgentFollowPreviewView(string pKey) {
+            string _key = Func.Get_RealKey<PopUp.MDAgentFollowPreviewViewModel>(pKey);
+            PopUp.MDAgentFollowPreviewViewModel _vm = ServiceLocator.Current.GetInstance<PopUp.MDAgentFollowPreviewViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -111,6 +138,9 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<TripDtlViewModel>();
             SimpleIoc.Default.Unregister<TripDtlRelateViewModel>();
             SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentFollowMovementViewModel>();
+            SimpleIoc.Default.Unregister<MDAgentFollowMovementDtlViewModel>();
+            SimpleIoc.Default.Unregister<PopUp.MDAgentFollowPreviewViewModel>();
         }
     }
 }
