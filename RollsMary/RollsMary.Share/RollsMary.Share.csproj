@@ -111,6 +111,7 @@
     <Compile Include="Global\OptionLst\IOUTypeColorList.cs" />
     <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LangOpLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartAchieveColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartContactColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartMarkerColorOptLst.cs" />

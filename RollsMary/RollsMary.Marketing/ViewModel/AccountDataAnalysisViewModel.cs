@@ -133,6 +133,12 @@ namespace RollsMary.Marketing.ViewModel {
                 _UcTeamMemberListVM.Cleanup();
             }
 
+            #region 戶口結構
+            if (_UcChartPieAccountMainStructureVM != null) {
+                _UcChartPieAccountMainStructureVM.Cleanup();
+            }
+            #endregion
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>(TypeKey);
@@ -185,11 +191,19 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsWinLossRankBusy, ref __IsWinLossRankBusy, value); }
         }
 
+        private bool __IsAccountStructureBusy;
+        public bool IsAccountStructureBusy {
+            get { return __IsAccountStructureBusy; }
+            set { Set(() => IsAccountStructureBusy, ref __IsAccountStructureBusy, value); }
+        }
+
         private bool __IsLeader = false;
         public bool IsLeader {
             get { return __IsLeader; }
             set { Set(() => IsLeader, ref __IsLeader, value); }
         }
+
+
 
         private int __scrollToTop = -1;
         public int ScrollToPosition {
@@ -918,6 +932,23 @@ namespace RollsMary.Marketing.ViewModel {
 
         #endregion "Tracking"
 
+        #region 戶口結構
+        //戶口主結構 Pie
+        private UcChartPieViewModel _UcChartPieAccountMainStructureVM;
+        public UcChartPieViewModel UcChartPieAccountMainStructureVM {
+            get {
+                if (_UcChartPieAccountMainStructureVM == null) {
+                    _UcChartPieAccountMainStructureVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAccountMainStructure,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAccountMainStructureVM;
+            }
+        }
+        #endregion
+
         private List<Option> __teamList;
         public List<Option> TeamList {
             get { return __teamList; }
@@ -993,6 +1024,7 @@ namespace RollsMary.Marketing.ViewModel {
                 LoadChartDataFromDb(MDChartTabType.Contact);
                 LoadChartDataFromDb(MDChartTabType.Marker);
                 LoadChartDataFromDb(MDChartTabType.PlaceIn);
+                LoadChartDataFromDb(MDChartTabType.AccountStructure);
                 LoadRollingWinLossFromDB(MDChartBarType.Rolling);
                 LoadRollingWinLossFromDB(MDChartBarType.WinLoss, 'Y');
                 LoadRollingWinLossFromDB(MDChartBarType.WinLoss, 'N');
@@ -1047,6 +1079,9 @@ namespace RollsMary.Marketing.ViewModel {
                     case MDChartTabType.Contact:
                         IsContectBusy = true;
                         break;
+                    case MDChartTabType.AccountStructure:
+                        IsAccountStructureBusy = true;
+                        break;
                     default:
                         break;
                 }
@@ -1096,6 +1131,9 @@ namespace RollsMary.Marketing.ViewModel {
                         break;
                     case MDChartTabType.Contact:
                         IsContectBusy = false;
+                        break;
+                    case MDChartTabType.AccountStructure:
+                        IsAccountStructureBusy = false;
                         break;
                     default:
                         break;
@@ -1183,6 +1221,7 @@ namespace RollsMary.Marketing.ViewModel {
             LoadChartPieData(_dataList, MDChartTabType.Contact);
             LoadChartPieData(_dataList, MDChartTabType.Marker);
             LoadChartPieData(_dataList, MDChartTabType.PlaceIn);
+            LoadChartPieData(_dataList, MDChartTabType.AccountStructure);
             LoadCharXYBarData(_dataList, MDChartTabType.Achieve);
             LoadCharXYBarData(_dataList, MDChartTabType.Marker);
             LoadCharXYBarData(_dataList, MDChartTabType.Contact);
@@ -1293,6 +1332,10 @@ namespace RollsMary.Marketing.ViewModel {
                 //5.2 接觸-> 本月接觸類型
                 List<ChartPieModel> _AreaContactTypeAgentCntDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.ContactTypeAgentCnt, MDChartGroupPercentBy.GroupAgentCnt, true);
                 UcChartPieAreaContactTypeAgentCntVM.PieDataList = _AreaContactTypeAgentCntDataList;
+            } else if (pTabType == MDChartTabType.AccountStructure) {
+                //6.1 戶口結構-> 戶口主結構
+                List<ChartPieModel> _AccountMainStructureDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AccountMainStructure, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAccountMainStructureVM.PieDataList = _AccountMainStructureDataList;
             }
 
 

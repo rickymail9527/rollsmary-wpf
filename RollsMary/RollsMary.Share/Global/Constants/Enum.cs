@@ -1584,8 +1584,12 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 需求及投訴個案 Demand and complaint cases
         /// </summary>
-        DemandAndComplaint
+        DemandAndComplaint,
 
+        /// <summary>
+        /// 戶口結構-> 戶口主結構
+        /// </summary>
+        AccountMainStructure
 
     }
 
@@ -1782,7 +1786,8 @@ namespace RollsMary.Share.Global.Constants {
         Achieve,
         PlaceIn,
         Marker,
-        Contact
+        Contact,
+        AccountStructure
     }
 
 

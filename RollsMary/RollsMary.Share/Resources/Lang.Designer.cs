@@ -15118,6 +15118,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構.
+        /// </summary>
+        public static string txtAccountMainStructure {
+            get {
+                return ResourceManager.GetString("txtAccountMainStructure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 帳項名稱.
         /// </summary>
         public static string txtAccountName {
@@ -15168,6 +15177,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAccountStatus1 {
             get {
                 return ResourceManager.GetString("txtAccountStatus1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口結構.
+        /// </summary>
+        public static string txtAccountStructure {
+            get {
+                return ResourceManager.GetString("txtAccountStructure", resourceCulture);
             }
         }
         
@@ -28920,6 +28938,69 @@ namespace RollsMary.Share.Resources {
         public static string txtMDFilter {
             get {
                 return ResourceManager.GetString("txtMDFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 有效.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Active {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 壞賬.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_BlackList {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_BlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 特批.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Boss_Special {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Boss_Special", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 有批額.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Credit {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Credit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 不活躍.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Inactive {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Inactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 不活躍-欠M.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Inactive_NoReturn {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Inactive_NoReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構 - 不活躍-停M.
+        /// </summary>
+        public static string txtMDFilter_Account_Main_Structure_Inactive_StopM {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Account_Main_Structure_Inactive_StopM", resourceCulture);
             }
         }
         

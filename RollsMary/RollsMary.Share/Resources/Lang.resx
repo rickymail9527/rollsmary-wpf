@@ -24132,4 +24132,31 @@
   <data name="txtDateType" xml:space="preserve">
     <value>日期類別</value>
   </data>
+  <data name="txtAccountMainStructure" xml:space="preserve">
+    <value>戶口主結構</value>
+  </data>
+  <data name="txtAccountStructure" xml:space="preserve">
+    <value>戶口結構</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Active" xml:space="preserve">
+    <value>戶口主結構 - 有效</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_BlackList" xml:space="preserve">
+    <value>戶口主結構 - 壞賬</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Boss_Special" xml:space="preserve">
+    <value>戶口主結構 - 特批</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Credit" xml:space="preserve">
+    <value>戶口主結構 - 有批額</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Inactive" xml:space="preserve">
+    <value>戶口主結構 - 不活躍</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Inactive_NoReturn" xml:space="preserve">
+    <value>戶口主結構 - 不活躍-欠M</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Inactive_StopM" xml:space="preserve">
+    <value>戶口主結構 - 不活躍-停M</value>
+  </data>
 </root>

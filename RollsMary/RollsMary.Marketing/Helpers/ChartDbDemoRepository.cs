@@ -1329,6 +1329,86 @@ namespace RollsMary.Marketing.Data {
             });
             #endregion
 
+            #region 戶口結構-->戶口主結構
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "有效",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "有批額",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "特批",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 7,
+                wGroupOtherCnt = 33,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 12
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "壞賬",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "不活躍-欠M",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure",
+                wGroupName = "不活躍-停M",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            #endregion
+
             //需求及投訴個案 
             //DemandAndComplaint
             #region "需求及投訴個案"

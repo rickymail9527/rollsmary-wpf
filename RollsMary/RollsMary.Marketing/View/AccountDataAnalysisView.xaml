@@ -29,6 +29,7 @@
             <uc:UcBusyCtrl x:Key="WinRankBusyCtrl" />
             <uc:UcBusyCtrl x:Key="LossRankBusyCtrl" />
             <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="AccountStructureCtrl" />
 
             <converter:AmountConvertor x:Key="AmountConvertor" />
             <converter:Amount10kConvertor x:Key="Amount10kConvertor" />
@@ -117,6 +118,38 @@
 
                     <!--  Main Chart  -->
                     <StackPanel Visibility="{Binding VisMainChart}">
+                        <!--  戶口結構Title  -->
+                        <StackPanel>
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.txtAccountStructure}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+                        </StackPanel>
+                        <AdornerDecorator>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                b:AdornerBehaviour.Control="{StaticResource AccountStructureCtrl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}"
+                                Orientation="Horizontal">
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                            </StackPanel>
+                        </AdornerDecorator>
                         <!--  業績Title  -->
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">

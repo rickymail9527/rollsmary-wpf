@@ -53,6 +53,7 @@ namespace RollsMary.Marketing.Helpers {
                 case MDChartGroupType.AreaManilaProduct:
                 case MDChartGroupType.AreaOversea:
                 case MDChartGroupType.AreaOverseaProduct:
+                case MDChartGroupType.AccountMainStructure:
                     switch (pPercentBy) {
                         case MDChartGroupPercentBy.GroupAgentCnt:
                             _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
