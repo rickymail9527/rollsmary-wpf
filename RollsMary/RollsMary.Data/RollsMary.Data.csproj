@@ -1863,7 +1863,7 @@
     <Compile Include="RequestModels\Marketing\GetMDWinLossInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentRollingAndWinLossRankRt.cs" />
-   <Compile Include="RequestModels\Marketing\GetTeamMemberList_MarketingRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamTarget_MDMonthlyReportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamRolling_MDMonthlyReportRt.cs" />
@@ -1933,6 +1933,7 @@
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />

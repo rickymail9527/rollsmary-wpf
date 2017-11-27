@@ -265,5 +265,10 @@ namespace RollsMary.Wcf.Services {
         [WebInvoke(Method = "POST", UriTemplate = "/SetCustWinLossDtl_Draft")]
         SetCustWinLossDtl_DraftRp SetCustWinLossDtl_Draft(SetCustWinLossDtl_DraftRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIpadCrashLog")]
+        void SetIpadCrashLog(SetIpadCrashLogRt pRt);
+
     }
 }

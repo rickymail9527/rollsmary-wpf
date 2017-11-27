@@ -935,6 +935,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pCageCodeIn, pLineGrp, pPlaceExcludeLineGrp, pDate, pCurrCode, pStatus, pCustomerName);
 			return ((ISingleResult<GetCustWinLossTranByCompV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetIpadCrashLog")]
+		public int SetIpadCrashLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pException, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pCrashTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pUserName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pVersion)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pException, pCrashTime, pUserName, pVersion);
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTableTranResult

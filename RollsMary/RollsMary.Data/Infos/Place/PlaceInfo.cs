@@ -2539,7 +2539,16 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
-
+        public void SetIpadCrashLog(SetIpadCrashLogRt pRt) {
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.SetIpadCrashLog(pRt.pException, pRt.pCrashTime, pRt.pUserName, pRt.pVersion);
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {

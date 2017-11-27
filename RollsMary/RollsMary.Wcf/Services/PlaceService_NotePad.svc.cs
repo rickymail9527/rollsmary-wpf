@@ -1043,5 +1043,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public void SetIpadCrashLog(SetIpadCrashLogRt pRt) {
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _info.SetIpadCrashLog(pRt);
+            } catch (Exception _ex) {
+            }
+        }
+
     }
 }
