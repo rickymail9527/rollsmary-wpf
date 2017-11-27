@@ -82,15 +82,14 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentTotCustCurTableBal {
             get {
-                string _rtn = "";
+                string _rtn = Environment.NewLine;
 
-                _rtn = wAgentTotCustCurTableBal_CNY == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_CNY), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " CNY") + Environment.NewLine;
-                _rtn = wAgentTotCustCurTableBal_HKD == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_HKD), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
-                _rtn = wAgentTotCustCurTableBal_PHP == 0 ? _rtn : _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_PHP), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
+                _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_CNY), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " CNY") + Environment.NewLine;
+                _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_HKD), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " HKD") + Environment.NewLine;
+                _rtn = _rtn + (Func.FormatAmtWithBillionString(Func.GetValueByBase(wAgentTotCustCurTableBal_PHP), this.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " PHP") + Environment.NewLine;
 
                 return _rtn;
             }
-            set { wAgentTotCustCurTableBal = value; }
         }
     }
 }
