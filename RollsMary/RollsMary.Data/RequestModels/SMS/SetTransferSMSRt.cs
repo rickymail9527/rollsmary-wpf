@@ -164,5 +164,8 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public bool pIsAddCapital { get; set; }
+
+        [DataMember]
+        public bool pIsPreStatusAddCap { get; set; }
     }
 }
