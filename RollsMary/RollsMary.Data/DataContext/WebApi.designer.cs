@@ -3830,6 +3830,20 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pShowSubLevel);
 			return ((ISingleResult<GetRptMDWinLossInfoV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentContactCount")]
+		public ISingleResult<GetAgentContactCountResult> GetAgentContactCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pLang);
+			return ((ISingleResult<GetAgentContactCountResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentContactDtl")]
+		public ISingleResult<GetAgentContactDtlResult> GetAgentContactDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pRecordCnt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRecordCnt, pLang);
+			return ((ISingleResult<GetAgentContactDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -147189,6 +147203,202 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wIOUContractNo != value))
 				{
 					this._wIOUContractNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentContactCountResult
+	{
+		
+		private string _wCode;
+		
+		private string _wTitle;
+		
+		private System.Nullable<int> _wConactCount;
+		
+		public GetAgentContactCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wConactCount", DbType="Int")]
+		public System.Nullable<int> wConactCount
+		{
+			get
+			{
+				return this._wConactCount;
+			}
+			set
+			{
+				if ((this._wConactCount != value))
+				{
+					this._wConactCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentContactDtlResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _wContentDate;
+		
+		private string _wType;
+		
+		private string _wContactTypeName;
+		
+		private string _wContent;
+		
+		private string _wFollowCName;
+		
+		private System.Nullable<long> _wFollowUser;
+		
+		public GetAgentContactDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContentDate", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wContentDate
+		{
+			get
+			{
+				return this._wContentDate;
+			}
+			set
+			{
+				if ((this._wContentDate != value))
+				{
+					this._wContentDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactTypeName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wContactTypeName
+		{
+			get
+			{
+				return this._wContactTypeName;
+			}
+			set
+			{
+				if ((this._wContactTypeName != value))
+				{
+					this._wContactTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wFollowCName
+		{
+			get
+			{
+				return this._wFollowCName;
+			}
+			set
+			{
+				if ((this._wFollowCName != value))
+				{
+					this._wFollowCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowUser", DbType="BigInt")]
+		public System.Nullable<long> wFollowUser
+		{
+			get
+			{
+				return this._wFollowUser;
+			}
+			set
+			{
+				if ((this._wFollowUser != value))
+				{
+					this._wFollowUser = value;
 				}
 			}
 		}
