@@ -641,7 +641,7 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         Run_CloseCommand(true);
-                        CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                        //CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
                     } else {
                         if (IsPageLstEnabled) {
                             SaveBeforeLoadData();
@@ -677,7 +677,7 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     //CreatePage(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, ActionType.PREVIEW);
                     Run_CloseCommand(true);
-                    CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                    // CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
                     CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
@@ -928,6 +928,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             //1.同一戶口,同一跟進級別, 不能有相同的跟員工
             List<GetMDAgentFollowMovementDtlResult> _Lst = (from o in MDAgentFollowMovementDtlAllList
+                                                            where ((o.wTeamRid != null || o.wTeamRid > 0) && (o.wUsrRid == null || o.wUsrRid > 0) && !string.IsNullOrEmpty(o.wAgentCodeIn))
                                                             group o by new { o.wAgentCodeIn, o.wTeamRid, o.wUsrRid } into g
                                                             select new GetMDAgentFollowMovementDtlResult {
                                                                 wAgentCodeIn = g.Key.wAgentCodeIn,
@@ -944,7 +945,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             //2.同一戶口,同一跟進級別, 只有一個主跟進
             _Lst = (from o in MDAgentFollowMovementDtlAllList
-                    where o.wIsMainInCharge == 'Y'
+                    where (o.wTeamRid != null || o.wTeamRid > 0) && o.wIsMainInCharge == 'Y' && !string.IsNullOrEmpty(o.wAgentCodeIn)
                     group o by new { o.wAgentCodeIn, o.wTeamRid, o.wIsMainInCharge } into g
                     select new GetMDAgentFollowMovementDtlResult {
                         wAgentCodeIn = g.Key.wAgentCodeIn,
