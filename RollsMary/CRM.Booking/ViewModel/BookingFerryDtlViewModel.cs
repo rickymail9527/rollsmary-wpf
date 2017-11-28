@@ -1913,7 +1913,7 @@ namespace CRM.Booking.ViewModel {
                     wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt,
-                    wGiftReasonCd = BookingResultData.wGiftReasonCd
+                    wGiftReasonCd = BookingResultData.wGiftReasonCd ?? ""
                 };
                 if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "UQ" || BookingFerryResultData.wBookingStatus == "CL") {
                     actionBooking.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);

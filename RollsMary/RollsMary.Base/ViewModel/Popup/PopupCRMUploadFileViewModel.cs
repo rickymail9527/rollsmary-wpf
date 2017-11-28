@@ -57,6 +57,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
         public override void Preload() {
+            Set_CommandEnable(CommandLst.ExportCommand, false);
             if (ParamIn.bFunctionCd == ViewModelCode.AGENTDTL && ParamIn.bActionType == ActionType.INSERT) {
                 UcAgentVM.wAgentCodeIn = (((CRMUploadFileModel)ParamIn).wRefRID);
                 wFilePath = "";

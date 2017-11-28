@@ -1893,7 +1893,7 @@ namespace CRM.Inventory.ViewModel {
                             IsVisCancelDebitStatus = Visibility.Collapsed;
                             IsVisAgent_Recipient = SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
 
-                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3";
+                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3,4";
 
                         } else if (SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") {
                             IsVisNormal = Visibility.Collapsed;
@@ -1911,7 +1911,7 @@ namespace CRM.Inventory.ViewModel {
                                 IsVisCancelStatus = Visibility.Visible;
                                 IsVisCancelDebitStatus = Visibility.Visible;
                             }
-                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3";
+                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3,4";
                         }
                     }
                     //LoadUsers();
