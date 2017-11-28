@@ -648,6 +648,8 @@ namespace RollsMary.Marketing.ViewModel {
                         if (IsPageLstEnabled) {
                             SaveBeforeLoadData();
                             SaveMDAgentFollowMovementDtl();
+                        } else {
+                            Run_CloseCommand(true);
                         }
 
                     }
