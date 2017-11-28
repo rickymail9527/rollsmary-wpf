@@ -580,7 +580,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    CreatePage(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { }, ActionType.PREVIEW);
+                    CreatePage(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, ActionType.PREVIEW);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
@@ -729,13 +729,25 @@ namespace RollsMary.Marketing.ViewModel {
                             GetMDAgentFollowMovementDtlResult _currData = MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault();
                             if (_currData != null) {
                                 if (_currData.wTeamRid != _currData.wNewTeamRid_org || _currData.wUsrRid != _currData.wNewUsrRid_org || _currData.wIsMainInCharge != _currData.wNewIsMainInCharge_org) {
-                                    MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().wAction = 'U';
+
+                                    if (MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex && (r.wNewTeamRid_org == null || r.wNewTeamRid_org <= 0) && (r.wNewUsrRid_org == null || r.wNewUsrRid_org <= 0) && (r.wNewIsMainInCharge_org == null || r.wNewIsMainInCharge_org == '\0')).Count() > 0) {
+                                        MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().wAction = 'I';
+                                    } else if (MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex && (r.wNewTeamRid_org > 0 || r.wNewUsrRid_org > 0 || r.wNewIsMainInCharge_org != '\0')).Count() > 0) {
+                                        MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().wAction = 'U';
+                                    }
+
                                     MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().wUpdBy = LoginInfo.wUserRid;
                                 }
                             }
+
                         }
                         if (e.PropertyName == "wTeamRid") {
-                            MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().TeamMemberLst = LoadTeamMemberList(_model.wTeamRid ?? 0);
+                            if (_model.wIndex > 0) {
+                                MDAgentFollowMovementDtPageList.Where(r => r.wIndex == _model.wIndex).FirstOrDefault().TeamMemberLst = LoadTeamMemberList(_model.wTeamRid ?? 0);
+                            } else {
+                                MDAgentFollowMovementDtPageList.Where(r => r.wIndex_z == _model.wIndex_z).FirstOrDefault().TeamMemberLst = LoadTeamMemberList(_model.wTeamRid ?? 0);
+                            }
+
                         }
                     }
                     break;

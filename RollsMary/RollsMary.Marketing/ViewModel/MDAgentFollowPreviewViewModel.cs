@@ -7,6 +7,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Marketing.ViewModel {
     public class MDAgentFollowPreviewViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -42,6 +43,16 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private GetMDAgentFollowMovement_ByRowIDResult _MDAgentFollowMovementData;
+        public GetMDAgentFollowMovement_ByRowIDResult MDAgentFollowMovementData {
+            get {
+                return _MDAgentFollowMovementData;
+            }
+            set {
+                Set(() => MDAgentFollowMovementData, ref _MDAgentFollowMovementData, value);
+            }
+        }
+
         private String _wUpdateByCName;
         public String wUpdateByCName {
             get { return _wUpdateByCName; }
@@ -68,6 +79,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (ParamIn != null) {
                 AgentFollowMovementRid = ParamIn.bRowID;
             }
+            LoadMDAgentFollowMovementData();
             LoadData();
 
             base.Preload();
@@ -83,8 +95,6 @@ namespace RollsMary.Marketing.ViewModel {
         #endregion "public function"
 
         #region "private function"
-
-
 
         private async void Call_ActiveReport(string pParam, string pFunctionCd = null, string pReportName = "", int filterRowNumber = 0) {
             GetActiveRptRp _grp = new GetActiveRptRp();
@@ -147,6 +157,26 @@ namespace RollsMary.Marketing.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private async void LoadMDAgentFollowMovementData() {
+            try {
+                GetMDAgentFollowMovement_ByRowIDRt _rt = new GetMDAgentFollowMovement_ByRowIDRt() { pAgentFollowMovementRid = AgentFollowMovementRid, pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp };
+                GetMDAgentFollowMovement_ByRowIDRp _rp = await _repository.GetMDAgentFollowMovement_ByRowIDAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        MDAgentFollowMovementData = _rp.wLst.FirstOrDefault();
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
+
         }
 
         #endregion "private function"
