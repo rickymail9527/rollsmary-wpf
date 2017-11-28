@@ -4,7 +4,6 @@ dbo.eAgentFollowMovement
 dbo.eAgentFollowMovementDtl
 spa.SetProcessMDAgentFollowMovement
 spa.SetProcessMDAgentFollowMovementDtl
-spq.GetCustBlackList
 spq.GetMDAgentFollowMovement
 spq.GetMDAgentFollowMovement_ByRowID
 spq.GetMDAgentFollowMovementDtl
