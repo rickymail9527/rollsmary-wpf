@@ -462,6 +462,22 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetTeamListByUsrIdResult> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt, ref string pMsg) {
+            List<GetTeamListByUsrIdResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pTeamName, pRt.pDeptRID, pRt.pDeptCode, pRt.pLineGrp, pRt.pStatus, pRt.pYearMth, pRt.pUsrId).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamListByUsrId", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

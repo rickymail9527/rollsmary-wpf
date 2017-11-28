@@ -18,6 +18,7 @@ using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -260,8 +261,6 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
-                    LoadTeamList();
-
                     //UserId(臨時僅用于特別用戶Demo)
                     if (LoginInfo.wUserRid == 1000001124 || LoginInfo.wUserRid == 10000000019732) {
                         _spvm.SearchPanelModel.Add(new SearchPanelModel() {
@@ -283,6 +282,9 @@ namespace RollsMary.Marketing.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
 
                     });
+
+                    Task.Run(async () => { await LoadTeamList(); }).Wait();
+
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.CheckBox1,
                         pVisibility = false,
@@ -290,6 +292,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pCheckBox_Text = "用Demo數據(臨時，僅用于Demo)",
                         pParentPanel = ParentPanel.NormalPanel,
                     });
+
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pSeq = 4,
@@ -302,10 +305,26 @@ namespace RollsMary.Marketing.ViewModel {
                     });
 
                     _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+
+                    _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+
                     // _spvm.UcDateVM.wIsEnabled = false;
                     // InitControl();
                 }
                 return _spvm;
+            }
+        }
+
+        private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "SelectedItem" && _spvm.UcList1VM.SelectedValue == "") {
+                _spvm.UcList1VM.SelectedValue = "0";
+            }
+        }
+
+        private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wYear" || e.PropertyName == "wMonth") {
+                Task.Run(async () => { await LoadTeamList(); }).Wait();
             }
         }
 
@@ -1549,23 +1568,26 @@ namespace RollsMary.Marketing.ViewModel {
             ScrollToPosition = -1;
         }
 
-        private void LoadTeamList() {
+        private async Task LoadTeamList() {
             try {
                 List<Option> _lst = new List<Option>();
-                Base.Service.IBaseRepository _baseRepository = new Base.Service.BaseRepository();
-                Base.BaseService.GetTeamList_BaseRt _rt = new Base.BaseService.GetTeamList_BaseRt() {
+
+                GetTeamListByUsrIdRt _rt = new GetTeamListByUsrIdRt() {
                     pTeamName = string.Empty,
                     pDeptRID = 0,
                     pDeptCode = string.Empty,
                     pLineGrp = LoginInfo.wLineGrp,
-                    pStatus = "A"
+                    pStatus = "A",
+                    pYearMth = _spvm.UcDateVM.wYearMth,
+                    pUsrId = LoginInfo.wUserRid.ToString()
                 };
 
-                Base.BaseService.GetTeamList_BaseRp _rp = _baseRepository.GetTeamList_Base(_rt);
+                GetTeamListByUsrIdRp _rp = await __repository.GetTeamListByUsrId(_rt);
+
                 _lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0" });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        foreach (Base.BaseService.GetTeamList_BaseResult _result in _rp.wLst) {
+                        foreach (GetTeamListByUsrIdResult _result in _rp.wLst) {
                             _lst.Add(new Option() { Title = _result.wName, Key = _result.RowID.ToString() });
                         }
                     }
@@ -1573,6 +1595,10 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
                 TeamList = _lst;
+
+                if (_spvm.UcList1VM != null) {
+                    _spvm.UcList1VM.ItemList = TeamList;
+                }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
