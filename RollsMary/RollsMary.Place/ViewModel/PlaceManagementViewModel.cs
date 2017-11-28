@@ -948,16 +948,16 @@ namespace RollsMary.Place.ViewModel {
                         item.wBackColor = "#Transparent";
 
                     if (item.GetRollTranInForPlaceByCageV2Data.wSetType == "KEY")
-                        item.wBackColor = "#FDF9DE";
+                        item.wBackColor = "#FFFAB9";
 
                     if (!item.GetRollTranInForPlaceByCageV2Data.wIsCustomerExist)
-                        item.wBackColor = "#FFF8F8";
+                        item.wBackColor = "#FFEBEB";
 
                     if (item.GetCustWinLossTranByCompV2Lst.Where(x => x.wIpadStatus == 'C').Any())
-                        item.wBackColor = "#ECFAF6";
+                        item.wBackColor = "#DAF8EF";
 
                     if (item.GetCustWinLossTranByCompV2Lst.Where(x => x.wIsRollTranKey == true).Any())
-                        item.wBackColor = "#FDF9DE";
+                        item.wBackColor = "#FFFAB9";
 
 
 
@@ -1067,8 +1067,8 @@ namespace RollsMary.Place.ViewModel {
 
 
                 _datalst.Add(new CustomerDataItem {
-                    //IsShowSubCustomer = false,
-                    IsShowSubCustomer = true,
+                    IsShowSubCustomer = false,
+                    //IsShowSubCustomer = true,
                     RowID = item.RowID,
                     wCheckInInfo = GetCheckInInfo(item),
                     wWinLossColor = GetWinLossColor(item.wCustWinLoss),
@@ -1865,7 +1865,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private bool _IsShowTabCustomer = true;
+        private bool _IsShowTabCustomer = false;
         public bool IsShowTabCustomer {
             get { return _IsShowTabCustomer; }
             set {
