@@ -3789,6 +3789,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<DataSet_CreditPreset> _DataSet_CreditPreset = new List<DataSet_CreditPreset>();
             List<DataSet_MDLabel> _DataSet_MDLabel = new List<DataSet_MDLabel>();
             List<DataSet_RelationAccount> _DataSet_RelationAccount = new List<DataSet_RelationAccount>();
+            List<DataSet_ContactCount> _DataSet_ContactCount = new List<DataSet_ContactCount>();
+            List<DataSet_ContactDtl> _DataSet_ContactDtl = new List<DataSet_ContactDtl>();
 
             string _agentCode = "";
             bool _isValid = true;
@@ -3972,6 +3974,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     }
 
+                    List<GetAgentContactCountResult> _agentContactCountLst = _webApiInfo.GetAgentContactCount(_rt.agent_codein, "zh-tw");
+                    if (_agentContactCountLst != null) {
+                        int _rowNum = 1;
+                        int _totalContactCount = _agentContactCountLst.Sum(c => (int)c.wConactCount);
+
+                        foreach (GetAgentContactCountResult _m in _agentContactCountLst) {
+                            _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                                wTitle = _m.wTitle,
+                                wConactCount = string.Format("{0}({1:P0})", _m.wConactCount, _totalContactCount == 0 ? 0 : ((decimal)_m.wConactCount / _totalContactCount))
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
+                    List<GetAgentContactDtlResult> _agentContactDtlLst = _webApiInfo.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw");
+                    if (_agentContactDtlLst != null) {
+                        int _rowNum = 1;
+
+                        foreach (GetAgentContactDtlResult _m in _agentContactDtlLst) {
+                            _DataSet_ContactDtl.Add(new DataSet_ContactDtl() {
+                                wContentDate = _m.wContentDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY),
+                                wType = _m.wType,
+                                wContactTypeName = _m.wContactTypeName,
+                                wFollowCName = _m.wFollowCName,
+                                wContent = _m.wContent
+                            });
+
+                            _rowNum++;
+
+                        }
+
+                    }
+
 
 
                     _rtn.DataSet_InfoV2 = _DataSet_InfoV2;
@@ -3980,6 +4018,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn.DataSet_CreditPreset = _DataSet_CreditPreset;
                     _rtn.DataSet_MDLabel = _DataSet_MDLabel;
                     _rtn.DataSet_RelatedAccount = _DataSet_RelationAccount;
+                    _rtn.DataSet_ContactCount = _DataSet_ContactCount;
+                    _rtn.DataSet_ContactDtl = _DataSet_ContactDtl;
+
 
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
