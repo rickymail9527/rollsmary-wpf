@@ -118,7 +118,17 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => wGoalPercent_TargetLeft, ref _wGoalPercent_TargetLeft, value); }
         }
 
+        private string __role;
+        public string Role {
+            get { return __role; }
+            set { Set(() => Role, ref __role, value); }
+        }
 
+        private long __teamRID;
+        public long TeamRID {
+            get { return __teamRID; }
+            set { Set(() => TeamRID, ref __teamRID, value); }
+        }
 
 
         private ICommand _selectTotalAgentCntCommand;
@@ -178,7 +188,9 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                     pUsrRid = UsrID,
                     pYearMth = pYearMth,
                     pLineGrp = LoginInfo.wLineGrp,
-                    pTabType = MDChartTabType.Top.ToString()
+                    pTabType = MDChartTabType.Top.ToString(),
+                    pRole = Role,
+                    pTeamRID = TeamRID
                 });
                 if (_u.msg == "OK") {
                     List<GetMD_AgentDataAnalysisResult> _dataList = _u.wLst.ToList();

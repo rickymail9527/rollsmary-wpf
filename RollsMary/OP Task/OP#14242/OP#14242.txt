@@ -1,0 +1,9 @@
+spq.GetTeamListByUsrId
+spq.GetMD_AgentDataAnalysis
+spq.GetMD_AgentRollingAndWinLossRank
+spq.GetMDAgentList_MDD
+spq.GetMDAgentNewAssignList_MDD
+spq.GetMDAgentTransferList_MDD
+spq.GetMDAgentTripList_Month_MDD
+spq.GetMDAgentTripDtlList_Month_MDD
+spq.GetMDAgentTripList_MonthSchedule_MDD
