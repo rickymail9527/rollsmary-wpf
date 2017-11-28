@@ -1,0 +1,232 @@
+﻿-- Stored Procedure
+
+CREATE PROCEDURE [spq].[GetCheckActionAuthority] 
+	/*
+		版面: 二次授權Checking (for Client & API)
+
+		exec [spq].[GetCheckActionAuthority] 'MTHINTERWORKLST', 'xxxx', null, null, 'UPDATE', null, 1, '', 10, 'Y'
+	*/
+	@pFunctionCd VARCHAR(40),
+	@pActionCode VARCHAR(64), -- ActionCode
+	@pCardActionCode VARCHAR(64), -- ActionCode
+	@pUserDefActionCode VARCHAR(64), -- User def ActionCode
+	@pActionType VARCHAR(15), -- Action
+	@pUpd DATETIME2, -- for check upd date relogin
+	@pShift CHAR(1),
+	@pLineGrp NVARCHAR(10), -- 二次授權時檢查LINEGRP
+	@pCompNo INT, -- 二次授權時檢查COMPNO
+	@pCageCodeIn VARCHAR(14), -- 二次授權時檢查cage
+	@pAuth CHAR(1) -- N 經手人 Y 二次授權
+AS
+BEGIN
+
+/*
+Special pFunctionCd != 'PROFILE' Expiry Day - 14
+
+*/
+
+
+	SET NOCOUNT ON;
+
+	---- For dbml
+	DECLARE @ResultSet AS TABLE (
+		wResult INT,
+		wUpdateUserRid BIGINT,
+		wUpdateUserId VARCHAR(15),
+		wUpdateUserDomain VARCHAR(50),
+		wCheckField VARCHAR(20),
+		wOperator CHAR(1),
+		wValue NVARCHAR(20),
+		wEventType VARCHAR(10)
+		);
+
+	--Select * from @ResultSet
+
+
+	--Special Handle STOREOUTLIMIT
+	IF @pFunctionCd = 'STOREOUTLIMIT'
+	BEGIN
+		SET @pAuth = 'N'
+	END 
+
+
+	SELECT @pFunctionCd AS wFunctionCd,
+		CASE WHEN ISNULL(@pActionCode,'NOPASSWORD') = '' THEN 'NOPASSWORD' ELSE ISNULL(@pActionCode,'NOPASSWORD') END AS wActionCode,
+		CASE WHEN ISNULL(@pCardActionCode,'NOPASSWORD') = '' THEN 'NOPASSWORD' ELSE ISNULL(@pCardActionCode,'NOPASSWORD') END AS wCardActionCode,
+		@pUserDefActionCode AS wUserDefActionCode,
+		@pActionType AS wActionType,
+		@pUpd AS wUpd,
+		@pShift AS wShift,
+		@pLineGrp AS wLineGrp,
+		@pCompNo AS wCompNo,
+		@pCageCodeIn AS wCageCodeIn,
+		@pAuth AS wAuth
+	INTO #InputData
+
+
+
+	/*
+Result
+0 = Pass
+1 = Empty usr
+2 = UNAUTHORIZED
+3 = Expired
+4 = Expired ActionCode
+5 = Empty Right
+6 = relogin ??
+7 = wrong pw
+*/
+	DECLARE @sResult INT = 0,
+		@sUpdateUserRid VARCHAR(15) = '',
+		@sUpdateUserId VARCHAR(15) = '',
+		@sUpdateUserDomain VARCHAR(50) = ''
+
+	-- Check usr exist-----------------------------------------------------
+	SELECT @sResult = CASE WHEN Count(*) = 0 THEN 1 ELSE 0 END
+	FROM mUsr usr
+	INNER JOIN #InputData AS indata
+		ON (usr.wActionCode = indata.wActionCode
+				OR usr.wStaffCardActionCode = indata.wCardActionCode)
+			AND usr.wLineGrp = indata.wLineGrp
+
+	-- Check Password-----------------------------------------------------
+	IF @sResult = 0
+		AND (
+			SELECT isnull(wUserDefActionCode, '')
+			FROM #InputData
+			) != ''
+	BEGIN
+		SELECT @sResult = CASE WHEN Count(*) = 0 THEN 7 ELSE 0 END
+		FROM mUsr usr
+		INNER JOIN #InputData AS indata
+			ON usr.wActionCode = indata.wActionCode
+				AND usr.wUserDefActionCode = indata.wUserDefActionCode
+				AND usr.wLineGrp = indata.wLineGrp
+	END
+
+	-- Check Right-----------------------------------------------------
+	IF @sResult = 0
+	BEGIN
+		SELECT mrf.wRoleRid,
+			usr.wRoleCd,
+			usr.RowID AS wUpdateUserRid,
+			usr.wUsrId AS wUpdateUserId,
+			usr.wDomain AS wUpdateUserDomain,
+			mrf.wFunctionCd,
+			mrf.wActionType,
+			CASE WHEN mf.wStatus = 'A'
+					AND mrf.wStatus = 'A' THEN 'A' ELSE 'T' END AS wStatus,
+			usr.wStatus AS wUsrStatus,
+			CASE WHEN isnull(usr.wACExpiryDate, dateadd(year, 1, getutcdate())) <= 
+			CASE WHEN @pFunctionCd = 'PROFILE' THEN DATEADD(HOUR, 8, GETUTCDATE()) ELSE DATEADD(DAY, 14, GETUTCDATE()) END
+			THEN 'Y' ELSE 'N' END AS wACExpiry,
+			indata.wCompNo,
+			indata.wCageCodeIn,
+			indata.wLineGrp,
+			indata.wUpd,
+			es.wShift,
+			wShiftDate = es.wDate
+		INTO #ResultData
+		FROM mUsr usr
+		INNER JOIN #InputData AS indata
+			ON (usr.wActionCode = indata.wActionCode
+					OR usr.wStaffCardActionCode = indata.wCardActionCode)
+				AND usr.wLineGrp = indata.wLineGrp
+		INNER JOIN mRole AS mr
+			ON usr.wRoleCd = mr.wRoleCd
+		INNER JOIN mRoleFunction AS mrf
+			ON mr.RowID = mrf.wRoleRid
+				AND mrf.wActionType = indata.wActionType
+				AND mrf.wFunctionCd = indata.wFunctionCd
+		INNER JOIN mFunction AS mf
+			ON mrf.wFunctionCd = mf.wFunctionCd
+				AND mrf.wActionType = mf.wActionType
+		INNER JOIN eCompShift es
+			ON indata.wCompNo = es.wCompNo
+				AND indata.wCageCodeIn = es.wCageCodeIn
+				AND wComplete = 0
+
+		SELECT @sUpdateUserRid = wUpdateUserRid, @sUpdateUserId = wUpdateUserId, @sUpdateUserDomain = wUpdateUserDomain
+		FROM #ResultData
+
+		--SELECT * FROM #InputData
+		--SELECT * FROM #ResultData
+
+		SELECT @sResult = CASE WHEN Count(*) = 0 THEN 5 ELSE 0 END
+		FROM #ResultData
+
+		IF @sResult = 0
+		BEGIN
+			-- Check right-----------------------------------------------------
+			SELECT @sResult = CASE WHEN wUsrStatus != 'ACTIVE' THEN 3 WHEN wACExpiry = 'Y' THEN 4 WHEN wStatus = 'T' 
+						THEN 2 WHEN wStatus = 'A' THEN 0 END
+			FROM #ResultData
+				--SELECT @sResult AS wResult,* FROM #ResultData
+		END
+	END
+
+	-- Check Auth Right-----------------------------------------------------
+	IF @sResult = 0
+		AND (
+			SELECT wAuth
+			FROM #InputData
+			) = 'Y'
+	BEGIN
+
+		SELECT @sResult = CASE WHEN Count(*) = 0 THEN 2 ELSE 0 END
+		FROM eShiftAuth sa
+		INNER JOIN #ResultData AS rd
+			ON sa.wAuthCompNo = rd.wCompNo
+				AND sa.wAuthCageCodeIn = rd.wCageCodeIn
+				AND (
+					sa.wShift = rd.wShift
+					OR sa.wShift = 4
+					)
+				AND sa.wLineGrp = rd.wLineGrp
+				AND sa.wUserRID = rd.wUpdateUserRid
+				AND sa.wDate = convert(DATE, rd.wShiftDate)
+	END
+
+	--SELECT @sResult as wResult, @sUpdateUserRid as wUpdateUserRid 
+	INSERT INTO @ResultSet (
+		wResult,
+		wUpdateUserRid, 
+		wUpdateUserId, 
+		wUpdateUserDomain
+		)
+	VALUES (
+		@sResult,
+		isnull(@sUpdateUserRid, ''),
+		isnull(@sUpdateUserId, ''),
+		isnull(@sUpdateUserDomain, '')
+		)
+
+	--IF (@sResult = 0)
+	--BEGIN
+		INSERT INTO @ResultSet
+		SELECT NULL AS wResult,
+			NULL AS wUpdateUserRid,
+			NULL AS wUpdateUserId,
+			NULL AS wUpdateUserDomain,
+			wCheckField,
+			wOperator,
+			wValue,
+			wEventType
+		FROM mFunctionEvent
+		WHERE wFunctionCd = @pFunctionCd
+			AND wActionType = @pActionType
+			AND wStatus = 'A'
+	--END
+
+	SELECT *
+	FROM @ResultSet
+
+	IF OBJECT_ID('tempdb..#tempinputdata') IS NOT NULL
+		DROP TABLE #tempinputdata
+
+	IF OBJECT_ID('tempdb..#ResultData') IS NOT NULL
+		DROP TABLE #ResultData
+
+	IF OBJECT_ID('tempdb..#InputData') IS NOT NULL
+		DROP TABLE #InputData
+END
