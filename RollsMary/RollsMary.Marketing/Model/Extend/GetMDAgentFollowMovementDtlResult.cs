@@ -17,5 +17,8 @@ namespace RollsMary.Marketing.MarketingService {
             }
         }
 
+        public int _groupRidCnt { get; set; }
+        public int _usrRidCnt { get; set; }
+
     }
 }

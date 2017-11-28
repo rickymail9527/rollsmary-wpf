@@ -328,6 +328,7 @@ namespace RollsMary.Marketing.ViewModel {
                 } else {
                     MDAgentFollowMovementData = new GetMDAgentFollowMovement_ByRowIDResult() {
                         RowID = 0,
+                        wStatus = 'A',
                         wCreateBy = LoginInfo.wUserRid ?? 0,
                         wCreateDate = DateTime.Now
 
@@ -337,6 +338,7 @@ namespace RollsMary.Marketing.ViewModel {
                     VisMDAgentFollowMovementDtPageList = Visibility.Collapsed;
                     VisApproveStatus = Visibility.Collapsed;
                     VistxtComplete = Visibility.Collapsed;
+                    IsStatusEnabled = true;
                 }
             }
 
@@ -360,6 +362,10 @@ namespace RollsMary.Marketing.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
+            if (!CheckSameData()) {
+                return false;
+            }
+
             //if (!IsEditEnabled) {
             //    ShowMessage(DialogType.Error, Lang.global_msgInfoCannotSaveWithStatusOfStopOrComplete);
             //    return false;
@@ -912,10 +918,43 @@ namespace RollsMary.Marketing.ViewModel {
         #endregion "private function"
 
 
-        //private bool CheckSameData() {
+        private bool CheckSameData() {
+            bool b = true;
+            //1.同一戶口,同一跟進級別, 不能有相同的跟員工
+            List<GetMDAgentFollowMovementDtlResult> _Lst = (from o in MDAgentFollowMovementDtlAllList
+                                                            group o by new { o.wAgentCodeIn, o.wTeamRid, o.wUsrRid } into g
+                                                            select new GetMDAgentFollowMovementDtlResult {
+                                                                wAgentCodeIn = g.Key.wAgentCodeIn,
+                                                                wTeamRid = g.Key.wTeamRid,
+                                                                wUsrRid = g.Key.wUsrRid
+                                                            }).ToList();
 
+            foreach (GetMDAgentFollowMovementDtlResult item in _Lst) {
+                if (MDAgentFollowMovementDtlAllList.Where(r => r.wAgentCodeIn == item.wAgentCodeIn && r.wTeamRid == item.wTeamRid && r.wUsrRid == item.wUsrRid).Count() > 1) {
+                    ShowMessage(DialogType.Information, Lang.global_msgInfoSameStaffWithAgentAndTeam);
+                    return false;
+                }
+            }
 
-        //}
+            //2.同一戶口,同一跟進級別, 只有一個主跟進
+            _Lst = (from o in MDAgentFollowMovementDtlAllList
+                    where o.wIsMainInCharge == 'Y'
+                    group o by new { o.wAgentCodeIn, o.wTeamRid, o.wIsMainInCharge } into g
+                    select new GetMDAgentFollowMovementDtlResult {
+                        wAgentCodeIn = g.Key.wAgentCodeIn,
+                        wTeamRid = g.Key.wTeamRid,
+                        wIsMainInCharge = g.Key.wIsMainInCharge
+                    }).ToList();
+
+            foreach (GetMDAgentFollowMovementDtlResult item in _Lst) {
+                if (MDAgentFollowMovementDtlAllList.Where(r => r.wAgentCodeIn == item.wAgentCodeIn && r.wTeamRid == item.wTeamRid && r.wIsMainInCharge == item.wIsMainInCharge).Count() > 1) {
+                    ShowMessage(DialogType.Information, Lang.global_msgInfoSameStaffWithAgentAndTeam);
+                    return false;
+                }
+            }
+            return b;
+
+        }
 
 
     }
