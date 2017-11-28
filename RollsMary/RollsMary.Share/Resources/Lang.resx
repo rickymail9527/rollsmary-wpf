@@ -24114,81 +24114,81 @@
   <data name="txtLeaveTimeWarning" xml:space="preserve">
     <value>離場只可選現在的時間或之前</value>
   </data>
-   <data name="txtMainOrSecondaryStaff" xml:space="preserve">
-     <value>主/副跟進</value>
-   </data>
-   <data name="txtMDDelete" xml:space="preserve">
-     <value>刪</value>
-   </data>
-   <data name="txtMDEdit" xml:space="preserve">
-     <value>改</value>
-   </data>
-   <data name="txtMDEdited" xml:space="preserve">
-     <value>有修改</value>
-   </data>
-   <data name="txtMDNoFollow" xml:space="preserve">
-     <value>未有跟進</value>
-   </data>
-   <data name="txtMDNotEdit" xml:space="preserve">
-     <value>無修改</value>
-   </data>
-   <data name="txtMDRecord" xml:space="preserve">
-     <value>記錄</value>
-   </data>
-   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
-     <value>新代理跟進編輯</value>
-   </data>
-   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
-     <value>新代理跟進管理</value>
-   </data>
-   <data name="global_txtFollowGroup_New" xml:space="preserve">
-     <value>跟進組別(新)</value>
-   </data>
-   <data name="global_txtFollowGroup_Original" xml:space="preserve">
-     <value>跟進組別(現)</value>
-   </data>
-   <data name="txtMainOrSecondaryStaff_New" xml:space="preserve">
-     <value>主/副跟進(新)</value>
-   </data>
-   <data name="txtMainOrSecondaryStaff_Original" xml:space="preserve">
-     <value>主/副跟進(現)</value>
-   </data>
-   <data name="txtStaffFollowLst_New" xml:space="preserve">
-     <value>跟進員工(新)</value>
-   </data>
-   <data name="txtStaffFollowLst_Original" xml:space="preserve">
-     <value>跟進員工(現)</value>
-   </data>
-   <data name="typeMDAGENTFOLLOWPREVIEW_Core" xml:space="preserve">
-     <value>新代理跟進預覽</value>
-   </data>
-   <data name="txtMain" xml:space="preserve">
-     <value>主</value>
-   </data>
-   <data name="txtSecondary" xml:space="preserve">
-     <value>副</value>
-   </data>
-   <data name="txttxtApproveStatus" xml:space="preserve">
-     <value>批准</value>
-   </data>
-   <data name="txtApproved" xml:space="preserve">
-     <value>批准</value>
-   </data>
-   <data name="txtWaitForApprove" xml:space="preserve">
-     <value>等待確認</value>
-   </data>
-   <data name="txtCreateCName" xml:space="preserve">
-     <value>建立經手人</value>
-   </data>
-   <data name="txtExportPDFByCName" xml:space="preserve">
-     <value>最後匯出PDF經手人</value>
-   </data>
-   <data name="txtExportPDFDate" xml:space="preserve">
-     <value>最後匯出PDF日期</value>
-   </data>
-   <data name="txtExportPDFVersion" xml:space="preserve">
-     <value>最後匯出PDF版本</value>
-   </data>
+  <data name="txtMainOrSecondaryStaff" xml:space="preserve">
+    <value>主/副跟進</value>
+  </data>
+  <data name="txtMDDelete" xml:space="preserve">
+    <value>刪</value>
+  </data>
+  <data name="txtMDEdit" xml:space="preserve">
+    <value>改</value>
+  </data>
+  <data name="txtMDEdited" xml:space="preserve">
+    <value>有修改</value>
+  </data>
+  <data name="txtMDNoFollow" xml:space="preserve">
+    <value>未有跟進</value>
+  </data>
+  <data name="txtMDNotEdit" xml:space="preserve">
+    <value>無修改</value>
+  </data>
+  <data name="txtMDRecord" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>新代理跟進編輯</value>
+  </data>
+  <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>新代理跟進管理</value>
+  </data>
+  <data name="global_txtFollowGroup_New" xml:space="preserve">
+    <value>跟進組別(新)</value>
+  </data>
+  <data name="global_txtFollowGroup_Original" xml:space="preserve">
+    <value>跟進組別(現)</value>
+  </data>
+  <data name="txtMainOrSecondaryStaff_New" xml:space="preserve">
+    <value>主/副跟進(新)</value>
+  </data>
+  <data name="txtMainOrSecondaryStaff_Original" xml:space="preserve">
+    <value>主/副跟進(現)</value>
+  </data>
+  <data name="txtStaffFollowLst_New" xml:space="preserve">
+    <value>跟進員工(新)</value>
+  </data>
+  <data name="txtStaffFollowLst_Original" xml:space="preserve">
+    <value>跟進員工(現)</value>
+  </data>
+  <data name="typeMDAGENTFOLLOWPREVIEW_Core" xml:space="preserve">
+    <value>新代理跟進預覽</value>
+  </data>
+  <data name="txtMain" xml:space="preserve">
+    <value>主</value>
+  </data>
+  <data name="txtSecondary" xml:space="preserve">
+    <value>副</value>
+  </data>
+  <data name="txttxtApproveStatus" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="txtApproved" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="txtWaitForApprove" xml:space="preserve">
+    <value>等待確認</value>
+  </data>
+  <data name="txtCreateCName" xml:space="preserve">
+    <value>建立經手人</value>
+  </data>
+  <data name="txtExportPDFByCName" xml:space="preserve">
+    <value>最後匯出PDF經手人</value>
+  </data>
+  <data name="txtExportPDFDate" xml:space="preserve">
+    <value>最後匯出PDF日期</value>
+  </data>
+  <data name="txtExportPDFVersion" xml:space="preserve">
+    <value>最後匯出PDF版本</value>
+  </data>
   <data name="SMS_SHAREROLLING_MACAU" xml:space="preserve">
     <value>轉碼日結(澳門股東)</value>
   </data>
@@ -24239,5 +24239,26 @@
   </data>
   <data name="typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport" xml:space="preserve">
     <value>直升機、機票對數表</value>
+  </data>
+  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
+    <value>[市場部系統]新代理跟進</value>
+  </data>
+  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
+    <value>Ipad輸贏數(萬)</value>
+  </data>
+  <data name="txtxFailedTofind" xml:space="preserve">
+    <value>查詢不到</value>
+  </data>
+  <data name="txtCustNotInBlackList" xml:space="preserve">
+    <value>客人不是黑名單</value>
+  </data>
+  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
+    <value>停用或完成的狀態下不能保存</value>
+  </data>
+  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
+  </data>
+  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
   </data>
 </root>

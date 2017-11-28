@@ -6580,6 +6580,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long pAgentFollowTranRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsOnlyAgentFollowMovementDtlField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6592,6 +6595,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pAgentFollowTranRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsOnlyAgentFollowMovementDtl {
+            get {
+                return this.pIsOnlyAgentFollowMovementDtlField;
+            }
+            set {
+                this.pIsOnlyAgentFollowMovementDtlField = value;
             }
         }
         

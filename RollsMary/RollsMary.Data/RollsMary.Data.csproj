@@ -471,6 +471,7 @@
     <Compile Include="Extend\Report\GetRptAccountingSummaryMonthAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryResult.cs" />
     <Compile Include="Extend\Report\GetRptCustWinLossResult.cs" />
+    <Compile Include="Extend\Report\GetRptMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseResult.cs" />
     <Compile Include="Extend\Report\GetMthEndRpt_V2Result.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseSumResult.cs" />

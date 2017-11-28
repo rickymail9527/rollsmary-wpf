@@ -158,7 +158,7 @@
     <Compile Include="ViewModel\MDAgentFollowMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\MDWinLossViewModel.cs" />
     <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
-    <Compile Include="ViewModel\PupUp\MDAgentFollowPreviewViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowPreviewViewModel.cs" />
     <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
     <Compile Include="ViewModel\TripDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowMovementViewModel.cs" />
@@ -179,7 +179,7 @@
     <Compile Include="View\MonthlyReportView.xaml.cs">
       <DependentUpon>MonthlyReportView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\PopUp\MDAgentFollowPreviewView.xaml.cs">
+    <Compile Include="View\MDAgentFollowPreviewView.xaml.cs">
       <DependentUpon>MDAgentFollowPreviewView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TripDtlRelateView.xaml.cs">
@@ -355,7 +355,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\PopUp\MDAgentFollowPreviewView.xaml">
+    <Page Include="View\MDAgentFollowPreviewView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -394,7 +394,10 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="ViewModel\PupUp\" />
+    <Folder Include="View\PopUp\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
