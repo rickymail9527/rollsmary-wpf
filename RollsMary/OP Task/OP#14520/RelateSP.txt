@@ -1,1 +1,12 @@
-spa.
+arch.vwAgentFollowMovement
+arch.vwAgentFollowMovementDtl
+dbo.eAgentFollowMovement
+dbo.eAgentFollowMovementDtl
+spa.SetProcessMDAgentFollowMovement
+spa.SetProcessMDAgentFollowMovementDtl
+spq.GetMDAgentFollowMovement
+spq.GetMDAgentFollowMovement_ByRowID
+spq.GetMDAgentFollowMovementDtl
+spq.GetRptMDAgentFollowMovementDtl
+
+RollsMary_Operate.spq.GetCustBlackList
