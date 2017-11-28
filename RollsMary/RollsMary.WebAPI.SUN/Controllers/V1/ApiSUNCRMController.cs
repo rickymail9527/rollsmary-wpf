@@ -76,7 +76,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETUSR", "VIEW",
-                string.Format("Result:{0} {1}, Parameters: wActionCode: {2}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(wActionCode) ? "--" : _symCrpt.Encrypt(wActionCode)));
+                string.Format("Result:{0} {1}, Parameters: wActionCode: {2}, wADAccount: {3}, ReturnResult: {4}", _rtn.Code, _rtn.Message,
+                    string.IsNullOrEmpty(wActionCode) ? "--" : _symCrpt.Encrypt(wActionCode),
+                    wADAccount, _rtn.ToString()
+                ));
             return _rtn;
         }
         #endregion

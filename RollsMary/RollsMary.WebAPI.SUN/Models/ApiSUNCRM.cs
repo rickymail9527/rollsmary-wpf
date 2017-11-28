@@ -1064,6 +1064,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wUsrId { get; set; }
         [JsonProperty(PropertyName = "wCName")]
         public string wCName { get; set; }
+
+        public override string ToString() {
+            return "{\"wResult\":\"" + wResult + "\",\"wUsrId\":\"" + wUsrId + "\",\"wCName\":\"" + wCName + "\"}";
+        }
     }
 }
 
