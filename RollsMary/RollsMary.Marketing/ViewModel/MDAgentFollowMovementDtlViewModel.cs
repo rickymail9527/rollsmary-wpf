@@ -907,7 +907,7 @@ namespace RollsMary.Marketing.ViewModel {
                 IsApproveStatusEnabled = true;
                 IsPageLstEnabled = true;
             }
-            if (MDAgentFollowMovementData.wApproveStatus == 'P') {
+            if (MDAgentFollowMovementData.wStatus == 'P') {
                 VisApproveStatus = Visibility.Visible;
             } else {
                 VisApproveStatus = Visibility.Collapsed;
