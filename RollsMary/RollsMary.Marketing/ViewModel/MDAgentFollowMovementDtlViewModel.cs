@@ -884,15 +884,9 @@ namespace RollsMary.Marketing.ViewModel {
                 Option _item = (Option)o;
                 if (_item.Key == "P" || _item.Key == "C") {
                     IsApproveStatusEnabled = true;
-                    if (_item.Key == "P") {
-                        VisApproveStatus = Visibility.Visible;
-
-                    }
                 } else {
                     IsApproveStatusEnabled = false;
-                    VisApproveStatus = Visibility.Collapsed;
                 }
-
             }
         }
 
