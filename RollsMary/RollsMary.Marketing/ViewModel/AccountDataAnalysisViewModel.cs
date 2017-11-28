@@ -1047,13 +1047,12 @@ namespace RollsMary.Marketing.ViewModel {
                     pUsrRid = pUsrRid,
                     pYearMth = pYearMth,
                     pLineGrp = LoginInfo.wLineGrp
-
-
                 };
-
+                UcMDChartTopInfoVM.IsTeamDetailLst = true;
 
             } else {
                 VisTeamDetailLst = Visibility.Collapsed;
+                UcMDChartTopInfoVM.IsTeamDetailLst = false;
             }
         }
 
