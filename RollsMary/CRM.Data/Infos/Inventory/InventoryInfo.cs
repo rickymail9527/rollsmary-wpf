@@ -1627,7 +1627,7 @@ namespace CRM.Data.Infos.Inventory {
                                 long _topRid = 0;
 
                                 _refRid = pRt.pLst[0].wStockMovementDtlRid;
-
+                                
                                 if (_refRid > 0) {
                                     // Update Stock Movement Item Details
                                     // Get Details List
@@ -1644,6 +1644,10 @@ namespace CRM.Data.Infos.Inventory {
                                     if (_upLvlList != null && _upLvlList.Count() > 0) {
                                         GetStockMovementDtlResult _upLvlRec = _upLvlList.FirstOrDefault();
                                         _topRid = _upLvlRec.wStockMovementRid;
+                                        if (pRt.bFromIPadUserId != null) {
+                                            _upLvlRec.wSalesType = pRt.bFromIPadUserId;
+                                            _upLvlRec.wItemRid = Convert.ToInt64(pRt.bTraceID);
+                                        }
                                         _upLvlRec.wTotalCostHKD = _totalCost;
                                         _upLvlRec.wItemQty = _totalQty;
                                         _upLvlRec.wUpdBy = pRt.pLst.FirstOrDefault().wUpdBy;
@@ -1659,6 +1663,9 @@ namespace CRM.Data.Infos.Inventory {
                                         List<GetStockMovementResult> _topLvlList = _dc.GetStockMovement(_topRid).ToList();
                                         if (_topLvlList != null && _topLvlList.Count() > 0) {
                                             GetStockMovementResult _topLvlRec = _topLvlList.FirstOrDefault();
+                                            if (pRt.bToken != null) {
+                                                _topLvlRec.wOutWarehouseRid = Convert.ToInt64(pRt.bToken);
+                                            }                                            
                                             _topLvlRec.wUpdDt = (DateTime)DateTime.Now;
                                             _topLvlRec.RecordState = "U";
                                             List<GetStockMovementResult> _changeTopLst = new List<GetStockMovementResult>();

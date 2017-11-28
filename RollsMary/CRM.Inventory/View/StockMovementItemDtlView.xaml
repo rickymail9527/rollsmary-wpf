@@ -105,7 +105,7 @@
                             <!--Details-->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="12,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSearchItem}"></TextBlock>
                                         <TextBox Style="{StaticResource WaterMarkStyle}" Tag="{x:Static lang:Lang.txtSearchByBarcode}"
                                                  Text="{Binding InputBarcode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"  Width="150" FontSize="16" Height="30">
@@ -132,24 +132,34 @@
                                             </Button.Content>
                                         </Button>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_CatergoryLst}">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnableSalesType}">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStockSalesType}" Margin="0,0,0,5" />
+                                        <ComboBox
+                                                DisplayMemberPath="Title"
+                                                IsEnabled="{Binding IsEnable_SalesType}"
+                                                Width="200"
+                                                ItemsSource="{Binding SalesTypeLst}"
+                                                SelectedItem="{Binding SelectedSalesType}"                                                 
+                                                />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="12,0,0,5" IsEnabled="{Binding IsEnable_CatergoryLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding CategoryLst}" SelectedValue="{Binding SelectedCategory, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" IsEnabled="{Binding IsEnable_ItemLst}">
+                                    <StackPanel Orientation="Horizontal" Margin="12,0,0,5" IsEnabled="{Binding IsEnable_ItemLst}">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemName}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding ItemLst}" SelectedValue="{Binding SelectedItem, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="12,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementDtlResultData.wTotalCostHKD, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsVisEditMode}" Margin="12,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wItemQuantity}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockMovementDtlResultData.wItemQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
 
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal" Margin="12,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}"></TextBlock>
                                         <ComboBox ItemsSource="{Binding StatusLst}" SelectedValue="{Binding SelectedStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
@@ -185,9 +195,9 @@
                                                             <DataTemplate>
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" IsEnabled="{Binding wIsEnableEdit}"/>
                                                                     <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"/>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
