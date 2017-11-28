@@ -107,10 +107,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\RequestModels\CheckAgentExistCodeRt.cs" />
+    <Compile Include="Models\RequestModels\CheckGroupNoFormatRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentByCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetCountryItemListRt.cs" />
     <Compile Include="Models\RequestModels\CheckAuthCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetLookupRt.cs" />
+    <Compile Include="Models\ResponseModels\AgentDtlRp.cs" />
     <Compile Include="Models\ResponseModels\AgentRp.cs" />
     <Compile Include="Models\ResponseModels\GetCountryListRp.cs" />
     <Compile Include="Models\ResponseModels\GetLookupListRp.cs" />

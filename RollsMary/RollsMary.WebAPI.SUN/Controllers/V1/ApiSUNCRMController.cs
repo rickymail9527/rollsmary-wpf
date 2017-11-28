@@ -34,6 +34,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        #region 1.0 GetUsr
+
+        [HttpPost]//1.0 GetUsr
+        public GetUsrModel GetUsr(string wActionCode, string wADAccount) {
+
+            GetUsrModel _rtn = new GetUsrModel();
+            List<SUNCRM_GetUsrResult> _list = new List<SUNCRM_GetUsrResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+            _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(wActionCode)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: wActionCode; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode), ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    } else {
+                        _rtn.wCName = _list.FirstOrDefault().wCName;
+                        _rtn.wUsrId = _list.FirstOrDefault().wUsrId;
+                        _rtn.wResult = _list.FirstOrDefault().has_permission;
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETUSR", "VIEW",
+                string.Format("Result:{0} {1}, Parameters: wActionCode: {2}, wADAccount: {3}, ReturnResult: {4}", _rtn.Code, _rtn.Message,
+                    string.IsNullOrEmpty(wActionCode) ? "--" : _symCrpt.Encrypt(wActionCode),
+                    wADAccount, _rtn.ToString()
+                ));
+            return _rtn;
+        }
+        #endregion
+
         #region 1.1 GetAgentcodein
 
         [HttpPost]//1.1 GetAgentcodein
