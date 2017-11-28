@@ -8,6 +8,9 @@ namespace RollsMary.Data.RequestModels.WebApiOperateDb {
         [DataMember]
         public string pAgentCodeIn { get; set; }
 
+        [DataMember]
+        public string pAgentCode { get; set; }
+
 
         [DataMember]
         public string pCust { get; set; }
