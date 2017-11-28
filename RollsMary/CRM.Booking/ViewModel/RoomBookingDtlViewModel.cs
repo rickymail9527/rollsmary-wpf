@@ -792,7 +792,10 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 // 取消、不達標、退款、退房禁止輸入按金
-                UcStrCounterAndAccountVM.IsEnableDepositAmt = !new[] { "CL", "UQ", "RF", "CO" }.Contains(Status);
+                if (new[] { "CL", "UQ", "RF", "CO" }.Contains(Status)) {
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+                    UcStrCounterAndAccountVM.wDepositAmt = 0;
+                }
 
                 //EnableDisableControls();
             }
