@@ -25,12 +25,12 @@
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeMDAGENTFOLLOWMOVEMENTDTL_Core}" />
 
-        <!--<StackPanel DockPanel.Dock="Bottom">
+        <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvMDAgentFollow"
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}" />
-        </StackPanel>-->
+        </StackPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <StackPanel Visibility="{Binding VisSearchPanelVM}">
                 <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
@@ -64,7 +64,7 @@
                         </i:Interaction.Triggers>
                     </ComboBox>
                     <TextBox
-                        Width="200"
+                        Width="100"
                         IsEnabled="False"
                         Style="{StaticResource TextBoxStyle}"
                         Text="{x:Static lang:Lang.global_txtComplete}"
@@ -90,7 +90,7 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding MDAgentFollowMovementDtPageList}"
+                ItemsSource="{Binding MDAgentFollowMovementDtPagePvList}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 Visibility="{Binding VisMDAgentFollowMovementDtPageList}">
