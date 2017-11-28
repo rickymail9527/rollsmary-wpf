@@ -38,6 +38,7 @@ namespace RollsMary.Data.Infos.Report {
 
             List<GetRptMDAgentFollowMovementDtlResult> _MDAgentFollowLst = _info.GetRptMDAgentFollowMovementDtl(_agentFollowMovementRid, _updBy, pLineGrp, ref _pOutExportPDFVersion, ref _pOutExportPDFDate, ref _pOutExportPDFByCName).ToList();
 
+            rpMDAgentFollow.SetParam(_pOutExportPDFVersion, _pOutExportPDFDate == null ? null : (((DateTime)_pOutExportPDFDate).ToString(ConstantString.STR_DATEMINUTE)), _pOutExportPDFByCName);
             if (_MDAgentFollowLst.Count() > 0) {
                 _MDAgentFollowLst.ForEach(s => s.wIsMainInCharge_org_Title = MDAgentFollowMainInChargeOptLst.Options.Where(w => w.Key == (s.wIsMainInCharge_org ?? ' ').ToString()).Select(r => r.Title).FirstOrDefault());
                 _MDAgentFollowLst.ForEach(s => s.wAction_Title = MDAgentFollowEditTypeOptLst.Options.Where(w => w.Key == s.wAction.ToString()).Select(r => r.Title).FirstOrDefault());

@@ -8,7 +8,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// Summary description for AtRptMDAgentFollow.
     /// </summary>
     public partial class AtRptMDAgentFollowMovementDtl : DataDynamics.ActiveReports.ActiveReport {
-        private Dictionary<string, string> __langDict = new Dictionary<string, string>();
+        private string __OutExportPDFVersion = string.Empty;
+        private string __OutExportPDFDate = string.Empty;
+        private string __OutExportPDFByCName = string.Empty;
         public AtRptMDAgentFollowMovementDtl() {
             //
             // Required for Windows Form Designer support
@@ -21,12 +23,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.Margins = new Margins((float)0.05, (float)0.05, (float)0.05, (float)0.05);
         }
 
-        public void SetParam(Dictionary<string, string> _langDict)
+        public void SetParam(string _OutExportPDFVersion,string _OutExportPDFDate,string _OutExportPDFByCName)
         {
-            __langDict = _langDict;
+            __OutExportPDFVersion = _OutExportPDFVersion;
+            __OutExportPDFDate = _OutExportPDFDate;
+            __OutExportPDFByCName = _OutExportPDFByCName;
         }
 
         private void pageHeader_Format(object sender, EventArgs e) {
+            txtOutExportPDFVersion.Text = __OutExportPDFVersion;
+            txtOutExportPDFDate.Text = __OutExportPDFDate;
+            txtOutExportPDFByCName.Text = __OutExportPDFByCName;
         }
 
         private void detail_Format(object sender, EventArgs e) {

@@ -207,7 +207,6 @@
             // 
             // txtOutExportPDFByCName
             // 
-            this.txtOutExportPDFByCName.DataField = "=param:pOutExportPDFByCName";
             this.txtOutExportPDFByCName.Height = 0.1995F;
             this.txtOutExportPDFByCName.Left = 0.58F;
             this.txtOutExportPDFByCName.Name = "txtOutExportPDFByCName";
@@ -254,7 +253,6 @@
             // 
             // txtOutExportPDFDate
             // 
-            this.txtOutExportPDFDate.DataField = "=param:pOutExportPDFDate";
             this.txtOutExportPDFDate.Height = 0.2F;
             this.txtOutExportPDFDate.Left = 9.629001F;
             this.txtOutExportPDFDate.Name = "txtOutExportPDFDate";
@@ -275,7 +273,6 @@
             // 
             // txtOutExportPDFVersion
             // 
-            this.txtOutExportPDFVersion.DataField = "=param:pOutExportPDFVersion";
             this.txtOutExportPDFVersion.Height = 0.2F;
             this.txtOutExportPDFVersion.Left = 9.629001F;
             this.txtOutExportPDFVersion.Name = "txtOutExportPDFVersion";
