@@ -508,9 +508,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "wOption")]
         public string wOption { get; set; }
 
-        [JsonProperty(PropertyName = "wTitle")]
-        public string wTitle { get; set; }
-
         [JsonProperty(PropertyName = "wValue")]
         public string wValue { get; set; }
     }
@@ -523,16 +520,16 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetMDContactNotesDataModel {
         [JsonProperty(PropertyName = "RowID")]
         public long RowID { get; set; }
-        [JsonProperty(PropertyName = "wAgentType")]
-        public string wAgentType { get; set; }
+        //[JsonProperty(PropertyName = "wAgentType")]
+        //public string wAgentType { get; set; }
         [JsonProperty(PropertyName = "wRollTranNo")]
         public string wTranNo { get; set; }
         [JsonProperty(PropertyName = "wContactRemark")]
         public string wContactRemark { get; set; }
         [JsonProperty(PropertyName = "wOnSiteRemark")]
         public string wOnSiteRemark { get; set; }
-        [JsonProperty(PropertyName = "wFieldIdentity")]
-        public string wFieldIdentity { get; set; }
+        //[JsonProperty(PropertyName = "wFieldIdentity")]
+        //public string wFieldIdentity { get; set; }
         [JsonProperty(PropertyName = "wOnSiteContactBy")]
         public long wOnSiteContactBy { get; set; }
         [JsonProperty(PropertyName = "wFollowBy")]
