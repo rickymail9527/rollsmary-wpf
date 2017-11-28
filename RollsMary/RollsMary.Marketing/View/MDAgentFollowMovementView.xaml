@@ -62,8 +62,8 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wApproveStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowApproveStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtApproved}" />
                         <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdDate"
-                            DisplayMemberBinding="{Binding wUpdDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                            b:GridViewSort.PropertyName="wUpdDt"
+                            DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                             Header="{x:Static lang:Lang.wUpdDate}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wExportPDFVersion}" Header="{x:Static lang:Lang.txtExportPDFVersion}" />
