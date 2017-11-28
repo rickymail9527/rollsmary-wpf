@@ -1705,7 +1705,7 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class DataSet_RelationAccount {
         public string wAgentCode_Display { get; set; }
-        public string wRealtion { get; set; }
+        public string wRelation { get; set; }
         public string wCName { get; set; }
         public string wNickName { get; set; }
         public string wMDBossCName { get; set; }

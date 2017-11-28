@@ -836,6 +836,7 @@ namespace RollsMary.Place.ViewModel {
                         LoadBPlayTranDtl();
                     }
                     UcCustomerVM.wAgentCodeIn = __ucAgentVM.wAgentCodeIn;
+                    CustWinLossData.wAgentCodeIn = __ucAgentVM.wAgentCodeIn;
                 }
                 RaisedCustDtlHtml();
             }
