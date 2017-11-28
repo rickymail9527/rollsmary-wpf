@@ -38,7 +38,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "agent_code")]
-
         public string wAgentCode_Display { get; set; }
 
         [JsonProperty(PropertyName = "agent_name")]
@@ -1056,6 +1055,15 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wNegative")]
         public char? wIsNegative { get; set; }
+    }
+
+    public class GetUsrModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "wResult")]
+        public string wResult { get; set; }
+        [JsonProperty(PropertyName = "wUsrId")]
+        public string wUsrId { get; set; }
+        [JsonProperty(PropertyName = "wCName")]
+        public string wCName { get; set; }
     }
 }
 
