@@ -4642,6 +4642,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 停用或完成的狀態下不能保存.
+        /// </summary>
+        public static string global_msgInfoCannotSaveWithStatusOfStopOrComplete {
+            get {
+                return ResourceManager.GetString("global_msgInfoCannotSaveWithStatusOfStopOrComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本月佣金卡不存在, 如2013年1月份佣金卡號碼該為 &quot;13-01&quot;.
         /// </summary>
         public static string global_msgInfoCommissionCardNotExists {
@@ -4980,6 +4989,24 @@ namespace RollsMary.Share.Resources {
         public static string global_msgInfoSameAgent {
             get {
                 return ResourceManager.GetString("global_msgInfoSameAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 同一戶口,同一跟進級別, 只有一個主跟進.
+        /// </summary>
+        public static string global_msgInfoSameMainInChargeWithAgentAndTeam {
+            get {
+                return ResourceManager.GetString("global_msgInfoSameMainInChargeWithAgentAndTeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 同一戶口,同一跟進級別, 不能有相同的跟員工.
+        /// </summary>
+        public static string global_msgInfoSameStaffWithAgentAndTeam {
+            get {
+                return ResourceManager.GetString("global_msgInfoSameStaffWithAgentAndTeam", resourceCulture);
             }
         }
         
@@ -22215,6 +22242,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCustName {
             get {
                 return ResourceManager.GetString("txtCustName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人不是黑名單.
+        /// </summary>
+        public static string txtCustNotInBlackList {
+            get {
+                return ResourceManager.GetString("txtCustNotInBlackList", resourceCulture);
             }
         }
         
@@ -45057,6 +45093,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWorkWithCash {
             get {
                 return ResourceManager.GetString("txtWorkWithCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 查詢不到.
+        /// </summary>
+        public static string txtxFailedTofind {
+            get {
+                return ResourceManager.GetString("txtxFailedTofind", resourceCulture);
             }
         }
         
