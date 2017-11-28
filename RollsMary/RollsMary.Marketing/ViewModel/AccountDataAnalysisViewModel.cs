@@ -1606,7 +1606,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 GetTeamListByUsrIdRp _rp = await __repository.GetTeamListByUsrId(_rt);
 
-                _lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0", wDescr = "" });
+                //_lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0", wDescr = "" });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         foreach (GetTeamListByUsrIdResult _result in _rp.wLst) {
