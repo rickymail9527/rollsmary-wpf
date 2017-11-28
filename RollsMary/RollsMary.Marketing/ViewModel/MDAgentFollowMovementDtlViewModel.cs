@@ -362,12 +362,12 @@ namespace RollsMary.Marketing.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
-            if (MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid > 0 && (r.wUsrRid == null || r.wUsrRid <= 0 || r.wIsMainInCharge == null || r.wIsMainInCharge == '\0')).Count() > 0) {
+            if (MDAgentFollowMovementDtlAllList != null && MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid > 0 && (r.wUsrRid == null || r.wUsrRid <= 0 || r.wIsMainInCharge == null || r.wIsMainInCharge == '\0')).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing);
                 return false;
             }
 
-            if (!CheckSameData()) {
+            if (MDAgentFollowMovementDtlAllList != null && MDAgentFollowMovementDtlAllList.Count() > 0 && !CheckSameData()) {
                 return false;
             }
 
@@ -925,6 +925,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool CheckSameData() {
             bool b = true;
+
             //1.同一戶口,同一跟進級別, 不能有相同的跟員工
             List<GetMDAgentFollowMovementDtlResult> _Lst = (from o in MDAgentFollowMovementDtlAllList
                                                             group o by new { o.wAgentCodeIn, o.wTeamRid, o.wUsrRid } into g

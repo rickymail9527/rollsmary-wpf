@@ -16,9 +16,5 @@ namespace RollsMary.Marketing.MarketingService {
                 RaisePropertyChanged("TeamMemberLst");
             }
         }
-
-        public int _groupRidCnt { get; set; }
-        public int _usrRidCnt { get; set; }
-
     }
 }
