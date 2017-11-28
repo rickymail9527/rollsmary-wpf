@@ -1,6 +1,7 @@
 ﻿using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -38,7 +39,9 @@ namespace RollsMary.Data.Infos.Report {
             List<GetRptMDAgentFollowMovementDtlResult> _MDAgentFollowLst = _info.GetRptMDAgentFollowMovementDtl(_agentFollowMovementRid, _updBy, pLineGrp, ref _pOutExportPDFVersion, ref _pOutExportPDFDate, ref _pOutExportPDFByCName).ToList();
 
             if (_MDAgentFollowLst.Count() > 0) {
-                //rpIOUt.SetParam(_IOUTranDataLst);
+                _MDAgentFollowLst.ForEach(s => s.wIsMainInCharge_org_Title = MDAgentFollowMainInChargeOptLst.Options.Where(w => w.Key == (s.wIsMainInCharge_org ?? ' ').ToString()).Select(r => r.Title).FirstOrDefault());
+                _MDAgentFollowLst.ForEach(s => s.wAction_Title = MDAgentFollowEditTypeOptLst.Options.Where(w => w.Key == s.wAction.ToString()).Select(r => r.Title).FirstOrDefault());
+                _MDAgentFollowLst.ForEach(s => s.wIsMainInCharge_Title = MDAgentFollowMainInChargeOptLst.Options.Where(w => w.Key == (s.wIsMainInCharge ?? ' ').ToString()).Select(r => r.Title).FirstOrDefault());
                 rpMDAgentFollow.DataSource = _MDAgentFollowLst;
 
                 rpMDAgentFollow.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pOutExportPDFVersion", Value = _pOutExportPDFVersion, PromptUser = false });

@@ -8,7 +8,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// Summary description for AtRptMDAgentFollow.
     /// </summary>
     public partial class AtRptMDAgentFollowMovementDtl : DataDynamics.ActiveReports.ActiveReport {
-        private List<GetRptChipTranDtlResult> __SubDataList;
         private Dictionary<string, string> __langDict = new Dictionary<string, string>();
         public AtRptMDAgentFollowMovementDtl() {
             //
@@ -22,9 +21,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.Margins = new Margins((float)0.05, (float)0.05, (float)0.05, (float)0.05);
         }
 
-        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _langDict)
+        public void SetParam(Dictionary<string, string> _langDict)
         {
-            __SubDataList = _SubDatalst;
             __langDict = _langDict;
         }
 
