@@ -134,6 +134,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void _spvm_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wCheckBox1":
+                    LoadData();
                     break;
                 default:
                     break;
@@ -335,7 +336,7 @@ namespace RollsMary.Marketing.ViewModel {
                     VisSearchPanelVM = Visibility.Collapsed;
                     VisMDAgentFollowMovementDtPageList = Visibility.Collapsed;
                     VisApproveStatus = Visibility.Collapsed;
-					VistxtComplete=Visibility.Collapsed;
+                    VistxtComplete = Visibility.Collapsed;
                 }
             }
 
@@ -629,7 +630,7 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         Run_CloseCommand(true);
-                        CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                        CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
                     } else {
                         if (IsPageLstEnabled) {
                             SaveBeforeLoadData();
@@ -663,8 +664,10 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    //CreatePage(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, ActionType.PREVIEW);
-                    CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
+                    //CreatePage(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, ActionType.PREVIEW);
+                    Run_CloseCommand(true);
+                    CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                    CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
@@ -840,14 +843,12 @@ namespace RollsMary.Marketing.ViewModel {
                         }
                         if (e.PropertyName == "wUsrRid") {
                             if (MDAgentFollowMovementDtPageList.Where(r => (r.wAgentCodeIn == _model.wAgentCodeIn && !string.IsNullOrEmpty(_model.wAgentCodeIn)) && (r.wTeamRid == _model.wTeamRid && _model.wTeamRid > 0) && (r.wUsrRid == _model.wUsrRid && _model.wUsrRid > 0)).Count() > 1) {
-                                MDAgentFollowMovementDtPageList.Where(r => r == _model).FirstOrDefault().wUsrRid = null;
                                 ShowMessage(DialogType.Information, Lang.global_msgInfoSameStaffWithAgentAndTeam);
                             }
                         }
 
                         if (e.PropertyName == "wIsMainInCharge") {
                             if (_model.wIsMainInCharge == 'Y' && MDAgentFollowMovementDtPageList.Where(r => (r.wAgentCodeIn == _model.wAgentCodeIn && !string.IsNullOrEmpty(_model.wAgentCodeIn)) && (r.wTeamRid == _model.wTeamRid && _model.wTeamRid > 0) && (r.wIsMainInCharge == _model.wIsMainInCharge && _model.wIsMainInCharge != '\0')).Count() > 1) {
-                                MDAgentFollowMovementDtPageList.Where(r => r == _model).FirstOrDefault().wIsMainInCharge = null;
                                 ShowMessage(DialogType.Information, Lang.global_msgInfoSameMainInChargeWithAgentAndTeam);
                             }
 
@@ -909,6 +910,12 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
         #endregion "private function"
+
+
+        //private bool CheckSameData() {
+
+
+        //}
 
 
     }

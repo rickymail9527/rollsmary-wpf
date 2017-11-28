@@ -53,7 +53,7 @@
                         Width="100"
                         DisplayMemberPath="Title"
                         IsEnabled="{Binding IsStatusEnabled}"
-                        ItemsSource="{x:Static opt:MDAgentFollowStatusOptLst.Options}"
+                        ItemsSource="{x:Static opt:MDAgentFollowStatusOptLst.DtlOptions}"
                         SelectedValue="{Binding MDAgentFollowMovementData.wStatus}"
                         SelectedValuePath="Key"
                         Visibility="{Binding ViscbStatus}">
