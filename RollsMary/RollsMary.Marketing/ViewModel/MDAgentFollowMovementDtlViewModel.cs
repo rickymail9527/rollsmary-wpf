@@ -362,6 +362,11 @@ namespace RollsMary.Marketing.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
+            if (MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid > 0 && (r.wUsrRid == null || r.wUsrRid <= 0 || r.wIsMainInCharge == null || r.wIsMainInCharge == '\0')).Count() > 0) {
+                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing);
+                return false;
+            }
+
             if (!CheckSameData()) {
                 return false;
             }
