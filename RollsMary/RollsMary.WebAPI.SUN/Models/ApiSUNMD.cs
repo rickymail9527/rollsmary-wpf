@@ -101,7 +101,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? pEndDate { get; set; }
     }
 
+    public class GetCurActiveRollTranRt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+    }
+
     public class GetMDContactNotesByRowIDRt {
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; }
+
         [JsonProperty(PropertyName = "rowId")]
         public long? pRowID { get; set; }
     }
@@ -377,6 +385,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class GetCurActiveRollTranDataModel {
 
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "wRollTranNo")]
         public string wTranNo { get; set; }
 
@@ -422,8 +433,33 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "RowID")]
         public long RowID { get; set; }
 
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
         [JsonProperty(PropertyName = "wRollTranNo")]
-        public string wRollTranNo { get; set; }
+        public string wTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "wInDateTime")]
+        public DateTime wInDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wOutDateTime")]
+        public DateTime? wOutDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wCompNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "wCompCName")]
+        public string wCompCName { get; set; }
+
+        [JsonProperty(PropertyName = "wRollingKey")]
+        public decimal wRollingKey { get; set; }
+
+        [JsonProperty(PropertyName = "wTotalRolling")]
+        public decimal wRolling { get; set; }
+
+        [JsonProperty(PropertyName = "wWinLoss")]
+        public decimal wWinLoss { get; set; }
+
 
         [JsonProperty(PropertyName = "wAgentType")]
         public string wAgentType { get; set; }
