@@ -929,18 +929,18 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			return ((ISingleResult<GetFollowTeamMember_ByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustWinLossTranByCompV2")]
-		public ISingleResult<GetCustWinLossTranByCompV2Result> GetCustWinLossTranByCompV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPlaceExcludeLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(40)")] string pCustomerName)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pCageCodeIn, pLineGrp, pPlaceExcludeLineGrp, pDate, pCurrCode, pStatus, pCustomerName);
-			return ((ISingleResult<GetCustWinLossTranByCompV2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetIpadCrashLog")]
 		public int SetIpadCrashLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pException, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pCrashTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pUserName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pVersion)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pException, pCrashTime, pUserName, pVersion);
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustWinLossTranByCompV2")]
+		public ISingleResult<GetCustWinLossTranByCompV2Result> GetCustWinLossTranByCompV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pPlaceExcludeLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(40)")] string pCustomerName)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pCageCodeIn, pLineGrp, pPlaceExcludeLineGrp, pDate, pCurrCode, pStatus, pCustomerName);
+			return ((ISingleResult<GetCustWinLossTranByCompV2Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -33321,6 +33321,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wLeaveRemark_IPad;
 		
+		private string _wVIPCard;
+		
 		public GetCustWinLossTranByCompV2Result()
 		{
 		}
@@ -34681,6 +34683,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wLeaveRemark_IPad != value))
 				{
 					this._wLeaveRemark_IPad = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPCard", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wVIPCard
+		{
+			get
+			{
+				return this._wVIPCard;
+			}
+			set
+			{
+				if ((this._wVIPCard != value))
+				{
+					this._wVIPCard = value;
 				}
 			}
 		}

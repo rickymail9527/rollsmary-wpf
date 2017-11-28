@@ -26532,6 +26532,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wVIPCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wViewGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27654,6 +27657,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wVIPCard {
+            get {
+                return this.wVIPCardField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wVIPCardField, value) != true)) {
+                    this.wVIPCardField = value;
+                    this.RaisePropertyChanged("wVIPCard");
                 }
             }
         }

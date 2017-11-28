@@ -3650,6 +3650,8 @@ namespace RollsMary.Agent.ViewModel {
             // SaveCommand.RaiseCanExecuteChanged();
             var selectedAreas = OverseasAreaList.Where(x => x.wIsSelected == true);
             string _bindingSunAppTel = string.Empty;
+            string _newProvince = string.Empty;
+            string _newCity = string.Empty;
 
             string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
             _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -3723,6 +3725,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         _rtn.wResult.wProvince = UcNationVM.EnteredProvince.wCountryCode;
                         _rtn.wResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName;
+                        _newProvince = UcNationVM.EnteredProvince.wCountryCode;
                         //AgentExtResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName;
                     }
                     if (UcNationVM.EnteredCounty != null) {
@@ -3739,7 +3742,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         _rtn.wResult.wCity = UcNationVM.EnteredCity.wCountryCode;
                         _rtn.wResult.wCityDesc = UcNationVM.EnteredCity.wCName;
-
+                        _newCity = UcNationVM.EnteredCity.wCountryCode;
 
                         // AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName;
                     }
@@ -3945,14 +3948,14 @@ namespace RollsMary.Agent.ViewModel {
                             _toValue = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "";
                             _contentChangeStr += "<wtxtAgentNationality> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                         }
-                        if ((AgentExtResult_ORG.wProvinceDesc == null ? "" : AgentExtResult_ORG.wProvinceDesc) != (_newAgent.wProvinceDesc == null ? "" : _newAgent.wProvinceDesc)) {
+                        if ((AgentExtResult_ORG.wProvinceCode == null ? "" : AgentExtResult_ORG.wProvinceCode) != (_newProvince == null ? "" : _newProvince)) {
                             //_fromValue = ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _oldAgent.wProvince).FirstOrDefault().wTitle : "";
                             //_toValue = ProvinceList.Where(q => q.wCode == _newAgent.wProvince).Any() ? ProvinceList.Where(q => q.wCode == _newAgent.wProvince).FirstOrDefault().wTitle : "";
                             _fromValue = AgentExtResult_ORG.wProvinceDesc;
                             _toValue = _newAgent.wProvinceDesc;
                             _contentChangeStr += "<wtxtAgentProvince> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                         }
-                        if ((AgentExtResult_ORG.wCityCode == null ? "" : AgentExtResult_ORG.wCityCode) != (_newAgent.wCity == null ? "" : _newAgent.wCity)) {
+                        if ((AgentExtResult_ORG.wCityCode == null ? "" : AgentExtResult_ORG.wCityCode) != (_newCity == null ? "" : _newCity)) {
                             _fromValue = AgentExtResult_ORG.wCityDesc;
                             _toValue = _newAgent.wCityDesc;
 

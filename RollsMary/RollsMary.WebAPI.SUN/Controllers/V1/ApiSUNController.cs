@@ -3894,7 +3894,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _DataSet_RelationAccount.Add(new DataSet_RelationAccount {
                                 wCName = _m.wCName,
                                 wNickName = _m.wNickName,
-                                wRealtion = _m.wRelation,
+                                wRelation = _m.wRelation,
                                 wAgentCode_Display = _m.wAgentCode_Display,
                                 wMDBossCName = _m.wMDBossCName,
                                 wMDBossNickName = _m.wNickName
