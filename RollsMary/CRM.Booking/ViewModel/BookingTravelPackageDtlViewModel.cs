@@ -86,7 +86,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingAddExpResultData; }
             set {
                 Set(() => ActionBookingAddExpResultData, ref __actionBookingAddExpResultData, value);
-                RaisePropertyChanged("ActionBookingAddExpResultData ");
             }
         }
 
@@ -95,7 +94,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingAirTicketResultData; }
             set {
                 Set(() => ActionBookingAirTicketResultData, ref __actionBookingAirTicketResultData, value);
-                RaisePropertyChanged("ActionBookingAirTicketResultData ");
             }
         }
 
@@ -104,7 +102,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingFerryResultData; }
             set {
                 Set(() => ActionBookingFerryResultData, ref __actionBookingFerryResultData, value);
-                RaisePropertyChanged("ActionBookingFerryResultData ");
             }
         }
 
@@ -113,7 +110,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingHeliResultData; }
             set {
                 Set(() => ActionBookingHeliResultData, ref __actionBookingHeliResultData, value);
-                RaisePropertyChanged("ActionBookingHeliResultData ");
             }
         }
 
@@ -122,7 +118,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionLeadingBookingResultData; }
             set {
                 Set(() => ActionLeadingBookingResultData, ref __actionLeadingBookingResultData, value);
-                RaisePropertyChanged("ActionBookingLeadingResult ");
             }
         }
 
@@ -131,7 +126,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionPickUpBookingResultData; }
             set {
                 Set(() => ActionPickUpBookingResultData, ref __actionPickUpBookingResultData, value);
-                RaisePropertyChanged("ActionPickUpBookingResultData ");
             }
         }
 
@@ -140,7 +134,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingPrivatePlaneResultData; }
             set {
                 Set(() => ActionBookingPrivatePlaneResultData, ref __actionBookingPrivatePlaneResultData, value);
-                RaisePropertyChanged("ActionBookingPrivatePlaneResultData");
             }
         }
 
@@ -149,7 +142,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingRestaurantResultData; }
             set {
                 Set(() => ActionBookingRestaurantResultData, ref __actionBookingRestaurantResultData, value);
-                RaisePropertyChanged("ActionBookingRestaurantResultData ");
             }
         }
 
@@ -158,7 +150,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingShowTicketResultData; }
             set {
                 Set(() => ActionBookingShowTicketResultData, ref __actionBookingShowTicketResultData, value);
-                RaisePropertyChanged("ActionBookingShowTicketResultData ");
             }
         }
 
@@ -167,7 +158,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingTourResultData; }
             set {
                 Set(() => ActionBookingTourResultData, ref __actionBookingTourResultData, value);
-                RaisePropertyChanged("ActionBookingTourResultData ");
             }
         }
 
@@ -176,7 +166,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingTravelPackageResultData; }
             set {
                 Set(() => ActionBookingTravelPackageResultData, ref __actionBookingTravelPackageResultData, value);
-                RaisePropertyChanged("ActionBookingTravelPackageResultData ");
             }
         }
 
@@ -185,7 +174,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingVisaDtlResultData; }
             set {
                 Set(() => ActionBookingVisaDtlResultData, ref __actionBookingVisaDtlResultData, value);
-                RaisePropertyChanged("ActionBookingVisaDtlResultData");
             }
         }
 
@@ -194,7 +182,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionCheckInServiceResultData; }
             set {
                 Set(() => ActionCheckInServiceResultData, ref __actionCheckInServiceResultData, value);
-                RaisePropertyChanged("ActionCheckInServiceResultData ");
             }
         }
 
@@ -203,7 +190,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isAdditionalEnable; }
             set {
                 Set(() => IsAdditionalEnable, ref __isAdditionalEnable, value);
-                RaisePropertyChanged("IsAddExpListEnable");
             }
         }
 
@@ -214,7 +200,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsAdditonalExpenseBusy, ref __isAdditonalExpenseBusy, value);
-                RaisePropertyChanged("IsAdditonalExpenseBusy");
             }
         }
 
@@ -225,7 +210,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsAirTicketBusy, ref __isAirTicketBusy, value);
-                RaisePropertyChanged("IsAirTicketBusy");
             }
         }
 
@@ -234,7 +218,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isAirTicketListEnable; }
             set {
                 Set(() => IsAirTicketListEnable, ref __isAirTicketListEnable, value);
-                RaisePropertyChanged("IsAirTicketListEnable");
             }
         }
 
@@ -243,7 +226,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isBookingSectionEnable; }
             set {
                 Set(() => IsBookingSectionEnable, ref __isBookingSectionEnable, value);
-                RaisePropertyChanged("IsBookingSectionEnable");
             }
         }
 
@@ -254,7 +236,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsCheckInServiceBusy, ref __isCheckInServiceBusy, value);
-                RaisePropertyChanged("IsCheckInServiceBusy");
             }
         }
 
@@ -263,7 +244,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isCheckInServiceListEnable; }
             set {
                 Set(() => IsCheckInServiceListEnable, ref __isCheckInServiceListEnable, value);
-                RaisePropertyChanged("IsCheckInServiceListEnable");
             }
         }
 
@@ -280,7 +260,6 @@ namespace CRM.Booking.ViewModel {
             get { return __isEnable; }
             set {
                 Set(() => IsEnable, ref __isEnable, value);
-                RaisePropertyChanged("IsEnable");
             }
         }
 
@@ -291,7 +270,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsFerryBusy, ref __isFerryBusy, value);
-                RaisePropertyChanged("IsFerryBusy");
             }
         }
 
@@ -300,7 +278,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isFerryListEnable; }
             set {
                 Set(() => IsFerryListEnable, ref __isFerryListEnable, value);
-                RaisePropertyChanged("IsFerryListEnable");
             }
         }
 
@@ -311,7 +288,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsHeliBusy, ref __isHeliBusy, value);
-                RaisePropertyChanged("IsHeliBusy");
             }
         }
 
@@ -320,7 +296,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isHeliListEnable; }
             set {
                 Set(() => IsHeliListEnable, ref __isHeliListEnable, value);
-                RaisePropertyChanged("IsHeliListEnable");
             }
         }
 
@@ -331,7 +306,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsLeadingBusy, ref __isLeadingBusy, value);
-                RaisePropertyChanged("IsLeadingBusy");
             }
         }
 
@@ -340,7 +314,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isLeadingServiceListEnable; }
             set {
                 Set(() => IsLeadingServiceListEnable, ref __isLeadingServiceListEnable, value);
-                RaisePropertyChanged("IsLeadingServiceListEnable");
             }
         }
 
@@ -365,7 +338,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isPickupServiceEnable; }
             set {
                 Set(() => IsPickupServiceEnable, ref __isPickupServiceEnable, value);
-                RaisePropertyChanged("IsPickupServiceEnable");
             }
         }
 
@@ -374,7 +346,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isPrivatePlaneBookingEnable; }
             set {
                 Set(() => IsPrivatePlaneBookingEnable, ref __isPrivatePlaneBookingEnable, value);
-                RaisePropertyChanged("IsPrivatePlaneBookingEnable");
             }
         }
 
@@ -383,7 +354,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isReceiptShow; }
             set {
                 Set(() => IsReceiptShow, ref __isReceiptShow, value);
-                RaisePropertyChanged("IsReceiptShow");
             }
         }
 
@@ -400,7 +370,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isRestaurantEnable; }
             set {
                 Set(() => IsRestaurantEnable, ref __isRestaurantEnable, value);
-                RaisePropertyChanged("IsRestaurantEnable");
             }
         }
 
@@ -409,7 +378,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isRoomBookingEnable; }
             set {
                 Set(() => IsRoomBookingEnable, ref __isRoomBookingEnable, value);
-                RaisePropertyChanged("IsRoomBookingEnable");
             }
         }
 
@@ -436,7 +404,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsShowTicketBusy, ref __isShowTicketBusy, value);
-                RaisePropertyChanged("IsShowTicketBusy");
             }
         }
 
@@ -445,7 +412,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isShowTicketListEnable; }
             set {
                 Set(() => IsShowTicketListEnable, ref __isShowTicketListEnable, value);
-                RaisePropertyChanged("IsShowTicketListEnable");
             }
         }
 
@@ -456,7 +422,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => IsTourGuideBusy, ref __isTourGuideBusy, value);
-                RaisePropertyChanged("IsTourGuideBusy");
             }
         }
 
@@ -465,7 +430,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isTourGuideListEnable; }
             set {
                 Set(() => IsTourGuideListEnable, ref __isTourGuideListEnable, value);
-                RaisePropertyChanged("IsTourGuideListEnable");
             }
         }
 
@@ -474,7 +438,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isVisaBookingEnable; }
             set {
                 Set(() => IsVisaBookingEnable, ref __isVisaBookingEnable, value);
-                RaisePropertyChanged("IsVisaBookingEnable");
             }
         }
         private bool __isPackageEnable;
@@ -482,7 +445,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__isPackageEnable; }
             set {
                 Set(() => IsPackageEnable, ref __isPackageEnable, value);
-                RaisePropertyChanged("IsPackageEnable");
             }
         }
 
@@ -492,7 +454,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__wEndDate; }
             set {
                 Set(() => wEndDate, ref __wEndDate, value);
-                RaisePropertyChanged("wStartDate");
             }
         }
 
@@ -501,7 +462,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__wStartDate; }
             set {
                 Set(() => wStartDate, ref __wStartDate, value);
-                RaisePropertyChanged("wStartDate");
             }
         }
 
@@ -510,7 +470,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__handlingFee; }
             set {
                 Set(() => HandlingFee, ref __handlingFee, value);
-                RaisePropertyChanged("HandlingFee");
             }
         }
 
@@ -541,7 +500,6 @@ namespace CRM.Booking.ViewModel {
             get { return __TotalCost; }
             set {
                 Set(() => TotalCost, ref __TotalCost, value);
-                RaisePropertyChanged("TotalCost");
             }
         }
 
@@ -555,7 +513,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetAddExpDetailsByPackageIdResult, ref __getAddExpDetailsByPackageIdResult, value);
-                RaisePropertyChanged("GetAddExpDetailsByPackageIdResult");
             }
         }
 
@@ -566,7 +523,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstAddExpResult, ref __lstAddExpResult, value);
-                RaisePropertyChanged("LstAddExpResult");
             }
         }
 
@@ -580,7 +536,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetAirTicketDetailsByPackageIdResult, ref __getAirTicketDetailsByPackageIdResult, value);
-                RaisePropertyChanged("GetAirTicketDetailsByPackageIdResult");
             }
         }
 
@@ -591,7 +546,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstAirTicketResult, ref __lstAirTicketResult, value);
-                RaisePropertyChanged("LstAirTicketResult");
             }
         }
 
@@ -600,7 +554,6 @@ namespace CRM.Booking.ViewModel {
             get { return __BookingLeadingResultData; }
             set {
                 Set(() => BookingLeadingResultData, ref __BookingLeadingResultData, value);
-                RaisePropertyChanged("__BookingLeadingResultData");
             }
         }
 
@@ -614,7 +567,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingLeadingDetailsByPackageIdResult, ref __getBookingLeadingDetailsByPackageIdResult, value);
-                RaisePropertyChanged("GetBookingLeadingDetailsByPackageIdResult");
             }
         }
 
@@ -625,7 +577,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstLeadingResult, ref __lstLeadingResult, value);
-                RaisePropertyChanged("LstLeadingResult");
             }
         }
 
@@ -639,7 +590,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingPickUpResult, ref __getBookingPickUpResult, value);
-                RaisePropertyChanged("GetBookingPickUpResult");
             }
         }
 
@@ -650,7 +600,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingPickUpResultData, ref __getBookingPickUpResultData, value);
-                RaisePropertyChanged("GetBookingPickUpResultData");
             }
         }
 
@@ -664,7 +613,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingPrivatePlaneResult, ref __getBookingPrivatePlaneResult, value);
-                RaisePropertyChanged("GetBookingPrivatePlaneResult");
             }
         }
 
@@ -675,7 +623,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingPrivatePlaneResultData, ref __getBookingPrivatePlaneResultData, value);
-                RaisePropertyChanged("GetBookingPrivatePlaneResultData");
             }
         }
 
@@ -689,7 +636,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingRestaurantResult, ref __getBookingRestaurantResult, value);
-                RaisePropertyChanged("GetBookingRestaurantResult");
             }
         }
 
@@ -700,7 +646,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingRestaurantResultData, ref __getBookingRestaurantResultData, value);
-                RaisePropertyChanged("GetBookingRestaurantResultData");
             }
         }
 
@@ -709,7 +654,6 @@ namespace CRM.Booking.ViewModel {
             get { return __bookingResultData; }
             set {
                 Set(() => BookingResultData, ref __bookingResultData, value);
-                RaisePropertyChanged("BookingResultData");
             }
         }
 
@@ -718,7 +662,6 @@ namespace CRM.Booking.ViewModel {
             get { return __objBookingResultData; }
             set {
                 Set(() => ObjBookingResultData, ref __objBookingResultData, value);
-                RaisePropertyChanged("ObjBookingResultData");
             }
         }
 
@@ -732,7 +675,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetShowTicketBookingDetailsByPkgIdResult, ref __getShowTicketBookingDetailsByPkgIdResult, value);
-                RaisePropertyChanged("GetBookingShowTicketResult");
             }
         }
 
@@ -743,7 +685,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstShowTikcetBookingResult, ref __lstShowTikcetBookingResult, value);
-                RaisePropertyChanged("LstShowTikcetBookingResult");
             }
         }
 
@@ -754,7 +695,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstTourGuideResult, ref __lstTourGuideResult, value);
-                RaisePropertyChanged("LstTourGuideResult");
             }
         }
 
@@ -763,7 +703,6 @@ namespace CRM.Booking.ViewModel {
             get { return __BookingTourResultData; }
             set {
                 Set(() => BookingTourResultData, ref __BookingTourResultData, value);
-                RaisePropertyChanged("BookingTourResultData");
             }
         }
 
@@ -772,7 +711,6 @@ namespace CRM.Booking.ViewModel {
             get { return __BookingTravelPackageResultData; }
             set {
                 Set(() => BookingTravelPackageResultData, ref __BookingTravelPackageResultData, value);
-                RaisePropertyChanged("BookingTravelPackageResultData");
             }
         }
 
@@ -788,7 +726,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingVisaResult, ref __getBookingVisaResult, value);
-                RaisePropertyChanged("GetBookingVisaResult");
             }
         }
 
@@ -799,7 +736,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetBookingVisaResultData, ref __getBookingVisaResultData, value);
-                RaisePropertyChanged("GetBookingVisaResultData");
             }
         }
 
@@ -810,7 +746,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstCheckInServiceResult, ref __lstCheckInServiceResult, value);
-                RaisePropertyChanged("LstCheckInServiceResult");
             }
         }
 
@@ -829,7 +764,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetFerryDetailsByPackageIdResult, ref __getFerryDetailsByPackageIdResult, value);
-                RaisePropertyChanged("GetFerryDetailsByPackageIdResult");
             }
         }
 
@@ -840,7 +774,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstFerryResult, ref __lstFerryResult, value);
-                RaisePropertyChanged("LstFerryResult");
             }
         }
 
@@ -854,7 +787,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => GetHeliDetailsByPackageIdResult, ref __getHeliDetailsByPackageIdResult, value);
-                RaisePropertyChanged("GetHeliDetailsByPackageIdResult");
             }
         }
 
@@ -865,7 +797,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => LstHeliResult, ref __lstHeliResult, value);
-                RaisePropertyChanged("LstHeliResult");
             }
         }
 
@@ -1321,7 +1252,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__wNoOfClient; }
             set {
                 Set(() => wNoOfClient, ref __wNoOfClient, value);
-                RaisePropertyChanged("wNoOfClient");
             }
         }
 
@@ -1330,7 +1260,6 @@ namespace CRM.Booking.ViewModel {
             get { return __roomBookingDetailsResult; }
             set {
                 Set(() => RoomBookingDetailsResult, ref __roomBookingDetailsResult, value);
-                RaisePropertyChanged("RoomBookingDetailsResult");
             }
         }
 
@@ -1339,7 +1268,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__GetPassengerDetailsByBookingIdResult; }
             set {
                 Set(() => GetPassengerDetailsByBookingIdResult, ref __GetPassengerDetailsByBookingIdResult, value);
-                RaisePropertyChanged("GetPassengerDetailsByBookingIdResult");
             }
         }
 
@@ -1348,7 +1276,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__currencyLst; }
             set {
                 Set(() => CurrencyLst, ref __currencyLst, value);
-                RaisePropertyChanged("CurrencyLst");
             }
         }
 
@@ -1357,7 +1284,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__DepartureCityLst; }
             set {
                 Set(() => DepartureCityLst, ref __DepartureCityLst, value);
-                RaisePropertyChanged("DepartureCityLst");
             }
         }
 
@@ -1366,7 +1292,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__DestinationCityLst; }
             set {
                 Set(() => DestinationCityLst, ref __DestinationCityLst, value);
-                RaisePropertyChanged("DestinationCityLst");
             }
         }
 
@@ -1383,7 +1308,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__paymentMethodLst; }
             set {
                 Set(() => PaymentMethodLst, ref __paymentMethodLst, value);
-                RaisePropertyChanged("PaymentMethodLst");
             }
         }
 
@@ -1392,7 +1316,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__travelAgencyLst; }
             set {
                 Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
-                RaisePropertyChanged("TravelAgencyLst");
             }
         }
 
@@ -1401,7 +1324,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__TravelPackageLst; }
             set {
                 Set(() => TravelPackageLst, ref __TravelPackageLst, value);
-                RaisePropertyChanged("TravelPackageLst");
             }
         }
 
@@ -1410,7 +1332,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__TravelPackageStatusLst; }
             set {
                 Set(() => TravelPackageStatusLst, ref __TravelPackageStatusLst, value);
-                RaisePropertyChanged("TravelPackageStatusLst");
             }
         }
 
@@ -1499,7 +1420,6 @@ namespace CRM.Booking.ViewModel {
             get { return __createdBy; }
             set {
                 Set(() => CreatedBy, ref __createdBy, value);
-                RaisePropertyChanged("CreatedBy");
             }
         }
 
@@ -1571,7 +1491,6 @@ namespace CRM.Booking.ViewModel {
             get { return __ticketNo; }
             set {
                 Set(() => TicketNo, ref __ticketNo, value);
-                RaisePropertyChanged("TicketNo");
             }
         }
 
@@ -1582,7 +1501,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => wRefNo, ref __wRefNo, value);
-                RaisePropertyChanged("wRefNo");
             }
         }
 
@@ -1609,7 +1527,6 @@ namespace CRM.Booking.ViewModel {
             }
             set {
                 Set(() => ucAdditionalExpensesLstVM, ref __ucAdditionalExpensesLstVM, value);
-                RaisePropertyChanged("ucAdditionalExpensesLstVM");
             }
         }
 
@@ -1675,7 +1592,6 @@ namespace CRM.Booking.ViewModel {
             get { return _passengerInfoModelData; }
             set {
                 Set(() => PassengerInfoModelData, ref _passengerInfoModelData, value);
-                RaisePropertyChanged("PassengerInfoModelData");
             }
         }
 
