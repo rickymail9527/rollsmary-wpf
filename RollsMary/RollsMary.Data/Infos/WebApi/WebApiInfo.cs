@@ -8341,7 +8341,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        
+
         public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
@@ -8545,7 +8545,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     }
 
                 } else {
-                    pMsg = "沒有找到黑名單";
+                    pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
                 }
             } catch (Exception _ex) {
 
