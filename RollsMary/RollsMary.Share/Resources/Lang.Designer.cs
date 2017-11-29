@@ -22237,6 +22237,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單客人不能開營運數.
+        /// </summary>
+        public static string txtCustInBlackListGetOrderErrorInfo {
+            get {
+                return ResourceManager.GetString("txtCustInBlackListGetOrderErrorInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 名稱.
         /// </summary>
         public static string txtCustName {
