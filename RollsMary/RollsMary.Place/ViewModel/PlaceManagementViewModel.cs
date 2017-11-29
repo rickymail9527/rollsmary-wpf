@@ -894,6 +894,8 @@ namespace RollsMary.Place.ViewModel {
 
                         GetDefaultPhoto();
 
+                        GetRollTranInForPlaceByCageV2List = _u_Cage.wLst.ToList();
+
                         wEnableEdit = (LoginInfo.wCompNo == UcCompanyVM.wCompNo);
 
                         var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
