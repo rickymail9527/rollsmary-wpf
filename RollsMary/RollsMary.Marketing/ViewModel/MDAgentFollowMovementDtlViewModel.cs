@@ -409,6 +409,10 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private function"
         private void InitControl() {
+            if (_spvm.UcList4VM.ItemList != null) {
+                _spvm.UcList4VM.ItemList.Clear();
+            }
+
             _spvm.Reset();
         }
 
@@ -502,14 +506,15 @@ namespace RollsMary.Marketing.ViewModel {
                     MDAgentFollowMovementDtlAllList.Remove(_pModle);
                     ResetIndexOfPageList();
                 } else {
-                    if (MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault() != null) {
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wTeamRid = 0;
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wTeamName = string.Empty;
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wUsrRid = 0;
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wUsrCName = string.Empty;
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wIsMainInCharge = null;
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wAction = 'D';
-                        MDAgentFollowMovementDtPageList.Where(r => r.RowID == _pModle.RowID && r.wIndex == _pModle.wIndex).FirstOrDefault().wUpdBy = LoginInfo.wUserRid;
+                    if (MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault() != null) {
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wTeamRid = 0;
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wTeamName = string.Empty;
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wUsrRid = 0;
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wUsrCName = string.Empty;
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wIsMainInCharge = null;
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wAction = 'D';
+                        MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wUpdBy = LoginInfo.wUserRid;
+
                     }
                 }
 
@@ -678,7 +683,8 @@ namespace RollsMary.Marketing.ViewModel {
                 _lst.Add(MDAgentFollowMovementData);
 
                 SetProcessMDAgentFollowMovementRt _rt = new SetProcessMDAgentFollowMovementRt() { pLst = _lst.ToArray(), bMainCompNo = LoginInfo.wCompNo };
-                IsBusy = true;
+                // IsBusy = true;
+                IsBusy2 = true;
                 SetBaseRp _rp = await _repository.SetProcessMDAgentFollowMovement(_rt);
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -703,7 +709,8 @@ namespace RollsMary.Marketing.ViewModel {
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             } finally {
-                IsBusy = false;
+                //  IsBusy = false;
+                IsBusy2 = false;
             }
 
         }
@@ -1026,6 +1033,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (ParamIn.bActionType == ActionType.INSERT) {
                 ParamIn.bActionType = ActionType.UPDATE;
             }
+            InitControl();
             LoadMDAgentFollowMovementData();
             LoadMDAgentFollowMovementDtlListData();
             LoadTeamList();
