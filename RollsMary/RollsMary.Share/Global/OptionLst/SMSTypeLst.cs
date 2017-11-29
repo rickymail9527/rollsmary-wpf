@@ -65,6 +65,10 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString(), Title = Lang.SMS_FIRST_ROLL_FOLLOW });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE.ToString(), Title = Lang.SMS_WELCOME_UPAGENT_NOTICE });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENT_FOLLOW_UPD.ToString(), Title = Lang.SMS_AGENT_FOLLOW_UPD });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MACAU.ToString(), Title = Lang.SMS_SHAREROLLING_MACAU });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MANILA.ToString(), Title = Lang.SMS_SHAREROLLING_MANILA });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MIX.ToString(), Title = Lang.SMS_SHAREROLLING_MIX });
+
         }
 
         public static List<Option> Options {
