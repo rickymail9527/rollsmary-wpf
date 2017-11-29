@@ -830,7 +830,12 @@ namespace RollsMary.Place.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //Load Agent Html Info
-                    ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+
+                    if (__crmBarV2_OnOff) {
+                        UcCRMTopBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
+                        UcCRMRightBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
+                    } else { ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn); }
+
                     // load BPlayTranDtl
                     if (!string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay)) {
                         LoadBPlayTranDtl();
@@ -1909,12 +1914,12 @@ namespace RollsMary.Place.ViewModel {
                 GetCustomerMemberClub_CompanyRp _memClubRp = await __repository.GetCustomerMemberClub_CompanyAsync(_rt);
                 CustomerMemberClubLst = new ObservableCollection<GetCustomerMemberClub_CompanyResult>(_memClubRp.wLst);
 
-                ReloadAgentSummaryHtml();
-                //Load Bar
-                if (__crmBarV2_OnOff) {
-                    UcCRMTopBarVM.LoadAgentCRMBar(pAgentCodeIn);
-                    UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn);
-                }
+                //ReloadAgentSummaryHtml();
+                ////Load Bar
+                //if (__crmBarV2_OnOff) {
+                //    UcCRMTopBarVM.LoadAgentCRMBar(pAgentCodeIn);
+                //    UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn);
+                //}
             } catch (Exception ex) {
                 throw ex;
             } finally {

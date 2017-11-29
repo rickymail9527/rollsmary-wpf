@@ -9652,6 +9652,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIpadStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wIpadTableAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wIpadWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10357,6 +10360,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIpadStatusField.Equals(value) != true)) {
                     this.wIpadStatusField = value;
                     this.RaisePropertyChanged("wIpadStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wIpadTableAmount {
+            get {
+                return this.wIpadTableAmountField;
+            }
+            set {
+                if ((this.wIpadTableAmountField.Equals(value) != true)) {
+                    this.wIpadTableAmountField = value;
+                    this.RaisePropertyChanged("wIpadTableAmount");
                 }
             }
         }
@@ -16268,6 +16284,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIpadStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wIpadTableAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wIpadWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16946,6 +16965,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIpadStatusField.Equals(value) != true)) {
                     this.wIpadStatusField = value;
                     this.RaisePropertyChanged("wIpadStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wIpadTableAmount {
+            get {
+                return this.wIpadTableAmountField;
+            }
+            set {
+                if ((this.wIpadTableAmountField.Equals(value) != true)) {
+                    this.wIpadTableAmountField = value;
+                    this.RaisePropertyChanged("wIpadTableAmount");
                 }
             }
         }
