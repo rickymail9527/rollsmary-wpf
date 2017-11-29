@@ -164,7 +164,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         ItemList = Share.Global.OptionLst.ServiceChoiceOptLst.Options,
                         ShowType = UcListShowType.ComboCheckBox,
                         ItemListName = Lang.txtMeepUpChoice,
-
+                        IsShowText = true,
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple
                     };
 
@@ -189,6 +189,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         ItemList = Share.Global.OptionLst.MeetUpReasonOptLst.Options,
                         ShowType = UcListShowType.ComboCheckBox,
                         ItemListName = Lang.txtVisitReasonChoice,
+                        IsShowText = true,
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple
                     };
 
@@ -698,7 +699,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
             } else {
 
                 IsShowFollow = true;
-                IsShowStay = false;
+                // IsShowStay = false;
+                //臨時修改
+                IsShowStay = true;
             }
 
             SetMeetUpReasonCBStr();

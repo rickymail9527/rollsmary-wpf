@@ -149,11 +149,11 @@ namespace RollsMary.Operate.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrNeedMotifyRatio);
                 return false;
             }
-            //Task #37422 黑名單客人不能開新營運數(營運單)(待確認)
-            //if (OperateTranDtl.wStatusOperate == "1" && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
-            //             ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
-            //             return false;
-            //         }
+            //Task #37422 黑名單客人不能開新營運數(營運單)
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
+                return false;
+            }
 
             #region 檢查跟單員工
             string __compExclude = SysInfo.GetLoginInfoSysParam("COMP_EXCLUDE_FOLLOWER", "");

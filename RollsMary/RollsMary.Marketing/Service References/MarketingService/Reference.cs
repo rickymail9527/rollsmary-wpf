@@ -4550,6 +4550,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTeamRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4626,6 +4629,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
                     this.wRoleField = value;
                     this.RaisePropertyChanged("wRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTeamRID {
+            get {
+                return this.wTeamRIDField;
+            }
+            set {
+                if ((this.wTeamRIDField.Equals(value) != true)) {
+                    this.wTeamRIDField = value;
+                    this.RaisePropertyChanged("wTeamRID");
                 }
             }
         }
@@ -6901,6 +6917,9 @@ namespace RollsMary.Marketing.MarketingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtlResult[] pLstField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDResult[] pMainLstField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long pAgentFollowMovementRid {
             get {
@@ -6918,6 +6937,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDResult[] pMainLst {
+            get {
+                return this.pMainLstField;
+            }
+            set {
+                this.pMainLstField = value;
             }
         }
     }
