@@ -468,7 +468,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pTeamName, pRt.pDeptRID, pRt.pDeptCode, pRt.pLineGrp, pRt.pStatus, pRt.pYearMth, pRt.pUsrId).ToList();
+                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pUsrId).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
