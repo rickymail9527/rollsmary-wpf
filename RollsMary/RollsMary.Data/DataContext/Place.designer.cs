@@ -942,6 +942,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pCompNo, pDeviceUID);
 			return ((ISingleResult<GetQuickTranRequestByStaffResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustWinLossTran_MDAgentType")]
+		public ISingleResult<GetCustWinLossTran_MDAgentTypeResult> GetCustWinLossTran_MDAgentType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustWinLossTranRID);
+			return ((ISingleResult<GetCustWinLossTran_MDAgentTypeResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTableTranResult
@@ -34753,6 +34760,32 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCustWinLossTran_MDAgentTypeResult
+	{
+		
+		private string _wMDAgentType;
+		
+		public GetCustWinLossTran_MDAgentTypeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentType", DbType="VarChar(15)")]
+		public string wMDAgentType
+		{
+			get
+			{
+				return this._wMDAgentType;
+			}
+			set
+			{
+				if ((this._wMDAgentType != value))
+				{
+					this._wMDAgentType = value;
 				}
 			}
 		}

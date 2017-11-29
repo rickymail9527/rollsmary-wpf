@@ -2553,6 +2553,24 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public GetCustWinLossTran_MDAgentTypeResult GetCustWinLossTran_MDAgentType(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetCustWinLossTran_MDAgentTypeResult _rtn = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+
+                    _rtn = _dc.GetCustWinLossTran_MDAgentType(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #region CallApi
         private string CreateFormattedPostRequest(ICollection<KeyValuePair<string, string>> values) {
             var paramterBuilder = new StringBuilder();

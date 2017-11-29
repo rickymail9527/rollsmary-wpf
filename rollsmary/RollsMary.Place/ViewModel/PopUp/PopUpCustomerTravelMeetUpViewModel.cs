@@ -541,7 +541,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 IsShowTravelList = true;
                 curGetCustWinLossTranByCompV2 = (GetCustWinLossTranByCompV2Result)ParamIn.bData;
-                MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
+
+                LoadMDAgentType(curGetCustWinLossTranByCompV2.RowID);
+                //MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
 
                 LoadTravelList(new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
@@ -572,6 +574,25 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     if (_u.wRecordCount > 0) {
 
                         GetAgentTripListByRollInTimeData = _u.wLst.ToList();
+
+                    }
+                }
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
+        }
+
+        private async void LoadMDAgentType(long pRowID) {
+
+            try {
+
+                GetCustWinLossTran_MDAgentTypeRp _u = await __repository.GetCustWinLossTran_MDAgentType(pRowID);
+                if (_u.msg == "OK") {
+                    if (_u.wData != null) {
+
+                        MeetUpAgentTypeKey = _u.wData.wMDAgentType;
 
                     }
                 }

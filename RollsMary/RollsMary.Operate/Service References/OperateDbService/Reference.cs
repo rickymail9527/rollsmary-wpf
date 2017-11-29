@@ -139,6 +139,211 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="WriteUserEnquiryLogRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class WriteUserEnquiryLogRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pActionDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pComputerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pImgTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pMacAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPageNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRecordTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUserRIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAction {
+            get {
+                return this.pActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pActionField, value) != true)) {
+                    this.pActionField = value;
+                    this.RaisePropertyChanged("pAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pActionDesc {
+            get {
+                return this.pActionDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pActionDescField, value) != true)) {
+                    this.pActionDescField = value;
+                    this.RaisePropertyChanged("pActionDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pComputerName {
+            get {
+                return this.pComputerNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pComputerNameField, value) != true)) {
+                    this.pComputerNameField = value;
+                    this.RaisePropertyChanged("pComputerName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pImgType {
+            get {
+                return this.pImgTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pImgTypeField, value) != true)) {
+                    this.pImgTypeField = value;
+                    this.RaisePropertyChanged("pImgType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pMacAddress {
+            get {
+                return this.pMacAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pMacAddressField, value) != true)) {
+                    this.pMacAddressField = value;
+                    this.RaisePropertyChanged("pMacAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPage {
+            get {
+                return this.pPageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pPageField, value) != true)) {
+                    this.pPageField = value;
+                    this.RaisePropertyChanged("pPage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPageName {
+            get {
+                return this.pPageNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pPageNameField, value) != true)) {
+                    this.pPageNameField = value;
+                    this.RaisePropertyChanged("pPageName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRecordType {
+            get {
+                return this.pRecordTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRecordTypeField, value) != true)) {
+                    this.pRecordTypeField = value;
+                    this.RaisePropertyChanged("pRecordType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUserRID {
+            get {
+                return this.pUserRIDField;
+            }
+            set {
+                if ((this.pUserRIDField.Equals(value) != true)) {
+                    this.pUserRIDField = value;
+                    this.RaisePropertyChanged("pUserRID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetOperateCompCreditRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class SetOperateCompCreditRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7116,211 +7321,6 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="WriteUserEnquiryLogRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
-    [System.SerializableAttribute()]
-    public partial class WriteUserEnquiryLogRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pActionDescField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pComputerNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pImgTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pMacAddressField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pPageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pPageNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRecordTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pUserRIDField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAction {
-            get {
-                return this.pActionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pActionField, value) != true)) {
-                    this.pActionField = value;
-                    this.RaisePropertyChanged("pAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pActionDesc {
-            get {
-                return this.pActionDescField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pActionDescField, value) != true)) {
-                    this.pActionDescField = value;
-                    this.RaisePropertyChanged("pActionDesc");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                if ((this.pCompNoField.Equals(value) != true)) {
-                    this.pCompNoField = value;
-                    this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pComputerName {
-            get {
-                return this.pComputerNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pComputerNameField, value) != true)) {
-                    this.pComputerNameField = value;
-                    this.RaisePropertyChanged("pComputerName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pImgType {
-            get {
-                return this.pImgTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pImgTypeField, value) != true)) {
-                    this.pImgTypeField = value;
-                    this.RaisePropertyChanged("pImgType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pMacAddress {
-            get {
-                return this.pMacAddressField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pMacAddressField, value) != true)) {
-                    this.pMacAddressField = value;
-                    this.RaisePropertyChanged("pMacAddress");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pPage {
-            get {
-                return this.pPageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pPageField, value) != true)) {
-                    this.pPageField = value;
-                    this.RaisePropertyChanged("pPage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pPageName {
-            get {
-                return this.pPageNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pPageNameField, value) != true)) {
-                    this.pPageNameField = value;
-                    this.RaisePropertyChanged("pPageName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRecordType {
-            get {
-                return this.pRecordTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRecordTypeField, value) != true)) {
-                    this.pRecordTypeField = value;
-                    this.RaisePropertyChanged("pRecordType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pUserRID {
-            get {
-                return this.pUserRIDField;
-            }
-            set {
-                if ((this.pUserRIDField.Equals(value) != true)) {
-                    this.pUserRIDField = value;
-                    this.RaisePropertyChanged("pUserRID");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateCompLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class GetOperateCompLstRt : RollsMary.Base.BaseService.BaseListRt {
@@ -11964,13 +11964,6 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetOperateCompRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class SetOperateCompRp : RollsMary.Base.BaseService.BaseRp {
@@ -12311,6 +12304,13 @@ namespace RollsMary.Operate.OperateDbService {
                 this.wOpeateTranDtlResultField = value;
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
