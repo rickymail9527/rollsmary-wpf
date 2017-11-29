@@ -830,6 +830,7 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamRolling_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamTarget_MDMonthlyReportRp.cs" />

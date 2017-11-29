@@ -279,8 +279,8 @@ namespace RollsMary.Marketing.Helpers {
                         wRankDisplay = _rankDisplay,
                         wToolTipLine1 = (string.Format("{0}({1})", Func.GetValueByBase((pBarType == MDChartBarType.Rolling) ? (s.wTotalRollingHKD ?? 0) : (s.wTotalWinLossHKD ?? 0)).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.tenk)),
                         wToolTipLine2 = (string.Format("{0} : {1}{2}{3}", _tooltipline2, Lang.global_txtNumber, ((pBarType == MDChartBarType.Rolling) ? s.wRollingRank : s.wWinLossRank), Lang.global_txtPoint)),
-                        wShowShare = s.wIsShareHolder == 'Y',
-                        wShowMarketLevelType = s.wIsStar == 'Y'
+                        wShowShare = s.wIsShareHolder == "Y",
+                        wShowMarketLevelType = s.wIsStar == "Y"
                     });
                 });
                 return _barList;

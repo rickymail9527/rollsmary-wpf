@@ -174,6 +174,18 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
+        private string __role;
+        public string Role {
+            get { return __role; }
+            set { Set(() => Role, ref __role, value); }
+        }
+
+        private long __teamRID;
+        public long TeamRID {
+            get { return __teamRID; }
+            set { Set(() => TeamRID, ref __teamRID, value); }
+        }
+
         private void onSearchAgentLstCommand() {
             LoadAgentLst();
         }
@@ -211,6 +223,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.bSort = Sort;
                 _rt.bPageNum = UcPagerVM.PageNum;
                 _rt.bPageSize = UcPagerVM.PageSize;
+                _rt.pRole = Role;
+                _rt.pTeamRID = TeamRID;
 
                 GetMDAgentNewAssignList_MDDRp _rp = await __repository.GetMDAgentNewAssignList_MDD(_rt);
                 if (_rp.msg == "OK") {
