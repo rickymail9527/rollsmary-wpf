@@ -24249,9 +24249,6 @@
   <data name="txtxFailedTofind" xml:space="preserve">
     <value>查詢不到</value>
   </data>
-  <data name="txtCustNotInBlackList" xml:space="preserve">
-    <value>客人不是黑名單</value>
-  </data>
   <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
     <value>停用或完成的狀態下不能保存</value>
   </data>

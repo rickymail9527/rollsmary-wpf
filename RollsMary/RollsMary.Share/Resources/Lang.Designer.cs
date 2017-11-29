@@ -22246,15 +22246,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客人不是黑名單.
-        /// </summary>
-        public static string txtCustNotInBlackList {
-            get {
-                return ResourceManager.GetString("txtCustNotInBlackList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 客人.
         /// </summary>
         public static string txtCustomer {
