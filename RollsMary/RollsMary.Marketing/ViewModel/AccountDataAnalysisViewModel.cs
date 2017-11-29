@@ -309,6 +309,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
                     _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
 
+                    filterTeamListByYearMonth();
+
                     // _spvm.UcDateVM.wIsEnabled = false;
                     // InitControl();
                 }
