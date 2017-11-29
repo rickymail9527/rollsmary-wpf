@@ -8530,6 +8530,20 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
             try {
+                string _agentCodeIn = pRt.pAgentCodeIn;
+                string _agentCode = pRt.pAgentCode;
+                if (string.IsNullOrEmpty(_agentCodeIn)) {
+                    GetAgentByCodeRt _getAgentByCodeRt = new GetAgentByCodeRt() { pAgentCode = _agentCode, pLineGrp = string.Empty };
+                    List<GetAgentByCodeResult> _getAgentByCodeLst = GetAgentByCode(_getAgentByCodeRt, ref pMsg);
+                    if (pMsg == "OK") {
+                        if (_getAgentByCodeLst != null && _getAgentByCodeLst.Count > 0) {
+                            pRt.pAgentCodeIn = _getAgentByCodeLst.Select(s => s.wAgentCodeIn).FirstOrDefault();
+                        } else {
+                            pMsg = Lang.txtxFailedTofind + "AgentCodeIn";
+                        }
+                    }
+                }
+
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
                 _rtnLst = _client.GetCustBlackList(pRt, ref pMsg).ToList();
 
@@ -8558,6 +8572,8 @@ namespace RollsMary.Data.Infos.WebApi {
 
                     }
 
+                } else {
+                    pMsg = "沒有找到黑名單";
                 }
             } catch (Exception _ex) {
 

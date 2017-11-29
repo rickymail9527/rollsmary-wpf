@@ -2573,9 +2573,9 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDAgentFollowMovementDtl")]
-		public ISingleResult<GetRptMDAgentFollowMovementDtlResult> GetRptMDAgentFollowMovementDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentFollowTranRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pExportPDFBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] ref string pOutExportPDFVersion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] ref System.Nullable<System.DateTime> pOutExportPDFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] ref string pOutExportPDFByCName)
+		public ISingleResult<GetRptMDAgentFollowMovementDtlResult> GetRptMDAgentFollowMovementDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentFollowMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pExportPDFBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] ref string pOutExportPDFVersion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] ref System.Nullable<System.DateTime> pOutExportPDFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] ref string pOutExportPDFByCName)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentFollowTranRid, pExportPDFBy, pLineGrp, pOutExportPDFVersion, pOutExportPDFDate, pOutExportPDFByCName);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentFollowMovementRid, pExportPDFBy, pLineGrp, pOutExportPDFVersion, pOutExportPDFDate, pOutExportPDFByCName);
 			pOutExportPDFVersion = ((string)(result.GetParameterValue(3)));
 			pOutExportPDFDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
 			pOutExportPDFByCName = ((string)(result.GetParameterValue(5)));
@@ -143778,11 +143778,23 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetRptMDAgentFollowMovementDtlResult
 	{
 		
+		private long _RowID;
+		
+		private long _wAgentFollowMovementRid;
+		
+		private System.Nullable<long> _wAgentFollowDtlRid;
+		
+		private string _wAgentCodeIn;
+		
 		private string _wAgentCode_Display;
 		
 		private string _wAgentCName;
 		
+		private System.Nullable<long> _wTeamRid_org;
+		
 		private string _wTeamName_org;
+		
+		private System.Nullable<long> _wUsrRid_org;
 		
 		private string _wUsrCName_org;
 		
@@ -143790,27 +143802,15 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private char _wAction;
 		
+		private System.Nullable<long> _wTeamRid;
+		
 		private string _wTeamName;
+		
+		private System.Nullable<long> _wUsrRid;
 		
 		private string _wUsrCName;
 		
 		private System.Nullable<char> _wIsMainInCharge;
-		
-		private long _RowID;
-		
-		private long _wAgentFollowTranRid;
-		
-		private System.Nullable<long> _wAgentFollowDtlRid;
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<long> _wTeamRid;
-		
-		private System.Nullable<long> _wUsrRid;
-		
-		private System.Nullable<long> _wTeamRid_org;
-		
-		private System.Nullable<long> _wUsrRid_org;
 		
 		private System.DateTime _wUpdDt;
 		
@@ -143818,6 +143818,70 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		public GetRptMDAgentFollowMovementDtlResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowMovementRid", DbType="BigInt NOT NULL")]
+		public long wAgentFollowMovementRid
+		{
+			get
+			{
+				return this._wAgentFollowMovementRid;
+			}
+			set
+			{
+				if ((this._wAgentFollowMovementRid != value))
+				{
+					this._wAgentFollowMovementRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowDtlRid", DbType="BigInt")]
+		public System.Nullable<long> wAgentFollowDtlRid
+		{
+			get
+			{
+				return this._wAgentFollowDtlRid;
+			}
+			set
+			{
+				if ((this._wAgentFollowDtlRid != value))
+				{
+					this._wAgentFollowDtlRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
@@ -143852,6 +143916,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid_org", DbType="BigInt")]
+		public System.Nullable<long> wTeamRid_org
+		{
+			get
+			{
+				return this._wTeamRid_org;
+			}
+			set
+			{
+				if ((this._wTeamRid_org != value))
+				{
+					this._wTeamRid_org = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName_org", DbType="NVarChar(40)")]
 		public string wTeamName_org
 		{
@@ -143864,6 +143944,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTeamName_org != value))
 				{
 					this._wTeamName_org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid_org", DbType="BigInt")]
+		public System.Nullable<long> wUsrRid_org
+		{
+			get
+			{
+				return this._wUsrRid_org;
+			}
+			set
+			{
+				if ((this._wUsrRid_org != value))
+				{
+					this._wUsrRid_org = value;
 				}
 			}
 		}
@@ -143916,6 +144012,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt")]
+		public System.Nullable<long> wTeamRid
+		{
+			get
+			{
+				return this._wTeamRid;
+			}
+			set
+			{
+				if ((this._wTeamRid != value))
+				{
+					this._wTeamRid = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40)")]
 		public string wTeamName
 		{
@@ -143928,6 +144040,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTeamName != value))
 				{
 					this._wTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt")]
+		public System.Nullable<long> wUsrRid
+		{
+			get
+			{
+				return this._wUsrRid;
+			}
+			set
+			{
+				if ((this._wUsrRid != value))
+				{
+					this._wUsrRid = value;
 				}
 			}
 		}
@@ -143960,134 +144088,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wIsMainInCharge != value))
 				{
 					this._wIsMainInCharge = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowTranRid", DbType="BigInt NOT NULL")]
-		public long wAgentFollowTranRid
-		{
-			get
-			{
-				return this._wAgentFollowTranRid;
-			}
-			set
-			{
-				if ((this._wAgentFollowTranRid != value))
-				{
-					this._wAgentFollowTranRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowDtlRid", DbType="BigInt")]
-		public System.Nullable<long> wAgentFollowDtlRid
-		{
-			get
-			{
-				return this._wAgentFollowDtlRid;
-			}
-			set
-			{
-				if ((this._wAgentFollowDtlRid != value))
-				{
-					this._wAgentFollowDtlRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt")]
-		public System.Nullable<long> wTeamRid
-		{
-			get
-			{
-				return this._wTeamRid;
-			}
-			set
-			{
-				if ((this._wTeamRid != value))
-				{
-					this._wTeamRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt")]
-		public System.Nullable<long> wUsrRid
-		{
-			get
-			{
-				return this._wUsrRid;
-			}
-			set
-			{
-				if ((this._wUsrRid != value))
-				{
-					this._wUsrRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid_org", DbType="BigInt")]
-		public System.Nullable<long> wTeamRid_org
-		{
-			get
-			{
-				return this._wTeamRid_org;
-			}
-			set
-			{
-				if ((this._wTeamRid_org != value))
-				{
-					this._wTeamRid_org = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid_org", DbType="BigInt")]
-		public System.Nullable<long> wUsrRid_org
-		{
-			get
-			{
-				return this._wUsrRid_org;
-			}
-			set
-			{
-				if ((this._wUsrRid_org != value))
-				{
-					this._wUsrRid_org = value;
 				}
 			}
 		}

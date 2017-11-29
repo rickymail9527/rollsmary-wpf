@@ -32,20 +32,25 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             try {
                 //checking parametersOPAPI_GetOpsCustBlackListInfo
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.AgentCodeIn)) {
+                    if (String.IsNullOrEmpty(_rt.AgentCodeIn) && String.IsNullOrEmpty(_rt.AgentCode)) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_code; ";
+                        _rtn.wMsg += "Missing parameter: AgentCodeIn/AgentCode; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rt.CustName)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: CustName; ";
                         _isValid = false;
                     }
                 }
                 if (_isValid) {
-                    Data.WS_OPDB.GetCustBlackListRt _custRt = new Data.WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pCust = _rt.CustName };
+                    Data.WS_OPDB.GetCustBlackListRt _custRt = new Data.WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pAgentCode = _rt.AgentCode, pCust = _rt.CustName };
                     Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betRt = new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt() { };
 
                     var _custPhotoList = _webApiInfo.OPAPI_GetCustBlackList(_custRt, ref __errMsg);
                     if (_custPhotoList == null || _custPhotoList.Count() == 0) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "Information Not Found by Agent Code ";
+                        _rtn.wMsg += "沒有找到黑名單的相似客人";
                         _isValid = false;
                         return _rtn;
                     } else {

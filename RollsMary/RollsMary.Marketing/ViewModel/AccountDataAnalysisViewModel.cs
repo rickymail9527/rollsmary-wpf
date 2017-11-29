@@ -1056,7 +1056,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void LoadTeamDetail(string pRole, long? pUsrRid, string pYearMth) {
 
-            if (pRole == "LEADER") {
+            if (pRole != "MEMBER") {
 
                 IsLeader = true;
                 VisTeamDetailLst = Visibility.Visible;

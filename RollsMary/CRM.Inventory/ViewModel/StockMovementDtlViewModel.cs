@@ -317,6 +317,7 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void NewItemDtl() {
+            StockMovementResultData.wOutWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse);
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
             _param.bPageActionType = "StockMovementDetail";
             _param.bData = StockMovementResultData;
@@ -336,7 +337,8 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void EditData(object pRecord) {
-            GetStockMovementDtlLstResult result = pRecord as GetStockMovementDtlLstResult;            
+            GetStockMovementDtlLstResult result = pRecord as GetStockMovementDtlLstResult;
+            StockMovementResultData.wOutWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse);
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockMovementResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadDtlLstData(CurrentRid);

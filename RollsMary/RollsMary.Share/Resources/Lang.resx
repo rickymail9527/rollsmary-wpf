@@ -24297,4 +24297,25 @@
   <data name="wBookingAgentRatio" xml:space="preserve">
     <value>預約戶比例</value>
   </data>
+  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
+    <value>[市場部系統]新代理跟進</value>
+  </data>
+  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
+    <value>Ipad輸贏數(萬)</value>
+  </data>
+  <data name="txtxFailedTofind" xml:space="preserve">
+    <value>查詢不到</value>
+  </data>
+  <data name="txtCustNotInBlackList" xml:space="preserve">
+    <value>客人不是黑名單</value>
+  </data>
+  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
+    <value>停用或完成的狀態下不能保存</value>
+  </data>
+  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
+  </data>
+  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
+  </data>
 </root>

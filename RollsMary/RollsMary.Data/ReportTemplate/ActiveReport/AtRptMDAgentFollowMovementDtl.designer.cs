@@ -26,30 +26,30 @@
             this.pTitle = new DataDynamics.ActiveReports.Label();
             this.hAgentCode_Display = new DataDynamics.ActiveReports.Label();
             this.hAgentCName = new DataDynamics.ActiveReports.Label();
-            this.hCustomer = new DataDynamics.ActiveReports.Label();
-            this.hRemark = new DataDynamics.ActiveReports.Label();
-            this.hDeposit = new DataDynamics.ActiveReports.Label();
-            this.tbPrintDate = new DataDynamics.ActiveReports.Label();
-            this.hUpdBy = new DataDynamics.ActiveReports.Label();
-            this.hWithdraw = new DataDynamics.ActiveReports.Label();
+            this.hTeamName = new DataDynamics.ActiveReports.Label();
+            this.hIsMainInCharge = new DataDynamics.ActiveReports.Label();
+            this.hUsrCName_org = new DataDynamics.ActiveReports.Label();
+            this.tbOutExportPDFDate = new DataDynamics.ActiveReports.Label();
+            this.hUsrCName = new DataDynamics.ActiveReports.Label();
             this.txtOutExportPDFByCName = new DataDynamics.ActiveReports.TextBox();
             this.tbOutExportPDFByCName = new DataDynamics.ActiveReports.TextBox();
-            this.hBalance = new DataDynamics.ActiveReports.Label();
-            this.hComp = new DataDynamics.ActiveReports.Label();
+            this.hAction = new DataDynamics.ActiveReports.Label();
+            this.hTeamName_org = new DataDynamics.ActiveReports.Label();
             this.txtOutExportPDFDate = new DataDynamics.ActiveReports.TextBox();
             this.tbOutExportPDFVersion = new DataDynamics.ActiveReports.Label();
             this.txtOutExportPDFVersion = new DataDynamics.ActiveReports.TextBox();
+            this.hIsMainInCharge_org = new DataDynamics.ActiveReports.Label();
             this.detail = new DataDynamics.ActiveReports.Detail();
-            this.wTranDate = new DataDynamics.ActiveReports.TextBox();
+            this.wAgentCode_Display = new DataDynamics.ActiveReports.TextBox();
             this.line21 = new DataDynamics.ActiveReports.Line();
-            this.wRemark = new DataDynamics.ActiveReports.TextBox();
-            this.wBalAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wCRAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wUpUserName = new DataDynamics.ActiveReports.TextBox();
-            this.wDepositor = new DataDynamics.ActiveReports.TextBox();
-            this.wCompName = new DataDynamics.ActiveReports.TextBox();
-            this.wCSAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wTranTypeDesc = new DataDynamics.ActiveReports.TextBox();
+            this.wIsMainInCharge_Title = new DataDynamics.ActiveReports.TextBox();
+            this.wUsrCName_org = new DataDynamics.ActiveReports.TextBox();
+            this.wUsrCName = new DataDynamics.ActiveReports.TextBox();
+            this.wTeamName = new DataDynamics.ActiveReports.TextBox();
+            this.wAgentCName = new DataDynamics.ActiveReports.TextBox();
+            this.wTeamName_org = new DataDynamics.ActiveReports.TextBox();
+            this.wIsMainInCharge_org_Title = new DataDynamics.ActiveReports.TextBox();
+            this.wAction_Title = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
@@ -58,28 +58,28 @@
             ((System.ComponentModel.ISupportInitialize)(this.pTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hAgentCode_Display)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hAgentCName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hTeamName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hIsMainInCharge)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hUsrCName_org)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFDate)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hUsrCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFByCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFByCName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hBalance)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hComp)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hAction)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hTeamName_org)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFVersion)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFVersion)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCompName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTranTypeDesc)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hIsMainInCharge_org)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentCode_Display)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wIsMainInCharge_Title)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wUsrCName_org)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wUsrCName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTeamName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentCName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTeamName_org)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wIsMainInCharge_org_Title)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAction_Title)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -88,26 +88,25 @@
             this.pTitle,
             this.hAgentCode_Display,
             this.hAgentCName,
-            this.hCustomer,
-            this.hRemark,
-            this.hDeposit,
-            this.tbPrintDate,
-            this.hUpdBy,
-            this.hWithdraw,
+            this.hTeamName,
+            this.hIsMainInCharge,
+            this.hUsrCName_org,
+            this.tbOutExportPDFDate,
+            this.hUsrCName,
             this.txtOutExportPDFByCName,
             this.tbOutExportPDFByCName,
-            this.hBalance,
-            this.hComp,
+            this.hAction,
+            this.hTeamName_org,
             this.txtOutExportPDFDate,
             this.tbOutExportPDFVersion,
-            this.txtOutExportPDFVersion});
+            this.txtOutExportPDFVersion,
+            this.hIsMainInCharge_org});
             this.pageHeader.Height = 1.32725F;
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
             // 
             // pTitle
             // 
-            this.pTitle.DataField = "=param:pCompGroupName";
             this.pTitle.Height = 0.294F;
             this.pTitle.HyperLink = null;
             this.pTitle.Left = 0.002000093F;
@@ -143,85 +142,71 @@
             this.hAgentCName.Top = 1.121F;
             this.hAgentCName.Width = 1.3F;
             // 
-            // hCustomer
+            // hTeamName
             // 
-            this.hCustomer.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hCustomer.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hCustomer.Height = 0.2F;
-            this.hCustomer.HyperLink = null;
-            this.hCustomer.Left = 7.282001F;
-            this.hCustomer.Name = "hCustomer";
-            this.hCustomer.Style = "font-family: PMingLiU; font-weight: bold; text-align: center";
-            this.hCustomer.Text = "跟進組別(新)";
-            this.hCustomer.Top = 1.121F;
-            this.hCustomer.Width = 1.3F;
+            this.hTeamName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hTeamName.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hTeamName.Height = 0.2F;
+            this.hTeamName.HyperLink = null;
+            this.hTeamName.Left = 7.292F;
+            this.hTeamName.Name = "hTeamName";
+            this.hTeamName.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
+            this.hTeamName.Text = "跟進組別(新)";
+            this.hTeamName.Top = 1.121F;
+            this.hTeamName.Width = 1.3F;
             // 
-            // hRemark
+            // hIsMainInCharge
             // 
-            this.hRemark.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Height = 0.2F;
-            this.hRemark.HyperLink = null;
-            this.hRemark.Left = 9.882001F;
-            this.hRemark.Name = "hRemark";
-            this.hRemark.Style = "font-family: PMingLiU; font-weight: bold";
-            this.hRemark.Text = "主/副跟進(新)";
-            this.hRemark.Top = 1.121F;
-            this.hRemark.Width = 1.3F;
+            this.hIsMainInCharge.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hIsMainInCharge.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hIsMainInCharge.Height = 0.2F;
+            this.hIsMainInCharge.HyperLink = null;
+            this.hIsMainInCharge.Left = 9.892F;
+            this.hIsMainInCharge.Name = "hIsMainInCharge";
+            this.hIsMainInCharge.Style = "font-family: PMingLiU; font-weight: bold";
+            this.hIsMainInCharge.Text = "主/副跟進(新)";
+            this.hIsMainInCharge.Top = 1.121F;
+            this.hIsMainInCharge.Width = 1.3F;
             // 
-            // hDeposit
+            // hUsrCName_org
             // 
-            this.hDeposit.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hDeposit.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hDeposit.Height = 0.2F;
-            this.hDeposit.HyperLink = null;
-            this.hDeposit.Left = 3.902F;
-            this.hDeposit.Name = "hDeposit";
-            this.hDeposit.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
-            this.hDeposit.Text = "跟進員工(現)";
-            this.hDeposit.Top = 1.121F;
-            this.hDeposit.Width = 1.3F;
+            this.hUsrCName_org.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hUsrCName_org.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hUsrCName_org.Height = 0.2F;
+            this.hUsrCName_org.HyperLink = null;
+            this.hUsrCName_org.Left = 3.902F;
+            this.hUsrCName_org.Name = "hUsrCName_org";
+            this.hUsrCName_org.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
+            this.hUsrCName_org.Text = "跟進員工(現)";
+            this.hUsrCName_org.Top = 1.121F;
+            this.hUsrCName_org.Width = 1.3F;
             // 
-            // tbPrintDate
+            // tbOutExportPDFDate
             // 
-            this.tbPrintDate.Height = 0.2F;
-            this.tbPrintDate.HyperLink = null;
-            this.tbPrintDate.Left = 8.239F;
-            this.tbPrintDate.Name = "tbPrintDate";
-            this.tbPrintDate.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
-            this.tbPrintDate.Text = "列印日期: ";
-            this.tbPrintDate.Top = 0.517F;
-            this.tbPrintDate.Width = 1.387001F;
+            this.tbOutExportPDFDate.Height = 0.2F;
+            this.tbOutExportPDFDate.HyperLink = null;
+            this.tbOutExportPDFDate.Left = 8.239F;
+            this.tbOutExportPDFDate.Name = "tbOutExportPDFDate";
+            this.tbOutExportPDFDate.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
+            this.tbOutExportPDFDate.Text = "列印日期: ";
+            this.tbOutExportPDFDate.Top = 0.517F;
+            this.tbOutExportPDFDate.Width = 1.387001F;
             // 
-            // hUpdBy
+            // hUsrCName
             // 
-            this.hUpdBy.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Height = 0.2F;
-            this.hUpdBy.HyperLink = null;
-            this.hUpdBy.Left = 8.582001F;
-            this.hUpdBy.Name = "hUpdBy";
-            this.hUpdBy.Style = "font-family: PMingLiU; font-weight: bold; text-align: center";
-            this.hUpdBy.Text = "跟進員工(新)";
-            this.hUpdBy.Top = 1.121F;
-            this.hUpdBy.Width = 1.3F;
-            // 
-            // hWithdraw
-            // 
-            this.hWithdraw.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hWithdraw.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hWithdraw.Height = 0.2F;
-            this.hWithdraw.HyperLink = null;
-            this.hWithdraw.Left = 5.212F;
-            this.hWithdraw.Name = "hWithdraw";
-            this.hWithdraw.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
-            this.hWithdraw.Text = "主/副跟進(現)";
-            this.hWithdraw.Top = 1.121F;
-            this.hWithdraw.Width = 1.3F;
+            this.hUsrCName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hUsrCName.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hUsrCName.Height = 0.2F;
+            this.hUsrCName.HyperLink = null;
+            this.hUsrCName.Left = 8.592F;
+            this.hUsrCName.Name = "hUsrCName";
+            this.hUsrCName.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
+            this.hUsrCName.Text = "跟進員工(新)";
+            this.hUsrCName.Top = 1.121F;
+            this.hUsrCName.Width = 1.3F;
             // 
             // txtOutExportPDFByCName
             // 
-            this.txtOutExportPDFByCName.DataField = "=param:pOutExportPDFByCName";
             this.txtOutExportPDFByCName.Height = 0.1995F;
             this.txtOutExportPDFByCName.Left = 0.58F;
             this.txtOutExportPDFByCName.Name = "txtOutExportPDFByCName";
@@ -240,37 +225,36 @@
             this.tbOutExportPDFByCName.Top = 0.517F;
             this.tbOutExportPDFByCName.Width = 0.58F;
             // 
-            // hBalance
+            // hAction
             // 
-            this.hBalance.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hBalance.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hBalance.Height = 0.2F;
-            this.hBalance.HyperLink = null;
-            this.hBalance.Left = 6.502F;
-            this.hBalance.Name = "hBalance";
-            this.hBalance.Style = "font-family: PMingLiU; font-weight: bold; text-align: right";
-            this.hBalance.Text = "";
-            this.hBalance.Top = 1.121F;
-            this.hBalance.Width = 0.78F;
+            this.hAction.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hAction.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hAction.Height = 0.2F;
+            this.hAction.HyperLink = null;
+            this.hAction.Left = 6.512F;
+            this.hAction.Name = "hAction";
+            this.hAction.Style = "font-family: PMingLiU; font-weight: bold; text-align: right";
+            this.hAction.Text = "";
+            this.hAction.Top = 1.121F;
+            this.hAction.Width = 0.78F;
             // 
-            // hComp
+            // hTeamName_org
             // 
-            this.hComp.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hComp.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hComp.Height = 0.2F;
-            this.hComp.HyperLink = null;
-            this.hComp.Left = 2.602F;
-            this.hComp.Name = "hComp";
-            this.hComp.Style = "font-family: PMingLiU; font-weight: bold";
-            this.hComp.Text = "跟進組別(現)";
-            this.hComp.Top = 1.121F;
-            this.hComp.Width = 1.3F;
+            this.hTeamName_org.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hTeamName_org.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hTeamName_org.Height = 0.2F;
+            this.hTeamName_org.HyperLink = null;
+            this.hTeamName_org.Left = 2.602F;
+            this.hTeamName_org.Name = "hTeamName_org";
+            this.hTeamName_org.Style = "font-family: PMingLiU; font-weight: bold";
+            this.hTeamName_org.Text = "跟進組別(現)";
+            this.hTeamName_org.Top = 1.121F;
+            this.hTeamName_org.Width = 1.3F;
             // 
             // txtOutExportPDFDate
             // 
-            this.txtOutExportPDFDate.DataField = "=param:pOutExportPDFDate";
             this.txtOutExportPDFDate.Height = 0.2F;
-            this.txtOutExportPDFDate.Left = 9.639F;
+            this.txtOutExportPDFDate.Left = 9.629001F;
             this.txtOutExportPDFDate.Name = "txtOutExportPDFDate";
             this.txtOutExportPDFDate.Text = "@pOutExportPDFDate";
             this.txtOutExportPDFDate.Top = 0.517F;
@@ -289,43 +273,55 @@
             // 
             // txtOutExportPDFVersion
             // 
-            this.txtOutExportPDFVersion.DataField = "=param:pOutExportPDFVersion";
             this.txtOutExportPDFVersion.Height = 0.2F;
-            this.txtOutExportPDFVersion.Left = 9.639F;
+            this.txtOutExportPDFVersion.Left = 9.629001F;
             this.txtOutExportPDFVersion.Name = "txtOutExportPDFVersion";
             this.txtOutExportPDFVersion.Text = "@pOutExportPDFVersion";
             this.txtOutExportPDFVersion.Top = 0.802F;
             this.txtOutExportPDFVersion.Width = 1.222F;
             // 
+            // hIsMainInCharge_org
+            // 
+            this.hIsMainInCharge_org.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hIsMainInCharge_org.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.hIsMainInCharge_org.Height = 0.2F;
+            this.hIsMainInCharge_org.HyperLink = null;
+            this.hIsMainInCharge_org.Left = 5.212F;
+            this.hIsMainInCharge_org.Name = "hIsMainInCharge_org";
+            this.hIsMainInCharge_org.Style = "font-family: PMingLiU; font-weight: bold; text-align: left";
+            this.hIsMainInCharge_org.Text = "主/副跟進(現)";
+            this.hIsMainInCharge_org.Top = 1.121F;
+            this.hIsMainInCharge_org.Width = 1.3F;
+            // 
             // detail
             // 
             this.detail.ColumnSpacing = 0F;
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.wTranDate,
+            this.wAgentCode_Display,
             this.line21,
-            this.wRemark,
-            this.wBalAmt,
-            this.wCRAmt,
-            this.wUpUserName,
-            this.wDepositor,
-            this.wCompName,
-            this.wCSAmt,
-            this.wTranTypeDesc});
+            this.wIsMainInCharge_Title,
+            this.wUsrCName_org,
+            this.wUsrCName,
+            this.wTeamName,
+            this.wAgentCName,
+            this.wTeamName_org,
+            this.wIsMainInCharge_org_Title,
+            this.wAction_Title});
             this.detail.Height = 0.22125F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
-            // wTranDate
+            // wAgentCode_Display
             // 
-            this.wTranDate.DataField = "wAgentCode_Display";
-            this.wTranDate.Height = 0.2F;
-            this.wTranDate.Left = 0F;
-            this.wTranDate.Name = "wTranDate";
-            this.wTranDate.OutputFormat = "yyyy-MM-dd";
-            this.wTranDate.Style = "font-family: PMingLiU; text-align: left";
-            this.wTranDate.Text = "wAgentCode_Display";
-            this.wTranDate.Top = 0F;
-            this.wTranDate.Width = 1.302F;
+            this.wAgentCode_Display.DataField = "wAgentCode_Display";
+            this.wAgentCode_Display.Height = 0.2F;
+            this.wAgentCode_Display.Left = 0F;
+            this.wAgentCode_Display.Name = "wAgentCode_Display";
+            this.wAgentCode_Display.OutputFormat = "yyyy-MM-dd";
+            this.wAgentCode_Display.Style = "font-family: PMingLiU; text-align: left";
+            this.wAgentCode_Display.Text = "wAgentCode_Display";
+            this.wAgentCode_Display.Top = 0F;
+            this.wAgentCode_Display.Width = 1.302F;
             // 
             // line21
             // 
@@ -342,98 +338,96 @@
             this.line21.Y1 = 0F;
             this.line21.Y2 = 0.2F;
             // 
-            // wRemark
+            // wIsMainInCharge_Title
             // 
-            this.wRemark.DataField = "wIsMainInCharge";
-            this.wRemark.Height = 0.2F;
-            this.wRemark.Left = 9.882001F;
-            this.wRemark.Name = "wRemark";
-            this.wRemark.Style = "font-family: PMingLiU";
-            this.wRemark.Text = "wIsMainInCharge";
-            this.wRemark.Top = 0F;
-            this.wRemark.Width = 1.3F;
+            this.wIsMainInCharge_Title.DataField = "wIsMainInCharge_Title";
+            this.wIsMainInCharge_Title.Height = 0.2F;
+            this.wIsMainInCharge_Title.Left = 9.892F;
+            this.wIsMainInCharge_Title.Name = "wIsMainInCharge_Title";
+            this.wIsMainInCharge_Title.Style = "font-family: PMingLiU";
+            this.wIsMainInCharge_Title.Text = "wIsMainInCharge_Title";
+            this.wIsMainInCharge_Title.Top = 0F;
+            this.wIsMainInCharge_Title.Width = 1.3F;
             // 
-            // wBalAmt
+            // wUsrCName_org
             // 
-            this.wBalAmt.DataField = "wAction";
-            this.wBalAmt.Height = 0.2F;
-            this.wBalAmt.Left = 6.502F;
-            this.wBalAmt.Name = "wBalAmt";
-            this.wBalAmt.OutputFormat = "#,##0.0###";
-            this.wBalAmt.Style = "color: Black; font-family: PMingLiU; font-size: 10pt; text-align: left; ddo-char-" +
-    "set: 0";
-            this.wBalAmt.Text = "wAction";
-            this.wBalAmt.Top = 0F;
-            this.wBalAmt.Width = 0.7799997F;
+            this.wUsrCName_org.DataField = "wUsrCName_org";
+            this.wUsrCName_org.Height = 0.2F;
+            this.wUsrCName_org.Left = 3.902F;
+            this.wUsrCName_org.Name = "wUsrCName_org";
+            this.wUsrCName_org.OutputFormat = "#,##0.0###";
+            this.wUsrCName_org.Style = "color: Black; font-family: PMingLiU; font-size: 10pt; text-align: left";
+            this.wUsrCName_org.Text = "wUsrCName_org";
+            this.wUsrCName_org.Top = 0F;
+            this.wUsrCName_org.Width = 1.299999F;
             // 
-            // wCRAmt
+            // wUsrCName
             // 
-            this.wCRAmt.DataField = "wUsrCName";
-            this.wCRAmt.Height = 0.2F;
-            this.wCRAmt.Left = 3.902F;
-            this.wCRAmt.Name = "wCRAmt";
-            this.wCRAmt.OutputFormat = "#,##0.0###";
-            this.wCRAmt.Style = "color: Black; font-family: PMingLiU; font-size: 10pt; text-align: left";
-            this.wCRAmt.Text = "wUsrCName";
-            this.wCRAmt.Top = 0F;
-            this.wCRAmt.Width = 1.3F;
+            this.wUsrCName.DataField = "wUsrCName";
+            this.wUsrCName.Height = 0.2F;
+            this.wUsrCName.Left = 8.592F;
+            this.wUsrCName.Name = "wUsrCName";
+            this.wUsrCName.Style = "font-family: PMingLiU; text-align: left";
+            this.wUsrCName.Text = "wUsrCName";
+            this.wUsrCName.Top = 0F;
+            this.wUsrCName.Width = 1.3F;
             // 
-            // wUpUserName
+            // wTeamName
             // 
-            this.wUpUserName.DataField = "wUsrCName";
-            this.wUpUserName.Height = 0.2F;
-            this.wUpUserName.Left = 8.582001F;
-            this.wUpUserName.Name = "wUpUserName";
-            this.wUpUserName.Style = "font-family: PMingLiU; text-align: left";
-            this.wUpUserName.Text = "wUsrCName";
-            this.wUpUserName.Top = 0F;
-            this.wUpUserName.Width = 1.299999F;
+            this.wTeamName.DataField = "wTeamName";
+            this.wTeamName.Height = 0.2F;
+            this.wTeamName.Left = 7.292F;
+            this.wTeamName.Name = "wTeamName";
+            this.wTeamName.Style = "font-family: PMingLiU; text-align: left";
+            this.wTeamName.Text = "wTeamName";
+            this.wTeamName.Top = 0F;
+            this.wTeamName.Width = 1.3F;
             // 
-            // wDepositor
+            // wAgentCName
             // 
-            this.wDepositor.DataField = "wTeamName";
-            this.wDepositor.Height = 0.2F;
-            this.wDepositor.Left = 7.282001F;
-            this.wDepositor.Name = "wDepositor";
-            this.wDepositor.Style = "font-family: PMingLiU; text-align: left";
-            this.wDepositor.Text = "wTeamName";
-            this.wDepositor.Top = 0F;
-            this.wDepositor.Width = 1.3F;
+            this.wAgentCName.DataField = "wAgentCName";
+            this.wAgentCName.Height = 0.2F;
+            this.wAgentCName.Left = 1.302F;
+            this.wAgentCName.Name = "wAgentCName";
+            this.wAgentCName.OutputFormat = "HH:mm";
+            this.wAgentCName.Style = "font-family: PMingLiU; text-align: left";
+            this.wAgentCName.Text = "wAgentCName";
+            this.wAgentCName.Top = 0F;
+            this.wAgentCName.Width = 1.3F;
             // 
-            // wCompName
+            // wTeamName_org
             // 
-            this.wCompName.DataField = "wAgentCName";
-            this.wCompName.Height = 0.2F;
-            this.wCompName.Left = 1.302F;
-            this.wCompName.Name = "wCompName";
-            this.wCompName.OutputFormat = "HH:mm";
-            this.wCompName.Style = "font-family: PMingLiU; text-align: left";
-            this.wCompName.Text = "wAgentCName";
-            this.wCompName.Top = 0F;
-            this.wCompName.Width = 1.3F;
+            this.wTeamName_org.DataField = "wTeamName_org";
+            this.wTeamName_org.Height = 0.2F;
+            this.wTeamName_org.Left = 2.602F;
+            this.wTeamName_org.Name = "wTeamName_org";
+            this.wTeamName_org.OutputFormat = "#,##0.0###";
+            this.wTeamName_org.Style = "font-family: PMingLiU; font-size: 10pt; text-align: left; ddo-char-set: 0";
+            this.wTeamName_org.Text = "wTeamName_org";
+            this.wTeamName_org.Top = 0F;
+            this.wTeamName_org.Width = 1.3F;
             // 
-            // wCSAmt
+            // wIsMainInCharge_org_Title
             // 
-            this.wCSAmt.DataField = "wTeamName_org";
-            this.wCSAmt.Height = 0.2F;
-            this.wCSAmt.Left = 2.602F;
-            this.wCSAmt.Name = "wCSAmt";
-            this.wCSAmt.OutputFormat = "#,##0.0###";
-            this.wCSAmt.Style = "font-family: PMingLiU; font-size: 10pt; text-align: left; ddo-char-set: 0";
-            this.wCSAmt.Text = "wTeamName_org";
-            this.wCSAmt.Top = 0F;
-            this.wCSAmt.Width = 1.3F;
+            this.wIsMainInCharge_org_Title.DataField = "wIsMainInCharge_org_Title";
+            this.wIsMainInCharge_org_Title.Height = 0.2F;
+            this.wIsMainInCharge_org_Title.Left = 5.202F;
+            this.wIsMainInCharge_org_Title.Name = "wIsMainInCharge_org_Title";
+            this.wIsMainInCharge_org_Title.Style = "font-family: PMingLiU; font-size: 9pt; text-align: left";
+            this.wIsMainInCharge_org_Title.Text = "wIsMainInCharge_org_Title";
+            this.wIsMainInCharge_org_Title.Top = 0F;
+            this.wIsMainInCharge_org_Title.Width = 1.31F;
             // 
-            // wTranTypeDesc
+            // wAction_Title
             // 
-            this.wTranTypeDesc.DataField = "wIsMainInCharge_org";
-            this.wTranTypeDesc.Height = 0.2F;
-            this.wTranTypeDesc.Left = 5.202F;
-            this.wTranTypeDesc.Name = "wTranTypeDesc";
-            this.wTranTypeDesc.Style = "font-family: PMingLiU; font-size: 9pt; text-align: left";
-            this.wTranTypeDesc.Text = "wIsMainInCharge_org";
-            this.wTranTypeDesc.Top = 0F;
-            this.wTranTypeDesc.Width = 1.3F;
+            this.wAction_Title.DataField = "wAction_Title";
+            this.wAction_Title.Height = 0.2F;
+            this.wAction_Title.Left = 6.512F;
+            this.wAction_Title.Name = "wAction_Title";
+            this.wAction_Title.Style = "font-family: PMingLiU; font-size: 9pt; text-align: left";
+            this.wAction_Title.Text = "wAction_Title";
+            this.wAction_Title.Top = 0F;
+            this.wAction_Title.Width = 0.7800002F;
             // 
             // pageFooter
             // 
@@ -483,62 +477,61 @@
             ((System.ComponentModel.ISupportInitialize)(this.pTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hAgentCode_Display)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hAgentCName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hTeamName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hIsMainInCharge)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hUsrCName_org)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFDate)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hUsrCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFByCName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFByCName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hBalance)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hComp)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hAction)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hTeamName_org)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbOutExportPDFVersion)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOutExportPDFVersion)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCompName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTranTypeDesc)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.hIsMainInCharge_org)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentCode_Display)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wIsMainInCharge_Title)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wUsrCName_org)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wUsrCName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTeamName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAgentCName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTeamName_org)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wIsMainInCharge_org_Title)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wAction_Title)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
         #endregion
-
-        private DataDynamics.ActiveReports.Label pTitle;
         private DataDynamics.ActiveReports.Label hAgentCode_Display;
         private DataDynamics.ActiveReports.Label hAgentCName;
-        private DataDynamics.ActiveReports.Label hCustomer;
-        private DataDynamics.ActiveReports.Label hRemark;
-        private DataDynamics.ActiveReports.Label hDeposit;
-        private DataDynamics.ActiveReports.Label tbPrintDate;
-        private DataDynamics.ActiveReports.TextBox wTranDate;
-        private DataDynamics.ActiveReports.TextBox wDepositor;
-        private DataDynamics.ActiveReports.TextBox wTranTypeDesc;
-        private DataDynamics.ActiveReports.TextBox wCSAmt;
+        private DataDynamics.ActiveReports.Label hTeamName;
+        private DataDynamics.ActiveReports.Label hIsMainInCharge;
+        private DataDynamics.ActiveReports.Label hUsrCName_org;
+        private DataDynamics.ActiveReports.Label tbOutExportPDFDate;
         private DataDynamics.ActiveReports.Line line21;
-        private DataDynamics.ActiveReports.TextBox wRemark;
-        private DataDynamics.ActiveReports.Label hUpdBy;
-        private DataDynamics.ActiveReports.TextBox wUpUserName;
+        private DataDynamics.ActiveReports.TextBox wIsMainInCharge_Title;
+        private DataDynamics.ActiveReports.Label hUsrCName;
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
-        private DataDynamics.ActiveReports.Label hWithdraw;
-        private DataDynamics.ActiveReports.TextBox txtOutExportPDFByCName;
         private DataDynamics.ActiveReports.TextBox tbOutExportPDFByCName;
-        private DataDynamics.ActiveReports.TextBox wCRAmt;
-        private DataDynamics.ActiveReports.Label hBalance;
-        private DataDynamics.ActiveReports.TextBox wBalAmt;
-        private DataDynamics.ActiveReports.Label hComp;
-        private DataDynamics.ActiveReports.TextBox wCompName;
+        private DataDynamics.ActiveReports.Label hAction;
+        private DataDynamics.ActiveReports.Label hTeamName_org;
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
         private DataDynamics.ActiveReports.ReportFooter reportFooter1;
-        private DataDynamics.ActiveReports.TextBox txtOutExportPDFDate;
         private DataDynamics.ActiveReports.Label tbOutExportPDFVersion;
+        private DataDynamics.ActiveReports.TextBox wUsrCName;
+        private DataDynamics.ActiveReports.TextBox wTeamName;
+        private DataDynamics.ActiveReports.Label pTitle;
+        private DataDynamics.ActiveReports.TextBox txtOutExportPDFByCName;
+        private DataDynamics.ActiveReports.TextBox txtOutExportPDFDate;
         private DataDynamics.ActiveReports.TextBox txtOutExportPDFVersion;
+        private DataDynamics.ActiveReports.TextBox wAgentCode_Display;
+        private DataDynamics.ActiveReports.TextBox wUsrCName_org;
+        private DataDynamics.ActiveReports.TextBox wAgentCName;
+        private DataDynamics.ActiveReports.TextBox wTeamName_org;
+        private DataDynamics.ActiveReports.TextBox wIsMainInCharge_org_Title;
+        private DataDynamics.ActiveReports.TextBox wAction_Title;
+        private DataDynamics.ActiveReports.Label hIsMainInCharge_org;
     }
 }

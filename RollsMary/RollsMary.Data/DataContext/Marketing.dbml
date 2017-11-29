@@ -336,34 +336,6 @@
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDAgentFollowMovementDtl" Method="GetMDAgentFollowMovementDtl">
-    <Parameter Name="pAgentFollowMovementRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <ElementType Name="GetMDAgentFollowMovementDtlResult">
-      <Column Name="wIndex" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wFromTable" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTeamName_org" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wUsrCName_org" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge_org" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAgentFollowMovementRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentFollowDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTeamRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUsrRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMDAgentFollowMovement_ByRowID" Method="GetMDAgentFollowMovement_ByRowID">
     <Parameter Name="pAgentFollowMovementRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
@@ -406,6 +378,35 @@
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetMDAgentFollowMovementDtl" Method="GetMDAgentFollowMovementDtl">
+    <Parameter Name="pAgentFollowMovementRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pIsOnlyAgentFollowMovementDtl" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetMDAgentFollowMovementDtlResult">
+      <Column Name="wIndex" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wFromTable" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTeamName_org" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUsrCName_org" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge_org" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAgentFollowMovementRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentFollowDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTeamRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
   </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis" Method="GetMD_AgentDataAnalysis">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />

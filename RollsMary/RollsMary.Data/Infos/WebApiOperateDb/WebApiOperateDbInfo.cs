@@ -7,6 +7,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.Operate;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -412,7 +413,13 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _backCustLst = _dc.GetCustBlackList(pRt.pAgentCodeIn, pRt.pCust).ToList();
+                    List<GetCustBlackListResult> _getCustLst = _dc.GetCustBlackList(pRt.pAgentCodeIn, pRt.pCust).ToList();
+
+                    if (_getCustLst != null && _getCustLst.Count > 0) {
+                        _backCustLst = _getCustLst.Where(r => r.wIsBlackList == 'Y').ToList();
+                    } else {
+                        pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
+                    }
                     if (_backCustLst != null && _backCustLst.Count > 0) {
                         _custLst = (from o in _backCustLst
                                     select new OpCustBlackModel {
@@ -475,7 +482,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                                 }
                             }
                         }
-                        //获取相似客人休息
+                        //获取相似客人信息
                         if (_perLst.Count() > 0) {
                             //傳參數，從db找出Cust信息
                             List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
@@ -516,8 +523,9 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
 
                         _rtnLst.Add(_opModel);
 
+                    } else {
+                        pMsg = Lang.txtCustNotInBlackList;
                     }
-
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

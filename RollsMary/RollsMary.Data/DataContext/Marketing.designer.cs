@@ -201,13 +201,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			return ((ISingleResult<GetMDAgentFollowMovementResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentFollowMovementDtl")]
-		public ISingleResult<GetMDAgentFollowMovementDtlResult> GetMDAgentFollowMovementDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentFollowMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentFollowMovementRid, pUsrRid, pLineGrp);
-			return ((ISingleResult<GetMDAgentFollowMovementDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentFollowMovement_ByRowID")]
 		public ISingleResult<GetMDAgentFollowMovement_ByRowIDResult> GetMDAgentFollowMovement_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentFollowMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
@@ -232,6 +225,13 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentFollowMovementDtl")]
+		public ISingleResult<GetMDAgentFollowMovementDtlResult> GetMDAgentFollowMovementDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentFollowMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsOnlyAgentFollowMovementDtl)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentFollowMovementRid, pUsrRid, pLineGrp, pIsOnlyAgentFollowMovementDtl);
+			return ((ISingleResult<GetMDAgentFollowMovementDtlResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentDataAnalysis")]
@@ -4010,6 +4010,266 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		}
 	}
 	
+	public partial class GetMDAgentFollowMovement_ByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _wCreateDate;
+		
+		private long _wCreateBy;
+		
+		private string _wCreateCName;
+		
+		private char _wStatus;
+		
+		private System.Nullable<char> _wApproveStatus;
+		
+		private string _wExportPDFVersion;
+		
+		private System.Nullable<System.DateTime> _wExportPDFDate;
+		
+		private System.Nullable<long> _wExportPDFBy;
+		
+		private string _wExportPDFByCName;
+		
+		private System.DateTime _wUpdDt;
+		
+		private long _wUpdBy;
+		
+		private string _wUpdCName;
+		
+		private string _RecordState;
+		
+		public GetMDAgentFollowMovement_ByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCreateDate
+		{
+			get
+			{
+				return this._wCreateDate;
+			}
+			set
+			{
+				if ((this._wCreateDate != value))
+				{
+					this._wCreateDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateBy", DbType="BigInt NOT NULL")]
+		public long wCreateBy
+		{
+			get
+			{
+				return this._wCreateBy;
+			}
+			set
+			{
+				if ((this._wCreateBy != value))
+				{
+					this._wCreateBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateCName", DbType="NVarChar(30)")]
+		public string wCreateCName
+		{
+			get
+			{
+				return this._wCreateCName;
+			}
+			set
+			{
+				if ((this._wCreateCName != value))
+				{
+					this._wCreateCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApproveStatus", DbType="Char(1)")]
+		public System.Nullable<char> wApproveStatus
+		{
+			get
+			{
+				return this._wApproveStatus;
+			}
+			set
+			{
+				if ((this._wApproveStatus != value))
+				{
+					this._wApproveStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFVersion", DbType="VarChar(20)")]
+		public string wExportPDFVersion
+		{
+			get
+			{
+				return this._wExportPDFVersion;
+			}
+			set
+			{
+				if ((this._wExportPDFVersion != value))
+				{
+					this._wExportPDFVersion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wExportPDFDate
+		{
+			get
+			{
+				return this._wExportPDFDate;
+			}
+			set
+			{
+				if ((this._wExportPDFDate != value))
+				{
+					this._wExportPDFDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFBy", DbType="BigInt")]
+		public System.Nullable<long> wExportPDFBy
+		{
+			get
+			{
+				return this._wExportPDFBy;
+			}
+			set
+			{
+				if ((this._wExportPDFBy != value))
+				{
+					this._wExportPDFBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFByCName", DbType="NVarChar(30)")]
+		public string wExportPDFByCName
+		{
+			get
+			{
+				return this._wExportPDFByCName;
+			}
+			set
+			{
+				if ((this._wExportPDFByCName != value))
+				{
+					this._wExportPDFByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(30)")]
+		public string wUpdCName
+		{
+			get
+			{
+				return this._wUpdCName;
+			}
+			set
+			{
+				if ((this._wUpdCName != value))
+				{
+					this._wUpdCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetMDAgentFollowMovementDtlResult
 	{
 		
@@ -4391,266 +4651,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetMDAgentFollowMovement_ByRowIDResult
-	{
-		
-		private long _RowID;
-		
-		private System.DateTime _wCreateDate;
-		
-		private long _wCreateBy;
-		
-		private string _wCreateCName;
-		
-		private char _wStatus;
-		
-		private System.Nullable<char> _wApproveStatus;
-		
-		private string _wExportPDFVersion;
-		
-		private System.Nullable<System.DateTime> _wExportPDFDate;
-		
-		private System.Nullable<long> _wExportPDFBy;
-		
-		private string _wExportPDFByCName;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdCName;
-		
-		private string _RecordState;
-		
-		public GetMDAgentFollowMovement_ByRowIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCreateDate
-		{
-			get
-			{
-				return this._wCreateDate;
-			}
-			set
-			{
-				if ((this._wCreateDate != value))
-				{
-					this._wCreateDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateBy", DbType="BigInt NOT NULL")]
-		public long wCreateBy
-		{
-			get
-			{
-				return this._wCreateBy;
-			}
-			set
-			{
-				if ((this._wCreateBy != value))
-				{
-					this._wCreateBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateCName", DbType="NVarChar(30)")]
-		public string wCreateCName
-		{
-			get
-			{
-				return this._wCreateCName;
-			}
-			set
-			{
-				if ((this._wCreateCName != value))
-				{
-					this._wCreateCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApproveStatus", DbType="Char(1)")]
-		public System.Nullable<char> wApproveStatus
-		{
-			get
-			{
-				return this._wApproveStatus;
-			}
-			set
-			{
-				if ((this._wApproveStatus != value))
-				{
-					this._wApproveStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFVersion", DbType="VarChar(20)")]
-		public string wExportPDFVersion
-		{
-			get
-			{
-				return this._wExportPDFVersion;
-			}
-			set
-			{
-				if ((this._wExportPDFVersion != value))
-				{
-					this._wExportPDFVersion = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFDate", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wExportPDFDate
-		{
-			get
-			{
-				return this._wExportPDFDate;
-			}
-			set
-			{
-				if ((this._wExportPDFDate != value))
-				{
-					this._wExportPDFDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFBy", DbType="BigInt")]
-		public System.Nullable<long> wExportPDFBy
-		{
-			get
-			{
-				return this._wExportPDFBy;
-			}
-			set
-			{
-				if ((this._wExportPDFBy != value))
-				{
-					this._wExportPDFBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExportPDFByCName", DbType="NVarChar(30)")]
-		public string wExportPDFByCName
-		{
-			get
-			{
-				return this._wExportPDFByCName;
-			}
-			set
-			{
-				if ((this._wExportPDFByCName != value))
-				{
-					this._wExportPDFByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(30)")]
-		public string wUpdCName
-		{
-			get
-			{
-				return this._wUpdCName;
-			}
-			set
-			{
-				if ((this._wUpdCName != value))
-				{
-					this._wUpdCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string RecordState
-		{
-			get
-			{
-				return this._RecordState;
-			}
-			set
-			{
-				if ((this._RecordState != value))
-				{
-					this._RecordState = value;
 				}
 			}
 		}

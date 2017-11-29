@@ -17,6 +17,8 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Controls;
 using System.Collections.Generic;
+using System.Collections.Specialized;
+using CRM.Share.Global.Constants;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -43,6 +45,7 @@ namespace CRM.Inventory.ViewModel {
         #region private properties
         private IInventoryRepository _repository;
         private long _CurrentWarehouseRid;
+        private Option _CurrentSalesType;
         #endregion private properties
         public StockMovementItemDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -85,6 +88,44 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("CategoryLst");
             }
         }
+
+        private bool _IsEnableSalesType;
+        public bool IsEnableSalesType {
+            get { return this._IsEnableSalesType; }
+            set {
+                Set(() => IsEnableSalesType, ref _IsEnableSalesType, value);
+                RaisePropertyChanged("IsEnableSalesType");
+            }
+        }
+
+
+        private Option _SelectedSalesType;
+        public Option SelectedSalesType {
+            get { return this._SelectedSalesType; }
+            set {
+                Set(() => SelectedSalesType, ref _SelectedSalesType, value);
+                SetChangeSalesType();
+                RaisePropertyChanged("SelectedSalesType");
+            }
+        }
+
+        private ObservableCollection<Option> __salesTypeLst;
+        public ObservableCollection<Option> SalesTypeLst {
+            get { return this.__salesTypeLst; }
+            set {
+                Set(() => SalesTypeLst, ref __salesTypeLst, value);
+                //if (__salesTypeLst != null) {
+                //    __salesTypeLst.CollectionChanged += SalesTypeLstDataCollectionChanged;
+                //}
+            }
+        }
+
+        //private void SalesTypeLstDataCollectionChanged(object sender, NotifyCollectionChangedEventArgs e) {
+        //    if (e.OldItems != null) {
+
+        //    }
+        //}
+
 
         private string _SelectedItem;
         public string SelectedItem {
@@ -293,14 +334,24 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
+            SalesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false);
+            SelectedSalesType = SalesTypeLst.Where(q => q.Key == "NORMAL").FirstOrDefault();
+            _CurrentSalesType = SalesTypeLst.Where(q => q.Key == "NORMAL").FirstOrDefault();
+            IsEnableSalesType = true;
             IsEnable_CatergoryLst = true;
             IsEnable_ItemLst = true;
 
             if (ParamIn.bData != null) {
                 if (ParamIn.bData is GetStockMovementResult) {
                     _CurrentWarehouseRid = ((GetStockMovementResult)ParamIn.bData).wOutWarehouseRid;
+                    if (((GetStockMovementResult)ParamIn.bData).wMovementStatus != "OPEN" && ParamIn.bActionType != ActionType.INSERT) {
+                        IsEnableSalesType = false;
+                    }
                 } else if (ParamIn.bData is GetStockMovementDtlLstByItemResult) {
                     _CurrentWarehouseRid = ((GetStockMovementDtlLstByItemResult)ParamIn.bData).wOutWarehouseRid ?? 0;
+                    if (((GetStockMovementDtlLstByItemResult)ParamIn.bData).wMovementStatus != "OPEN" && ParamIn.bActionType != ActionType.INSERT) {
+                        IsEnableSalesType = false;
+                    }
                 }
             }
             LoadStockInventory();
@@ -331,6 +382,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedStatus = "A";
             }
             LoadStatus();
+            IsInitState = false;
             base.Preload();
         }
 
@@ -343,7 +395,7 @@ namespace CRM.Inventory.ViewModel {
                 return;
             }
 
-            ModelBase _param = new ModelBase() { bData = new StockMovementItemDtlView(), bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
+            ModelBase _param = new ModelBase() { bData = new StockMovementItemDtlView(), bActionType = ActionType.INSERT, bType = SelectedSalesType.Key, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
             _param.bPageActionType = "StockMovementItemDetail";
             _param.bData = StockInventoryLst;
             _param.bRefNo = SelectedItem;
@@ -373,7 +425,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             GetStockMovementItemLstResult result = pRecord as GetStockMovementItemLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockInventoryLst, bRefNo = SelectedItem, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = StockInventoryLst, bRefNo = SelectedItem, bType = SelectedSalesType.Key, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTITEMDTL };
             CreatePopup(typeof(StockMovementLotNoDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadData(CurrentRid);
             LoadDtlLstData(CurrentRid);
@@ -424,6 +476,11 @@ namespace CRM.Inventory.ViewModel {
                         }
                         SelectedItem = StockMovementDtlResultData.wItemRid.ToString();
                         SelectedStatus = StockMovementDtlResultData.wStatus.ToString();
+                        if (IsInitState) {
+                            SelectedSalesType = SalesTypeLst.Where(q => q.Key == StockMovementDtlResultData.wSalesType).FirstOrDefault();
+                            _CurrentSalesType = SalesTypeLst.Where(q => q.Key == StockMovementDtlResultData.wSalesType).FirstOrDefault();
+                        }
+
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -437,7 +494,9 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = true;
             var list = this.LoadDtlLstData(pRowID, __UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
+                list.ToList().ForEach(fe => fe.wIsEnableEdit = (SelectedSalesType.Key == "PICKUP" ? true : false));
                 StockMovementItemLstData = new ObservableCollection<GetStockMovementItemLstResult>(list);
+
                 __UcPagerVM.RecordCount = StockMovementItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
 
             } else {
@@ -447,6 +506,37 @@ namespace CRM.Inventory.ViewModel {
                 __UcPagerVM.RecordCount = 0;
             }
 
+            this.IsBusy = false;
+        }
+
+        private void RemoveAllDtlLstData(long pRowID) {
+            this.IsBusy = true;
+            var list = this.LoadDtlLstData(pRowID, 1, int.MaxValue);
+            if (list?.Any() == true) {
+                try {
+                    SetStockMovementItemRt _setRt = new SetStockMovementItemRt();
+                    GetStockMovementItemResult _rec = new GetStockMovementItemResult();
+                    List<GetStockMovementItemResult> _lst = new List<GetStockMovementItemResult>();
+                    ObservableCollection<GetStockMovementItemLstResult> _list = new ObservableCollection<GetStockMovementItemLstResult>(list);
+                    foreach (GetStockMovementItemLstResult _result in _list) {
+                        _result.wUpdBy = (long)LoginInfo.wUserRid;
+                        _result.RecordState = "D";
+                        _rec = Utils.CastWithPropertyNames<GetStockMovementItemResult>(_result);
+                        _lst.Add(_rec);
+                    }
+                    _setRt.pLst = _lst.ToArray();
+                    _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    SetStockMovementItemRp _setRp = _repository.SetStockMovementItem(_setRt);
+
+                    if (!_setRp.msg.Equals("OK")) {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Item Details - Lst Delete", ParamIn.bActionType.ToString(), _setRp.msg));
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Movement Item Details - Lst Delete", ex.Message));
+                }
+            }
             this.IsBusy = false;
         }
         private GetStockMovementItemLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
@@ -462,6 +552,7 @@ namespace CRM.Inventory.ViewModel {
                 GetStockMovementItemLstRp _u = _repository.GetStockMovementItemLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
+                        _u.wLst.ToList().ForEach(fe => fe.wIsEnableEdit = (SelectedSalesType.Key == "PICKUP" ? true : false));
                         GetStockMovementItemLstResult[] _lst = _u.wLst;
                         return _lst;
                     } else {
@@ -559,6 +650,7 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
                 StockMovementDtlResultData.RowID = CurrentRid;
+                StockMovementDtlResultData.wSalesType = SelectedSalesType.Key;
                 StockMovementDtlResultData.wItemRid = Convert.ToInt64(SelectedItem);
                 StockMovementDtlResultData.wStatus = Convert.ToChar(SelectedStatus);
                 if (ParamIn.bActionType == ActionType.INSERT) {
@@ -740,5 +832,25 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private void SetChangeSalesType() {
+            if (_CurrentSalesType != null && SelectedSalesType != null && _CurrentSalesType.Key != SelectedSalesType.Key && StockMovementItemLstData != null && StockMovementItemLstData.Count() > 0) {
+                if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                    _CurrentSalesType = SelectedSalesType;
+                    RemoveAllDtlLstData(CurrentRid);
+                    LoadData(CurrentRid);
+                    LoadDtlLstData(CurrentRid);
+
+                    IsEnable_CatergoryLst = true;
+                    IsEnable_ItemLst = true;
+
+                    // Wait for Next  to handle 
+                    //Check_ActionCodeProcess("DELETE", new ModelBase() { bData = StockMovementItemLstData });
+                } else {
+                    SalesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false);
+                    SelectedSalesType = SalesTypeLst.Where(q => q.Key == _CurrentSalesType.Key).FirstOrDefault();
+                    RaisePropertyChanged("SelectedSalesType");
+                }
+            }
+        }
     }
 }

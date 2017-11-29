@@ -402,7 +402,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtnList = _dc.GetMDAgentFollowMovementDtl(pRt.pAgentFollowTranRid, pRt.pUsrRid, pRt.pLineGrp).ToList();
+                    _rtnList = _dc.GetMDAgentFollowMovementDtl(pRt.pAgentFollowTranRid, pRt.pUsrRid, pRt.pLineGrp, pRt.pIsOnlyAgentFollowMovementDtl).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -429,7 +429,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
-        public void SetProcessMDAgentFollowMovement(SetProcessMDAgentFollowMovementRt pRt, ref int? pErrCode, ref string pMsg) {
+        public long SetProcessMDAgentFollowMovement(SetProcessMDAgentFollowMovementRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowID = 0;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
@@ -439,7 +439,7 @@ namespace RollsMary.Data.Infos.Marketing {
                     _pXML = XElement.Parse(_pXMLStr);
                     _dc.SetProcessMDAgentFollowMovement(_pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref _rtnRowID, ref pErrCode, ref pMsg);
                 }
-
+                return _rtnRowID ?? 0;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

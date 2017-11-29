@@ -220,6 +220,7 @@ namespace RollsMary.Expense.ViewModel {
             ExpTranCardResult.wUpdBy = base.UpdateUserRid ?? 0;
             ExpTranCardResult.wUpdDt = DateTime.UtcNow.AddHours(8);
             ExpTranCardResult.wAmount = ExpTranCardResult.wPrice * ExpTranCardResult.wUnit;
+            ExpTranCardResult.wVoucherDt = ExpTranCardResult.wDate;
 
             if (param.bActionType == ActionType.INSERT) {
                 ExpTranCardResult.wCompNo = UcCompanyVM.wCompNo;

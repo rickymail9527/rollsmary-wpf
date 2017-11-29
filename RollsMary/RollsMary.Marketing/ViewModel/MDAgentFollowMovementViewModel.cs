@@ -1,6 +1,4 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
-using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
@@ -10,8 +8,8 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -22,10 +20,6 @@ namespace RollsMary.Marketing.ViewModel {
             if (_UcPagerVM != null) {
                 _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 _UcPagerVM.Cleanup();
-            }
-            if (_spvm != null) {
-                _spvm.UcList3VM.PropertyChanged -= UcList3VM_PropertyChanged;
-                _spvm.Cleanup();
             }
 
             base.Cleanup();
@@ -41,29 +35,6 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         #region "getters and setters"
-
-        //Search Panel Binding
-        private SearchPanelViewModel _spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (_spvm == null) {
-                    _spvm = new SearchPanelViewModel(this.FunctionCd);
-                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    //戶口
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.AgentCode,
-                        pSeq = 1,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.NormalPanel
-                    });
-
-                    InitControl();
-
-                }
-                return _spvm;
-            }
-
-        }
 
         private UcPagerViewModel _UcPagerVM;
 
@@ -125,7 +96,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
         public override void Run_ResetCommand() {
-            InitControl();
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
@@ -138,9 +109,7 @@ namespace RollsMary.Marketing.ViewModel {
         #endregion "public function"
 
         #region "private function"
-        private void InitControl() {
-            _spvm.Reset();
-        }
+
 
         private void UcList3VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
 
@@ -154,10 +123,12 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         MDAgentFollowMovementList = new ObservableCollection<GetMDAgentFollowMovementResult>(_rp.wLst);
+                        UcPagerVM.RecordCount = _rp.wLst.Select(p => p.wCnt).FirstOrDefault() ?? 0;
                     } else {
                         if (MDAgentFollowMovementList != null) {
                             MDAgentFollowMovementList.Clear();
                         }
+                        UcPagerVM.RecordCount = 0;
                     }
 
                 } else {

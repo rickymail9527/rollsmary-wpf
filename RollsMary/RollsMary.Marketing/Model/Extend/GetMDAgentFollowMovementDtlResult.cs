@@ -6,8 +6,7 @@ namespace RollsMary.Marketing.MarketingService {
         public long? wNewUsrRid_org { get; set; }
         public long? wNewIsMainInCharge_org { get; set; }
 
-        public int wIndex_x { get; set; }
-        public int wIndex_y { get; set; }
+        public int wIndex_z { get; set; }
 
         private List<GetTeamMemberList_MarketingResult> _TeamMemberLst;
         public List<GetTeamMemberList_MarketingResult> TeamMemberLst {
@@ -17,6 +16,5 @@ namespace RollsMary.Marketing.MarketingService {
                 RaisePropertyChanged("TeamMemberLst");
             }
         }
-
     }
 }
