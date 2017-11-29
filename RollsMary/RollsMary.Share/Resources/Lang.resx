@@ -24240,4 +24240,7 @@
   <data name="typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport" xml:space="preserve">
     <value>直升機、機票對數表</value>
   </data>
+  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
+    <value>Ipad輸贏數(萬)</value>
+   </data>
 </root>

@@ -8224,6 +8224,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ipad輸贏數(萬).
+        /// </summary>
+        public static string global_txtIpadWinLoss10k {
+            get {
+                return ResourceManager.GetString("global_txtIpadWinLoss10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 繁忙中.
         /// </summary>
         public static string global_txtIsBusy {
