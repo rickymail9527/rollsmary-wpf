@@ -1441,38 +1441,6 @@
       <Column Name="wCustCurTableBal" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetTelebetTranDtlLst_ByRowID" Method="GetTelebetTranDtlLst_ByRowID">
-    <Parameter Name="pTelebetTranRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetTelebetTranDtlLst_ByRowIDResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTelebetTranRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCustCurTableBal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSysStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wResponseStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHoldRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wIOUGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAmount_C" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmount_S" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmount_I" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmount_CI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmount_MI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsVoid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wRefRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetTelebetTranDtlLst_Telebet" Method="GetTelebetTranDtlLst_Telebet">
     <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
     <Parameter Name="pTelbCustomerID" Type="System.String" DbType="VarChar(30)" />
@@ -1581,6 +1549,39 @@
       <Column Name="wVisWithDraw" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTelebetTranDtlLst_ByRowID" Method="GetTelebetTranDtlLst_ByRowID">
+    <Parameter Name="pTelebetTranRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetTelebetTranDtlLst_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTelebetTranRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCustCurTableBal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSysStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wResponseStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHoldRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIOUGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAmount_C" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_S" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_I" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_CI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_MI" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsVoid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wRefRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
