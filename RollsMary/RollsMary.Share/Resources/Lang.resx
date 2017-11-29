@@ -22618,25 +22618,32 @@
     <value>批額轉碼倍數 (本月)</value>
   </data>
   <data name="txtCashRollingCurrMonth" xml:space="preserve">
-    <value>現金轉碼 (本月)</value>
+    <value>現金轉碼
+(本月)</value>
   </data>
   <data name="txtMRollingCurrMonth" xml:space="preserve">
-    <value>M轉碼 (本月)</value>
+    <value>M轉碼 
+(本月)</value>
   </data>
   <data name="txtCNYRollingCurrMonth" xml:space="preserve">
-    <value>人民幣轉碼 (本月)</value>
+    <value>人民幣轉碼
+(本月)</value>
   </data>
   <data name="txtOPRollingCurrMonth" xml:space="preserve">
-    <value>營運轉碼 (本月)</value>
+    <value>營運轉碼
+(本月)</value>
   </data>
   <data name="txtForeignAreaRollingCurrMonth" xml:space="preserve">
-    <value>海外廳轉碼 (本月)</value>
+    <value>海外廳轉碼
+(本月)</value>
   </data>
   <data name="txtOverseaRollingCurrMonth" xml:space="preserve">
-    <value>海外點轉碼 (本月)</value>
+    <value>海外點轉碼
+(本月)</value>
   </data>
   <data name="txtTelbRollingCurrMonth" xml:space="preserve">
-    <value>電投轉碼 (本月)</value>
+    <value>電投轉碼
+(本月)</value>
   </data>
   <data name="txtWinLossCurrMonth" xml:space="preserve">
     <value>上下數 (本月)</value>
