@@ -740,13 +740,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			return ((ISingleResult<GetRemark_PLACEResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetQuickTranRequestByStaff")]
-		public ISingleResult<GetQuickTranRequestByStaffResult> GetQuickTranRequestByStaff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pDeviceUID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pCompNo, pDeviceUID);
-			return ((ISingleResult<GetQuickTranRequestByStaffResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.UpdateCustWinLossRemark_CopyAll")]
 		public int UpdateCustWinLossRemark_CopyAll([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRemarkType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -941,6 +934,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLocation, pLocationGrp, pCompNo, pCageCodeIn, pLineGrp, pPlaceExcludeLineGrp, pDate, pCurrCode, pPageSize, pPageNum);
 			return ((ISingleResult<GetCustWinLossTranByCompResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetQuickTranRequestByStaff")]
+		public ISingleResult<GetQuickTranRequestByStaffResult> GetQuickTranRequestByStaff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pDeviceUID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pCompNo, pDeviceUID);
+			return ((ISingleResult<GetQuickTranRequestByStaffResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -22278,356 +22278,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		}
 	}
 	
-	public partial class GetQuickTranRequestByStaffResult
-	{
-		
-		private long _RowID;
-		
-		private long _wCustWinLossTranRID;
-		
-		private string _wAgentCode;
-		
-		private string _wCustName;
-		
-		private long _wFromFollowBy;
-		
-		private string _wFromTableCodeIn;
-		
-		private int _wFromSeatID;
-		
-		private long _wToFollowBy;
-		
-		private string _wToTableCodeIn;
-		
-		private int _wToSeatID;
-		
-		private string _wAction;
-		
-		private string _wFromTableName;
-		
-		private string _wToTableName;
-		
-		private string _wFromStaffName;
-		
-		private string _wToStaffName;
-		
-		private int _wCompNo;
-		
-		private string _wFromDeviceUID;
-		
-		private string _wToDeviceUID;
-		
-		private string _wSeatType;
-		
-		public GetQuickTranRequestByStaffResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustWinLossTranRID", DbType="BigInt NOT NULL")]
-		public long wCustWinLossTranRID
-		{
-			get
-			{
-				return this._wCustWinLossTranRID;
-			}
-			set
-			{
-				if ((this._wCustWinLossTranRID != value))
-				{
-					this._wCustWinLossTranRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustName", DbType="NVarChar(50)")]
-		public string wCustName
-		{
-			get
-			{
-				return this._wCustName;
-			}
-			set
-			{
-				if ((this._wCustName != value))
-				{
-					this._wCustName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromFollowBy", DbType="BigInt NOT NULL")]
-		public long wFromFollowBy
-		{
-			get
-			{
-				return this._wFromFollowBy;
-			}
-			set
-			{
-				if ((this._wFromFollowBy != value))
-				{
-					this._wFromFollowBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wFromTableCodeIn
-		{
-			get
-			{
-				return this._wFromTableCodeIn;
-			}
-			set
-			{
-				if ((this._wFromTableCodeIn != value))
-				{
-					this._wFromTableCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromSeatID", DbType="Int NOT NULL")]
-		public int wFromSeatID
-		{
-			get
-			{
-				return this._wFromSeatID;
-			}
-			set
-			{
-				if ((this._wFromSeatID != value))
-				{
-					this._wFromSeatID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToFollowBy", DbType="BigInt NOT NULL")]
-		public long wToFollowBy
-		{
-			get
-			{
-				return this._wToFollowBy;
-			}
-			set
-			{
-				if ((this._wToFollowBy != value))
-				{
-					this._wToFollowBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wToTableCodeIn
-		{
-			get
-			{
-				return this._wToTableCodeIn;
-			}
-			set
-			{
-				if ((this._wToTableCodeIn != value))
-				{
-					this._wToTableCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToSeatID", DbType="Int NOT NULL")]
-		public int wToSeatID
-		{
-			get
-			{
-				return this._wToSeatID;
-			}
-			set
-			{
-				if ((this._wToSeatID != value))
-				{
-					this._wToSeatID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAction", DbType="VarChar(10)")]
-		public string wAction
-		{
-			get
-			{
-				return this._wAction;
-			}
-			set
-			{
-				if ((this._wAction != value))
-				{
-					this._wAction = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromTableName", DbType="NVarChar(30)")]
-		public string wFromTableName
-		{
-			get
-			{
-				return this._wFromTableName;
-			}
-			set
-			{
-				if ((this._wFromTableName != value))
-				{
-					this._wFromTableName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToTableName", DbType="NVarChar(30)")]
-		public string wToTableName
-		{
-			get
-			{
-				return this._wToTableName;
-			}
-			set
-			{
-				if ((this._wToTableName != value))
-				{
-					this._wToTableName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromStaffName", DbType="NVarChar(30)")]
-		public string wFromStaffName
-		{
-			get
-			{
-				return this._wFromStaffName;
-			}
-			set
-			{
-				if ((this._wFromStaffName != value))
-				{
-					this._wFromStaffName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToStaffName", DbType="NVarChar(30)")]
-		public string wToStaffName
-		{
-			get
-			{
-				return this._wToStaffName;
-			}
-			set
-			{
-				if ((this._wToStaffName != value))
-				{
-					this._wToStaffName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
-		public int wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromDeviceUID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wFromDeviceUID
-		{
-			get
-			{
-				return this._wFromDeviceUID;
-			}
-			set
-			{
-				if ((this._wFromDeviceUID != value))
-				{
-					this._wFromDeviceUID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToDeviceUID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wToDeviceUID
-		{
-			get
-			{
-				return this._wToDeviceUID;
-			}
-			set
-			{
-				if ((this._wToDeviceUID != value))
-				{
-					this._wToDeviceUID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeatType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wSeatType
-		{
-			get
-			{
-				return this._wSeatType;
-			}
-			set
-			{
-				if ((this._wSeatType != value))
-				{
-					this._wSeatType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRollTranPlaceAgentPhotoResult
 	{
 		
@@ -34717,6 +34367,374 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wMDBossNickName != value))
 				{
 					this._wMDBossNickName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetQuickTranRequestByStaffResult
+	{
+		
+		private long _RowID;
+		
+		private long _wCustWinLossTranRID;
+		
+		private string _wAgentCode;
+		
+		private string _wCustName;
+		
+		private long _wFromFollowBy;
+		
+		private string _wFromTableCodeIn;
+		
+		private int _wFromSeatID;
+		
+		private long _wToFollowBy;
+		
+		private string _wToTableCodeIn;
+		
+		private int _wToSeatID;
+		
+		private string _wAction;
+		
+		private string _wFromTableName;
+		
+		private string _wToTableName;
+		
+		private string _wFromStaffName;
+		
+		private string _wToStaffName;
+		
+		private int _wCompNo;
+		
+		private string _wFromDeviceUID;
+		
+		private string _wToDeviceUID;
+		
+		private string _wSeatType;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		public GetQuickTranRequestByStaffResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustWinLossTranRID", DbType="BigInt NOT NULL")]
+		public long wCustWinLossTranRID
+		{
+			get
+			{
+				return this._wCustWinLossTranRID;
+			}
+			set
+			{
+				if ((this._wCustWinLossTranRID != value))
+				{
+					this._wCustWinLossTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustName", DbType="NVarChar(50)")]
+		public string wCustName
+		{
+			get
+			{
+				return this._wCustName;
+			}
+			set
+			{
+				if ((this._wCustName != value))
+				{
+					this._wCustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromFollowBy", DbType="BigInt NOT NULL")]
+		public long wFromFollowBy
+		{
+			get
+			{
+				return this._wFromFollowBy;
+			}
+			set
+			{
+				if ((this._wFromFollowBy != value))
+				{
+					this._wFromFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wFromTableCodeIn
+		{
+			get
+			{
+				return this._wFromTableCodeIn;
+			}
+			set
+			{
+				if ((this._wFromTableCodeIn != value))
+				{
+					this._wFromTableCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromSeatID", DbType="Int NOT NULL")]
+		public int wFromSeatID
+		{
+			get
+			{
+				return this._wFromSeatID;
+			}
+			set
+			{
+				if ((this._wFromSeatID != value))
+				{
+					this._wFromSeatID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToFollowBy", DbType="BigInt NOT NULL")]
+		public long wToFollowBy
+		{
+			get
+			{
+				return this._wToFollowBy;
+			}
+			set
+			{
+				if ((this._wToFollowBy != value))
+				{
+					this._wToFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wToTableCodeIn
+		{
+			get
+			{
+				return this._wToTableCodeIn;
+			}
+			set
+			{
+				if ((this._wToTableCodeIn != value))
+				{
+					this._wToTableCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToSeatID", DbType="Int NOT NULL")]
+		public int wToSeatID
+		{
+			get
+			{
+				return this._wToSeatID;
+			}
+			set
+			{
+				if ((this._wToSeatID != value))
+				{
+					this._wToSeatID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAction", DbType="VarChar(10)")]
+		public string wAction
+		{
+			get
+			{
+				return this._wAction;
+			}
+			set
+			{
+				if ((this._wAction != value))
+				{
+					this._wAction = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromTableName", DbType="NVarChar(30)")]
+		public string wFromTableName
+		{
+			get
+			{
+				return this._wFromTableName;
+			}
+			set
+			{
+				if ((this._wFromTableName != value))
+				{
+					this._wFromTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToTableName", DbType="NVarChar(30)")]
+		public string wToTableName
+		{
+			get
+			{
+				return this._wToTableName;
+			}
+			set
+			{
+				if ((this._wToTableName != value))
+				{
+					this._wToTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromStaffName", DbType="NVarChar(30)")]
+		public string wFromStaffName
+		{
+			get
+			{
+				return this._wFromStaffName;
+			}
+			set
+			{
+				if ((this._wFromStaffName != value))
+				{
+					this._wFromStaffName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToStaffName", DbType="NVarChar(30)")]
+		public string wToStaffName
+		{
+			get
+			{
+				return this._wToStaffName;
+			}
+			set
+			{
+				if ((this._wToStaffName != value))
+				{
+					this._wToStaffName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromDeviceUID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wFromDeviceUID
+		{
+			get
+			{
+				return this._wFromDeviceUID;
+			}
+			set
+			{
+				if ((this._wFromDeviceUID != value))
+				{
+					this._wFromDeviceUID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToDeviceUID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wToDeviceUID
+		{
+			get
+			{
+				return this._wToDeviceUID;
+			}
+			set
+			{
+				if ((this._wToDeviceUID != value))
+				{
+					this._wToDeviceUID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeatType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wSeatType
+		{
+			get
+			{
+				return this._wSeatType;
+			}
+			set
+			{
+				if ((this._wSeatType != value))
+				{
+					this._wSeatType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
 				}
 			}
 		}
