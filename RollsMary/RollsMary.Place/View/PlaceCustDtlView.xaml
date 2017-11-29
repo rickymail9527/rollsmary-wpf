@@ -692,6 +692,10 @@
                                         Text="{Binding Path=CustWinLossData.wIpadWinLoss}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTableAmt_IPad}" />
+                                    <TextBox Width="100" Margin="0,0,3,0" Text="{Binding Path=CustWinLossData.wIpadTableAmount}" IsEnabled="False"/>
+                                </StackPanel>
 
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapital10k}" />
