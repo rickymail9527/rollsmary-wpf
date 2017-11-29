@@ -1073,7 +1073,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
-        private void LoadTeamDetail(string pRole, long? pUsrRid, string pYearMth) {
+        private void LoadTeamDetail(string pRole, long? pUsrRid, string pYearMth, long pTeamRID) {
 
             if (pRole != "MEMBER") {
 
@@ -1084,11 +1084,10 @@ namespace RollsMary.Marketing.ViewModel {
                 UcTeamMemberListVM.GetMDTeamAnalysisRt = new Base.BaseService.GetMDTeamAnalysisRt {
                     pUsrRid = pUsrRid,
                     pYearMth = pYearMth,
-                    pLineGrp = LoginInfo.wLineGrp
-
-
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pRole = pRole,
+                    pTeamRID = pTeamRID
                 };
-
 
             } else {
                 VisTeamDetailLst = Visibility.Collapsed;
@@ -1138,7 +1137,7 @@ namespace RollsMary.Marketing.ViewModel {
                     if (pTabType == MDChartTabType.Top) {
                         // TopAccountData = ChartDbUtil.GetMDTopAccountData(_dataList);
                         LoadTopInfoData();
-                        LoadTeamDetail(_u.wLst.Where(x => x.wGroupType == "Role").Select(s => s.wGroupCode).FirstOrDefault() ?? "", _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "");
+                        LoadTeamDetail(_u.wLst.Where(x => x.wGroupType == "Role").Select(s => s.wGroupCode).FirstOrDefault() ?? "", _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0);
                     } else {
                         LoadChartPieData(_dataList, pTabType);
                         LoadCharXYBarData(_dataList, pTabType);

@@ -552,7 +552,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTabTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pUsrRidField;
@@ -574,6 +580,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTabType {
             get {
                 return this.pTabTypeField;
@@ -582,6 +601,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pTabTypeField, value) != true)) {
                     this.pTabTypeField = value;
                     this.RaisePropertyChanged("pTabType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }

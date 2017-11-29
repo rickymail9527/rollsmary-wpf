@@ -2612,30 +2612,6 @@
       <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDTeamAnalysis" Method="GetMDTeamAnalysis">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <ElementType Name="GetMDTeamAnalysisResult">
-      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wRole" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRollingIOU" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingCash" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wOverSeaAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wForeignAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wNotActivePercent" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wCurrentRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wLastMthRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollingTarget" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGoalPercent" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentByAgentCode_UserControl" Method="GetAgentByAgentCode_UserControl">
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -3253,6 +3229,32 @@
       <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDTeamAnalysis" Method="GetMDTeamAnalysis">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMDTeamAnalysisResult">
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRollingIOU" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingCash" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wOverSeaAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wForeignAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wNotActivePercent" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCurrentRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLastMthRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingTarget" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGoalPercent" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
