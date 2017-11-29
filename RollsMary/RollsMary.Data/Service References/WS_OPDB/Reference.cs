@@ -772,6 +772,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private string custCNameField;
         
+        private string isFromParamField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string AgentCodeIn {
@@ -817,6 +819,18 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.custCNameField = value;
                 this.RaisePropertyChanged("CustCName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string IsFromParam {
+            get {
+                return this.isFromParamField;
+            }
+            set {
+                this.isFromParamField = value;
+                this.RaisePropertyChanged("IsFromParam");
             }
         }
         
