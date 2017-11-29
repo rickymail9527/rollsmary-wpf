@@ -191,6 +191,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsPageLstEnabled, ref _IsPageLstEnabled, value); }
         }
 
+        private bool _IsSaveEnabled;
+        public bool IsSaveEnabled {
+            get { return _IsSaveEnabled; }
+            set { Set(() => IsSaveEnabled, ref _IsSaveEnabled, value); }
+        }
+
         private ObservableCollection<GetMDAgentFollowMovementDtlResult> _MDAgentFollowMovementDtlAllList;
         public ObservableCollection<GetMDAgentFollowMovementDtlResult> MDAgentFollowMovementDtlAllList {
             get {
@@ -379,10 +385,10 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
-            //if (!IsEditEnabled) {
-            //    ShowMessage(DialogType.Error, Lang.global_msgInfoCannotSaveWithStatusOfStopOrComplete);
-            //    return false;
-            //}
+            if (!IsSaveEnabled) {
+                ShowMessage(DialogType.Error, Lang.global_msgInfoCannotSaveWithStatusOfStopOrComplete);
+                return false;
+            }
 
             return base.Before_SaveCommand();
         }
@@ -959,6 +965,7 @@ namespace RollsMary.Marketing.ViewModel {
                     IsApproveStatusEnabled = true;
                 } else {
                     IsApproveStatusEnabled = false;
+                    MDAgentFollowMovementData.wApproveStatus = null;
                 }
             }
         }
@@ -981,11 +988,11 @@ namespace RollsMary.Marketing.ViewModel {
             if (MDAgentFollowMovementData.wStatus == 'T' || MDAgentFollowMovementData.wStatus == 'C') {
                 IsStatusEnabled = false;
                 IsApproveStatusEnabled = false;
-
+                IsSaveEnabled = false;
             } else {
                 IsStatusEnabled = true;
                 IsApproveStatusEnabled = true;
-
+                IsSaveEnabled = true;
             }
 
             if (MDAgentFollowMovementData.wStatus == 'C' || MDAgentFollowMovementData.wStatus == 'T' || MDAgentFollowMovementData.wStatus == 'P') {

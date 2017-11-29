@@ -18,7 +18,6 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
     </local:BaseCore.Resources>
     <DockPanel>
         <TextBlock
@@ -39,9 +38,7 @@
             <StackPanel
                 MinWidth="500"
                 MinHeight="110"
-                Margin="0,10,0,0"
-                b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
-                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}">
+                Margin="0,10,0,0">
                 <!--  日期不顯示  -->
                 <!--<StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDate}" />
