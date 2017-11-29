@@ -1590,7 +1590,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<DataSet_CreditPreset> DataSet_CreditPreset { get; set; }
         public List<DataSet_MDLabel> DataSet_MDLabel { get; set; }
         public List<DataSet_RelationAccount> DataSet_RelatedAccount { get; set; }
-
+        public List<DataSet_ContactCount> DataSet_ContactCount { get; set; }
+        public List<DataSet_ContactDtl> DataSet_ContactDtl { get; set; }
 
 
         public AgentWinLossLstV2() {
@@ -1705,7 +1706,7 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class DataSet_RelationAccount {
         public string wAgentCode_Display { get; set; }
-        public string wRealtion { get; set; }
+        public string wRelation { get; set; }
         public string wCName { get; set; }
         public string wNickName { get; set; }
         public string wMDBossCName { get; set; }
@@ -1715,8 +1716,21 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class DataSet_ContactCount {
+        public string wTitle { get; set; }
+        public string wConactCount { get; set; }
+
+    }
 
 
+    public class DataSet_ContactDtl {
+        public string wContentDate { get; set; }
+        public string wType { get; set; }
+        public string wContactTypeName { get; set; }
+        public string wContent { get; set; }
+        public string wFollowCName { get; set; }
+
+    }
 
     #endregion
 

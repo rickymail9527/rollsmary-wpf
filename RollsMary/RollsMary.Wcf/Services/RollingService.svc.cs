@@ -1092,7 +1092,6 @@ namespace RollsMary.Wcf.Services {
             try {
                 RollingInfo _info = new RollingInfo();
                 _info.SetQuickTranRequestWithLoginUsr(pRt, ref _Code, ref _msg);
-                _rtn.wRecordCount = _rtn.wLst.Count();
                 _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");

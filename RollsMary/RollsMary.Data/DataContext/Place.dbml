@@ -2682,6 +2682,13 @@
       <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetIpadCrashLog" Method="SetIpadCrashLog">
+    <Parameter Name="pException" Type="System.String" DbType="NVarChar(2000)" />
+    <Parameter Name="pCrashTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pUserName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(20)" />
+    <Return Type="System.Int32" />
+  </Function>
   <Function Name="spq.GetCustWinLossTranByCompV2" Method="GetCustWinLossTranByCompV2">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -2779,13 +2786,7 @@
       <Column Name="wTableAmt_IPad" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wCapitalRemark_IPad" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
       <Column Name="wLeaveRemark_IPad" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wVIPCard" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
     </ElementType>
-  </Function>
-  <Function Name="spa.SetIpadCrashLog" Method="SetIpadCrashLog">
-    <Parameter Name="pException" Type="System.String" DbType="NVarChar(2000)" />
-    <Parameter Name="pCrashTime" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pUserName" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(20)" />
-    <Return Type="System.Int32" />
   </Function>
 </Database>

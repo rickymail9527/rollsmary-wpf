@@ -682,6 +682,18 @@
                                         Visibility="Collapsed" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />
+                                    <TextBox
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        IsEnabled="False"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wIpadWinLoss}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapital10k}" />
                                     <TextBox Width="100" Text="{Binding Path=CustWinLossData.wCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
                                         <i:Interaction.Behaviors>

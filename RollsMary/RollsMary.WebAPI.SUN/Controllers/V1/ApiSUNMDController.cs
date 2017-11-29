@@ -297,7 +297,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //2.1
         [HttpPost]
-        public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran() {
+        public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran(GetCurActiveRollTranRt pRt) {
             GetCurActiveRollTranRp _rp = new GetCurActiveRollTranRp();
 
             try {
@@ -305,7 +305,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _lst = _dc.SUNMD_GetCurActiveRollTran().ToList();
+                    _lst = _dc.SUNMD_GetCurActiveRollTran(pRt.pAgentCodeIn).ToList();
                 }
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));
@@ -369,7 +369,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRowID).FirstOrDefault();
+                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
                         _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRowID).ToList();
                     }
                     if (_rtn != null) {

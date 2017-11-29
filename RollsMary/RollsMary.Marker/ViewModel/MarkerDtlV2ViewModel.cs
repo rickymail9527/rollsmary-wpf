@@ -1881,10 +1881,10 @@ namespace RollsMary.Marker.ViewModel {
                 // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {
                     if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet") {
-                        string _iouRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "IOU").Select(p => p.wRefNo).FirstOrDefault() ?? "";
+                        string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
 
-                        UpdateTelebetTranDtl(_iouRefNo, _HoldRefNo);
+                        UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                     }
                 }
 
@@ -3933,12 +3933,12 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private void UpdateTelebetTranDtl(string pIOURefNo, string pHoldRefNo) {
+        private void UpdateTelebetTranDtl(string pIOUGuid, string pHoldRefNo) {
             GetTelebetTranDtlRp _u = __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
 
             if (_u.wRecordCount > 0) {
                 GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
-                _tranDtldata.wIOURefNo = pIOURefNo;
+                _tranDtldata.wIOUGuid = pIOUGuid;
                 //_tranDtldata.wHoldRefNo = pHoldRefNo;
 
                 SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');

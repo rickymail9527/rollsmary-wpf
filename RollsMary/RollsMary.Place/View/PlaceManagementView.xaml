@@ -431,7 +431,7 @@
                                                         <!--3-->
                                                         <ColumnDefinition Width="130" />
                                                         <!--4-->
-                                                        <ColumnDefinition Width="130" />
+                                                        <ColumnDefinition Width="*" />
                                                         <!--5-->
                                                         <ColumnDefinition Width="80" />
                                                         <!--6-->
@@ -573,7 +573,7 @@
 
                                                     
 
-                                                    <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtVIPCard}"/>
+                                                    <!--<TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtVIPCard}"/>-->
                                                     <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
 
                                                     <StackPanel Orientation="Horizontal" Margin="5,0,0,0" Grid.Column="7" Grid.Row="0" >
@@ -1284,7 +1284,10 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
-                                                                                <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtRemark}" DisplayMemberBinding="{Binding wRemark}"/>-->
+
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtVIPCard}" DisplayMemberBinding="{Binding wVIPCard}"/>
+
+                                                                            <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtRemark}" DisplayMemberBinding="{Binding wRemark}"/>-->
                                                                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}">
                                                                                     <GridViewColumn.CellTemplate>
                                                                                         <DataTemplate>
