@@ -1683,7 +1683,8 @@ namespace RollsMary.Data.Infos.Place {
                                 wToDeviceUID = item.wDeviceUID,
                                 wAction = obj.wAction,
                                 wCompNo = obj.wCompNo,
-                                wSeatType = obj.wSeatType
+                                wSeatType = obj.wSeatType,
+                                wUpdBy = obj.wUpdBy
                             });
                         }
                         //跟單人最近兩天沒有登錄
@@ -1726,7 +1727,8 @@ namespace RollsMary.Data.Infos.Place {
                             wAction = "REQUEST",
                             wCompNo = r.wCompNo ?? 0,
                             wFromDeviceUID = toDeviceUID,//the ipad where ac comfirm quick tran
-                            wToDeviceUID = r.wDeviceUID
+                            wToDeviceUID = r.wDeviceUID,
+                            wUpdBy = toid
                         }));
 
                         pXML = null;
@@ -2096,7 +2098,8 @@ namespace RollsMary.Data.Infos.Place {
                                 wAction = "REQUEST",
                                 wCompNo = r.wCompNo ?? 0,
                                 wFromDeviceUID = pRt.pDeviceUID ?? "",
-                                wToDeviceUID = r.wDeviceUID
+                                wToDeviceUID = r.wDeviceUID,
+                                wUpdBy = pRt.pUsrRIDLst != null && pRt.pUsrRIDLst.Count > 0 ? pRt.pUsrRIDLst[0] : -1
                             }));
 
                             XElement pXML = null;
