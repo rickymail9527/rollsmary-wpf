@@ -150,7 +150,7 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
             //Task #37422 黑名單客人不能開新營運數(營運單)
-            if (OperateTranDtl.wStatusOperate == "1" && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
                 ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
                 return false;
             }
