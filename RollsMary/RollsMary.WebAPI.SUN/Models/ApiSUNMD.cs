@@ -533,7 +533,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "wOnSiteContactBy")]
         public long wOnSiteContactBy { get; set; }
         [JsonProperty(PropertyName = "wFollowBy")]
-        public long wMDFollowBy { get; set; }
+        public long? wMDFollowBy { get; set; }
         [JsonProperty(PropertyName = "wUpdBy")]
         public long wMDUpdBy { get; set; }
     }
