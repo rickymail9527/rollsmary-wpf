@@ -492,7 +492,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 MDAgentFollowMovementDtPageList.Insert(_curIndex_z + 1, _m);
                 MDAgentFollowMovementDtlAllList.Insert(_curIndex_z + 1, _m);
-                ResetIndexOfPageList();
+                ResetIndexOfPageList(false);
 
 
             }
@@ -504,7 +504,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_pModle.wIndex == 0) {
                     MDAgentFollowMovementDtPageList.Remove(_pModle);
                     MDAgentFollowMovementDtlAllList.Remove(_pModle);
-                    ResetIndexOfPageList();
+                    ResetIndexOfPageList(false);
                 } else {
                     if (MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault() != null) {
                         MDAgentFollowMovementDtPageList.Where(r => r == _pModle).FirstOrDefault().wTeamRid = 0;
@@ -536,7 +536,7 @@ namespace RollsMary.Marketing.ViewModel {
                         MDAgentFollowMovementDtlAllList = new DataList<GetMDAgentFollowMovementDtlResult>(_rp.wLst);
                         MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>(_rp.wLst);
                         LoadTeamMemberListAsync();
-                        ResetIndexOfPageList();
+                        ResetIndexOfPageList(true);
                         SetControllEabledAndVisibility();
                     } else {
                         if (MDAgentFollowMovementDtlAllList != null) {
@@ -546,7 +546,7 @@ namespace RollsMary.Marketing.ViewModel {
                             MDAgentFollowMovementDtPageList.Clear();
                         }
                     }
-                    LoadPagerFilterAndSetPageNum();
+                    LoadPagerFilterAndSetPageNum(true);
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
@@ -611,22 +611,25 @@ namespace RollsMary.Marketing.ViewModel {
                     }
 
                     MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>(_filterList);
-                    ResetIndexOfPageList();
+                    ResetIndexOfPageList(true);
                 } else {
                     if (MDAgentFollowMovementDtPageList != null) {
                         MDAgentFollowMovementDtPageList.Clear();
                     }
 
                 }
-                LoadPagerFilterAndSetPageNum();
+                LoadPagerFilterAndSetPageNum(true);
             } finally {
                 IsBusy = false;
             }
         }
 
-        private void LoadPagerFilterAndSetPageNum() {
+        private void LoadPagerFilterAndSetPageNum(bool pIsNeedResetPageNum = false) {
             UcPagerVM.RecordCount = (MDAgentFollowMovementDtPageList == null) ? 0 : MDAgentFollowMovementDtPageList.Count();
-            UcPagerVM.PageNum = 1;
+            if (pIsNeedResetPageNum == true) {
+                UcPagerVM.PageNum = 1;
+            }
+
             LoadPagerFilter();
         }
 
@@ -946,7 +949,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private void ResetIndexOfPageList() {
+        private void ResetIndexOfPageList(bool pIsNeedResetPageNum = false) {
 
             int _index = 0;
             if (MDAgentFollowMovementDtPageList != null && MDAgentFollowMovementDtPageList.Count > 0) {
@@ -956,7 +959,7 @@ namespace RollsMary.Marketing.ViewModel {
                 }
             }
 
-            LoadPagerFilterAndSetPageNum();
+            LoadPagerFilterAndSetPageNum(pIsNeedResetPageNum);
 
         }
 
