@@ -283,7 +283,9 @@ namespace RollsMary.Marketing.ViewModel {
 
                     });
 
-                    Task.Run(async () => { await LoadTeamList(); }).Wait();
+                    _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+
+                    Task.Run(async () => { await GetTeamList(); }).Wait();
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.CheckBox1,
@@ -298,13 +300,11 @@ namespace RollsMary.Marketing.ViewModel {
                         pSeq = 4,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = TeamList,
+                        pUcList_ItemList = new List<Option>(),
                         pUcList_ItemListName = Lang.global_txtTeam,
                         pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                         pUcList_ShowType = UcListShowType.ComboBox
                     });
-
-                    _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
 
                     _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
                     _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
@@ -324,7 +324,26 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wYear" || e.PropertyName == "wMonth") {
-                Task.Run(async () => { await LoadTeamList(); }).Wait();
+                filterTeamListByYearMonth();
+            }
+        }
+
+        private void filterTeamListByYearMonth() {
+            if (_spvm.UcList1VM != null && TeamList != null) {
+                List<Option> _lst = new List<Option>();
+
+                foreach (GetTeamListByUsrIdResult _result in TeamList) {
+
+                    if (
+                            (_spvm.UcDateVM.wYearMth == LoginInfo.wYearMth && _result.wYearMth == "")
+                            ||
+                            _spvm.UcDateVM.wYearMth == _result.wYearMth
+                        ) {
+                        _lst.Add(new Option() { Title = _result.wName, Key = _result.RowID.ToString(), wDescr = _result.wRole });
+                    }
+                }
+
+                _spvm.UcList1VM.ItemList = _lst;
             }
         }
 
@@ -968,10 +987,10 @@ namespace RollsMary.Marketing.ViewModel {
         }
         #endregion
 
-        private List<Option> __teamList;
-        public List<Option> TeamList {
-            get { return __teamList; }
-            set { Set(() => TeamList, ref __teamList, value); }
+        private List<GetTeamListByUsrIdResult> __teamListByUsrIdResultList;
+        public List<GetTeamListByUsrIdResult> TeamList {
+            get { return __teamListByUsrIdResultList; }
+            set { Set(() => TeamList, ref __teamListByUsrIdResultList, value); }
         }
 
         #endregion "getter and setter"
@@ -1590,17 +1609,9 @@ namespace RollsMary.Marketing.ViewModel {
             ScrollToPosition = -1;
         }
 
-        private async Task LoadTeamList() {
+        private async Task GetTeamList() {
             try {
-                List<Option> _lst = new List<Option>();
-
                 GetTeamListByUsrIdRt _rt = new GetTeamListByUsrIdRt() {
-                    pTeamName = string.Empty,
-                    pDeptRID = 0,
-                    pDeptCode = string.Empty,
-                    pLineGrp = LoginInfo.wLineGrp,
-                    pStatus = "A",
-                    pYearMth = _spvm.UcDateVM.wYearMth,
                     pUsrId = LoginInfo.wUserRid.ToString()
                 };
 
@@ -1609,24 +1620,17 @@ namespace RollsMary.Marketing.ViewModel {
                 //_lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0", wDescr = "" });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        foreach (GetTeamListByUsrIdResult _result in _rp.wLst) {
-                            _lst.Add(new Option() { Title = _result.wName, Key = _result.RowID.ToString(), wDescr = _result.wRole });
-                        }
+                        TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-                TeamList = _lst;
 
-                if (_spvm.UcList1VM != null) {
-                    _spvm.UcList1VM.ItemList = TeamList;
-                }
+                filterTeamListByYearMonth();
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
         #endregion "private function"
     }
-
-
 }
