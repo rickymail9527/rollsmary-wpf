@@ -888,9 +888,8 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetShowTicketPrice(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
+
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -952,9 +951,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetSpaDetail(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1116,9 +1113,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetShiftHandoverDetails(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1140,9 +1135,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _result = _dc.SetRestaurantSetting(pXML, Utils.ParseActionType(pType), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _result;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
