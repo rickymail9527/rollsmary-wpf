@@ -88,7 +88,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsShowComboCheckBox, ref _IsShowComboCheckBox, value); }
         }
 
-        private Visibility _IsShowSelectedItem = Visibility.Collapsed;
+        private Visibility _IsShowSelectedItem = Visibility.Visible;
         public Visibility IsShowSelectedItem {
             get { return _IsShowSelectedItem; }
             set { Set(() => IsShowSelectedItem, ref _IsShowSelectedItem, value); }

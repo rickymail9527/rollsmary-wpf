@@ -622,8 +622,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (MeetUpReasonCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                            MeetUpReasonCB.IsShowSelectedItem = Visibility.Visible;
-                            MeetUpReasonCB.IsShowComboCheckBox = Visibility.Collapsed;
+                           
                             MeetUpReasonCB.SelectItemStr = SetMeetUpReasonCBStr();
                             this.MeetUpReasonCBStr = MeetUpReasonCB.SelectItemStr;
                         }
@@ -638,8 +637,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (ServiceChoiceCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                            ServiceChoiceCB.IsShowSelectedItem = Visibility.Visible;
-                            ServiceChoiceCB.IsShowComboCheckBox = Visibility.Collapsed;
+                          
                             ServiceChoiceCB.SelectItemStr = SetServiceChoiceStr();
                             this.ServiceChoiceStr = ServiceChoiceCB.SelectItemStr;
                         }
@@ -653,8 +651,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (SwitchedCommCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                            SwitchedCommCB.IsShowSelectedItem = Visibility.Visible;
-                            SwitchedCommCB.IsShowComboCheckBox = Visibility.Collapsed;
+                           
                             SwitchedCommCB.SelectItemStr = SetSwitchedCommStr();
                             this.SwitchedCommStr = SwitchedCommCB.SelectItemStr;
                         }
