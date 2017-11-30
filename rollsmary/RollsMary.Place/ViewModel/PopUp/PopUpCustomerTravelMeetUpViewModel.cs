@@ -73,7 +73,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.POP_CUSTOMERTRAVEL;
+            FunctionCd = ViewModelCode.PLACEV2MEETUP;
             //ModuleTitle = Lang.typePLACE_NOTIFYAPPROVAL_Core;
             //TitleName = Lang.typePLACE_NOTIFYAPPROVAL_Core;
             base.Set_ViewModel();
@@ -183,8 +183,6 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public UcListV2ViewModel MeetUpReasonCB {
             get {
                 if (__MeetUpReasonCB == null) {
-
-
                     __MeetUpReasonCB = new UcListV2ViewModel() {
                         ItemList = Share.Global.OptionLst.MeetUpReasonOptLst.Options,
                         ShowType = UcListShowType.ComboCheckBox,
@@ -195,11 +193,29 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                     // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
                 }
+                if (__MeetUpReasonCB != null) {
+                    __MeetUpReasonCB.PropertyChanged -= __MeetUpReasonCB_PropertyChanged;
+                    __MeetUpReasonCB.PropertyChanged += __MeetUpReasonCB_PropertyChanged;
+                }
 
                 return __MeetUpReasonCB;
 
             }
             //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
+        }
+
+        private void __MeetUpReasonCB_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (sender != null && sender is UcListV2ViewModel) {
+                        UcListV2ViewModel _m = (UcListV2ViewModel)sender;
+                        __MeetUpReasonCB.SelectItemStr = __MeetUpReasonCB.SelectItemStr + "\n" + _m.SelectedItem;
+
+                    }
+                    break;
+                default:
+                    break;
+            }
         }
 
 
@@ -437,7 +453,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public ICommand AddTravelCommand {
             get {
                 if (_AddTravelCommand == null) {
-                    _AddTravelCommand = new RelayCommand(AddTravel);
+                    _AddTravelCommand = new RelayCommand(OnAddTravelCommand);
                 }
                 return _AddTravelCommand;
             }
@@ -449,7 +465,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public ICommand SaveTravelCommand {
             get {
                 if (_SaveTravelCommand == null) {
-                    _SaveTravelCommand = new RelayCommand(SaveTravel);
+                    _SaveTravelCommand = new RelayCommand(OnSaveTravelCommand);
                 }
                 return _SaveTravelCommand;
             }
@@ -460,7 +476,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public ICommand SaveMDContactCommand {
             get {
                 if (_SaveMDContactCommand == null) {
-                    _SaveMDContactCommand = new RelayCommand(SaveMDContact);
+                    _SaveMDContactCommand = new RelayCommand(OnSaveMDContactCommand);
                 }
                 return _SaveMDContactCommand;
             }
@@ -540,9 +556,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pRollTranNo = curGetRollTranInForPlaceByCageV2.wTranNo
                 });
 
-
-
-
+                FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
             } else if (ParamIn.bData is GetCustWinLossTranByCompV2Result) {
 
@@ -563,10 +577,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
                     pCustWinLossTranRowID = curGetCustWinLossTranByCompV2.RowID
                 });
-
+                FunctionCd = ViewModelCode.PLACEV2TRAVEL;
 
             }
-
+            base.Set_ViewModel();
             base.Preload();
         }
 
@@ -730,8 +744,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wTripRid=CurAgentTripDtlByTranData.wTripRid??0,
                        wLineGrp=curGetCustWinLossTranByCompV2.wLineGrp,
                        wCompNo=curGetCustWinLossTranByCompV2.wCompNo,
-                       wStartDateTime=curGetCustWinLossTranByCompV2.wStartTime,
-                       wEndDateTime=curGetCustWinLossTranByCompV2.wEndTime,
+                       wStartDateTime=AgentTripDtlSelectedData.wStartDateTime,
+                       wEndDateTime=AgentTripDtlSelectedData.wEndDateTime,
                        wUpdBy=LoginInfo.wUserRid??0,
                        RowID =curGetCustWinLossTranByCompV2.RowID,
                        wMDAgentType=MeetUpAgentTypeKey
@@ -897,6 +911,36 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         }
 
+        private void OnSaveMDContactCommand() {
+            Check_ActionCodeProcess("EDIT", new ModelBase() {
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.PLACEV2MEETUP);
+        }
+
+        private void OnAddTravelCommand() {
+            Check_ActionCodeProcess("INSERT", new ModelBase() {
+                bActionType = ActionType.INSERT
+            }, ViewModelCode.PLACEV2TRAVEL);
+
+        }
+
+        private void OnSaveTravelCommand() {
+            Check_ActionCodeProcess("EDIT", new ModelBase() {
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.PLACEV2TRAVEL);
+
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
+                SaveMDContact();
+            } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "INSERT") {
+                AddTravel();
+            } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "EDIT") {
+                SaveTravel();
+            }
+
+        }
 
     }
 

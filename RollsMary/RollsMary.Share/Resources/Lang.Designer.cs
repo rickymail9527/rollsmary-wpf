@@ -52576,6 +52576,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新增客戶旅程.
+        /// </summary>
+        public static string typePLACEV2TRIP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRIP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 積分買賣記錄.
         /// </summary>
         public static string typePOINTSTRADINGDTL_Core {
