@@ -832,8 +832,7 @@ namespace RollsMary.Place.ViewModel {
                     //Load Agent Html Info
 
                     if (__crmBarV2_OnOff) {
-                        UcCRMTopBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
-                        UcCRMRightBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
+                        LoadAgentCRMBar();
                     } else { ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn); }
 
                     // load BPlayTranDtl
@@ -848,6 +847,11 @@ namespace RollsMary.Place.ViewModel {
             if (new string[] { "wAgentCode_DisPlay", "wCardCode", "wAgentCName", "wAgentNickName" }.Contains(e.PropertyName)) {
                 AgentInfo = string.Format("{0} {1} {2} ({3})", __ucAgentVM.wAgentCode_DisPlay, __ucAgentVM.wCardCode, __ucAgentVM.wAgentCName, __ucAgentVM.wAgentNickName);
             }
+        }
+
+        private async void LoadAgentCRMBar() {
+            UcCRMTopBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
+            UcCRMRightBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
         }
 
         private async void LoadBPlayTranDtl() {

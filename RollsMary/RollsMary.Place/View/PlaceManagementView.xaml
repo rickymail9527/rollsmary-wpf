@@ -104,7 +104,7 @@
             </Style>
 
             <Style x:Key="GridViewRowGoldStyle"  BasedOn="{StaticResource GridViewRowStyle_Gold}" TargetType="{x:Type ListViewItem}">
-                
+
 
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding wIpadStatus}" Value="C">
@@ -115,13 +115,13 @@
                         <Setter Property="Background" Value="#FDF9DE" />
                     </DataTrigger>
 
-                    
 
 
-                    
+
+
                 </Style.Triggers>
 
-                
+
 
             </Style>
 
@@ -431,7 +431,7 @@
                                                         <!--3-->
                                                         <ColumnDefinition Width="130" />
                                                         <!--4-->
-                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="10" />
                                                         <!--5-->
                                                         <ColumnDefinition Width="80" />
                                                         <!--6-->
@@ -571,7 +571,7 @@
                                                         </TextBlock>
                                                     </StackPanel>
 
-                                                    
+
 
                                                     <!--<TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtVIPCard}"/>-->
                                                     <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource TextStyle_Data_V2_Bold}" Text="{x:Static lang:Lang.txtIdentityLevel}"/>
@@ -763,21 +763,23 @@
                                             <ItemsControl ItemsSource="{Binding CustomerDataLst}"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2" 
                                                          
                                                          >
-                                                
 
 
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" >
+
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" >
 
                                                             <Grid Background="{Binding wBackColor}" >
                                                                 <!--<Grid.Style>
                                                                     <Style TargetType="Grid">
                                                                         <Style.Triggers>
 
-                                                                            --><!--<Trigger Property="IsMouseOver" Value="true">
+                                                                            -->
+                                                                <!--<Trigger Property="IsMouseOver" Value="true">
                                                                                 <Setter Property="Background" Value="Red" />
-                                                                            </Trigger>--><!--
+                                                                            </Trigger>-->
+                                                                <!--
                                                                             <EventTrigger RoutedEvent="Mouse.MouseEnter">
                                                                                 <BeginStoryboard>
                                                                                     <Storyboard>
@@ -793,67 +795,67 @@
                                                                         
                                                                     </Style>
                                                                 </Grid.Style>-->
-                                                               
+
 
                                                                 <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="auto" />
-                                                                        <ColumnDefinition Width="80" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="auto" />
+                                                                    <ColumnDefinition Width="80" />
 
 
-                                                                        <!--text-->
-                                                                        <!--1-->
-                                                                        <ColumnDefinition Width="180" />
-                                                                        <!--2-->
-                                                                        <ColumnDefinition Width="130" />
-                                                                        <!--3-->
-                                                                        <ColumnDefinition Width="130" />
-                                                                        <!--4-->
-                                                                        <ColumnDefinition Width="130" />
-                                                                        <!--5-->
-                                                                        <ColumnDefinition Width="80" />
-                                                                        <!--6-->
-                                                                        <ColumnDefinition Width="130" />
-                                                                        <!--7-->
-                                                                        <ColumnDefinition Width="60" />
-                                                                        <!--8-->
-                                                                        <ColumnDefinition Width="80" />
-                                                                        <!--9-->
-                                                                        <ColumnDefinition Width="50" />
-                                                                        <!--10-->
-                                                                        <ColumnDefinition Width="60" />
-                                                                        <!--11-->
-                                                                        <ColumnDefinition Width="90" />
-                                                                        <!--12-->
-                                                                        <ColumnDefinition Width="100" />
-                                                                        <!--13-->
-                                                                        <ColumnDefinition Width="50" />
-                                                                        <!--14-->
-                                                                        <ColumnDefinition Width="135" />
-                                                                        <!--15-->
-                                                                        <ColumnDefinition Width="70" />
-                                                                        <!--16-->
-                                                                        <ColumnDefinition Width="80" />
-                                                                        <!--17-->
-                                                                        <ColumnDefinition Width="80" />
-                                                                        <!--18-->
-                                                                        <ColumnDefinition Width="60" />
+                                                                    <!--text-->
+                                                                    <!--1-->
+                                                                    <ColumnDefinition Width="180" />
+                                                                    <!--2-->
+                                                                    <ColumnDefinition Width="130" />
+                                                                    <!--3-->
+                                                                    <ColumnDefinition Width="130" />
+                                                                    <!--4-->
+                                                                    <ColumnDefinition Width="10" />
+                                                                    <!--5-->
+                                                                    <ColumnDefinition Width="80" />
+                                                                    <!--6-->
+                                                                    <ColumnDefinition Width="130" />
+                                                                    <!--7-->
+                                                                    <ColumnDefinition Width="60" />
+                                                                    <!--8-->
+                                                                    <ColumnDefinition Width="80" />
+                                                                    <!--9-->
+                                                                    <ColumnDefinition Width="50" />
+                                                                    <!--10-->
+                                                                    <ColumnDefinition Width="60" />
+                                                                    <!--11-->
+                                                                    <ColumnDefinition Width="90" />
+                                                                    <!--12-->
+                                                                    <ColumnDefinition Width="100" />
+                                                                    <!--13-->
+                                                                    <ColumnDefinition Width="50" />
+                                                                    <!--14-->
+                                                                    <ColumnDefinition Width="135" />
+                                                                    <!--15-->
+                                                                    <ColumnDefinition Width="70" />
+                                                                    <!--16-->
+                                                                    <ColumnDefinition Width="80" />
+                                                                    <!--17-->
+                                                                    <ColumnDefinition Width="80" />
+                                                                    <!--18-->
+                                                                    <ColumnDefinition Width="60" />
 
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="*" />
-                                                                        <RowDefinition Height="*" />
-                                                                        <RowDefinition Height="*" />
-                                                                    </Grid.RowDefinitions>
+                                                                </Grid.ColumnDefinitions>
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="*" />
+                                                                    <RowDefinition Height="*" />
+                                                                    <RowDefinition Height="*" />
+                                                                </Grid.RowDefinitions>
 
 
 
-                                                                    <Button Grid.Column="0" Grid.Row="0" Command="{Binding Path=DataContext.AddWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                <Button Grid.Column="0" Grid.Row="0" Command="{Binding Path=DataContext.AddWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                              CommandParameter="{Binding}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Plus}" IsEnabled="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
 
@@ -862,21 +864,21 @@
                                                                         CommandParameter="{Binding}"
                                                                         
                                                                         Margin="2,0,2,0">
-                                                                        <Button.Style>
+                                                                    <Button.Style>
                                                                         <Style TargetType="Button" BasedOn="{StaticResource GridCheckoutButton}">
                                                                             <Setter Property="IsEnabled" Value="False" />
                                                                             <Style.Triggers>
-                                                                                
-                                                                                    <MultiDataTrigger>
-                                                                                        <MultiDataTrigger.Conditions>
+
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
                                                                                         <Condition Binding="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="True" />
                                                                                         <Condition Binding="{Binding GetRollTranInForPlaceByCageV2Data.wStatus_Place, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter='C'}" Value="True" />
-                                                                                        </MultiDataTrigger.Conditions>
-                                                                                        <Setter Property="IsEnabled" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="IsEnabled" Value="True" />
                                                                                 </MultiDataTrigger>
-                                                                                </Style.Triggers>
-                                                                            </Style>
-                                                                        </Button.Style>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Button.Style>
 
                                                                 </Button>
 
@@ -904,26 +906,26 @@
 
 
                                                                 </Button>
-                                                                
+
                                                                 <Button Grid.Column="3" Grid.Row="0"  Command="{Binding Path=DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
                                                                                 CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Handshake}" 
                                                                                     IsEnabled="{Binding IsEnableCalendar}"/>
 
 
 
-                                                                    <Button Grid.Column="4" Grid.Row="0"  Command="{Binding Path=DataContext.PopCaptialRollDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+                                                                <Button Grid.Column="4" Grid.Row="0"  Command="{Binding Path=DataContext.PopCaptialRollDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
                                                                 CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Dollar}" />
 
-                                                                    <Button Grid.Column="5" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                <Button Grid.Column="5" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}" 
                                                                             Visibility="{Binding IsShowSubCustomer,Converter={converter:ValueToVisibilityConverter IsInverse=True}}"
                                                                         />
-                                                                    <Button Grid.Column="5" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                <Button Grid.Column="5" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                              CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Up_List}" 
                                                                             Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}"
                                                                             />
 
-                                                                    <TextBlock Grid.Column="6" Grid.Row="0" Style="{DynamicResource FontAwesome}" Foreground="{Binding GetRollTranInForPlaceByCageV2Data.wMDFontColor}" FontSize="14" Margin="2,0,0,0" Cursor="Hand"
+                                                                <TextBlock Grid.Column="6" Grid.Row="0" Style="{DynamicResource FontAwesome}" Foreground="{Binding GetRollTranInForPlaceByCageV2Data.wMDFontColor}" FontSize="14" Margin="2,0,0,0" Cursor="Hand"
                                                                                 IsEnabled="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}" >
                                                                             <Run Text="&#xf0c0;" />
                                                                              <i:Interaction.Triggers>
@@ -935,7 +937,7 @@
                                                                                 </i:EventTrigger>
 
                                                                             </i:Interaction.Triggers>
-                                                                            <TextBlock.ToolTip>
+                                                                    <TextBlock.ToolTip>
                                                                         <ToolTip Style="{StaticResource  ToolTipStyle}">
                                                                             <Grid>
                                                                                 <StackPanel Orientation="Horizontal">
@@ -964,7 +966,7 @@
                                                                     </TextBlock>
 
 
-                                                                    <Ellipse Grid.Column="7" Grid.Row="0" Height="35" Width="35" Margin="5,0,0,0" StrokeThickness="2">
+                                                                <Ellipse Grid.Column="7" Grid.Row="0" Height="35" Width="35" Margin="5,0,0,0" StrokeThickness="2">
                                                                     <i:Interaction.Triggers>
 
                                                                         <i:EventTrigger EventName="MouseEnter">
@@ -976,13 +978,13 @@
                                                                     </i:Interaction.Triggers>
                                                                     <Ellipse.Stroke>
                                                                         <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
-                                                                        </Ellipse.Stroke>
-                                                                        <Ellipse.Fill>
-                                                                           
-                                                                            <ImageBrush ImageSource="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}"/>
-                                                                            
-                                                                        </Ellipse.Fill>
-                                                                        <Ellipse.ToolTip>
+                                                                    </Ellipse.Stroke>
+                                                                    <Ellipse.Fill>
+
+                                                                        <ImageBrush ImageSource="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}"/>
+
+                                                                    </Ellipse.Fill>
+                                                                    <Ellipse.ToolTip>
                                                                         <StackPanel Orientation="Horizontal">
                                                                             <Image Source="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}" VerticalAlignment="Center"/>
 
@@ -1020,41 +1022,41 @@
                                                                             </b:ListViewEx>
 
                                                                         </StackPanel>
-                                                                        </Ellipse.ToolTip>
-                                                                    </Ellipse>
+                                                                    </Ellipse.ToolTip>
+                                                                </Ellipse>
 
-                                                                    <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="40,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
-                                                                       
-                                                                        <Border.Background>
-                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                <GradientStop Offset="0.5" Color="#f5a623" />
-                                                                            </LinearGradientBrush>
-                                                                        </Border.Background>
-                                                                        <TextBlock Text="MD" Foreground="White" FontWeight="Bold" FontSize="12" />
-                                                                    </Border>
+                                                                <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Top" Margin="40,0,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wIsMDAgent, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
+
+                                                                    <Border.Background>
+                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                            <GradientStop Offset="0.5" Color="#f5a623" />
+                                                                        </LinearGradientBrush>
+                                                                    </Border.Background>
+                                                                    <TextBlock Text="MD" Foreground="White" FontWeight="Bold" FontSize="12" />
+                                                                </Border>
 
 
                                                                 <Border  Grid.Column="7" Grid.Row="0" VerticalAlignment="Center" Margin="40,20,0,0" Visibility="{Binding GetRollTranInForPlaceByCageV2Data.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Width="25">
-                                                                        
-                                                                        <Border.Background>
-                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+
+                                                                    <Border.Background>
+                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                             <GradientStop Offset="0.5" Color="#682626" />
-                                                                            </LinearGradientBrush>
-                                                                        </Border.Background>
+                                                                        </LinearGradientBrush>
+                                                                    </Border.Background>
                                                                     <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
 
                                                                 </Border>
 
 
-                                                                
+
 
                                                                 <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentCardCode_Display}" Grid.Column="8" Grid.Row="0" Margin="5,0,0,0">
-                                                                        <TextBlock.InputBindings>
-                                                                            <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick"
+                                                                    <TextBlock.InputBindings>
+                                                                        <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick"
                                                                                 CommandParameter="{Binding GetRollTranInForPlaceByCageV2Data.wAgentCodeIn}"/>
 
-                                                                        </TextBlock.InputBindings>
-                                                                    </TextBlock>
+                                                                    </TextBlock.InputBindings>
+                                                                </TextBlock>
 
 
                                                                 <TextBlock Grid.Column="9" Grid.Row="0"  Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCName}" Margin="0">
@@ -1069,7 +1071,7 @@
                                                                             </Style.Triggers>
                                                                         </Style>
                                                                     </TextBlock.Style>
-                                                                    
+
                                                                 </TextBlock>
 
                                                                 <TextBlock Grid.Column="10" Grid.Row="0"  Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wNickName}" Margin="0">
@@ -1090,26 +1092,26 @@
 
                                                                 <TextBlock Grid.Column="11" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wVIPCard}" />
 
-                                                                    <WrapPanel Grid.Column="12" Grid.Row="0">
-                                                                        <WrapPanel.Resources>
-                                                                            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
-                                                                                <Setter Property="BorderThickness" Value="1" />
-                                                                                <Setter Property="CornerRadius" Value="3" />
-                                                                                <Setter Property="Padding" Value="3" />
-                                                                                <Setter Property="Margin" Value="2,0" />
-                                                                            </Style>
-                                                                        </WrapPanel.Resources>
-                                                                        <Border  >
-                                                                            <Border.Background>
-                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                    <GradientStop Offset="0.5" Color="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options_Color}}" />
-                                                                                </LinearGradientBrush>
-                                                                            </Border.Background>
-                                                                            <TextBlock Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options}}" />
-                                                                        </Border>
-                                                                    </WrapPanel>
+                                                                <WrapPanel Grid.Column="12" Grid.Row="0">
+                                                                    <WrapPanel.Resources>
+                                                                        <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                                                            <Setter Property="BorderThickness" Value="1" />
+                                                                            <Setter Property="CornerRadius" Value="3" />
+                                                                            <Setter Property="Padding" Value="3" />
+                                                                            <Setter Property="Margin" Value="2,0" />
+                                                                        </Style>
+                                                                    </WrapPanel.Resources>
+                                                                    <Border  >
+                                                                        <Border.Background>
+                                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                <GradientStop Offset="0.5" Color="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options_Color}}" />
+                                                                            </LinearGradientBrush>
+                                                                        </Border.Background>
+                                                                        <TextBlock Text="{Binding GetRollTranInForPlaceByCageV2Data.wAgentIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentityDtlV2Lst.Options}}" />
+                                                                    </Border>
+                                                                </WrapPanel>
 
-                                                                    <!--<WrapPanel Grid.Column="11" Grid.Row="0">
+                                                                <!--<WrapPanel Grid.Column="11" Grid.Row="0">
                                                                             <WrapPanel.Resources>
                                                                                 <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
                                                                                     <Setter Property="BorderThickness" Value="1" />
@@ -1173,28 +1175,28 @@
                                                                             </Border>
                                                                         </WrapPanel>-->
 
-                                                                    <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wInDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                                                    <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCurrCode}" />
-                                                                    <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                                    <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlaceCount}" />
-                                                                    <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProductTypeLst.Options}}" />
-                                                                    <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:WinLossPlayTypeList.Options}}" />
-                                                                    <TextBlock Grid.Column="19" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductRefNo}" />
-                                                                    <TextBlock Grid.Column="20" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
-                                                                    <TextBlock Grid.Column="21" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCheckInInfo}"/>
-                                                                    <TextBlock Grid.Column="22" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
-                                                                    <TextBlock Grid.Column="23" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" 
+                                                                <TextBlock Grid.Column="13" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wInDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                                                <TextBlock Grid.Column="14" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCurrCode}" />
+                                                                <TextBlock Grid.Column="15" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                <TextBlock Grid.Column="16" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlaceCount}" />
+                                                                <TextBlock Grid.Column="17" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ProductTypeLst.Options}}" />
+                                                                <TextBlock Grid.Column="18" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:WinLossPlayTypeList.Options}}" />
+                                                                <TextBlock Grid.Column="19" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wProductRefNo}" />
+                                                                <TextBlock Grid.Column="20" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
+                                                                <TextBlock Grid.Column="21" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCheckInInfo}"/>
+                                                                <TextBlock Grid.Column="22" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
+                                                                <TextBlock Grid.Column="23" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" 
                                                                                         Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                                                         Foreground="{Binding wWinLossColor}"
                                                                             />
-                                                                    <TextBlock Grid.Column="24" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                                    <TextBlock Grid.Column="25" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" />
+                                                                <TextBlock Grid.Column="24" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                <TextBlock Grid.Column="25" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" />
 
 
 
 
-                                                                    <!--sub table-->
-                                                                    <Button Grid.Column="5" Grid.Row="1"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                <!--sub table-->
+                                                                <Button Grid.Column="5" Grid.Row="1"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SubUp_List}" 
                                                             Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}"
                                                             />
@@ -1203,121 +1205,121 @@
 
                                                                 <b:ListViewEx   Grid.Column="6" Grid.Row="1" x:Name="lvPaymentSolution" ItemsSource="{Binding GetCustWinLossTranByCompV2Lst}" Tag="GetCustWinLossTranByCompV2Result" Grid.ColumnSpan="21"
                                                                        Visibility="{Binding IsShowSubCustomer, Converter={StaticResource BoolToVisibilityConverter}}" ItemContainerStyle="{StaticResource GridViewRowGoldStyle}">
-                                                                    
-                                                                    
-                                                                    <b:ListViewEx.View>
-                                                                            <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
 
-                                                                                <GridViewColumn >
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
-                                                                                            <Button  Command="{Binding Path=DataContext.EditWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+
+                                                                    <b:ListViewEx.View>
+                                                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+
+                                                                            <GridViewColumn >
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <Button  Command="{Binding Path=DataContext.EditWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                         CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"  IsEnabled="{Binding DataContext.wEnableEdit, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 />
 
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
-                                                                                <GridViewColumn >
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
+                                                                            <GridViewColumn >
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
 
 
-                                                                                            <ToggleButton ToolTip="{Binding wLikeRemark}" Style="{StaticResource ButtonStyle_ListView_Heart_Tools}"   
+                                                                                        <ToggleButton ToolTip="{Binding wLikeRemark}" Style="{StaticResource ButtonStyle_ListView_Heart_Tools}"   
                                                                                    Command="{Binding Path=DataContext.editPreference, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  CommandParameter="{Binding}"
                                                                                                           >
-                                                                                                <ToggleButton.Resources>
-                                                                                                    <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
-                                                                                                        <Setter Property="BorderBrush" Value="#6daded" />
-                                                                                                        <Setter Property="Foreground" Value="#6daded" />
+                                                                                            <ToggleButton.Resources>
+                                                                                                <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}">
+                                                                                                    <Setter Property="BorderBrush" Value="#6daded" />
+                                                                                                    <Setter Property="Foreground" Value="#6daded" />
 
-                                                                                                    </Style>
-                                                                                                </ToggleButton.Resources>
-                                                                                            </ToggleButton>
+                                                                                                </Style>
+                                                                                            </ToggleButton.Resources>
+                                                                                        </ToggleButton>
 
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
-                                                                                <GridViewColumn >
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
+                                                                            <GridViewColumn >
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
 
 
-                                                                                            <Button  Command="{Binding Path=DataContext.PopCustomerTravelViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+                                                                                        <Button  Command="{Binding Path=DataContext.PopCustomerTravelViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
                                                                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Calendar}" 
                                                                                                     IsEnabled="{Binding IsEnableCalendar}"/>
 
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtGambleTable}" DisplayMemberBinding="{Binding wTableName}"/>
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtRoomNo}" DisplayMemberBinding="{Binding wRoomCName}"/>
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtSitStand}" DisplayMemberBinding="{Binding wSeatStr}"/>
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"/>
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustName}"/>
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCheckIn}" DisplayMemberBinding="{Binding Path= wRealStartTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtGambleTable}" DisplayMemberBinding="{Binding wTableName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtRoomNo}" DisplayMemberBinding="{Binding wRoomCName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtSitStand}" DisplayMemberBinding="{Binding wSeatStr}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustName}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCheckIn}" DisplayMemberBinding="{Binding Path= wRealStartTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
 
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.Capital}">
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Text="{Binding wCapitalRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
-                                                                                            </StackPanel>
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.Capital}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <TextBlock Text="{Binding wCapitalRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
 
 
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtOutSite}" DisplayMemberBinding="{Binding Path= wRealeNDTime, 
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtOutSite}" DisplayMemberBinding="{Binding Path= wRealeNDTime, 
                                                                         Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
 
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Text="{Binding wLeaveRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
-                                                                                            </StackPanel>
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.txtLeaveTable}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <TextBlock Text="{Binding wLeaveRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
                                                                             <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtVIPCard}" DisplayMemberBinding="{Binding wVIPCard}"/>
 
                                                                             <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtRemark}" DisplayMemberBinding="{Binding wRemark}"/>-->
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}">
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
-                                                                                            </StackPanel>
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
-                                                                                <!--<GridViewColumn Width="80" Header="{x:Static lang:Lang.txtWinLoss}" 
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap"  MaxWidth="250" MinWidth="200" />
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
+                                                                            <!--<GridViewColumn Width="80" Header="{x:Static lang:Lang.txtWinLoss}" 
                                                                                     DisplayMemberBinding="{Binding Path= wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     
                                                                                     />-->
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding Path= wTableFollowerByCName}" />
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding Path= wTableFollowerByCName}" />
 
 
-                                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWinLoss}">
-                                                                                    <GridViewColumn.CellTemplate>
-                                                                                        <DataTemplate>
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.txtWinLoss}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                                                                                Foreground="{Binding wWinLossTxtColor}" />
-                                                                                            </StackPanel>
-                                                                                        </DataTemplate>
-                                                                                    </GridViewColumn.CellTemplate>
-                                                                                </GridViewColumn>
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
 
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding Path= wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtStatus}" DisplayMemberBinding="{Binding Path= wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
 
-                                                                                <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>
+                                                                            <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>
                                                                             <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtIpadStatus}" DisplayMemberBinding="{Binding wIpadStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
                                                                             <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTableAmt_IPad}" DisplayMemberBinding="{Binding wTableAmt_IPad, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
 
@@ -1327,18 +1329,18 @@
 
 
                                                                         </GridView>
-                                                                        </b:ListViewEx.View>
-                                                                    </b:ListViewEx>
+                                                                    </b:ListViewEx.View>
+                                                                </b:ListViewEx>
 
 
 
 
-                                                                </Grid>
-                                                            </Border>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
 
-                                                </ItemsControl>
+                                            </ItemsControl>
 
 
                                             <!--</ScrollViewer>-->
