@@ -2209,14 +2209,14 @@ namespace CRM.Data.Infos.Master {
 
         #region edit serverCounter status for ecounterLog
         public List<SetServiceCounterLogResult> SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type, ref int? errorCode, ref string msg) {
-            List<SetServiceCounterLogResult> list = null;
+            List<SetServiceCounterLogResult> list = new List<SetServiceCounterLogResult>();
 
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     string xmlStr = Transform.ToXML<SetServiceCounterLogResult>(pRt.pLst).InnerXml;
                     XElement xml = XElement.Parse(xmlStr, LoadOptions.PreserveWhitespace);
-                    list = dc.SetServiceCounterLog(xml, pRt.bMainCompNo, Utils.ParseActionType(type), pRt.bNonceToken, 'Y', ref errorCode, ref msg).ToList();
+                    dc.SetServiceCounterLog(xml, pRt.bMainCompNo, Utils.ParseActionType(type), string.Empty, 'Y', ref errorCode, ref msg);
                 }
                 if (AcsUtils.IsOutputMessageOK(msg, errorCode)) {
                     msg = "OK";
