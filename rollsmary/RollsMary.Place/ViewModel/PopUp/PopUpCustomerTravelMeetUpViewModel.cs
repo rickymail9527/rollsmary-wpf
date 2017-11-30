@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -615,20 +616,47 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                         foreach (var item in MeetUpReasonCB.ItemList) {
                             item.IsSelected = false;
-                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
+                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y")) {
                                 item.IsSelected = true;
+                            }
+                        }
+
+                        if (MeetUpReasonCB.ItemList.Where(x => x.IsSelected == true).Any()) {
+                            MeetUpReasonCB.IsShowSelectedItem = Visibility.Visible;
+                            MeetUpReasonCB.IsShowComboCheckBox = Visibility.Collapsed;
+                            MeetUpReasonCB.SelectItemStr = SetMeetUpReasonCBStr();
+                            this.MeetUpReasonCBStr = MeetUpReasonCB.SelectItemStr;
                         }
 
                         foreach (var item in ServiceChoiceCB.ItemList) {
                             item.IsSelected = false;
-                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
+                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y")) {
                                 item.IsSelected = true;
+
+
+                            }
+                        }
+
+                        if (ServiceChoiceCB.ItemList.Where(x => x.IsSelected == true).Any()) {
+                            ServiceChoiceCB.IsShowSelectedItem = Visibility.Visible;
+                            ServiceChoiceCB.IsShowComboCheckBox = Visibility.Collapsed;
+                            ServiceChoiceCB.SelectItemStr = SetServiceChoiceStr();
+                            this.ServiceChoiceStr = ServiceChoiceCB.SelectItemStr;
                         }
 
                         foreach (var item in SwitchedCommCB.ItemList) {
                             item.IsSelected = false;
-                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y"))
+                            if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y")) {
                                 item.IsSelected = true;
+
+                            }
+                        }
+
+                        if (SwitchedCommCB.ItemList.Where(x => x.IsSelected == true).Any()) {
+                            SwitchedCommCB.IsShowSelectedItem = Visibility.Visible;
+                            SwitchedCommCB.IsShowComboCheckBox = Visibility.Collapsed;
+                            SwitchedCommCB.SelectItemStr = SetSwitchedCommStr();
+                            this.SwitchedCommStr = SwitchedCommCB.SelectItemStr;
                         }
 
                         ReferralFollowKey = "";
@@ -695,15 +723,22 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 IsShowStay = true;
                 IsShowFollow = false;
+                SwitchedCommStr = string.Empty;
+
             } else {
 
-                IsShowFollow = true;
                 IsShowStay = false;
+                IsShowFollow = true;
+                MeetUpReasonCBStr = string.Empty;
+
             }
 
-            SetMeetUpReasonCBStr();
-            SetSwitchedCommStr();
-            SetServiceChoiceStr();
+            this.MeetUpReasonCBStr = SetMeetUpReasonCBStr();
+            this.SwitchedCommStr = SetSwitchedCommStr();
+            this.ServiceChoiceStr = SetServiceChoiceStr();
+            MeetUpReasonCB.IsPopupComboCheckBoxList = false;
+            ServiceChoiceCB.IsPopupComboCheckBoxList = false;
+            ServiceChoiceCB.IsPopupComboCheckBoxList = false;
         }
 
         private async void SaveTravel() {
@@ -830,7 +865,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         }
 
-        private void SetMeetUpReasonCBStr() {
+        private string SetMeetUpReasonCBStr() {
             string str = string.Empty;
             foreach (var item in MeetUpReasonCB.ItemList.OrderBy(o => o.Key)) {
                 if (item.IsSelected) {
@@ -838,28 +873,29 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 }
 
             }
-            MeetUpReasonCBStr = str;
+            //MeetUpReasonCBStr = str;
+            return str;
         }
 
-        private void SetSwitchedCommStr() {
+        private string SetSwitchedCommStr() {
             string str = string.Empty;
             foreach (var item in SwitchedCommCB.ItemList.OrderBy(o => o.Key)) {
                 if (item.IsSelected) {
                     str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
                 }
-
             }
-            SwitchedCommStr = str;
+            //SwitchedCommStr = str;
+            return str;
         }
-        private void SetServiceChoiceStr() {
+        private string SetServiceChoiceStr() {
             string str = string.Empty;
             foreach (var item in ServiceChoiceCB.ItemList.OrderBy(o => o.Key)) {
                 if (item.IsSelected) {
                     str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
                 }
-
             }
-            ServiceChoiceStr = str;
+            //ServiceChoiceStr = str;
+            return str;
         }
 
         private void OnAgentTripDtlChangedCommand(object param) {
