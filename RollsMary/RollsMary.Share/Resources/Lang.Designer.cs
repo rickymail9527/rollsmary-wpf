@@ -19141,7 +19141,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 現金轉碼 (本月).
+        ///   Looks up a localized string similar to 現金轉碼 
+        ///(本月).
         /// </summary>
         public static string txtCashRollingCurrMonth {
             get {
@@ -19708,7 +19709,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 人民幣轉碼 (本月).
+        ///   Looks up a localized string similar to 人民幣轉碼 
+        ///(本月).
         /// </summary>
         public static string txtCNYRollingCurrMonth {
             get {
@@ -24640,7 +24642,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外廳轉碼 (本月).
+        ///   Looks up a localized string similar to 海外廳轉碼 
+        ///(本月).
         /// </summary>
         public static string txtForeignAreaRollingCurrMonth {
             get {
@@ -30805,7 +30808,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to M轉碼 (本月).
+        ///   Looks up a localized string similar to M轉碼 
+        ///(本月).
         /// </summary>
         public static string txtMRollingCurrMonth {
             get {
@@ -32497,7 +32501,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 營運轉碼 (本月).
+        ///   Looks up a localized string similar to 營運轉碼 
+        ///(本月).
         /// </summary>
         public static string txtOPRollingCurrMonth {
             get {
@@ -32947,7 +32952,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外點轉碼 (本月).
+        ///   Looks up a localized string similar to 海外點轉碼 
+        ///(本月).
         /// </summary>
         public static string txtOverseaRollingCurrMonth {
             get {
@@ -42370,7 +42376,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投轉碼 (本月).
+        ///   Looks up a localized string similar to 電投轉碼 
+        ///(本月).
         /// </summary>
         public static string txtTelbRollingCurrMonth {
             get {
