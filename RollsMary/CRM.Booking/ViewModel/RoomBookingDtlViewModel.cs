@@ -792,10 +792,11 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 // 取消、不達標、退款、退房禁止輸入按金
-                if (new[] { "CL", "UQ", "RF", "CO" }.Contains(Status)) {
-                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
+                bool oldDepositEnabled = UcStrCounterAndAccountVM.IsEnableDepositAmt;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = !new[] { "CL", "UQ", "RF", "CO" }.Contains(Status);
+                //如果按金由Enable --> Disable，按金要變為0，例如:C先輸入按金，再退款，此時不應該再有按金
+                if (oldDepositEnabled && !UcStrCounterAndAccountVM.IsEnableDepositAmt)
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
-                }
 
                 //EnableDisableControls();
             }

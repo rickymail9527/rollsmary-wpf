@@ -240,6 +240,8 @@
         public const string PLACE_TRIPLST = "PLACE_TRIPLST";
         public const string TRIPDTLRELATE = "TRIPDTLRELATE";
         public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
+        public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
+        public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
 
         //User Control
         public const string USRDTL = "USRDTL";

@@ -317,8 +317,23 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetComplaintRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetComplaintResult> _rtnList = __info.SetComplaint(JsonConvert.DeserializeObject<SetComplaintRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetComplaintResult> _rtnList = __info.SetComplaint(JsonConvert.DeserializeObject<SetComplaintRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -343,8 +358,23 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetComplaintFollowRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetComplaintFollowResult> _rtnList = __info.SetComplaintFollow(JsonConvert.DeserializeObject<SetComplaintFollowRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetComplaintFollowResult> _rtnList = __info.SetComplaintFollow(JsonConvert.DeserializeObject<SetComplaintFollowRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -413,8 +443,23 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetAdviceRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetAdviceResult> _rtnList = __info.SetAdvice(JsonConvert.DeserializeObject<SetAdviceRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetAdviceResult> _rtnList = __info.SetAdvice(JsonConvert.DeserializeObject<SetAdviceRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -483,8 +528,23 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetPointsTradingRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetPointsTradingResult> _rtnList = __info.SetPointsTrading(JsonConvert.DeserializeObject<SetPointsTradingRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetPointsTradingResult> _rtnList = __info.SetPointsTrading(JsonConvert.DeserializeObject<SetPointsTradingRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -597,8 +657,23 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetPointsTradingRemarksRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetPointsTradingRemarksResult> _rtnList = __info.SetPointsTradingRemarks(JsonConvert.DeserializeObject<SetPointsTradingRemarksRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetPointsTradingRemarksResult> _rtnList = __info.SetPointsTradingRemarks(JsonConvert.DeserializeObject<SetPointsTradingRemarksRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -623,9 +698,22 @@ namespace CRM.Data.Infos.Other.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                using (TransactionScope scope = new TransactionScope()) {
-                    List<SetPointsTradingHistoryResult> _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
                 }
+                List<SetPointsTradingHistoryResult> _rtnList = __info.SetPointsTradingHistory(JsonConvert.DeserializeObject<SetPointsTradingHistoryRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));

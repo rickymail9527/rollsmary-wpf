@@ -322,6 +322,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改櫃台状态.
+        /// </summary>
+        public static string action_COUNTERSTATUS_type {
+            get {
+                return ResourceManager.GetString("action_COUNTERSTATUS_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸監控.
         /// </summary>
         public static string action_CREDITCONTROL_type {
@@ -10731,6 +10740,15 @@ namespace RollsMary.Share.Resources {
         public static string msg_NoAllotmentPresent {
             get {
                 return ResourceManager.GetString("msg_NoAllotmentPresent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請先存儲客戶旅遊證件記錄內容.
+        /// </summary>
+        public static string msg_PersonTravelDoclistFisrtSave {
+            get {
+                return ResourceManager.GetString("msg_PersonTravelDoclistFisrtSave", resourceCulture);
             }
         }
         
@@ -54770,6 +54788,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關櫃臺日誌.
+        /// </summary>
+        public static string typeSERVICE_COUNTER_LOGDTBOOK_Core {
+            get {
+                return ResourceManager.GetString("typeSERVICE_COUNTER_LOGDTBOOK_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 櫃台日志.
+        /// </summary>
+        public static string typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core {
+            get {
+                return ResourceManager.GetString("typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 場館聯絡資料.
         /// </summary>
         public static string typeSERVICECOUNTERCONTACTDTL_Core {
@@ -60982,6 +61018,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣數服務櫃台不存在.
+        /// </summary>
+        public static string wDebitServiceCounterNotExists {
+            get {
+                return ResourceManager.GetString("wDebitServiceCounterNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣數場館地區.
         /// </summary>
         public static string wDebitServiceCounterRegion {
@@ -61234,6 +61279,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 要求部門不存在.
+        /// </summary>
+        public static string wDepNotExists {
+            get {
+                return ResourceManager.GetString("wDepNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費按金.
         /// </summary>
         public static string wDepositAmt {
@@ -61293,6 +61347,15 @@ namespace RollsMary.Share.Resources {
         public static string wDeptFollowed {
             get {
                 return ResourceManager.GetString("wDeptFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 跟進部門不存在.
+        /// </summary>
+        public static string wDeptFollowedNotExists {
+            get {
+                return ResourceManager.GetString("wDeptFollowedNotExists", resourceCulture);
             }
         }
         
@@ -66742,6 +66805,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶旅行證件未保存，請在客戶記錄版面先保存客戶旅行證件.
+        /// </summary>
+        public static string wPersonTravelDocFirstSave {
+            get {
+                return ResourceManager.GetString("wPersonTravelDocFirstSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 旅行證件.
         /// </summary>
         public static string wPersonTravelDoclist {
@@ -69559,6 +69631,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進同事不存在.
+        /// </summary>
+        public static string wStaffFollwedNotExists {
+            get {
+                return ResourceManager.GetString("wStaffFollwedNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 相關員工編號.
         /// </summary>
         public static string wStaffNo {
@@ -69933,6 +70014,15 @@ namespace RollsMary.Share.Resources {
         public static string wStrCntRequestedForBooking1 {
             get {
                 return ResourceManager.GetString("wStrCntRequestedForBooking1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 使用服務櫃台不存在.
+        /// </summary>
+        public static string wStrCntRequestedForBookingNotExists {
+            get {
+                return ResourceManager.GetString("wStrCntRequestedForBookingNotExists", resourceCulture);
             }
         }
         
