@@ -1036,15 +1036,38 @@ namespace RollsMary.Place.ViewModel {
                 pCustWinLossTranRowID = CustWinLossData.wRelateCustWLTranRID
             });
             if (tripRp.wLst != null && tripRp.wLst.Count() > 0) {
-                wAgentType =  tripRp.wLst.FirstOrDefault().wAgentType;
-                wStartDateTime = tripRp.wLst.FirstOrDefault().wStartDateTime  ;
-                wEndDateTime = tripRp.wLst.FirstOrDefault().wEndDateTime ;
-                wMeetUpReasonOption = tripRp.wLst.FirstOrDefault().wMeetUpReasonOption ;
-                wReferralFollowOption = tripRp.wLst.FirstOrDefault().wReferralFollowOption  ;
-                wServiceChoiceOption = tripRp.wLst.FirstOrDefault().wServiceChoiceOption  ;
-                wTripDay = tripRp.wLst.FirstOrDefault().wTripDay ;
+                wStartDateTime = tripRp.wLst.FirstOrDefault().wStartDateTime;
+                wEndDateTime = tripRp.wLst.FirstOrDefault().wEndDateTime;
+                wMeetUpReasonOption = tripRp.wLst.FirstOrDefault().wMeetUpReasonOption;
+                wReferralFollowOption = tripRp.wLst.FirstOrDefault().wReferralFollowOption;
+                wServiceChoiceOption = tripRp.wLst.FirstOrDefault().wServiceChoiceOption;
+                wTripDay = tripRp.wLst.FirstOrDefault().wTripDay;
+            }
+            // if (CustWinLossData.RowID != null) {
+            LoadMDAgentType(CustWinLossData.RowID);
+            // }
+
+        }
+
+        private async void LoadMDAgentType(long pRowID) {
+
+            try {
+
+                GetCustWinLossTran_MDAgentTypeRp _u = await __repository.GetCustWinLossTran_MDAgentType(pRowID);
+                if (_u.msg == "OK") {
+                    if (_u.wData != null) {
+
+                        wAgentType = _u.wData.wMDAgentType;
+
+                    }
+                }
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
             }
         }
+
 
         private void OnGetWinLossCommand() {
             decimal thisWinLoss = CalWinLoss();
