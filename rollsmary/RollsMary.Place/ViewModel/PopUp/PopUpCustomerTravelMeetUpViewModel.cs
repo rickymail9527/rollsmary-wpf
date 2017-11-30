@@ -332,7 +332,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public GetAgentTripDtlByTranResult CurAgentTripDtlByTranData {
             get { return _CurAgentTripDtlByTranData; }
             set {
-                if (_CurAgentTripDtlByTranData == null || (value != null && _CurAgentTripDtlByTranData.wTripRid != value.wTripRid)) {
+                if ((_CurAgentTripDtlByTranData == null || (value != null && _CurAgentTripDtlByTranData.wTripRid != value.wTripRid)) && GetAgentTripListByRollInTimeData != null) {
                     GetAgentTripListByRollInTimeData.Where(s => s.wIsSelected == "Y").ToList().ForEach(s => s.wIsSelected = "N");
                     var _select = GetAgentTripListByRollInTimeData.Where(s => s.RowID == value.wTripRid).FirstOrDefault();
                     if (_select != null) {
@@ -567,7 +567,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 LoadTravelList(new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
                     pCompNo = curGetCustWinLossTranByCompV2.wCompNo,
-                    pRollInTime = curGetCustWinLossTranByCompV2.wStartTime,
+                    pRollInTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
                     pRollTranRowID = curGetCustWinLossTranByCompV2.RowID
 
 

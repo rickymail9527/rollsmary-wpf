@@ -2662,6 +2662,34 @@
       <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetIpadCrashLog" Method="SetIpadCrashLog">
+    <Parameter Name="pException" Type="System.String" DbType="NVarChar(2000)" />
+    <Parameter Name="pCrashTime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pUserName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(20)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetAgentTripDtlByTran" Method="GetAgentTripDtlByTran">
+    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustWinLossTranRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetAgentTripDtlByTranResult">
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTripType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTripDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wMDContactNotesRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wServiceChoiceOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wMeetUpReasonOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wReferralFollowOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetCustWinLossTranByCompV2" Method="GetCustWinLossTranByCompV2">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -2759,34 +2787,7 @@
       <Column Name="wTableAmt_IPad" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wCapitalRemark_IPad" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
       <Column Name="wLeaveRemark_IPad" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetIpadCrashLog" Method="SetIpadCrashLog">
-    <Parameter Name="pException" Type="System.String" DbType="NVarChar(2000)" />
-    <Parameter Name="pCrashTime" Type="System.DateTime" DbType="DateTime" />
-    <Parameter Name="pUserName" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pVersion" Type="System.String" DbType="VarChar(20)" />
-    <Return Type="System.Int32" />
-  </Function>
-  <Function Name="spq.GetAgentTripDtlByTran" Method="GetAgentTripDtlByTran">
-    <Parameter Name="pTranNo" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCustWinLossTranRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetAgentTripDtlByTranResult">
-      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTripType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wTripDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wMDContactNotesRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wServiceChoiceOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wMeetUpReasonOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wReferralFollowOption" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wFirstRealStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
