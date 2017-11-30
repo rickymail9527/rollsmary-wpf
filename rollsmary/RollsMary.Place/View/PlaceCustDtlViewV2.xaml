@@ -534,7 +534,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtGameIdentity}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="{Binding wAgentType}" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0" >
