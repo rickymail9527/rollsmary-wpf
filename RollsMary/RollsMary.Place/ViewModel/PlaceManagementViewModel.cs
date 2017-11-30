@@ -894,7 +894,7 @@ namespace RollsMary.Place.ViewModel {
 
                         GetDefaultPhoto();
 
-                        GetRollTranInForPlaceByCageV2List = _u_Cage.wLst.ToList();
+
 
                         wEnableEdit = (LoginInfo.wCompNo == UcCompanyVM.wCompNo);
 
@@ -976,6 +976,16 @@ namespace RollsMary.Place.ViewModel {
             List<CustomerListItem> _lst = new List<CustomerListItem>();
 
 
+            GetRollTranInForPlaceByCageV2List = _u.wLst.ToList();
+
+
+            if (!string.IsNullOrEmpty(FilterCustomerName)) {
+
+                var WinLossRollTranNo = this.GetCustWinLossTranByCompV2Lst.Select(x => x.wRollTranNo).ToList();
+                GetRollTranInForPlaceByCageV2List = GetRollTranInForPlaceByCageV2List.Where(x => WinLossRollTranNo.Contains(x.wTranNo)).ToList();
+            }
+
+
             this.MeetPlayerInt = _u.wLst.Where(x => x.wOnSiteContactBy != null).Count();
             //this.OPCount = _u.wLst.Where(x => x.wProductType == "Y").Count();
             //this.TelBCount = _u.wLst.Where(x => x.wProductType == "T").Count();
@@ -990,7 +1000,7 @@ namespace RollsMary.Place.ViewModel {
                         wTitle = Lang.txtAll,
                         //wMaxHeight = "500",
                         wMaxHeight = "auto",
-                        CustomerDataLst = GetCustomerDataLst(_u.wLst.ToList()),
+                        CustomerDataLst = GetCustomerDataLst(GetRollTranInForPlaceByCageV2List),
                         wType = "ALL",
                         SortingList = new SortingList()
 
@@ -1001,14 +1011,14 @@ namespace RollsMary.Place.ViewModel {
                     break;
 
                 case "B":
-                    var CurrCodeList = _u.wLst.OrderBy(x => x.wCurrCode).Select(x => x.wCurrCode).Distinct();
+                    var CurrCodeList = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wCurrCode).Select(x => x.wCurrCode).Distinct();
 
                     foreach (var currCode in CurrCodeList) {
                         _lst.Add(new CustomerListItem {
                             wTitle = Share.Global.OptionLst.CurrCodeLst.Options.Where(x => x.Key == currCode).FirstOrDefault().Title,
                             //wMaxHeight = "250",
                             wMaxHeight = "auto",
-                            CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wCurrCode == currCode).ToList()),
+                            CustomerDataLst = GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wCurrCode == currCode).ToList()),
                             wType = "CurrCode",
                             SortingList = new SortingList()
 
@@ -1019,13 +1029,13 @@ namespace RollsMary.Place.ViewModel {
                     break;
 
                 case "C":
-                    var ProductTypeList = _u.wLst.OrderBy(x => x.wProductType).Select(x => x.wProductType).Distinct();
+                    var ProductTypeList = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wProductType).Select(x => x.wProductType).Distinct();
 
                     foreach (var ProductType in ProductTypeList) {
                         _lst.Add(new CustomerListItem {
                             wTitle = Share.Global.OptionLst.ProductTypeLst.Options.Where(x => x.Key == ProductType).FirstOrDefault().Title,
                             wMaxHeight = "auto",
-                            CustomerDataLst = GetCustomerDataLst(_u.wLst.Where(x => x.wProductType == ProductType).ToList()),
+                            CustomerDataLst = GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wProductType == ProductType).ToList()),
                             wType = "ProductType",
                             SortingList = new SortingList()
 
@@ -1040,7 +1050,7 @@ namespace RollsMary.Place.ViewModel {
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
                         wMaxHeight = "auto",
-                        CustomerDataLst = _u.wLst.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
+                        CustomerDataLst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_TEL",
                         SortingList = new SortingList()
 
@@ -1049,7 +1059,7 @@ namespace RollsMary.Place.ViewModel {
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtLive,
                         wMaxHeight = "auto",
-                        CustomerDataLst = _u.wLst.Where(x => x.wPlayType != "TEL").Any() ? GetCustomerDataLst(_u.wLst.Where(x => x.wPlayType != "TEL").ToList()) : new List<CustomerDataItem>(),
+                        CustomerDataLst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType != "TEL").Any() ? GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType != "TEL").ToList()) : new List<CustomerDataItem>(),
                         wType = "D_NOT_TEL",
                         SortingList = new SortingList()
 
@@ -1158,7 +1168,7 @@ namespace RollsMary.Place.ViewModel {
                     GetSwitchPlaceShift();
                 }
                 IsShiftCutOff = false;
-            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.POP_CUSTOMERTRAVEL && base.UpdateUserRid != null)
+            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.PLACEV2TRAVEL)
                 Run_SearchCommand();
         }
 

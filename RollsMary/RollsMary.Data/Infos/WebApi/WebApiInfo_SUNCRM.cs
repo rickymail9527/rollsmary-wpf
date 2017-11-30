@@ -585,5 +585,25 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
+
+        public List<SUNCRM_GetAgentScheduleByDateResult> SUNCRM_GetAgentScheduleByDate(string pAgentCodeIn, DateTime pFmDate, DateTime pToDate, ref int? pErrCode, ref string pMsg) {
+            List<SUNCRM_GetAgentScheduleByDateResult> _rtnList = new List<SUNCRM_GetAgentScheduleByDateResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    _rtnList = _dc.SUNCRM_GetAgentScheduleByDate(pAgentCodeIn, pFmDate, pToDate, ref pErrCode, ref pMsg).ToList();
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentScheduleByDate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

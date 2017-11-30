@@ -447,15 +447,21 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-        public void SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+        public long SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowID = 0;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement _pXML = null;
+                    XElement _pMainXML = null;
+                    string _pMainXMLStr = Transform.ToXML<GetMDAgentFollowMovement_ByRowIDResult>(pRt.pMainLst).InnerXml;
+                    _pMainXML = XElement.Parse(_pMainXMLStr);
+
                     string _pXMLStr = Transform.ToXML<GetMDAgentFollowMovementDtlResult>(pRt.pLst).InnerXml;
                     _pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetProcessMDAgentFollowMovementDtl(_pXML, pRt.pAgentFollowMovementRid, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg);
+                    _dc.SetProcessMDAgentFollowMovementDtl(_pMainXML, _pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref _rtnRowID, ref pErrCode, ref pMsg);
                 }
+                return _rtnRowID ?? 0;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
@@ -468,7 +474,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pTeamName, pRt.pDeptRID, pRt.pDeptCode, pRt.pLineGrp, pRt.pStatus, pRt.pYearMth, pRt.pUsrId).ToList();
+                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pUsrId).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

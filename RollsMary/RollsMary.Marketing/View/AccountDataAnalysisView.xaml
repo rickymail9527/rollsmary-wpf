@@ -29,7 +29,7 @@
             <uc:UcBusyCtrl x:Key="WinRankBusyCtrl" />
             <uc:UcBusyCtrl x:Key="LossRankBusyCtrl" />
             <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
-            <uc:UcBusyCtrl x:Key="AccountStructureCtrl" />
+            <uc:UcBusyCtrl x:Key="AccountStructureBusyCtrl" />
 
             <converter:AmountConvertor x:Key="AmountConvertor" />
             <converter:Amount10kConvertor x:Key="Amount10kConvertor" />
@@ -99,15 +99,10 @@
                     </StackPanel>
 
                     <!--  Top  -->
-                    <AdornerDecorator>
-                        <StackPanel
-                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                            Orientation="Vertical">
-                            <ucChart:UcMDChartTopInfoView DataContext="{Binding UcMDChartTopInfoVM}" />
+                    <StackPanel>
+                        <ucChart:UcMDChartTopInfoView DataContext="{Binding UcMDChartTopInfoVM}" />
 
-                        </StackPanel>
-                    </AdornerDecorator>
+                    </StackPanel>
 
                     <AdornerDecorator>
                         <StackPanel Visibility="{Binding VisTeamDetailLst}">
@@ -144,7 +139,7 @@
                         <AdornerDecorator>
                             <StackPanel
                                 HorizontalAlignment="Left"
-                                b:AdornerBehaviour.Control="{StaticResource AccountStructureCtrl}"
+                                b:AdornerBehaviour.Control="{StaticResource AccountStructureBusyCtrl}"
                                 b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}"
                                 Orientation="Horizontal">
                                 <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />

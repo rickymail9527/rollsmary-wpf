@@ -4678,6 +4678,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單: {0} , 黑名單備註: {1}.
+        /// </summary>
+        public static string global_msgInfoCustBlackList {
+            get {
+                return ResourceManager.GetString("global_msgInfoCustBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該客人名稱已使用,不能更改.
         /// </summary>
         public static string global_msgInfoCustomerUsed {
@@ -22286,20 +22295,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單客人不能開營運數.
+        /// </summary>
+        public static string txtCustInBlackListGetOrderErrorInfo {
+            get {
+                return ResourceManager.GetString("txtCustInBlackListGetOrderErrorInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 名稱.
         /// </summary>
         public static string txtCustName {
             get {
                 return ResourceManager.GetString("txtCustName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人不是黑名單.
-        /// </summary>
-        public static string txtCustNotInBlackList {
-            get {
-                return ResourceManager.GetString("txtCustNotInBlackList", resourceCulture);
             }
         }
         
@@ -52726,6 +52735,15 @@ namespace RollsMary.Share.Resources {
         public static string typePLACEV2TRAVEL_Core {
             get {
                 return ResourceManager.GetString("typePLACEV2TRAVEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增客戶旅程.
+        /// </summary>
+        public static string typePLACEV2TRIP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRIP_Core", resourceCulture);
             }
         }
         

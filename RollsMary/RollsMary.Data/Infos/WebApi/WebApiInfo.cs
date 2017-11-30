@@ -8573,7 +8573,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     }
 
                 } else {
-                    pMsg = "沒有找到黑名單";
+                    pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
                 }
             } catch (Exception _ex) {
 

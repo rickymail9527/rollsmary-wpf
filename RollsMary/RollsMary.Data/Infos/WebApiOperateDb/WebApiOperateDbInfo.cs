@@ -409,6 +409,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             List<OpPersonIdentityModel> _perLst = new List<OpPersonIdentityModel>();
             List<OpCustBlackModel> _custLst = new List<OpCustBlackModel>();
             List<OpCustPhotoModel> _custPhotoLst = new List<OpCustPhotoModel>();
+            List<GetCustPhotoByDocumentResult> _photoLst = new List<GetCustPhotoByDocumentResult>();
             int? pErrCode = 0;
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
@@ -416,21 +417,18 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                     List<GetCustBlackListResult> _getCustLst = _dc.GetCustBlackList(pRt.pAgentCodeIn, pRt.pCust).ToList();
 
                     if (_getCustLst != null && _getCustLst.Count > 0) {
-                        _backCustLst = _getCustLst.Where(r => r.wIsBlackList == 'Y').ToList();
-                    } else {
-                        pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
-                    }
-                    if (_backCustLst != null && _backCustLst.Count > 0) {
-                        _custLst = (from o in _backCustLst
+                        _custLst = (from o in _getCustLst
                                     select new OpCustBlackModel {
                                         AgentCodeIn = o.wAgentCodeIn,
                                         CustCName = o.wCustCName,
-                                        CustomerID = o.RowID ?? 0
+                                        CustomerID = o.RowID ?? 0,
+                                        IsFromParam = "Y"
                                     }).ToList();
 
+                        _backCustLst = _getCustLst.Where(r => r.wIsBlackList == 'Y').ToList();
 
                         //获取本地客人图片
-                        List<GetCustBlackListResult> _custHavePhotoLst = (from o in _backCustLst
+                        List<GetCustBlackListResult> _custHavePhotoLst = (from o in _getCustLst
                                                                           where o.wHavephoto == 'Y'
                                                                           group o by o.RowID into g
                                                                           select new GetCustBlackListResult {
@@ -439,93 +437,103 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                         GetCustPhotoByDocumentRt _docRt = new GetCustPhotoByDocumentRt() {
                             pLst = _custHavePhotoLst
                         };
-                        List<GetCustPhotoByDocumentResult> _photoLst = GetCustPhotoByDocument(_docRt, ref pMsg);
+                        _photoLst = GetCustPhotoByDocument(_docRt, ref pMsg);
 
-                        //识别
-                        List<DetectFaceModel> _modelLst = new List<DetectFaceModel>();
-                        if (_photoLst != null && _photoLst.Count() > 0) {
-                            _custPhotoLst = (from o in _photoLst
-                                             select new OpCustPhotoModel {
-                                                 CustomerID = o.wRefRID,
-                                                 Photo = o.wFileDataByte
-                                             }).ToList();
+                        if (_backCustLst != null && _backCustLst.Count > 0) {
 
-                            foreach (byte[] _fileDataByte in _photoLst.Select(r => r.wFileDataByte).ToList()) {
-                                System.Drawing.Image _image = Utils.GetImageFrmByte(_fileDataByte);
-                                System.Drawing.Image _newImage = Utils.ScaleImage(_image, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE);
-                                byte[] _result = Utils.ImageToByteArray(_newImage);
-                                System.Drawing.Size _imageSize = Utils.GetImageSize(_result);
-                                DetectFaceModel _model = new DetectFaceModel() {
-                                    image_byte_array = _result,
-                                    image_width = _imageSize.Width,
-                                    image_height = _imageSize.Height,
-                                    max_image_size = 300
-                                };
-                                _modelLst.Add(_model);
+                            #region 識別並獲取相似客人
+                            //识别
+                            List<DetectFaceModel> _modelLst = new List<DetectFaceModel>();
+                            if (_photoLst != null && _photoLst.Count() > 0) {
+                                _custPhotoLst = (from o in _photoLst
+                                                 select new OpCustPhotoModel {
+                                                     CustomerID = o.wRefRID,
+                                                     Photo = o.wFileDataByte
+                                                 }).ToList();
+
+                                foreach (byte[] _fileDataByte in _photoLst.Select(r => r.wFileDataByte).ToList()) {
+                                    System.Drawing.Image _image = Utils.GetImageFrmByte(_fileDataByte);
+                                    System.Drawing.Image _newImage = Utils.ScaleImage(_image, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE);
+                                    byte[] _result = Utils.ImageToByteArray(_newImage);
+                                    System.Drawing.Size _imageSize = Utils.GetImageSize(_result);
+                                    DetectFaceModel _model = new DetectFaceModel() {
+                                        image_byte_array = _result,
+                                        image_width = _imageSize.Width,
+                                        image_height = _imageSize.Height,
+                                        max_image_size = 300
+                                    };
+                                    _modelLst.Add(_model);
+                                }
                             }
-                        }
-                        if (_modelLst.Count > 0) {
-                            foreach (DetectFaceModel _detectFaceModel in _modelLst) {
-                                string _errCode = string.Empty;
-                                GetDetectFaceRt _rt = new GetDetectFaceRt() {
-                                    pDetectFaceModel = _detectFaceModel
+                            if (_modelLst.Count > 0) {
+                                foreach (DetectFaceModel _detectFaceModel in _modelLst) {
+                                    string _errCode = string.Empty;
+                                    GetDetectFaceRt _rt = new GetDetectFaceRt() {
+                                        pDetectFaceModel = _detectFaceModel
 
-                                };
-                                List<OpFaceModel> _detectList = GetDetectFace(_rt, ref _errCode, ref pMsg);
-                                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                                    if (_detectList != null && _detectList.Count > 0) {
-                                        List<string> _faceIdList = _detectList.Select(s => s.FaceId).ToList();
-                                        GetIdentifyFaceListRt _perRt = new GetIdentifyFaceListRt() { pFaceIdList = _faceIdList };
-                                        _perLst.AddRange(GetIdentifyFaceList(_perRt, ref pMsg));
+                                    };
+                                    List<OpFaceModel> _detectList = GetDetectFace(_rt, ref _errCode, ref pMsg);
+                                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                                        if (_detectList != null && _detectList.Count > 0) {
+                                            List<string> _faceIdList = _detectList.Select(s => s.FaceId).ToList();
+                                            GetIdentifyFaceListRt _perRt = new GetIdentifyFaceListRt() { pFaceIdList = _faceIdList };
+                                            _perLst.AddRange(GetIdentifyFaceList(_perRt, ref pMsg));
 
+                                        }
                                     }
                                 }
                             }
-                        }
-                        //获取相似客人信息
-                        if (_perLst.Count() > 0) {
-                            //傳參數，從db找出Cust信息
-                            List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
-                            _keyList.AddRange(
-                                    (from p in _perLst
-                                     group p by p.name into g
-                                     select new OpTableCodeKeyModel() { wTableName = "eOperateTran_wRefNo", wKey = g.Key }).ToList()
-                                );
-                            _keyList.AddRange(
-                                    (from p in _perLst
-                                     group p by p.person_guid into g
-                                     select new OpTableCodeKeyModel() { wTableName = "eOperateTran_wFaceGroupGuid", wKey = g.Key }).ToList()
-                                );
-
-                            XElement _pXml;
-                            string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(_keyList).InnerXml;
-                            _pXml = XElement.Parse(_pXmlStr);
-
                             //获取相似客人信息
-                            List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml).ToList();
-                            if (_infoList != null && _infoList.Count() > 0) {
-                                _custLst.AddRange(_infoList.Select(s => new OpCustBlackModel() { CustomerID = s.wCustomerRID ?? 0, CustCName = s.wCustCName, AgentCodeIn = s.wAgentCodeIn }));
+                            if (_perLst.Count() > 0) {
+                                //傳參數，從db找出Cust信息
+                                List<OpTableCodeKeyModel> _keyList = new List<OpTableCodeKeyModel>();
+                                _keyList.AddRange(
+                                        (from p in _perLst
+                                         group p by p.name into g
+                                         select new OpTableCodeKeyModel() { wTableName = "eOperateTran_wRefNo", wKey = g.Key }).ToList()
+                                    );
+                                _keyList.AddRange(
+                                        (from p in _perLst
+                                         group p by p.person_guid into g
+                                         select new OpTableCodeKeyModel() { wTableName = "eOperateTran_wFaceGroupGuid", wKey = g.Key }).ToList()
+                                    );
+
+                                XElement _pXml;
+                                string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(_keyList).InnerXml;
+                                _pXml = XElement.Parse(_pXmlStr);
+
+                                //获取相似客人信息
+                                List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml).ToList();
+                                if (_infoList != null && _infoList.Count() > 0) {
+                                    _custLst.AddRange(_infoList.Select(s => new OpCustBlackModel() { CustomerID = s.wCustomerRID ?? 0, CustCName = s.wCustCName, AgentCodeIn = s.wAgentCodeIn, IsFromParam = "N" }));
+                                }
                             }
+                            #endregion
+
+                            List<OpCustBlackModel> _custInfo = (from o in _custLst
+                                                                group o by new { o.AgentCodeIn, o.AgentDisplay, o.CustomerID, o.CustCName, o.IsFromParam } into g
+                                                                select new OpCustBlackModel {
+                                                                    AgentCodeIn = g.Key.AgentCodeIn,
+                                                                    AgentDisplay = g.Key.AgentDisplay,
+                                                                    CustCName = g.Key.CustCName,
+                                                                    CustomerID = g.Key.CustomerID,
+                                                                    IsFromParam = g.Key.IsFromParam
+                                                                }).ToList();
+                            OpCustBlackListModel _opModel = new OpCustBlackListModel() {
+                                wCustLst = _custInfo,
+                                wPhotoLst = _custPhotoLst
+                            };
+
+                            _rtnLst.Add(_opModel);
+
                         }
 
-                        List<OpCustBlackModel> _custInfo = (from o in _custLst
-                                                            group o by new { o.AgentCodeIn, o.AgentDisplay, o.CustomerID, o.CustCName } into g
-                                                            select new OpCustBlackModel {
-                                                                AgentCodeIn = g.Key.AgentCodeIn,
-                                                                AgentDisplay = g.Key.AgentDisplay,
-                                                                CustCName = g.Key.CustCName,
-                                                                CustomerID = g.Key.CustomerID
-                                                            }).ToList();
-                        OpCustBlackListModel _opModel = new OpCustBlackListModel() {
-                            wCustLst = _custInfo,
-                            wPhotoLst = _custPhotoLst
-                        };
 
-                        _rtnLst.Add(_opModel);
 
                     } else {
-                        pMsg = Lang.txtCustNotInBlackList;
+                        pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
                     }
+
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

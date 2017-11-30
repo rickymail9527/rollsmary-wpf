@@ -1687,6 +1687,72 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
+
+        #region SUNCRM_GetAgentScheduleByDate
+        [HttpPost]//1.19 GetAgentScheduleByDate
+        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
+            AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
+            List<SUNCRM_GetAgentScheduleByDateResult> _list = new List<SUNCRM_GetAgentScheduleByDateResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            int? pErrCode = 0;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wIsOnFloor = char.Parse(_list.Select(s => s.wIsOnFloor).FirstOrDefault().ToString());
+                    _rtn.wdataset = Get_category_list(_list);
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentScheduleByDate", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<AgentScheduleByDatedatasetModel> Get_category_list(List<SUNCRM_GetAgentScheduleByDateResult> rst) {
+            List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
+
+            foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
+
+                lst.Add(new AgentScheduleByDatedatasetModel() {
+
+                    wCategoryType = _m.wCategoryType,
+                    wCategoryDetailType = _m.wCategoryDetailType,
+                    wDate = _m.wDate,
+                    wStartDateTime = _m.wStartDateTime,
+                    wEndDateTime = _m.wEndDateTime,
+                    wCategoryName = _m.wCategoryName,
+                    wLocationName = _m.wLocationName,
+                    wRemark = _m.wRemark
+                });
+            }
+
+
+            return lst;
+        }
+        #endregion
+
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
             string pMsg = string.Empty;

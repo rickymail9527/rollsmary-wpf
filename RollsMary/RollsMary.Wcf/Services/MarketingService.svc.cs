@@ -481,7 +481,7 @@ namespace RollsMary.Wcf.Services {
             int? _errCode = null;
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
+                _rp.ReturnRowID = _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _errCode;
 
