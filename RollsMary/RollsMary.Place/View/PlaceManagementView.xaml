@@ -395,11 +395,11 @@
                 </DockPanel>
 
                 <!--<StackPanel Orientation="Vertical">-->
-                <AdornerDecorator     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                <AdornerDecorator>
+                    <DockPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-                    <DockPanel>
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
-                            <ItemsControl ItemsSource="{Binding CustomerLst }" >
+                            <ItemsControl ItemsSource="{Binding CustomerLst}" >
 
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>

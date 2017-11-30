@@ -894,6 +894,8 @@ namespace RollsMary.Place.ViewModel {
 
                         GetDefaultPhoto();
 
+                        GetRollTranInForPlaceByCageV2List = _u_Cage.wLst.ToList();
+
                         wEnableEdit = (LoginInfo.wCompNo == UcCompanyVM.wCompNo);
 
                         var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
@@ -921,7 +923,7 @@ namespace RollsMary.Place.ViewModel {
                         }
 
                         SetCustomerList(_u_Cage);
-                        RefreshColor();
+                        //RefreshColor();
 
                     }
                 }
@@ -938,34 +940,35 @@ namespace RollsMary.Place.ViewModel {
 
 
 
-        private void RefreshColor() {
+        private string RefreshColor(GetRollTranInForPlaceByCageV2Result pRollRt, List<GetCustWinLossTranByCompV2Result> pWinLossLst) {
 
-            foreach (CustomerListItem _rec in CustomerLst) {
-                foreach (var item in _rec.CustomerDataLst) {
-                    item.GetRollTranInForPlaceByCageV2Data.wIsCustomerExist = CustWinLossTranByCompDataList.Where(w => w.wRollTranNo == item.GetRollTranInForPlaceByCageV2Data.wTranNo).Any();
-
-                    if (item.GetRollTranInForPlaceByCageV2Data.wStatus_Place == 'C')
-                        item.wBackColor = "#Transparent";
-
-                    if (item.GetRollTranInForPlaceByCageV2Data.wSetType == "KEY")
-                        item.wBackColor = "#FFFAB9";
-
-                    if (!item.GetRollTranInForPlaceByCageV2Data.wIsCustomerExist)
-                        item.wBackColor = "#FFEBEB";
-
-                    if (item.GetCustWinLossTranByCompV2Lst.Where(x => x.wIpadStatus == 'C').Any())
-                        item.wBackColor = "#DAF8EF";
-
-                    if (item.GetCustWinLossTranByCompV2Lst.Where(x => x.wIsRollTranKey == true).Any())
-                        item.wBackColor = "#FFFAB9";
+            string _color = "Transparent";
 
 
 
-                }
+            if (pRollRt.wStatus_Place == 'C')
+                _color = "Transparent";
+
+            if (pRollRt.wSetType == "KEY")
+                _color = "#FFFAB9";
+
+            if (!pRollRt.wIsCustomerExist)
+                _color = "#FFEBEB";
+
+            if (pWinLossLst.Where(x => x.wIpadStatus == 'C').Any())
+                _color = "#DAF8EF";
+
+            if (pWinLossLst.Where(x => x.wIsRollTranKey == true).Any())
+                _color = "#FFFAB9";
 
 
-            }
+
+
+            return _color;
+
+
         }
+
 
 
 
@@ -977,7 +980,7 @@ namespace RollsMary.Place.ViewModel {
             //this.OPCount = _u.wLst.Where(x => x.wProductType == "Y").Count();
             //this.TelBCount = _u.wLst.Where(x => x.wProductType == "T").Count();
 
-            GetRollTranInForPlaceByCageV2List = _u.wLst.ToList();
+
 
             switch (SelectedPlayType) {
                 case "":
@@ -1062,20 +1065,27 @@ namespace RollsMary.Place.ViewModel {
         private List<CustomerDataItem> GetCustomerDataLst(List<GetRollTranInForPlaceByCageV2Result> pLst) {
             List<CustomerDataItem> _datalst = new List<CustomerDataItem>();
 
-            //foreach (var item in pLst.Take(15)) {
-            foreach (var item in pLst) {
+
+            (from p in pLst select p).ToList().ForEach(
+                                                        x => {
+                                                            x.wIsCustomerExist = CustWinLossTranByCompDataList.Where(w => w.wRollTranNo == x.wTranNo).Any();
+                                                        });
+
+            foreach (var item in pLst.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0)) {
 
 
                 _datalst.Add(new CustomerDataItem {
                     IsShowSubCustomer = false,
-                    //IsShowSubCustomer = true,
                     RowID = item.RowID,
                     wCheckInInfo = GetCheckInInfo(item),
                     wWinLossColor = GetWinLossColor(item.wCustWinLoss),
-                    // wBackColor = wBackColor,
+                    wBackColor = RefreshColor(item, GetCustWinLossTranByCompV2Lst.Where(x => x.wRollTranNo == item.wTranNo).ToList()),
                     GetRollTranInForPlaceByCageV2Data = item,
                     GetCustWinLossTranByCompV2Lst = GetCustWinLossTranByCompV2Lst
-                    .Where(x => x.wRollTranNo == item.wTranNo).ToList()
+                    .Where(x => x.wRollTranNo == item.wTranNo)
+                    .OrderByDescending(x => x.wStartTime)
+                    .ThenBy(x => x.wAgentCode_Display)
+                    .ToList()
                 });
             }
 
@@ -1148,7 +1158,7 @@ namespace RollsMary.Place.ViewModel {
                     GetSwitchPlaceShift();
                 }
                 IsShiftCutOff = false;
-            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.POP_CUSTOMERTRAVEL)
+            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.POP_CUSTOMERTRAVEL && base.UpdateUserRid != null)
                 Run_SearchCommand();
         }
 
