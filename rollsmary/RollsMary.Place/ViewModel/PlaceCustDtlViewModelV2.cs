@@ -279,24 +279,24 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private int __wTripDay;
-        public int wTripDay {
+        private int? __wTripDay;
+        public int? wTripDay {
             get { return __wTripDay; }
             set {
                 Set(() => wTripDay, ref __wTripDay, value);
             }
         }
 
-        private DateTime __wStartDateTime;
-        public DateTime wStartDateTime {
+        private DateTime? __wStartDateTime;
+        public DateTime? wStartDateTime {
             get { return __wStartDateTime; }
             set {
                 Set(() => wStartDateTime, ref __wStartDateTime, value);
             }
         }
 
-        private DateTime __wEndDateTime;
-        public DateTime wEndDateTime {
+        private DateTime? __wEndDateTime;
+        public DateTime? wEndDateTime {
             get { return __wEndDateTime; }
             set {
                 Set(() => wEndDateTime, ref __wEndDateTime, value);
@@ -759,7 +759,6 @@ namespace RollsMary.Place.ViewModel {
             AllowChipCode = string.IsNullOrEmpty(CustWinLossData.wChipCode);
 
             LoadData();
-            LoadAgentTrip();
 
             GameCName = CustWinLossData.wGameCName;
             Messenger.Default.Unregister<PopupReturnMessage>(this, OnPopupReturnMessage);
@@ -930,6 +929,8 @@ namespace RollsMary.Place.ViewModel {
             } finally {
                 IsBusy = false;
             }
+
+            LoadAgentTrip();
         }
 
         private async void LoadData() {
@@ -1025,13 +1026,13 @@ namespace RollsMary.Place.ViewModel {
                 pCustWinLossTranRowID = CustWinLossData.wRelateCustWLTranRID
             });
             if (tripRp.wLst != null && tripRp.wLst.Count() > 0) {
-                tripRp.wLst.FirstOrDefault().wAgentType = wAgentType;
-                tripRp.wLst.FirstOrDefault().wStartDateTime = wStartDateTime;
-                tripRp.wLst.FirstOrDefault().wEndDateTime = wEndDateTime;
-                tripRp.wLst.FirstOrDefault().wMeetUpReasonOption = wMeetUpReasonOption;
-                tripRp.wLst.FirstOrDefault().wReferralFollowOption = wReferralFollowOption;
-                tripRp.wLst.FirstOrDefault().wServiceChoiceOption = wServiceChoiceOption;
-                tripRp.wLst.FirstOrDefault().wTripDay = wTripDay;
+                wAgentType =  tripRp.wLst.FirstOrDefault().wAgentType;
+                wStartDateTime = tripRp.wLst.FirstOrDefault().wStartDateTime  ;
+                wEndDateTime = tripRp.wLst.FirstOrDefault().wEndDateTime ;
+                wMeetUpReasonOption = tripRp.wLst.FirstOrDefault().wMeetUpReasonOption ;
+                wReferralFollowOption = tripRp.wLst.FirstOrDefault().wReferralFollowOption  ;
+                wServiceChoiceOption = tripRp.wLst.FirstOrDefault().wServiceChoiceOption  ;
+                wTripDay = tripRp.wLst.FirstOrDefault().wTripDay ;
             }
         }
 

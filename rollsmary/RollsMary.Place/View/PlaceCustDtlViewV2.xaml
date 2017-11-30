@@ -251,7 +251,7 @@
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
                             <ComboBox x:Name="cbAgentType_Agent" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:AgentTypeOptLst.PlaceOptions}"
-                                      SelectedValue="{Binding Path=CustWinLossData.wAgentType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+                                      SelectedValue="{Binding Path=CustWinLossData.wAgentType, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}, Converter={StaticResource OptionConverter}}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
                         </StackPanel>
 
                         <!--Row 2-->
@@ -510,7 +510,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtTravelDays}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wTripDay}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0"  >
@@ -518,7 +518,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.wStartDate}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wStartDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0" >
@@ -526,7 +526,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtEndDate}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wEndDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0" >
@@ -534,7 +534,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtGameIdentity}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wAgentType}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0" >
@@ -542,7 +542,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wTripRemark}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="5" Grid.Row="0"  >
@@ -550,7 +550,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtVisitReasonChoice}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wMeetUpReasonOption}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="6" Grid.Row="0" >
@@ -558,7 +558,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtTransferOrgFollower}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wReferralFollowOption}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                     </Grid>
