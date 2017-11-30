@@ -4678,6 +4678,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單: {0} , 黑名單備註: {1}.
+        /// </summary>
+        public static string global_msgInfoCustBlackList {
+            get {
+                return ResourceManager.GetString("global_msgInfoCustBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該客人名稱已使用,不能更改.
         /// </summary>
         public static string global_msgInfoCustomerUsed {
