@@ -308,7 +308,15 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
             get { return _AgentTripDtlSelectedData; }
             set {
+                if (_AgentTripDtlSelectedData == null || (value != null && _AgentTripDtlSelectedData.RowID != value.RowID)) {
+                    GetAgentTripListByRollInTimeData.Where(s => s.wIsSelected == "Y").ToList().ForEach(s => s.wIsSelected = "N");
+                    var _select = GetAgentTripListByRollInTimeData.Where(s => s.RowID == value.RowID).FirstOrDefault();
+                    if (_select != null) {
+                        _select.wIsSelected = "Y";
+                    }
+                }
                 Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
+
             }
         }
 
