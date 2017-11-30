@@ -26424,6 +26424,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<System.DateTime> wEndTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wFirstRealStartTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wFollowStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27029,6 +27032,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wEndTimeField.Equals(value) != true)) {
                     this.wEndTimeField = value;
                     this.RaisePropertyChanged("wEndTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wFirstRealStartTime {
+            get {
+                return this.wFirstRealStartTimeField;
+            }
+            set {
+                if ((this.wFirstRealStartTimeField.Equals(value) != true)) {
+                    this.wFirstRealStartTimeField = value;
+                    this.RaisePropertyChanged("wFirstRealStartTime");
                 }
             }
         }
@@ -29407,6 +29423,9 @@ namespace RollsMary.Place.PlaceService {
         private string wTripTitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTripTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -29584,6 +29603,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wTripTitleField, value) != true)) {
                     this.wTripTitleField = value;
                     this.RaisePropertyChanged("wTripTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTripType {
+            get {
+                return this.wTripTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTripTypeField, value) != true)) {
+                    this.wTripTypeField = value;
+                    this.RaisePropertyChanged("wTripType");
                 }
             }
         }

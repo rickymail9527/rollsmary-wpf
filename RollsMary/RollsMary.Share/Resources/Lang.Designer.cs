@@ -4678,6 +4678,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 黑名單: {0} , 黑名單備註: {1}.
+        /// </summary>
+        public static string global_msgInfoCustBlackList {
+            get {
+                return ResourceManager.GetString("global_msgInfoCustBlackList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該客人名稱已使用,不能更改.
         /// </summary>
         public static string global_msgInfoCustomerUsed {
@@ -52570,6 +52579,15 @@ namespace RollsMary.Share.Resources {
         public static string typePLACEV2TRAVEL_Core {
             get {
                 return ResourceManager.GetString("typePLACEV2TRAVEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增客戶旅程.
+        /// </summary>
+        public static string typePLACEV2TRIP_Core {
+            get {
+                return ResourceManager.GetString("typePLACEV2TRIP_Core", resourceCulture);
             }
         }
         

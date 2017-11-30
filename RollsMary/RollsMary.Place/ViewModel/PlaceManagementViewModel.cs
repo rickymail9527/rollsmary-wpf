@@ -1168,7 +1168,7 @@ namespace RollsMary.Place.ViewModel {
                     GetSwitchPlaceShift();
                 }
                 IsShiftCutOff = false;
-            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.POP_CUSTOMERTRAVEL && base.UpdateUserRid != null)
+            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.PLACEV2TRAVEL)
                 Run_SearchCommand();
         }
 

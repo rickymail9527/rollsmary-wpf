@@ -715,6 +715,12 @@ namespace RollsMary.Operate.ViewModel {
             set { Set(() => VisOpCustPhotoLbx, ref __VisOpCustPhotoLbx, value); }
         }
 
+        private Visibility __VischkBlackList = Visibility.Collapsed;
+        public Visibility VischkBlackList {
+            get { return __VischkBlackList; }
+            set { Set(() => VischkBlackList, ref __VischkBlackList, value); }
+        }
+
 
         private bool _IsFaceProcessReadOnly = false;
         public bool IsFaceProcessReadOnly {
@@ -3537,6 +3543,15 @@ namespace RollsMary.Operate.ViewModel {
             switch (e.PropertyName) {
                 case "wCustCName":
                     LoadOpCustPhotoDtl();
+                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                        VischkBlackList = Visibility.Visible;
+                        if (OperateTranDtl.RowID <= 0) {
+                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, UcCustomerVM.CustomerData.wCustCName, UcCustomerVM.CustomerData.wBlackListRemark));
+                        }
+
+                    } else {
+                        VischkBlackList = Visibility.Collapsed;
+                    }
                     break;
                 default:
                     break;

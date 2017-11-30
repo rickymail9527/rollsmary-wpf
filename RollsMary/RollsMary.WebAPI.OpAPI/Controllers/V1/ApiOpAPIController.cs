@@ -50,7 +50,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                     var _custPhotoList = _webApiInfo.OPAPI_GetCustBlackList(_custRt, ref __errMsg);
                     if (_custPhotoList == null || _custPhotoList.Count() == 0) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "沒有找到黑名單的相似客人";
+                        _rtn.wMsg += "沒有資料";
                         _isValid = false;
                         return _rtn;
                     } else {

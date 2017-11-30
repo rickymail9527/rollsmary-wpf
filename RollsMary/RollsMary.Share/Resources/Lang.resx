@@ -24268,4 +24268,10 @@
   <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
     <value>黑名單客人不能開營運數</value>
   </data>
+  <data name="global_msgInfoCustBlackList" xml:space="preserve">
+    <value>黑名單: {0} , 黑名單備註: {1}</value>
+  </data>
+  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
+    <value>新增客戶旅程</value>
+  </data>
 </root>
