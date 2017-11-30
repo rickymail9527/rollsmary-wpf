@@ -8,3 +8,13 @@ spq.GetMDAgentTripList_Month_MDD
 spq.GetMDAgentTripDtlList_Month_MDD
 spq.GetMDAgentTripList_MonthSchedule_MDD
 spq.GetMDTeamAnalysis
+
+2017-1130
+GetMD_AgentDataAnalysis
+GetMD_AgentList_DataAnalysisDtl
+spq.GetMDAgentList_MDD
+spq.GetMDAgentNewAssignList_MDD
+spq.GetMDAgentTransferList_MDD
+spq.GetMDAgentTripList_Month_MDD
+spq.GetMDAgentTripDtlList_Month_MDD
+spq.GetMDAgentTripList_MonthSchedule_MDD
