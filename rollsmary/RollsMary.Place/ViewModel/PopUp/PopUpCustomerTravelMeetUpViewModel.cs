@@ -320,13 +320,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        private GetAgentTripListByRollInTimeResult _AgentTripDtlSelectedData;
-        public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
-            get { return _AgentTripDtlSelectedData; }
-            set {
-                Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
-            }
-        }
+        //private GetAgentTripListByRollInTimeResult _AgentTripDtlSelectedData;
+        //public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
+        //    get { return _AgentTripDtlSelectedData; }
+        //    set {
+        //        Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
+        //    }
+        //}
 
         private GetAgentTripDtlByTranResult _CurAgentTripDtlByTranData;
         public GetAgentTripDtlByTranResult CurAgentTripDtlByTranData {
@@ -744,8 +744,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wTripRid=CurAgentTripDtlByTranData.wTripRid??0,
                        wLineGrp=curGetCustWinLossTranByCompV2.wLineGrp,
                        wCompNo=curGetCustWinLossTranByCompV2.wCompNo,
-                       wStartDateTime=AgentTripDtlSelectedData.wStartDateTime,
-                       wEndDateTime=AgentTripDtlSelectedData.wEndDateTime,
+                       wStartDateTime=curGetCustWinLossTranByCompV2.wStartTime,
+                       wEndDateTime=curGetCustWinLossTranByCompV2.wEndTime,
                        wUpdBy=LoginInfo.wUserRid??0,
                        RowID =curGetCustWinLossTranByCompV2.RowID,
                        wMDAgentType=MeetUpAgentTypeKey
