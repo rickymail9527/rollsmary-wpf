@@ -744,8 +744,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pCompNo = curGetCustWinLossTranByCompV2.wCompNo,
                     pRowTranRid = curGetCustWinLossTranByCompV2.RowID,
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
-                    pStartTime = curGetCustWinLossTranByCompV2.wStartTime,
-                    pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
+                    pStartTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
+                   // pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
                     pLocationGrp = curGetCustWinLossTranByCompV2.wCompLocationGrp
 
 
@@ -794,8 +794,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wTripRid=CurAgentTripDtlByTranData.wTripRid??0,
                        wLineGrp=curGetCustWinLossTranByCompV2.wLineGrp,
                        wCompNo=curGetCustWinLossTranByCompV2.wCompNo,
-                       wStartDateTime=curGetCustWinLossTranByCompV2.wStartTime,
-                       wEndDateTime=curGetCustWinLossTranByCompV2.wEndTime,
+                       wStartDateTime=CurAgentTripDtlByTranData.wStartDateTime,
+                       wEndDateTime=CurAgentTripDtlByTranData.wEndDateTime,
                        wUpdBy=LoginInfo.wUserRid??0,
                        RowID =curGetCustWinLossTranByCompV2.RowID,
                        wMDAgentType=MeetUpAgentTypeKey
