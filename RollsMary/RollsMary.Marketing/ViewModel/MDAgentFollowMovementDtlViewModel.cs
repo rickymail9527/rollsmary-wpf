@@ -353,7 +353,7 @@ namespace RollsMary.Marketing.ViewModel {
                 }
 
                 LoadTeamMemberListAndMovementDtlAsync();
-                LoadTeamList();
+                //LoadTeamList();
             }
 
             base.Preload();
@@ -546,6 +546,7 @@ namespace RollsMary.Marketing.ViewModel {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
 
+                LoadTeamList();
 
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
@@ -627,10 +628,10 @@ namespace RollsMary.Marketing.ViewModel {
             LoadPagerFilter();
         }
 
-        private async void LoadTeamList() {
+        private void LoadTeamList() {
             try {
                 GetTeamList_MarketingRt _rt = new GetTeamList_MarketingRt() { pLineGrp = LoginInfo.wLineGrp, pStatus = "A" };
-                GetTeamList_MarketingRp _rp = await _repository.GetTeamList_MarketingAsync(_rt);
+                GetTeamList_MarketingRp _rp = _repository.GetTeamList_Marketing(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         TeamLst = new DataList<GetTeamList_MarketingResult>(_rp.wLst.ToList());
@@ -742,9 +743,9 @@ namespace RollsMary.Marketing.ViewModel {
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         AgentFollowMovementRid = _rp.ReturnRowID;
                     }
-                    ReloadPage();
-                    CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
 
+                    CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
+                    ReloadPage();
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
@@ -1066,7 +1067,7 @@ namespace RollsMary.Marketing.ViewModel {
             InitControl();
             LoadMDAgentFollowMovementData();
             LoadTeamMemberListAndMovementDtlAsync();
-            LoadTeamList();
+            //LoadTeamList();
 
         }
 
