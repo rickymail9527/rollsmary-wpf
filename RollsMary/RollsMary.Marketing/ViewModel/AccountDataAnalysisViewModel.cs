@@ -339,7 +339,7 @@ namespace RollsMary.Marketing.ViewModel {
                             ||
                             _spvm.UcDateVM.wYearMth == _result.wYearMth
                         ) {
-                        _lst.Add(new Option() { Title = _result.wName, Key = _result.RowID.ToString(), wDescr = _result.wRole });
+                        _lst.Add(new Option() { Title = _result.wName, Key = _result.wTeamRID.ToString(), wDescr = _result.wRole });
                     }
                 }
 
