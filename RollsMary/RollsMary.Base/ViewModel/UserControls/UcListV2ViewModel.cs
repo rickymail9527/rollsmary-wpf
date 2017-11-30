@@ -94,6 +94,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsShowSelectedItem, ref _IsShowSelectedItem, value); }
         }
 
+        private Visibility _IsHiddenSelectedItem = Visibility.Collapsed;
+        public Visibility IsHiddenSelectedItem {
+            get { return _IsHiddenSelectedItem; }
+            set { Set(() => IsHiddenSelectedItem, ref _IsHiddenSelectedItem, value); }
+        }
+
 
 
 
@@ -147,6 +153,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _ShowCheckBoxListCommand ?? (_ShowCheckBoxListCommand = new RelayCommand(OnShowCheckBoxList)); }
         }
 
+        private ICommand _HiddenCheckBoxListCommand;
+        public ICommand HiddenCheckBoxListCommand {
+            get { return _HiddenCheckBoxListCommand ?? (_HiddenCheckBoxListCommand = new RelayCommand(OnHiddenCheckBoxList)); }
+        }
+
         private int _wTextMinWidth = 100;
         public int wTextMinWidth {
             get { return _wTextMinWidth; }
@@ -168,9 +179,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void OnShowCheckBoxList() {
             IsShowComboCheckBox = Visibility.Visible;
             IsShowSelectedItem = Visibility.Collapsed;
+            IsHiddenSelectedItem = Visibility.Visible;
             IsPopupComboCheckBoxList = true;
         }
 
+        private void OnHiddenCheckBoxList() {
+            IsShowComboCheckBox = Visibility.Collapsed;
+            IsShowSelectedItem = Visibility.Visible;
+            IsHiddenSelectedItem = Visibility.Collapsed;
+            IsPopupComboCheckBoxList = false;
+        }
 
 
 
@@ -269,27 +287,30 @@ namespace RollsMary.Base.ViewModel.UserControls {
             if (ItemList != null) {
                 switch (pKey) {
 
-                    case "Btn_GotFocus":
-                        //IsFocusComboCheckBoxListBtn = true;
-                        IsPopupComboCheckBoxList = true;
+                    //case "Btn_GotFocus":
 
-                        break;
-                    case "Btn_LostFocus":
-                        IsFocusComboCheckBoxListBtn = false;
-                        IsPopupComboCheckBoxList = false;
-                        IsShowSelectedItem = Visibility.Visible;
-                        IsShowComboCheckBox = Visibility.Collapsed;
-                        SelectItemStr = SetSelectItemStr();
-                        break;
+                    //    IsPopupComboCheckBoxList = true;
+
+                    //    break;
+                    //case "Btn_LostFocus":
+                    //    IsFocusComboCheckBoxListBtn = false;
+                    //    IsPopupComboCheckBoxList = false;
+                    //    IsShowSelectedItem = Visibility.Visible;
+                    //    IsShowComboCheckBox = Visibility.Collapsed;
+                    //    SelectItemStr = SetSelectItemStr();
+                    //    break;
                     case "Lst_GotFocus":
                         IsFocusComboCheckBoxListLst = true;
                         IsPopupComboCheckBoxList = true;
+                        IsShowSelectedItem = Visibility.Collapsed;
+                        IsHiddenSelectedItem = Visibility.Visible;
                         break;
                     case "Lst_LostFocus":
                         IsFocusComboCheckBoxListLst = false;
                         IsPopupComboCheckBoxList = false;
                         IsShowComboCheckBox = Visibility.Collapsed;
                         IsShowSelectedItem = Visibility.Visible;
+                        IsHiddenSelectedItem = Visibility.Collapsed;
                         SelectItemStr = SetSelectItemStr();
                         break;
 
