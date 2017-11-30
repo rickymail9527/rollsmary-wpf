@@ -249,22 +249,10 @@
     <None Include="Service References\PlaceService\PlaceService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PlaceService\PlaceService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PlaceService\PlaceService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService2.xsd">
@@ -303,10 +291,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripDtlByTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp4.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAllShiftUser_PlaceRp.datasource">
@@ -369,16 +354,19 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCompV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCompV2Rp1.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCustomerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranByCustomerRp.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFloorPlanRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFollowTeamMember_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetIOUByRollTranNo_PLACERp.datasource">
@@ -393,7 +381,10 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMCustomerTelbLogBySessionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRowIDRp.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesDtlLstRp.datasource">
@@ -423,10 +414,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranV2Rp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranV2Rp4.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranDtlByTranV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageRp.datasource">
@@ -435,13 +423,7 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranInForPlaceByCageV2Rp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranPlaceAgentPhotoRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranPlaceAgentPhotoRp4.datasource">
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetRollTranPlaceAgentPhotoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetShiftUser_PlaceFollowRp.datasource">

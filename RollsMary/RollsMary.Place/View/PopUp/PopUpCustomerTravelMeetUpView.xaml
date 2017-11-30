@@ -257,7 +257,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
-                                Text="{Binding AgentTripDtlSelectedData.wTripTitle}" />
+                                Text="{Binding CurAgentTripDtlByTranData.wTripTitle}" />
 
                         </StackPanel>
 
@@ -279,7 +279,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
-                                Text="{Binding AgentTripDtlSelectedData.wDay}" />
+                                Text="{Binding CurAgentTripDtlByTranData.wTripDay}" />
 
                         </StackPanel>
 
@@ -302,7 +302,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
-                                Text="{Binding AgentTripDtlSelectedData.wStartDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" />
+                                Text="{Binding CurAgentTripDtlByTranData.wStartDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" />
 
                         </StackPanel>
 
@@ -324,7 +324,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
-                                Text="{Binding AgentTripDtlSelectedData.wEndDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" />
+                                Text="{Binding CurAgentTripDtlByTranData.wEndDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" />
 
                         </StackPanel>
 
@@ -346,7 +346,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 IsEnabled="False"
-                                Text="{Binding AgentTripDtlSelectedData.wTripType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TripTypeOptLst.Options}}" />
+                                Text="{Binding CurAgentTripDtlByTranData.wTripType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TripTypeOptLst.Options}}" />
 
                         </StackPanel>
 

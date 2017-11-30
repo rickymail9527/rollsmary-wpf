@@ -29343,6 +29343,9 @@ namespace RollsMary.Place.PlaceService {
         private string wTripTitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTripTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -29520,6 +29523,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wTripTitleField, value) != true)) {
                     this.wTripTitleField = value;
                     this.RaisePropertyChanged("wTripTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTripType {
+            get {
+                return this.wTripTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTripTypeField, value) != true)) {
+                    this.wTripTypeField = value;
+                    this.RaisePropertyChanged("wTripType");
                 }
             }
         }

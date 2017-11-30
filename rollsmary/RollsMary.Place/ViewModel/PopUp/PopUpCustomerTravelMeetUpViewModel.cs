@@ -308,23 +308,22 @@ namespace RollsMary.Place.ViewModel.PopUp {
         public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
             get { return _AgentTripDtlSelectedData; }
             set {
-                if (_AgentTripDtlSelectedData == null || (value != null && _AgentTripDtlSelectedData.RowID != value.RowID)) {
+                Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
+            }
+        }
+
+        private GetAgentTripDtlByTranResult _CurAgentTripDtlByTranData;
+        public GetAgentTripDtlByTranResult CurAgentTripDtlByTranData {
+            get { return _CurAgentTripDtlByTranData; }
+            set {
+                if (_CurAgentTripDtlByTranData == null || (value != null && _CurAgentTripDtlByTranData.wTripRid != value.wTripRid)) {
                     GetAgentTripListByRollInTimeData.Where(s => s.wIsSelected == "Y").ToList().ForEach(s => s.wIsSelected = "N");
-                    var _select = GetAgentTripListByRollInTimeData.Where(s => s.RowID == value.RowID).FirstOrDefault();
+                    var _select = GetAgentTripListByRollInTimeData.Where(s => s.RowID == value.wTripRid).FirstOrDefault();
                     if (_select != null) {
                         _select.wIsSelected = "Y";
                     }
                 }
-                Set(() => AgentTripDtlSelectedData, ref _AgentTripDtlSelectedData, value);
-
-            }
-        }
-
-        private GetAgentTripDtlByTranResult _curAgentTripDtlByTranData;
-        public GetAgentTripDtlByTranResult curAgentTripDtlByTranData {
-            get { return _curAgentTripDtlByTranData; }
-            set {
-                Set(() => curAgentTripDtlByTranData, ref _curAgentTripDtlByTranData, value);
+                Set(() => CurAgentTripDtlByTranData, ref _CurAgentTripDtlByTranData, value);
             }
         }
 
@@ -598,7 +597,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
 
-                        curAgentTripDtlByTranData = _u.wLst.FirstOrDefault();
+                        CurAgentTripDtlByTranData = _u.wLst.FirstOrDefault();
 
                     }
                 }
@@ -728,7 +727,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 List<MDTravelMeetUpModel> _tripLst = new List<MDTravelMeetUpModel>() {
                    new MDTravelMeetUpModel() {
                        wAgentCodeIn=curGetCustWinLossTranByCompV2.wAgentCodeIn,
-                       wTripRid=curGetCustWinLossTranByCompV2.wTripRid,
+                       wTripRid=CurAgentTripDtlByTranData.wTripRid??0,
                        wLineGrp=curGetCustWinLossTranByCompV2.wLineGrp,
                        wCompNo=curGetCustWinLossTranByCompV2.wCompNo,
                        wStartDateTime=curGetCustWinLossTranByCompV2.wStartTime,
@@ -876,17 +875,24 @@ namespace RollsMary.Place.ViewModel.PopUp {
         private void OnAgentTripDtlChangedCommand(object param) {
             if (param is GetAgentTripListByRollInTimeResult && param != null) {
                 GetAgentTripListByRollInTimeResult _result = (GetAgentTripListByRollInTimeResult)param;
-                AgentTripDtlSelectedData = new GetAgentTripListByRollInTimeResult() {
-                    RowID = _result.RowID,
+                //AgentTripDtlSelectedData = new GetAgentTripListByRollInTimeResult() {
+                //    RowID = _result.RowID,
+                //    wTripTitle = _result.wTripTitle,
+                //    wDay = _result.wDay,
+                //    wStartDateTime = _result.wStartDateTime,
+                //    wEndDateTime = _result.wEndDateTime,
+                //    wTripType = _result.wTripType
+
+                //};
+
+                CurAgentTripDtlByTranData = new GetAgentTripDtlByTranResult {
+                    wTripRid = _result.RowID,
                     wTripTitle = _result.wTripTitle,
-                    wDay = _result.wDay,
+                    wTripDay = _result.wDay,
                     wStartDateTime = _result.wStartDateTime,
                     wEndDateTime = _result.wEndDateTime,
                     wTripType = _result.wTripType
-
                 };
-
-
             }
 
         }
