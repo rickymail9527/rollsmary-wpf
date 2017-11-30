@@ -929,6 +929,11 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (!Check_AgentNickname(UcAgentVM.wAgentNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 

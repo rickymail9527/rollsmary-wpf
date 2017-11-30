@@ -11068,6 +11068,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 暱稱不能包含 小姐、少姐、先生 字眼.
+        /// </summary>
+        public static string msgAgent_Nickname_Error {
+            get {
+                return ResourceManager.GetString("msgAgent_Nickname_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 配額名稱輸入不正確，請重新填寫.
         /// </summary>
         public static string msgAllotmentNameError {

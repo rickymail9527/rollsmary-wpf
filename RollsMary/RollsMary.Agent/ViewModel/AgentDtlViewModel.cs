@@ -124,7 +124,6 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Preload() {
             base.Preload();
-
             var param = ((EditAgentMessage)ParamIn);
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("VisRemarkHis");
@@ -464,6 +463,12 @@ namespace RollsMary.Agent.ViewModel {
                 __IsAuthNeeded = false;
                 return false;
             }
+
+            if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
