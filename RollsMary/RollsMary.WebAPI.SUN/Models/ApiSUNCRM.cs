@@ -1076,7 +1076,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "is_onfloor")]
-        public char wIsOnFloor { get; set; }
+        public char? wIsOnFloor { get; set; }
 
         [JsonProperty(PropertyName = "task_list")]
         public List<AgentScheduleByDatedatasetModel> wdataset { get; set; }

@@ -1717,7 +1717,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                     _rtn.wAgentCodeIn = agent_codein;
-                    _rtn.wIsOnFloor = char.Parse(_list.Select(s => s.wIsOnFloor).FirstOrDefault().ToString());
+                    if (!_list.Any()) {
+                        _rtn.wIsOnFloor = null;
+                    } else {
+                        _rtn.wIsOnFloor = char.Parse(_list.Select(s => s.wIsOnFloor).FirstOrDefault().ToString());
+                    }
                     _rtn.wdataset = Get_category_list(_list);
                 }
             } catch (Exception _ex) {
