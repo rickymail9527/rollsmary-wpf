@@ -62,13 +62,7 @@
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-        </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding IsVisEditMode}">
-            <uc:UcPagerView
-                x:Name="pv"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
+        </StackPanel>       
         <AdornerDecorator>
             <DockPanel IsEnabled="{Binding StockMovementResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
                 <DockPanel.Resources>
@@ -232,7 +226,6 @@
                                             MaxHeight="200"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Top"
-                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockMovementDtlLstData}"

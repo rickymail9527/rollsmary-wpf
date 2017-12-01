@@ -243,6 +243,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockMovementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockSalesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
