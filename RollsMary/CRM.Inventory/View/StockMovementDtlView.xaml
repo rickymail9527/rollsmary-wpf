@@ -87,7 +87,7 @@
                             <!--  Details  -->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5" IsEnabled="{Binding IsEnableCtrl}">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutWarehouse}" />
                                         <!--<ComboBox ItemsSource="{Binding OutWarehouseLst}" SelectedValue="{Binding SelectedOutWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>-->
                                         <editors:AutoCompleteTextBox
@@ -211,13 +211,14 @@
                                                 Background="Transparent"
                                                 BorderBrush="Transparent"
                                                 Command="{Binding NewDtlCmd}"
-                                                ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                                ToolTip="{x:Static lang:Lang.global_btnAdd}" Visibility="{Binding IsVisCtrl}">
                                                 <Button.Content>
                                                     <fa:ImageAwesome
                                                         Height="20"
                                                         Foreground="Gray"
-                                                        Icon="PlusCircle" />
+                                                        Icon="PlusCircle" />                                                    
                                                 </Button.Content>
+                                                
                                             </Button>
                                         </StackPanel>
                                         <b:ListViewEx
@@ -247,11 +248,13 @@
                                                                     <Button
                                                                         Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                         CommandParameter="{Binding}"
-                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                                        IsEnabled="{Binding wIsEnableDel}"/>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtPickupAccount}" CellTemplate="{StaticResource Template_AgentCode}"/>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalItemCost}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wItemQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wItemQuantity}" />

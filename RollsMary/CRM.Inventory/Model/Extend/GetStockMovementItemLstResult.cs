@@ -2,8 +2,8 @@
     partial class GetStockMovementItemLstResult {             
         //public string wLotNo { get; set; }    
         public bool wIsEnableEdit { get; set; }
+        public bool wIsEnableConfirmQty { get; set; }
 
-      
         private int _wUnSettledQty;        
         public int wUnSettledQty {
             get { return _wUnSettledQty; }

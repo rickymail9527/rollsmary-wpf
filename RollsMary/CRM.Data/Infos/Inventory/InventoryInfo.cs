@@ -1460,7 +1460,9 @@ namespace CRM.Data.Infos.Inventory {
                                 long _hdrRid = _rtnLst.FirstOrDefault().RowID;
                                 long _dtlRid = 0;
                                 long _tempRid = 0;
+                                long _updBy = 0;
 
+                                _updBy = pRt.pLst.Select(s => s.wUpdBy).FirstOrDefault();
                                 // Details List
                                 List<GetStockMovementDtlResult> _dtlLst = new List<GetStockMovementDtlResult>();
                                 if (pRt.pDtlLst != null && pRt.pDtlLst.Count > 0) {
@@ -1473,13 +1475,14 @@ namespace CRM.Data.Infos.Inventory {
                                             RowID = _dtl.RecordState == "I" ? 0 : _dtl.RowID,
                                             wStockMovementRid = _hdrRid,
                                             wSalesType = _dtl.wSalesType,
+                                            wAgentCodeIn = _dtl.wAgentCodeIn,
                                             wItemRid = _dtl.wItemRid,
                                             wTotalCostHKD = _dtl.wTotalCostHKD,
                                             wItemQty = _dtl.wItemQty,
                                             wStatus = _dtl.wStatus,
-                                            wCrtBy = _dtl.wCrtBy,
+                                            wCrtBy = _dtl.RecordState == "I" ? _updBy: _dtl.wCrtBy,
                                             wCrtDt = _dtl.wCrtDt,
-                                            wUpdBy = _dtl.wUpdBy,
+                                            wUpdBy = _updBy,
                                             wUpdDt = _dtl.wUpdDt
                                         };
                                         _dtlLst = new List<GetStockMovementDtlResult>();
@@ -1506,7 +1509,7 @@ namespace CRM.Data.Infos.Inventory {
                                                     wStatus = _result.wStatus,
                                                     wCrtDt = _result.wCrtDt,
                                                     wCrtBy = _result.wCrtBy,
-                                                    wUpdBy = pRt.pDtlLst.FirstOrDefault().wUpdBy,
+                                                    wUpdBy = _updBy,
                                                     wUpdDt = pRt.pDtlLst.FirstOrDefault().wUpdDt,
                                                     RecordState = "D"
                                                 });
@@ -1533,7 +1536,7 @@ namespace CRM.Data.Infos.Inventory {
                                                     wStatus = _result.wStatus,
                                                     wCrtDt = _result.wCrtDt,
                                                     wCrtBy = _result.wCrtBy,
-                                                    wUpdBy = pRt.pDtlLst.FirstOrDefault().wUpdBy,
+                                                    wUpdBy = _updBy,
                                                     wUpdDt = pRt.pDtlLst.FirstOrDefault().wUpdDt,
                                                     RecordState = "D"
                                                 });
@@ -1554,7 +1557,7 @@ namespace CRM.Data.Infos.Inventory {
                                                         wQty = _item.wQty,
                                                         wCrtBy = _item.wCrtBy,
                                                         wCrtDt = _item.wCrtDt,
-                                                        wUpdBy = _item.wUpdBy,
+                                                        wUpdBy = _updBy,
                                                         wUpdDt = _item.wUpdDt,
                                                         wStatus = _item.wStatus
                                                     };
@@ -1581,7 +1584,7 @@ namespace CRM.Data.Infos.Inventory {
                                                             wQty = _item.wQty,
                                                             wCrtBy = _item.wCrtBy,
                                                             wCrtDt = _item.wCrtDt,
-                                                            wUpdBy = _item.wUpdBy,
+                                                            wUpdBy = _updBy,
                                                             wUpdDt = _item.wUpdDt,
                                                             wStatus = _item.wStatus
                                                         };
