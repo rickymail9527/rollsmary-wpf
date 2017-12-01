@@ -11611,4 +11611,11 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetIsAgentFollow" Method="SUNCRM_GetIsAgentFollow">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetIsAgentFollowResult">
+      <Column Name="wMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

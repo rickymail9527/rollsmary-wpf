@@ -1687,7 +1687,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-
         #region SUNCRM_GetAgentScheduleByDate
         [HttpPost]//1.19 GetAgentScheduleByDate
         public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
@@ -1752,6 +1751,49 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return lst;
         }
         #endregion
+
+        #region 1.20 SUNCRM_GetIsAgentFollow
+        [HttpPost]//1.20 GetAgentScheduleByDate
+        public IsAgentFollowModel GetIsAgentFollow(string token, string user_id, string wADAccount, string wAgentCodeIn) {
+            IsAgentFollowModel _rtn = new IsAgentFollowModel();
+            SUNCRM_GetIsAgentFollowResult _result = new SUNCRM_GetIsAgentFollowResult();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(wAgentCodeIn)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: wAgentCodeIn; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _result = _webApiInfo.SUNCRM_GetIsAgentFollow(wADAccount, wAgentCodeIn, ref __errMsg);
+                    _rtn.wInput = new IsAgentFollowInputModel() {
+                        wADAccount = wADAccount,
+                        wAgentCodeIn = wAgentCodeIn
+                    };
+
+                    _rtn.wOutput = new IsAgentFollowOutputModel() {
+                        wResult = (_result?.wMainInCharge != null).ToString().ToLower(),
+                        wIsMainIncharge = _result?.wMainInCharge ?? 'N'
+                    };
+                }
+
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetIsAgentFollow", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(wADAccount) ? "--" : wADAccount, string.IsNullOrEmpty(wAgentCodeIn) ? "--" : wAgentCodeIn));
+            return _rtn;
+        }
+        #endregion 1.20 SUNCRM_GetIsAgentFollow
 
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
