@@ -597,6 +597,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         GetAgentTripListByRollInTimeData = _u.wLst.ToList();
 
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
 
 
@@ -616,6 +618,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         MeetUpAgentTypeKey = _u.wData.wMDAgentType;
 
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
 
 
@@ -635,6 +639,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         CurAgentTripDtlByTranData = _u.wLst.FirstOrDefault();
 
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
 
 

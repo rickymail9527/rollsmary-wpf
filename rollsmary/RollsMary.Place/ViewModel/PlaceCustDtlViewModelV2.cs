@@ -319,6 +319,14 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private string __wTripRemark;
+        public string wTripRemark {
+            get { return __wTripRemark; }
+            set {
+                Set(() => wTripRemark, ref __wTripRemark, value);
+            }
+        }
+
         private string __wMeetUpReasonOption;
         public string wMeetUpReasonOption {
             get { return __wMeetUpReasonOption; }
@@ -1031,22 +1039,29 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private async void LoadAgentTrip() {
-            GetAgentTripDtlByTranRp tripRp = await __repository.GetAgentTripDtlByTranAsync(new GetAgentTripDtlByTranRt() {
-                pTranNo = CustWinLossData.wRollTranNo,
-                pCustWinLossTranRowID = CustWinLossData.RowID
-            });
-            if (tripRp.wLst != null && tripRp.wLst.Count() > 0) {
-                wStartDateTime = tripRp.wLst.FirstOrDefault().wStartDateTime;
-                wEndDateTime = tripRp.wLst.FirstOrDefault().wEndDateTime;
-                wMeetUpReasonOption = tripRp.wLst.FirstOrDefault().wMeetUpReasonOption;
-                wReferralFollowOption = tripRp.wLst.FirstOrDefault().wReferralFollowOption;
-                wServiceChoiceOption = tripRp.wLst.FirstOrDefault().wServiceChoiceOption;
-                wTripDay = tripRp.wLst.FirstOrDefault().wTripDay;
-            }
-            // if (CustWinLossData.RowID != null) {
-            LoadMDAgentType(CustWinLossData.RowID);
-            // }
+            if (CustWinLossData != null) {
+                GetAgentTripDtlByTranRp _tripRp = await __repository.GetAgentTripDtlByTranAsync(new GetAgentTripDtlByTranRt() {
+                    pTranNo = CustWinLossData.wRollTranNo,
+                    pCustWinLossTranRowID = CustWinLossData.RowID
+                });
+                if (_tripRp.msg == "OK") {
+                    if (_tripRp.wLst != null && _tripRp.wLst.Count() > 0) {
+                        var _result = _tripRp.wLst.FirstOrDefault();
+                        wStartDateTime = _result.wStartDateTime;
+                        wEndDateTime = _result.wEndDateTime;
+                        wMeetUpReasonOption = _result.wMeetUpReasonOption;
+                        wReferralFollowOption = _result.wReferralFollowOption;
+                        wServiceChoiceOption = _result.wServiceChoiceOption;
+                        wTripDay = _result.wTripDay;
+                        wTripRemark = _result.wTripRemark;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _tripRp.msg);
+                }
 
+                LoadMDAgentType(CustWinLossData.RowID);
+
+            }
         }
 
         private async void LoadMDAgentType(long pRowID) {
@@ -1060,6 +1075,8 @@ namespace RollsMary.Place.ViewModel {
                         wAgentType = _u.wData.wMDAgentType;
 
                     }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
 
 
