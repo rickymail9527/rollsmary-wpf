@@ -1683,7 +1683,8 @@ namespace RollsMary.Data.Infos.Place {
                                 wToDeviceUID = item.wDeviceUID,
                                 wAction = obj.wAction,
                                 wCompNo = obj.wCompNo,
-                                wSeatType = obj.wSeatType
+                                wSeatType = obj.wSeatType,
+                                wUpdBy = obj.wUpdBy
                             });
                         }
                         //跟單人最近兩天沒有登錄
@@ -1726,7 +1727,8 @@ namespace RollsMary.Data.Infos.Place {
                             wAction = "REQUEST",
                             wCompNo = r.wCompNo ?? 0,
                             wFromDeviceUID = toDeviceUID,//the ipad where ac comfirm quick tran
-                            wToDeviceUID = r.wDeviceUID
+                            wToDeviceUID = r.wDeviceUID,
+                            wUpdBy = toid
                         }));
 
                         pXML = null;
@@ -2096,7 +2098,8 @@ namespace RollsMary.Data.Infos.Place {
                                 wAction = "REQUEST",
                                 wCompNo = r.wCompNo ?? 0,
                                 wFromDeviceUID = pRt.pDeviceUID ?? "",
-                                wToDeviceUID = r.wDeviceUID
+                                wToDeviceUID = r.wDeviceUID,
+                                wUpdBy = pRt.pUsrRIDLst != null && pRt.pUsrRIDLst.Count > 0 ? pRt.pUsrRIDLst[0] : -1
                             }));
 
                             XElement pXML = null;
@@ -2280,7 +2283,7 @@ namespace RollsMary.Data.Infos.Place {
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
                     string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
 
-                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName, pRt.pStatus).OrderBy(q => q.wPlaceCount).ThenByDescending(q => q.wUpdDt).ThenBy(q => q.RowID).ThenBy(q => q.wSort1).ThenBy(q => q.wSort2).ThenBy(q => q.wSort3).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2545,6 +2548,24 @@ namespace RollsMary.Data.Infos.Place {
                     _dc.SetIpadCrashLog(pRt.pException, pRt.pCrashTime, pRt.pUserName, pRt.pVersion);
                 }
             } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetCustWinLossTran_MDAgentTypeResult GetCustWinLossTran_MDAgentType(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetCustWinLossTran_MDAgentTypeResult _rtn = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+
+                    _rtn = _dc.GetCustWinLossTran_MDAgentType(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }

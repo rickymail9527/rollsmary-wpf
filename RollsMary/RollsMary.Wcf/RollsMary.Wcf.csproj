@@ -985,6 +985,7 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />

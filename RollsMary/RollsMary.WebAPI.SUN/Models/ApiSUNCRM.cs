@@ -1069,5 +1069,48 @@ namespace RollsMary.WebAPI.SUN.Models {
             return "{\"wResult\":\"" + wResult + "\",\"wUsrId\":\"" + wUsrId + "\",\"wCName\":\"" + wCName + "\"}";
         }
     }
+
+
+    public class AgentScheduleByDateModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "is_onfloor")]
+        public char wIsOnFloor { get; set; }
+
+        [JsonProperty(PropertyName = "task_list")]
+        public List<AgentScheduleByDatedatasetModel> wdataset { get; set; }
+
+        public AgentScheduleByDateModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentScheduleByDatedatasetModel {
+        [JsonProperty(PropertyName = "category_type")]
+        public string wCategoryType { get; set; }
+
+        [JsonProperty(PropertyName = "category_detail_type")]
+        public string wCategoryDetailType { get; set; }
+
+        [JsonProperty(PropertyName = "date")]
+        public DateTime? wDate { get; set; }
+
+        [JsonProperty(PropertyName = "start_datetime")]
+        public DateTime? wStartDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "end_datetime")]
+        public DateTime? wEndDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "category_name")]
+        public string wCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "location_name")]
+        public string wLocationName { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+    }
 }
 

@@ -292,6 +292,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         private async void LoadChartDataFromDb() {
             try {
+                this.IsBusy = true;
                 GetMD_AgentDataAnalysis_BaseRp _u = await __repository.GetMD_AgentDataAnalysis_Base(new GetMD_AgentDataAnalysis_BaseRt() {
                     pUsrRid = UsrID,
                     pYearMth = pYearMth,
@@ -320,7 +321,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-
+                this.IsBusy = false;
             }
         }
 

@@ -50,13 +50,13 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                     var _custPhotoList = _webApiInfo.OPAPI_GetCustBlackList(_custRt, ref __errMsg);
                     if (_custPhotoList == null || _custPhotoList.Count() == 0) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "沒有找到黑名單的相似客人";
+                        _rtn.wMsg += "沒有資料";
                         _isValid = false;
                         return _rtn;
                     } else {
                         foreach (var _custPhoto in _custPhotoList) {
                             if (_custPhoto != null && _custPhoto.wCustLst != null && _custPhoto.wCustLst.Count() != 0) {
-                                _custPhoto.wCustLst.ToList().ForEach(s => _rtn.CustList.Add(new OPAPI_GetOpsCustBlackList() { AgentCodeIn = s.AgentCodeIn, AgentDisplay = s.AgentDisplay, CustCName = s.CustCName, CustomerID = s.CustomerID }));
+                                _custPhoto.wCustLst.ToList().ForEach(s => _rtn.CustList.Add(new OPAPI_GetOpsCustBlackList() { AgentCodeIn = s.AgentCodeIn, AgentDisplay = s.AgentDisplay, CustCName = s.CustCName, CustomerID = s.CustomerID, IsFromParam = s.IsFromParam }));
                                 _custPhoto.wCustLst.ToList().ForEach(s => _custBetRtList.Add(new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel() { wAgentCodeIn = s.AgentCodeIn, wCustomerRID = s.CustomerID }));
                             }
                             if (_custPhoto != null && _custPhoto.wPhotoLst != null && _custPhoto.wPhotoLst.Count() != 0) {

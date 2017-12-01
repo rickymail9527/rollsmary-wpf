@@ -24313,9 +24313,6 @@
   <data name="txtxFailedTofind" xml:space="preserve">
     <value>查詢不到</value>
   </data>
-  <data name="txtCustNotInBlackList" xml:space="preserve">
-    <value>客人不是黑名單</value>
-  </data>
   <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
     <value>停用或完成的狀態下不能保存</value>
   </data>
@@ -24324,5 +24321,14 @@
   </data>
   <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
     <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
+  </data>
+  <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
+    <value>黑名單客人不能開營運數</value>
+  </data>
+  <data name="global_msgInfoCustBlackList" xml:space="preserve">
+    <value>黑名單: {0} , 黑名單備註: {1}</value>
+  </data>
+  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
+    <value>新增客戶旅程</value>
   </data>
 </root>
