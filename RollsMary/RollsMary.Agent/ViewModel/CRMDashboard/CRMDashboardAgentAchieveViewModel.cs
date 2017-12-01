@@ -249,6 +249,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private bool __IsAgentRollingAmtDataBusy;
+        public bool IsAgentRollingAmtDataBusy {
+            get {
+                return __IsAgentRollingAmtDataBusy;
+            }
+            set {
+                Set(() => IsAgentRollingAmtDataBusy, ref __IsAgentRollingAmtDataBusy, value);
+                Variable.TypeKeyIsBusyDict[this.TypeKey] = value;
+                TypeKey = TypeKey;
+                Variable.OnGlobalPropertyChanged(Variable.Type.TypeKeyIsBusy.ToString());
+            }
+        }
+
+
 
         private bool __GamblingByYearMth10K = false;
         public bool GamblingByYearMth10K {
@@ -1035,7 +1049,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //string _year = PeriodDateTime.ToString("yyyy");
             //string _month = PeriodDateTime.ToString("MM");
             try {
-                IsBusy = true;
+                IsAgentRollingAmtDataBusy = true;
 
                 var _task_RollingAmt = __repository.GetAgentSummary_RollingAmt(new GetAgentSummary_RollingAmtRt() {
                     pAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn,
@@ -1066,7 +1080,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 }
 
             } finally {
-                IsBusy = false;
+                IsAgentRollingAmtDataBusy = false;
             }
         }
 

@@ -28,6 +28,7 @@
         <buc:UcBusyCtrl x:Key="AchieveBustCtrl" />
         <buc:UcBusyCtrl x:Key="AgentGamblingBusyCtrl" />
         <buc:UcBusyCtrl x:Key="AgentPerformanceBusyCtrl" />
+        <buc:UcBusyCtrl x:Key="AgentRollingAmtDataBusyCtrl" />
 
         <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
             <Setter Property="BorderBrush" Value="#FFFFFF" />
@@ -429,7 +430,7 @@
 
             <!--轉碼概況-->
             <AdornerDecorator>
-                <StackPanel Margin="0,0,0,10">
+                <StackPanel Margin="0,0,0,10"  b:AdornerBehaviour.ShowAdorner="{Binding IsAgentRollingAmtDataBusy}" b:AdornerBehaviour.Control="{StaticResource AgentRollingAmtDataBusyCtrl}">
                     <StackPanel.Resources>
                         <CollectionViewSource  x:Key="RollingAmtData_Orders" Source="{Binding AgentSummary_RollingAmtDataList}">
                             <CollectionViewSource.SortDescriptions>
@@ -468,7 +469,7 @@
                     </Border>
 
 
-                    <b:ListViewEx x:Name="lvAgentSummaryRollingAmt" ItemsSource="{Binding Source={StaticResource AgentSummary_RollingAmtDataList}}" Tag="GetAgentSummary_RollingAmtResult" MaxHeight="500"
+                    <b:ListViewEx x:Name="lvAgentSummaryRollingAmt" ItemsSource="{Binding Source={StaticResource RollingAmtData_Orders}}" Tag="GetAgentSummary_RollingAmtResult" MaxHeight="500"
                                           b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
                         <b:ListViewEx.GroupStyle>
                             <GroupStyle>
