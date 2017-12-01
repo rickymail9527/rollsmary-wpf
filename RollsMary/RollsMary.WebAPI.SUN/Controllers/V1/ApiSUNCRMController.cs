@@ -821,7 +821,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wWinLossHKDAll = _m.wWinLossHKDAll ?? 0;
                         _rtn.wWinLossHKDLastYear = _m.wWinLossHKDLastYear ?? 0;
                         _rtn.wLastTranDt = _m.wLastTranDt;
-                        _rtn.wwLastCheckinWinLossHKD = _m.wLastCheckinWinLossHKD ?? 0;
+                        _rtn.wLastCheckinWinLossHKD = _m.wLastCheckinWinLossHKD ?? 0;
+                        _rtn.wLastCheckinRollingHKD = _m.wLastCheckinRollingHKD ?? 0;
 
                     }
 

@@ -2481,7 +2481,10 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void LoadIVRStatus() {
             CheckAgentIVRResult = await GetAgentMobileStatus(AgentCodeIn);
-            IsActivated = (CheckAgentIVRResult.data.Where(w => w.status == "A").Any());
+
+            if (CheckAgentIVRResult.data != null) {
+                IsActivated = (CheckAgentIVRResult.data.Where(w => w.status == "A").Any());
+            }
         }
 
         private void Load_LookUp() {
