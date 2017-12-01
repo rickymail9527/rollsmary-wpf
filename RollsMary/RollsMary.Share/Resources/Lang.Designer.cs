@@ -31102,6 +31102,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 權限只能使用英文.
+        /// </summary>
+        public static string txtMsgOnlyEnglishCharacterAllowed {
+            get {
+                return ResourceManager.GetString("txtMsgOnlyEnglishCharacterAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to *超額消費會在月息扣除.
         /// </summary>
         public static string txtMsgOverSpentExpRem {

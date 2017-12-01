@@ -24264,4 +24264,7 @@
   <data name="msgAgent_Nickname_Error" xml:space="preserve">
     <value>暱稱不能包含 小姐、少姐、先生 字眼</value>
   </data>
+  <data name="txtMsgOnlyEnglishCharacterAllowed" xml:space="preserve">
+    <value>權限只能使用英文</value>
+  </data>
 </root>
