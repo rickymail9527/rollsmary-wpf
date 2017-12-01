@@ -949,6 +949,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustWinLossTranRID);
 			return ((ISingleResult<GetCustWinLossTran_MDAgentTypeResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTypeRatio")]
+		public ISingleResult<GetAgentTypeRatioResult> GetAgentTypeRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentTypeRatioResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTableTranResult
@@ -34804,6 +34811,122 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wMDAgentType != value))
 				{
 					this._wMDAgentType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentTypeRatioResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<int> _wAgentCount;
+		
+		private System.Nullable<int> _wGamblersCount;
+		
+		private System.Nullable<decimal> _wAgentCapital;
+		
+		private System.Nullable<decimal> _wGamblersCapital;
+		
+		private string _wYearMonth;
+		
+		public GetAgentTypeRatioResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCount", DbType="Int")]
+		public System.Nullable<int> wAgentCount
+		{
+			get
+			{
+				return this._wAgentCount;
+			}
+			set
+			{
+				if ((this._wAgentCount != value))
+				{
+					this._wAgentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGamblersCount", DbType="Int")]
+		public System.Nullable<int> wGamblersCount
+		{
+			get
+			{
+				return this._wGamblersCount;
+			}
+			set
+			{
+				if ((this._wGamblersCount != value))
+				{
+					this._wGamblersCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCapital", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wAgentCapital
+		{
+			get
+			{
+				return this._wAgentCapital;
+			}
+			set
+			{
+				if ((this._wAgentCapital != value))
+				{
+					this._wAgentCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGamblersCapital", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wGamblersCapital
+		{
+			get
+			{
+				return this._wGamblersCapital;
+			}
+			set
+			{
+				if ((this._wGamblersCapital != value))
+				{
+					this._wGamblersCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMonth", DbType="VarChar(6)")]
+		public string wYearMonth
+		{
+			get
+			{
+				return this._wYearMonth;
+			}
+			set
+			{
+				if ((this._wYearMonth != value))
+				{
+					this._wYearMonth = value;
 				}
 			}
 		}

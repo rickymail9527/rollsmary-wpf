@@ -294,6 +294,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripListByRollInTimeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTypeRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAllShiftUser_PlaceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

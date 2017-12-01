@@ -24304,4 +24304,7 @@
   <data name="typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core" xml:space="preserve">
     <value>櫃台日志</value>
   </data>
+  <data name="txtMDDetermine" xml:space="preserve">
+    <value>MD判定</value>
+  </data>
 </root>

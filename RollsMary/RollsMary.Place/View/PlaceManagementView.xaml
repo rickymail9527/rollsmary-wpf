@@ -398,7 +398,7 @@
                 <AdornerDecorator>
                     <DockPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="{Binding ScrollVecEnable}" ScrollViewer.CanContentScroll="True">
                             <ItemsControl ItemsSource="{Binding CustomerLst}" >
 
                                 <ItemsControl.ItemTemplate>
@@ -422,7 +422,7 @@
                                             <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue" Grid.Column="0" Grid.Row="1">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="150" />
+                                                        <ColumnDefinition Width="160" />
                                                         <ColumnDefinition Width="120" />
                                                         <!--1-->
                                                         <ColumnDefinition Width="180" />
@@ -759,12 +759,25 @@
 
 
                                             <!--<ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2">-->
+                                            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                                                          Grid.Column="0" Grid.Row="2">
+                                                <ScrollViewer.Style>
+                                                    <Style TargetType="ScrollViewer">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Disabled">
+                                                                <Setter Property="MaxHeight" Value="{Binding Path=ActualHeight, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DockPanel}}" />
+                                                                <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Auto">
+                                                                <Setter Property="MaxHeight" Value="250" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ScrollViewer.Style>
+                                            
 
-                                            <ItemsControl ItemsSource="{Binding CustomerDataLst}"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2" 
-                                                         
-                                                         >
-
-
+                                            <ItemsControl ItemsSource="{Binding CustomerDataLst}"  >
+                                                  
 
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
@@ -911,9 +924,24 @@
                                                                                 CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Handshake}" 
                                                                                     IsEnabled="{Binding IsEnableCalendar}"/>
 
+                                                                <Ellipse Grid.Column="3" Grid.Row="0"
+                                                                    Width="8"
+                                                                    Height="8"
+                                                                    Fill="{Binding GetRollTranInForPlaceByCageV2Data.wOnSiteContactByColor}"
+                                                                    VerticalAlignment="Center" Margin="30,0,0,13"
+                                                                    />
 
 
-                                                                <Button Grid.Column="4" Grid.Row="0"  Command="{Binding Path=DataContext.PopCaptialRollDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+
+
+                                                                <Ellipse Grid.Column="3" Grid.Row="0"
+                                                                    Width="8"
+                                                                    Height="8"
+                                                                    Fill="{Binding GetRollTranInForPlaceByCageV2Data.wFollowByColor}"
+                                                                    VerticalAlignment="Center" Margin="30,13,0,0"
+                                                                    />
+
+                                                                    <Button Grid.Column="4" Grid.Row="0"  Command="{Binding Path=DataContext.PopCaptialRollDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
                                                                 CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Dollar}" />
 
                                                                 <Button Grid.Column="5" Grid.Row="0"  Command="{Binding Path=DataContext.ShowSubCustomerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
@@ -941,7 +969,7 @@
                                                                         <ToolTip Style="{StaticResource  ToolTipStyle}">
                                                                             <Grid>
                                                                                 <StackPanel Orientation="Horizontal">
-                                                                                    <Ellipse Height="35" Width="35" Margin="0,0,0,0" >
+                                                                                    <Ellipse Height="100" Width="100" Margin="0,0,0,0" >
                                                                                         <Ellipse.Fill>
 
                                                                                             <ImageBrush ImageSource="{Binding GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage}"/>
@@ -1343,7 +1371,7 @@
                                             </ItemsControl>
 
 
-                                            <!--</ScrollViewer>-->
+                                            </ScrollViewer>
 
 
                                         </Grid>

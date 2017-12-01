@@ -1488,6 +1488,21 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+            GetAgentTypeRatioRp _rtn = new GetAgentTypeRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeRatioAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+
 
     }
 }
