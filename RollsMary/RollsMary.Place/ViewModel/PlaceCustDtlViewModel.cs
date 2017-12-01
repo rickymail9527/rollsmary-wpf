@@ -1093,8 +1093,6 @@ namespace RollsMary.Place.ViewModel {
                     StartUcDateVM.wTime = CustWinLossData.wStartTime;
                     EndUcDateVM.wDate = CustWinLossData.wEndTime;
                     EndUcDateVM.wTime = CustWinLossData.wEndTime;
-                    if (CustWinLossData.wSeatID != null)
-                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     if (!string.IsNullOrEmpty(CustWinLossData.wAgentCodeIn)) {
                         UcAgentVM.wAgentCodeIn = CustWinLossData.wAgentCodeIn;
@@ -1263,6 +1261,9 @@ namespace RollsMary.Place.ViewModel {
                     //    ShowConnectedRoute = true;
                     //    NotConnectedRoute = false;
                     //}
+
+                    if (CustWinLossData.wSeatID != null)
+                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
