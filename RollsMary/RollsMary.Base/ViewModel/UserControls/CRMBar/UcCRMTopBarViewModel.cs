@@ -7,8 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Windows;
-
+using System.Windows.Threading;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
@@ -204,6 +205,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public void LoadAgentCRMBar(string pAgentCodeIn) {
+
             string _crmBarV2_On = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             ShowCRMTopBar = _crmBarV2_On == "Y" ? Visibility.Visible : Visibility.Collapsed;
@@ -211,18 +213,25 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (_crmBarV2_On == "N")
                 return;
 
-            GetAgentProfile(pAgentCodeIn);
-            GetAgentFollow(pAgentCodeIn);
-            GetAgentType(pAgentCodeIn);
-            GetAgentCredit(pAgentCodeIn);
-            GetAgentCredit_tags(pAgentCodeIn);
-            GetAgentPerformance(pAgentCodeIn);
-            GetAgentWinLoss(pAgentCodeIn);
-            GetAgentWinLossDtl(pAgentCodeIn);
-            GetAgentLastActivity(pAgentCodeIn);
-            GetAgentExpense(pAgentCodeIn);
-            GetAgentCheckIn(pAgentCodeIn);
-            GetAgentCheckIn_Tags(pAgentCodeIn);
+
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
+                (ThreadStart)delegate () {
+                    GetAgentProfile(pAgentCodeIn);
+                    GetAgentFollow(pAgentCodeIn);
+                    GetAgentType(pAgentCodeIn);
+                    GetAgentCredit(pAgentCodeIn);
+                    GetAgentCredit_tags(pAgentCodeIn);
+                    GetAgentPerformance(pAgentCodeIn);
+                    GetAgentWinLoss(pAgentCodeIn);
+                    GetAgentWinLossDtl(pAgentCodeIn);
+                    GetAgentLastActivity(pAgentCodeIn);
+                    GetAgentExpense(pAgentCodeIn);
+                    GetAgentCheckIn(pAgentCodeIn);
+                    GetAgentCheckIn_Tags(pAgentCodeIn);
+                }
+            );
+
+
         }
 
 
@@ -684,10 +693,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         #endregion public functions
 
-        #region private functions
 
-
-        #endregion private functions
 
 
     }

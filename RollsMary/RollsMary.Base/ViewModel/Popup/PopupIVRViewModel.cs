@@ -2150,7 +2150,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _rp.wLst.ToList().ForEach(e => {
                         e.wIVRMethod = IVRMethod;
                         e.wCName = e.wGrpSeq == 1 ? e.wCName : "";
-                        e.wAgentCode = e.wGrpSeq == 1 ? e.wAgentCode : "";
+                        //e.wAgentCode = e.wGrpSeq == 1 ? e.wAgentCode : "";
                         e.wType = e.wGrpSeq == 1 ? e.wType : "";
                     });
 
