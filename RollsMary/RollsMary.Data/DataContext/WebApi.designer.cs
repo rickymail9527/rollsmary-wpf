@@ -3860,6 +3860,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
 			return ((ISingleResult<SC_GetRequestResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetIsAgentFollow")]
+		public ISingleResult<SUNCRM_GetIsAgentFollowResult> SUNCRM_GetIsAgentFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount, pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetIsAgentFollowResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -147683,6 +147690,32 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wOtherRequest != value))
 				{
 					this._wOtherRequest = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetIsAgentFollowResult
+	{
+		
+		private System.Nullable<char> _wMainInCharge;
+		
+		public SUNCRM_GetIsAgentFollowResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainInCharge", DbType="Char(1)")]
+		public System.Nullable<char> wMainInCharge
+		{
+			get
+			{
+				return this._wMainInCharge;
+			}
+			set
+			{
+				if ((this._wMainInCharge != value))
+				{
+					this._wMainInCharge = value;
 				}
 			}
 		}
