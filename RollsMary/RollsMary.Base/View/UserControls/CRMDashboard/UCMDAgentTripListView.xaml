@@ -529,6 +529,7 @@
                                                                         </Grid>
                                                                     </ToolTip>
                                                                 </TextBlock.ToolTip>
+                                                            </TextBlock>
 
                                                             <StackPanel
                                                                 Grid.Row="0"
