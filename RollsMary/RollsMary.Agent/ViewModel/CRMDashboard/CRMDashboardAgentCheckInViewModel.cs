@@ -285,7 +285,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         _info.wActivePeriodInDays = (_rp.wLst.wActivePeriodInDays ?? 0).ToString() + Lang.txtday;
                         _info.wAvgCheckinStayInDays = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
-                        _info.wRecentCheckInTime = _rp.wLst.wLastTranDt == null ? "" : _rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _info.wRecentTranTime = _rp.wLst.wLastTranDt == null ? "" : _rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _info.wCheckInTimeYear = (_rp.wLst.wCheckinTimesLastYear ?? 0).ToString() + Lang.txtTimes + " | " + (_rp.wLst.wCheckinTimesAll ?? 0).ToString() + Lang.txtTimes;
                         _info.wCheckInInfo = _rp.wLst.wCheckInInfo;  //Lang.txtMthCheckIn + CRMCheckInResult.wCheckInInfo + Lang.txtTimes;
                         _info.wAvgCheckinAmountHKD = (_rp.wLst.wAvgCheckinAmountHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;

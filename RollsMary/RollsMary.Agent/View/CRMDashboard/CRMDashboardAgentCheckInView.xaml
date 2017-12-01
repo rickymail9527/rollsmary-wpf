@@ -88,7 +88,7 @@
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentCheckInTime}" />
+                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentTranTime}" />
 
                             <StackPanel Grid.Column="6" Grid.Row="0" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCurMthCustWinLossAmt}"/>
