@@ -288,20 +288,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         _info.wRecentTranTime = _rp.wLst.wLastTranDt == null ? "" : (_rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + _rp.wLst.wLastTranAction_Title);
                         _info.wCheckInTimeYear = (_rp.wLst.wCheckinTimesLastYear ?? 0).ToString() + Lang.txtTimes + " | " + (_rp.wLst.wCheckinTimesAll ?? 0).ToString() + Lang.txtTimes;
                         _info.wCheckInInfo = _rp.wLst.wCheckInInfo;  //Lang.txtMthCheckIn + CRMCheckInResult.wCheckInInfo + Lang.txtTimes;
-                        _info.wAvgCheckinAmountHKD = (_rp.wLst.wAvgCheckinAmountHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wAvgCheckinAmountHKD = ((_rp.wLst.wAvgCheckinAmountHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         _info.wRecentCheckInTime = _rp.wLst.wLastCheckinDt == null ? "" : _rp.wLst.wLastCheckinDt.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _info.wMthRolling = (_rp.wLst.wRollingHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
-                        _info.wRollingYear = (_rp.wLst.wRollingHKDLastYear ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + (_rp.wLst.wRollingHKDAll ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wMthRolling = ((_rp.wLst.wRollingHKDThisMonth ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wRollingYear = ((_rp.wLst.wRollingHKDLastYear ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + ((_rp.wLst.wRollingHKDAll ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         _info.wPredictNextCheckIn = (_rp.wLst.wNextCheckInDay ?? 0).ToString() + Lang.txtday;
                         _info.wCheckinCnt = _rp.wLst.wCheckinTimesLastYear + Lang.txtTimes + " | " + _rp.wLst.wCheckinTimesAll + Lang.txtTimes;
                         _info.wLastCheckInDays = (_rp.wLst.wLastCheckinDays ?? 0).ToString() + Lang.txtday;
-                        _info.wCurMthRollingKeyAmt = (_rp.wLst.wRollingKeyHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
-                        _info.wWinLossYear = (_rp.wLst.wWinLossHKDLastYear ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + (_rp.wLst.wWinLossHKDAll ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wCurMthRollingKeyAmt = ((_rp.wLst.wRollingKeyHKDThisMonth ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wWinLossYear = ((_rp.wLst.wWinLossHKDLastYear ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + ((_rp.wLst.wWinLossHKDAll ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         _info.wAvgCheckInPeriod = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
-                        _info.wCRMCompCnt = _rp.wLst.wCRMCompTimes + Lang.txtTimes + " | " + (_rp.wLst.wCRMCompAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wCRMCompCnt = _rp.wLst.wCRMCompTimes + Lang.txtTimes + " | " + ((_rp.wLst.wCRMCompAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         //_info.wCheckInType = "0" + Lang.txtTimes + "()" + " | " + "0" + Lang.txtTimes + "()";
                         _info.wDWTimes = (_rp.wLst.wDWTimesLastYear ?? 0) + Lang.txtTimes;
-                        _info.wMthWinLoss = (_rp.wLst.wWinLossHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                        _info.wMthWinLoss = ((_rp.wLst.wWinLossHKDThisMonth ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         if (_rp.wLst.wWinLossHKDThisMonth < 0) { _info.wMthWinLossColor = "#278c59"; } else if (_rp.wLst.wWinLossHKDThisMonth > 0) { _info.wMthWinLossColor = "#d1150e"; } else { _info.wMthWinLossColor = "#525a66"; }
 
                         this.CheckInInfoList = _info;

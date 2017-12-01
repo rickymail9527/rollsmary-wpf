@@ -298,10 +298,6 @@ namespace RollsMary.Agent.ViewModel {
                 new Task(() => { UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
                 new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
 
-
-                UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
-                UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
-
             }
 
 

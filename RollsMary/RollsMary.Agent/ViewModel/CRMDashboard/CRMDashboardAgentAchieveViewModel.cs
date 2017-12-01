@@ -1115,21 +1115,21 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         _ActiveMth = _SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wYearMth;
                         _ActiveMth = _ActiveMth.Substring(0, 4) + _ActiveMth.Substring(4, 2);
 
-                        _wHeightestRollgHKD = (_SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wRollingHKD / 10000 ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")";
+                        _wHeightestRollgHKD = ((_SUNCRM_GetAgentPerformance_RollingRp.wLst.Where(x => x.wRank.Equals(Convert.ToInt64(1))).FirstOrDefault().wRollingHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")";
 
                     }
 
                     this.PerformanceItem = new PerformanceItem() {
                         wActiveMth = _ActiveMth,
                         wActivePeriodInDays = (AgentPerformanceList.FirstOrDefault().wActivePeriodInDays ?? 0).ToString() + Lang.txtday,
-                        wAvgRollingHKD = (AgentPerformanceList.FirstOrDefault().wAvgRollingHKD / 10000 ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")",
+                        wAvgRollingHKD = ((AgentPerformanceList.FirstOrDefault().wAvgRollingHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " (" + Lang.tenk + ")",
                         wCreditRollingRatio = (AgentPerformanceList.FirstOrDefault().wCreditRollingRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
                         wHeightestRollgHKD = _wHeightestRollgHKD,
                         wIsHighDepositCredit = AgentPerformanceList.FirstOrDefault().wIsHighDepositCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSeniorAc = AgentPerformanceList.FirstOrDefault().wIsSeniorAc == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSPappCredit = AgentPerformanceList.FirstOrDefault().wIsSPappCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
-                        wWinloss = (AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
-                                    + (AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
+                        wWinloss = ((AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
+                                    + ((AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
                         wWinLossRatio = (AgentPerformanceList.FirstOrDefault().wWinLossRatioLastMth ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + " / "
                                     + (AgentPerformanceList.FirstOrDefault().wWinLossRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
 

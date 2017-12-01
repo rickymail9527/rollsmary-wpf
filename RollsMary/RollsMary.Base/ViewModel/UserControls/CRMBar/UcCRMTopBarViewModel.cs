@@ -213,23 +213,19 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (_crmBarV2_On == "N")
                 return;
 
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentProfile(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentFollow(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentType(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCredit(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCredit_tags(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentPerformance(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentWinLoss(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentWinLossDtl(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentLastActivity(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentExpense(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCheckIn(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { GetAgentCheckIn_Tags(pAgentCodeIn); });
 
-            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-                (ThreadStart)delegate () {
-                    GetAgentProfile(pAgentCodeIn);
-                    GetAgentFollow(pAgentCodeIn);
-                    GetAgentType(pAgentCodeIn);
-                    GetAgentCredit(pAgentCodeIn);
-                    GetAgentCredit_tags(pAgentCodeIn);
-                    GetAgentPerformance(pAgentCodeIn);
-                    GetAgentWinLoss(pAgentCodeIn);
-                    GetAgentWinLossDtl(pAgentCodeIn);
-                    GetAgentLastActivity(pAgentCodeIn);
-                    GetAgentExpense(pAgentCodeIn);
-                    GetAgentCheckIn(pAgentCodeIn);
-                    GetAgentCheckIn_Tags(pAgentCodeIn);
-                }
-            );
 
 
         }
@@ -431,11 +427,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     int StartYear = DateTime.Now.Year;
                     int CurMonth = StartMonth;
                     int CurYear = StartYear;
-                    int TotalMonthCount = _AgentTypeAp == "GAMBLE" ? 6 : 12;
+                    int TotalMonthCount = _AgentTypeAp == "GAMBLERS" ? 12 : 6;
                     NearRollingMthNum = TotalMonthCount.ToString();
                     UcCRMBarAgentPerformanceViewModel.NearRollingtxt = Lang.txtNear + NearRollingMthNum + Lang.txtMthHighestRolling;
-                    UcCRMBarAgentPerformanceViewModel.CircleLstVis = _AgentTypeAp == "GAMBLE" ? Visibility.Collapsed : Visibility.Visible;
-                    UcCRMBarAgentPerformanceViewModel.BarChartVis = _AgentTypeAp == "GAMBLE" ? Visibility.Visible : Visibility.Collapsed;
+                    UcCRMBarAgentPerformanceViewModel.CircleLstVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Visible : Visibility.Collapsed;
+                    UcCRMBarAgentPerformanceViewModel.BarChartVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Collapsed : Visibility.Visible;
                     List<CircleItem> CircleList = new List<CircleItem>();
                     List<BarCharItem> BarCharItemList = new List<CRMBar.BarCharItem>();
 
@@ -453,7 +449,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             curRollingAmt = _item.FirstOrDefault().wRollingHKD ?? 0;
                         }
 
-                        if (_AgentTypeAp == "GAMBLE") {
+                        if (_AgentTypeAp != "GAMBLERS") {
                             string _BarColor = "#a0b6cc";
                             if (Rank == 1) {
                                 _BarColor = "#55b85d";
@@ -509,7 +505,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private decimal GetBarChartHeight(decimal pRollingAmt, decimal pTotalRollingAmt) {
-            decimal _MaxHeight = 50;
+            decimal _MaxHeight = 100;
             decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
             return _rtn;
 
