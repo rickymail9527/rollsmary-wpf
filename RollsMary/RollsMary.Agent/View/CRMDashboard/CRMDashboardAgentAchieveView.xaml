@@ -468,7 +468,7 @@
                     </Border>
 
 
-                    <b:ListViewEx x:Name="lvAgentSummaryRollingAmt" ItemsSource="{Binding Source={StaticResource AgentSummary_RollingAmtDataList}}" Tag="GetAgentSummary_RollingAmtResult" MaxHeight="500"
+                    <b:ListViewEx x:Name="lvAgentSummaryRollingAmt" ItemsSource="{Binding Source={StaticResource RollingAmtData_Orders}}" Tag="GetAgentSummary_RollingAmtResult" MaxHeight="500"
                                           b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
                         <b:ListViewEx.GroupStyle>
                             <GroupStyle>
