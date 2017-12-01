@@ -1114,8 +1114,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wIsHighDepositCredit = AgentPerformanceList.FirstOrDefault().wIsHighDepositCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSeniorAc = AgentPerformanceList.FirstOrDefault().wIsSeniorAc == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
                         wIsSPappCredit = AgentPerformanceList.FirstOrDefault().wIsSPappCredit == 'Y' ? Lang.global_txtYes : Lang.txtStatusNo,
-                        wWinloss = (AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | "
-                                    + (AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk,
+                        wWinloss = (AgentPerformanceList.FirstOrDefault().wWinLossHKDYear ?? 0).ToString(ConstantString.STR_AMT_FORMAT_ONE) + Lang.tenk + " | "
+                                    + (AgentPerformanceList.FirstOrDefault().wWinLossHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_ONE) + Lang.tenk,
                         wWinLossRatio = (AgentPerformanceList.FirstOrDefault().wWinLossRatioLastMth ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + " / "
                                     + (AgentPerformanceList.FirstOrDefault().wWinLossRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
 
