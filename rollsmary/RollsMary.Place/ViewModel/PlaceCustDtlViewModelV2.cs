@@ -1033,7 +1033,7 @@ namespace RollsMary.Place.ViewModel {
         private async void LoadAgentTrip() {
             GetAgentTripDtlByTranRp tripRp = await __repository.GetAgentTripDtlByTranAsync(new GetAgentTripDtlByTranRt() {
                 pTranNo = CustWinLossData.wRollTranNo,
-                pCustWinLossTranRowID = CustWinLossData.wRelateCustWLTranRID
+                pCustWinLossTranRowID = CustWinLossData.RowID
             });
             if (tripRp.wLst != null && tripRp.wLst.Count() > 0) {
                 wStartDateTime = tripRp.wLst.FirstOrDefault().wStartDateTime;
