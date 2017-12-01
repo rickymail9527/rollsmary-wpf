@@ -830,6 +830,7 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamRolling_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamTarget_MDMonthlyReportRp.cs" />
@@ -984,6 +985,7 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />

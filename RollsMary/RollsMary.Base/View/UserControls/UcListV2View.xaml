@@ -23,6 +23,26 @@
         </Style>
 
         <Style
+            x:Key="ButtonStyle_ListView_Down_List_Min" BasedOn="{StaticResource ButtonStyle_ListView_Down_List}"
+            TargetType="Button">
+            <!--<Setter Property="Width" Value="200" />-->
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+        </Style>
+
+        <Style
+            x:Key="ButtonStyle_ListView_Up_List_Min" BasedOn="{StaticResource ButtonStyle_ListView_Up_List2}"
+            TargetType="Button">
+            <!--<Setter Property="Width" Value="200" />-->
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+        </Style>
+
+
+
+        <Style
             x:Key="ListCheckBoxItemStyle"
             BasedOn="{StaticResource {x:Type ListBoxItem}}"
             TargetType="ListBoxItem">
@@ -91,110 +111,128 @@
             ItemsSource="{Binding ItemList}"
             SelectedValue="{Binding SelectedItem}"
            />-->
-        
-        
 
-        <StackPanel  Visibility="{Binding IsShowComboCheckBox}"  Orientation="Vertical">
-        <TextBlock
-            MinWidth="{Binding wTextMinWidth}"
-            Style="{StaticResource TextStyle_Label_V2}"
-            Text="{Binding ItemListName}" 
-            Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"
-            HorizontalAlignment="Left"
-            />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <Border BorderThickness="1" BorderBrush="LightGray"  >
-                <DockPanel LastChildFill="False" >
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
-                        <TextBlock
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"  HorizontalAlignment="Left" >
+                <TextBlock
+                    MinWidth="{Binding wTextMinWidth}"
+                    Style="{StaticResource TextStyle_Label_V2}"
+                    Text="{Binding ItemListName}" 
+                    Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"
+                    x:Name="InputText"
+                   
+                    />
+                <Button  Command="{Binding ShowCheckBoxListCommand}"
+                         Style="{StaticResource  ButtonStyle_ListView_Down_List_Min}" 
+                         HorizontalAlignment="Right"  Visibility="{Binding IsShowSelectedItem}" Margin="0"/>
+
+                <Button  Command="{Binding HiddenCheckBoxListCommand}"
+                         Style="{StaticResource  ButtonStyle_ListView_Up_List_Min}" 
+                         HorizontalAlignment="Right"  Visibility="{Binding IsHiddenSelectedItem}" Margin="0"/>
+                
+
+            </StackPanel>
+
+
+            <DockPanel   Grid.Column="0" Grid.Row="1"  >
+                
+            
+                <!--<Border BorderThickness="1" BorderBrush="LightGray"  Visibility="{Binding IsShowComboCheckBox}">
+                    <DockPanel LastChildFill="False" >
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                            <TextBlock
                         MinWidth="{Binding wTextMinWidth}"
                         Style="{StaticResource LabelStyle}"
-                        Text="{Binding SelectItemStr}" x:Name="InputText"
+                        x:Name="InputText"
                         >
                             
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="GotFocus">
                                     <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus"/>
                                 </i:EventTrigger>
-                                <!--<i:EventTrigger EventName="LostFocus">
+                                --><!--<i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
-                                </i:EventTrigger>-->
+                                </i:EventTrigger>--><!--
                             </i:Interaction.Triggers>
-                        </TextBlock>
-                    </StackPanel>
+                            </TextBlock>
+                        </StackPanel>
 
-                    <Button Style="{StaticResource ButtonStyle_ListView_DownLogo}" DockPanel.Dock="Right"  Click="Button_Click" >
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="GotFocus">
-                                <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_GotFocus" />
-                            </i:EventTrigger>
-                            <!--<i:EventTrigger EventName="LostFocus">
+                        <Button Style="{StaticResource ButtonStyle_ListView_DownLogo}" DockPanel.Dock="Right"  Click="Button_Click" >
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_GotFocus" />
+                                </i:EventTrigger>
+                                --><!--<i:EventTrigger EventName="LostFocus">
                                 <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Btn_LostFocus" />
-                            </i:EventTrigger>-->
-                        </i:Interaction.Triggers>
-                    </Button>
-                </DockPanel>
-            </Border>
+                            </i:EventTrigger>--><!--
+                            </i:Interaction.Triggers>
+                        </Button>
+                    </DockPanel>
+                </Border>-->
 
-            <!--Visibility="{Binding IsPopupComboCheckBoxList, Converter={StaticResource BoolToVisibilityConverter}}"-->
+                <!--Visibility="{Binding IsPopupComboCheckBoxList, Converter={StaticResource BoolToVisibilityConverter}}"-->
 
-            <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupComboCheckBoxList, Mode=OneWay}"   PlacementTarget="{Binding ElementName=InputText}" IsEnabled="True">
+                <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupComboCheckBoxList, Mode=OneWay}"   PlacementTarget="{Binding ElementName=InputText}" IsEnabled="True">
 
-             
-                <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="100" 
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="100" 
                           Background="White">
-                    <!--<i:Interaction.Triggers>
-                        <i:EventTrigger EventName="GotFocus">
-                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
-                        </i:EventTrigger>
-                        <i:EventTrigger EventName="LostFocus">
-                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
-                        </i:EventTrigger>
-
-                    </i:Interaction.Triggers>-->
-
-                    <ItemsControl ItemsSource="{Binding ItemList}" Background="White" x:Uid="UCItemList" x:Name="UCItemList" >
                        
 
+                        <ItemsControl ItemsSource="{Binding ItemList}" Background="White" x:Uid="UCItemList" x:Name="UCItemList" >
 
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="GotFocus">
-                                <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
-                            </i:EventTrigger>
-                            <i:EventTrigger EventName="LostFocus">
-                                <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
-                            </i:EventTrigger>
 
-                        </i:Interaction.Triggers>
 
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
+                                </i:EventTrigger>
+
+                            </i:Interaction.Triggers>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox
                             Content="{Binding Title}"
                             IsChecked="{Binding IsSelected, Mode=TwoWay}"
                             Style="{StaticResource CheckBoxTextStyle}"
                             Visibility="{Binding IsEnabled, Mode=TwoWay, Converter={StaticResource BoolToVisibilityConverter}}" >
-                                    <!--<i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="GotFocus">
-                                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_GotFocus" />
-                                        </i:EventTrigger>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction Command="{Binding ComboCheckBoxListKeyCommand}" CommandParameter="Lst_LostFocus" />
-                                        </i:EventTrigger>
+                                    
 
-                                    </i:Interaction.Triggers>-->
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Popup>
 
-                                </CheckBox>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-            </Popup>
+            </DockPanel>
 
+            <DockPanel  Grid.Column="0" Grid.Row="1">
+                
+                <TextBox            DockPanel.Dock="Top"
+                                    Width="170"
+                                    MinHeight="50"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    BorderBrush="LightGray"
+                                    IsEnabled="False"
+                                    MaxLength="50"
+                                    Text="{Binding SelectItemStr}"
+                                    TextWrapping="Wrap" />
 
-
-
-        </StackPanel>
-
+            </DockPanel>
+        </Grid>
     </StackPanel>
 </local:BaseCore>

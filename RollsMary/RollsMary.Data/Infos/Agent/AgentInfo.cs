@@ -468,7 +468,7 @@ namespace RollsMary.Data.Infos.Agent {
             using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault() ?? "";
             }
 
         }

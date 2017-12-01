@@ -16,5 +16,10 @@ namespace RollsMary.Data.RequestModels.Base {
         [DataMember]
         public string pTabType { get; set; }
 
+        [DataMember]
+        public string pRole { get; set; }
+
+        [DataMember]
+        public long? pTeamRID { get; set; }
     }
 }

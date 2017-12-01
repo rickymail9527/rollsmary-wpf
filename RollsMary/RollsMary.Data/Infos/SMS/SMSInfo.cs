@@ -1637,6 +1637,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).FirstOrDefault();
                                 _dataHeader.wAgentCodeIn = pRt.pAgentCodeIn;
                                 _dataHeader.wIsAddCapital = pRt.pIsAddCapital;
+                                _dataHeader.wIsPreStatusAddCap = pRt.pIsPreStatusAddCap;
 
                                 _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
                                 newCapitalStr = "";
@@ -1680,7 +1681,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _dataHeader.wAgentWrittenLang = __Lang.HKG;//_agent.wWrittenLang;
-                                if (_dataHeader.wPotentialSMS == 'Y') {
+                                if (_dataHeader.wPotentialSMS == 'Y' || _dataHeader.wPotentialSMS == 'P') {
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL.ToString());
                                     if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") { //OP10745 系統身份為[二線玩家] / [二線代理] 都發送到 "場館大額(代理)跟蹤" group (group_id "=bw53V")
                                         ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_AGENT.ToString());
@@ -1698,7 +1699,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         //    ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS.ToString());
                                     }
                                     __roomId = 777;
-                                } else if (_dataHeader.wPotentialSMS == 'F' &&
+                                } else if ((_dataHeader.wPotentialSMS == 'F' || _dataHeader.wPotentialSMS == 'G') &&
                                     (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS")
                                     /*市場部的客人*/) { //OP11668 客人為市場部的客人, 而且系統身份 = 玩家
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS.ToString());

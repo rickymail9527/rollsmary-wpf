@@ -491,5 +491,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetTeamListByUsrIdRp GetTeamListByUsrId(GetTeamListByUsrIdRt pRt) {
+            GetTeamListByUsrIdRp _rp = new GetTeamListByUsrIdRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTeamListByUsrId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

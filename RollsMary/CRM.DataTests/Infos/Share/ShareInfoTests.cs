@@ -2,12 +2,14 @@
 using CRM.Data.RequestModels.Share;
 using Newtonsoft.Json;
 using NUnit.Framework;
+using RollsMary.Share.Global.Constants;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Transactions;
 
 namespace CRM.Data.Infos.Share.Tests {
     [TestFixture()]
@@ -93,14 +95,46 @@ namespace CRM.Data.Infos.Share.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetTaskSheetTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        [Test()]
+        public void SetTaskSheetTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTaskSheet").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetTaskSheetResult> _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+            //if (_mismatchColList.Count() > 0)
+            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
 
         [Test()]
         public void GetTaskSheetTypeTest() {
@@ -499,14 +533,46 @@ namespace CRM.Data.Infos.Share.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetVoucherTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        [Test()]
+        public void SetVoucherTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVoucher").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetVoucherResult> _rtnList = __info.SetVoucher(JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+            //if (_mismatchColList.Count() > 0)
+            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
 
         [Test()]
         public void GetCmpyLineGrpTest() {
@@ -773,14 +839,31 @@ namespace CRM.Data.Infos.Share.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        //[Test()]
-        //public void SetUnqualifiedTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        [Test()]
+        public void SetUnqualifiedTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUnqualified").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-        //}
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                int? _errCode = -1;
+                Stopwatch _sw = Stopwatch.StartNew();
+
+                using (TransactionScope scope = new TransactionScope()) {
+                    List<SetUnqualifiedResult> _rtnList = __info.SetUnqualified(JsonConvert.DeserializeObject<SetUnqualifiedRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                }
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+            //if (_mismatchColList.Count() > 0)
+            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
 
         //[Test()]
         //public void GetCustomQueryTest() {
@@ -830,11 +913,28 @@ namespace CRM.Data.Infos.Share.Tests {
 
         //[Test()]
         //public void SetCustomQueryTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQuery").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        string _rtnMsg = "";
+        //        int? _errCode = -1;
+        //        Stopwatch _sw = Stopwatch.StartNew();
+
+        //        using (TransactionScope scope = new TransactionScope()) {
+        //            List<SetCustomQueryResult> _rtnList = __info.SetCustomQuery(JsonConvert.DeserializeObject<SetCustomQuery_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+        //        }
+
+        //        if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+        //    }
+
+        //    //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+        //    //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+        //    //if (_mismatchColList.Count() > 0)
+        //    //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         //}
 
         //[Test()]
@@ -885,11 +985,28 @@ namespace CRM.Data.Infos.Share.Tests {
 
         //[Test()]
         //public void SetCustomQueryColumnTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryColumn").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        string _rtnMsg = "";
+        //        int? _errCode = -1;
+        //        Stopwatch _sw = Stopwatch.StartNew();
+
+        //        using (TransactionScope scope = new TransactionScope()) {
+        //            List<SetCustomQueryColumnResult> _rtnList = __info.SetCustomQueryColumn(JsonConvert.DeserializeObject<SetCustomQueryColumn_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+        //        }
+
+        //        if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+        //    }
+
+        //    //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+        //    //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+        //    //if (_mismatchColList.Count() > 0)
+        //    //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         //}
 
         //[Test()]
@@ -940,11 +1057,28 @@ namespace CRM.Data.Infos.Share.Tests {
 
         //[Test()]
         //public void SetCustomQueryFilterTest() {
-        //    List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetAgentInfo_CustResult)),
-        //      RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetAgentInfo_Cust", "CRM"), new List<string>());
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCustomQueryFilter").ToList();
 
-        //    if (_mismatchColList.Count() > 0)
-        //        Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        string _rtnMsg = "";
+        //        int? _errCode = -1;
+        //        Stopwatch _sw = Stopwatch.StartNew();
+
+        //        using (TransactionScope scope = new TransactionScope()) {
+        //            List<SetCustomQueryFilterResult> _rtnList = __info.SetCustomQueryFilter(JsonConvert.DeserializeObject<SetCustomQueryFilter_ShareRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+        //        }
+
+        //        if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+        //    }
+
+        //    //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
+        //    //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
+
+        //    //if (_mismatchColList.Count() > 0)
+        //    //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         //}
 
         [Test()]

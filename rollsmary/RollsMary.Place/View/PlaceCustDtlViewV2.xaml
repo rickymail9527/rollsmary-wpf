@@ -477,7 +477,7 @@
                         <b:ListViewEx.View>
                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                                 <GridViewColumn Header="{x:Static lang:Lang.wMemberClubName}" DisplayMemberBinding="{Binding wTitle}" Width="250" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wCustomerMemberClubID}" DisplayMemberBinding="{Binding wMemberClubID}" Width="75" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCustomerMemberClubID}" DisplayMemberBinding="{Binding wMemberClubID}" Width="500" />
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

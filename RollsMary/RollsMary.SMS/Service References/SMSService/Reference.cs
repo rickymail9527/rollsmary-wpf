@@ -1351,6 +1351,9 @@ namespace RollsMary.SMS.SMSService {
         private bool pIsAddCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsPreStatusAddCapField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1662,6 +1665,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pIsAddCapitalField.Equals(value) != true)) {
                     this.pIsAddCapitalField = value;
                     this.RaisePropertyChanged("pIsAddCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsPreStatusAddCap {
+            get {
+                return this.pIsPreStatusAddCapField;
+            }
+            set {
+                if ((this.pIsPreStatusAddCapField.Equals(value) != true)) {
+                    this.pIsPreStatusAddCapField = value;
+                    this.RaisePropertyChanged("pIsPreStatusAddCap");
                 }
             }
         }

@@ -3993,7 +3993,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingPrivatePlaneResultData.pBookingResult.wAgentCode = UcStrCounterAndAccountVM.UcAgentVM.wAgentCode;
             ActionBookingPrivatePlaneResultData.pBookingResult.wReqAgentCodeIn = UcStrCounterAndAccountVM.wAccountRequested;
             ActionBookingPrivatePlaneResultData.pBookingResult.wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
-            ActionBookingPrivatePlaneResultData.pBookingResult.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount; // need to change Acount Owner/Authorizier - query how to get
+            ActionBookingPrivatePlaneResultData.pBookingResult.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode; // need to change Acount Owner/Authorizier - query how to get
             ActionBookingPrivatePlaneResultData.pBookingResult.wReqCustomerRid = Func.ConvertStringToInt64(UcStrCounterAndAccountVM.wClientRequested);
             ActionBookingPrivatePlaneResultData.pBookingResult.wDebitCustomerRid = Func.ConvertStringToInt64(UcStrCounterAndAccountVM.wDebitClientAccount);
             ActionBookingPrivatePlaneResultData.pBookingResult.wReqDepartment = UcStrCounterAndAccountVM.wDepartmentRequested;

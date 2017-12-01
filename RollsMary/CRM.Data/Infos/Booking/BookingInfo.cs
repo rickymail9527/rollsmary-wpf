@@ -333,7 +333,7 @@ namespace CRM.Data.Infos.Booking {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetBooking", _ex);
+                AcsUtils.WriteEvtLog("GetActivityLog", _ex);
                 throw new Exception(_ex.Message);
             }
         }

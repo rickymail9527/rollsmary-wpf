@@ -3695,7 +3695,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.wReqAgentCodeIn = UcStrCounterAndAccountVM.wAccountRequested;
 
                 ActionCheckInServiceDtlResultData.pBookingResult.wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount;
-                ActionCheckInServiceDtlResultData.pBookingResult.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount; // need to change Acount Owner/Authorizier - query how to get
+                ActionCheckInServiceDtlResultData.pBookingResult.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode; // need to change Acount Owner/Authorizier - query how to get
 
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wClientRequested))
                     ActionCheckInServiceDtlResultData.pBookingResult.wReqCustomerRid = Convert.ToInt64(UcStrCounterAndAccountVM.wClientRequested);
