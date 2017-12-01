@@ -285,7 +285,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         _info.wActivePeriodInDays = (_rp.wLst.wActivePeriodInDays ?? 0).ToString() + Lang.txtday;
                         _info.wAvgCheckinStayInDays = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
-                        _info.wRecentTranTime = _rp.wLst.wLastTranDt == null ? "" : _rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _info.wRecentTranTime = _rp.wLst.wLastTranDt == null ? "" : (_rp.wLst.wLastTranDt.Value.ToString(ConstantString.STR_DATEMINUTE) + " " + _rp.wLst.wLastTranAction_Title);
                         _info.wCheckInTimeYear = (_rp.wLst.wCheckinTimesLastYear ?? 0).ToString() + Lang.txtTimes + " | " + (_rp.wLst.wCheckinTimesAll ?? 0).ToString() + Lang.txtTimes;
                         _info.wCheckInInfo = _rp.wLst.wCheckInInfo;  //Lang.txtMthCheckIn + CRMCheckInResult.wCheckInInfo + Lang.txtTimes;
                         _info.wAvgCheckinAmountHKD = (_rp.wLst.wAvgCheckinAmountHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
@@ -299,7 +299,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         _info.wWinLossYear = (_rp.wLst.wWinLossHKDLastYear ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk + " | " + (_rp.wLst.wWinLossHKDAll ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         _info.wAvgCheckInPeriod = (_rp.wLst.wAvgCheckinStayInDays ?? 0).ToString() + Lang.txtday;
                         _info.wCRMCompCnt = _rp.wLst.wCRMCompTimes + Lang.txtTimes + " | " + (_rp.wLst.wCRMCompAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
-                        _info.wCheckInType = "0" + Lang.txtTimes + "()" + " | " + "0" + Lang.txtTimes + "()";
+                        //_info.wCheckInType = "0" + Lang.txtTimes + "()" + " | " + "0" + Lang.txtTimes + "()";
                         _info.wDWTimes = (_rp.wLst.wDWTimesLastYear ?? 0) + Lang.txtTimes;
                         _info.wMthWinLoss = (_rp.wLst.wWinLossHKDThisMonth ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
                         if (_rp.wLst.wWinLossHKDThisMonth < 0) { _info.wMthWinLossColor = "#278c59"; } else if (_rp.wLst.wWinLossHKDThisMonth > 0) { _info.wMthWinLossColor = "#d1150e"; } else { _info.wMthWinLossColor = "#525a66"; }
@@ -308,7 +308,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     }
 
-
+                    Load_AgentTypeRatio(AgentCodeIn);
 
 
                 } catch (Exception ex) {
@@ -320,7 +320,47 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private async void Load_AgentTypeRatio(string wAgentCodeIn) {
+            GetAgentTypeRatioRp _agentTypeRatioRp = await __repository.GetAgentTypeRatioAsync(new GetAgentTypeRatioRt() {
+                pAgentCodeIn = wAgentCodeIn//,
+                //pEndYear = LoginInfo.wYearMth.Substring(0, 4),
+                //pEndMonth = LoginInfo.wYearMth.Substring(4, 2),
+                //pNumOfMonth = 3
+            });
+            if (_agentTypeRatioRp.wLst != null) {
+                ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(_agentTypeRatioRp.wLst);
+                int wAgentCount, wGamblersCount;
+                wAgentCount = wGamblersCount = 0;
+                decimal wAgentCapital, wGamblersCapital;
+                wAgentCapital = wGamblersCapital = decimal.Zero;
+                if (AgentTypeRatioList.Any()) {
+                    wAgentCount = AgentTypeRatioList.Sum(s => s.wAgentCount) ?? 0;
+                    wAgentCapital = AgentTypeRatioList.Sum(s => s.wAgentCapital) ?? 0;
+                    wGamblersCount = AgentTypeRatioList.Sum(s => s.wGamblersCount) ?? 0;
+                    wGamblersCapital = AgentTypeRatioList.Sum(s => s.wGamblersCapital) ?? 0;
+                }
 
+                string rtn = "";
+                decimal wAgentCountRatio = decimal.Zero;
+                decimal wGamblersCountRatio = decimal.Zero;
+                decimal wAgentCapitalRatio = decimal.Zero;
+                decimal wGamblersCapitalRatio = decimal.Zero;
+
+                if (wAgentCount + wGamblersCount > 0) {
+                    wAgentCountRatio = (int)(((decimal)wAgentCount / (decimal)(wAgentCount + wGamblersCount)) * 100);
+                    wGamblersCountRatio = (100 - wAgentCountRatio);
+                }
+                if (wAgentCapital + wGamblersCapital > 0) {
+                    wAgentCapitalRatio = (int)((wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100);
+                    wGamblersCapitalRatio = (100 - wAgentCapitalRatio);
+                }
+                rtn = "[" + Lang.Agent_txtGameType + "] :" + Lang.txtShortFormPlayer + wGamblersCountRatio + "% |" + wAgentCountRatio + "%" + Lang.txtShortFormAgent;
+                rtn += " [" + Lang.Agent_txtCapitalType + "] :" + Lang.txtShortFormPlayer + wGamblersCapitalRatio + "% |" + wAgentCapitalRatio + "%" + Lang.txtShortFormAgent;
+
+                CheckInInfoList.wCheckInType = rtn;
+                RaisePropertyChanged("CheckInInfoList");
+            }
+        }
 
         //private async void Load_CheckInData() {
         //    //IsCheckInBusy = true;
