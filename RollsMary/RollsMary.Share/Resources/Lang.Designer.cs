@@ -11050,6 +11050,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 航機輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgAirlineError {
+            get {
+                return ResourceManager.GetString("msgAirlineError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 配額名稱輸入不正確，請重新填寫.
         /// </summary>
         public static string msgAllotmentNameError {
@@ -11064,6 +11073,15 @@ namespace RollsMary.Share.Resources {
         public static string msgAmountSpentError {
             get {
                 return ResourceManager.GetString("msgAmountSpentError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 抵達機場輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgArrivalAirportError {
+            get {
+                return ResourceManager.GetString("msgArrivalAirportError", resourceCulture);
             }
         }
         
@@ -11239,6 +11257,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取票地點輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgCollectionPointError {
+            get {
+                return ResourceManager.GetString("msgCollectionPointError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 投訴場館輸入不正確,請重新填寫.
         /// </summary>
         public static string msgComplainCompNoError {
@@ -11334,6 +11361,15 @@ namespace RollsMary.Share.Resources {
         public static string msgDepartmentError {
             get {
                 return ResourceManager.GetString("msgDepartmentError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出發機場輸入不正確，請重新填寫.
+        /// </summary>
+        public static string msgDepartureAirportError {
+            get {
+                return ResourceManager.GetString("msgDepartureAirportError", resourceCulture);
             }
         }
         
@@ -12121,7 +12157,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 套票類型輸入不正確，請重新填寫.
+        ///   Looks up a localized string similar to 套票輸入不正確，請重新填寫.
         /// </summary>
         public static string msgPackageTypeError {
             get {
@@ -23830,7 +23866,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不包外圍.
+        ///   Looks up a localized string similar to 不包外團.
         /// </summary>
         public static string txtExcludeExtGrp {
             get {
@@ -59297,6 +59333,15 @@ namespace RollsMary.Share.Resources {
         public static string wClientName {
             get {
                 return ResourceManager.GetString("wClientName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶名稱不存在.
+        /// </summary>
+        public static string wClientNameNotExists {
+            get {
+                return ResourceManager.GetString("wClientNameNotExists", resourceCulture);
             }
         }
         

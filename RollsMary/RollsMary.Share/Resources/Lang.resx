@@ -3664,7 +3664,7 @@
     <value>{0}, 超過了{1}</value>
   </data>
   <data name="msgPackageTypeError" xml:space="preserve">
-    <value>套票類型輸入不正確，請重新填寫</value>
+    <value>套票輸入不正確，請重新填寫</value>
   </data>
   <data name="msgPassChangeOrderValidation" xml:space="preserve">
     <value>乘客資料尚在改票中，請確認修改後再繼續</value>
@@ -24199,7 +24199,7 @@
     <value>轉碼日結(雙重股東)</value>
   </data>
   <data name="txtExcludeExtGrp" xml:space="preserve">
-    <value>不包外圍</value>
+    <value>不包外團</value>
   </data>
   <data name="txtExcludeLineGrp" xml:space="preserve">
     <value>不包線組</value>
@@ -24269,5 +24269,20 @@
   </data>
   <data name="typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core" xml:space="preserve">
     <value>櫃台日志</value>
+  </data>
+  <data name="msgAirlineError" xml:space="preserve">
+    <value>航機輸入不正確，請重新填寫</value>
+  </data>
+  <data name="msgArrivalAirportError" xml:space="preserve">
+    <value>抵達機場輸入不正確，請重新填寫</value>
+  </data>
+  <data name="msgCollectionPointError" xml:space="preserve">
+    <value>取票地點輸入不正確，請重新填寫</value>
+  </data>
+  <data name="msgDepartureAirportError" xml:space="preserve">
+    <value>出發機場輸入不正確，請重新填寫</value>
+  </data>
+  <data name="wClientNameNotExists" xml:space="preserve">
+    <value>客戶名稱不存在</value>
   </data>
 </root>
