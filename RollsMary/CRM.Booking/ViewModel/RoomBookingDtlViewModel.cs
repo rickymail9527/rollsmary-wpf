@@ -1006,7 +1006,10 @@ namespace CRM.Booking.ViewModel {
                     __roomBookingDetailsOldData.wSameFloor != RoomBookingDetailsResultData.wSameFloor ||
                     __roomBookingDetailsOldData.wIsConnectedRoom != RoomBookingDetailsResultData.wIsConnectedRoom ||
                     __roomBookingDetailsOldData.wGetKeyMethod != RoomBookingDetailsResultData.wGetKeyMethod ||
-                    __roomBookingDetailsOldData.wRoomExpenseState != RoomBookingDetailsResultData.wRoomExpenseState)
+                    __roomBookingDetailsOldData.wRoomExpenseState != RoomBookingDetailsResultData.wRoomExpenseState ||
+                    __roomBookingDetailsOldData.wTotalAmount != TotalAmount ||
+                    __roomBookingDetailsOldData.wActualTotalAmount != RoomBookingDetailsResultData.wActualTotalAmount ||
+                    __roomBookingDetailsOldData.wTotalCost != TotalCost)
                     IsDirty = true;
             }
             if (!IsDirty) { IsDirty = ComparePassengerInfoDataChanges(); }
@@ -1030,6 +1033,15 @@ namespace CRM.Booking.ViewModel {
             __isSave = true;
             if (IsDisplayRoomAllotment)
                 AmountCalculations();
+
+            if ((TotalAmount == 0 || TotalCost == 0 || RoomBookingDetailsResultData.wActualTotalAmount == 0) && RoomBookingDetailsResultData.wBookingStatus != "RF"
+                && HotelCheckInListData != null && HotelCheckInListData.Count > 0) {
+                TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
+                TotalCost = HotelCheckInListData.Sum(x => x.wCost);
+                ExpenseAmountCalculations();
+
+            }
+
             if (!__isSave)
                 return false;
 
