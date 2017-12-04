@@ -43,9 +43,6 @@ AS
                 b.wDepositAmt ,
                 b.wGiftReasonCd
         FROM    dbo.eBooking b
-        WHERE   ( @pBookingId = 0
-                  OR @pBookingId IS NULL
-                  OR @pBookingId = b.RowID
-                );
+        WHERE   @pBookingId = b.RowID
 
     END;

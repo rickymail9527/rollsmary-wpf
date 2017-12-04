@@ -26,8 +26,8 @@ AS
                     bv.wPlaceOfIssue ,
                     bv.wCurrCode ,
                     bv.wPaymentMethod ,
-                    bv.wExpAmt ,                    
-					ISNULL(PSDAMT.wAmount, 0) AS wTotalAmt ,                                
+                    bv.wExpAmt ,
+                    ISNULL(PSDAMT.wAmount, 0) AS wTotalAmt ,
                     bv.wBookingStatus ,
                     bv.wCrtBy ,
                     bv.wCrtDt ,
@@ -38,6 +38,13 @@ AS
                     b.wRefNo ,
                     b.GUID ,
                     b.wReqCounterRid ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                   ELSE u_crt.wCName
+                              END
+                    END AS wReqByName ,
                     b.wDebitCounterRid ,
                     b.wReqCustomerRid ,
                     b.wDebitCustomerRid ,
@@ -69,6 +76,7 @@ AS
                     a_a.wAgentCode_Display AS wApprovalAgentCode_Display ,
                     vc.wTicCollPoint ,
                     tcp.wName AS wTicketCollectionPointName ,
+					tcp.wAddress AS wTicketCollectionPointAddress ,
                     b.wCrtDt ,
                     b.wCrtBy ,
                     CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
@@ -79,23 +87,28 @@ AS
                     CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                          ELSE u.wCName
                     END AS wUpdByName ,
-                    STUFF(( SELECT  ',' + ctePD.wName
+                    STUFF(( SELECT  N'、' + ctePD.wName
                             FROM    ctePassengerData ctePD
                           FOR
                             XML PATH('')
                           ), 1, 1, '') AS wClientName ,
-                    scc.wTel AS wServiceCounterTel ,
+                    --scc.wTel AS wServiceCounterTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingVisa bv
                     LEFT JOIN CRM.dbo.eBooking b ON bv.wBookingRid = b.RowID
-					LEFT JOIN ( SELECT  wBookingRid ,
-                                                    SUM(wAmount) AS wAmount ,
-                                                    SUM(wCost) AS wCost
-                                            FROM    dbo.ePassengerDetails (NOLOCK)
-                                            WHERE   wStatus = 'A'
-                                                    AND wPassengerBookingStatus IN ( 'P', 'C', 'RF' )
-                                            GROUP BY wBookingRid
-                                          ) PSDAMT ON PSDAMT.wBookingRid = bv.wBookingRid
+                    LEFT JOIN ( SELECT  wBookingRid ,
+                                        SUM(wAmount) AS wAmount ,
+                                        SUM(wCost) AS wCost
+                                FROM    dbo.ePassengerDetails (NOLOCK)
+                                WHERE   wStatus = 'A'
+                                        AND wPassengerBookingStatus IN ( 'P', 'C', 'RF' )
+                                GROUP BY wBookingRid
+                              ) PSDAMT ON PSDAMT.wBookingRid = bv.wBookingRid
                     LEFT JOIN CRM.dbo.eVisaCollection vc ON vc.wBookingRid = bv.wBookingRid
                     LEFT JOIN CRM.dbo.mTicketCollectionPoint tcp ON tcp.wCode = vc.wTicCollPoint
                                                                     AND tcp.wStatus = 'A'
@@ -108,5 +121,6 @@ AS
                                                             AND sc.wStatus = 'A'
                     LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                     AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
             WHERE   b.RowID = @pBookingRid;
     END;

@@ -1,4 +1,5 @@
 ﻿
+
 CREATE PROCEDURE [spq].[GetCashTransferByBooking]
     (
       @pOutAgentCodeIn VARCHAR(14) ,
@@ -45,6 +46,7 @@ AS
                                      ELSE inAgent.wCName
                                 END AS wInAgentCodeByName ,
                                 ct.wCurrCd ,
+						  ct.wAmount ,
                                 ct.wCashTransferStatus ,
                                 ct.wRelatedBookingRefNo ,
                                 ct.wCrtDt ,

@@ -580,6 +580,17 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+        public ActionInventoryStockMovementRp ActionInventoryStockMovement(ActionInventoryStockMovementRt ActionInventoryStockMovementRt) {
+            ActionInventoryStockMovementRp _rtn = new ActionInventoryStockMovementRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ActionInventoryStockMovement(ActionInventoryStockMovementRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public SetStockSalesRp SetStockSales(SetStockSalesRt SetStockSalesRt) {
             SetStockSalesRp _rtn = new SetStockSalesRp();
             using (var _client = CreateClient()) {

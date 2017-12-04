@@ -241,12 +241,12 @@ AS
 
                     PRINT @sXMLStr;
 
-                    EXEC RollsMary.spa.SetTransferCentre @sXMLStr, 'Y', '',
-                        'Y', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                    --EXEC RollsMary.spa.SetTransferCentre @sXMLStr, 'Y', '',
+                    --    'Y', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-                    --EXEC RollsMary.spa.SetTransferCentre @sXMLStr, @sTryRun,
-                    --    '', 'Y', @sGuid OUTPUT, @pErrCode OUTPUT,
-                    --    @pErrMsg OUTPUT;
+                    EXEC RollsMary.spa.SetTransferCentre @sXMLStr, @sTryRun,
+                        '', 'Y', @sGuid OUTPUT, @pErrCode OUTPUT,
+                        @pErrMsg OUTPUT;
 
                     IF @pErrCode != 0
                         BEGIN
@@ -370,15 +370,15 @@ AS
                             @sUpdBy = wUpdBy
                     FROM    #sDataSet_SetCashTransfer;
 
-                    EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
-                        @pMainCageCodeIn, @pMainCounter, @pType, @pRemark,
-                        @sGuid, 'Y', 'Y', @sUpdBy, @pAuthBy, @pNonceToken, '',
-                        @pErrCode, @pErrMsg;				   						
-
                     --EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
                     --    @pMainCageCodeIn, @pMainCounter, @pType, @pRemark,
-                    --    @sGuid, 'N', @sTryRun, @sUpdBy, @pAuthBy, @pNonceToken, '',
-                    --    @pErrCode, @pErrMsg;	
+                    --    @sGuid, 'Y', 'Y', @sUpdBy, @pAuthBy, @pNonceToken, '',
+                    --    @pErrCode, @pErrMsg;				   						
+
+                    EXEC RollsMary.spa.SetTransferCentreRollBack @pMainCompNo,
+                        @pMainCageCodeIn, @pMainCounter, @pType, @pRemark,
+                        @sGuid, 'N', @sTryRun, @sUpdBy, @pAuthBy, @pNonceToken, '',
+                        @pErrCode, @pErrMsg;	
 
                     IF @pErrCode != 0
                         BEGIN

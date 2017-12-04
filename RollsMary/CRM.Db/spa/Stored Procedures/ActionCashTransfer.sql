@@ -22,7 +22,7 @@ AS
 
         DECLARE @sBeginTranCount INT = 0;
 
-	   SELECT Count(*) as wRecordCount From eCashTransfer
+	   --SELECT Count(*) as wRecordCount From eCashTransfer
 
         SET @sBeginTranCount = @@TRANCOUNT;
         SELECT  @pErrCode = 0 ,

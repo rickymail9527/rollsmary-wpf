@@ -59,15 +59,13 @@ AS
                                 ms.wHaveTicket ,
                                 ms.wPerformanceArea ,
                                 ms.wSupplier ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                                     ELSE usr.wCName
-                                END AS wUpdByCName ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                                     ELSE crusr.wCName
-                                END AS wCreatedByCName
-                       FROM     mShow AS ms
+                                wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
+                                wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
+                                wSupplierName = mta.wName
+                       FROM     dbo.mShow AS ms
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ms.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ms.wCrtBy
+                                LEFT JOIN dbo.mTravelAgency mta on mta.Rowid=ms.wSupplier
                        WHERE    ( @pName = ''
                                   OR ms.wName LIKE '%' + @pName + '%'
                                 )

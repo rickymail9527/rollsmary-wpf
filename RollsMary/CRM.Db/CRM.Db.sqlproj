@@ -847,12 +847,16 @@
     <Build Include="spa\Stored Procedures\ActionCashTransfer.sql" />
     <Build Include="dbo\Tables\mTravelPackageType.sql" />
     <Build Include="spq\Stored Procedures\GetTravelPackageType.sql" />
-    <Build Include="spq\Stored Procedures\GetRptVehicleUnqualified.sql" />
     <Build Include="spa\Stored Procedures\SetTravelPackageType.sql" />
     <Build Include="spq\Stored Procedures\GetTravelPackageTypeLst.sql" />
     <Build Include="test\Stored Procedures\GetRptCheckBookingExpense.sql" />
     <Build Include="spq\Stored Procedures\GetCashTransferLst_UserControl.sql" />
     <Build Include="spq\Stored Procedures\GetCashTransferByBooking.sql" />
+    <Build Include="test\Stored Procedures\GetRptCheckFlightBookingExpense.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCheckFlightBookingExpense.sql" />
+    <Build Include="spq\Stored Procedures\GetPromotionSMSAgentByAgentCodeLst.sql" />
+    <Build Include="spq\Stored Procedures\GetAccountRelationshipAnalysisLst.sql" />
+    <Build Include="test\Stored Procedures\GetBookingAirTicket.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

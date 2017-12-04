@@ -1,6 +1,4 @@
-﻿
-
-CREATE PROCEDURE [spq].[GetAirTicketPassengerLst]
+﻿CREATE PROCEDURE [spq].[GetAirTicketPassengerLst]
     (
       @pFromDebitDt DATETIME2 ,
       @pToDebitDt DATETIME2 ,
@@ -68,16 +66,16 @@ AS
                 SET @pFromDebitDt = @pDebitDt;                                    
                 SET @pToDebitDt = DATEADD(dd, 1, @pDebitDt);                                  
             END;
-        SET @pDebitAgentCodeIn = ISNULL(@pDebitAgentCodeIn, '');
-        SET @pReqAgentCodeIn = ISNULL(@pReqAgentCodeIn, '');		
-        SET @pRefNo = ISNULL(@pRefNo, '');
+        SET @pDebitAgentCodeIn = NULLIF(@pDebitAgentCodeIn, '');
+        SET @pReqAgentCodeIn = NULLIF(@pReqAgentCodeIn, '');		
+        SET @pRefNo = NULLIF(@pRefNo, '');
         SET @pSeqNo = ISNULL(@pSeqNo, 0);
-        SET @pFlightType = ISNULL(@pFlightType, '');
-        SET @pEName = ISNULL(@pEName, '');
-        SET @pCName = ISNULL(@pCName, '');
-        SET @pEnglishPinyin = ISNULL(@pEnglishPinyin, '');
-        SET @pIDType = ISNULL(@pIDType, '');
-        SET @pIDNo = ISNULL(@pIDNo, '');
+        SET @pFlightType = NULLIF(@pFlightType, '');
+        SET @pEName = NULLIF(@pEName, '');
+        SET @pCName = NULLIF(@pCName, '');
+        SET @pEnglishPinyin = NULLIF(@pEnglishPinyin, '');
+        SET @pIDType = NULLIF(@pIDType, '');
+        SET @pIDNo = NULLIF(@pIDNo, '');
         SET @pDepartureAirportRid = ISNULL(@pDepartureAirportRid, 0);
         IF @pTakeOffDt IS NOT NULL
             BEGIN
@@ -96,10 +94,10 @@ AS
                 SET @vFromArrivalDt = @pArrivalDt;                                    
                 SET @vToArrivalDt = DATEADD(dd, 1, @pArrivalDt);                                  
             END;
-        SET @pDepartFlightNo = ISNULL(@pDepartFlightNo, '');
-        SET @pClassCd = ISNULL(@pClassCd, '');
-        SET @pIsCompAcc = ISNULL(@pIsCompAcc, ' ');
-        SET @pSort = CASE WHEN ISNULL(@pSort, '') = '' THEN '||'
+        SET @pDepartFlightNo = NULLIF(@pDepartFlightNo, '');
+        SET @pClassCd = NULLIF(@pClassCd, '');
+        SET @pIsCompAcc = NULLIF(@pIsCompAcc, '');
+        SET @pSort = CASE WHEN NULLIF(@pSort, '') IS NULL THEN '||'
                           ELSE @pSort
                      END;
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
@@ -307,39 +305,19 @@ AS
                                 LEFT JOIN RollsMary.dbo.mAgentIdentity ai ON ai.wType = 'COMPANY_ACCT'
                                                                              AND ai.wValue = 'Y'
                                                                              AND ai.wAgentCodeIn = eb.wReqAgentCodeIn
-                       WHERE    ( @pFromDebitDt <= eb.wDebitDt
-                                  AND @pToDebitDt >= eb.wDebitDt
+                       WHERE    ( @pFromDebitDt <= eb.wDebitDt AND @pToDebitDt >= eb.wDebitDt
                                 )
-                                AND ( @pDebitAgentCodeIn = ''
-                                      OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn
+                                AND ( @pDebitAgentCodeIn IS NULL OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn )
+                                AND ( @pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn )
+                                AND ( @pRefNo IS NULL OR @pSeqNo = 0
+                                      OR ( eb.wRefNo = @pRefNo AND psd.wSeqNo = @pSeqNo )
                                     )
-                                AND ( @pReqAgentCodeIn = ''
-                                      OR @pReqAgentCodeIn = eb.wReqAgentCodeIn
-                                    )
-                                AND ( @pRefNo = ''
-                                      OR @pSeqNo = 0
-                                      OR ( eb.wRefNo = @pRefNo
-                                           AND psd.wSeqNo = @pSeqNo
-                                         )
-                                    )
-                                AND ( @pCName = ''
-                                      OR @pCName = ps.wCName
-                                    )
-                                AND ( @pFlightType = ''
-                                      OR @pFlightType = ebat.wFlightType
-                                    )
-                                AND ( @pEName = ''
-                                      OR @pEName = ps.wEName
-                                    )
-                                AND ( @pEnglishPinyin = ''
-                                      OR @pEnglishPinyin = dd.wEnglishPinyin
-                                    )
-                                AND ( @pIDType = ''
-                                      OR @pIDType = dd.wIDType
-                                    )
-                                AND ( @pIDNo = ''
-                                      OR @pIDNo = dd.wIDNo
-                                    )
+                                AND ( @pCName IS NULL OR @pCName = ps.wCName )
+                                AND ( @pFlightType IS NULL OR @pFlightType = ebat.wFlightType )
+                                AND ( @pEName IS NULL OR @pEName = ps.wEName )
+                                AND ( @pEnglishPinyin IS NULL OR @pEnglishPinyin = dd.wEnglishPinyin )
+                                AND ( @pIDType IS NULL OR @pIDType = dd.wIDType )
+                                AND ( @pIDNo IS NULL OR @pIDNo = dd.wIDNo )
                                 AND ( @pDepartureAirportRid = 0
                                       OR @pDepartureAirportRid = pfrd.wDepartureAirportRid
                                       OR @pDepartureAirportRid = afrd.wDepartureAirportRid
@@ -362,11 +340,11 @@ AS
                                            AND @vToArrivalDt >= afrd.wArrivalDt
                                          )
                                     )
-                                AND ( @pDepartFlightNo = ''
+                                AND ( @pDepartFlightNo IS NULL
                                       OR @pDepartFlightNo = pfrd.wDepartFlightNo
                                       OR @pDepartFlightNo = afrd.wDepartFlightNo
                                     )
-                                AND ( @pClassCd = ''
+                                AND ( @pClassCd IS NULL
                                       OR @pClassCd = pfrd.wClassCd
                                       OR @pClassCd = afrd.wClassCd
                                     )
@@ -397,7 +375,7 @@ AS
                                               )
                                          )
                                     )
-                                AND ( @pIsCompAcc = ' '
+                                AND ( @pIsCompAcc IS NULL
                                       OR ( @pIsCompAcc = 'Y'
                                            AND ai.wAgentCodeIn IS NOT NULL
                                          )
@@ -422,5 +400,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-	FETCH NEXT @pPageSize ROWS ONLY;  
+			FETCH NEXT @pPageSize ROWS ONLY			
+			OPTION(RECOMPILE);  
     END;
