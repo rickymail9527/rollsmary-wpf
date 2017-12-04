@@ -1748,7 +1748,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wEndDateTime = _m.wEndDateTime,
                     wCategoryName = _m.wCategoryName,
                     wLocationName = _m.wLocationName,
-                    wRemark = _m.wRemark
+                    wRemark = _m.wRemark,
+                    wStatus = _m.wStatus
                 });
             }
 

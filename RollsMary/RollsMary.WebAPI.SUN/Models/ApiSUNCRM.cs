@@ -1111,6 +1111,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "remark")]
         public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
     }
 
     public class IsAgentFollowModel : SUNApiResponseBase {
