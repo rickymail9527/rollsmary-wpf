@@ -810,6 +810,20 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
                 return false;
             }
+            if (SelectedSalesType.Key == "PICKUP" && StockMovementItemLstSummaryData != null && StockMovementItemLstSummaryData.Count() > 0) {
+                bool _IsInvalid = false;
+                foreach (GetStockMovementItemLstResult _rc in StockMovementItemLstSummaryData.ToList()) {
+                    if (_rc.wUnSettledQty < _rc.wConfirmQty) {
+                        _IsInvalid = true;
+                        break;
+                    }
+                }
+                if (_IsInvalid) {
+                    ShowMessage(DialogType.Caution, Lang.txtInvalidQuantity);
+                    return false;
+                }
+
+            }
             return base.Before_SaveCommand();
         }
 
@@ -1269,8 +1283,17 @@ namespace CRM.Inventory.ViewModel {
                             if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
                                 _sUnitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
                             }
-                            GetStockMovementItemLstResult _rec = new GetStockMovementItemLstResult() { wLotNo = _rc.wLotNo, wPurchaseRid = _rc.wPurchaseRid, wUnitCostHKD = _sUnitCost, wUnSettledQty = _rc.wQty, wOrgQty = _rc.wQty };
-                            StockMovementItemLstSummaryData.Add(_rec);
+                            GetStockMovementItemLstResult _rec = new GetStockMovementItemLstResult() { wIsEnableConfirmQty = IsEnableCtrl, wLotNo = _rc.wLotNo, wPurchaseRid = _rc.wPurchaseRid, wUnitCostHKD = _sUnitCost, wUnSettledQty = _rc.wQty, wOrgQty = _rc.wQty };
+
+                            bool _isAdd = true;
+
+                            if (!IsInitState && _rec.wUnSettledQty == 0 && StockMovementItemLstData == null || (StockMovementItemLstData != null && StockMovementItemLstData.Count > 0 && !StockMovementItemLstData.Where(q => q.wLotNo == _rc.wLotNo).Any())) {
+                                _isAdd = false;
+                            }
+
+                            if (_isAdd) {
+                                StockMovementItemLstSummaryData.Add(_rec);
+                            }
                         }
                         if (IsInitState) {
                             if (StockMovementItemLstData != null && StockMovementItemLstData.Count > 0) {
@@ -1343,7 +1366,7 @@ namespace CRM.Inventory.ViewModel {
 
                 }
 
-                if (SelectedSalesType.Key == "NORMAL" && StockMovementItemLstData.Sum(q => q.wQty) < inputQty) {
+                if (SelectedSalesType.Key == "NORMAL" && StockMovementItemLstData != null && StockMovementItemLstData.Sum(q => q.wQty) < inputQty) {
                     if (StockMovementItemLstData != null)
                         StockMovementItemLstData.Clear();
 

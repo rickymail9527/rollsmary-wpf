@@ -24270,6 +24270,12 @@
   <data name="typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core" xml:space="preserve">
     <value>櫃台日志</value>
   </data>
+  <data name="txtInvalidQuantity" xml:space="preserve">
+    <value>數量錯誤</value>
+  </data>
+  <data name="txtPresetSMSTelNo" xml:space="preserve">
+    <value>預設短訊號碼</value>
+  </data>
   <data name="msgAirlineError" xml:space="preserve">
     <value>航機輸入不正確，請重新填寫</value>
   </data>
