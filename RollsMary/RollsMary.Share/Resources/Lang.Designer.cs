@@ -26782,6 +26782,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數量錯誤.
+        /// </summary>
+        public static string txtInvalidQuantity {
+            get {
+                return ResourceManager.GetString("txtInvalidQuantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不是有效週期.
         /// </summary>
         public static string txtInvalidYearMth {
@@ -33861,6 +33870,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPresentEat {
             get {
                 return ResourceManager.GetString("txtPresentEat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預設短訊號碼.
+        /// </summary>
+        public static string txtPresetSMSTelNo {
+            get {
+                return ResourceManager.GetString("txtPresetSMSTelNo", resourceCulture);
             }
         }
         
