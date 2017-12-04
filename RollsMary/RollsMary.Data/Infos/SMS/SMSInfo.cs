@@ -3724,6 +3724,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                         List<SMSEbola> _SMSList = new List<SMSEbola>();
                         List<eSMSTelDtl> _SMSTelDtl = new List<eSMSTelDtl>();
+                        List<eSMSTelDtl> _SMSExtraTelDtl = new List<eSMSTelDtl>();
                         List<GetUsrSMSTelResult> _UsrSMSTelList = new List<GetUsrSMSTelResult>();
                         SymCryptography _symCrpt = new SymCryptography();
                         List<string> ManageSMSTypeList = new List<string>();
@@ -5320,29 +5321,50 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSEbola
                                  , null);
 
-                        //--------------------------------------------------------------------
-                        //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
-                        List<GetUsrSMSTel_ByUserResult> _smsExtraTelDataList = GetUsrSMSTel_ByUser(new GetUsrSMSTel_ByUserRt() {
-                            pAgentCodeIn = _agent.wAgentCodeIn,
-                            pCustomerRid = null
-                        });
-                        if (_smsExtraTelDataList != null && _smsExtraTelDataList.Count() > 0) {
-                            foreach (GetUsrSMSTel_ByUserResult _rec in _smsExtraTelDataList.Where(s => s.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
-                                if (!(_SMSTelDtl.Where(s => s.wTelNo == ("+" + _rec.wDialCode + "-" + _rec.wTel)).Any())) {
-                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = "+" + _rec.wDialCode + "-" + _rec.wTel });
-                                }
-                            }
-                        }
-                        //--------------------------------------------------------------------
-
                         string _bookerTelStr = "";
                         foreach (eSMSTelDtl _telRecord in _SMSTelDtl) {
                             if (!string.IsNullOrEmpty(_bookerTelStr))
                                 _bookerTelStr += ",";
                             _bookerTelStr += _telRecord.wTelNo;
                         }
-
                         _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
+
+                        //--------------------------------------------------------------------
+                        //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
+                        /*List<GetUsrSMSTel_ByUserResult> _smsExtraTelDataList = GetUsrSMSTel_ByUser(new GetUsrSMSTel_ByUserRt() {
+                            pAgentCodeIn = _agent.wAgentCodeIn,
+                           
+                            pCustomerRid = null
+                        });*/
+
+                        string _bookerExtraTelStr = "";
+                        string _msg = "";
+                        List<GetUsrSMSTelResult> _smsExtraTelDataList = GetUsrSMSTel(new GetUsrSMSTelRt() {
+                            pAgentCodeIn = _agent.wAgentCodeIn,
+                            pCustomerRid = 0,
+                            pType = "AGENT",
+                            pSMSType = pRt.pSMSType.ToString(),
+                            pUserLineGrp = pRt.pLineGrp
+                        }, ref _msg);
+
+
+                        if (_msg == "OK") {
+                            if (_smsExtraTelDataList != null && _smsExtraTelDataList.Count() > 0) {
+                                foreach (GetUsrSMSTelResult _rec in _smsExtraTelDataList.Where(q => q.wSMSGrp == "SMS_GRP_EXPENSE").ToList()) {
+                                    _SMSExtraTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _rec.wTel });
+                                }
+                            }
+                            int _count = 1;
+                            foreach (eSMSTelDtl _telRecord in _SMSExtraTelDtl) {
+                                if (!string.IsNullOrEmpty(_bookerExtraTelStr) && _count <= _SMSExtraTelDtl.Count())
+                                    _bookerExtraTelStr += ",";
+
+                                _bookerExtraTelStr += _telRecord.wTelNo;
+                                _count++;
+                            }
+                        }
+                        //--------------------------------------------------------------------
+
 
                         _rtnSMSList.Add(new Share.Models.SMS.SMSResultModel {
                             wAgentCName = _agent.wCName,
@@ -5350,6 +5372,7 @@ namespace RollsMary.Data.Infos.SMS {
                             wAgentCodeIn = _agent.wAgentCodeIn,
                             wAgentEName = _agent.wEName,
                             wTelNo = _bookerTelStr,
+                            wExtraTelNo = _bookerExtraTelStr,
                             wCurDateTime = DateTime.UtcNow.AddHours(8),
                             wMessage = _SMSEbola.DebugStageList.Last().Content,
                             wLang = _lang

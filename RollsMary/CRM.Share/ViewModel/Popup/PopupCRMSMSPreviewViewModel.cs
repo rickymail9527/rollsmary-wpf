@@ -323,6 +323,9 @@ namespace CRM.Share.ViewModel.Popup {
         private string _wExtraNumber = "";
         public string wExtraNumber { get { return _wExtraNumber; } set { Set(() => wExtraNumber, ref _wExtraNumber, value); } }
 
+        private string _wExtraTelNo = "";
+        public string wExtraTelNo { get { return _wExtraTelNo; } set { Set(() => wExtraTelNo, ref _wExtraTelNo, value); } }
+
         private string _wMessage = "";
         public string wMessage { get { return _wMessage; } set { Set(() => wMessage, ref _wMessage, value); } }
 
@@ -424,6 +427,9 @@ namespace CRM.Share.ViewModel.Popup {
                     if (string.IsNullOrEmpty(wExtraNumber))
                         wExtraNumber = _sms.wTelNo;
 
+                    if (string.IsNullOrEmpty(wExtraTelNo))
+                        wExtraTelNo = _sms.wExtraTelNo;
+
                     // Show Warning By Flag 
                     //----------------------------------------------------------------------------------
                     GetAgentSMSPreferenceRp _rp = __repository.GetAgentSMSPreference(new GetAgentSMSPreferenceRt() { pAgentCodeIn = __agentCodeIn, pSmsType = SelectedTemplateType });
@@ -503,6 +509,9 @@ namespace CRM.Share.ViewModel.Popup {
                     _sendGrp += ";";
                 _sendGrp += wExtraNumber;
             }
+
+            _sendGrp += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
+
             _sendGrp += ";";
             RollsMary.Share.Models.SMS.eSMSExten _data = new RollsMary.Share.Models.SMS.eSMSExten() {
                 wCompNo = LoginInfo.wCompNo,

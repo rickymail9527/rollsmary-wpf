@@ -34,19 +34,26 @@
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Background="#0C6ED3">
                                             <TextBlock Text="{x:Static lang:Lang.txtOption}" Style="{StaticResource TextStyle_Data}" Foreground="White" />
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,5,10">
-                                            <TextBlock Text="{x:Static lang:Lang.txtExtraNumber}" Style="{StaticResource LabelStyle}" VerticalAlignment="Top" />
-                                            <StackPanel>
-                                                <TextBox x:Name="tbExtraNumber" Text="{Binding wExtraNumber,Mode=TwoWay}" Style="{StaticResource TextContentStyle}" />
-                                                <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.global_msgInfoTelFormat}" Foreground="Red" />
-                                            </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,5,5" HorizontalAlignment="Left">
+                                            <TextBlock Width="100" Text="{x:Static lang:Lang.txtExtraNumber}" Style="{StaticResource LabelStyle}"/>
+                                            <TextBox x:Name="tbExtraNumber" MinWidth="200" Text="{Binding wExtraNumber,Mode=TwoWay}"/>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="{x:Static lang:Lang.txtSMSTemplateType}" Style="{StaticResource LabelStyle}" />
+                                       <!-- <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Margin="120,0,2,0" Text="{x:Static lang:Lang.global_msgInfoTelFormat}" Foreground="Red" />
+                                        </StackPanel>-->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,5,0" HorizontalAlignment="Left">
+                                            <TextBlock Width="100" Text="{x:Static lang:Lang.txtPresetSMSTelNo}" Style="{StaticResource LabelStyle}"/>
+                                            <TextBox MinWidth="200"  Text="{Binding wExtraTelNo,Mode=TwoWay}"/>
+                                        </StackPanel>
+                                        <StackPanel  Orientation="Horizontal" Margin="0,0,5,10" HorizontalAlignment="Left">
+                                            <TextBlock Margin="120,0,2,0" Text="{x:Static lang:Lang.global_msgInfoTelFormat}" Foreground="Red" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSTemplateType}" Style="{StaticResource LabelStyle}" Margin="8,0,5,10"/>
                                             <ComboBox Margin="2,0,2,0" ItemsSource="{Binding TemplateTypeLst}" SelectedValue="{Binding SelectedTemplateType, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="True" />
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                            <TextBlock Text="{x:Static lang:Lang.txtSMSLang}" Style="{StaticResource LabelStyle}" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSLang}" Style="{StaticResource LabelStyle}" Margin="8,0,5,10"/>
                                             <ComboBox Margin="2,0,2,0" ItemsSource="{Binding LangLst}" SelectedValue="{Binding SelectedLang, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="True" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,10,10" HorizontalAlignment="Right">
@@ -54,10 +61,10 @@
                                             <Button x:Name="btnPreview" Content="{x:Static lang:Lang.global_btnPreview}" Command="{Binding PreviewCommand}" IsEnabled="{Binding IsPreviewEnable}" Margin="10,10,0,0" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,15,10,10" HorizontalAlignment="Center" Visibility="{Binding IsVisWarningMsg}">
-                                            <TextBlock Text="{x:Static lang:Lang.txtSMSCRMWarning}" Style="{StaticResource TextStyle_Data}" Foreground="Red" FontSize="16" FontWeight="Bold"/>                                            
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSCRMWarning}" Style="{StaticResource TextStyle_Data}" Foreground="Red" FontSize="16" FontWeight="Bold"/>
                                         </StackPanel>
                                     </StackPanel>
-                                    
+
                                 </Border>
                                 <Border BorderBrush="Gray" BorderThickness="1" DockPanel.Dock="Top" Padding="0,0,0,2" Margin="10,0,2,0">
                                     <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
