@@ -708,8 +708,10 @@ namespace CRM.Inventory.ViewModel {
             if (StockMovementItemLstSummaryData != null)
                 StockMovementItemLstSummaryData.Clear();
 
-            foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == pRowID).ToList()) {
-                _rc.RecordState = "D";
+            if (ActionInventoryStockMovementData.pItemLst != null) {
+                foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == pRowID).ToList()) {
+                    _rc.RecordState = "D";
+                }
             }
             this.IsBusy = false;
             /*
