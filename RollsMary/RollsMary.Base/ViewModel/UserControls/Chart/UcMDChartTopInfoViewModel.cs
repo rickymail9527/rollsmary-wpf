@@ -324,7 +324,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         }
 
         private void SetToolTips() {
-            TargetRollingMarkerTips = Lang.txtTargetRollingMarker + "\n"
+            TargetRollingMarkerTips = (Role == "MEMBER" ? Lang.txtTargetRollingMarker : Lang.txtTargetRollingReturnM) + "\n"
                        + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm; // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
             TargetRollingCashTips = Lang.txtTargetRollingCash + "\n"
                 + (TopAccountData.TargetRollingCash / 100000000).ToString() + Lang.hundredm;
@@ -373,29 +373,29 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             if (IsTeamDetailLst) {
                 _noOfGoals = 10;
 
-                _noOfGoalsAchieve += IsNotMeetTargetRollingMultiple ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTarget_Operate ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTarget_CNY ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTarget_Cash ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetRollingMultiple ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetTotalOverSeaRolling ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetTotalForeignTourCnt ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetCurrentMonthNewAgentCnt ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetCurrentMonthNewAgentRolling ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetCurrentMonthNewMarkerAgentCnt ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetRollingMultiple ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTarget_Operate ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTarget_CNY ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTarget_Cash ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetRollingMultiple ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetTotalOverSeaRolling ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetTotalForeignTourCnt ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetCurrentMonthNewAgentCnt ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetCurrentMonthNewAgentRolling ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetCurrentMonthNewMarkerAgentCnt ? 1 : 0;
 
             } else {
                 _noOfGoals = 9;
 
-                _noOfGoalsAchieve += IsNotMeetTargetRollingMultiple ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTarget_Operate ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTarget_CNY ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetRetentionRatio ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetBookingAgentRatio ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetTotalOverSeaRolling ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetTotalForeignTourCnt ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetCurrentMonthNewAgentCnt ? 1 : 0;
-                _noOfGoalsAchieve += IsNotMeetTargetCurrentMonthNewAgentRolling ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetRollingMultiple ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTarget_Operate ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTarget_CNY ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetRetentionRatio ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetBookingAgentRatio ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetTotalOverSeaRolling ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetTotalForeignTourCnt ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetCurrentMonthNewAgentCnt ? 1 : 0;
+                _noOfGoalsAchieve += !IsNotMeetTargetCurrentMonthNewAgentRolling ? 1 : 0;
             }
 
             GoalPercent = string.Format("{0}/{1}", _noOfGoalsAchieve.ToString(), _noOfGoals.ToString());

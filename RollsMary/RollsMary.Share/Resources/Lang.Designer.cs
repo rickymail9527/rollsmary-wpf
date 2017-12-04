@@ -28011,15 +28011,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 上月排名.
-        /// </summary>
-        public static string txtLastMthRank {
-            get {
-                return ResourceManager.GetString("txtLastMthRank", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 姓氏.
         /// </summary>
         public static string txtLastName {
@@ -42270,7 +42261,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 目標已回M轉碼/總轉碼, M+現.
+        ///   Looks up a localized string similar to 目標M轉碼.
         /// </summary>
         public static string txtTargetRollingMarker {
             get {

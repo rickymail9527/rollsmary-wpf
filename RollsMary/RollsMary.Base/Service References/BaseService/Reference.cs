@@ -25309,9 +25309,6 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wGoalPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGoalPercent_TargetLeftField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wLastMthRankField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25319,15 +25316,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wOverSeaAgentCntField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRankImageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRecColorField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRecWidthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoleField;
@@ -25422,19 +25410,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGoalPercent_TargetLeft {
-            get {
-                return this.wGoalPercent_TargetLeftField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGoalPercent_TargetLeftField, value) != true)) {
-                    this.wGoalPercent_TargetLeftField = value;
-                    this.RaisePropertyChanged("wGoalPercent_TargetLeft");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wLastMthRank {
             get {
                 return this.wLastMthRankField;
@@ -25469,45 +25444,6 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOverSeaAgentCntField.Equals(value) != true)) {
                     this.wOverSeaAgentCntField = value;
                     this.RaisePropertyChanged("wOverSeaAgentCnt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRankImage {
-            get {
-                return this.wRankImageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRankImageField, value) != true)) {
-                    this.wRankImageField = value;
-                    this.RaisePropertyChanged("wRankImage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRecColor {
-            get {
-                return this.wRecColorField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRecColorField, value) != true)) {
-                    this.wRecColorField = value;
-                    this.RaisePropertyChanged("wRecColor");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRecWidth {
-            get {
-                return this.wRecWidthField;
-            }
-            set {
-                if ((this.wRecWidthField.Equals(value) != true)) {
-                    this.wRecWidthField = value;
-                    this.RaisePropertyChanged("wRecWidth");
                 }
             }
         }

@@ -23879,7 +23879,7 @@
     <value>車務不達標</value>
   </data>
   <data name="txtTargetRollingMarker" xml:space="preserve">
-    <value>目標已回M轉碼/總轉碼, M+現</value>
+    <value>目標M轉碼</value>
   </data>
   <data name="txtTargetRollingCash" xml:space="preserve">
     <value>目標現金轉碼</value>
@@ -23892,9 +23892,6 @@
   </data>
   <data name="txtNotActiveRatio" xml:space="preserve">
     <value>不活躍比例</value>
-  </data>
-  <data name="txtLastMthRank" xml:space="preserve">
-    <value>上月排名</value>
   </data>
   <data name="txtMemberList" xml:space="preserve">
     <value>組員列表</value>
