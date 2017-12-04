@@ -489,10 +489,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wLastCheckinAmtHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_winloss_HKD")]
-        public decimal wwLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinWinLossHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_rolling_HKD")]
-        public decimal wLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinRollingHKD { get; set; }
 
         [JsonProperty(PropertyName = "comp_times")]
         public int wCRMCompTimes { get; set; }
@@ -1111,6 +1111,35 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "remark")]
         public string wRemark { get; set; }
+    }
+
+    public class IsAgentFollowModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "input")]
+        public IsAgentFollowInputModel wInput { get; set; }
+
+        [JsonProperty(PropertyName = "output")]
+        public IsAgentFollowOutputModel wOutput { get; set; }
+
+        public IsAgentFollowModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class IsAgentFollowInputModel {
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+    }
+
+    public class IsAgentFollowOutputModel {
+        [JsonProperty(PropertyName = "wResult")]
+        public string wResult { get; set; }
+
+        [JsonProperty(PropertyName = "wIsMainIncharge")]
+        public char wIsMainIncharge { get; set; }
     }
 }
 

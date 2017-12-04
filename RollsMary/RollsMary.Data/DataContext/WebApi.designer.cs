@@ -3210,13 +3210,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<CISCO_GetLookUpLangResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetRequest")]
-		public ISingleResult<SC_GetRequestResult> SC_GetRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
-			return ((ISingleResult<SC_GetRequestResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SC_SetVerifyAllPass")]
 		public ISingleResult<SC_SetVerifyAllPassResult> SC_SetVerifyAllPass([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pLicense_Key, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pOneTimePassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pIVRPassword, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -3859,6 +3852,20 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNCRM_GetAgentScheduleByDateResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetRequest")]
+		public ISingleResult<SC_GetRequestResult> SC_GetRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
+			return ((ISingleResult<SC_GetRequestResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetIsAgentFollow")]
+		public ISingleResult<SUNCRM_GetIsAgentFollowResult> SUNCRM_GetIsAgentFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount, pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetIsAgentFollowResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -128538,50 +128545,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 	}
 	
-	public partial class SC_GetRequestResult
-	{
-		
-		private string _wQueryStr;
-		
-		private string _wIVRPwd;
-		
-		public SC_GetRequestResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
-		public string wQueryStr
-		{
-			get
-			{
-				return this._wQueryStr;
-			}
-			set
-			{
-				if ((this._wQueryStr != value))
-				{
-					this._wQueryStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRPwd", DbType="VarChar(64)")]
-		public string wIVRPwd
-		{
-			get
-			{
-				return this._wIVRPwd;
-			}
-			set
-			{
-				if ((this._wIVRPwd != value))
-				{
-					this._wIVRPwd = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SC_SetVerifyAllPassResult
 	{
 		
@@ -147665,6 +147628,94 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetRequestResult
+	{
+		
+		private string _wQueryStr;
+		
+		private string _wIVRPwd;
+		
+		private System.Nullable<long> _wOtherRequest;
+		
+		public SC_GetRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wQueryStr
+		{
+			get
+			{
+				return this._wQueryStr;
+			}
+			set
+			{
+				if ((this._wQueryStr != value))
+				{
+					this._wQueryStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRPwd", DbType="VarChar(64)")]
+		public string wIVRPwd
+		{
+			get
+			{
+				return this._wIVRPwd;
+			}
+			set
+			{
+				if ((this._wIVRPwd != value))
+				{
+					this._wIVRPwd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOtherRequest", DbType="BigInt")]
+		public System.Nullable<long> wOtherRequest
+		{
+			get
+			{
+				return this._wOtherRequest;
+			}
+			set
+			{
+				if ((this._wOtherRequest != value))
+				{
+					this._wOtherRequest = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetIsAgentFollowResult
+	{
+		
+		private System.Nullable<char> _wMainInCharge;
+		
+		public SUNCRM_GetIsAgentFollowResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMainInCharge", DbType="Char(1)")]
+		public System.Nullable<char> wMainInCharge
+		{
+			get
+			{
+				return this._wMainInCharge;
+			}
+			set
+			{
+				if ((this._wMainInCharge != value))
+				{
+					this._wMainInCharge = value;
 				}
 			}
 		}

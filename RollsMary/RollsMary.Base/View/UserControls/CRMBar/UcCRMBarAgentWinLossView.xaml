@@ -90,7 +90,7 @@
             <TextBlock Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4" Text="{Binding txtWinLossRatio_LastMth}" Style="{StaticResource TextStyle_CRMBarNormalLabel2}"/>
 
             <!--<TextBlock Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio_LastMth}" Margin="0,2,0,0" />-->
-            <TextBlock Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio_LastMth, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}, TargetNullValue='0'}"  FontSize="16">
+            <TextBlock Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio_LastMth, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}, TargetNullValue='0'}"  FontSize="16">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Style.Triggers>
@@ -110,7 +110,7 @@
 
 
             <!--<TextBlock Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio}" Margin="0,2,0,0" />-->
-            <TextBlock Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}, TargetNullValue='0'}"  FontSize="16">
+            <TextBlock Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="3" Text="{Binding wWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_Zero}, TargetNullValue='0'}"  FontSize="16">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Style.Triggers>
