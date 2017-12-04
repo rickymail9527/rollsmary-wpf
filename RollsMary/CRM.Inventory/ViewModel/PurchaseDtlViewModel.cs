@@ -735,7 +735,7 @@ namespace CRM.Inventory.ViewModel {
                 return false;
             }
 
-            if (SelectedPurchaseStatus == "OPEN" && ParamIn.bActionType != ActionType.INSERT) {
+            if (SelectedPurchaseStatus == "OPEN" && ParamIn.bActionType != ActionType.INSERT && PurchaseDtlLstData != null) {
                 string _msg = "";
                 if (!CheckValidItemByUpperBound(ref _msg)) {
                     ShowMessage(DialogType.Caution, _msg);
