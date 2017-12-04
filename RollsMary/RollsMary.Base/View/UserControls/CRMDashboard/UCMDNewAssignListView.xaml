@@ -231,6 +231,11 @@
                                                         <Ellipse.Fill>
                                                             <ImageBrush ImageSource="{Binding wPhotoImage}" />
                                                         </Ellipse.Fill>
+                                                        <Ellipse.ToolTip>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Image Source="{Binding wPhotoImage}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                            </StackPanel>
+                                                        </Ellipse.ToolTip>
                                                     </Ellipse>
 
 
@@ -249,7 +254,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    
+
 
 
                                     <GridViewColumn
