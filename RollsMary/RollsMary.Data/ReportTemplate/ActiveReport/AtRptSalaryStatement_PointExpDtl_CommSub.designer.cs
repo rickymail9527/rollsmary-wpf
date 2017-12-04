@@ -128,6 +128,7 @@
             // 
             this.txtDispatchCommission.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtDispatchCommission.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.txtDispatchCommission.DataField = "wProcessType";
             this.txtDispatchCommission.Height = 0.22F;
             this.txtDispatchCommission.Left = 0F;
             this.txtDispatchCommission.Name = "txtDispatchCommission";
