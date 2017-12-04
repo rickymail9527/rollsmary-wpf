@@ -379,11 +379,11 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
-                                        Text="{x:Static lang:Lang.txtTotalRollingReturnM}"
+                                        Text="{x:Static lang:Lang.txtTotalRollingMarker_10M}"
                                         Visibility="{Binding IsTeamDetailLst, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
-                                        Text="{x:Static lang:Lang.txtTotalRollingMarker}"
+                                        Text="{x:Static lang:Lang.txtTotalRollingReturnM_10M}"
                                         Visibility="{Binding IsTeamDetailLst, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <Ellipse
                                         Width="8"

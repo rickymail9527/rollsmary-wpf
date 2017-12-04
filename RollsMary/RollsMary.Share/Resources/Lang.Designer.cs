@@ -42270,7 +42270,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 目標M轉碼.
+        ///   Looks up a localized string similar to 目標已回M轉碼/總轉碼, M+現.
         /// </summary>
         public static string txtTargetRollingMarker {
             get {
@@ -42414,7 +42414,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to M轉碼.
+        ///   Looks up a localized string similar to M轉碼 (Obsolete).
         /// </summary>
         public static string txtTeamTargetType_IOURolling {
             get {
@@ -43460,11 +43460,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 總轉碼 (億).
+        ///   Looks up a localized string similar to 總轉碼數, M+現.
         /// </summary>
         public static string txtTotalRollingMarker {
             get {
                 return ResourceManager.GetString("txtTotalRollingMarker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總轉碼 (億).
+        /// </summary>
+        public static string txtTotalRollingMarker_10M {
+            get {
+                return ResourceManager.GetString("txtTotalRollingMarker_10M", resourceCulture);
             }
         }
         
@@ -43478,11 +43487,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 已回M總轉碼 (億).
+        ///   Looks up a localized string similar to 已回M轉碼數.
         /// </summary>
         public static string txtTotalRollingReturnM {
             get {
                 return ResourceManager.GetString("txtTotalRollingReturnM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已回M總轉碼 (億).
+        /// </summary>
+        public static string txtTotalRollingReturnM_10M {
+            get {
+                return ResourceManager.GetString("txtTotalRollingReturnM_10M", resourceCulture);
             }
         }
         

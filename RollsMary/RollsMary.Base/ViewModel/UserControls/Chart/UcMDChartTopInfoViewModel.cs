@@ -45,7 +45,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         private long _usrID = LoginInfo.wUserRid ?? 0;
         public long UsrID { get { return _usrID; } set { Set(() => UsrID, ref _usrID, value); } }
 
-
+        // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
         private string _TargetRollingMarkerTips;
         public string TargetRollingMarkerTips {
             get { return _TargetRollingMarkerTips; }
@@ -68,12 +68,6 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         public string TargetRollingCNYTips {
             get { return _TargetRollingCNYTips; }
             set { Set(() => TargetRollingCNYTips, ref _TargetRollingCNYTips, value); }
-        }
-
-        private string _TargetRollingReturnMTips;
-        public string TargetRollingReturnMTips {
-            get { return _TargetRollingReturnMTips; }
-            set { Set(() => TargetRollingReturnMTips, ref _TargetRollingReturnMTips, value); }
         }
 
         private string _TargetRetentionRatioTips;
@@ -331,15 +325,13 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         private void SetToolTips() {
             TargetRollingMarkerTips = Lang.txtTargetRollingMarker + "\n"
-                       + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm;
+                       + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm; // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
             TargetRollingCashTips = Lang.txtTargetRollingCash + "\n"
                 + (TopAccountData.TargetRollingCash / 100000000).ToString() + Lang.hundredm;
             TargetRollingOperateTips = Lang.txtTargetRollingOperate + "\n"
                 + (TopAccountData.TargetRollingOperate / 100000000).ToString() + Lang.hundredm;
             TargetRollingCNYTips = Lang.txtTargetRollingCNY + "\n"
                 + (TopAccountData.TargetRollingCNY / 100000000).ToString() + Lang.hundredm;
-            TargetRollingReturnMTips = Lang.txtTargetRollingReturnM + "\n"
-                + (TopAccountData.TotalRollingReturnM / 100000000).ToString() + Lang.hundredm;
             TargetRollingMultipleTips = Lang.txtTargetRollingMultiple + "\n"
                 + (TopAccountData.TargetRollingMultiple / 100000000).ToString() + Lang.hundredm;
 
