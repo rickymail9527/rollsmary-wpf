@@ -333,6 +333,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedInWarehouse = "";
                 SelectedMovementStatus = StockMovementResultData.wMovementStatus;
                 SelectedStatus = "A";
+                IsEnableCtrl = true;
             }
             LoadInWarehouse();
             LoadOutWarehouse();
@@ -352,6 +353,10 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private void NewItemDtl() {
+            if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutWarehouse)));
+                return;
+            }
             StockMovementResultData.wOutWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse);
             GetStockMovementResult[] _lst = new GetStockMovementResult[1];
             _lst[0] = StockMovementResultData;
