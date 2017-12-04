@@ -81,7 +81,7 @@ AS
                                 LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid
                                                             AND g_t.wRefTableName = 'eBooking'
                                 LEFT JOIN RollsMary.dbo.mAgent a ON g_t.wReqAgentCodeIn = a.wAgentCodeIn
-                                                                    AND a.wStatus = 'A'
+                                                                   -- AND a.wStatus = 'A'  --過期戶口要顯示
                                 LEFT JOIN RollsMary.dbo.mAgent a_ss ON ss.wDebitAgentCodeIn = a_ss.wAgentCodeIn
                                                                        AND a_ss.wStatus = 'A'
                                 LEFT JOIN RollsMary.dbo.mAgent a_booking_recipient ON a_booking_recipient.wAgentCodeIn = b.wApprovalAgentCodeIn

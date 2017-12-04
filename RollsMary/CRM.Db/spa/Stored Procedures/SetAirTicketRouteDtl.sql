@@ -182,7 +182,7 @@ AS
                     INNER JOIN [dbo].[ePassengerDetails] p on p.RowID = DTL.wTypeRid 
                     INNER JOIN [dbo].[eBookingAirTicket] t on t.wBookingRid = p.wBookingRid
                     LEFT JOIN #DataSet_SetAirTicketRoutesFirst tmp ON tmp.RowID = DTL.RowID
-                    WHERE t.wBookingStatus='P' AND t.wBookingRid = @pBookingRid AND tmp.RowID IS NULL;
+                    WHERE t.wBookingRid = @pBookingRid AND tmp.RowID IS NULL;
 
 
                     IF @pBookingType != 'PASSENGER'

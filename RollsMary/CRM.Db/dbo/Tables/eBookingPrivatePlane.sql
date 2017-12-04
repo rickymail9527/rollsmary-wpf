@@ -13,7 +13,7 @@
     [wNoOfServiceStaff]   INT             NOT NULL,
     [wExpAmt]             NUMERIC (18, 4) NOT NULL,
     [wTotalAmt]           NUMERIC (18, 4) NOT NULL,
-    [wPaymentMethod]      VARCHAR (4)     NOT NULL,
+    [wPaymentMethod]      VARCHAR (30)    NOT NULL,
     [wReceiptNo]          NVARCHAR (50)   CONSTRAINT [DF_eBookingPrivatePlane_wReceiptNo] DEFAULT ('') NOT NULL,
     [wCurrCode]           VARCHAR (10)    NOT NULL,
     [wExtraFee]           NUMERIC (18, 4) NOT NULL,
@@ -35,6 +35,8 @@
     [wUnqualifiedRid]     BIGINT          CONSTRAINT [DF_eBookingPrivatePlane_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingPrivatePlane] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

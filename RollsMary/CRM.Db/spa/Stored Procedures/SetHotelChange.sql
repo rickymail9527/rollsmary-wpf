@@ -38,7 +38,7 @@ AS
         SET @sCageCodeIn = ( SELECT TOP 1
                                     c.wCageCodeIn
                              FROM   dbo.eBooking b
-                                    INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
+                                    INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
                                     INNER JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo
                                                                         AND c.wCageCode = '001'
                                                                         AND c.wStatus = 'A'
@@ -338,13 +338,13 @@ AS
                                                         wRoomDeptDt = NULL ,
                                                         wNight = tmp.wDayOfStay ,
                                                         wUnit = 1 ,
-                                                        wPrice = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
+                                                        wPrice = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                                                                                          ELSE ISNULL(tmp.wAmountChange, 0)
                                                                                                                     END
                                                                       ELSE 0
                                                                  END ,
                                                         wRoomExpAmt = 0 ,
-                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
+                                                        wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC' ) THEN CASE WHEN tmp.wAction = 'C' THEN tmp.wTotalAmount
                                                                                                                           ELSE ISNULL(tmp.wAmountChange, 0)
                                                                                                                      END
                                                                        ELSE 0
@@ -489,7 +489,7 @@ AS
                                                                   AND ( g.RowID IS NOT NULL ) THEN g.wIsReceived
                                                              WHEN tmp.wAction != 'EX'
                                                                   AND ( rg.RowID IS NOT NULL ) THEN rg.wIsReceived
-                                                             ELSE 'N'
+                                                             ELSE 'Y' -- 經由booking 產生的送禮記錄要預設為 "已接收"
                                                         END AS wIsReceived
                                                FROM     #sDataSet_SetHotelChange tmp
                                                         INNER JOIN dbo.eHotelChange hc ON tmp.wBookingRid = hc.wBookingRid
@@ -566,8 +566,8 @@ AS
                             wCurrCode = tmp.wCurrCode ,
                             wPaymentMethod = tmp.wPaymentMethod ,
                             wRemark = tmp.wRemark ,
-                            wCrtDt = tmp.wCrtDt ,
-                            wCrtBy = tmp.wCrtBy ,
+                            --wCrtDt = tmp.wCrtDt ,
+                            --wCrtBy = tmp.wCrtBy ,
                             wUpdDt = @vNow ,
                             wUpdBy = tmp.wUpdBy ,
                             wOrderNo = tmp.wOrderNo ,

@@ -12,6 +12,7 @@ AS
                 ssd_t.wItemRid ,
                 ssd_t.wTotalCostHKD ,
                 ssd_t.wTotalPriceHKD ,
+				ssd_t.wUnitPriceHKD ,
                 ssd_t.wQty ,
                 ssd_t.wStatus ,
                 ssd_t.wCrtDt ,
