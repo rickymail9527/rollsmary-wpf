@@ -24331,4 +24331,16 @@
   <data name="typePLACEV2TRIP_Core" xml:space="preserve">
     <value>新增客戶旅程</value>
   </data>
+  <data name="txtAccountMainStructure_Summary" xml:space="preserve">
+    <value>戶口主結構(總結)</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_Active" xml:space="preserve">
+    <value>戶口主結構(總結) - 有效</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_BlackList" xml:space="preserve">
+    <value>戶口主結構(總結) - 壞賬</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_Inactive" xml:space="preserve">
+    <value>戶口主結構(總結) - 不活躍</value>
+  </data>
 </root>

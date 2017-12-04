@@ -1649,7 +1649,12 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 戶口結構-> 戶口主結構
         /// </summary>
-        AccountMainStructure
+        AccountMainStructure,
+
+        /// <summary>
+        /// 戶口結構-> 戶口主結構(總結)
+        /// </summary>
+        AccountMainStructure_Summary
     }
 
     /// <summary>

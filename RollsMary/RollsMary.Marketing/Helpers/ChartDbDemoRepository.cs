@@ -1407,6 +1407,39 @@ namespace RollsMary.Marketing.Data {
                 wGroupOtherAmtHKD = 0,
                 wOrder = 0
             });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure_Summary",
+                wGroupName = "有效",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure_Summary",
+                wGroupName = "壞賬",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructure_Summary",
+                wGroupName = "不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
             #endregion
 
             //需求及投訴個案 

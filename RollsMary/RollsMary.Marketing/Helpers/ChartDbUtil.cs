@@ -19,6 +19,8 @@ namespace RollsMary.Marketing.Helpers {
             }
 
             List<GetMD_AgentDataAnalysisResult> _dataList = pDataList.Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+            if (pGroupType == MDChartGroupType.AccountMainStructure_Summary)
+                _dataList = pDataList.Where(p => p.wGroupType == MDChartGroupType.AccountMainStructure.ToString()).OrderBy(p => p.wSeqNo).ToList();
             if (_dataList == null || _dataList.Count() == 0 || (_dataList.Where(r => r.wGroupAgentCnt != 0).Count() <= 0 && _dataList.Where(r => r.wGroupAmtHKD != 0).Count() <= 0)) {
                 _isHadData = false;
             }
@@ -112,7 +114,38 @@ namespace RollsMary.Marketing.Helpers {
                         wGroupTypeCode = (t.wGroupCode ?? "").ToUpper()
                     }));
                     break;
+                case MDChartGroupType.AccountMainStructure_Summary:
+                    decimal _activeValue = 0;
+                    decimal _blackListValue = 0;
+                    decimal _inActiveValue = 0;
 
+                    _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+                    _activeValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Active" || s.wGroupCode == "Account_Main_Structure_Credit" || s.wGroupCode == "Account_Main_Structure_Boss_Special").Sum(s => s.wGroupAgentCnt ?? 0);
+                    _blackListValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_BlackList").Sum(s => s.wGroupAgentCnt ?? 0);
+                    _inActiveValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Inactive" || s.wGroupCode == "Account_Main_Structure_Inactive_NoReturn" || s.wGroupCode == "Account_Main_Structure_Inactive_StopM").Sum(s => s.wGroupAgentCnt ?? 0);
+
+
+                    _pieList.Add(new ChartPieModel() {
+                        wPercent = (_totalValue == 0) ? 1 : _activeValue,
+                        wPointName = Lang.typeStatus_A,
+                        wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _activeValue / _totalValue, _activeValue, Lang.wGroupAgentCnt),
+                        wGroupTypeCode = "Account_Main_Structure_Summary_Active"
+                    });
+
+                    _pieList.Add(new ChartPieModel() {
+                        wPercent = (_totalValue == 0) ? 1 : _blackListValue,
+                        wPointName = Lang.txtBadDebt,
+                        wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _blackListValue / _totalValue, _blackListValue, Lang.wGroupAgentCnt),
+                        wGroupTypeCode = "Account_Main_Structure_Summary_BlackList"
+                    });
+
+                    _pieList.Add(new ChartPieModel() {
+                        wPercent = (_totalValue == 0) ? 1 : _inActiveValue,
+                        wPointName = Lang.typeStatus_I,
+                        wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _inActiveValue / _totalValue, _inActiveValue, Lang.wGroupAgentCnt),
+                        wGroupTypeCode = "Account_Main_Structure_Summary_Inactive"
+                    });
+                    break;
                 default:
                     switch (pPercentBy) {
                         case MDChartGroupPercentBy.GroupAgentCnt:

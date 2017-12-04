@@ -138,6 +138,10 @@ namespace RollsMary.Marketing.ViewModel {
             if (_UcChartPieAccountMainStructureVM != null) {
                 _UcChartPieAccountMainStructureVM.Cleanup();
             }
+
+            if (_UcChartPieAccountMainStructure_SummaryVM != null) {
+                _UcChartPieAccountMainStructure_SummaryVM.Cleanup();
+            }
             #endregion
 
             base.Cleanup();
@@ -987,6 +991,20 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UcChartPieAccountMainStructureVM;
             }
         }
+
+        private UcChartPieViewModel _UcChartPieAccountMainStructure_SummaryVM;
+        public UcChartPieViewModel UcChartPieAccountMainStructure_SummaryVM {
+            get {
+                if (_UcChartPieAccountMainStructure_SummaryVM == null) {
+                    _UcChartPieAccountMainStructure_SummaryVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAccountMainStructure_Summary,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsSummaryColor,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAccountMainStructure_SummaryVM;
+            }
+        }
         #endregion
 
         private List<GetTeamListByUsrIdResult> __teamListByUsrIdResultList;
@@ -1378,6 +1396,12 @@ namespace RollsMary.Marketing.ViewModel {
                 //6.1 戶口結構-> 戶口主結構
                 List<ChartPieModel> _AccountMainStructureDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AccountMainStructure, MDChartGroupPercentBy.GroupAgentCnt, true);
                 UcChartPieAccountMainStructureVM.PieDataList = _AccountMainStructureDataList;
+
+                //6.2 戶口結構-> 戶口主結構(總結)
+                List<ChartPieModel> _AccountMainStructure_SummaryDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AccountMainStructure_Summary, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAccountMainStructure_SummaryVM.PieDataList = _AccountMainStructure_SummaryDataList;
+
+
             }
 
 

@@ -143,6 +143,7 @@
                                 b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}"
                                 Orientation="Horizontal">
                                 <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructure_SummaryVM}" />
                             </StackPanel>
                         </AdornerDecorator>
                         <!--  業績Title  -->

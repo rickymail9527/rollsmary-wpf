@@ -180,7 +180,7 @@ namespace RollsMary.Share.Global.OptionLst {
             #endregion
 
             #region 戶口結構
-            //戶口主結構 -
+            //戶口主結構
             _lst.Add(new Option() { Key = "Account_Main_Structure_Active", Title = Lang.txtMDFilter_Account_Main_Structure_Active }); //戶口主結構 - 有效
             _lst.Add(new Option() { Key = "Account_Main_Structure_Credit", Title = Lang.txtMDFilter_Account_Main_Structure_Credit }); //戶口主結構 - 有批額
             _lst.Add(new Option() { Key = "Account_Main_Structure_Boss_Special", Title = Lang.txtMDFilter_Account_Main_Structure_Boss_Special }); //戶口主結構 - 特批
@@ -189,6 +189,10 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "Account_Main_Structure_Inactive_NoReturn", Title = Lang.txtMDFilter_Account_Main_Structure_Inactive_NoReturn }); //戶口主結構 - 不活躍-欠M
             _lst.Add(new Option() { Key = "Account_Main_Structure_Inactive_StopM", Title = Lang.txtMDFilter_Account_Main_Structure_Inactive_StopM }); //戶口主結構 - 不活躍-停M
 
+            //戶口主結構(總結)
+            _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_Active", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_Active }); //戶口主結構(總結) - 有效
+            _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_BlackList", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_BlackList }); //戶口主結構(總結) - 壞賬
+            _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_Inactive", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_Inactive }); //戶口主結構(總結) - 不活躍
             #endregion
         }
 
