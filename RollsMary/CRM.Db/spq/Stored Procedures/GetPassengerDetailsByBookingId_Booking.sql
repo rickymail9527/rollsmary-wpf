@@ -87,16 +87,10 @@ AS
                                         ecippi.wOtherReason ,
                                         ecippi.wPassengerBookingStatus ,
                                         ecippi.wChangeOrderCount ,
-                                        --ecippi.wIsWaiting ,
-										( CASE WHEN PSDRT.wType = 'PASSENGER' THEN PSDRT.wIsWaiting
-                                               ELSE ARTRT.wIsWaiting
-                                          END ) AS wIsWaiting ,
+                                        ecippi.wIsWaiting ,
                                         ecippi.wRouteRid ,
                                         ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                        --ecippi.wExpiryDt ,
-										 ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN PSDRT.wExpiryDt
-                                               ELSE ARTRT.wExpiryDt
-                                          END ) AS wExpiryDt , 
+                                        ecippi.wExpiryDt ,
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(( PDPPRT.wCode + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN PDPPRT.wEName
                                                                                                                          ELSE PDPPRT.wCName
                                                                                                                     END + ', ' + PLCTDR.wTitle ), ' ')

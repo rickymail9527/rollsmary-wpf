@@ -65,11 +65,12 @@ AS
                                 CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
                                      ELSE crusr.wCName
                                 END AS wCreatedByCName ,
-						  mh.wName AS wHotelRidByName
+						        mh.wName AS wHotelRidByName,
+						        mrs.wDressRequire
                        FROM     dbo.mRestaurant mrs
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mrs.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mrs.wCrtBy
-						  LEFT JOIN mHotel mh ON mh.RowID = mrs.wHotelRid
+						        LEFT JOIN mHotel mh ON mh.RowID = mrs.wHotelRid
                                 LEFT JOIN @vData_HotelRid v ON v.SelectionItem = mrs.wHotelRid
                        WHERE    ( @pRegion = ''
                                   OR @pRegion = mrs.wRegion

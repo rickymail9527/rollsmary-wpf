@@ -524,7 +524,7 @@ namespace CRM.Booking.ViewModel {
                 case "ci":
                     if (TypeOfBooking == BookingType.ROOM) {
                         PassengerGridStatusHandler.EditVisibility = false;
-                        AdditionalExpGridStatusHandler.EditVisibility = false;
+                        AdditionalExpGridStatusHandler.EditVisibility = true;  // 无特别不给修改消费记录的需求
                     }
                     break;
                 case "dl":

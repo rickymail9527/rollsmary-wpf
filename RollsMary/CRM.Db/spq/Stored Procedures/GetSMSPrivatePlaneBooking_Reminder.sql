@@ -45,7 +45,8 @@ AS
                     pprd.wTakeOffDt wReturnDepartTime ,
                     pprd.wArrivalDt wReturnArrivalTime ,
                     pprd.wLine ,
-                    bpp.wPlaneModel ,					
+                    bpp.wPlaneModel ,
+                    bpp.wBookingType AS wFlightType , 				
                  --   bpp.wSupplier ,
                  --   bpp.wHotelRid ,
                  --   bpp.wTravelAgencyRid ,
@@ -68,6 +69,9 @@ AS
                     --bpp.wBookingNo ,
                     --bpp.wCancelDate ,
                     --bpp.wCancelReason ,
+                    CAST(( CASE WHEN sc.wCode IN ( 'CR', 'FY-MFM' ) THEN 'SUNTRAVEL'
+                                ELSE 'SUNGROUP'
+                           END ) AS VARCHAR(30)) AS wHeaderType ,				--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)      
                     CASE WHEN @pLangCd = 'en-gb' THEN a_go_dep.wEName
                          ELSE a_go_dep.wCName
                     END AS wGoDepartureCityName ,
@@ -129,13 +133,13 @@ AS
                     CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                          ELSE u.wCName
                     END AS wUpdByName ,
-                    ISNULL(STUFF(( SELECT   ',' + ctePD.wName
-                                 FROM    ctePassengerData ctePD
-								 FOR
+                    ISNULL(STUFF(( SELECT   N'、' + ctePD.wName
+                                   FROM     ctePassengerData ctePD
+                                 FOR
                                    XML PATH('')
                                  ), 1, 1, ''), '') AS wPassengerName ,
                     ISNULL(STUFF(( SELECT   ',' + ctePD.wClientTicketNo
-									FROM    ctePassengerData ctePD
+                                   FROM     ctePassengerData ctePD
                                  FOR
                                    XML PATH('')
                                  ), 1, 1, ''), '') AS wPassengerTicketNo ,

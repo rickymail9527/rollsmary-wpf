@@ -17,6 +17,8 @@ AS
         WITH    cteData
                   AS ( SELECT   smd.RowID ,
                                 smd.wStockMovementRid ,
+                                smd.wSalesType ,
+								smd.wAgentCodeIn , 
                                 sm.wOutWarehouseRid ,
                                 CASE WHEN @pLang = 'en-gb' THEN w_o.wEName
                                      ELSE w_o.wCName

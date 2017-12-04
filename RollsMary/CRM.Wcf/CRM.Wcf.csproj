@@ -251,6 +251,7 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
     <Compile Include="ResponseModels\Global\BaseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemByKeyRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemCategoryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemCategoryRp.cs" />

@@ -563,12 +563,14 @@ AS
 
 				IF @vXMLUpdExp != ''
 				BEGIN
-					EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
-						@pActionType = 'U', -- char(1)
-						@pMainCompNo = @pMainCompNo, -- int
-						@pNonceToken = @pNonceToken, -- varchar(64)
-						@pErrCode = @vErrCode OUTPUT, -- int
-						@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+					DECLARE @vDummy TABLE ( RowID BIGINT );
+					INSERT  INTO @vDummy( RowID )
+						EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
+							@pActionType = 'U', -- char(1)
+							@pMainCompNo = @pMainCompNo, -- int
+							@pNonceToken = @pNonceToken, -- varchar(64)
+							@pErrCode = @vErrCode OUTPUT, -- int
+							@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
 					IF @vErrCode != 0
 						BEGIN
 							SET @pErrMsg = @vErrMsg;
