@@ -11615,7 +11615,7 @@
       <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
