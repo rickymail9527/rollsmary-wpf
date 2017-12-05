@@ -534,6 +534,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             set { Set(() => MDContactNotesData, ref __MDContactNotesData, value); }
         }
 
+
         private ObservableCollection<GetAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>();
         public ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList {
             get { return __agentTypeRatioList; }
@@ -586,6 +587,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 Set(() => wRatioStr, ref __wRatioStr, value);
             }
         }
+        private GetAgentTripListByRollInTimeRt _curGetAgentTripListByRollInTimeRt;
+        public GetAgentTripListByRollInTimeRt curGetAgentTripListByRollInTimeRt {
+            get { return _curGetAgentTripListByRollInTimeRt; }
+            set { Set(() => curGetAgentTripListByRollInTimeRt, ref _curGetAgentTripListByRollInTimeRt, value); }
+
+        }
 
 
         public override void Preload() {
@@ -617,15 +624,15 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 LoadMDAgentType(curGetCustWinLossTranByCompV2.RowID);
                 //MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
-
-                LoadTravelList(new GetAgentTripListByRollInTimeRt {
+                curGetAgentTripListByRollInTimeRt = new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
                     pCompNo = curGetCustWinLossTranByCompV2.wCompNo,
                     pRollInTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
                     pRollTranRowID = curGetCustWinLossTranByCompV2.RowID
 
 
-                });
+                };
+                LoadTravelList(curGetAgentTripListByRollInTimeRt);
 
                 LoadTravel(new GetAgentTripDtlByTranRt {
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
@@ -810,7 +817,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 },
                 false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtAddNewCustomerTravel);
             if (rtnResult)
-                base.Run_CloseCommand(PopupResultType.Success);
+                LoadTravelList(curGetAgentTripListByRollInTimeRt);
+            //   base.Run_CloseCommand(PopupResultType.Success);
+
 
         }
 
