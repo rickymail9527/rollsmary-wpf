@@ -374,6 +374,10 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ViewModel\PupUp\" />
+    <Folder Include="View\PopUp\" />
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\MarketingService\" />
   </ItemGroup>
   <ItemGroup>
@@ -390,10 +394,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ViewModel\PupUp\" />
-    <Folder Include="View\PopUp\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
