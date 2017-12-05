@@ -128,7 +128,7 @@ namespace RollsMary.Share.Helper.Converters {
 
         public object ConvertBack(object value, Type targetType, object param, CultureInfo culture) {
             if (value is bool && param != null)
-                return ((bool)value) ? "1" : "0";
+                return ((bool)value) ? param : "0";
             return value;
         }
 
