@@ -8417,6 +8417,21 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public DateTime? LIMO_GetLimoOrderMaxUpdDt(ref string pMsg) {
+            DateTime? _rtn = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.LIMO_GetLimoOrderMaxUpdDt(ref _rtn);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("LIMO_GetLimoOrderMaxUpdDt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public int OP_SetExt_EOPTranDtlSection(OP_SetExt_EOPTranDtlSectionRt pRt, ref string pMsg) {
             var _rtn = 0;
             int? _errCode = 0;

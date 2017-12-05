@@ -530,5 +530,33 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
             }
             return _rtn;
         }
+
+        [HttpPost]
+        public LIMO_GetLimoOrderMaxUpdDt GetLimoOrderMaxUpdDt() {
+            LIMO_GetLimoOrderMaxUpdDt _rtn = new LIMO_GetLimoOrderMaxUpdDt();
+
+            try {
+                if (ModelState.IsValid) {
+                    DateTime? _info = _webApiInfo.LIMO_GetLimoOrderMaxUpdDt(ref __errMsg);
+                    if (__errMsg == "OK") {
+                        _rtn.maxUpdDt = _info;
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg = "";
+                    } else {
+                        _rtn.maxUpdDt = null;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = __errMsg;
+                    }
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
     }
 }
