@@ -5250,6 +5250,9 @@ namespace RollsMary.Agent.AgentService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wStatusRecoverCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wStoreAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7113,6 +7116,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wStatusRecoverCount {
+            get {
+                return this.wStatusRecoverCountField;
+            }
+            set {
+                if ((this.wStatusRecoverCountField.Equals(value) != true)) {
+                    this.wStatusRecoverCountField = value;
+                    this.RaisePropertyChanged("wStatusRecoverCount");
                 }
             }
         }
