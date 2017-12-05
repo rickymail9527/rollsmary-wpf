@@ -24304,4 +24304,10 @@
   <data name="typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core" xml:space="preserve">
     <value>櫃台日志</value>
   </data>
+  <data name="typeMARKERROVEREFNOLST_Core" xml:space="preserve">
+    <value>巨額交易報告書編號管理</value>
+  </data>
+  <data name="txtRoveRefNo" xml:space="preserve">
+    <value>巨額編號</value>
+  </data>
 </root>
