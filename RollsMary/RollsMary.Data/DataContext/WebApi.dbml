@@ -9997,13 +9997,6 @@
       <Column Name="wLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SC_GetRequest" Method="SC_GetRequest">
-    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SC_GetRequestResult">
-      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.SC_SetVerifyAllPass" Method="SC_SetVerifyAllPass">
     <Parameter Name="pLicense_Key" Type="System.String" DbType="VarChar(100)" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
@@ -11609,6 +11602,21 @@
       <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wLocationName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SC_GetRequest" Method="SC_GetRequest">
+    <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SC_GetRequestResult">
+      <Column Name="wQueryStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wOtherRequest" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetIsAgentFollow" Method="SUNCRM_GetIsAgentFollow">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetIsAgentFollowResult">
+      <Column Name="wMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

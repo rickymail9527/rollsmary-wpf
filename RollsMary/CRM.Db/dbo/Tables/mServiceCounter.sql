@@ -18,8 +18,11 @@
     [wCollectionPointCd] VARCHAR (30)    CONSTRAINT [DF_mServiceCounter_wCollectionPointRid] DEFAULT ('') NOT NULL,
     [wStoreAgentCodeIn]  VARCHAR (14)    CONSTRAINT [DF_mServiceCounter_wStoreAgentCodeIn] DEFAULT ('') NOT NULL,
     [wHandlingFee]       NUMERIC (18, 4) CONSTRAINT [DF_mServiceCounter_wHandlingFee] DEFAULT ((0)) NOT NULL,
+    [wAddress]           NVARCHAR (500)  NULL,
     CONSTRAINT [PK_mServiceCounter] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

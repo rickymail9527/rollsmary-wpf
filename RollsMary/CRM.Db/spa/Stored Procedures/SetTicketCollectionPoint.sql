@@ -47,7 +47,8 @@ AS
 				wStatus VARCHAR(20) ,
 				wSeqNo BIGINT ,
 				wUpdBy BIGINT ,
-				wUpdDt DATETIME2(7)
+				wUpdDt DATETIME2(7),
+				wAddress NVARCHAR(500)
 			);
 
 		 --better don't put everything within try, for example
@@ -102,7 +103,8 @@ AS
 								[wCrtBy],
 								[wCrtDt],
 								[wUpdBy],
-								[wUpdDt]
+								[wUpdDt],
+								[wAddress]
 								
 							)
                             SELECT
@@ -119,7 +121,8 @@ AS
 									s.wUpdBy ,
 									dbo.fnUTC8Now(),
 									s.wUpdBy ,
-									dbo.fnUTC8Now()
+									dbo.fnUTC8Now(),
+									s.wAddress
                             FROM    #sDataSet_SetTicketCollectionPoint s;
 
 
@@ -139,7 +142,8 @@ AS
 								mtc.wStatus= tmp.wStatus ,
 								mtc.wSeqNo= tmp.wSeqNo ,
                                 mtc.wUpdBy = tmp.wUpdBy ,
-                                mtc.wUpdDt = dbo.fnUTC8Now()
+                                mtc.wUpdDt = dbo.fnUTC8Now(),
+								mtc.wAddress=tmp.wAddress
                         FROM    dbo.mTicketCollectionPoint AS mtc
                                 INNER JOIN #sDataSet_SetTicketCollectionPoint tmp ON mtc.RowID = tmp.RowID
                         WHERE   mtc.RowID = tmp.RowID;

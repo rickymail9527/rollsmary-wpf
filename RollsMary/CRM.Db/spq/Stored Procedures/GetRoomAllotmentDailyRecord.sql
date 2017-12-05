@@ -1,22 +1,22 @@
 ﻿CREATE PROCEDURE [spq].[GetRoomAllotmentDailyRecord]
     (
-      @pwHotelRid BIGINT = NULL ,
-      @pwFromDate DATE = NULL ,
-      @pwToDate DATE = NULL ,
-      @pwRoomRid BIGINT = NULL ,
-      @pwAllotmentGroupRid BIGINT = NULL ,
-      @pwServiceCounterRid BIGINT = NULL ,
-      @pwStatus CHAR(1) = '' ,
+      @pHotelRid BIGINT = NULL ,
+      @pFromDate DATE = NULL ,
+      @pToDate DATE = NULL ,
+      @pRoomRid BIGINT = NULL ,
+      @pAllotmentGroupRid BIGINT = NULL ,
+      @pServiceCounterRid BIGINT = NULL ,
+      @pStatus CHAR(1) = '' ,
       @pPageSize INT = 999 ,
       @pPageNum INT = 1 ,
-      @pwLangCd VARCHAR(10) = 'en-gb'
+      @pLangCd VARCHAR(10) = 'en-gb'
     )
 AS
     BEGIN
 -- SET NOCOUNT ON added to prevent extra result sets from
 -- interfering with SELECT statements.
         SET NOCOUNT ON;
-        IF @pwServiceCounterRid IS NULL
+        IF @pServiceCounterRid IS NULL
             BEGIN
                 WITH    tResult
                           AS ( SELECT   AHD.RowId ,
@@ -43,49 +43,49 @@ AS
                                         LUPCUR.wTitle AS wCurrencyName ,
                                         ( AHD.wAllotmentQty + AHD.wExtraQty )
                                         - AHD.wBookedQty AS wRoomsLeft ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
+                                        CASE WHEN @pLangCd = 'en-gb'
                                              THEN USR.wName
                                              ELSE USR.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
+                                        CASE WHEN @pLangCd = 'en-gb'
                                              THEN CRUSR.wName
                                              ELSE CRUSR.wCName
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
                                           FROM      dbo.eAllotmentHotelDaily (NOLOCK)
-                                          WHERE     ( @pwStatus = ''
-                                                      OR @pwStatus IS NULL
-                                                      OR wStatus = @pwStatus
+                                          WHERE     ( @pStatus = ''
+                                                      OR @pStatus IS NULL
+                                                      OR wStatus = @pStatus
                                                     )
-                                                    AND ( @pwFromDate IS NULL
-                                                          OR wDate >= @pwFromDate
+                                                    AND ( @pFromDate IS NULL
+                                                          OR wDate >= @pFromDate
                                                         )
-                                                    AND ( @pwToDate IS NULL
-                                                          OR wDate <= @pwToDate
+                                                    AND ( @pToDate IS NULL
+                                                          OR wDate <= @pToDate
                                                         )
-                                                    AND ( @pwRoomRid IS NULL
-                                                          OR wRoomRid = @pwRoomRid
+                                                    AND ( @pRoomRid IS NULL
+                                                          OR wRoomRid = @pRoomRid
                                                         )
-                                                    AND ( @pwAllotmentGroupRid IS NULL
-                                                          OR wAllotmentGroupRid = @pwAllotmentGroupRid
+                                                    AND ( @pAllotmentGroupRid IS NULL
+                                                          OR wAllotmentGroupRid = @pAllotmentGroupRid
                                                         )
                                         ) AHD
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.mHotelRoom (NOLOCK)
-                                                     WHERE  ( @pwRoomRid IS NULL
-                                                              OR RowID = @pwRoomRid
+                                                     WHERE  ( @pRoomRid IS NULL
+                                                              OR RowID = @pRoomRid
                                                             )
                                                    ) MHTR ON MHTR.RowID = AHD.wRoomRid
                                         INNER JOIN ( SELECT *
                                                      FROM   mHotel (NOLOCK)
-                                                     WHERE  ( @pwHotelRid IS NULL
-                                                              OR RowID = @pwHotelRid
+                                                     WHERE  ( @pHotelRid IS NULL
+                                                              OR RowID = @pHotelRid
                                                             )
                                                    ) MHT ON MHT.RowID = MHTR.wHotelRid
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.mAllotmentGroup (NOLOCK)
-                                                     WHERE  ( @pwAllotmentGroupRid IS NULL
-                                                              OR RowID = @pwAllotmentGroupRid
+                                                     WHERE  ( @pAllotmentGroupRid IS NULL
+                                                              OR RowID = @pAllotmentGroupRid
                                                             )
                                                    ) ALT ON ALT.RowID = AHD.wAllotmentGroupRid
                                         LEFT JOIN RollsMary.dbo.mUsr (NOLOCK) USR ON USR.RowID = AHD.wUpdBy
@@ -93,7 +93,7 @@ AS
                                         LEFT JOIN ( SELECT  *
                                                     FROM    dbo.mLookUp (NOLOCK)
                                                     WHERE   wType = 'CURRENCY'
-                                                            AND wLangCd = @pwLangCd
+                                                            AND wLangCd = @pLangCd
                                                   ) LUPCUR ON LUPCUR.wCode = AHD.wCurrCode
                              ),
                         tCount
@@ -123,6 +123,7 @@ AS
                                         wRoomCost ,
                                         wIsCustomized ,
                                         AHD.wStatus ,
+                                        wAllotmentStatus = '', -- 比前面一个Select少一个字段
                                         AHD.wCrtDt ,
                                         AHD.wCrtBy ,
                                         AHD.wUpdDt ,
@@ -133,61 +134,61 @@ AS
                                         LUPCUR.wTitle AS wCurrencyName ,
                                         ( AHD.wAllotmentQty + AHD.wExtraQty )
                                         - AHD.wBookedQty AS wRoomsLeft ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
+                                        CASE WHEN @pLangCd = 'en-gb'
                                              THEN USR.wName
                                              ELSE USR.wCName
                                         END AS wUpdByCName ,
-                                        CASE WHEN @pwLangCd = 'en-gb'
+                                        CASE WHEN @pLangCd = 'en-gb'
                                              THEN CRUSR.wName
                                              ELSE CRUSR.wCName
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
                                           FROM      dbo.eAllotmentHotelDaily (NOLOCK)
-                                          WHERE     ( @pwStatus = ''
-                                                      OR @pwStatus IS NULL
-                                                      OR wStatus = @pwStatus
+                                          WHERE     ( @pStatus = ''
+                                                      OR @pStatus IS NULL
+                                                      OR wStatus = @pStatus
                                                     )
-                                                    AND ( @pwFromDate IS NULL
-                                                          OR wDate >= @pwFromDate
+                                                    AND ( @pFromDate IS NULL
+                                                          OR wDate >= @pFromDate
                                                         )
-                                                    AND ( @pwToDate IS NULL
-                                                          OR wDate <= @pwToDate
+                                                    AND ( @pToDate IS NULL
+                                                          OR wDate <= @pToDate
                                                         )
-                                                    AND ( @pwRoomRid IS NULL
-                                                          OR wRoomRid = @pwRoomRid
+                                                    AND ( @pRoomRid IS NULL
+                                                          OR wRoomRid = @pRoomRid
                                                         )
-                                                    AND ( @pwAllotmentGroupRid IS NULL
-                                                          OR wAllotmentGroupRid = @pwAllotmentGroupRid
+                                                    AND ( @pAllotmentGroupRid IS NULL
+                                                          OR wAllotmentGroupRid = @pAllotmentGroupRid
                                                         )
                                         ) AHD
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.mHotelRoom (NOLOCK)
-                                                     WHERE  ( @pwRoomRid IS NULL
-                                                              OR RowID = @pwRoomRid
+                                                     WHERE  ( @pRoomRid IS NULL
+                                                              OR RowID = @pRoomRid
                                                             )
                                                    ) MHTR ON MHTR.RowID = AHD.wRoomRid
                                         INNER JOIN ( SELECT *
                                                      FROM   mHotel (NOLOCK)
-                                                     WHERE  ( @pwHotelRid IS NULL
-                                                              OR RowID = @pwHotelRid
+                                                     WHERE  ( @pHotelRid IS NULL
+                                                              OR RowID = @pHotelRid
                                                             )
                                                    ) MHT ON MHT.RowID = MHTR.wHotelRid
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.mAllotmentGroup (NOLOCK)
-                                                     WHERE  ( @pwAllotmentGroupRid IS NULL
-                                                              OR RowID = @pwAllotmentGroupRid
+                                                     WHERE  ( @pAllotmentGroupRid IS NULL
+                                                              OR RowID = @pAllotmentGroupRid
                                                             )
                                                    ) ALT ON ALT.RowID = AHD.wAllotmentGroupRid
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.mAllotmentGroupDtl (NOLOCK)
-                                                     WHERE  wCounterRid = @pwServiceCounterRid
+                                                     WHERE  wCounterRid = @pServiceCounterRid
                                                    ) ALTDTL ON ALTDTL.wAllotmentGroupRid = ALT.RowID
                                         LEFT JOIN RollsMary.dbo.mUsr (NOLOCK) USR ON USR.RowID = AHD.wUpdBy
                                         LEFT JOIN RollsMary.dbo.mUsr (NOLOCK) CRUSR ON CRUSR.RowID = AHD.wCrtBy
                                         LEFT JOIN ( SELECT  *
                                                     FROM    dbo.mLookUp (NOLOCK)
                                                     WHERE   wType = 'CURRENCY'
-                                                            AND wLangCd = @pwLangCd
+                                                            AND wLangCd = @pLangCd
                                                   ) LUPCUR ON LUPCUR.wCode = AHD.wCurrCode
                              ),
                         tCount

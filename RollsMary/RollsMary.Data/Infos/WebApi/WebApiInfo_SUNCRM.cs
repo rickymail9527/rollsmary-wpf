@@ -605,5 +605,22 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
+
+        public SUNCRM_GetIsAgentFollowResult SUNCRM_GetIsAgentFollow(string pADAccount, string pAgentCodeIn, ref string pMsg) {
+            SUNCRM_GetIsAgentFollowResult _rtn = new SUNCRM_GetIsAgentFollowResult();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+                    _rtn = _dc.SUNCRM_GetIsAgentFollow(pADAccount, pAgentCodeIn).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetIsAgentFollow", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
     }
 }

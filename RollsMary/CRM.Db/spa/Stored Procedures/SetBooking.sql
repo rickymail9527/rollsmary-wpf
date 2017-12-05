@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spa].[SetBooking]
+﻿CREATE PROCEDURE [spa].[SetBooking]
     (
       @pXML XML ,
       @pActionType CHAR(1) , -- I/U/D    
@@ -8,7 +7,7 @@ CREATE PROCEDURE [spa].[SetBooking]
       @pReturnResultSet CHAR(1) = 'N' ,
       @pBookingRid BIGINT OUTPUT ,
       @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT       
+      @pErrMsg NVARCHAR(200) = '' OUTPUT
     )
 AS
     BEGIN    
@@ -21,8 +20,6 @@ AS
 			CAST('' as NVARCHAR(20)) AS wAgentCode  from dbo.eBooking e
 		RETURN*/
        
-
-
         DECLARE @sThisTableName VARCHAR(50) = 'eBooking' ,-- For RowID    
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
@@ -157,16 +154,20 @@ AS
         
         IF @pActionType = 'I'
             BEGIN
-			-- 新增時有按金
-                SELECT  @sAnyDepositChange = COUNT(*)
+			-- 新增時有按金, 當 wBookingType = 'CHANGEHOTEL' 的時候，如果已經有按金輸入，則需要執行扣減按金的操作
+                SELECT  @sAnyDepositChange = COUNT(1)
                 FROM    #sDataSet_SetBooking tmp
-                WHERE   tmp.wDepositAmt > 0
+                WHERE   tmp.wDepositAmt > 0 AND tmp.wBookingType != 'CHANGEHOTEL';
+
+				SELECT  @sAnyDepositChange = 1
+                FROM    #sDataSet_SetBooking tmp
+                WHERE   tmp.wBookingType = 'CHANGEHOTEL';
             END
         ELSE
             IF @pActionType = 'U'
                 BEGIN
 			-- 扣數戶口 / 按金金額有變動
-                    SELECT  @sAnyDepositChange = COUNT(*)
+                    SELECT  @sAnyDepositChange = COUNT(1)
                     FROM    #sDataSet_SetBooking tmp
                             INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
                     WHERE   tmp.wDepositAmt != b.wDepositAmt OR tmp.wDebitAgentCodeIn != b.wDebitAgentCodeIn
@@ -195,7 +196,7 @@ AS
         --------------------------------------------------------
         -- END wDepositAmt
         --------------------------------------------------------
-
+		
         SELECT  tmp.RowID ,
                 tmp.wRowNum ,
                 tmp.wBookingType ,
@@ -665,7 +666,7 @@ AS
                         @vwDefaultHotelCode VARCHAR(30),
                         @vRemark NVARCHAR(MAX) = N'' ,
                         @vExpDesc NVARCHAR(4000) = '' ,
-                        @vExtCategory NVARCHAR(10),
+                        @vExpCategory NVARCHAR(10),
                         @vPeriodCodeIn VARCHAR(30),
                         @vXMLInsertExp NVARCHAR(MAX) = '';
 
@@ -719,7 +720,7 @@ AS
                                      ELSE ISNULL(b.wDebitDt, dbo.fnUTC8Now())
                                 END >= @vDateUsingCRM
                                 AND ( ( @pActionType = 'I'
-                                        AND tmp.wDepositAmt != 0
+                                        AND (tmp.wDepositAmt != 0 OR tmp.wBookingType = 'CHANGEHOTEL')
                                       )
                                       OR @pActionType = 'D'
                                       OR ( @pActionType = 'U'
@@ -735,8 +736,8 @@ AS
                             SELECT  @sUsrCName = wCName
                             FROM    RollsMary.dbo.mUsr
                             WHERE   RowID = @vwUpdBy
-                            SET @vExtCategory = CASE WHEN @vwBookingType IN ( 'RESTAURANT' ) THEN N'DINE'
-                                                     WHEN @vwBookingType IN ( 'HOTEL' ) THEN N'STAY'
+                            SET @vExpCategory = CASE WHEN @vwBookingType IN ( 'RESTAURANT' ) THEN N'DINE'
+                                                     WHEN @vwBookingType IN ( 'HOTEL', 'ROOM', 'CHANGEHOTEL' ) THEN N'STAY'
                                                      WHEN @vwBookingType IN ( 'LEADING', 'PRIVATE_PLANE', 'PICK_UP', 'HELI', 'AIR_TICKET', 'CHECK_IN', 'FERRY' ) THEN N'TRAVEL'
                                                      WHEN @vwBookingType IN ( 'TRAVEL_PACKAGE' ) THEN N'ENTERTAINM'
                                                 END;
@@ -744,18 +745,27 @@ AS
                             SET @vExpDesc = '';
 
 				-- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理
-							IF @bookingType = 'ROOM'
+							IF @vwBookingType = 'ROOM'
 							BEGIN
-								SELECT @vRefRid = br.RowID 
-									FROM dbo.eBookingRoom AS br 
+								SELECT @vRefRid = br.RowID
+									FROM dbo.eBookingRoom AS br
 									WHERE br.wBookingRid = @vRowID;
-
+								--- insert 的時候 eBookingRoom 還沒有 update 數據，wHotelBookingRid 仍然為 null, 取不到..
 								SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
+							END
+							ELSE IF @vwBookingType = 'CHANGEHOTEL'
+							BEGIN
+								SELECT @vRefRid = br.RowID, @vRowID = bh.wBookingRid
+									FROM dbo.eBookingRoom AS br 
+										 INNER JOIN dbo.eBookingHotel AS bh ON br.wHotelBookingRid = bh.RowID
+									WHERE br.RowID = @sBookingHotelRid;
+
+								--SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
 							END
 				-- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理 end
 				
 				-- VOID original deposit Amt
-                            IF @pActionType IN ( 'U', 'D' )
+                            IF @pActionType IN ( 'U', 'D' ) OR (@pActionType = 'I' AND @vwBookingType = 'CHANGEHOTEL')
                                 BEGIN
                                     DECLARE @vErrCodeVoidDeposit INT ,
                                         @vErrMsgVoidDeposit NVARCHAR(200) ,
@@ -765,17 +775,19 @@ AS
                                                              XML RAW('Record') ,
                                                                  ROOT('DataSet')
                                                            ); 
-
+                                    -- 添加select返回值到臨時表，不需要此值
+                                    DECLARE @tActionDepositDone TABLE(RowId BIGINT);
+                                    INSERT INTO @tActionDepositDone(RowId)
                                     EXEC RollsMary.apiSet.CRM_ActionDepositDone @pXML = @vXMLVoidDeposit, -- nvarchar(max)
                                         @pUpdBy = @vwUpdBy, -- bigint
                                         @pVoidDt = @vwDebitDt, -- datetime2
-                                        @pMainCompNo = @pMainCompNo, -- int
+                                        @pMainCompNo = @vwCompNo, -- int
                                         @pNonceToken = @pNonceToken, -- varchar(64)
                                         @pReturnResultSet = 'N', -- char(1)
                                         @pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
                                         @pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
                                 END
-
+								
 				-- INSERT NEW Deposit Amt
                             IF @pActionType IN ( 'I', 'U' ) AND @vwDepositAmt > 0
                                 BEGIN
@@ -836,7 +848,7 @@ AS
                                                 wAmountActual_CRM = @vwDepositAmt ,
                                                 wCardNo_CRM = '' ,
                                                 wAuthorizer_CRM = '' ,
-                                                wExpCategory = @vExtCategory ,
+                                                wExpCategory = @vExpCategory ,
                                                 wGuid = '' ,
                                                 wRequestAgentCodeIn = @vwReqAgentCodeIn ,
                                                 wIsDeposit = 'Y' ,
@@ -852,6 +864,9 @@ AS
                                     
                                     IF @vXMLInsertExp != ''
                                         BEGIN
+                                            -- 添加select返回值到臨時表，不需要此值
+                                            DECLARE @tExpTran TABLE(RowId BIGINT);
+                                            INSERT INTO @tExpTran(RowId)
                                             EXEC RollsMary.spa.SetExpTran @pXML = @vXMLInsertExp, -- xml
                                                 @pActionType = 'I', -- char(1)
                                                 @pMainCompNo = @pMainCompNo, -- int
@@ -884,7 +899,7 @@ AS
                                         @pExtUpdBy = @sUsrCName, -- nvarchar(50)
                                         @pRemark = @vRemark, -- nvarchar(500)
                                         @pAuthorizerName = N'', -- nvarchar(200)
-                                        @pExpCategory = @vExtCategory, -- nvarchar(10)
+                                        @pExpCategory = @vExpCategory, -- nvarchar(10)
                                         @pIsDeposit = 'Y', @pIsDepositDone = 'N', @pAcsId_In = @vwUpdBy OUTPUT, -- bigint
                                         @pErrCode_In = @vErrCode OUTPUT, -- int
                                         @pErrMsg_In = @vErrMsg OUTPUT -- nvarchar(200)*/

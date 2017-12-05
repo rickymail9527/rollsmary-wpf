@@ -78,6 +78,7 @@ namespace CRM.Inventory.Service {
         SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt);
         SetStockSalesItemRp SetStockSalesItem(SetStockSalesItemRt pRt);
         ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt);
+        ActionInventoryStockMovementRp ActionInventoryStockMovement(ActionInventoryStockMovementRt pRt);
         #endregion
 
         #region Stock Movement Management
