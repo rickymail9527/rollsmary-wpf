@@ -15,6 +15,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -1315,13 +1316,20 @@ namespace CRM.Share.ViewModel.UserControls {
         public void LoadData(bool isUpdate) {
             IsBusy = true;
             try {
-                LoadServiceCounter();
-                LoadDepartment();
-                LoadStaffFollwed();
+                List<Task> _taskList = new List<Task>();
+                _taskList.Add(Task.Factory.StartNew(() => LoadServiceCounter()));
+                _taskList.Add(Task.Factory.StartNew(() => LoadDepartment()));
+                Task.WaitAll(_taskList.ToArray());
+
+                List<Task> _taskList2 = new List<Task>();
+                _taskList2.Add(Task.Factory.StartNew(() => LoadStaffFollwed()));
+
                 if (!isUpdate) {
-                    LoadAgentAuthLists();
-                    LoadRequestedClients();
+                    _taskList2.Add(Task.Factory.StartNew(() => LoadAgentAuthLists()));
+                    _taskList2.Add(Task.Factory.StartNew(() => LoadRequestedClients()));
                 }
+
+                Task.WaitAll(_taskList2.ToArray());
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
