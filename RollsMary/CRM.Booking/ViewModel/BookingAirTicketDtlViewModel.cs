@@ -3153,6 +3153,7 @@ namespace CRM.Booking.ViewModel {
                 _routeModel.wDepartureTerminal = _rec.wDepartureTerminal;
                 _routeModel.wFlightType = _rec.wFlightType;
                 _routeModel.IsEnableReturnBtn = pLine > 1 ? true : false;
+                _routeModel.wIsWaiting = 'N';
                 UcRouteDetailsVM.AirRouteLst.Add(_routeModel);
                 pLine++;
             }
