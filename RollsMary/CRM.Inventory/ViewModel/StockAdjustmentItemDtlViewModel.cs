@@ -745,6 +745,12 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
                 return false;
             }
+            if (StockAdjustmentItemLstData!=null && StockAdjustmentItemLstData.Count > 0) {
+                if (StockAdjustmentItemLstData.Where(q => q.wQty == 0).Any()) {
+                    ShowMessage(DialogType.Caution, Lang.msg_QuantityCanNotBeZero);
+                    return false;
+                }
+            }
             return base.Before_SaveCommand();
         }
 
