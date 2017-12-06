@@ -241,7 +241,7 @@ namespace CRM.Inventory.ViewModel {
             _param.bRowID = StockAdjustmentRid;
             CreatePopup(typeof(StockAdjustmentItemDtlView), "", _param, true, ActionType.INSERT, true, false);
 
-            if (_param.bData is ActionInventoryStockAdjustmentRt) {
+            if (_param.bData is ActionInventoryStockAdjustmentRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
                 ActionInventoryStockAdjustmentData = (ActionInventoryStockAdjustmentRt)_param.bData;
             }
             LoadDtlLstData(StockAdjustmentRid);

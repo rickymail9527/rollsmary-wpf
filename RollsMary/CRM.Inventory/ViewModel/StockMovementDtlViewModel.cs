@@ -367,7 +367,7 @@ namespace CRM.Inventory.ViewModel {
             _param.bRowID = CurrentRid;
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.INSERT, true, false);
 
-            if (_param.bData is ActionInventoryStockMovementRt) {
+            if (_param.bData is ActionInventoryStockMovementRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
                 ActionInventoryStockMovementData = (ActionInventoryStockMovementRt)_param.bData;
             }
             LoadDtlLstData(CurrentRid);
@@ -393,7 +393,7 @@ namespace CRM.Inventory.ViewModel {
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = ActionInventoryStockMovementData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKMOVEMENTDTL };
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
 
-            if (_param.bData is ActionInventoryStockMovementRt) {
+            if (_param.bData is ActionInventoryStockMovementRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
                 ActionInventoryStockMovementData = (ActionInventoryStockMovementRt)_param.bData;
             }
             LoadDtlLstData(CurrentRid);

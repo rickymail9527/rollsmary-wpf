@@ -373,9 +373,7 @@ namespace CRM.Inventory.ViewModel {
             if (ParamIn.bData != null) {
                 if (ParamIn.bData is ActionInventoryStockAdjustmentRt) {
 
-                    ActionInventoryStockAdjustmentDtlData = new ActionInventoryStockAdjustmentRt();
-
-                    ActionInventoryStockAdjustmentRt _data = new ActionInventoryStockAdjustmentRt();
+                    ActionInventoryStockAdjustmentDtlData = new ActionInventoryStockAdjustmentRt();                    
 
                     var _plst = (((ActionInventoryStockAdjustmentRt)ParamIn.bData).pLst.Select(s => Utils.CloneObject(s)).ToArray());
                     List<GetStockAdjustmentResult> _pList = new List<GetStockAdjustmentResult>();
@@ -681,9 +679,9 @@ namespace CRM.Inventory.ViewModel {
                     _rec = _rc.CastWithPropertyNames<GetStockAdjustmentItemLstResult>();
                     StockAdjustmentItemLstData.Add(_rec);
                 }
-                IsEnable_SearchItem = true;
-                IsEnable_CatergoryLst = true;
-                IsEnable_ItemLst = true;
+                IsEnable_SearchItem = false;
+                IsEnable_CatergoryLst = false;
+                IsEnable_ItemLst = false;
 
             } else {
                 if (StockAdjustmentItemLstData != null)
@@ -947,6 +945,17 @@ namespace CRM.Inventory.ViewModel {
                 StockAdjustmentDtlResultData.wItemQty = StockAdjustmentItemLstData.Where(q => q.RecordState != "D").Sum(s => s.wQty);
                 StockAdjustmentDtlResultData.wTotalCostHKD = StockAdjustmentItemLstData.Where(q => q.RecordState != "D").Sum(s => s.wUnitCostHKD * s.wQty) ?? 0;
 
+                if (StockAdjustmentItemLstData != null && StockAdjustmentItemLstData.Count > 0) {
+                    IsEnable_SearchItem = false;
+                    IsEnable_CatergoryLst = false;
+                    IsEnable_ItemLst = false;
+                } else {
+                    if (ActionInventoryStockAdjustmentDtlData.pLst.Select(s => s.wAdjustmentStatus).FirstOrDefault() == "OPEN") {
+                        IsEnable_SearchItem = true;
+                        IsEnable_CatergoryLst = true;
+                        IsEnable_ItemLst = true;
+                    }
+                }
                 //StockAdjustmentDtlResultData.wItemQty = StockAdjustmentItemLstData.Where(q=>q.RecordState!="D").Sum(s => s.wQty);
                 //StockAdjustmentDtlResultData.wTotalCostHKD = StockAdjustmentItemLstData.Where(q => q.RecordState != "D").Sum(s => s.wUnitCostHKD * s.wQty) ?? 0;
 
