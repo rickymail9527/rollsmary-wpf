@@ -1064,6 +1064,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingAmtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingLvRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_UpLvInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
