@@ -68,16 +68,7 @@
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-        </StackPanel>
-        <StackPanel
-            Margin="0,0,0,5"
-            DockPanel.Dock="Bottom"
-            Visibility="{Binding IsVisEditMode}">
-            <uc:UcPagerView
-                x:Name="pv"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
+        </StackPanel>       
         <AdornerDecorator>
             <DockPanel IsEnabled="{Binding StockAdjustmentResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
                 <DockPanel.Resources>
@@ -206,8 +197,7 @@
                                             MaxHeight="200"
                                             Margin="0,0,0,5"
                                             HorizontalAlignment="Left"
-                                            VerticalAlignment="Top"
-                                            ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                            VerticalAlignment="Top"                                            
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockAdjustmentDtlLstData}"

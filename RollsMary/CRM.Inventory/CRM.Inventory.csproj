@@ -82,6 +82,7 @@
     <Compile Include="Model\Extend\GetItemSerialLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetStockInventorySummaryLstResult.cs" />
     <Compile Include="Model\Extend\GetStockMovementDtlLstByItemResult.cs" />
+    <Compile Include="Model\Extend\GetStockAdjustmentItemLstResult.cs" />
     <Compile Include="Model\Extend\GetStockSalesDtlLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetStockAdjustmentDtlLstByItemResult.cs" />
     <Compile Include="Model\Extend\GetPurchaseDtlLstByItemResult.cs" />
@@ -243,6 +244,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockAdjustmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockMovementRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

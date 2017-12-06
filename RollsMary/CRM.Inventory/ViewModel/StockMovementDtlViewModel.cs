@@ -366,6 +366,10 @@ namespace CRM.Inventory.ViewModel {
             _param.bData = ActionInventoryStockMovementData;            //StockMovementResultData;
             _param.bRowID = CurrentRid;
             CreatePopup(typeof(StockMovementItemDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+            if (_param.bData is ActionInventoryStockMovementRt) {
+                ActionInventoryStockMovementData = (ActionInventoryStockMovementRt)_param.bData;
+            }
             LoadDtlLstData(CurrentRid);
         }
 

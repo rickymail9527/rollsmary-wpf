@@ -886,7 +886,7 @@ namespace CRM.Inventory.ViewModel {
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     long _lastRowID = 0;
                     if (ActionInventoryStockMovementData.pDtlLst != null) {
-                        ActionInventoryStockMovementData.pDtlLst.Where(q => q.TempRowID > 0).OrderByDescending(o => o.TempRowID).Select(s => s.TempRowID).FirstOrDefault();
+                        _lastRowID = ActionInventoryStockMovementData.pDtlLst.Where(q => q.TempRowID > 0).OrderByDescending(o => o.TempRowID).Select(s => s.TempRowID).FirstOrDefault();
                     }
                     StockMovementDtlResultData.RowID = _lastRowID + 1;
 
