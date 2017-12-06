@@ -31376,6 +31376,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 需要填寫暱稱.
+        /// </summary>
+        public static string txtMustFillNickName {
+            get {
+                return ResourceManager.GetString("txtMustFillNickName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 中英文(姓氏/名字), 不含有數字組合.
         /// </summary>
         public static string txtNameNotAllowNumericOnly {

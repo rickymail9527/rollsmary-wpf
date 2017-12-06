@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -320,6 +319,17 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private GetAgent_ByKeyResult _agentDtlResult;
+
+        public GetAgent_ByKeyResult AgentDtlResult {
+            get {
+                return _agentDtlResult;
+            }
+            set {
+                Set(() => AgentDtlResult, ref _agentDtlResult, value);
+            }
+        }
+
         //private GetAgentTripListByRollInTimeResult _AgentTripDtlSelectedData;
         //public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
         //    get { return _AgentTripDtlSelectedData; }
@@ -366,6 +376,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 Set(() => ReferralFollowKey, ref _ReferralFollowKey, value);
             }
         }
+
+        //private string _wNickName;
+        //public string wNickName {
+        //    get { return _wNickName; }
+        //    set {
+        //        Set(() => wNickName, ref _wNickName, value);
+        //    }
+        //}
 
 
         private string _MeetUpAgentTypeKey;
@@ -548,6 +566,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 curGetRollTranInForPlaceByCageV2 = (GetRollTranInForPlaceByCageV2Result)ParamIn.bData;
 
                 wAgentDisplay = curGetRollTranInForPlaceByCageV2.wAgentCode_Display + " " + curGetRollTranInForPlaceByCageV2.wCName + " (" + curGetRollTranInForPlaceByCageV2.wNickName + ")";
+                //wNickName = curGetRollTranInForPlaceByCageV2.wNickName;
                 wMthRollCount = curGetRollTranInForPlaceByCageV2.wMthRollCount ?? 0;
                 GetRollTranInForPlaceByCageV2Data.Add(curGetRollTranInForPlaceByCageV2);
 
@@ -555,6 +574,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 LoadMDContactNotes(new GetMDContactNotesByRollTranNoRt() {
                     pRollTranNo = curGetRollTranInForPlaceByCageV2.wTranNo
                 });
+
+                LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
                 FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
@@ -664,7 +685,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (MeetUpReasonCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                           
+
                             MeetUpReasonCB.SelectItemStr = SetMeetUpReasonCBStr();
                             this.MeetUpReasonCBStr = MeetUpReasonCB.SelectItemStr;
                         }
@@ -679,7 +700,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (ServiceChoiceCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                          
+
                             ServiceChoiceCB.SelectItemStr = SetServiceChoiceStr();
                             this.ServiceChoiceStr = ServiceChoiceCB.SelectItemStr;
                         }
@@ -693,7 +714,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (SwitchedCommCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                           
+
                             SwitchedCommCB.SelectItemStr = SetSwitchedCommStr();
                             this.SwitchedCommStr = SwitchedCommCB.SelectItemStr;
                         }
@@ -733,6 +754,19 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        public async void LoadMAgent(string AgentCodeIn) {
+            GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, AgentCodeIn);
+
+            if (_rp != null) {
+                if (_rp.msg == "OK" && _rp.wResult != null) {
+                    AgentDtlResult = _rp.wResult;
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
+        }
+
         private void AddTravel() {
             bool rtnResult = false;
 
@@ -745,7 +779,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pRowTranRid = curGetCustWinLossTranByCompV2.RowID,
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
                     pStartTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
-                   // pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
+                    // pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
                     pLocationGrp = curGetCustWinLossTranByCompV2.wCompLocationGrp
 
 
@@ -904,6 +938,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         }
 
+        private async void SaveAgentData() {
+            var _rtn = await __repository.SetAgent(
+                    new List<GetAgent_ByKeyResult>() { AgentDtlResult },
+                    new List<GetUsrSMSTel_ByUserResult>(),
+                    new List<GetUsrSMSGroupSetResult>(),
+                    'U');
+        }
+
         private string SetMeetUpReasonCBStr() {
             string str = string.Empty;
             foreach (var item in MeetUpReasonCB.ItemList.OrderBy(o => o.Key)) {
@@ -984,7 +1026,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
-                SaveMDContact();
+                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y" && string.IsNullOrEmpty(AgentDtlResult.wNickName)) {
+
+                    ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
+                } else {
+                    SaveMDContact();
+                    SaveAgentData();
+                }
+
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "INSERT") {
                 AddTravel();
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "EDIT") {

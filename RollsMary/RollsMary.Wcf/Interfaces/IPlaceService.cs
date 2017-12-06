@@ -448,5 +448,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTran_MDAgentType")]
         GetCustWinLossTran_MDAgentTypeRp GetCustWinLossTran_MDAgentType(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_ByKey")]
+        GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgent")]
+        SetAgentRp SetAgent(SetAgentRt pRt);
     }
 }

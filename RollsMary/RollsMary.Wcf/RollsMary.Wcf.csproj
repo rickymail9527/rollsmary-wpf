@@ -986,6 +986,7 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
@@ -1031,6 +1032,7 @@
     <Compile Include="ResponseModels\Place\GetTable_ByRowIdRp.cs" />
     <Compile Include="ResponseModels\Place\GetTable_MaroonRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTableStaff_ShifCutRp.cs" />
+    <Compile Include="ResponseModels\Place\SetAgentRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaff_ShifCutRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaffRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTranForTableRp.cs" />

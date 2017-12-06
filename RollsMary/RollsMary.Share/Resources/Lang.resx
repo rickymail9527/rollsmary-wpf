@@ -24310,4 +24310,8 @@
   <data name="txtPresetSMSTelNo" xml:space="preserve">
     <value>預設短訊號碼</value>
   </data>
+<data name="txtMustFillNickName" xml:space="preserve">
+    <value>需要填寫暱稱</value>
+  </data>
+  
 </root>
