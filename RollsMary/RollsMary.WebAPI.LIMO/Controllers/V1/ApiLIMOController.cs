@@ -16,6 +16,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
         private string __errMsg = string.Empty;
         private string __dtFormat = "yyyy-MM-dd HH:mm:ss";
         private string __dFormat = "yyyy-MM-dd";
+        private string __dtFormat_detail = "yyyy-MM-dd HH:mm:ss.fff";
 
         [HttpPost]
         public string GetVersion() {
@@ -539,7 +540,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                 if (ModelState.IsValid) {
                     DateTime? _info = _webApiInfo.LIMO_GetLimoOrderMaxUpdDt(ref __errMsg);
                     if (__errMsg == "OK") {
-                        _rtn.maxUpdDt = _info;
+                        _rtn.maxUpdDt = _info == null ? null : ((DateTime)_info).ToString(__dtFormat_detail);
                         _rtn.wSuccess = true;
                         _rtn.wMsg = "";
                     } else {

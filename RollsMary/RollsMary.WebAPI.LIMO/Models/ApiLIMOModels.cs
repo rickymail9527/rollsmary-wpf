@@ -216,7 +216,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
     // 2.1	Get LimoOrder max updDt
     public class LIMO_GetLimoOrderMaxUpdDt : WsMsg {
 
-        public DateTime? maxUpdDt { get; set; }
+        public string maxUpdDt { get; set; }
         public LIMO_GetLimoOrderMaxUpdDt() {
             this.Reset();
         }

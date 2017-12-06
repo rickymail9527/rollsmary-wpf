@@ -11612,7 +11612,7 @@
     </ElementType>
   </Function>
   <Function Name="apiGet.LIMO_GetLimoOrderMaxUpdDt" Method="LIMO_GetLimoOrderMaxUpdDt">
-    <Parameter Name="pMaxUpdDt" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pMaxUpdDt" Type="System.DateTime" DbType="DateTime" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
 </Database>
