@@ -68,6 +68,19 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            //Check Any Edit Exist
+            if (IOUTranForRoveRefNoLst != null && IOUTranForRoveRefNoLst.Count > 0) {
+                foreach (var item in IOUTranForRoveRefNoLst.Where(e => e.wIsModify == "Y")) {
+                    if (__tempSaveRecord.Where(e => e.RowID == item.RowID).Any()) {
+                        var old = __tempSaveRecord.Where(e => e.RowID == item.RowID).FirstOrDefault();
+                        __tempSaveRecord.Remove(old);
+                        __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
+                    } else {
+                        __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
+                    }
+                }
+            }
+
             if (__tempSaveRecord != null && __tempSaveRecord.Count > 0) {
                 foreach (var item in __tempSaveRecord) {
                     string _manualNo = item.wRoveRefNo.Contains("-") ? item.wRoveRefNo.Split('-')[1] : item.wRoveRefNo;
@@ -162,7 +175,6 @@ namespace RollsMary.Marker.ViewModel {
         private async void LoadData() {
             try {
                 IsBusy = true;
-
                 //Check Any Edit Exist
                 if (IOUTranForRoveRefNoLst != null && IOUTranForRoveRefNoLst.Count > 0) {
                     foreach (var item in IOUTranForRoveRefNoLst.Where(e => e.wIsModify == "Y")) {
