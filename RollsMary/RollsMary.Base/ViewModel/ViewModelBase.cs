@@ -834,7 +834,7 @@ namespace RollsMary.Base.ViewModel {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
 
                 // Check if Auth same as Action Code, Return error
-                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid) && LoginInfo.wRoleCd != "Administrator") {
+                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid)) {
                     _u.wLst[0].wResult = 8;
                 }
             }
