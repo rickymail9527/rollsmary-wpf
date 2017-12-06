@@ -360,9 +360,6 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTranLogRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTran_MDAgentTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -385,12 +382,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMCustomerTelbLogBySessionIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesByRollTranNoRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDBossPhoto_ByAgentCodeInRp.datasource">

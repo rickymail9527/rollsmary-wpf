@@ -195,13 +195,7 @@
     <None Include="Service References\BPlayService\BPlayService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BPlayService\BPlayService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BPlayService\BPlayService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BPlayService\BPlayService81.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GenAccessTokenRp.datasource">
