@@ -391,6 +391,11 @@ namespace RollsMary.Base.ViewModel {
                 UpdateAuthRid = null;
             }
 
+            // Clear Authorized for keep it original when type is SEARCH after updating CRMBar
+            if (pFunctionCd == "AGENT_SUMMARY" && pActionType == ActionType.SEARCH.ToString()) {
+                Authorized = null;
+            }
+
             Share.Models.RoleFunctionModel _rf = Get_RoleFunction(pActionType, pFunctionCd);
 
             //Check mSysTable EXCLUDE_AUTH_LINEGRP Skip other Line grp Checking Auth
@@ -697,7 +702,8 @@ namespace RollsMary.Base.ViewModel {
                                 if (_resultModel.CheckType == Action_CheckingType.ActionCode) {
                                     //Clear first and fill in again.
                                     Authorized = null;
-                                    if (_resultModel.ActionType != "SEARCH") {
+                                    // if Function is AGENT_SUMMARY, CRMBar have to get same Authorized as well
+                                    if (_resultModel.ActionType != "SEARCH" || _resultModel.FunctionCd == "AGENT_SUMMARY") {
                                         Authorized = new AuthorizedModel() { pActionCode = _resultModel.ActionCode1st, pUserDefActionCode = _resultModel.ActionCode2nd, pCardActionCode = _resultModel.CardActionCode };
                                     }
                                 } else {

@@ -293,6 +293,7 @@ namespace RollsMary.Agent.ViewModel {
 
             //Load Bar
             if (__crmBarV2_OnOff) {
+                UpdateCRMBarAuthorized();
                 UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
                 UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
             }
@@ -346,7 +347,14 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
 
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<RollsMary.Base.Model.Messages.AuthorizedMessage>(
+            new RollsMary.Base.Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+        }
 
 
 
