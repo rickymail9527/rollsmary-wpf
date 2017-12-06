@@ -22618,25 +22618,32 @@
     <value>批額轉碼倍數 (本月)</value>
   </data>
   <data name="txtCashRollingCurrMonth" xml:space="preserve">
-    <value>現金轉碼 (本月)</value>
+    <value>現金轉碼 
+(本月)</value>
   </data>
   <data name="txtMRollingCurrMonth" xml:space="preserve">
-    <value>M轉碼 (本月)</value>
+    <value>M轉碼 
+(本月)</value>
   </data>
   <data name="txtCNYRollingCurrMonth" xml:space="preserve">
-    <value>人民幣轉碼 (本月)</value>
+    <value>人民幣轉碼 
+(本月)</value>
   </data>
   <data name="txtOPRollingCurrMonth" xml:space="preserve">
-    <value>營運轉碼 (本月)</value>
+    <value>營運轉碼 
+(本月)</value>
   </data>
   <data name="txtForeignAreaRollingCurrMonth" xml:space="preserve">
-    <value>海外廳轉碼 (本月)</value>
+    <value>海外廳轉碼 
+(本月)</value>
   </data>
   <data name="txtOverseaRollingCurrMonth" xml:space="preserve">
-    <value>海外點轉碼 (本月)</value>
+    <value>海外點轉碼 
+(本月)</value>
   </data>
   <data name="txtTelbRollingCurrMonth" xml:space="preserve">
-    <value>電投轉碼 (本月)</value>
+    <value>電投轉碼 
+(本月)</value>
   </data>
   <data name="txtWinLossCurrMonth" xml:space="preserve">
     <value>上下數 (本月)</value>
@@ -24239,6 +24246,33 @@
   </data>
   <data name="typeCHECKFLIGHTBOOKINGEXPENSERPT_CRMReport" xml:space="preserve">
     <value>直升機、機票對數表</value>
+  </data>
+  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
+    <value>[市場部系統]新代理跟進</value>
+  </data>
+  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
+    <value>Ipad輸贏數(萬)</value>
+  </data>
+  <data name="txtxFailedTofind" xml:space="preserve">
+    <value>查詢不到</value>
+  </data>
+  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
+    <value>停用或完成的狀態下不能保存</value>
+  </data>
+  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
+  </data>
+  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
+  </data>
+  <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
+    <value>黑名單客人不能開營運數</value>
+  </data>
+  <data name="global_msgInfoCustBlackList" xml:space="preserve">
+    <value>黑名單: {0} , 黑名單備註: {1}</value>
+  </data>
+  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
+    <value>新增客戶旅程</value>
   </data>
   <data name="wPersonTravelDocFirstSave" xml:space="preserve">
     <value>客戶旅行證件未保存，請在客戶記錄版面先保存客戶旅行證件</value>

@@ -131,6 +131,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public bool wIsAddCapital { get; set; }
 
+        public bool wIsPreStatusAddCap { get; set; }
+
         public string wCustAgentTypeStr {
             get {
                 return "<wtxtCustAgentType_" + wCustAgentType + ">";

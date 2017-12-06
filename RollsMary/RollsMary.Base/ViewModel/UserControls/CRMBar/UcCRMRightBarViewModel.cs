@@ -1,7 +1,9 @@
 ﻿using RollsMary.Base.Model.Messages;
 using RollsMary.Share.Global;
 using System.Linq;
+using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMRightBarViewModel : ViewModelBase {
@@ -144,6 +146,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         }
         public void LoadAgentCRMBar(string pAgentCodeIn) {
+
             string _crmBarV2_On = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             ShowCRMRightBar = _crmBarV2_On == "Y" ? Visibility.Visible : Visibility.Collapsed;
@@ -151,15 +154,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (_crmBarV2_On == "N")
                 return;
 
-            UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn);
-            UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn);
-            UcCRMBarAgentFavoriteVIPHotelViewModel.GetAgentFavoriteVIPHotel(pAgentCodeIn);
-            UcCRMBarAgentScheduleViewModel.GetAgentAgentSchedule(pAgentCodeIn);
-            UcCRMBarAgentCommentRequestViewModel.GetAgentComment(pAgentCodeIn, "R");
-            UcCRMBarAgentCommentComplainViewModel.GetAgentComment(pAgentCodeIn, "C");
-            UcCRMBarAgentMeetUpViewModel.GetAgentMeetUp(pAgentCodeIn);
-            UcCRMBarAgentPreferenceAndInterestViewModel.GetAgentPreferenceAndInterest(pAgentCodeIn);
-            UcCRMBarAgentExpensesRecordViewModel.GetAgentShoppingRecord(pAgentCodeIn);
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentFavoriteVIPHotelViewModel.GetAgentFavoriteVIPHotel(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentScheduleViewModel.GetAgentAgentSchedule(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentRequestViewModel.GetAgentComment(pAgentCodeIn, "R"); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentComplainViewModel.GetAgentComment(pAgentCodeIn, "C"); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentMeetUpViewModel.GetAgentMeetUp(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentPreferenceAndInterestViewModel.GetAgentPreferenceAndInterest(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentExpensesRecordViewModel.GetAgentShoppingRecord(pAgentCodeIn); });
+
         }
 
 

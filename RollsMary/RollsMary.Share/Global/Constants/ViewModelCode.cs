@@ -49,8 +49,7 @@
         public const string PLACE_FLOOR_PLAN = "PLACE_FLOOR_PLAN";
         public const string OPERATINGAPPROVAL = "OPERATINGAPPROVAL";
         public const string PLACE_NOTIFYAPPROVAL = "PLACE_NOTIFYAPPROVAL";
-        public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
-        public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
+        public const string PLACEV2TRIP = "PLACEV2TRIP";
         public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
         public const string UCCAPTIALROLLDTL = "UCCAPTIALROLLDTL";
         public const string PLACEV2 = "PLACEV2";
@@ -958,6 +957,7 @@
         public const string PROMOTIONSMSAGENTPREVIEW = "CRM_PROMOTIONSMSAGENTPREVIEW";
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
+        public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";

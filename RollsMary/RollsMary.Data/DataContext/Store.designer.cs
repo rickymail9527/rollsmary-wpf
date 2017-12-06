@@ -25446,7 +25446,7 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private string _wBPlayRefNo;
 		
-		private string _wIOURefNo;
+		private string _wIOUGuid;
 		
 		private string _wGuid;
 		
@@ -25722,18 +25722,18 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURefNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wIOURefNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wIOUGuid
 		{
 			get
 			{
-				return this._wIOURefNo;
+				return this._wIOUGuid;
 			}
 			set
 			{
-				if ((this._wIOURefNo != value))
+				if ((this._wIOUGuid != value))
 				{
-					this._wIOURefNo = value;
+					this._wIOUGuid = value;
 				}
 			}
 		}
@@ -25876,7 +25876,7 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private string _wBPlayRefNo;
 		
-		private string _wIOURefNo;
+		private string _wIOUGuid;
 		
 		private string _wGuid;
 		
@@ -26098,18 +26098,18 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURefNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wIOURefNo
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wIOUGuid
 		{
 			get
 			{
-				return this._wIOURefNo;
+				return this._wIOUGuid;
 			}
 			set
 			{
-				if ((this._wIOURefNo != value))
+				if ((this._wIOUGuid != value))
 				{
-					this._wIOURefNo = value;
+					this._wIOUGuid = value;
 				}
 			}
 		}

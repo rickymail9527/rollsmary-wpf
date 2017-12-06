@@ -297,7 +297,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //2.1
         [HttpPost]
-        public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran() {
+        public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran(GetCurActiveRollTranRt pRt) {
             GetCurActiveRollTranRp _rp = new GetCurActiveRollTranRp();
 
             try {
@@ -305,7 +305,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 List<SUNMD_GetCurActiveRollTranResult> _lst = new List<SUNMD_GetCurActiveRollTranResult>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _lst = _dc.SUNMD_GetCurActiveRollTran().ToList();
+                    _lst = _dc.SUNMD_GetCurActiveRollTran(pRt.pAgentCodeIn).ToList();
                 }
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));
@@ -341,7 +341,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
                     _lst.ForEach(e => _rp.wOlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
 
-                    _rp.wFlst.RemoveAll(i => i.wType == "MD_VISFATOR" || i.wType == "MD_TRANFOLLOW");
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW");
                     _rp.wOlst.RemoveAll(i => i.wType == "MD_SWITCHEDCOMM");
                 }
             } catch (Exception _ex) {
@@ -369,8 +369,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _rtndtl = new List<SUNMD_GetMDContactNotesDtlByRowIDResult>();
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRowID).FirstOrDefault();
-                        _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRowID).ToList();
+                        _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
+                        _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo, pRt.pRowID).ToList();
                     }
                     if (_rtn != null) {
                         _rp.result = _rtn.CastWithPropertyNames<MDContactNoteDataModel>();

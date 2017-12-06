@@ -419,5 +419,17 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetTeamListByUsrIdRp> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt) {
+            GetTeamListByUsrIdRp _rtn = new GetTeamListByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamListByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

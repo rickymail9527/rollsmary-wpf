@@ -515,7 +515,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                     foreach (var item in _u.wLst) {
                         if (rtn != "") {
-                            rtn = " | " + rtn;
+                            rtn += " | ";
 
                         }
                         rtn = rtn + item.wTitle;

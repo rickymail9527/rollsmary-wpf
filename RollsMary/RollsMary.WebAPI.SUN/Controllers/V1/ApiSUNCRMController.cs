@@ -34,6 +34,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        #region 1.0 GetUsr
+
+        [HttpPost]//1.0 GetUsr
+        public GetUsrModel GetUsr(string wActionCode, string wADAccount) {
+
+            GetUsrModel _rtn = new GetUsrModel();
+            List<SUNCRM_GetUsrResult> _list = new List<SUNCRM_GetUsrResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+            _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+            try {
+                //checking parameters
+                if (string.IsNullOrEmpty(wActionCode)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: wActionCode; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode), ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    } else {
+                        _rtn.wCName = _list.FirstOrDefault().wCName;
+                        _rtn.wUsrId = _list.FirstOrDefault().wUsrId;
+                        _rtn.wResult = _list.FirstOrDefault().has_permission;
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETUSR", "VIEW",
+                string.Format("Result:{0} {1}, Parameters: wActionCode: {2}, wADAccount: {3}, ReturnResult: {4}", _rtn.Code, _rtn.Message,
+                    string.IsNullOrEmpty(wActionCode) ? "--" : _symCrpt.Encrypt(wActionCode),
+                    wADAccount, _rtn.ToString()
+                ));
+            return _rtn;
+        }
+        #endregion
+
         #region 1.1 GetAgentcodein
 
         [HttpPost]//1.1 GetAgentcodein
@@ -771,7 +821,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wWinLossHKDAll = _m.wWinLossHKDAll ?? 0;
                         _rtn.wWinLossHKDLastYear = _m.wWinLossHKDLastYear ?? 0;
                         _rtn.wLastTranDt = _m.wLastTranDt;
-                        _rtn.wwLastCheckinWinLossHKD = _m.wLastCheckinWinLossHKD ?? 0;
+                        _rtn.wLastCheckinWinLossHKD = _m.wLastCheckinWinLossHKD ?? 0;
+                        _rtn.wLastCheckinRollingHKD = _m.wLastCheckinRollingHKD ?? 0;
 
                     }
 
@@ -1636,6 +1687,119 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
         }
         #endregion
+
+        #region SUNCRM_GetAgentScheduleByDate
+        [HttpPost]//1.19 GetAgentScheduleByDate
+        public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
+            AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
+            List<SUNCRM_GetAgentScheduleByDateResult> _list = new List<SUNCRM_GetAgentScheduleByDateResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            int? pErrCode = 0;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetAgentScheduleByDate(agent_codein, from_date, to_date, ref pErrCode, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    if (!_list.Any()) {
+                        _rtn.wIsOnFloor = null;
+                    } else {
+                        _rtn.wIsOnFloor = char.Parse(_list.Select(s => s.wIsOnFloor).FirstOrDefault().ToString());
+                    }
+                    _rtn.wdataset = Get_category_list(_list);
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentScheduleByDate", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<AgentScheduleByDatedatasetModel> Get_category_list(List<SUNCRM_GetAgentScheduleByDateResult> rst) {
+            List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
+
+            foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
+
+                lst.Add(new AgentScheduleByDatedatasetModel() {
+
+                    wCategoryType = _m.wCategoryType,
+                    wCategoryDetailType = _m.wCategoryDetailType,
+                    wDate = _m.wDate,
+                    wStartDateTime = _m.wStartDateTime,
+                    wEndDateTime = _m.wEndDateTime,
+                    wCategoryName = _m.wCategoryName,
+                    wLocationName = _m.wLocationName,
+                    wRemark = _m.wRemark,
+                    wStatus = _m.wStatus
+                });
+            }
+
+
+            return lst;
+        }
+        #endregion
+
+        #region 1.20 SUNCRM_GetIsAgentFollow
+        [HttpPost]//1.20 GetAgentScheduleByDate
+        public IsAgentFollowModel GetIsAgentFollow(string token, string user_id, string wADAccount, string wAgentCodeIn) {
+            IsAgentFollowModel _rtn = new IsAgentFollowModel();
+            SUNCRM_GetIsAgentFollowResult _result = new SUNCRM_GetIsAgentFollowResult();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(wAgentCodeIn)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: wAgentCodeIn; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _result = _webApiInfo.SUNCRM_GetIsAgentFollow(wADAccount, wAgentCodeIn, ref __errMsg);
+                    _rtn.wInput = new IsAgentFollowInputModel() {
+                        wADAccount = wADAccount,
+                        wAgentCodeIn = wAgentCodeIn
+                    };
+
+                    _rtn.wOutput = new IsAgentFollowOutputModel() {
+                        wResult = (_result?.wMainInCharge != null).ToString().ToLower(),
+                        wIsMainIncharge = _result?.wMainInCharge ?? 'N'
+                    };
+                }
+
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetIsAgentFollow", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(wADAccount) ? "--" : wADAccount, string.IsNullOrEmpty(wAgentCodeIn) ? "--" : wAgentCodeIn));
+            return _rtn;
+        }
+        #endregion 1.20 SUNCRM_GetIsAgentFollow
 
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {

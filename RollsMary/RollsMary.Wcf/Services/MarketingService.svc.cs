@@ -386,34 +386,34 @@ namespace RollsMary.Wcf.Services {
 
 
 
-         public GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt) {
-             GetTeamList_MarketingRp _rp = new GetTeamList_MarketingRp();
-             string _msg = string.Empty;
-             try {
-                 MarketingInfo _info = new MarketingInfo();
-                 _rp.wLst = _info.GetTeamList_Marketing(pRt, ref _msg);
-                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                 _rp.wRecordCount = _rp.wLst.Count();
-             } catch (Exception _ex) {
-                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                 _rp.wLst = null;
-             }
-             return _rp;
-         }
-         public GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt) {
-             GetTeamMemberList_MarketingRp _rp = new GetTeamMemberList_MarketingRp();
-             string _msg = string.Empty;
-             try {
-                 MarketingInfo _info = new MarketingInfo();
-                 _rp.wLst = _info.GetTeamMemberList_Marketing(pRt, ref _msg);
-                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                 _rp.wRecordCount = _rp.wLst.Count();
-             } catch (Exception _ex) {
-                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                 _rp.wLst = null;
-             }
-             return _rp;
-         }
+        public GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt) {
+            GetTeamList_MarketingRp _rp = new GetTeamList_MarketingRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTeamList_Marketing(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt) {
+            GetTeamMemberList_MarketingRp _rp = new GetTeamMemberList_MarketingRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTeamMemberList_Marketing(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
 
 
         public GetMDAgentFollowMovementRp GetMDAgentFollowMovement(GetMDAgentFollowMovementRt pRt) {
@@ -466,7 +466,7 @@ namespace RollsMary.Wcf.Services {
             int? _errCode = null;
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _info.SetProcessMDAgentFollowMovement(pRt, ref _errCode, ref _msg);
+                _rp.ReturnRowID = _info.SetProcessMDAgentFollowMovement(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _errCode;
 
@@ -481,7 +481,7 @@ namespace RollsMary.Wcf.Services {
             int? _errCode = null;
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
+                _rp.ReturnRowID = _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _errCode;
 
@@ -491,5 +491,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetTeamListByUsrIdRp GetTeamListByUsrId(GetTeamListByUsrIdRt pRt) {
+            GetTeamListByUsrIdRp _rp = new GetTeamListByUsrIdRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetTeamListByUsrId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

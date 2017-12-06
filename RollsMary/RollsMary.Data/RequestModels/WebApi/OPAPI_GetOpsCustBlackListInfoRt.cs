@@ -7,6 +7,10 @@ namespace RollsMary.Data.RequestModels.WebApi {
         [DataMember]
         public string AgentCodeIn { get; set; }
         [DataMember]
+        public string AgentCode { get; set; }
+        [DataMember]
         public string CustName { get; set; }
+
+    
     }
 }

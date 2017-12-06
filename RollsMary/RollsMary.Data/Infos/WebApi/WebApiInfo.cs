@@ -52,7 +52,7 @@ namespace RollsMary.Data.Infos.WebApi {
             using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault() ?? "";
             }
 
         }
@@ -2072,27 +2072,29 @@ namespace RollsMary.Data.Infos.WebApi {
 
                     //Sync To UOApp (Main Card's Agent Info)
                     if (_currentmAgentCard.wType == "3") {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_currentmAgentCard.wAgentCodeIn).FirstOrDefault();
+                        if (UOAppAddress() != "") {
+                            GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_currentmAgentCard.wAgentCodeIn).FirstOrDefault();
 
-                        _dict = new Dictionary<string, string>(){
-                        {"acsid", _agent.wAgentCodeIn},
-                        {"AgentType", _agent.wType},
-                        {"AgentCode", _agent.wAgentCode},
-                        {"CardNo", _currentmAgentCard.wStatus=='A'?_currentmAgentCard.wCardNo:string.Empty},
-                        {"AgentCName", _agent.wCName},
-                        {"AgentEName", _agent.wEName},
-                        {"Sex", _agent.wSex.ToString()},
-                        {"Nationality", _agent.wNationality},
-                        {"AccountTypeName", ""},
-                        {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
-                        {"Tel", ""},
-                        {"IdCardNo", _agent.wIDNo},
-                        {"IdCardType", _agent.wIDType},
-                        {"ActionType", "U"},
-                        {"Status", _agent.wStatus == 'A'?"A":"D"},
-                    };
+                            _dict = new Dictionary<string, string>(){
+                                {"acsid", _agent.wAgentCodeIn},
+                                {"AgentType", _agent.wType},
+                                {"AgentCode", _agent.wAgentCode},
+                                {"CardNo", _currentmAgentCard.wStatus=='A'?_currentmAgentCard.wCardNo:string.Empty},
+                                {"AgentCName", _agent.wCName},
+                                {"AgentEName", _agent.wEName},
+                                {"Sex", _agent.wSex.ToString()},
+                                {"Nationality", _agent.wNationality},
+                                {"AccountTypeName", ""},
+                                {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
+                                {"Tel", ""},
+                                {"IdCardNo", _agent.wIDNo},
+                                {"IdCardType", _agent.wIDType},
+                                {"ActionType", "U"},
+                                {"Status", _agent.wStatus == 'A'?"A":"D"},
+                            };
 
-                        PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                            PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                        }
                     }
                 }
             } catch (Exception _ex) {
@@ -2114,27 +2116,29 @@ namespace RollsMary.Data.Infos.WebApi {
                     // WriteApiLog(99, "updateMemberCard", "", "", "O", "RollsMary", "", _mAgentCard.RowID);  -- Cancel CRM2011 Old API 20160323
                     //Sync To UOApp
                     if (_mAgentCard.wType == "3") {
-                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_mAgentCard.wAgentCodeIn).FirstOrDefault();
+                        if (UOAppAddress() != "") {
+                            GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(_mAgentCard.wAgentCodeIn).FirstOrDefault();
 
-                        Dictionary<string, string> _dict = new Dictionary<string, string>(){
-                        {"acsid", _agent.wAgentCodeIn},
-                        {"AgentType", _agent.wType},
-                        {"AgentCode", _agent.wAgentCode},
-                        {"CardNo", _mAgentCard.wCardNo},
-                        {"AgentCName", _agent.wCName},
-                        {"AgentEName", _agent.wEName},
-                        {"Sex", _agent.wSex.ToString()},
-                        {"Nationality", _agent.wNationality},
-                        {"AccountTypeName", ""},
-                        {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
-                        {"Tel", ""},
-                        {"IdCardNo", _agent.wIDNo},
-                        {"IdCardType", _agent.wIDType},
-                        {"ActionType", "U"},
-                        {"Status", _agent.wStatus == 'A'?"A":"D"},
-                    };
+                            Dictionary<string, string> _dict = new Dictionary<string, string>(){
+                                {"acsid", _agent.wAgentCodeIn},
+                                {"AgentType", _agent.wType},
+                                {"AgentCode", _agent.wAgentCode},
+                                {"CardNo", _mAgentCard.wCardNo},
+                                {"AgentCName", _agent.wCName},
+                                {"AgentEName", _agent.wEName},
+                                {"Sex", _agent.wSex.ToString()},
+                                {"Nationality", _agent.wNationality},
+                                {"AccountTypeName", ""},
+                                {"BirthDate", _agent.wBirthDate == null? "":_agent.wBirthDate.Value.ToString(ConstantString.STR_DATE)},
+                                {"Tel", ""},
+                                {"IdCardNo", _agent.wIDNo},
+                                {"IdCardType", _agent.wIDType},
+                                {"ActionType", "U"},
+                                {"Status", _agent.wStatus == 'A'?"A":"D"},
+                            };
 
-                        PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                            PostDataToRESTSimple(UOAppAddress() + "CustomerData/CustomerInformation", _dict, "UOAppAgent", _agent.RowID, false);
+                        }
                     }
                 }
             } catch (Exception _ex) {
@@ -8341,7 +8345,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        
+
         public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
@@ -8483,6 +8487,34 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Contact Count)
+        public List<GetAgentContactCountResult> GetAgentContactCount(string pAgentCodeIn, string pLang) {
+            List<GetAgentContactCountResult> _rtnList = new List<GetAgentContactCountResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactCount(pAgentCodeIn, pLang).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        //10.1  MD Win Loss V2     MD  殺數報表 V2  (Data Set Contact Dtl)
+        public List<GetAgentContactDtlResult> GetAgentContactDtl(string pAgentCodeIn, int pRecordCnt, string pLang) {
+            List<GetAgentContactDtlResult> _rtnList = new List<GetAgentContactDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentContactDtl(pAgentCodeIn, pRecordCnt, pLang).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentContactDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         //10.2  MD Win Loss V2     MD  殺數報表 V2  (Data Set MD Agent Relation)
         public List<GetAgentRelationResult> GetAgentRelation(GetAgentRelationRt pRt, ref string pMsg) {
             List<GetAgentRelationResult> _rtnList = new List<GetAgentRelationResult>();
@@ -8502,6 +8534,20 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<WS_OPDB.OpCustBlackListModel> OPAPI_GetCustBlackList(WS_OPDB.GetCustBlackListRt pRt, ref string pMsg) {
             List<WS_OPDB.OpCustBlackListModel> _rtnLst = new List<WS_OPDB.OpCustBlackListModel>();
             try {
+                string _agentCodeIn = pRt.pAgentCodeIn;
+                string _agentCode = pRt.pAgentCode;
+                if (string.IsNullOrEmpty(_agentCodeIn)) {
+                    GetAgentByCodeRt _getAgentByCodeRt = new GetAgentByCodeRt() { pAgentCode = _agentCode, pLineGrp = string.Empty };
+                    List<GetAgentByCodeResult> _getAgentByCodeLst = GetAgentByCode(_getAgentByCodeRt, ref pMsg);
+                    if (pMsg == "OK") {
+                        if (_getAgentByCodeLst != null && _getAgentByCodeLst.Count > 0) {
+                            pRt.pAgentCodeIn = _getAgentByCodeLst.Select(s => s.wAgentCodeIn).FirstOrDefault();
+                        } else {
+                            pMsg = Lang.txtxFailedTofind + "AgentCodeIn";
+                        }
+                    }
+                }
+
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
                 _rtnLst = _client.GetCustBlackList(pRt, ref pMsg).ToList();
 
@@ -8530,6 +8576,8 @@ namespace RollsMary.Data.Infos.WebApi {
 
                     }
 
+                } else {
+                    pMsg = Lang.txtxFailedTofind + Lang.global_txtCustomer;
                 }
             } catch (Exception _ex) {
 

@@ -900,7 +900,12 @@ namespace RollsMary.BPlay.ViewModel {
 
             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
             if (RollComboSource.Count > 0) {
-                wRollCombo = RollComboSource.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)).FirstOrDefault().wRollCombo;
+                if (RollComboSource.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)).Count() > 0) {
+
+                    wRollCombo = RollComboSource.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)).FirstOrDefault().wRollCombo;
+                } else {
+                    wRollCombo = RollComboSource.FirstOrDefault().wRollCombo;
+                }
             }
 
             ////set default

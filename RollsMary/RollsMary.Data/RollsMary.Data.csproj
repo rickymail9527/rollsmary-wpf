@@ -471,6 +471,7 @@
     <Compile Include="Extend\Report\GetRptAccountingSummaryMonthAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryResult.cs" />
     <Compile Include="Extend\Report\GetRptCustWinLossResult.cs" />
+    <Compile Include="Extend\Report\GetRptMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseResult.cs" />
     <Compile Include="Extend\Report\GetMthEndRpt_V2Result.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseSumResult.cs" />
@@ -1467,6 +1468,7 @@
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_AllIOUTrace_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_MDBossRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowRt.cs" />
@@ -1856,6 +1858,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovement_ByRowIDRt.cs" />

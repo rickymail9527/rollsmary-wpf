@@ -1483,7 +1483,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetCustWinLossTran_MDAgentTypeRp GetCustWinLossTran_MDAgentType(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetCustWinLossTran_MDAgentTypeRp _rp = new GetCustWinLossTran_MDAgentTypeRp();
+            string _msg = String.Empty;
 
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wData = _info.GetCustWinLossTran_MDAgentType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
 
 
     }

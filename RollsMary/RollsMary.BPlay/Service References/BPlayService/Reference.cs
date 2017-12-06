@@ -6483,7 +6483,7 @@ namespace RollsMary.BPlay.BPlayService {
         private string wHoldRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIOURefNoField;
+        private string wIOUGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wResponseStatusField;
@@ -6735,14 +6735,14 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIOURefNo {
+        public string wIOUGuid {
             get {
-                return this.wIOURefNoField;
+                return this.wIOUGuidField;
             }
             set {
-                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
-                    this.wIOURefNoField = value;
-                    this.RaisePropertyChanged("wIOURefNo");
+                if ((object.ReferenceEquals(this.wIOUGuidField, value) != true)) {
+                    this.wIOUGuidField = value;
+                    this.RaisePropertyChanged("wIOUGuid");
                 }
             }
         }
