@@ -73,6 +73,8 @@ namespace RollsMary.Base.ViewModel {
 
         public long? UpdateUserRid { get; private set; }
 
+        public long? ByPassIVRUpdateUserRid { get; set; }
+
         public long? AssignUpdateUserRid { get; set; }
 
         public long? UpdateAuthRid { get; private set; }
@@ -612,7 +614,8 @@ namespace RollsMary.Base.ViewModel {
                                 pCheckAuth = pIVRAuth,
                                 CheckType = pCheckType,
                                 pToken = __wToken,
-                                pIsAsync = IsAsync
+                                pIsAsync = IsAsync,
+                                pByPassUserRid = UpdateUserRid
                             });
                         }
                     } else {
@@ -627,7 +630,8 @@ namespace RollsMary.Base.ViewModel {
                             pCheckAuth = pIVRAuth,
                             CheckType = pCheckType,
                             pToken = __wToken,
-                            pIsAsync = IsAsync
+                            pIsAsync = IsAsync,
+                            pByPassUserRid = UpdateUserRid
                         });
                     }
 
@@ -830,7 +834,7 @@ namespace RollsMary.Base.ViewModel {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
 
                 // Check if Auth same as Action Code, Return error
-                if (UpdateAuthRid == UpdateUserRid && LoginInfo.wRoleCd != "Administrator") {
+                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid) && LoginInfo.wRoleCd != "Administrator") {
                     _u.wLst[0].wResult = 8;
                 }
             }

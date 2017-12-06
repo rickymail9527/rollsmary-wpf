@@ -820,7 +820,9 @@ namespace RollsMary.Base.ViewModel.Popup {
         #region Function
 
         private void ByPass() {
+            ByPassIVRUpdateUserRid = ((Model.ActionByModel)ParamIn).pByPassUserRid;
             Check_ActionCodeProcess("BYPASS", null);
+            ByPassIVRUpdateUserRid = null;
         }
 
         private void OnChangeAgentCommand() {
