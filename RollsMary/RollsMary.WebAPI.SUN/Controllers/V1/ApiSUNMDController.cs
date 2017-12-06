@@ -341,7 +341,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
                     _lst.ForEach(e => _rp.wOlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
 
-                    _rp.wFlst.RemoveAll(i => i.wType == "MD_VISFATOR" || i.wType == "MD_TRANFOLLOW");
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW");
                     _rp.wOlst.RemoveAll(i => i.wType == "MD_SWITCHEDCOMM");
                 }
             } catch (Exception _ex) {

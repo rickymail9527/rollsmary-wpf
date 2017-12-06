@@ -422,6 +422,7 @@
         public const string MARKERDRETURNDTL_C = "MARKERDRETURNDTL_C";
         public const string MARKERRETURNDTL = "MARKERRETURNDTL";
         public const string MARKERRETURNDTL_C = "MARKERRETURNDTL_C";
+        public const string MARKERROVEREFNOLST = "MARKERROVEREFNOLST";
 
         //Marker V2
         public const string MARKERDTLV2 = "MARKERDTLV2";

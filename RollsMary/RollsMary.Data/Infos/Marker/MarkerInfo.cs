@@ -1380,6 +1380,46 @@ namespace RollsMary.Data.Infos.Marker {
             }
 
         }
+
+        public void SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<IOUTranRoveRefNoEx>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetIOUTranRoveRefNo(pXML, pRt.bMainCompNo, pRt.pUpdBy, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIOUTranForRoveRefNoResult> GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt, ref string pMsg) {
+            List<GetIOUTranForRoveRefNoResult> _rtnList = new List<GetIOUTranForRoveRefNoResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIOUTranForRoveRefNo(pRt.pCurDateFrom, pRt.pCurDateTo, pRt.pCompNo, pRt.pRefNo, pRt.pCompLocation, pRt.pCompLocationGrp,
+                            pRt.pCageCodeIn, pRt.bPageNum, pRt.bPageSize, ref pMsg).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
         #endregion
 
         //Move to Base
