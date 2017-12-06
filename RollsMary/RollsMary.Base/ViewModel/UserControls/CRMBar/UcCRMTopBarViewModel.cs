@@ -395,6 +395,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             };
             try {
                 GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(_rt);
+
                 if (_rtn.wData != null) {
                     _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault();
                     UcCRMBarAgentPerformanceViewModel.HighDepositCreditVis =
@@ -505,12 +506,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         private decimal GetBarChartHeight(decimal pRollingAmt, decimal pTotalRollingAmt) {
-            decimal _MaxHeight = 100;
-            decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
-            return _rtn;
 
+            if (pTotalRollingAmt == 0) {
+                return 0;
+            } else {
+                decimal _MaxHeight = 100;
+                decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
 
-
+                return _rtn;
+            }
         }
 
         public async void GetAgentWinLoss(string pAgentCodeIn) {

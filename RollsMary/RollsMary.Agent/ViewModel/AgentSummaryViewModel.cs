@@ -2133,7 +2133,17 @@ namespace RollsMary.Agent.ViewModel {
 
                 this.IsBusy = true;
                 //Get agent general info
-                GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(GetAgentSummaryRt);
+
+                var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
+                var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
+                    pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
+                    pType = ""
+                });
+
+                await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
+
+                GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
+                GetAgentAuthByCodeInRp _agentAuthRp = await _Task_agentAuthRp;
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
@@ -2159,10 +2169,7 @@ namespace RollsMary.Agent.ViewModel {
                         Load_LookUp();
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
-                        GetAgentAuthByCodeInRp _agentAuthRp = await __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
-                            pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
-                            pType = ""
-                        });
+
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //Update IVR User
