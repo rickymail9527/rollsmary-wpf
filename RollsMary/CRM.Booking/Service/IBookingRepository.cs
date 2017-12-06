@@ -234,7 +234,7 @@ namespace CRM.Booking.Service {
 
         ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
 
-        Task<GetBookingAirTicketLstRp> GetBookingAirTicketLstAsync(GetBookingAirTicketLstRt getBookingAirTicketRt);
+        GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt);
 
         Task<GetAirTicketPassengerLstRp> GetAirTicketPassengerLstAsync(GetAirTicketPassengerLstRt pRt);
 

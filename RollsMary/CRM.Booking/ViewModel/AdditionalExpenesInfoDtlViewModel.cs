@@ -943,6 +943,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ValidateCommonBooking() {
+            if (!ValiAutoCompleteData()) return false;
+
             if (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDebitStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wDebitServiceCounter)));
                 return false;
@@ -977,26 +979,182 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.wTravelPackage)));
                     return false;
                 }
+            }
 
-                if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DeptFollwedCdText)) {
-                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
-                        if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                            return false;
-                        }
+            return true;
+        }
+        private bool ValiAutoCompleteData() {
+            //要求同事
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Where(obj => obj.wCName + obj.Ename == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wStaffRequestedNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedStaffReq = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName).FirstOrDefault();
                     }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName) && (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst == null || ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffReqName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wStaffRequestedNotExists);
+                    return false;
                 }
-
-                if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText)) {
-                    if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst != null && ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Count > 0) {
-                        if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
-                            return false;
-                        }
+            }
+            //跟進同事
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectStaffFoll == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName + obj.Ename == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wStaffFollwedNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectStaffFoll = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID }).ToList().Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName) && (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst == null || ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.StaffFollName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wStaffFollwedNotExists);
+                    return false;
+                }
+            }
+            //要求部門
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wDepNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedDepartment = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(w => w.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst == null) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wDepNotExists);
+                    return false;
+                }
+            }
+            //跟進部門
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptCd == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wDeptFollowedNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptCd = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst.Where(w => w.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DepartmentLst == null) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.FollowUpDeptName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wDeptFollowedNotExists);
+                    return false;
+                }
+            }
+            //扣數服務櫃檯
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedDebitStrCounter == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wDebitServiceCounterNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedDebitStrCounter = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName) && (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst == null || ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.DebitStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wDebitServiceCounterNotExists);
+                    return false;
+                }
+            }
+            //使用服務櫃檯
+            if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedRequestedStrCounter == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName) && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst != null && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.wStrCntRequestedForBookingNotExists);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedRequestedStrCounter = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName) && (ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst == null || ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ServiceCountLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.RequestedStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.wStrCntRequestedForBookingNotExists);
+                    return false;
+                }
+            }
+            //活動代碼
+            if (!string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText)) {
+                if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst != null && ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == ucAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
+                        return false;
                     }
                 }
             }
-
+            //供應商
+            if (ucAdditionalExpensesDtlVM.SelectedSupplier == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.SupplierName) && ucAdditionalExpensesDtlVM.SupplierLst != null && ucAdditionalExpensesDtlVM.SupplierLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.SupplierLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.SupplierName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.SupplierName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.SelectedSupplier = ucAdditionalExpensesDtlVM.SupplierLst.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.SupplierName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.SupplierName) && (ucAdditionalExpensesDtlVM.SupplierLst == null || ucAdditionalExpensesDtlVM.SupplierLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.SupplierName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            //消費類型
+            if (ucAdditionalExpensesDtlVM.ExpenseTypeOption == null) {
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.ExpenseTypeTextName) && ucAdditionalExpensesDtlVM.ExpenseTypeLst != null && ucAdditionalExpensesDtlVM.ExpenseTypeLst.Count > 0) {
+                    if (ucAdditionalExpensesDtlVM.SupplierLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.ExpenseTypeTextName).ToList().Count == 0) {
+                        ucAdditionalExpensesDtlVM.ExpenseTypeTextName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgExpenseTypeError);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.ExpenseTypeOption = ucAdditionalExpensesDtlVM.ExpenseTypeLst.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.ExpenseTypeTextName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.ExpenseTypeTextName) && (ucAdditionalExpensesDtlVM.ExpenseTypeLst == null || ucAdditionalExpensesDtlVM.ExpenseTypeLst.Count == 0)) {
+                    ucAdditionalExpensesDtlVM.ExpenseTypeTextName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgExpenseTypeError);
+                    return false;
+                }
+            }
+            //餐廳
+            if (ucAdditionalExpensesDtlVM.RestaurantOption == null) {
+                Provider.RestaurantOptionProvider _restauranOptionLst = new Provider.RestaurantOptionProvider();
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.RestaurantName) && _restauranOptionLst.RestaurantTypeList != null) {
+                    if (!_restauranOptionLst.RestaurantTypeList.Where(w => w.Title == ucAdditionalExpensesDtlVM.RestaurantName).Any()) {
+                        ucAdditionalExpensesDtlVM.RestaurantName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRestaurantNameError);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.RestaurantOption = _restauranOptionLst.RestaurantTypeList.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.RestaurantName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.RestaurantName) && (_restauranOptionLst.RestaurantTypeList == null)) {
+                    ucAdditionalExpensesDtlVM.RestaurantName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRestaurantNameError);
+                    return false;
+                }
+            }
+            //spa
+            if (ucAdditionalExpensesDtlVM.SpaOption == null) {
+                Provider.SpaOptionProvider _spaTypeList = new Provider.SpaOptionProvider();
+                if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.SpaName) && _spaTypeList.SpaTypeList != null) {
+                    if (!_spaTypeList.SpaTypeList.Where(w => w.Title == ucAdditionalExpensesDtlVM.SpaName).Any()) {
+                        ucAdditionalExpensesDtlVM.SpaName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSpaError);
+                        return false;
+                    } else {
+                        ucAdditionalExpensesDtlVM.SpaOption = _spaTypeList.SpaTypeList.Where(dl => dl.Title == ucAdditionalExpensesDtlVM.SpaName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.SpaName) && (_spaTypeList.SpaTypeList == null)) {
+                    ucAdditionalExpensesDtlVM.SpaName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSpaError);
+                    return false;
+                }
+            }
             return true;
         }
 

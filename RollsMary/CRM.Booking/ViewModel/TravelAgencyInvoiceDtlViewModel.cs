@@ -238,6 +238,66 @@ namespace CRM.Booking.ViewModel {
             this.OnLoaded();
         }
 
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            IsActive = true;
+            TravelAgencyInvoiceResult = (GetTravelAgencyInvoiceResult)ParamIn.bData;
+            NumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom == -1 ? null : TravelAgencyInvoiceResult.wNumberOfRoom.ToString();
+
+            await this.LoadDropDown();
+
+            //戶口
+            UcAgentVM.IncludeTerminate = "Y";
+            UcAgentVM.wAgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
+            UcAgentVM.IncludeTerminate = string.Empty;
+
+            wStatusName = StatusLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wStatus.ToString())?.Title;
+            UcUpdatedbyVM.wUpdByCName = TravelAgencyInvoiceResult.wUpdByName;
+            UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
+            UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
+            UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
+            UcUpdatedbyVM.IsShow = true;
+            AgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
+            TravelAgencyRid = TravelAgencyInvoiceResult.wTravelAgencyRid;
+            BedType = TravelAgencyInvoiceResult.wBedType;
+
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                Set_CommandEnable(CommandLst.PrintCommand, false);
+                TravelAgencyInvoiceResult.wStatus = 'A';
+                wStatusName = StatusLst.FirstOrDefault(obj => obj.Key == TravelAgencyInvoiceResult.wStatus.ToString())?.Title;
+                if (TravelAgencyInvoiceResult?.wStartDate != null)
+                    StartDate = TravelAgencyInvoiceResult.wStartDate;
+                if (TravelAgencyInvoiceResult?.wEndDate != null)
+                    EndDate = TravelAgencyInvoiceResult.wEndDate;
+                UcUpdatedbyVM.IsShow = false;
+            } else {
+                StartDate = TravelAgencyInvoiceResult.wStartDate;
+                if (StartDate.Equals(DateTime.MinValue))
+                    StartDate = null;
+
+                EndDate = TravelAgencyInvoiceResult.wEndDate;
+                if (EndDate.Equals(DateTime.MinValue))
+                    EndDate = null;
+
+                if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("TravelAgencyListView")) {
+                    IsHotelLinkVisible = true;
+                }
+            }
+            if (TravelAgencyInvoiceResult.wStatus.Equals('T')) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.PrintCommand, false);
+                IsActive = false;
+            }
+            KeepOldValues();
+            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
+               (string.Equals(TravelAgencyInvoiceResult.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(TravelAgencyInvoiceResult.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+
+            base.Preload();
+            this.IsBusy = false;
+        }
+
         public override bool Before_SaveCommand() {
             TravelAgencyInvoiceResult.wEndDate = EndDate.GetValueOrDefault(DateTime.MinValue);
             TravelAgencyInvoiceResult.wStartDate = StartDate.GetValueOrDefault(DateTime.MinValue);
@@ -353,65 +413,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion
-
-        private async void OnLoaded() {
-            this.IsBusy = true;
-
-            IsActive = true;
-            TravelAgencyInvoiceResult = (GetTravelAgencyInvoiceResult)ParamIn.bData;
-            NumberOfRoom = TravelAgencyInvoiceResult.wNumberOfRoom == -1 ? null : TravelAgencyInvoiceResult.wNumberOfRoom.ToString();
-
-            await this.LoadDropDown();
-
-            //戶口
-            UcAgentVM.IncludeTerminate = "Y";
-            UcAgentVM.wAgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
-            UcAgentVM.IncludeTerminate = string.Empty;
-
-            wStatusName = StatusLst.FirstOrDefault(item => item.Key == TravelAgencyInvoiceResult.wStatus.ToString())?.Title;
-            UcUpdatedbyVM.wUpdByCName = TravelAgencyInvoiceResult.wUpdByName;
-            UcUpdatedbyVM.wUpdDt = TravelAgencyInvoiceResult.wUpdDt;
-            UcUpdatedbyVM.wCreateDate = TravelAgencyInvoiceResult.wCrtDt;
-            UcUpdatedbyVM.wCreatedByCName = TravelAgencyInvoiceResult.wCrtByName;
-            UcUpdatedbyVM.IsShow = true;
-            AgentCodeIn = TravelAgencyInvoiceResult.wAgentCode;
-            TravelAgencyRid = TravelAgencyInvoiceResult.wTravelAgencyRid;
-            BedType = TravelAgencyInvoiceResult.wBedType;
-
-            if (ParamIn.bActionType == ActionType.INSERT) {
-                Set_CommandEnable(CommandLst.PrintCommand, false);
-                TravelAgencyInvoiceResult.wStatus = 'A';
-                wStatusName = StatusLst.FirstOrDefault(obj => obj.Key == TravelAgencyInvoiceResult.wStatus.ToString())?.Title;
-                if (TravelAgencyInvoiceResult?.wStartDate != null)
-                    StartDate = TravelAgencyInvoiceResult.wStartDate;
-                if (TravelAgencyInvoiceResult?.wEndDate != null)
-                    EndDate = TravelAgencyInvoiceResult.wEndDate;
-                UcUpdatedbyVM.IsShow = false;
-            } else {
-                StartDate = TravelAgencyInvoiceResult.wStartDate;
-                if (StartDate.Equals(DateTime.MinValue))
-                    StartDate = null;
-
-                EndDate = TravelAgencyInvoiceResult.wEndDate;
-                if (EndDate.Equals(DateTime.MinValue))
-                    EndDate = null;
-
-                if (ParamIn.bPageActionType != null && ParamIn.bPageActionType.Equals("TravelAgencyListView")) {
-                    IsHotelLinkVisible = true;
-                }
-            }
-            if (TravelAgencyInvoiceResult.wStatus.Equals('T')) {
-                Set_CommandEnable(CommandLst.SaveCommand, false);
-                Set_CommandEnable(CommandLst.PrintCommand, false);
-                IsActive = false;
-            }
-            KeepOldValues();
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-               (string.Equals(TravelAgencyInvoiceResult.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(TravelAgencyInvoiceResult.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
-
-            this.IsBusy = false;
-        }
 
         #region LOAD DROP DOWN
         private async Task LoadDropDown() {

@@ -1026,16 +1026,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetBookingAirTicketLstRp> GetBookingAirTicketLstAsync(GetBookingAirTicketLstRt getBookingAirTicketRt) {
-            GetBookingAirTicketLstRp _rtn = new GetBookingAirTicketLstRp();
+        public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingAirTicketLstAsync(getBookingAirTicketRt);
-                } catch {
-                    throw;
-                }
+                return _client.GetBookingAirTicketLst(getBookingAirTicketRt);
             }
-            return _rtn;
         }
 
         public ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType) {
