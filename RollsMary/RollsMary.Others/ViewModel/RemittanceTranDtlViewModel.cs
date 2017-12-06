@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Text;
 using System.Windows.Input;
 
 namespace RollsMary.Others.ViewModel {
@@ -61,10 +62,22 @@ namespace RollsMary.Others.ViewModel {
             set { Set(() => AmtUnit_Fee, ref _AmtUnit_Fee, value); }
         }
 
+        private string _AmtNoFeeUnit = "";
+        public string AmtNoFeeUnit {
+            get { return _AmtNoFeeUnit; }
+            set { Set(() => AmtNoFeeUnit, ref _AmtNoFeeUnit, value); }
+        }
+
         private decimal _TrasferredAmtNoFee;
         public decimal TrasferredAmtNoFee {
             get { return _TrasferredAmtNoFee; }
             set { Set(() => TrasferredAmtNoFee, ref _TrasferredAmtNoFee, value); }
+        }
+
+        private string _DeductedTransferredAmt = "";
+        public string DeductedTransferredAmt {
+            get { return _DeductedTransferredAmt; }
+            set { Set(() => DeductedTransferredAmt, ref _DeductedTransferredAmt, value); }
         }
 
         private string _FromCurrCode = "*";
@@ -72,6 +85,9 @@ namespace RollsMary.Others.ViewModel {
             get { return _FromCurrCode; }
             set {
                 Set(() => FromCurrCode, ref _FromCurrCode, value);
+
+                genAmtUnit_Fee();
+
                 if (RemittanceTranResult != null) {
                     if (CurrencyRateDataList != null && CurrencyRateDataList.Where(q => q.wCurrCode == FromCurrCode && q.wToCurrCode == ToCurrCode).Any()) {
                         CurrencyModel _currCurrencyRate = CurrencyRateDataList.Where(q => q.wCurrCode == FromCurrCode && q.wToCurrCode == ToCurrCode).FirstOrDefault();
@@ -98,8 +114,9 @@ namespace RollsMary.Others.ViewModel {
             get { return _ToCurrCode; }
             set {
                 Set(() => ToCurrCode, ref _ToCurrCode, value);
-                AmtUnit_Fee = (SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault() == null ? string.Empty : SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault().wCName);
-                AmtUnit = Lang.global_txtTenk + " " + AmtUnit_Fee;
+
+                genAmtUnit_Fee();
+
                 if (RemittanceTranResult != null) {
                     if (CurrencyRateDataList != null && CurrencyRateDataList.Where(q => q.wCurrCode == FromCurrCode && q.wToCurrCode == ToCurrCode).Any()) {
                         CurrencyModel _currCurrencyRate = CurrencyRateDataList.Where(q => q.wCurrCode == FromCurrCode && q.wToCurrCode == ToCurrCode).FirstOrDefault();
@@ -161,7 +178,10 @@ namespace RollsMary.Others.ViewModel {
             get { return _SelectedTranType; }
             set {
                 Set(() => SelectedTranType, ref _SelectedTranType, value);
+                genDeductedTransferredAmt();
+                genAmtUnit_Fee();
                 CalAmount();
+                CalHandlingAmt();
             }
         }
 
@@ -331,7 +351,6 @@ namespace RollsMary.Others.ViewModel {
 
         private bool Validation() {
 
-
             if (RemittanceTranResult == null) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
@@ -348,7 +367,6 @@ namespace RollsMary.Others.ViewModel {
                         {string.Format(Lang.global_msgInfoFieldSelectMissing,Lang.wFromCurrCode) ,string.IsNullOrEmpty(FromCurrCode)},
                         {string.Format(Lang.global_msgInfoFieldSelectMissing,Lang.wToCurrCode) ,string.IsNullOrEmpty(ToCurrCode)},
                     });
-
         }
 
         public override void Run_SaveCommand() {
@@ -546,7 +564,6 @@ namespace RollsMary.Others.ViewModel {
             UcDeptCommunicationVM.pAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
             UcDeptCommunicationVM.pUpdatedUsrRid = base.UpdateUserRid ?? 0;
 
-
             var _rtn = await UcDeptCommunicationVM.SaveMessage();
 
             if (Editable == false) {
@@ -559,6 +576,28 @@ namespace RollsMary.Others.ViewModel {
             }
         }
 
+
+
+
+        private void genDeductedTransferredAmt() {
+            if (SelectedTranType == "CS") {
+                DeductedTransferredAmt = string.Format(Lang.txtDeductedTransferredAmt, Lang.ChipTranTranTypeCS);
+            } else {
+                DeductedTransferredAmt = string.Format(Lang.txtDeductedTransferredAmt, Lang.ChipTranTranTypeCR);
+            }
+        }
+
+        private void genAmtUnit_Fee() {
+            string _currNameFrom = (SysInfo.CurrencyList.Where(q => q.wCurrCode == FromCurrCode).FirstOrDefault() == null ? string.Empty : SysInfo.CurrencyList.Where(q => q.wCurrCode == FromCurrCode).FirstOrDefault().wCName);
+            string _currNameTo = (SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault() == null ? string.Empty : SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault().wCName);
+
+            AmtNoFeeUnit = Lang.global_txtTenk + " " + _currNameTo;
+            AmtUnit_Fee = (SelectedTranType == "CS" ? _currNameTo : _currNameFrom);
+            AmtUnit = Lang.global_txtTenk + " " + (SelectedTranType == "CS" ? _currNameTo : _currNameFrom);
+
+            genRemark();
+        }
+
         private void CalAmount() {
             if (RemittanceTranResult != null && (RemittanceTranResult.wFromFxRate != 0 || RemittanceTranResult.wFromFxRateDiv != 0) && UcAmountVM.wAmount != 0) {
                 if (RemittanceTranResult.wFromFxRate != 0)
@@ -568,12 +607,10 @@ namespace RollsMary.Others.ViewModel {
                 //if (RemittanceTranResult.wHandlingRate != 0) {
                 //    HandlingAmt = (decimal)(RemittanceTranResult.wHandlingRate / (decimal)100.0 * TrasferredAmtNoFee);
                 //}
-                RemittanceTranResult.wTrasferredAmt = (SelectedTranType == "CS") ? TrasferredAmtNoFee - (HandlingAmt ?? 0) : TrasferredAmtNoFee + (HandlingAmt ?? 0);
-
-                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
-                if (RemittanceTranResult.wTrasferredAmt % 100 == 50)
-                    RemittanceTranResult.wTrasferredAmt = RemittanceTranResult.wTrasferredAmt - RemittanceTranResult.wTrasferredAmt % 100;
+                modifyTrasferredAmt();
             }
+
+            genRemark();
         }
 
         private void CalHandlingAmt() {
@@ -584,14 +621,13 @@ namespace RollsMary.Others.ViewModel {
                     else if (RemittanceTranResult.wFromFxRateDiv != 0)
                         TrasferredAmtNoFee = (UcAmountVM.wAmount / (RemittanceTranResult.wFromFxRateDiv == 0 ? 1 : RemittanceTranResult.wFromFxRateDiv));
                     if (RemittanceTranResult.wHandlingRate != 0) {
-                        HandlingAmt = (decimal)(RemittanceTranResult.wHandlingRate / (decimal)100.0 * TrasferredAmtNoFee);
+                        modifyHandlingAmt();
                     }
                 }
-                RemittanceTranResult.wTrasferredAmt = (SelectedTranType == "CS") ? TrasferredAmtNoFee - (HandlingAmt ?? 0) : TrasferredAmtNoFee + (HandlingAmt ?? 0);
-                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
-                if (RemittanceTranResult.wTrasferredAmt % 100 == 50)
-                    RemittanceTranResult.wTrasferredAmt = RemittanceTranResult.wTrasferredAmt - RemittanceTranResult.wTrasferredAmt % 100;
+                modifyTrasferredAmt();
             }
+
+            genRemark();
         }
 
         private void FxRateCalAmount() {
@@ -615,7 +651,7 @@ namespace RollsMary.Others.ViewModel {
                         RemittanceTranResult.wHandlingRate = (decimal)0.3;
                     }
 
-                    HandlingAmt = (decimal)(RemittanceTranResult.wHandlingRate / (decimal)100.0 * TrasferredAmtNoFee);
+                    modifyHandlingAmt();
                     HandlingFeeEnable = true;
                 } else {
                     RemittanceTranResult.wHandlingRate = Decimal.Zero;
@@ -629,9 +665,9 @@ namespace RollsMary.Others.ViewModel {
             __AllowUCAmountHandling = false;
 
             // prevent infinite looping by checking if the "wTrasferredAmt" is changed by trigger or manual
-            var _trigger = (SelectedTranType == "CS") ? (TrasferredAmtNoFee - HandlingAmt) != RemittanceTranResult.wTrasferredAmt : (TrasferredAmtNoFee + HandlingAmt) != RemittanceTranResult.wTrasferredAmt;
+            bool _isTriggerManual = (SelectedTranType == "CS") ? (TrasferredAmtNoFee - HandlingAmt) != RemittanceTranResult.wTrasferredAmt : (UcAmountVM.wAmount + HandlingAmt) != RemittanceTranResult.wTrasferredAmt;
 
-            if (RemittanceTranResult != null && _trigger == true) {
+            if (RemittanceTranResult != null && _isTriggerManual) {
                 if (RemittanceTranResult.wFromFxRate != 0) {
                     UcAmountVM.wAmount = Math.Ceiling((RemittanceTranResult.wTrasferredAmt / RemittanceTranResult.wFromFxRate) + (HandlingAmt ?? 0));
                 } else if (RemittanceTranResult.wFromFxRateDiv != 0) {
@@ -656,12 +692,86 @@ namespace RollsMary.Others.ViewModel {
                     UcAmountVM.wAmount = Math.Ceiling(TrasferredAmtNoFee * RemittanceTranResult.wFromFxRateDiv);
                 }
 
-                RemittanceTranResult.wTrasferredAmt = (SelectedTranType == "CS") ? TrasferredAmtNoFee - (HandlingAmt ?? 0) : TrasferredAmtNoFee + (HandlingAmt ?? 0);
-                //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
-                if (RemittanceTranResult.wTrasferredAmt % 100 == 50)
-                    RemittanceTranResult.wTrasferredAmt = RemittanceTranResult.wTrasferredAmt - RemittanceTranResult.wTrasferredAmt % 100;
+                modifyTrasferredAmt();
+                CalHandlingAmt();
             }
+
+            genRemark();
             __AllowUCAmountHandling = true;
+        }
+
+        private void modifyHandlingAmt() {
+            if (SelectedTranType == "CS") {
+                HandlingAmt = (decimal)(RemittanceTranResult.wHandlingRate / (decimal)100.0 * TrasferredAmtNoFee);
+            } else {
+                HandlingAmt = (RemittanceTranResult.wHandlingRate / (decimal)100.0) * UcAmountVM.wAmount;
+            }
+        }
+
+        private void modifyTrasferredAmt() {
+            if (SelectedTranType == "CS") {
+                RemittanceTranResult.wTrasferredAmt = TrasferredAmtNoFee - (HandlingAmt ?? 0);
+            } else {
+                RemittanceTranResult.wTrasferredAmt = UcAmountVM.wAmount + (HandlingAmt ?? 0);
+            }
+
+            //由於要控制小數點后兩位數，直接前臺顯示的話會有問題，所以這裡直接做處理
+            //if (RemittanceTranResult.wTrasferredAmt % 100 == 50) {
+            //    RemittanceTranResult.wTrasferredAmt = RemittanceTranResult.wTrasferredAmt - RemittanceTranResult.wTrasferredAmt % 100;
+            //}
+        }
+
+        private void genRemark() {
+            if (RemittanceTranResult == null) return;
+
+            string _currNameFrom = (SysInfo.CurrencyList.Where(q => q.wCurrCode == FromCurrCode).FirstOrDefault() == null ? string.Empty : SysInfo.CurrencyList.Where(q => q.wCurrCode == FromCurrCode).FirstOrDefault().wCName);
+            string _currNameTo = (SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault() == null ? string.Empty : SysInfo.CurrencyList.Where(q => q.wCurrCode == ToCurrCode).FirstOrDefault().wCName);
+
+            StringBuilder _remark = new StringBuilder();
+
+            if (SelectedTranType == "CS") {
+                _remark.Append(string.Concat(   //"100萬美金"
+                                                string.Format("{0:#,##0.####}", (UcAmountVM.wAmount / (decimal)10000.0)),
+                                                Lang.global_txtTenk,
+                                                _currNameFrom
+                               ));
+                _remark.Append(string.Concat(   //",匯率7.8"
+                                                ", ",
+                                                Lang.txtRate,
+                                                string.Format("{0:#,##0.####}", RemittanceTranResult.wFromFxRate == 0 ? RemittanceTranResult.wFromFxRateDiv : RemittanceTranResult.wFromFxRate)
+                               ));
+
+                if (HandlingAmt > 0) {
+                    _remark.Append(string.Concat(   //",扣除手續費3.9萬港幣"
+                                                    ", ",
+                                                    Lang.txtDeductedFee,
+                                                    string.Format("{0:#,##0.##}", HandlingAmt),
+                                                    _currNameTo
+                                   ));
+                }
+            } else {
+                _remark.Append(string.Concat(   //"100萬美金"
+                                                string.Format("{0:#,##0.####}", (TrasferredAmtNoFee / (decimal)10000.0)),
+                                                Lang.global_txtTenk,
+                                                _currNameTo
+                               ));
+                _remark.Append(string.Concat(   //",匯率7.8"
+                                                ", ",
+                                                Lang.txtRate,
+                                                string.Format("{0:#,##0.####}", RemittanceTranResult.wFromFxRate == 0 ? RemittanceTranResult.wFromFxRateDiv : RemittanceTranResult.wFromFxRate)
+                               ));
+
+                if (HandlingAmt > 0) {
+                    _remark.Append(string.Concat(   //",扣除手續費3.9萬港幣"
+                                                    ", ",
+                                                    Lang.txtDeductedFee,
+                                                    string.Format("{0:#,##0.##}", HandlingAmt),
+                                                    _currNameFrom
+                                   ));
+                }
+            }
+
+            wRemark = _remark.ToString();
         }
         #endregion
     }

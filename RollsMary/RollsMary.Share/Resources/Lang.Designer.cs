@@ -22725,6 +22725,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣除手續費.
+        /// </summary>
+        public static string txtDeductedFee {
+            get {
+                return ResourceManager.GetString("txtDeductedFee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賬房應{0}客人(扣除手續費).
+        /// </summary>
+        public static string txtDeductedTransferredAmt {
+            get {
+                return ResourceManager.GetString("txtDeductedTransferredAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣除凍結數.
         /// </summary>
         public static string txtDeductFreezeM {
@@ -23864,6 +23882,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExchangeCurrCode {
             get {
                 return ResourceManager.GetString("txtExchangeCurrCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 按匯率兌換為.
+        /// </summary>
+        public static string txtExchangeCurrRateRemark {
+            get {
+                return ResourceManager.GetString("txtExchangeCurrRateRemark", resourceCulture);
             }
         }
         

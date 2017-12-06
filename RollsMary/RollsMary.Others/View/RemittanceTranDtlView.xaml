@@ -128,16 +128,16 @@
                                          NumFxRateBinding="{Binding Path=wFxRate,Mode=TwoWay}"
                                          CurrCodeBinding="{Binding Path=wCurrCode,Mode=TwoWay}" />-->
                         <uc:UcAmountView DataContext="{Binding UcAmountVM,Mode=TwoWay}" />
-                        <TextBlock Text="{x:Static lang:Lang.txtCurrRateRemark}" Style="{StaticResource LabelStyle}" Foreground="Brown" Margin="0,20,0,0"></TextBlock>
+                        <TextBlock Text="{x:Static lang:Lang.txtExchangeCurrRateRemark}" Style="{StaticResource LabelStyle}" Foreground="Brown" Margin="0,20,0,0"></TextBlock>
                         <!--<TextBlock Style="{StaticResource LabelStyle}" Margin="-15,0,0,0" />-->
-                        <TextBox x:Name="tbTrasferredAmtNoFee" Height="33" Text="{Binding TrasferredAmtNoFee,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT }}" PreviewTextInput="NumberValidationTextBox" Width="100" IsReadOnly="False">
+                        <TextBox x:Name="tbTrasferredAmtNoFee" Height="33" Text="{Binding TrasferredAmtNoFee,Converter={StaticResource Amount10kConvertor}, StringFormat={}{0:#,##0.###}}" PreviewTextInput="NumberValidationTextBox" Width="100" IsReadOnly="False">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">
                                     <i:InvokeCommandAction Command="{Binding tbTrasferredAmtNoFee_LostFocusCommmand}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </TextBox>
-                        <TextBlock x:Name="tbAmtNoFeeUnit" Text="{Binding AmtUnit}" VerticalAlignment="Center" Margin="3,0,0,0" FontSize="16" Foreground="{StaticResource LowlightBrush}" />
+                        <TextBlock x:Name="tbAmtNoFeeUnit" Text="{Binding AmtNoFeeUnit}" VerticalAlignment="Center" Margin="3,0,0,0" FontSize="16" Foreground="{StaticResource LowlightBrush}" />
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
@@ -162,7 +162,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                        <TextBlock Text="{x:Static lang:Lang.wDeductedTransferredAmt}" Margin="127,0,0,0" Style="{StaticResource LabelStyle}" />
+                        <TextBlock Text="{Binding DeductedTransferredAmt}" Margin="127,0,0,0" Style="{StaticResource LabelStyle}" />
                         <TextBox x:Name="tbTrasferredAmt" Text="{Binding RemittanceTranResult.wTrasferredAmt, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT }}" Width="100" IsReadOnly="False">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="LostFocus">

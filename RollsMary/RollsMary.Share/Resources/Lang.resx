@@ -24316,4 +24316,13 @@
   <data name="txtRoveRefNo" xml:space="preserve">
     <value>巨額編號</value>
   </data>
+  <data name="txtDeductedFee" xml:space="preserve">
+    <value>扣除手續費</value>
+  </data>
+  <data name="txtDeductedTransferredAmt" xml:space="preserve">
+    <value>賬房應{0}客人(扣除手續費)</value>
+  </data>
+  <data name="txtExchangeCurrRateRemark" xml:space="preserve">
+    <value>按匯率兌換為</value>
+  </data>
 </root>
