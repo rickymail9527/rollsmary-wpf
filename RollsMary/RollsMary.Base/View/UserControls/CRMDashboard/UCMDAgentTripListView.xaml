@@ -335,19 +335,19 @@
                                             Background="AliceBlue"
                                             BorderBrush="LightGray"
                                             BorderThickness="0,0,0,1">
-                                            <Grid Margin="-10,15,0,0">
+                                            <Grid Margin="0,15,0,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="35" />
                                                     <ColumnDefinition Width="26" />
                                                     <ColumnDefinition Width="35" />
-                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="80" />
                                                     <ColumnDefinition Width="75" />
                                                     <ColumnDefinition MinWidth="130" />
                                                     <ColumnDefinition MinWidth="130" />
                                                     <ColumnDefinition MinWidth="130" />
                                                     <ColumnDefinition MinWidth="130" />
-                                                    <ColumnDefinition MinWidth="160" />
+                                                    <ColumnDefinition MinWidth="200" />
                                                     <ColumnDefinition MinWidth="35" />
                                                 </Grid.ColumnDefinitions>
                                                 <Grid.RowDefinitions>
@@ -437,7 +437,7 @@
 
                                                                 <ColumnDefinition MinWidth="130" />
                                                                 <ColumnDefinition MinWidth="130" />
-                                                                <ColumnDefinition MinWidth="160" />
+                                                                <ColumnDefinition MinWidth="200" />
                                                                 <ColumnDefinition MinWidth="35" />
                                                             </Grid.ColumnDefinitions>
                                                             <Grid.RowDefinitions>
@@ -491,18 +491,18 @@
                                                                 IsEnabled="{Binding wHasMDBoss, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}"
                                                                 Style="{DynamicResource FontAwesome}">
                                                                 <Run Text="&#xf0c0;" />
-                                                                    <i:Interaction.Triggers>
+                                                                <i:Interaction.Triggers>
 
                                                                     <i:EventTrigger EventName="MouseEnter">
 
-                                                                        <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowMDBossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+                                                                        <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowMDBossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
 
                                                                     </i:EventTrigger>
 
                                                                 </i:Interaction.Triggers>
                                                                 <TextBlock.ToolTip>
 
-                                                                    <ToolTip Style="{StaticResource  ToolTipStyle}">
+                                                                    <ToolTip Style="{StaticResource ToolTipStyle}">
 
                                                                         <Grid>
                                                                             <StackPanel Orientation="Horizontal">
@@ -512,15 +512,15 @@
                                                                                     Margin="2,0,0,0">
                                                                                     <Ellipse.Fill>
 
-                                                                                        <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
+                                                                                        <ImageBrush ImageSource="{Binding wMDBossPhotoImage}" />
 
                                                                                     </Ellipse.Fill>
                                                                                 </Ellipse>
                                                                                 <StackPanel Orientation="Vertical">
-                                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
+                                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossCName}" />
                                                                                     <StackPanel Orientation="Horizontal">
                                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
+                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossNickName}" />
                                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
                                                                                     </StackPanel>
                                                                                 </StackPanel>
@@ -529,15 +529,15 @@
                                                                         </Grid>
                                                                     </ToolTip>
                                                                 </TextBlock.ToolTip>
-                                                                        
-                                                        </TextBlock>
+
+                                                            </TextBlock>
 
                                                             <StackPanel
                                                                 Grid.Row="0"
                                                                 Grid.Column="4"
                                                                 Orientation="Horizontal">
                                                                 <!--<Image
-                                                               
+
                                                                 Width="30"
                                                                 Height="30"
                                                                 Source="{Binding wPhoto}"
@@ -552,10 +552,10 @@
 
                                                                 <Grid>
                                                                     <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="*"/>
+                                                                        <ColumnDefinition Width="*" />
                                                                     </Grid.ColumnDefinitions>
                                                                     <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="*"/>
+                                                                        <RowDefinition Height="*" />
                                                                     </Grid.RowDefinitions>
 
                                                                     <Ellipse
@@ -566,7 +566,7 @@
                                                                         HorizontalAlignment="Left"
                                                                         StrokeThickness="2">
                                                                         <Ellipse.Stroke>
-                                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
+                                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
                                                                         </Ellipse.Stroke>
                                                                         <Ellipse.Fill>
                                                                             <ImageBrush ImageSource="{Binding wPhoto}" />
@@ -632,7 +632,7 @@
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="7"
-                                                                Text="{Binding wCName}" >
+                                                                Text="{Binding wCName}">
                                                                 <TextBlock.Style>
                                                                     <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
                                                                         <Setter Property="HorizontalAlignment" Value="Left" />
@@ -649,7 +649,7 @@
                                                             <TextBlock
                                                                 Grid.Row="0"
                                                                 Grid.Column="8"
-                                                                Text="{Binding wNickName}" >
+                                                                Text="{Binding wNickName}">
                                                                 <TextBlock.Style>
                                                                     <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
                                                                         <Setter Property="HorizontalAlignment" Value="Left" />
@@ -692,7 +692,7 @@
                                                             <ItemsControl
                                                                 Grid.Row="1"
                                                                 Grid.Column="3"
-                                                                Grid.ColumnSpan="7"
+                                                                Grid.ColumnSpan="9"
                                                                 ItemsSource="{Binding MDAgentTripSubTtlList}"
                                                                 Visibility="{Binding IsShowSubAgentTrip, Converter={StaticResource BoolToVisibilityConverter}, Mode=TwoWay}">
                                                                 <ItemsControl.ItemTemplate>

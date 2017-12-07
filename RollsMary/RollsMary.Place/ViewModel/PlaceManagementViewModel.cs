@@ -1313,7 +1313,7 @@ namespace RollsMary.Place.ViewModel {
 
                 rtnResult = CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd,
                     new ModelBase() { bData = _result },
-                    false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+                    false, ActionType.NONE, false, false, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
                 if (rtnResult)
                     base.Run_CloseCommand(PopupResultType.Success);
             } else {
@@ -1323,7 +1323,7 @@ namespace RollsMary.Place.ViewModel {
 
                 rtnResult = CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd,
                     new ModelBase() { bData = _result },
-                    false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+                    false, ActionType.NONE, false, false, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
                 if (rtnResult)
                     base.Run_CloseCommand(PopupResultType.Success);
             }
@@ -1481,7 +1481,7 @@ namespace RollsMary.Place.ViewModel {
 
 
                     CreatePopupCustom(typeof(PopUpCustomerTravelMeetUpView), this.FunctionCd, new ModelBase() { bData = _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : _UcCompanyVM.SelectedCompany.wCompNo },
-                         false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
+                         false, ActionType.NONE, false, false, false, ScrollBarVisibility.Auto, Lang.txtCustomerTravelMeetUp);
 
                 } else {
 
