@@ -1,4 +1,5 @@
-﻿using CRM.Share.Helper;
+﻿using CRM.Share.Global;
+using CRM.Share.Helper;
 using CRM.Share.Model;
 using CRM.Share.Service;
 using CRM.Share.ShareService;
@@ -1062,7 +1063,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => wDepartmentRequested, ref __wDepartmentRequested, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                        MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        MUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
                             StaffReqLst = MUsersLists.wLst.ToList();
                             __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
@@ -1075,12 +1076,12 @@ namespace CRM.Share.ViewModel.UserControls {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    MUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
                         StaffReqLst = MUsersLists.wLst.ToList();
                         __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                     }
-                    __AllUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+                    __AllUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
                     if (__AllUsersLists.msg.Equals("OK") && __AllUsersLists.wRecordCount > 0) {
                         __AllStaffReqLst = __AllUsersLists.wLst.ToList();
                     }
@@ -1432,7 +1433,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadRequestedClients() {
-            MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+            MUsersLists = Common.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
             if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
                 StaffReqLst = MUsersLists.wLst.ToList();
                 __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
@@ -1924,14 +1925,14 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadStaffFollwed() {
-            GetUsers_ByDept_ShareRp _rp = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+            GetUsers_ByDept_ShareRp _rp = Common.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
             if (_rp.msg.Equals("OK") && _rp.wLst.Count() > 0) {
                 StaffFollLst = _rp.wLst.ToList();
             } else {
                 StaffFollLst = new List<ShareService.GetUsers_ByDeptResult>();
                 wStaffFollwedRid = -1;
             }
-            GetUsers_ByDept_ShareRp _allrp = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+            GetUsers_ByDept_ShareRp _allrp = Common.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang);//__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
             if (_allrp.msg.Equals("OK") && _allrp.wLst.Count() > 0) {
                 __AllstaffFollLst = _allrp.wLst.ToList();
             } else {
