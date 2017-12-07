@@ -113,6 +113,20 @@ namespace CRM.Booking.ViewModel {
                 Set(() => Reason, ref __wReason, value);
             }
         }
+        private string __serviceCounterName;
+        public string ServiceCounterName {
+            get { return this.__serviceCounterName; }
+            set {
+                Set(() => ServiceCounterName, ref __serviceCounterName, value);
+            }
+        }
+        private string __routeName;
+        public string RouteName {
+            get { return this.__routeName; }
+            set {
+                Set(() => RouteName, ref __routeName, value);
+            }
+        }
 
         private int __wFirstTicketNo;
         public int FirstTicketNo {
@@ -302,6 +316,8 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (IsAddMode) {
                 if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wCounterCName) || AllotmentsofFerryRecordResultData.wCounterCName.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.msgServiceCounterError)));
@@ -331,7 +347,41 @@ namespace CRM.Booking.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //場館
+            if (SelectedServiceCounter == null) {
+                if (!string.IsNullOrWhiteSpace(ServiceCounterName) && StrCounterLst != null && StrCounterLst.Count > 0) {
+                    if (StrCounterLst.Where(obj => obj.Title == ServiceCounterName).ToList().Count == 0) {
+                        ServiceCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
+                        return false;
+                    } else {
+                        SelectedServiceCounter = StrCounterLst.Where(dl => dl.Title == ServiceCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceCounterName) && (StrCounterLst == null || StrCounterLst.Count == 0)) {
+                    ServiceCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
+                    return false;
+                }
+            }
+            //航線
+            if (SelectedRoute == null) {
+                if (!string.IsNullOrWhiteSpace(RouteName) && RouteLst != null && RouteLst.Count > 0) {
+                    if (RouteLst.Where(obj => obj.Title == RouteName).ToList().Count == 0) {
+                        RouteName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                        return false;
+                    } else {
+                        SelectedRoute = RouteLst.Where(dl => dl.Title == RouteName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RouteName) && (RouteLst == null || RouteLst.Count == 0)) {
+                    RouteName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 List<SetAllotmentsofFerryRecordResult> list = new List<SetAllotmentsofFerryRecordResult>();
@@ -355,7 +405,7 @@ namespace CRM.Booking.ViewModel {
                              wUpdBy = base.UpdateUserRid ?? 0,
                              wUpdDt = DateTime.Now,
                              wInitialsTkt = string.IsNullOrEmpty(FirstAlphabetoftheTktAllotment) ? string.Empty : FirstAlphabetoftheTktAllotment,
-                             wTicketNum=i,
+                             wTicketNum = i,
                          });
                 }
 

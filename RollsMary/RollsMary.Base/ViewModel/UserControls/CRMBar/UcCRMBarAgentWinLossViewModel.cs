@@ -75,6 +75,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             get { return __GetAgentWinLossDtlList; }
             set {
                 Set(() => GetAgentWinLossDtlList, ref __GetAgentWinLossDtlList, value);
+
+                LoadRatio();
             }
         }
 
@@ -141,7 +143,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             try {
                 prodLst = GetAgentGamingProductsList.Where(x => x.wLocation.Equals(ShowWinLossLocation)).FirstOrDefault();
 
-                if (prodLst.wHasLocation == 'Y' && prodLst.wHasCNY == IsCNY) {
+                if (prodLst.wHasLocation == 'Y') {
 
                     switch (ShowWinLossType) {
                         case "A":
@@ -159,8 +161,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     }
 
                     SUNCRM_GetAgentWinLossDtlResult winlossLst = new BaseService.SUNCRM_GetAgentWinLossDtlResult();
-                    wWinLossRatio_LastMth = (GetAgentWinLossDtlList.Where(x => x.wLocation.Equals(ShowWinLossLocation)).FirstOrDefault().wWinLossRatio_LastMth ?? 0);//.ToString(ConstantString.STR_AMT_FORMAT_TWO);
-                    wWinLossRatio = (GetAgentWinLossDtlList.Where(x => x.wLocation.Equals(ShowWinLossLocation)).FirstOrDefault().wWinLossRatio ?? 0);//.ToString(ConstantString.STR_AMT_FORMAT_TWO);
+                    wWinLossRatio_LastMth = (GetAgentWinLossDtlList.Where(x => x.wLocation.Equals(ShowWinLossLocation) && x.wCurrCode.Equals(CurrCode) && x.wType.Equals(ShowWinLossType)).FirstOrDefault().wWinLossRatio_LastMth ?? 0);//.ToString(ConstantString.STR_AMT_FORMAT_TWO);
+                    wWinLossRatio = (GetAgentWinLossDtlList.Where(x => x.wLocation.Equals(ShowWinLossLocation) && x.wCurrCode.Equals(CurrCode) && x.wType.Equals(ShowWinLossType)).FirstOrDefault().wWinLossRatio ?? 0);//.ToString(ConstantString.STR_AMT_FORMAT_TWO);
 
                 }
             } catch (Exception ex) {

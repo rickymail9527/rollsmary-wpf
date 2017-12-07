@@ -1911,21 +1911,18 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetRoomBookingDetails_MasterResult> GetRoomBookingDetails(GetRoomBookingDetailsRt pRt, ref string pMsg) {
-            List<GetRoomBookingDetails_MasterResult> list = null;
+        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoByRidResult> list = null;
 
             try {
                 using (var dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingDetails_Master(pRt.pOrderNo, pRt.pDate, pRt.pDebitCounterRid, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pRequestAgentCodeIn, pRt.pRequestDeptCd,
-                        pRt.pFollowUpDeptCd, pRt.pBookerTel, pRt.pRoomRid, pRt.pRoomSerialNo, pRt.pReceiptNo, pRt.pConfirmNo, pRt.pRoomNo, pRt.pGetKeyMethod,
-                        pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckInDate, pRt.pNote, pRt.pHotelBookingRID, pRt.pRoomBookingRID, pRt.pTravelPkgRid,
-                        pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetRoomBookingDetails", e);
+                AcsUtils.WriteEvtLog("MasterInfo.GetRoomBookingRefNoByRid", e);
             }
 
             return list;

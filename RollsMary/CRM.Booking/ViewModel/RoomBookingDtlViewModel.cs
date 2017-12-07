@@ -1101,7 +1101,7 @@ namespace CRM.Booking.ViewModel {
             IsBusy = true;
 
             //工作日誌、不達標【相關訂務】
-            if (ParamIn.bActionType == ActionType.UPDATE && new[] { "WorkLogLst", "TaskSheetDtl", "UnqualifiedDtl" }.Contains(ParamIn.bPageActionType?.ToString())) {
+            if (ParamIn.bActionType == ActionType.UPDATE) {
                 ParamIn.bData = null;
                 var result = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingDetails(new GetRoomBookingDetailsRt {
                     pRoomBookingRID = ParamIn.bRowID,
@@ -2013,6 +2013,9 @@ namespace CRM.Booking.ViewModel {
                 if (_clientRp.msg.Equals("OK") && _clientRp.wRecordCount > 0) {
                     //PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingIdResult>(_clientRp.wLst);
                     if (_clientRp.wLst.Count() > 0) {
+                        foreach (var p in _clientRp.wLst) {
+                            p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                        }
                         PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientRp.wLst.Where(obj => obj.wRequesterAcc.ToString() == UcStrCounterAndAccountVM.wAccountRequested));
                     }
                 } else

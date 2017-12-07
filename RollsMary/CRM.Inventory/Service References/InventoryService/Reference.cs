@@ -16153,6 +16153,9 @@ namespace CRM.Inventory.InventoryService {
         private long wStockAdjustmentDtlRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wStockAdjustmentRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wUnitCostHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16436,6 +16439,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStockAdjustmentDtlRidField.Equals(value) != true)) {
                     this.wStockAdjustmentDtlRidField = value;
                     this.RaisePropertyChanged("wStockAdjustmentDtlRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wStockAdjustmentRid {
+            get {
+                return this.wStockAdjustmentRidField;
+            }
+            set {
+                if ((this.wStockAdjustmentRidField.Equals(value) != true)) {
+                    this.wStockAdjustmentRidField = value;
+                    this.RaisePropertyChanged("wStockAdjustmentRid");
                 }
             }
         }

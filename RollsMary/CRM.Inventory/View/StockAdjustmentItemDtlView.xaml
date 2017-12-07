@@ -166,10 +166,10 @@
                                                 </Button.Content>
                                             </Button>-->
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8"  Visibility="{Binding IsVisCtrl}">
                                             <TextBlock Style="{StaticResource LabelStyle}" IsEnabled="True" Text="{x:Static lang:Lang.txtLotNoAndBatchNo}"></TextBlock>
                                             <ComboBox ItemsSource="{Binding LotNoLst}" SelectedValue="{Binding SelectedLotNo, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>
-                                            <Button Content="{x:Static lang:Lang.action_INSERT_type}" Command="{Binding NewDtlCmd}" Margin="20,0,0,0" Visibility="{Binding IsVisCtrl}"/>
+                                            <Button Content="{x:Static lang:Lang.action_INSERT_type}" Command="{Binding NewDtlCmd}" Margin="20,0,0,0"/>
                                         </StackPanel>
                                         <b:ListViewEx  
                                             ItemsSource="{Binding  StockAdjustmentItemLstData}"

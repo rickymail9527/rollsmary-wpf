@@ -507,6 +507,21 @@ namespace CRM.Booking.ViewModel {
                 Set(() => LeadingServiceStatus, ref _leadingServicestatus, value);
             }
         }
+        private string _supplierName;
+        public string SupplierName {
+            get { return this._supplierName; }
+            set {
+                Set(() => SupplierName, ref _supplierName, value);
+            }
+        }
+        private string _regionName;
+        public string RegionName {
+            get { return this._regionName; }
+            set {
+                Set(() => RegionName, ref _regionName, value);
+            }
+        }
+
 
         private string _statusName;
         public string StatusName {
@@ -1580,7 +1595,7 @@ namespace CRM.Booking.ViewModel {
         private bool BeforeSaveBookingResult() {
             SetBookingDetailObject();
 
-            if (!ValiStrCounterAndAccount()) return false;
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeLEADINGSERVICE_Core, " " + Lang.wDebitServiceCounter)));
                 return false;
@@ -1621,7 +1636,7 @@ namespace CRM.Booking.ViewModel {
 
             return true;
         }
-        private bool ValiStrCounterAndAccount() {
+        private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffReqName) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -1715,6 +1730,38 @@ namespace CRM.Booking.ViewModel {
                 } else if (!string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.RequestedStrCounterName) && (UcStrCounterAndAccountVM.ServiceCountLst == null || UcStrCounterAndAccountVM.ServiceCountLst.Count == 0)) {
                     UcStrCounterAndAccountVM.RequestedStrCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.wStrCntRequestedForBookingNotExists);
+                    return false;
+                }
+            }
+            //供應商
+            if (SelectedSupplier == null) {
+                if (!string.IsNullOrWhiteSpace(SupplierName) && SupplierLst != null && SupplierLst.Count > 0) {
+                    if (SupplierLst.Where(obj => obj.Title == SupplierName).ToList().Count == 0) {
+                        SupplierName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        SelectedSupplier = SupplierLst.Where(dl => dl.Title == SupplierName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SupplierName) && (SupplierLst == null || SupplierLst.Count == 0)) {
+                    SupplierName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            // 地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRegionError);
                     return false;
                 }
             }

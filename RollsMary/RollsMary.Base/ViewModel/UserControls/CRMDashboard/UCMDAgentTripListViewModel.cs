@@ -254,6 +254,19 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         //客戶跟進及追蹤的頂端的年月
         private string __YearMth;
         public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
+
+
+        private string __role;
+        public string Role {
+            get { return __role; }
+            set { Set(() => Role, ref __role, value); }
+        }
+
+        private long __teamRID;
+        public long TeamRID {
+            get { return __teamRID; }
+            set { Set(() => TeamRID, ref __teamRID, value); }
+        }
         #endregion
         private void onSearchTripListCommand() {
             if (UcMDMonthScheduleVM != null) {
@@ -374,7 +387,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                     pLineGrp = LoginInfo.wLineGrp,
                     pUsrRid = LoginInfo.wUserRid,
                     pConditionYearMth = YearMth,
-                    pSearchXML = SearchPanelVM.GetSearchXML()
+                    pSearchXML = SearchPanelVM.GetSearchXML(),
+                    pRole = Role,
+                    pTeamRID = TeamRID
                 };
                 IsBusy = true;
                 GetMDAgentTripList_MonthSchedule_MDDRp _rp = await __repository.GetMDAgentTripList_MonthSchedule_MDD(_rt);
@@ -441,7 +456,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 pLineGrp = LoginInfo.wLineGrp,
                 pUsrRid = LoginInfo.wUserRid,
                 pConditionYearMth = YearMth,
-                pSearchXML = SearchPanelVM.GetSearchXML()
+                pSearchXML = SearchPanelVM.GetSearchXML(),
+                pRole = Role,
+                pTeamRID = TeamRID
             };
             try {
                 IsAgBusy = true;
@@ -559,7 +576,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                 pLineGrp = LoginInfo.wLineGrp,
                                 pUsrRid = LoginInfo.wUserRid,
                                 pConditionYearMth = YearMth,
-                                pSearchXML = SearchPanelVM.GetSearchXML()
+                                pSearchXML = SearchPanelVM.GetSearchXML(),
+                                pRole = Role,
+                                pTeamRID = TeamRID
                             };
 
                             GetMDAgentTripDtlList_Month_MDDRp _dtlRp = await __repository.GetMDAgentTripDtlList_Month_MDD(_dtlRt);

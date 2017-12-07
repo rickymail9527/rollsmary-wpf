@@ -1255,8 +1255,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private List<GetRoomBookingDetailsResult> __roomBookingDetailsResult;
-        public List<GetRoomBookingDetailsResult> RoomBookingDetailsResult {
+        private List<GetRoomBookingLstResult> __roomBookingDetailsResult;
+        public List<GetRoomBookingLstResult> RoomBookingDetailsResult {
             get { return __roomBookingDetailsResult; }
             set {
                 Set(() => RoomBookingDetailsResult, ref __roomBookingDetailsResult, value);
@@ -3248,7 +3248,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void EditRoomRoomBookingRecord(object pRecord) {
-            GetRoomBookingDetailsResult _result = pRecord as GetRoomBookingDetailsResult;
+            GetRoomBookingLstResult _result = pRecord as GetRoomBookingLstResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
             if (BookingTravelPackageResultData != null) {
@@ -3506,6 +3506,7 @@ namespace CRM.Booking.ViewModel {
                     if (response.wLst.Count() > 0) {
                         GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(response.wLst);
                         foreach (GetPassengerDetailsByBookingId_BookingResult result in GetPassengerDetailsByBookingIdResult) {
+                            result.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == result.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
                             SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
                             _setPassengerDetailsResult.RowID = result.RowID;
                             _setPassengerDetailsResult.wBookingRid = result.wBookingRid;
@@ -3604,19 +3605,19 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRoomBookingData(long pPackageId, bool pIsFirstLoad = false) {
             try {
-                GetRoomBookingDetailsRt _rt = new GetRoomBookingDetailsRt() {
+                GetRoomBookingLstRt _rt = new GetRoomBookingLstRt() {
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bLangCd = LoginInfo.wUsrSysLang,
                     pTravelPkgRid = pPackageId
                 };
-                GetRoomBookingDetailsRp _u = __repository.GetRoomBookingDetails(_rt);
+                GetRoomBookingLstRp _u = __repository.GetRoomBookingLst(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-                        GetRoomBookingDetailsResult[] _lst = _u.wLst;
-                        RoomBookingDetailsResult = new List<GetRoomBookingDetailsResult>(_lst);
+                        GetRoomBookingLstResult[] _lst = _u.wLst;
+                        RoomBookingDetailsResult = new List<GetRoomBookingLstResult>(_lst);
                     } else {
-                        RoomBookingDetailsResult = new List<GetRoomBookingDetailsResult>();
+                        RoomBookingDetailsResult = new List<GetRoomBookingLstResult>();
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);

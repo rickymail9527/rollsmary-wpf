@@ -160,6 +160,22 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            // 簽發地
+            if (SelectedIssueAt == null) {
+                if (!string.IsNullOrWhiteSpace(IssueAtName) && PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0) {
+                    if (PersonTraveIssueAt.Where(obj => obj.Title == IssueAtName).ToList().Count == 0) {
+                        IssueAtName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                        return false;
+                    } else {
+                        SelectedIssueAt = PersonTraveIssueAt.Where(dl => dl.Title == IssueAtName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(IssueAtName) && (PersonTraveIssueAt == null || PersonTraveIssueAt.Count == 0)) {
+                    IssueAtName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                    return false;
+                }
+            }
             if (PersonTravelResultData.wPersonRID.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
                 return false;
@@ -474,6 +490,11 @@ namespace CRM.Booking.ViewModel {
         public string AccountNo {
             get { return this.__accountNo; }
             set { Set(() => AccountNo, ref __accountNo, value); }
+        }
+        private string __issueAtName;
+        public string IssueAtName {
+            get { return this.__issueAtName; }
+            set { Set(() => IssueAtName, ref __issueAtName, value); }
         }
 
         public void DropBox_DragOver(object sender, DragEventArgs e) {

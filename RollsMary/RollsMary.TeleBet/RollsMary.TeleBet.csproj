@@ -377,35 +377,7 @@
     <None Include="Service References\TelebetService\TelebetService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\TelebetService\TelebetService1.wsdl" />
     <None Include="Service References\TelebetService\TelebetService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService103.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService104.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService105.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService106.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService107.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\TelebetService\TelebetService108.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TelebetService\TelebetService2.xsd">
@@ -429,9 +401,6 @@
     <None Include="Service References\TelebetService\TelebetService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\TelebetService\TelebetService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\TelebetService\" />
@@ -450,9 +419,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\TelebetService\TelebetService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

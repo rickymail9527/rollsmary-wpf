@@ -238,7 +238,7 @@ namespace RollsMary.TeleBet.ViewModel {
             if (_rp.wLst.Count() > 0) {
                 TelebetTranDtlResult = _rp.wLst.FirstOrDefault();
                 if (IsEastBetNewFlow == "Y") {
-                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOUGuid) ||
                     !string.IsNullOrEmpty(TelebetTranDtlResult.wGuid))
                         wEnbleRollAmount = false;
                     else
@@ -249,13 +249,13 @@ namespace RollsMary.TeleBet.ViewModel {
                     else
                         wIsEnabledBPlay = true;
 
-                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo))
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wIOUGuid))
                         wCapitalType = "IOU";
                     else
                         wCapitalType = "CASH";
 
                 } else {
-                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wHoldRefNo) || !string.IsNullOrEmpty(TelebetTranDtlResult.wIOURefNo) ||
+                    if (!string.IsNullOrEmpty(TelebetTranDtlResult.wHoldRefNo) || !string.IsNullOrEmpty(TelebetTranDtlResult.wIOUGuid) ||
                         !string.IsNullOrEmpty(TelebetTranDtlResult.wGuid) || !string.IsNullOrEmpty(TelebetTranDtlResult.wBPlayRefNo))
                         wEnbleRollAmount = false;
                     else

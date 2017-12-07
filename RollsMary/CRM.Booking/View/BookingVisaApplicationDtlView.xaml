@@ -354,7 +354,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=TCPSuggestionProvider}"
-                                            Text=""
+                                            Text="{Binding CollPointName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding

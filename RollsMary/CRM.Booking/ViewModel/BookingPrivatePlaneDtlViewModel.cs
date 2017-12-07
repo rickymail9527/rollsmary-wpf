@@ -3488,6 +3488,9 @@ namespace CRM.Booking.ViewModel {
             if (wBookingRid > 0) {
                 var _clientList = __repository.GetPassengerDetailsId(new BookingService.GetPassengerDetailsByBookingIdRt() { pBookingRid = wBookingRid, pwType = PASSENGER_TYPE.PRIVATE_PLANE, pwLangCd = LoginInfo.wUsrSysLang });
                 if (_clientList.msg.Equals("OK") && _clientList.wRecordCount > 0) {
+                    foreach (var p in _clientList.wLst) {
+                        p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                    }
                     GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientList.wLst);
                 }
             }

@@ -176,6 +176,22 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetCustWinLossTran_MDAgentTypeRp> GetCustWinLossTran_MDAgentType(long rowid) {
+            GetCustWinLossTran_MDAgentTypeRp _rtn = new GetCustWinLossTran_MDAgentTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GetByRowIdRt _rt = new GetByRowIdRt() {
+                        RowID = rowid
+                    };
+                    _rtn = await _client.GetCustWinLossTran_MDAgentTypeAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetTableDtl_ByTableCodeInRp> GetTableDtl_ByTableCodeIn(string pTableCodeIn, int pPageSize, int pPageNum) {
             GetTableDtl_ByTableCodeInRp _rtn = new GetTableDtl_ByTableCodeInRp();
             using (var _client = CreateClient()) {

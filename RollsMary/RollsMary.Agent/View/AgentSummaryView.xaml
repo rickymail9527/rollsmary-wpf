@@ -5114,7 +5114,7 @@
                                 Tag="GetCustWinLossTranListResult">
                                 <b:ListViewEx.View>
                                     <GridView>
-                                        <GridViewColumn Header="">
+                                        <!--<GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <Button Command="{Binding Path=DataContext.PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" Style="{StaticResource ButtonStyle_ListView_PopEditDetail}">
@@ -5128,9 +5128,7 @@
                                                     </Button>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-
-
-                                        </GridViewColumn>
+                                        </GridViewColumn>-->
                                         <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtCage}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.global_txtCustName}" />
                                         <GridViewColumn CellTemplate="{StaticResource Template_CapitalRemark}" Header="{x:Static lang:Lang.global_txtCapitalRemark}" />

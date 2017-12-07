@@ -3409,6 +3409,24 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = 9999
             });
             if (_clientRp.msg.Equals("OK") && _clientRp.wRecordCount > 0) {
+                foreach (var p in _clientRp.wLst) {
+                    p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                    p.wAirportTravelClass = SysInfo.mCRMDBLookup.Where(x => x.wType == "AIR_CLASS" && x.wCode == p.wAirportTravelClass.Trim() && x.wStatus == 'A').FirstOrDefault()?.wTitle;
+                    if (!string.IsNullOrEmpty(p.wDepartureAirport) && p.wDepartureAirport != " ") {
+                        string[] s = p.wDepartureAirport.Split(',');
+                        string temp = s[2].ToString();
+                        s[2] = SysInfo.mCRMDBLookup.Where(x => x.wType == "CITY" && x.wCode == temp.Trim() && x.wStatus == 'A').FirstOrDefault()?.wTitle;
+                        p.wDepartureAirport = s[0] + "," + s[1] + "," + s[2];
+
+                    }
+                    if (!string.IsNullOrEmpty(p.wArrivalAirport) && p.wArrivalAirport != " ") {
+                        string[] s = p.wArrivalAirport.Split(',');
+                        string temp = s[2].ToString();
+                        s[2] = SysInfo.mCRMDBLookup.Where(x => x.wType == "CITY" && x.wCode == temp.Trim() && x.wStatus == 'A').FirstOrDefault()?.wTitle;
+                        p.wArrivalAirport = s[0] + "," + s[1] + "," + s[2];
+                    }
+                }
+
                 PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientRp.wLst);
                 OriginalPassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientRp.wLst);
             } else {

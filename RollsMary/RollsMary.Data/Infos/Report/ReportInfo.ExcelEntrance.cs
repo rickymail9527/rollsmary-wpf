@@ -1150,6 +1150,12 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExMDShiftUsrTemplate(__valCollect);
                     break;
 
+                #region 博彩信貸日誌
+                case "RRPTGAMBLINGIOU":
+                    _rpt = new ExRptGamblingIOU(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

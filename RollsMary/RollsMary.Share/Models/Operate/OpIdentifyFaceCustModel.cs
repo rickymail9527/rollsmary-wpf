@@ -52,5 +52,10 @@ namespace RollsMary.Share.Models.Operate {
         [DataMember]
         public bool wIsSelected { get; set; }
 
+        [DataMember]
+        public char? wIsBlackList { get; set; }
+        [DataMember]
+        public string wBlackListRemark { get; set; }
+
     }
 }

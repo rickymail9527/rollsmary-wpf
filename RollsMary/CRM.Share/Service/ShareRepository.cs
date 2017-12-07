@@ -1012,9 +1012,9 @@ namespace CRM.Share.Service {
             }
         }
 
-        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
+        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetRoomBookingDetails(pRt);
+                return _client.GetRoomBookingRefNoByRid(pRt);
             }
         }
 

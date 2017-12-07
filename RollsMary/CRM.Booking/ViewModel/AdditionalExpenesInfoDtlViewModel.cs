@@ -1584,9 +1584,12 @@ namespace CRM.Booking.ViewModel {
                 __bookingType = "TOURGUIDE";
             if (getAdditionalExpensesResult.wParentBookingType != null && getAdditionalExpensesResult.wParentBookingType.Equals("HOTEL"))
                 _bookingRid = getAdditionalExpensesResult.wRoomBookingRid;
+            string[] temp = new[] { "AIRTICKET", "CS", "HELI", "FERRY", "TRAVEL_PACKAGE", "PP", "VISA", "PICKUPSERVICE", "TOURGUIDE", "HOTEL" };
             var response = await __repository.GetPassengerDetailsIdAsync(new BookingService.GetPassengerDetailsByBookingIdRt() { pBookingRid = _bookingRid, pwType = __bookingType, pwLangCd = LoginInfo.wUsrSysLang });
             if (response != null && response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
                 foreach (var result in response.wLst) {
+                    result.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == result.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                    result.wPersonTravelDocTypeName = temp.Contains(result.wPersonTravelDocTypeName) ? result.wPersonTravelDocTypeName : SysInfo.mCRMDBLookup.Where(x => x.wType == "ID_TYPE" && x.wCode == result.wPersonTravelDocTypeName.Trim()).FirstOrDefault()?.wTitle;
                     if (result.wRefNo != null) {
                         result.wRefNo = result.wRefNo;
                     }

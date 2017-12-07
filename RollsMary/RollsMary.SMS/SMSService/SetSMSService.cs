@@ -63,6 +63,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pSMSAgentFollowUpdModel = _result.pSMSAgentFollowUpdModel;
 
                 _smsRt.pIsAddCapital = _result.pIsAddCapital;
+                _smsRt.pIsPreStatusAddCap = _result.pIsPreStatusAddCap;
                 if (_result.pRowIDList != null)
                     _smsRt.pRowIDList = _result.pRowIDList.ToArray();
                 SetTransferSMSRp _sms = __repository.SetTransferSMS(_smsRt);

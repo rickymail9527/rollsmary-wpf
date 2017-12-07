@@ -661,6 +661,11 @@ namespace CRM.Booking.ViewModel {
             get { return this.__lockMessage; }
             set { Set(() => LockMessage, ref __lockMessage, value); }
         }
+        public string __regionName;
+        public string RegionName {
+            get { return this.__regionName; }
+            set { Set(() => RegionName, ref __regionName, value); }
+        }
 
         public static List<GetHotel_BookingResult> HotelNameLstTemp { get; set; }
         #endregion PROPERTY
@@ -679,7 +684,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (!ValiStrCounterAndAccount()) return false;
+            if (!ValidateAutoComplete()) return false;
             //if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
             //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRequest, " " + Lang.wDebitServiceCounter)));
             //    return false;
@@ -727,7 +732,7 @@ namespace CRM.Booking.ViewModel {
 
             return base.Before_SaveCommand();
         }
-        private bool ValiStrCounterAndAccount() {
+        private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffReqName) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -824,6 +829,23 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                    return false;
+                }
+            }
+
             return true;
         }
 
