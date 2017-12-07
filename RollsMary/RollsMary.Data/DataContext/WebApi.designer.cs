@@ -148143,7 +148143,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wAgentCodeIn;
 		
-		private string _wIsHighDeposit;
+		private System.Nullable<char> _wIsHighDeposit;
 		
 		private string _wCommCondition;
 		
@@ -148159,7 +148159,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(1)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -148175,8 +148175,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighDeposit", DbType="VarChar(1)")]
-		public string wIsHighDeposit
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighDeposit", DbType="Char(1)")]
+		public System.Nullable<char> wIsHighDeposit
 		{
 			get
 			{
@@ -148191,7 +148191,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommCondition", DbType="VarChar(1)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommCondition", DbType="VarChar(20)")]
 		public string wCommCondition
 		{
 			get
