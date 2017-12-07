@@ -306,6 +306,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "credit_tags")]
         public List<credit_tags> wcredit_tags { get; set; }
 
+        [JsonProperty(PropertyName = "preset_credit_amount_HKD")]
+        public decimal preset_credit_amount_HKD { get; set; }
+
         public AgentCreditModel() {
             Code = "";
             Message = "";
@@ -436,6 +439,77 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
     #endregion GetAgentGamingProducts
+
+    #region GetAgentCreditHistory
+    public class GetAgentCreditHistoryModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "DataSet_CreditPreset")]
+        public List<credit_preset_dataset> wDataSet_CreditPreset { get; set; }
+
+        [JsonProperty(PropertyName = "DataSet_CreditV2")]
+        public List<credit_dataset> wDataSet_CreditV2 { get; set; }
+    }
+
+    public class credit_preset_dataset {
+        [JsonProperty(PropertyName = "RowNum")]
+        public int RowNum { get; set; }
+
+        [JsonProperty(PropertyName = "wCurrCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditStartDate")]
+        public DateTime? wCreditStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditEndDate")]
+        public DateTime? wCreditEndDate { get; set; }
+
+        [JsonProperty(PropertyName = "wRemark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditCapitalAmt")]
+        public decimal wCreditCapitalAmt { get; set; }
+    }
+
+    public class credit_dataset {
+        [JsonProperty(PropertyName = "wCreditAmt")]
+        public decimal wCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCashLoanAmt")]
+        public decimal wCashLoanAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCapitalAmt")]
+        public decimal wCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditCapitalAmt")]
+        public decimal wCreditCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wMthInterestAmt")]
+        public decimal wMthInterestAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wUpdDt")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "wMasterCasinoCreditAmt")]
+        public decimal wMasterCasinoCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wRemark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wURemark")]
+        public string wURemark { get; set; }
+
+        [JsonProperty(PropertyName = "wForeignCapitalAmt")]
+        public decimal wForeignCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCurrCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "wSetAmtDate")]
+        public DateTime? wSetAmtDate { get; set; }
+    }
+    #endregion GetAgentCreditHistory
 
     public class AgentExpensesModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "agent_codein")]

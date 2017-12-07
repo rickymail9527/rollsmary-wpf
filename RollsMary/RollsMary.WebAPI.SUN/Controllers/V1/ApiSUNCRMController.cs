@@ -507,6 +507,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wTtlRealOutStanding_N = _m.wTtlRealOutStanding_N ?? 0;
                         _rtn.wTtlRealOutStanding_OD = _m.wTtlRealOutStanding_OD ?? 0;
                         _rtn.wcredit_tags = Getcredit_tags(task_SUNCRM_GetAgentCredit_tags.Result);
+                        _rtn.preset_credit_amount_HKD = _m.wCreditCapitalAmt ?? 0;
 
                     }
 
@@ -1800,6 +1801,99 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion 1.20 SUNCRM_GetIsAgentFollow
+
+        #region 1.21 SUNCRM_GetAgentCreditHistory
+
+        [HttpPost]//1.21 GetAgentCreditHistory
+        public GetAgentCreditHistoryModel GetAgentCreditHistory(string token, string user_id, string agent_codein) {
+
+            GetAgentCreditHistoryModel _rtn = new GetAgentCreditHistoryModel();
+            List<SUNCRM_GetAgentCreditHistoryPresetResult> _list = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetAgentCreditHistoryPreset(agent_codein, ref __errMsg);
+
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wDataSet_CreditPreset = Get_credit_preset_dataset(_list);
+                    _rtn.wDataSet_CreditV2 = Get_credit_dataset(agent_codein);
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGENTCREDITHISTORY", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        public List<credit_preset_dataset> Get_credit_preset_dataset(List<SUNCRM_GetAgentCreditHistoryPresetResult> rst) {
+            string msg = "";
+            List<credit_preset_dataset> lst = new List<credit_preset_dataset>();
+
+            foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+
+                lst.Add(new credit_preset_dataset() {
+                    RowNum = _m.RowNum ?? 0,
+                    wCurrCode = _m.wCurrCode,
+                    wCreditStartDate = _m.wCreditStartDate,
+                    wCreditEndDate = _m.wCreditEndDate,
+                    wRemark = _m.wRemark,
+                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0
+                });
+            }
+
+            return lst;
+        }
+
+        public List<credit_dataset> Get_credit_dataset(string pAgentCodeIn) {
+            string msg = "";
+            List<credit_dataset> _lst = new List<credit_dataset>();
+
+            List<SUNCRM_GetAgentCreditHistoryResult> rst = new List<SUNCRM_GetAgentCreditHistoryResult>();
+            rst = _webApiInfo.SUNCRM_GetAgentCreditHistory(pAgentCodeIn, ref msg).ToList();
+
+            foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
+
+                _lst.Add(new credit_dataset() {
+                    wCreditAmt = _m.wCreditAmt ?? 0,
+                    wCashLoanAmt = _m.wCashLoanAmt ?? 0,
+                    wCapitalAmt = _m.wCapitalAmt ?? 0,
+                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0,
+                    wMthInterestAmt = _m.wMthInterestAmt ?? 0,
+                    wUpdDt = _m.wUpdDt,
+                    wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt ?? 0,
+                    wRemark = _m.wRemark,
+                    wURemark = _m.wURemark,
+                    wForeignCapitalAmt = _m.wForeignCapitalAmt ?? 0,
+                    wCurrCode = _m.wCurrCode,
+                    wSetAmtDate = _m.wSetAmtDate
+                });
+            }
+
+            return _lst;
+        }
+
+        #endregion SUNCRM_GetAgentCreditHistory
 
         #region 1.22 GetAgentActivityDate
         [HttpPost]//1.22 GetAgentActivityDate
