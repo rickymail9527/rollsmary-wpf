@@ -236,6 +236,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Visibility __IsVisCtrl;
+        public Visibility IsVisCtrl {
+            get { return __IsVisCtrl; }
+            set {
+                Set(() => IsVisCtrl, ref __IsVisCtrl, value);
+            }
+        }
+
         private string _SelectedOutWarehouse;
         public string SelectedOutWarehouse {
             get { return this._SelectedOutWarehouse; }
@@ -369,11 +377,12 @@ namespace CRM.Inventory.ViewModel {
             IsEnable_ItemLst = true;
             IsEnable_Details = true;
             IsVisAddButton = Visibility.Visible;
+            IsVisCtrl = Visibility.Visible;
 
             if (ParamIn.bData != null) {
                 if (ParamIn.bData is ActionInventoryStockAdjustmentRt) {
 
-                    ActionInventoryStockAdjustmentDtlData = new ActionInventoryStockAdjustmentRt();                    
+                    ActionInventoryStockAdjustmentDtlData = new ActionInventoryStockAdjustmentRt();
 
                     var _plst = (((ActionInventoryStockAdjustmentRt)ParamIn.bData).pLst.Select(s => Utils.CloneObject(s)).ToArray());
                     List<GetStockAdjustmentResult> _pList = new List<GetStockAdjustmentResult>();
@@ -423,6 +432,7 @@ namespace CRM.Inventory.ViewModel {
                             IsEnable_Details = false;
                             IsVisAddButton = Visibility.Collapsed;
                             Set_CommandEnable(CommandLst.SaveCommand, false);
+                            IsVisCtrl = Visibility.Collapsed;
                         }
                     }
                 } else if (ParamIn.bData is GetStockAdjustmentResult) {
@@ -432,6 +442,7 @@ namespace CRM.Inventory.ViewModel {
                         IsEnable_Details = false;
                         IsVisAddButton = Visibility.Collapsed;
                         Set_CommandEnable(CommandLst.SaveCommand, false);
+                        IsVisCtrl = Visibility.Collapsed;
                     }
                 }
             }
@@ -475,6 +486,9 @@ namespace CRM.Inventory.ViewModel {
                 return;
             } else if (string.IsNullOrEmpty(SelectedLotNo)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtLotNoAndBatchNo)));
+                return;
+            } else if (StockAdjustmentItemLstData != null && StockAdjustmentItemLstData.Count > 0 && StockAdjustmentItemLstData.Where(q => q.wPurchaseRid == Func.ConvertStringToInt64(SelectedLotNo)).Any()) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgCannotInputDuplicate, " - ", Lang.txtLotNoAndBatchNo));
                 return;
             }
 
@@ -668,16 +682,18 @@ namespace CRM.Inventory.ViewModel {
 
             if (list?.Any() == true) {
                 list.ToList().ForEach(fe => fe.wIsEnableConfirmQty = (ActionInventoryStockAdjustmentDtlData.pLst.Select(s => s.wAdjustmentStatus).FirstOrDefault() == "OPEN" ? true : false));
-                //StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>(list);
-
-                foreach (GetStockAdjustmentItemLstResult _rc in list) {
+                //StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>(list);                
+                foreach (GetStockAdjustmentItemLstResult _rc in list) {               
                     _isUpdateGrid = true;
-                    _rc.wConfirmQty = _rc.wQty;
                     _rc.wOrgQty = StockInventoryLstResultData.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Select(s => s.wQty - s.wOnHoldQty).FirstOrDefault();
+                    // _rc.wConfirmQty = _rc.wQty;                   
                     _isUpdateGrid = false;
                     GetStockAdjustmentItemLstResult _rec = new GetStockAdjustmentItemLstResult();
                     _rec = _rc.CastWithPropertyNames<GetStockAdjustmentItemLstResult>();
                     StockAdjustmentItemLstData.Add(_rec);
+                }
+                if (StockAdjustmentItemLstData != null && StockAdjustmentItemLstData.Count > 0) {
+                    StockAdjustmentItemLstData.Foreach(fe => fe.wConfirmQty = fe.wQty);
                 }
                 IsEnable_SearchItem = false;
                 IsEnable_CatergoryLst = false;
@@ -745,7 +761,7 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
                 return false;
             }
-            if (StockAdjustmentItemLstData!=null && StockAdjustmentItemLstData.Count > 0) {
+            if (StockAdjustmentItemLstData != null && StockAdjustmentItemLstData.Count > 0) {
                 if (StockAdjustmentItemLstData.Where(q => q.wQty == 0).Any()) {
                     ShowMessage(DialogType.Caution, Lang.msg_QuantityCanNotBeZero);
                     return false;
@@ -843,7 +859,7 @@ namespace CRM.Inventory.ViewModel {
                         }
                     }
 
-                    foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty > 0).ToList()) {
+                    foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty != 0).ToList()) {
                         GetStockAdjustmentItemLstResult _newItem = new GetStockAdjustmentItemLstResult();
                         _newItem.RecordState = "I";
                         _newItem.RowID = 0;
@@ -896,7 +912,7 @@ namespace CRM.Inventory.ViewModel {
                         _rc.RecordState = "D";
                     }
 
-                    foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty > 0).ToList()) {
+                    foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty != 0).ToList()) {
                         GetStockAdjustmentItemLstResult _newItem = new GetStockAdjustmentItemLstResult();
                         _newItem.RecordState = "I";
                         _newItem.RowID = 0;
