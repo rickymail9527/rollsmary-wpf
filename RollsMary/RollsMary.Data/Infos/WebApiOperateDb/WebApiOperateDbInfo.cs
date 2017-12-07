@@ -422,7 +422,8 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                                         AgentCodeIn = o.wAgentCodeIn,
                                         CustCName = o.wCustCName,
                                         CustomerID = o.RowID ?? 0,
-                                        IsFromParam = "Y"
+                                        IsFromParam = "Y",
+                                        NickName = o.wNickName
                                     }).ToList();
 
                         _backCustLst = _getCustLst.Where(r => r.wIsBlackList == 'Y').ToList();
@@ -505,19 +506,20 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                                 //获取相似客人信息
                                 List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml).ToList();
                                 if (_infoList != null && _infoList.Count() > 0) {
-                                    _custLst.AddRange(_infoList.Select(s => new OpCustBlackModel() { CustomerID = s.wCustomerRID ?? 0, CustCName = s.wCustCName, AgentCodeIn = s.wAgentCodeIn, IsFromParam = "N" }));
+                                    _custLst.AddRange(_infoList.Select(s => new OpCustBlackModel() { CustomerID = s.wCustomerRID ?? 0, CustCName = s.wCustCName, AgentCodeIn = s.wAgentCodeIn, IsFromParam = "N", NickName = s.wCustNickName }));
                                 }
                             }
                             #endregion
 
                             List<OpCustBlackModel> _custInfo = (from o in _custLst
-                                                                group o by new { o.AgentCodeIn, o.AgentDisplay, o.CustomerID, o.CustCName, o.IsFromParam } into g
+                                                                group o by new { o.AgentCodeIn, o.AgentDisplay, o.CustomerID, o.CustCName, o.IsFromParam, o.NickName } into g
                                                                 select new OpCustBlackModel {
                                                                     AgentCodeIn = g.Key.AgentCodeIn,
                                                                     AgentDisplay = g.Key.AgentDisplay,
                                                                     CustCName = g.Key.CustCName,
                                                                     CustomerID = g.Key.CustomerID,
-                                                                    IsFromParam = g.Key.IsFromParam
+                                                                    IsFromParam = g.Key.IsFromParam,
+                                                                    NickName = g.Key.NickName
                                                                 }).ToList();
                             OpCustBlackListModel _opModel = new OpCustBlackListModel() {
                                 wCustLst = _custInfo,
@@ -572,7 +574,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string _pXMLStr = Transform.ToXML<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel>(pRt.pLst).InnerXml;
+                    string _pXMLStr = Transform.ToXML<OPAPI_GetOpsCustBlackList_BetTranModel>(pRt.pLst).InnerXml;
                     XElement pXML = XElement.Parse(_pXMLStr);
                     _rtnList = _dc.OPAPI_GetOpsCustBlackList_BetTran(pXML).ToList();
                 }

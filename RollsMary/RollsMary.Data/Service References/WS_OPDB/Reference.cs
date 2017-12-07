@@ -774,6 +774,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private string isFromParamField;
         
+        private string nickNameField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string AgentCodeIn {
@@ -831,6 +833,18 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.isFromParamField = value;
                 this.RaisePropertyChanged("IsFromParam");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string NickName {
+            get {
+                return this.nickNameField;
+            }
+            set {
+                this.nickNameField = value;
+                this.RaisePropertyChanged("NickName");
             }
         }
         
@@ -4306,6 +4320,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private long wCustomerRIDField;
         
+        private string isFromParamField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string wAgentCodeIn {
@@ -4327,6 +4343,18 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.wCustomerRIDField = value;
                 this.RaisePropertyChanged("wCustomerRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string IsFromParam {
+            get {
+                return this.isFromParamField;
+            }
+            set {
+                this.isFromParamField = value;
+                this.RaisePropertyChanged("IsFromParam");
             }
         }
         
