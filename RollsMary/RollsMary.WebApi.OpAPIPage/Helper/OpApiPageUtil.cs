@@ -33,7 +33,7 @@ namespace RollsMary.WebApi.OpAPIPage.Helper {
                 _ops.WindowState = WindowState.Minimized;
                 _ops.Show();
 
-                _rtn = SaveCanvasNew(_ops.cavMain, true, @"D:\Test2\1.jpg");
+                _rtn = SaveCanvasNew(_ops.cavMain, false, "");
                 _ops.Close();
             } catch (Exception ex) {
 
