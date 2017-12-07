@@ -273,8 +273,15 @@ namespace CRM.Inventory.ViewModel {
 
         private void EditData_StockAdjustmentHist(object pRecord) {
             GetStockAdjustmentDtlLstByItemResult result = pRecord as GetStockAdjustmentDtlLstByItemResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKINVENTORYLST };
+
+            ModelBase _param = new ModelBase() { bRowID = (long)result.wStockAdjustmentRid, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKINVENTORYLST };
+            CreatePopup(typeof(StockAdjustmentDtlView), "", _param, true, ActionType.UPDATE);
+
+            /*ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKINVENTORYLST };
             CreatePopup(typeof(StockAdjustmentLotNoDtlView), "", _param, true, ActionType.UPDATE);
+            */
+
+
             //LoadStockAdjustmentHistData();
             CurrentStockInventoryLstResult = StockInventoryLstResult;
             StockInventoryLstResult = new GetStockInventoryLstResult();
