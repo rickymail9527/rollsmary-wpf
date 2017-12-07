@@ -67,9 +67,9 @@ namespace CRM.Share.Global {
 
         }
 
-        public static Dictionary<string, GetUsers_ByDept_ShareRp> allStaffList = new Dictionary<string, GetUsers_ByDept_ShareRp>();
-        public static GetUsers_ByDept_ShareRp GetUsers_ByDept(string sDept, string sStatus, string sLangCd) {
-            GetUsers_ByDept_ShareRp temp = new GetUsers_ByDept_ShareRp();
+        public static Dictionary<string, List<GetUsers_ByDeptResult>> allStaffList = new Dictionary<string, List<GetUsers_ByDeptResult>>();
+        public static List<GetUsers_ByDeptResult> GetUsers_ByDept(string sDept, string sStatus, string sLangCd) {
+            List<GetUsers_ByDeptResult> temp = new List<GetUsers_ByDeptResult>();
             if (allStaffList.Any(x => x.Key == sDept)) {
                 foreach (var p in allStaffList) {
                     if (p.Key == sDept) {
@@ -79,14 +79,13 @@ namespace CRM.Share.Global {
             } else {
                 IShareRepository _shareRepository = new ShareRepository();
                 if (!string.IsNullOrEmpty(sDept)) {
-                    temp = _shareRepository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = sDept, pStatus = sStatus, bLangCd = sLangCd });
-                    if (temp.msg.Equals("OK") && temp.wLst.Count() > 0) {
-                        allStaffList.Add(sDept, temp);
+                    var rep = _shareRepository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = sDept, pStatus = sStatus, bLangCd = sLangCd });
+                    if (rep.msg.Equals("OK") && rep.wLst.Count() > 0) {
+                        temp = rep.wLst.ToList();
+                        allStaffList.Add(sDept, rep.wLst.ToList());
                     }
                 }
             }
-            if (temp.msg == null)
-                temp.msg = "Erro";
             return temp;
         }
 
