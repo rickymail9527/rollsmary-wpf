@@ -20727,6 +20727,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額金額.
+        /// </summary>
+        public static string txtCreditAmount {
+            get {
+                return ResourceManager.GetString("txtCreditAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信用額.
         /// </summary>
         public static string txtCreditAmt {
@@ -20759,6 +20768,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditAppointmentStatus {
             get {
                 return ResourceManager.GetString("txtCreditAppointmentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額/佣金條件.
+        /// </summary>
+        public static string txtCreditCommision {
+            get {
+                return ResourceManager.GetString("txtCreditCommision", resourceCulture);
             }
         }
         
@@ -24143,6 +24161,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpireAmt {
             get {
                 return ResourceManager.GetString("txtExpireAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 過期/未過期.
+        /// </summary>
+        public static string txtExpired_NoExipired {
+            get {
+                return ResourceManager.GetString("txtExpired_NoExipired", resourceCulture);
             }
         }
         
@@ -49150,6 +49177,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMBAR_COMMENTREQUEST_Core {
             get {
                 return ResourceManager.GetString("typeCRMBAR_COMMENTREQUEST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額/佣金條件.
+        /// </summary>
+        public static string typeCRMBAR_CREDITCOMMISSION_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_CREDITCOMMISSION_Core", resourceCulture);
             }
         }
         

@@ -78,6 +78,18 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private UcCRMBarAgentCreditCommisionViewModel __UcCRMBarAgentCreditCommisionViewModel;
+        public UcCRMBarAgentCreditCommisionViewModel UcCRMBarAgentCreditCommisionViewModel {
+            get {
+                if (__UcCRMBarAgentCreditCommisionViewModel == null) {
+                    __UcCRMBarAgentCreditCommisionViewModel = new UcCRMBarAgentCreditCommisionViewModel();
+                }
+                return __UcCRMBarAgentCreditCommisionViewModel;
+            }
+        }
+
+
+
         private UcCRMBarAgentCommentViewModel __UcCRMBarAgentCommentRequestViewModel;
         public UcCRMBarAgentCommentViewModel UcCRMBarAgentCommentRequestViewModel {
             get {
@@ -169,6 +181,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentFavoriteVIPHotelViewModel.GetAgentFavoriteVIPHotel(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentScheduleViewModel.GetAgentAgentSchedule(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentScheduleV2ViewModel.LoadData(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCreditCommisionViewModel.GetAgentCredit(pAgentCodeIn); });
+
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentRequestViewModel.GetAgentComment(pAgentCodeIn, "R"); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentComplainViewModel.GetAgentComment(pAgentCodeIn, "C"); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentMeetUpViewModel.GetAgentMeetUp(pAgentCodeIn); });
@@ -194,6 +208,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentScheduleViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentScheduleV2ViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentCreditCommisionViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentExpensesRecordViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pMessage.pAuthorized);
