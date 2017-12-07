@@ -1070,7 +1070,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
-
     public class AgentScheduleByDateModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
@@ -1082,6 +1081,38 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<AgentScheduleByDatedatasetModel> wdataset { get; set; }
 
         public AgentScheduleByDateModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+
+    public class AgentActivityDateModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "lastGamingStartDate")]
+        public DateTime? wLastGamingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastContactStartDate")]
+        public DateTime? wLastContactStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastBookingStartDate")]
+        public DateTime? wLastBookingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastComplainStartDate")]
+        public DateTime? wLastComplainStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextGamingStartDate")]
+        public DateTime? wNextGamingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextContactStartDate")]
+        public DateTime? wNextContactStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextBookingStartDate")]
+        public DateTime? wNextBookingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextComplainStartDate")]
+        public DateTime? wNextComplainStartDate { get; set; }
+
+        public AgentActivityDateModel() {
             Code = "";
             Message = "";
         }

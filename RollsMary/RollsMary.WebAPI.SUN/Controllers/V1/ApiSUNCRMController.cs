@@ -1688,7 +1688,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        #region SUNCRM_GetAgentScheduleByDate
+        #region 1.19 SUNCRM_GetAgentScheduleByDate
         [HttpPost]//1.19 GetAgentScheduleByDate
         public AgentScheduleByDateModel GetAgentScheduleByDate(string token, string user_id, string agent_codein, DateTime from_date, DateTime to_date) {
             AgentScheduleByDateModel _rtn = new AgentScheduleByDateModel();
@@ -1800,6 +1800,54 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion 1.20 SUNCRM_GetIsAgentFollow
+
+        #region 1.22 GetAgentActivityDate
+        [HttpPost]//1.22 GetAgentActivityDate
+        public AgentActivityDateModel GetAgentActivityDate(string token, string user_id, string agent_codein, DateTime date) {
+            AgentActivityDateModel _rtn = new AgentActivityDateModel();
+            SUNCRM_GetAgentActivityDateResult _data = new SUNCRM_GetAgentActivityDateResult();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            int? pErrCode = 0;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _data = _webApiInfo.SUNCRM_GetAgentActivityDate(agent_codein, date, ref pErrCode, ref __errMsg).FirstOrDefault();
+                    if (_data == null) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    } else {
+                        _rtn.wLastGamingStartDate = _data.wLastGamingStartDate;
+                        _rtn.wLastContactStartDate = _data.wLastContactStartDate;
+                        _rtn.wLastBookingStartDate = _data.wLastBookingStartDate;
+                        _rtn.wLastComplainStartDate = _data.wLastComplainStartDate;
+                        _rtn.wNextGamingStartDate = _data.wNextGamingStartDate;
+                        _rtn.wNextContactStartDate = _data.wNextContactStartDate;
+                        _rtn.wNextBookingStartDate = _data.wNextBookingStartDate;
+                        _rtn.wNextComplainStartDate = _data.wNextComplainStartDate;
+                    }
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentScheduleByDate", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+               , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        #endregion 1.22 GetAgentActivityDate
 
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
