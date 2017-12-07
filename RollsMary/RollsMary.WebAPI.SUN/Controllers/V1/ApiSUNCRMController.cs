@@ -39,7 +39,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         [HttpPost]//1.0 GetUsr
         public GetUsrModel GetUsr(string wActionCode, string wADAccount) {
 
-            GetUsrModel _rtn = new GetUsrModel();
+            GetUsrModel _rtn = new GetUsrModel() { wResult = "false" };
             List<SUNCRM_GetUsrResult> _list = new List<SUNCRM_GetUsrResult>();
 
             _rtn.Code = SuccessCode;
