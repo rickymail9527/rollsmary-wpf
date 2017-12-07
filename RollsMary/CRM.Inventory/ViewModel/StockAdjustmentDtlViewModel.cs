@@ -752,7 +752,9 @@ namespace CRM.Inventory.ViewModel {
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
                     pName = string.Empty,
-                    pWarehouseCd = string.Empty,
+                    pDepartmentCode = string.Empty,
+                    pCounterRid = 0,
+                    pIsDefault = ' ',
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,

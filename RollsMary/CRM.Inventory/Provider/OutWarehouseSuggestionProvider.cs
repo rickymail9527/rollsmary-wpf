@@ -15,7 +15,7 @@ namespace CRM.Inventory.Provider {
         public OutWarehouseSuggestionProvider() {
             _repository = new InventoryRepository();
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-            GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pName = "", pWarehouseCd = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+            GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pName = string.Empty, pDepartmentCode = string.Empty, pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
             if (_rp != null && _rp.wLst.Count() > 0) {
                 foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A').ToList())
                     _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });

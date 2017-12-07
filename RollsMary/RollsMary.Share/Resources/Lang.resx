@@ -24331,4 +24331,7 @@
   <data name="txtRoveRefNo" xml:space="preserve">
     <value>巨額編號</value>
   </data>
+  <data name="txtDefaultWarehouse" xml:space="preserve">
+    <value>預設倉庫</value>
+  </data>
 </root>

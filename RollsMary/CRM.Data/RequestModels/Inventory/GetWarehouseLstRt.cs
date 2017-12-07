@@ -5,7 +5,11 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public string pName { get; set; }
         [DataMember]
-        public string pWarehouseCd { get; set; }
+        public string pDepartmentCode { get; set; }
+        [DataMember]
+        public long pCounterRid { get; set; }
+        [DataMember]
+        public char? pIsDefault { get; set; }
         [DataMember]
         public char? pStatus { get; set; }
         [DataMember]
