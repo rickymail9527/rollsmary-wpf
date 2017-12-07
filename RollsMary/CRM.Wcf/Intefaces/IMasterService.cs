@@ -567,8 +567,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingDetails")]
-        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoByRid")]
+        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

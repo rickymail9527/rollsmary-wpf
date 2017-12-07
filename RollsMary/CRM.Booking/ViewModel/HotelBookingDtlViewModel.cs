@@ -327,8 +327,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TravelAgencyRid, ref __travelAgencyRid, value); }
         }
 
-        private ObservableCollection<GetRoomBookingDetailsResult> __roomBookingDetailsResult;
-        public ObservableCollection<GetRoomBookingDetailsResult> RoomBookingDetailsResult {
+        private ObservableCollection<GetRoomBookingLstByHotelRidResult> __roomBookingDetailsResult;
+        public ObservableCollection<GetRoomBookingLstByHotelRidResult> RoomBookingDetailsResult {
             get { return __roomBookingDetailsResult; }
             set {
                 if (Set(() => RoomBookingDetailsResult, ref __roomBookingDetailsResult, value) && value != null) {
@@ -410,6 +410,13 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => Status, ref __wStatus, value);
                 DisplayStatus(value);
+            }
+        }
+        private string __regionName;
+        public string RegionName {
+            get { return this.__regionName; }
+            set {
+                Set(() => RegionName, ref __regionName, value);
             }
         }
 
@@ -554,7 +561,7 @@ namespace CRM.Booking.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
                 ParamIn.bData = Utils.CopyTo<object, GetHotelBookingRequestResult>(ParamIn.bData);
 
-            RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingDetailsResult>();
+            RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingLstByHotelRidResult>();
             if (ParamIn.bActionType.Equals(ActionType.INSERT) || ParamIn.bActionType.Equals(ActionType.COPY)) {
                 //UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
                 UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Visible;
@@ -952,7 +959,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool BeforeSaveBookingResult() {
             SetBookingRecord();
-            if (!ValiStrCounterAndAccount()) return false;
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wDebitServiceCounter)));
                 return false;
@@ -982,7 +989,7 @@ namespace CRM.Booking.ViewModel {
             }
             return true;
         }
-        private bool ValiStrCounterAndAccount() {
+        private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffReqName) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -1079,6 +1086,22 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                    return false;
+                }
+            }
             return true;
         }
 
@@ -1138,7 +1161,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void EditRoomRoomBookingRecord(object pRecord) {
-            GetRoomBookingDetailsResult _result = pRecord as GetRoomBookingDetailsResult;
+            GetRoomBookingLstByHotelRidResult _result = pRecord as GetRoomBookingLstByHotelRidResult;
             ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
             LoadBookingHotelData();
@@ -1334,18 +1357,16 @@ namespace CRM.Booking.ViewModel {
         private void LoadRoomBookingData() {
             IsBusy = true;
             try {
-                GetRoomBookingDetailsRt _rt = new GetRoomBookingDetailsRt() {
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    pHotelBookingRID = HotelBookingRId
+                GetRoomBookingLstByHotelRidRt _rt = new GetRoomBookingLstByHotelRidRt() {
+                    pBookingHotelRid = HotelBookingRId,
+                    bLangCd = LoginInfo.wUsrSysLang
                 };
-                GetRoomBookingDetailsRp _u = __repository.GetRoomBookingDetails(_rt);
+                GetRoomBookingLstByHotelRidRp _u = __repository.GetRoomBookingLstByHotelRid(_rt);
 
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-                        GetRoomBookingDetailsResult[] _lst = _u.wLst;
-                        RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingDetailsResult>(_lst);
+                        GetRoomBookingLstByHotelRidResult[] _lst = _u.wLst;
+                        RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingLstByHotelRidResult>(_lst);
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);

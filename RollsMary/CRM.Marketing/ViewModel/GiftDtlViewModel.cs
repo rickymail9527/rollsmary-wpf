@@ -599,55 +599,8 @@ namespace CRM.Marketing.ViewModel {
                             GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid };
                             GetBookingRoomByBookingRidRp _rp = __repository.GetBookingRoomByBookingRid(_rt);
                             if (_rp != null && _rp.wLst != null) {
-                                GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
-                                    pOrderNo = "",
-                                    pFromDt = null,
-                                    pToDt = null,
-                                    pDebitCounterRidXML = null,
-                                    pHotelRid = 0,
-                                    pDebitAgentCodeIn = "",
-                                    pReqAgentCodeIn = "",
-                                    pReqDeptCode = "",
-                                    pFollowUpDeptCode = "",
-                                    pAssBookerTel = "",
-                                    pRoomRid = null,
-                                    pRoomNo = "",
-                                    pGetKeyMethod = "",
-                                    pHasClientGetKey = ' ',
-                                    pGetKeyPasscode = "",
-                                    pCheckOutDt = null,
-                                    pHotelBookingRID = null,
-                                    pRoomBookingRID = _rp.wLst.RowID,
-                                    pTravelPkgRid = null,
-                                    pRefNo = "",
-                                    pCounterRid = 0,
-                                    pConfirmationNo = "",
-                                    pIsExtension = ' ',
-                                    pIsConsigned = ' ',
-                                    pCallCustomer = ' ',
-                                    pQuickCollectKey = ' ',
-                                    pIsCleaning = ' ',
-                                    pNoteRemark = ' ',
-                                    pWarmReminderSMS = ' ',
-                                    pIsConnectedRoom = ' ',
-                                    pRoomSMSSent = ' ',
-                                    pSameFloor = ' ',
-                                    pHasStaffGetKey = ' ',
-                                    pBookingStatusXML = null,
-                                    pSort = "",
-                                    bLangCd = LoginInfo.wUsrSysLang,
-                                    bPageNum = 1,
-                                    bPageSize = 999
-                                };
-                                var response = __repository.GetRoomBookingDetails(request);
-                                if (response != null) {
-                                    if (response.wLst != null && response.wLst.Count() > 0) {
-                                        GetRoomBookingDetailsResult result = response.wLst.FirstOrDefault();
-                                        _param.bRowID = _rp.wLst.RowID;
-                                        _param.bData = result;
-                                        CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
-                                    }
-                                }
+                                _param.bRowID = _rp.wLst.RowID;
+                                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             }
                             break;
                         //直升機票

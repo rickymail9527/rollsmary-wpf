@@ -468,11 +468,11 @@ namespace CRM.Master.ViewModel {
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingDetailsRt() {
-                pRoomBookingRID = refRowId,
+            var request = new GetRoomBookingRefNoByRidRt() {
+                pBookingRoomRid = refRowId,
                 bLangCd = LoginInfo.wUsrSysLang
             };
-            var response = await this.repository.GetRoomBookingDetailsAsync(request);
+            var response = await this.repository.GetRoomBookingRefNoByRidAsync(request);
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
