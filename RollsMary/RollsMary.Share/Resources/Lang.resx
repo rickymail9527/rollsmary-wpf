@@ -24313,5 +24313,54 @@
 <data name="txtMustFillNickName" xml:space="preserve">
     <value>需要填寫暱稱</value>
   </data>
+ <data name="txtInOutPlace" xml:space="preserve">
+    <value>入/離場</value>
+  </data>
+  <data name="txtJanuary" xml:space="preserve">
+    <value>一月</value>
+  </data>
+  <data name="txtFebruary" xml:space="preserve">
+    <value>二月</value>
+  </data>
+  <data name="txtMarch" xml:space="preserve">
+    <value>三月</value>
+  </data>
+  <data name="txtApril" xml:space="preserve">
+    <value>四月</value>
+  </data>
+  <data name="txtMay" xml:space="preserve">
+    <value>五月</value>
+  </data>
+  <data name="txtJune" xml:space="preserve">
+    <value>六月</value>
+  </data>
+  <data name="txtJuly" xml:space="preserve">
+    <value>七月</value>
+  </data>
+  <data name="txtAugust" xml:space="preserve">
+    <value>八月</value>
+  </data>
+  <data name="txtSeptember" xml:space="preserve">
+    <value>九月</value>
+  </data>
+  <data name="txtOctober" xml:space="preserve">
+    <value>十月</value>
+  </data>
+  <data name="txtNovember" xml:space="preserve">
+    <value>十一月</value>
+  </data>
+  <data name="txtDecember" xml:space="preserve">
+    <value>十二月</value>
+  </data>
+  <data name="txtWithInHour" xml:space="preserve">
+    <value>小時內</value>
+  </data>
+  <data name="txtAfterHour" xml:space="preserve">
+    <value>小時後</value>
+  </data>
+  <data name="txtAfterDay" xml:space="preserve">
+    <value>日後</value>
+  </data>
   
+
 </root>

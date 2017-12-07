@@ -22,9 +22,14 @@
             </StackPanel>
 
 
-            <StackPanel Margin="0,0,0,2">
-                <!--行程 CRMBarAgentSchedule-->
+            <!--<StackPanel Margin="0,0,0,2">
+                --><!--行程 CRMBarAgentSchedule--><!--
                 <uc:UcCRMBarAgentScheduleView DataContext="{Binding UcCRMBarAgentScheduleViewModel}"  />
+            </StackPanel>-->
+
+            <StackPanel Margin="0,0,0,2">
+                <!--行程 CRMBarAgentScheduleV2-->
+                <uc:UcCRMBarAgentScheduleV2View DataContext="{Binding UcCRMBarAgentScheduleV2ViewModel}"  />
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">

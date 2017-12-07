@@ -1336,6 +1336,30 @@
   <ItemGroup>
     <Resource Include="Resources\Images\iconContact.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Car.png" />
+    <Resource Include="Resources\Images\Calendar_Complaints.png" />
+    <Resource Include="Resources\Images\Calendar_Contact.png" />
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Gift.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
+    <Resource Include="Resources\Images\Calendar_In.png" />
+    <Resource Include="Resources\Images\Calendar_On.png" />
+    <Resource Include="Resources\Images\Calendar_OnFloor.png" />
+    <Resource Include="Resources\Images\Calendar_Other.png" />
+    <Resource Include="Resources\Images\Calendar_Out.png" />
+    <Resource Include="Resources\Images\Calendar_Phone.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_PastTime.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_InFloor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Left.png" />
+    <Resource Include="Resources\Images\Calendar_Right.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>
