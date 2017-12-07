@@ -38,7 +38,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "agent_code")]
-
         public string wAgentCode_Display { get; set; }
 
         [JsonProperty(PropertyName = "agent_name")]
@@ -490,10 +489,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wLastCheckinAmtHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_winloss_HKD")]
-        public decimal wwLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinWinLossHKD { get; set; }
 
         [JsonProperty(PropertyName = "last_checkin_rolling_HKD")]
-        public decimal wLastCheckinWinLossHKD { get; set; }
+        public decimal wLastCheckinRollingHKD { get; set; }
 
         [JsonProperty(PropertyName = "comp_times")]
         public int wCRMCompTimes { get; set; }
@@ -1056,6 +1055,91 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wNegative")]
         public char? wIsNegative { get; set; }
+    }
+
+    public class GetUsrModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "wResult")]
+        public string wResult { get; set; }
+        [JsonProperty(PropertyName = "wUsrId")]
+        public string wUsrId { get; set; }
+        [JsonProperty(PropertyName = "wCName")]
+        public string wCName { get; set; }
+
+        public override string ToString() {
+            return "{\"wResult\":\"" + wResult + "\",\"wUsrId\":\"" + wUsrId + "\",\"wCName\":\"" + wCName + "\"}";
+        }
+    }
+
+
+    public class AgentScheduleByDateModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "is_onfloor")]
+        public char? wIsOnFloor { get; set; }
+
+        [JsonProperty(PropertyName = "task_list")]
+        public List<AgentScheduleByDatedatasetModel> wdataset { get; set; }
+
+        public AgentScheduleByDateModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentScheduleByDatedatasetModel {
+        [JsonProperty(PropertyName = "category_type")]
+        public string wCategoryType { get; set; }
+
+        [JsonProperty(PropertyName = "category_detail_type")]
+        public string wCategoryDetailType { get; set; }
+
+        [JsonProperty(PropertyName = "date")]
+        public DateTime? wDate { get; set; }
+
+        [JsonProperty(PropertyName = "start_datetime")]
+        public DateTime? wStartDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "end_datetime")]
+        public DateTime? wEndDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "category_name")]
+        public string wCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "location_name")]
+        public string wLocationName { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+    }
+
+    public class IsAgentFollowModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "input")]
+        public IsAgentFollowInputModel wInput { get; set; }
+
+        [JsonProperty(PropertyName = "output")]
+        public IsAgentFollowOutputModel wOutput { get; set; }
+
+        public IsAgentFollowModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class IsAgentFollowInputModel {
+        [JsonProperty(PropertyName = "wADAccount")]
+        public string wADAccount { get; set; }
+
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+    }
+
+    public class IsAgentFollowOutputModel {
+        [JsonProperty(PropertyName = "wResult")]
+        public string wResult { get; set; }
+
+        [JsonProperty(PropertyName = "wIsMainIncharge")]
+        public char wIsMainIncharge { get; set; }
     }
 }
 

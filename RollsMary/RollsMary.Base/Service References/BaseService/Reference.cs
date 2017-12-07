@@ -220,7 +220,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pToDateField;
@@ -281,6 +287,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Xml.Linq.XElement pSearchXML {
             get {
                 return this.pSearchXMLField;
@@ -289,6 +308,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
                     this.pSearchXMLField = value;
                     this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -339,7 +371,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pUsrRidField;
@@ -400,6 +438,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Xml.Linq.XElement pSearchXML {
             get {
                 return this.pSearchXMLField;
@@ -408,6 +459,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
                     this.pSearchXMLField = value;
                     this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -488,7 +552,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTabTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pUsrRidField;
@@ -510,6 +580,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTabType {
             get {
                 return this.pTabTypeField;
@@ -518,6 +601,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pTabTypeField, value) != true)) {
                     this.pTabTypeField = value;
                     this.RaisePropertyChanged("pTabType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -571,7 +667,13 @@ namespace RollsMary.Base.BaseService {
         private RollsMary.Base.BaseService.GetMDAgentTripList_Month_MDDResult[] pLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pUsrRidField;
@@ -645,6 +747,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Xml.Linq.XElement pSearchXML {
             get {
                 return this.pSearchXMLField;
@@ -653,6 +768,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
                     this.pSearchXMLField = value;
                     this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -2278,7 +2406,13 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTabTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUsrRidField;
@@ -2300,6 +2434,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTabType {
             get {
                 return this.pTabTypeField;
@@ -2308,6 +2455,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pTabTypeField, value) != true)) {
                     this.pTabTypeField = value;
                     this.RaisePropertyChanged("pTabType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -2346,13 +2506,32 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentSearchRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Xml.Linq.XElement pSearchXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pUsrIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Xml.Linq.XElement pSearchXML {
@@ -2363,6 +2542,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
                     this.pSearchXMLField = value;
                     this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTeamRID {
+            get {
+                return this.pTeamRIDField;
+            }
+            set {
+                if ((this.pTeamRIDField.Equals(value) != true)) {
+                    this.pTeamRIDField = value;
+                    this.RaisePropertyChanged("pTeamRID");
                 }
             }
         }
@@ -21990,6 +22182,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPaidAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22499,6 +22694,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wMthInterestAmtField.Equals(value) != true)) {
                     this.wMthInterestAmtField = value;
                     this.RaisePropertyChanged("wMthInterestAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNickName {
+            get {
+                return this.wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
+                    this.wNickNameField = value;
+                    this.RaisePropertyChanged("wNickName");
                 }
             }
         }

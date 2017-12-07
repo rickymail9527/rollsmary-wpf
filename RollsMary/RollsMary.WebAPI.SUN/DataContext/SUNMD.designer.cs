@@ -124,32 +124,11 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			return ((ISingleResult<SUNMD_GetAgentEventLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetCurActiveRollTran")]
-		public ISingleResult<SUNMD_GetCurActiveRollTranResult> SUNMD_GetCurActiveRollTran()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<SUNMD_GetCurActiveRollTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDContactNoteOptionList")]
 		public ISingleResult<SUNMD_GetMDContactNoteOptionListResult> SUNMD_GetMDContactNoteOptionList()
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<SUNMD_GetMDContactNoteOptionListResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDContactNotesByRowID")]
-		public ISingleResult<SUNMD_GetMDContactNotesByRowIDResult> SUNMD_GetMDContactNotesByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<SUNMD_GetMDContactNotesByRowIDResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDContactNotesDtlByRowID")]
-		public ISingleResult<SUNMD_GetMDContactNotesDtlByRowIDResult> SUNMD_GetMDContactNotesDtlByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<SUNMD_GetMDContactNotesDtlByRowIDResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNMD_SetProcessMDContactNotes")]
@@ -159,6 +138,27 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SUNMD_SetProcessMDContactNotesResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetCurActiveRollTran")]
+		public ISingleResult<SUNMD_GetCurActiveRollTranResult> SUNMD_GetCurActiveRollTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNMD_GetCurActiveRollTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDContactNotesByRowID")]
+		public ISingleResult<SUNMD_GetMDContactNotesByRowIDResult> SUNMD_GetMDContactNotesByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRollTranNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo, pRowID);
+			return ((ISingleResult<SUNMD_GetMDContactNotesByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetMDContactNotesDtlByRowID")]
+		public ISingleResult<SUNMD_GetMDContactNotesDtlByRowIDResult> SUNMD_GetMDContactNotesDtlByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRollTranNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo, pRowID);
+			return ((ISingleResult<SUNMD_GetMDContactNotesDtlByRowIDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1180,8 +1180,116 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		}
 	}
 	
+	public partial class SUNMD_GetMDContactNoteOptionListResult
+	{
+		
+		private long _RowID;
+		
+		private string _wType;
+		
+		private string _wCode;
+		
+		private string _wTitle;
+		
+		public SUNMD_GetMDContactNoteOptionListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_SetProcessMDContactNotesResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUNMD_SetProcessMDContactNotesResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUNMD_GetCurActiveRollTranResult
 	{
+		
+		private string _wAgentCodeIn;
 		
 		private string _wTranNo;
 		
@@ -1189,13 +1297,13 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		
 		private System.Nullable<System.DateTime> _wOutDateTime;
 		
-		private int _wCompNo;
+		private System.Nullable<int> _wCompNo;
 		
 		private string _wCompCName;
 		
 		private System.Nullable<decimal> _wRollingKey;
 		
-		private decimal _wRolling;
+		private System.Nullable<decimal> _wTotalRolling;
 		
 		private System.Nullable<decimal> _wWinLoss;
 		
@@ -1203,7 +1311,23 @@ namespace RollsMary.WebAPI.SUN.DataContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranNo", DbType="VarChar(14)")]
 		public string wTranNo
 		{
 			get
@@ -1215,6 +1339,214 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wTranNo != value))
 				{
 					this._wTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wInDateTime
+		{
+			get
+			{
+				return this._wInDateTime;
+			}
+			set
+			{
+				if ((this._wInDateTime != value))
+				{
+					this._wInDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wOutDateTime
+		{
+			get
+			{
+				return this._wOutDateTime;
+			}
+			set
+			{
+				if ((this._wOutDateTime != value))
+				{
+					this._wOutDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingKey", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingKey
+		{
+			get
+			{
+				return this._wRollingKey;
+			}
+			set
+			{
+				if ((this._wRollingKey != value))
+				{
+					this._wRollingKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotalRolling
+		{
+			get
+			{
+				return this._wTotalRolling;
+			}
+			set
+			{
+				if ((this._wTotalRolling != value))
+				{
+					this._wTotalRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(38,10)")]
+		public System.Nullable<decimal> wWinLoss
+		{
+			get
+			{
+				return this._wWinLoss;
+			}
+			set
+			{
+				if ((this._wWinLoss != value))
+				{
+					this._wWinLoss = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_GetMDContactNotesByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wRollTranNo;
+		
+		private System.Nullable<System.DateTime> _wInDateTime;
+		
+		private System.Nullable<System.DateTime> _wOutDateTime;
+		
+		private int _wCompNo;
+		
+		private string _wCompCName;
+		
+		private System.Nullable<decimal> _wRollingKey;
+		
+		private System.Nullable<decimal> _wTotalRolling;
+		
+		private decimal _wWinLoss;
+		
+		private string _wAgentType;
+		
+		private string _wContactRemark;
+		
+		private long _wOnSiteContactBy;
+		
+		private string _wOnSiteContactByCName;
+		
+		private long _wFollowBy;
+		
+		private string _wFollowByCName;
+		
+		private long _wUpdBy;
+		
+		private string _wUpdByCName;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wOnSiteRemark;
+		
+		public SUNMD_GetMDContactNotesByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wRollTranNo
+		{
+			get
+			{
+				return this._wRollTranNo;
+			}
+			set
+			{
+				if ((this._wRollTranNo != value))
+				{
+					this._wRollTranNo = value;
 				}
 			}
 		}
@@ -1299,24 +1631,24 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(22,4) NOT NULL")]
-		public decimal wRolling
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotalRolling
 		{
 			get
 			{
-				return this._wRolling;
+				return this._wTotalRolling;
 			}
 			set
 			{
-				if ((this._wRolling != value))
+				if ((this._wTotalRolling != value))
 				{
-					this._wRolling = value;
+					this._wTotalRolling = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(38,10)")]
-		public System.Nullable<decimal> wWinLoss
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(38,10) NOT NULL")]
+		public decimal wWinLoss
 		{
 			get
 			{
@@ -1327,150 +1659,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wWinLoss != value))
 				{
 					this._wWinLoss = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNMD_GetMDContactNoteOptionListResult
-	{
-		
-		private long _RowID;
-		
-		private string _wType;
-		
-		private string _wCode;
-		
-		private string _wTitle;
-		
-		public SUNMD_GetMDContactNoteOptionListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
-		public string wTitle
-		{
-			get
-			{
-				return this._wTitle;
-			}
-			set
-			{
-				if ((this._wTitle != value))
-				{
-					this._wTitle = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNMD_GetMDContactNotesByRowIDResult
-	{
-		
-		private long _RowID;
-		
-		private string _wRollTranNo;
-		
-		private string _wAgentType;
-		
-		private string _wContactRemark;
-		
-		private long _wOnSiteContactBy;
-		
-		private string _wOnSiteContactByCName;
-		
-		private long _wFollowBy;
-		
-		private string _wFollowByCName;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _wOnSiteRemark;
-		
-		public SUNMD_GetMDContactNotesByRowIDResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wRollTranNo
-		{
-			get
-			{
-				return this._wRollTranNo;
-			}
-			set
-			{
-				if ((this._wRollTranNo != value))
-				{
-					this._wRollTranNo = value;
 				}
 			}
 		}
@@ -1747,32 +1935,6 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNMD_SetProcessMDContactNotesResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SUNMD_SetProcessMDContactNotesResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

@@ -471,6 +471,7 @@
     <Compile Include="Extend\Report\GetRptAccountingSummaryMonthAmt.cs" />
     <Compile Include="Extend\Report\GetRptAccountingSummaryResult.cs" />
     <Compile Include="Extend\Report\GetRptCustWinLossResult.cs" />
+    <Compile Include="Extend\Report\GetRptMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseResult.cs" />
     <Compile Include="Extend\Report\GetMthEndRpt_V2Result.cs" />
     <Compile Include="Extend\Report\GetRptMthEndExpenseSumResult.cs" />
@@ -689,6 +690,7 @@
     <Compile Include="Infos\Report\IOUReport\AtRptIOU1Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptIOU2Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptMarkerTranReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptGamblingIOU.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU1.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU2.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptMarkerLst.cs" />
@@ -1845,6 +1847,7 @@
     <Compile Include="RequestModels\Marker\GetIOUCreditSummaryV2Rt.cs" />
     <Compile Include="RequestModels\Marker\GetIOUPenaltyGenInfoRt.cs" />
     <Compile Include="RequestModels\Marker\GetIOUContractNoRt.cs" />
+    <Compile Include="RequestModels\Marker\GetIOUTranForRoveRefNoRt.cs" />
     <Compile Include="RequestModels\Marker\GetIOUTran_ByGuidRt.cs" />
     <Compile Include="RequestModels\Marker\GetRptIOUPenalty_DtlRt.cs" />
     <Compile Include="RequestModels\Marker\GetIOUTran_BySearchRt.cs" />
@@ -1852,10 +1855,12 @@
     <Compile Include="RequestModels\Marker\GetSpecialIOUPenalty_DtlRt.cs" />
     <Compile Include="RequestModels\Marker\GetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
+    <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovement_ByRowIDRt.cs" />

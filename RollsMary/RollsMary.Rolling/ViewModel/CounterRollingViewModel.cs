@@ -2994,10 +2994,12 @@ namespace RollsMary.Rolling.ViewModel {
                 wForeignRefNo = "";
                 wBPlayRefNo = "";
 
-                //Assign Back BPlay RefNo & Chip
-                if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" || ((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
-                    wBPlayRefNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
-                    wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                if (ParamIn is Model.RollingModel) {
+                    //Assign Back BPlay RefNo & Chip
+                    if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" || ((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
+                        wBPlayRefNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
+                        wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                    }
                 }
 
 

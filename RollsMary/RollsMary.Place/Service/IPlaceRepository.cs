@@ -43,6 +43,8 @@ namespace RollsMary.Place.Service {
 
         Task<GetTableDtl_ByRowIdRp> GetTableDtl_ByRowId(long rowid);
 
+        Task<GetCustWinLossTran_MDAgentTypeRp> GetCustWinLossTran_MDAgentType(long rowid);
+
         Task<GetTableDtl_ByTableCodeInRp> GetTableDtl_ByTableCodeIn(string pTableCodeIn, int pPageSize, int pPageNum);
 
         SetRemarkRp SetCapitalRemark(List<GetRemark_PLACEResult> pDataList, string pCapitalRemarkID);

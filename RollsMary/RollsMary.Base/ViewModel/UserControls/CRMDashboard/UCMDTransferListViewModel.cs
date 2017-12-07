@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private bool isShowDetails = false;
-        private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,37,38,39,41,42,43";
+        private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45";
 
         public UCMDTransferListViewModel() {
 
@@ -175,6 +175,18 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
+        private string __role;
+        public string Role {
+            get { return __role; }
+            set { Set(() => Role, ref __role, value); }
+        }
+
+        private long __teamRID;
+        public long TeamRID {
+            get { return __teamRID; }
+            set { Set(() => TeamRID, ref __teamRID, value); }
+        }
+
         private void onSearchAgentLstCommand() {
             LoadAgentLst();
         }
@@ -212,6 +224,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.bSort = Sort;
                 _rt.bPageNum = UcPagerVM.PageNum;
                 _rt.bPageSize = UcPagerVM.PageSize;
+                _rt.pRole = Role;
+                _rt.pTeamRID = TeamRID;
 
                 GetMDAgentTransferList_MDDRp _rp = await __repository.GetMDAgentTransferList_MDD(_rt);
                 if (_rp.msg == "OK") {

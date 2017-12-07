@@ -12,7 +12,6 @@
 using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
-using RollsMary.Marker.Model;
 using RollsMary.Share.Global;
 
 namespace RollsMary.Marker.ViewModel {
@@ -36,14 +35,14 @@ namespace RollsMary.Marker.ViewModel {
                 //SimpleIoc.Default.Register<Popup.PrintPreviewMarkerViewModel>();
                 //SimpleIoc.Default.Register<Popup.PrintPreviewPenaltyRtnReceiptViewModel>();
                 //SimpleIoc.Default.Register<Popup.PrintPreviewSpecialMarkerViewModel>();   
-                                           
+
                 //SimpleIoc.Default.Register<CapitalDtlViewModel>();
                 //SimpleIoc.Default.Register<CapitalTranWithdrawViewModel>();                
                 SimpleIoc.Default.Register<CreditDtlViewModel>();
                 SimpleIoc.Default.Register<CreditDtlPresetViewModel>();
                 SimpleIoc.Default.Register<CreditLstViewModel>();
                 SimpleIoc.Default.Register<IOUBonusLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlViewModel>();      
+                SimpleIoc.Default.Register<MarkerDtlViewModel>();
                 SimpleIoc.Default.Register<MarkerLstViewModel>();
                 SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
                 SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
@@ -51,8 +50,8 @@ namespace RollsMary.Marker.ViewModel {
                 SimpleIoc.Default.Register<SpecialMarkerReturnViewModel>();
                 SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
                 SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
-            }
-            else {
+                SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
+            } else {
                 SimpleIoc.Default.Register<Marker.Service.IMarkerRepository, Marker.Service.MarkerRepository>();
                 //Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
                 //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_AustViewModel>();
@@ -67,7 +66,7 @@ namespace RollsMary.Marker.ViewModel {
                 SimpleIoc.Default.Register<CreditDtlPresetViewModel>();
                 SimpleIoc.Default.Register<CreditLstViewModel>();
                 SimpleIoc.Default.Register<IOUBonusLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlViewModel>();      
+                SimpleIoc.Default.Register<MarkerDtlViewModel>();
                 SimpleIoc.Default.Register<MarkerLstViewModel>();
                 SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
                 SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
@@ -75,6 +74,7 @@ namespace RollsMary.Marker.ViewModel {
                 SimpleIoc.Default.Register<SpecialMarkerReturnViewModel>();
                 SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
                 SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
+                SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
             }
 
         }
@@ -208,6 +208,13 @@ namespace RollsMary.Marker.ViewModel {
             return _vm;
         }
 
+        public static MarkerRoveRefNoLstViewModel MarkerRoveRefNoLst(string pKey) {
+            string _key = Func.Get_RealKey<MarkerRoveRefNoLstViewModel>(pKey);
+            MarkerRoveRefNoLstViewModel _vm = ServiceLocator.Current.GetInstance<MarkerRoveRefNoLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -227,7 +234,7 @@ namespace RollsMary.Marker.ViewModel {
             SimpleIoc.Default.Unregister<CreditDtlPresetViewModel>();
             SimpleIoc.Default.Unregister<CreditLstViewModel>();
             SimpleIoc.Default.Unregister<IOUBonusLstViewModel>();
-            SimpleIoc.Default.Unregister<MarkerDtlViewModel>();            
+            SimpleIoc.Default.Unregister<MarkerDtlViewModel>();
             SimpleIoc.Default.Unregister<MarkerLstViewModel>();
             SimpleIoc.Default.Unregister<MarkerReturnDtlViewModel>();
             SimpleIoc.Default.Unregister<SpecialMarkerDtlViewModel>();
@@ -235,6 +242,7 @@ namespace RollsMary.Marker.ViewModel {
             SimpleIoc.Default.Unregister<SpecialMarkerReturnViewModel>();
             SimpleIoc.Default.Unregister<IOUPenaltyStatusViewModel>();
             SimpleIoc.Default.Unregister<MarkerDtlV2ViewModel>();
+            SimpleIoc.Default.Unregister<MarkerRoveRefNoLstViewModel>();
 
         }
     }
