@@ -192,7 +192,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -220,7 +220,7 @@
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=RegionSuggestionProvider}"
                                         Tag="{Binding IsUpdatingText, Mode=TwoWay}"
-                                        Text=""
+                                        Text="{Binding RegionName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding

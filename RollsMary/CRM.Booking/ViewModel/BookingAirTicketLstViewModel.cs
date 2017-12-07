@@ -641,7 +641,7 @@ namespace CRM.Booking.ViewModel {
             };
             var _rp = __repository.GetTicketCollectionPoint(_rt);
             var _ticketCollectionCdLst = new DataList<Option>();
-            //Note : Pls note that Key is Service Counter Rid but not Ticket Collection Point Rid so that conversion of default value in custom query can be performed with LoginInfo.wServiceCounterRid
+            //Note : Pls note that Key is Service Counter Rid but not Ticket Collection Point Rid so that conversion of default value in custom query can be performed with LoginInfo.wServiceCounterRid wCollectionPointCd
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 foreach (var item in _rp.wLst.Where(item => SysInfo.mServiceCounter?.FirstOrDefault(x => x.wCollectionPointCd == item.RowID.ToString()) != null)) {
                     string _key = SysInfo.mServiceCounter.FirstOrDefault(x => x.wCollectionPointCd == item.RowID.ToString()).RowID.ToString();

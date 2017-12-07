@@ -1749,6 +1749,7 @@ namespace CRM.Booking.ViewModel {
                     //数量只包含状态：处理中（P）、完成（C）、取消（CL）、退款（RF），不包含删除（DL）
                     Quantity = GetPassengerDetailsByBookingIdResult.Count(r => new string[] { "C", "CL", "P", "RF" }.Contains(r.wPassengerBookingStatus?.ToUpper()));
                     foreach (var item in GetPassengerDetailsByBookingIdResult) {
+                        item.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == item.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
                         SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
                         _setPassengerDetailsResult.RowID = item.RowID;
                         _setPassengerDetailsResult.wBookingRid = item.wBookingRid;

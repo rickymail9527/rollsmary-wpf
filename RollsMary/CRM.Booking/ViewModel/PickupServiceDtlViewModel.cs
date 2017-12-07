@@ -659,6 +659,27 @@ namespace CRM.Booking.ViewModel {
                 //}
             }
         }
+        private string __supplierName;
+        public string SupplierName {
+            get { return this.__supplierName; }
+            set {
+                Set(() => SupplierName, ref __supplierName, value);
+            }
+        }
+        private string __destinationName;
+        public string DestinationName {
+            get { return this.__destinationName; }
+            set {
+                Set(() => DestinationName, ref __destinationName, value);
+            }
+        }
+        private string __departAirportName;
+        public string DepartAirportName {
+            get { return this.__departAirportName; }
+            set {
+                Set(() => DepartAirportName, ref __departAirportName, value);
+            }
+        }
 
         private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
         public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
@@ -2014,7 +2035,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool BeforeSaveBookingResult() {
             SetBookingDetailObject();
-            if (!ValiStrCounterAndAccount()) return false;
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDebitServiceCounter)));
                 return false;
@@ -2053,7 +2074,7 @@ namespace CRM.Booking.ViewModel {
             }
             return true;
         }
-        private bool ValiStrCounterAndAccount() {
+        private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffReqName) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -2147,6 +2168,54 @@ namespace CRM.Booking.ViewModel {
                 } else if (!string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.RequestedStrCounterName) && (UcStrCounterAndAccountVM.ServiceCountLst == null || UcStrCounterAndAccountVM.ServiceCountLst.Count == 0)) {
                     UcStrCounterAndAccountVM.RequestedStrCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.wStrCntRequestedForBookingNotExists);
+                    return false;
+                }
+            }
+            // 供應商
+            if (SelectedSupplier == null) {
+                if (!string.IsNullOrWhiteSpace(SupplierName) && SupplierLst != null && SupplierLst.Count > 0) {
+                    if (SupplierLst.Where(obj => obj.Title == SupplierName).ToList().Count == 0) {
+                        SupplierName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        SelectedSupplier = SupplierLst.Where(dl => dl.Title == SupplierName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SupplierName) && (SupplierLst == null || SupplierLst.Count == 0)) {
+                    SupplierName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            // 目的地
+            if (SelectedDestination == null) {
+                if (!string.IsNullOrWhiteSpace(DestinationName) && AirportLst != null && AirportLst.Count > 0) {
+                    if (AirportLst.Where(obj => obj.Title == DestinationName).ToList().Count == 0) {
+                        DestinationName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgDestinationError);
+                        return false;
+                    } else {
+                        SelectedDestination = AirportLst.Where(dl => dl.Title == DestinationName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DestinationName) && (AirportLst == null || AirportLst.Count == 0)) {
+                    DestinationName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgDestinationError);
+                    return false;
+                }
+            }
+            // 出發地
+            if (SelectedDepartAirport == null) {
+                if (!string.IsNullOrWhiteSpace(DepartAirportName) && AirportLst != null && AirportLst.Count > 0) {
+                    if (AirportLst.Where(obj => obj.Title == DepartAirportName).ToList().Count == 0) {
+                        DepartAirportName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRouteFromError);
+                        return false;
+                    } else {
+                        SelectedDepartAirport = AirportLst.Where(dl => dl.Title == DepartAirportName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartAirportName) && (AirportLst == null || AirportLst.Count == 0)) {
+                    DepartAirportName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRouteFromError);
                     return false;
                 }
             }
@@ -2683,6 +2752,9 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = 9999
             });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
+                foreach (var p in response.wLst) {
+                    p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                }
                 //PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(response.wLst);
                 PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(response.wLst.GroupBy(item => item.RowID).SelectMany(group => new[] { group.FirstOrDefault() }, (group, value) => value));
             } else

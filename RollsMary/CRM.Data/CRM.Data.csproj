@@ -145,6 +145,7 @@
     <Compile Include="Extend\Booking\GetBookingPickUpLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingPrivatePlaneLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingHeliLstResult.cs" />
+    <Compile Include="Extend\Booking\GetRoomBookingLstResult.cs" />
     <Compile Include="Extend\Booking\GetRoomBookingDetailsResult.cs" />
     <Compile Include="Extend\Booking\GetBookingAirTicketLstResult.cs" />
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
@@ -255,6 +256,8 @@
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetRoomBookingLstByHotelRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetRoomBookingLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
@@ -502,6 +505,7 @@
     <Compile Include="RequestModels\Master\GetRestaurantSettingsRt.cs" />
     <Compile Include="RequestModels\Master\GetRoomAllotmentRt.cs" />
     <Compile Include="RequestModels\Master\GetRoomBookingDetailsRt.cs" />
+    <Compile Include="RequestModels\Master\GetRoomBookingRefNoByRidRt.cs" />
     <Compile Include="RequestModels\Master\GetRouteRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonRt.cs" />
     <Compile Include="RequestModels\Master\GetServiceCounterLogDtRt.cs" />
@@ -567,6 +571,7 @@
     <Compile Include="RequestModels\Share\GetPassengerDetailListByType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetPassengerDetailsByBookingId_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoomBookingDetails_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetRoomBookingRefNoByRid_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoute_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />

@@ -2479,6 +2479,9 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = 9999
             });
             if (_clientRp.msg.Equals("OK") && _clientRp.wRecordCount > 0) {
+                foreach (var p in _clientRp.wLst) {
+                    p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                }
                 PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientRp.wLst);
             } else
                 PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>();

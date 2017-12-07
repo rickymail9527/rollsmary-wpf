@@ -678,6 +678,15 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PlaceOfIssueName, ref __placeOfIssueName, value);
             }
         }
+        private string __collPointName;
+        public string CollPointName {
+            get {
+                return __collPointName;
+            }
+            set {
+                Set(() => CollPointName, ref __collPointName, value);
+            }
+        }
 
         private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
         public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
@@ -1556,6 +1565,9 @@ namespace CRM.Booking.ViewModel {
                 if (_clientRp.msg.Equals("OK") && _clientRp.wRecordCount > 0) {
                     //PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingIdResult>(_clientRp.wLst);
                     if (_clientRp.wLst.Count() > 0) {
+                        foreach (var p in _clientRp.wLst) {
+                            p.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == p.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
+                        }
                         PassengerInfoListData = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientRp.wLst.Where(obj => obj.wRequesterAcc.ToString() == UcStrCounterAndAccountVM.wAccountRequested));
                     }
                 } else
@@ -3499,6 +3511,38 @@ namespace CRM.Booking.ViewModel {
                 } else if (!string.IsNullOrWhiteSpace(SupplierName) && (SupplierLst == null || SupplierLst.Count == 0)) {
                     SupplierName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            //簽發地
+            if (SelectedPlaceOfIssue == null) {
+                if (!string.IsNullOrWhiteSpace(PlaceOfIssueName) && PlaceOfIssueLst != null && PlaceOfIssueLst.Count > 0) {
+                    if (PlaceOfIssueLst.Where(obj => obj.Title == PlaceOfIssueName).ToList().Count == 0) {
+                        PlaceOfIssueName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                        return false;
+                    } else {
+                        SelectedPlaceOfIssue = PlaceOfIssueLst.Where(dl => dl.Title == PlaceOfIssueName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(PlaceOfIssueName) && (PlaceOfIssueLst == null || PlaceOfIssueLst.Count == 0)) {
+                    PlaceOfIssueName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                    return false;
+                }
+            }
+            //取票地點
+            if (SelectedCollPoint == null) {
+                if (!string.IsNullOrWhiteSpace(CollPointName) && CollectionPointList != null && CollectionPointList.Count > 0) {
+                    if (CollectionPointList.Where(obj => obj.Title == CollPointName).ToList().Count == 0) {
+                        CollPointName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgCollectionPointError);
+                        return false;
+                    } else {
+                        SelectedCollPoint = CollectionPointList.Where(dl => dl.Title == CollPointName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CollPointName) && (CollectionPointList == null || CollectionPointList.Count == 0)) {
+                    CollPointName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgCollectionPointError);
                     return false;
                 }
             }

@@ -1826,6 +1826,7 @@ namespace CRM.Booking.ViewModel {
                         if (_clientList.wLst.Count() > 0) {
                             GetPassengerDetailsByBookingIdResult = new ObservableCollection<GetPassengerDetailsByBookingId_BookingResult>(_clientList.wLst);
                             foreach (GetPassengerDetailsByBookingId_BookingResult result in GetPassengerDetailsByBookingIdResult) {
+                                result.wPersonRole = SysInfo.mCRMDBLookup.Where(x => x.wType == "PERSON_ROLE" && x.wCode == result.wPersonRole.Trim()).FirstOrDefault()?.wTitle;
                                 SetPassengerDetailsResult _setPassengerDetailsResult = new SetPassengerDetailsResult();
                                 _setPassengerDetailsResult.RowID = result.RowID;
                                 _setPassengerDetailsResult.wBookingRid = result.wBookingRid;
