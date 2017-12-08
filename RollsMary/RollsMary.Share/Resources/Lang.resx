@@ -24370,10 +24370,23 @@
 <data name="txtCreditCommision" xml:space="preserve">
     <value>批額/佣金條件</value>
   </data>
-
   <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
     <value>批額/佣金條件</value>
   </data>
+  <data name="typeCRMBAR_RIGHT_PERFORMANCE_Core" xml:space="preserve">
+    <value>業績</value>
+  </data>
+  <data name="txtSixMthHighestRoll" xml:space="preserve">
+    <value>近6個月最高轉碼</value>
+  </data>
+  <data name="txtMthAvgRolling" xml:space="preserve">
+    <value>平均轉碼數(每月)</value>
+  </data>
+  <data name="txtWinLossRatio" xml:space="preserve">
+    <value>殺數率</value>
+  </data>
+  <data name="txtCreateAccount" xml:space="preserve">
+    <value>開戶</value>
+  </data>
   
-
 </root>

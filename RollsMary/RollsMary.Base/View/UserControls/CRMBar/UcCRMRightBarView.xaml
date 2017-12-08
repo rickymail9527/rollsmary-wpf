@@ -38,6 +38,13 @@
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">
+                <!--業積 CRMRightBarAgentPerformance-->
+                <uc:UcCRMRightBarAgentPerformanceView DataContext="{Binding UcCRMRightBarAgentPerformanceViewModel}"  />
+            </StackPanel>
+
+            
+
+            <StackPanel Margin="0,0,0,2">
                 <!--批額/佣金條件 CRMBarAgentCreditCommision-->
                 <uc:UcCRMBarAgentCreditCommisionView DataContext="{Binding UcCRMBarAgentCreditCommisionViewModel}"  />
             </StackPanel>

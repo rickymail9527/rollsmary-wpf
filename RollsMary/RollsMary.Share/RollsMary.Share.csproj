@@ -1363,6 +1363,9 @@
   <ItemGroup>
     <Resource Include="Resources\Images\CRMBarImage\CRMBarCredit.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\CRMBarPerformance.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

@@ -419,6 +419,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarSubHeaderViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
@@ -703,6 +704,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarSubHeaderView.xaml.cs">
       <DependentUpon>UcCRMBarSubHeaderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml.cs">
+      <DependentUpon>UcCRMRightBarAgentPerformanceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMRightBarView.xaml.cs">
       <DependentUpon>UcCRMRightBarView.xaml</DependentUpon>
@@ -1188,6 +1192,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

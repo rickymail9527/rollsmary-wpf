@@ -20682,6 +20682,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開戶.
+        /// </summary>
+        public static string txtCreateAccount {
+            get {
+                return ResourceManager.GetString("txtCreateAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 建立經手人.
         /// </summary>
         public static string txtCreateCName {
@@ -31304,6 +31313,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 平均轉碼數(每月).
+        /// </summary>
+        public static string txtMthAvgRolling {
+            get {
+                return ResourceManager.GetString("txtMthAvgRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本月B分(萬).
         /// </summary>
         public static string txtMthBDrink {
@@ -40567,6 +40585,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 近6個月最高轉碼.
+        /// </summary>
+        public static string txtSixMthHighestRoll {
+            get {
+                return ResourceManager.GetString("txtSixMthHighestRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 小禮品.
         /// </summary>
         public static string txtSmallGift {
@@ -45059,7 +45086,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 累積殺數率.
+        ///   Looks up a localized string similar to 殺數率.
         /// </summary>
         public static string txtWinLossRatio {
             get {
@@ -49222,6 +49249,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMBAR_PREFERENCE_Core {
             get {
                 return ResourceManager.GetString("typeCRMBAR_PREFERENCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績.
+        /// </summary>
+        public static string typeCRMBAR_RIGHT_PERFORMANCE_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_RIGHT_PERFORMANCE_Core", resourceCulture);
             }
         }
         
