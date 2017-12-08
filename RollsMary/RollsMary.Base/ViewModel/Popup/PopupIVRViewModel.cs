@@ -91,7 +91,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 SetApiAuthDone(new SetApiAuthDoneRt() { pRequestID = SysInfo.CiscoAppIVR.RequestID, pQueryStr = "User Cancel Request", pIsSuccess = 'N', pGUID = "" });
                 SysInfo.CiscoAppIVR = null;
                 RaisePropertyChanged("AllowAppIVRAction");
-
             }
 
 
@@ -2105,6 +2104,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                     SetCiscoAPIRp _rp = __IVRrepository.SetAPIPinVerify(new SetAPIPinVerifyRt() { bMainCompNo = LoginInfo.wCompMainNo, pGuid = _curGuid, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pLang = _lang, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
 
                     if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
+                        if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                            SysInfo.CiscoOut.IsWaitingIVR = true;
+                        else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
+                            SysInfo.CiscoIn.IsWaitingIVR = true;
                         //ShowMessage(DialogType.Information, Lang.txtDialing + "(" + _authPerson.wTel + ")", 15);
                     } else {
                         string _errMsg = "";
@@ -2505,7 +2508,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         AlertWrongPWDMsg(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd));
                         //Do nothing
                     } else if (pMessage.Status == "2000") { //戶主認証密碼輸入錯誤3次
-                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶                        
+                        SysInfo.CiscoIn.Status = "1200";    //已接通客戶
                     } else {
                         SysInfo.CiscoIn = null;
 
