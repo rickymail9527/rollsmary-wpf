@@ -78,6 +78,7 @@
     <Compile Include="Model\CreditDtlPresetModel.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\GetIOUTranForRoveRefNoResult.cs" />
     <Compile Include="Model\GetSpecialIOUTranByCageResult.cs" />
     <Compile Include="Model\GetIOUBonusWorkListResult.cs" />
     <Compile Include="Model\GetIOUTran_ByCageResult.cs" />
@@ -104,6 +105,7 @@
     <Compile Include="ViewModel\MarkerDtlViewModel.cs" />
     <Compile Include="ViewModel\MarkerLstViewModel.cs" />
     <Compile Include="ViewModel\MarkerReturnDtlViewModel.cs" />
+    <Compile Include="ViewModel\MarkerRoveRefNoLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialMarkerDtlViewModel.cs" />
     <Compile Include="ViewModel\SpecialMarkerLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCfIOUBonusDtlViewModel.cs" />
@@ -135,6 +137,9 @@
     </Compile>
     <Compile Include="View\MarkerReturnDtlView.xaml.cs">
       <DependentUpon>MarkerReturnDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MarkerRoveRefNoLstView.xaml.cs">
+      <DependentUpon>MarkerRoveRefNoLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialMarkerDtlView.xaml.cs">
       <DependentUpon>SpecialMarkerDtlView.xaml</DependentUpon>
@@ -191,6 +196,10 @@
     <Page Include="View\MarkerReturnDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MarkerRoveRefNoLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SpecialMarkerDtlView.xaml">
       <SubType>Designer</SubType>
@@ -382,6 +391,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUPenalty_Grp_FirstRow_MarkerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTranForRoveRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTranSource_ByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -452,6 +464,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUBonusWorkListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUTranRoveRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetTelebetTranDtlRp.datasource">

@@ -635,11 +635,11 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingDetails_ShareRt() {
-                pRoomBookingRID = refRowId,
+            var request = new GetRoomBookingRefNoByRid_ShareRt() {
+                pBookingRoomRid = refRowId,
                 bLangCd = LoginInfo.wUsrSysLang
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingDetails(request));
+            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingRefNoByRid(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {

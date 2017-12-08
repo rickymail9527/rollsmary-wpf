@@ -22815,6 +22815,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預設倉庫.
+        /// </summary>
+        public static string txtDefaultWarehouse {
+            get {
+                return ResourceManager.GetString("txtDefaultWarehouse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 刪除備註.
         /// </summary>
         public static string txtDelRemark {
@@ -38353,6 +38362,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 巨額編號.
+        /// </summary>
+        public static string txtRoveRefNo {
+            get {
+                return ResourceManager.GetString("txtRoveRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 巨額報表合併.
         /// </summary>
         public static string txtRoveTranMerger {
@@ -51580,6 +51598,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMARKERRETURNDTL_Core {
             get {
                 return ResourceManager.GetString("typeMARKERRETURNDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 巨額交易報告書編號管理.
+        /// </summary>
+        public static string typeMARKERROVEREFNOLST_Core {
+            get {
+                return ResourceManager.GetString("typeMARKERROVEREFNOLST_Core", resourceCulture);
             }
         }
         

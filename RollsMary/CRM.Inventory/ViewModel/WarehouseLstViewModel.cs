@@ -202,11 +202,14 @@ namespace CRM.Inventory.ViewModel {
 
             this.IsBusy = false;
         }
-        private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {           
+        private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
                     pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
-                    pWarehouseCd = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pCounterRid = 0,
+                    pIsDefault = ' ',
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,

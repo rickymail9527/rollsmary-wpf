@@ -475,6 +475,12 @@ namespace RollsMary.Base.ViewModel {
                     string _pUserDefActionCode = "";
                     string _pCardActionCode = "";
 
+                    //加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy
+                    bool _isFromCRM = false;
+                    _isFromCRM = (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
+                    if (_isFromCRM && pCheckType == Action_CheckingType.ActionCode)
+                        __authorized = null;
+                    ////加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy ---- end
                     //Authorized from popup 
                     if (__authorized != null) {
                         if (pCheckType == Action_CheckingType.ActionCode) {
@@ -834,7 +840,7 @@ namespace RollsMary.Base.ViewModel {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
 
                 // Check if Auth same as Action Code, Return error
-                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid) && LoginInfo.wRoleCd != "Administrator") {
+                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid)) {
                     _u.wLst[0].wResult = 8;
                 }
             }
@@ -925,7 +931,10 @@ namespace RollsMary.Base.ViewModel {
                         // 如果DB 有設定同時CODE 有處理
                         if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
                             _IVR = Check_FunctionEvent(_u, "IVR", _IVR);
-                            if (!_IVR) {
+                            // CASHTRANSFERDTL -- 來自 CRM 扣存卡操作，CRM 要求不需要 popup 二次授權  -- ligy 2017-12-08
+                            bool _isFromCRM = false;
+                            _isFromCRM = _IVR && (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
+                            if (!_IVR || _isFromCRM) {
                                 _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
                             }
                         }
@@ -1170,8 +1179,10 @@ namespace RollsMary.Base.ViewModel {
 
                                     Messenger.Default.Send(new CountDownMessage {
                                         AgentCode_Display = _u.wLst.FirstOrDefault().wAgentCode_Display
-                                        , AgentLock_RowID = AgentLock_RowID
-                                        , timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
+                                        ,
+                                        AgentLock_RowID = AgentLock_RowID
+                                        ,
+                                        timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
                                     });
                                 }
 

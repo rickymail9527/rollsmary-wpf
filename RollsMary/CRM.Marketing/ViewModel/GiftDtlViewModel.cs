@@ -1,5 +1,6 @@
 ﻿using CRM.Marketing.MarketingService;
 using CRM.Marketing.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
@@ -291,9 +292,9 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-        private List<MarketingService.GetUsers_ByDeptResult> __tmpStaffLst;
-        private List<MarketingService.GetUsers_ByDeptResult> __staffLst;
-        public List<MarketingService.GetUsers_ByDeptResult> StaffLst {
+        private List<Share.ShareService.GetUsers_ByDeptResult> __tmpStaffLst;
+        private List<Share.ShareService.GetUsers_ByDeptResult> __staffLst;
+        public List<Share.ShareService.GetUsers_ByDeptResult> StaffLst {
             get { return this.__staffLst; }
             set {
                 Set(() => StaffLst, ref __staffLst, value);
@@ -319,9 +320,9 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => wStaffName, ref __wStaffName, value);
             }
         }
-        private MarketingService.GetUsers_ByDeptResult __selectedStaff;
+        private Share.ShareService.GetUsers_ByDeptResult __selectedStaff;
 
-        public MarketingService.GetUsers_ByDeptResult SelectedStaff {
+        public Share.ShareService.GetUsers_ByDeptResult SelectedStaff {
             get { return this.__selectedStaff; }
             set {
                 Set(() => SelectedStaff, ref __selectedStaff, value);
@@ -355,22 +356,22 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => wDepartment, ref __wDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartment)) {
-                        MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                        if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                            StaffLst = MUsersLists.wLst.ToList();
+                        var tempMUsersLists = Common.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
+                            StaffLst = tempMUsersLists;
                             __tmpStaffLst = StaffLst.Select(s => s).ToList();
                         }
                     } else {
-                        StaffLst = new List<MarketingService.GetUsers_ByDeptResult>();
-                        __tmpStaffLst = new List<MarketingService.GetUsers_ByDeptResult>();
+                        StaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
+                        __tmpStaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
                         wStaffName = string.Empty;
                         wStaff = string.Empty;
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartment)) {
-                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                    if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                        StaffLst = MUsersLists.wLst.ToList();
+                    var pMUsersLists = Common.GetUsers_ByDept(__wDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    if (pMUsersLists != null && pMUsersLists.Count() > 0) {
+                        StaffLst = pMUsersLists;
                         __tmpStaffLst = StaffLst.Select(s => s).ToList();
                     }
                 }
@@ -599,55 +600,8 @@ namespace CRM.Marketing.ViewModel {
                             GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid };
                             GetBookingRoomByBookingRidRp _rp = __repository.GetBookingRoomByBookingRid(_rt);
                             if (_rp != null && _rp.wLst != null) {
-                                GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
-                                    pOrderNo = "",
-                                    pFromDt = null,
-                                    pToDt = null,
-                                    pDebitCounterRidXML = null,
-                                    pHotelRid = 0,
-                                    pDebitAgentCodeIn = "",
-                                    pReqAgentCodeIn = "",
-                                    pReqDeptCode = "",
-                                    pFollowUpDeptCode = "",
-                                    pAssBookerTel = "",
-                                    pRoomRid = null,
-                                    pRoomNo = "",
-                                    pGetKeyMethod = "",
-                                    pHasClientGetKey = ' ',
-                                    pGetKeyPasscode = "",
-                                    pCheckOutDt = null,
-                                    pHotelBookingRID = null,
-                                    pRoomBookingRID = _rp.wLst.RowID,
-                                    pTravelPkgRid = null,
-                                    pRefNo = "",
-                                    pCounterRid = 0,
-                                    pConfirmationNo = "",
-                                    pIsExtension = ' ',
-                                    pIsConsigned = ' ',
-                                    pCallCustomer = ' ',
-                                    pQuickCollectKey = ' ',
-                                    pIsCleaning = ' ',
-                                    pNoteRemark = ' ',
-                                    pWarmReminderSMS = ' ',
-                                    pIsConnectedRoom = ' ',
-                                    pRoomSMSSent = ' ',
-                                    pSameFloor = ' ',
-                                    pHasStaffGetKey = ' ',
-                                    pBookingStatusXML = null,
-                                    pSort = "",
-                                    bLangCd = LoginInfo.wUsrSysLang,
-                                    bPageNum = 1,
-                                    bPageSize = 999
-                                };
-                                var response = __repository.GetRoomBookingDetails(request);
-                                if (response != null) {
-                                    if (response.wLst != null && response.wLst.Count() > 0) {
-                                        GetRoomBookingDetailsResult result = response.wLst.FirstOrDefault();
-                                        _param.bRowID = _rp.wLst.RowID;
-                                        _param.bData = result;
-                                        CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
-                                    }
-                                }
+                                _param.bRowID = _rp.wLst.RowID;
+                                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             }
                             break;
                         //直升機票

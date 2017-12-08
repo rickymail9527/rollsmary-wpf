@@ -75,6 +75,36 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private ObservableCollection<Option> __serviceCountLst;
+
+        public ObservableCollection<Option> ServiceCountLst {
+            get { return this.__serviceCountLst; }
+            set {
+                Set(() => ServiceCountLst, ref __serviceCountLst, value);
+            }
+        }
+
+        private string __selectedServiceCounter;
+
+        public string selectedServiceCounter {
+            get { return this.__selectedServiceCounter; }
+            set {
+                Set(() => selectedServiceCounter, ref __selectedServiceCounter, value);
+            }
+        }
+
+        private Option __selectedServiceStrCounter;
+
+        public Option SelectedServiceStrCounter {
+            get {
+                return __selectedServiceStrCounter;
+            }
+            set {
+                Set(() => SelectedServiceStrCounter, ref __selectedServiceStrCounter, value);
+                selectedServiceCounter = value != null ? value.Key : string.Empty;
+            }
+        }
+
         private GetWarehouseResult __WarehouseResultData;
         public GetWarehouseResult WarehouseResultData {
             get { return __WarehouseResultData; }
@@ -105,6 +135,14 @@ namespace CRM.Inventory.ViewModel {
             get { return this.__isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
+            }
+        }
+
+        private bool __isDefault = true;
+        public bool IsDefault {
+            get { return this.__isDefault; }
+            set {
+                Set(() => IsDefault, ref __isDefault, value);
             }
         }
         public override void Set_ViewModel() {
@@ -143,6 +181,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedStatus = "A";
                 SelectedDepartment = LoginInfo.wDept;
                 __oldWarehouseResultData.wStatus = 'A';
+                IsDefault = false;
             }
             LoadStatus();
             LoadDepartment();
@@ -172,6 +211,17 @@ namespace CRM.Inventory.ViewModel {
                         if (DepartmentLst != null && DepartmentLst.Count > 0 && SelectedDepartment != null) {
                             SelectedDepart = DepartmentLst.Where(obj => obj.Key == SelectedDepartment).FirstOrDefault();
                         }
+
+                        if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                            ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
+                            if (SysInfo.mServiceCounter.Where(s => s.RowID == WarehouseResultData.wCounterRid).Any() && WarehouseResultData.wCounterRid > 0) {
+                                mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == WarehouseResultData.wCounterRid).FirstOrDefault();
+                                _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
+                                SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
+                            }
+                        }
+
+                        IsDefault = WarehouseResultData.wIsDefault == 'Y' ? true : false;
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -194,8 +244,14 @@ namespace CRM.Inventory.ViewModel {
             } else if (string.IsNullOrEmpty(WarehouseResultData.wDepartmentCode)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgDepartmentError)));
                 return false;
+            } else if (string.IsNullOrEmpty(selectedServiceCounter)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
+                return false;
             } else if (WarehouseResultData.wStatus == default(char) || WarehouseResultData.wStatus == ' ') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStatus)));
+                return false;
+            } else if (IsDuplicated()) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.txtDefaultWarehouse, " - ", Lang.global_msgRecordExist));
                 return false;
             }
             return base.Before_SaveCommand();
@@ -224,6 +280,8 @@ namespace CRM.Inventory.ViewModel {
             try {
                 WarehouseResultData.RowID = WarehouseRid;
                 WarehouseResultData.wDepartmentCode = SelectedDepartment;
+                WarehouseResultData.wCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
+                WarehouseResultData.wIsDefault = IsDefault ? 'Y' : 'N';
                 WarehouseResultData.wStatus = Convert.ToChar(SelectedStatus);
                 WarehouseResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
 
@@ -279,6 +337,32 @@ namespace CRM.Inventory.ViewModel {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+        }
+        private bool IsDuplicated() {
+            bool _rtn = false;
+            if (IsDefault) {
+                GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
+                    pName = string.Empty,
+                    pDepartmentCode = SelectedDepartment,
+                    pCounterRid = Func.ConvertStringToInt64(selectedServiceCounter),
+                    pIsDefault = 'Y',
+                    pStatus = 'A',
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue
+                };
+                GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        if (ParamIn.bActionType == ActionType.INSERT) {
+                            _rtn = true;
+                        } else if (_u.wLst.Where(q => q.RowID != WarehouseResultData.RowID).Any()) {
+                            _rtn = true;
+                        }
+                    }
+                }
+            }
+            return _rtn;
         }
 
         #region CloseCommand

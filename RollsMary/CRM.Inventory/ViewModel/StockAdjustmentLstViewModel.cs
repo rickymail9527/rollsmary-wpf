@@ -296,8 +296,11 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
                     pName = string.Empty,
-                    pWarehouseCd = string.Empty,
+                    pDepartmentCode = string.Empty,
+                    pCounterRid = 0,
+                    pIsDefault = ' ',
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,

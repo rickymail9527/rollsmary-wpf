@@ -190,7 +190,7 @@
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                                Text=""
+                                                Text="{Binding SupplierName, Mode=TwoWay}"
                                                 Visibility="{Binding UseAgencyAllotment, Converter={StaticResource VisiblityConverter}}"
                                                 Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
@@ -217,7 +217,7 @@
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{Binding HotelProvider}"
-                                                Text=""
+                                                Text="{Binding HotelName, Mode=TwoWay}"
                                                 Watermark="">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">

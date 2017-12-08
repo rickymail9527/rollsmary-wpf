@@ -24328,4 +24328,13 @@
   <data name="txtMissingNationErrMsg" xml:space="preserve">
     <value>戶口國籍為[中國]必須補充[省/縣/市]資料方可進行買碼/轉碼/退碼!</value>
   </data>
+  <data name="typeMARKERROVEREFNOLST_Core" xml:space="preserve">
+    <value>巨額交易報告書編號管理</value>
+  </data>
+  <data name="txtRoveRefNo" xml:space="preserve">
+    <value>巨額編號</value>
+  </data>
+  <data name="txtDefaultWarehouse" xml:space="preserve">
+    <value>預設倉庫</value>
+  </data>
 </root>

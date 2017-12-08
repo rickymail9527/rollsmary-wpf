@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
+using CRM.Share.Model;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
@@ -45,6 +46,7 @@ namespace CRM.Master.ViewModel {
         string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
         string _pattern1 = "^[0-9]*$";
         private GetPersonAuth_MasterResult _oldPersonResult;
+        private ObservableCollection<ImageExtension> ImageList = new ObservableCollection<ImageExtension>();
         #endregion private properties
 
         private ObservableCollection<Option> _personSpeakLangLst;
@@ -511,6 +513,7 @@ namespace CRM.Master.ViewModel {
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                         KeepOldValues();
                         IsDirty = false;
+                        ImageList.Clear();
                     }
                 }
             } catch (Exception ex) {
@@ -920,10 +923,19 @@ namespace CRM.Master.ViewModel {
                 }
                 ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PERSONTRAVELDOCDTL };
                 _param.bPageActionType = "ClientSettingPageGridList";
+                _param.bType = "PersonTravelDoc";
                 bool isNew = CreatePopup(typeof(PersonTravelDocDtlView), "", _param, true, ActionType.INSERT);
                 if (isNew)
                     IsDirty = true;
                 //LoadPersonTravelDocData();
+                //点击了保存按钮
+                if (_param.bPageActionType.ToString() != "ClientSettingPageGridList") {
+                    ObservableCollection<ImageExtension> pImageLst = (ObservableCollection<ImageExtension>)_param.bPageActionType;
+                    ImageList.Where(m => m.wRefRID == result.RowID).ToList().ForEach(x => { ImageList.Remove(x); });
+                    foreach (var p in pImageLst) {
+                        ImageList.Add(p);
+                    }
+                }
 
             } else {
                 ShowMessage(DialogType.Information, Lang.msg_saveClientDetailsFirst);
@@ -954,13 +966,21 @@ namespace CRM.Master.ViewModel {
             if (IsClientSettingInfo && PersonResultData != null) {
                 result.wCName = PersonResultData.wCName;
                 result.wEName = PersonResultData.wEName;
-                _param.bPageActionType = "ClientSettingPageGridList";
+                _param.bPageActionType = ImageList.Where(m => m.wRefRID == result.RowID).ToList();
             }
-
+            _param.bType = "PersonTravelDoc";
             bool isNew = CreatePopup(typeof(PersonTravelDocDtlView), "", _param, true, ActionType.UPDATE);
             if (isNew)
                 IsDirty = true;
             //LoadPersonTravelDocData();
+            //点击了保存按钮
+            if (isNew) {
+                ObservableCollection<ImageExtension> pImageLst = (ObservableCollection<ImageExtension>)_param.bPageActionType;
+                ImageList.Where(m => m.wRefRID == result.RowID).ToList().ForEach(x => { ImageList.Remove(x); });
+                foreach (var p in pImageLst) {
+                    ImageList.Add(p);
+                }
+            }
         }
         #endregion
 
@@ -1473,12 +1493,12 @@ namespace CRM.Master.ViewModel {
             long? pRefId = null;
             if (PersonTravelDocLstData != null && PersonTravelDocLstData.Count > 0) {
                 for (int i = 0; i < PersonTravelDocLstData.Count; i++) {
-                    if (PersonTravelDocLstData[i].wFileData != null && PersonTravelDocLstData[i].wFileData.Length > 0) {
-                        SaveImageData(ref pRefId, PersonTravelDocLstData[i]);
-                        if (pRefId != null && pRefId > 0) {
-                            PersonTravelDocLstData[i].wRefRID = (long)pRefId;
-                        }
+                    //if (PersonTravelDocLstData[i].wFileData != null && PersonTravelDocLstData[i].wFileData.Length > 0) {
+                    SaveImageData(ref pRefId, PersonTravelDocLstData[i]);
+                    if (pRefId != null && pRefId > 0) {
+                        PersonTravelDocLstData[i].wRefRID = (long)pRefId;
                     }
+                    //}
                 }
             }
         }
@@ -1489,41 +1509,44 @@ namespace CRM.Master.ViewModel {
                 return;
             }
             try {
-                List<MasterService.GetDocumentResult> list = new List<MasterService.GetDocumentResult>();
+                if (ImageList != null && ImageList.Count() > 0)
+                    foreach (var tempImage in ImageList) {
+                        if (tempImage.wRefRID == getPersonTravelDocResult.RowID && tempImage.RowID == 0) {//保存新增的图片
+                            List<MasterService.GetDocumentResult> list = new List<MasterService.GetDocumentResult>();
+                            list.Add(
+                                     new MasterService.GetDocumentResult {
+                                         RowID = 0, //getPersonTravelDocResult.wRefRID,
+                                         wCageCodeIn = LoginInfo.wCageCodeIn,
+                                         wCompNo = LoginInfo.wCompMainNo,
+                                         wFileData = tempImage.wFileData, //getPersonTravelDocResult.wFileData,//new System.Data.Linq.Binary(__imgData),
+                                         wDesc = "Image File",
+                                         wType = getPersonTravelDocResult.wDocumentName,
+                                         wDocExt = tempImage.wDocExt,
+                                         wRefTable = "mPersonTravelDoc",
+                                         wRefRID = tempImage.wRefRID, //long.Parse(PersonResultData.wAgentCodeIn),
+                                         wDocName = tempImage.wDocName,
+                                         wCategory = "Customer",
+                                         wStatus = 'A',
+                                         wSysRemark = "Test",
+                                         //wFileDataStreamID = (System.Guid)getPersonTravelDocResult.wFileDataStreamID,
+                                         wUpdBy = (long)LoginInfo.wUserRid,
+                                         wUpdDt = DateTime.Now,
+                                     });
+                            MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
+                            rt.pByteFile = tempImage.wFileData.ToArray();//__imgData;
+                            rt.pDocumentModel = list.ToArray();
+                            rt.bUsrId = LoginInfo.wUserId;
+                            rt.bMainCompNo = LoginInfo.wCompMainNo;
+                            rt.bActionType = 'I';
 
-                list.Add(
-                         new MasterService.GetDocumentResult {
-                             RowID = getPersonTravelDocResult.wRefRID,
-                             wCageCodeIn = LoginInfo.wCageCodeIn,
-                             wCompNo = LoginInfo.wCompMainNo,
-                             wFileData = getPersonTravelDocResult.wFileData,//new System.Data.Linq.Binary(__imgData),
-                             wDesc = "Image File",
-                             wType = getPersonTravelDocResult.wDocumentName,
-                             wDocExt = getPersonTravelDocResult.wDocExt,
-                             wRefTable = "mPersonTravelDoc",
-                             wRefRID = long.Parse(PersonResultData.wAgentCodeIn),
-                             wDocName = "Customer",
-                             wCategory = "Customer",
-                             wStatus = 'A',
-                             wSysRemark = "Test",
-                             //wFileDataStreamID = (System.Guid)getPersonTravelDocResult.wFileDataStreamID,
-                             wUpdBy = (long)LoginInfo.wUserRid,
-                             wUpdDt = DateTime.Now,
-                         });
-
-                MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
-                rt.pByteFile = getPersonTravelDocResult.wFileData.ToArray();//__imgData;
-                rt.pDocumentModel = list.ToArray();
-                rt.bUsrId = LoginInfo.wUserId;
-                rt.bMainCompNo = LoginInfo.wCompMainNo;
-                rt.bActionType = 'I';
-
-                MasterService.SetDocumentRp rp = __repository.SetDocument(rt);
-                if (rp.msg == "OK") {
-                    if (rp.wRecordCount > 0 && rp.wLst != null && rp.wLst.Length > 0) {
-                        pRefId = rp.wLst[0].RowID;
+                            MasterService.SetDocumentRp rp = __repository.SetDocument(rt);
+                        }
+                        //if (rp.msg == "OK") {
+                        //    if (rp.wRecordCount > 0 && rp.wLst != null && rp.wLst.Length > 0) {
+                        //        pRefId = rp.wLst[0].RowID;
+                        //    }
+                        //}
                     }
-                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "SaveImageData", ParamIn.bActionType.ToString(), ex.Message));
             }

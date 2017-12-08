@@ -77,7 +77,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                                Text=""
+                                Text="{Binding ServiceCounterName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding
@@ -131,7 +131,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=FerryRouteSuggestionProvider}"
-                                Text=""
+                                Text="{Binding RouteName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding

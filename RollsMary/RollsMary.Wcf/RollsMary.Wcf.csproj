@@ -805,6 +805,7 @@
     <Compile Include="ResponseModels\Marker\GetAgentSummary_HoldChipAmtByCurrCodeRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCentroidPersonCheckHTMLRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCheckAgentCreditExpiryDateRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetIOUTranForRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\GetChipTranRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCreditTranPresetByAgentCodeInRp.cs" />
@@ -819,6 +820,7 @@
     <Compile Include="ResponseModels\Marker\GetSpecialIOUPenalty_DtlRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIOUTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Marker\GetSpIOUTran_BySearchRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />

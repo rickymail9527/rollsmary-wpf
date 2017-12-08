@@ -830,6 +830,34 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => TicketPassengerNo, ref __ticketPassengerNo, value);
             }
         }
+        private string __supplierName;
+        public string SupplierName {
+            get { return __supplierName; }
+            set {
+                Set(() => SupplierName, ref __supplierName, value);
+            }
+        }
+        private string __expenseTypeTextName;
+        public string ExpenseTypeTextName {
+            get { return __expenseTypeTextName; }
+            set {
+                Set(() => ExpenseTypeTextName, ref __expenseTypeTextName, value);
+            }
+        }
+        private string __restaurantName;
+        public string RestaurantName {
+            get { return __restaurantName; }
+            set {
+                Set(() => RestaurantName, ref __restaurantName, value);
+            }
+        }
+        private string __spaName;
+        public string SpaName {
+            get { return __spaName; }
+            set {
+                Set(() => SpaName, ref __spaName, value);
+            }
+        }
 
         private UcBookingRelatedExpTranLstViewModel __ucBookingRelatedExpTranLstVM;
         public UcBookingRelatedExpTranLstViewModel UcBookingRelatedExpTranVM {
@@ -2013,14 +2041,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 } else if (staffRequested <= 0) {
                     UcStrCounterAndAccountVM.wStaffRequested = string.Empty;
                 }
-                if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.DeptFollwedCdText)) {
-                    if (UcStrCounterAndAccountVM.DepartmentLst != null && UcStrCounterAndAccountVM.DepartmentLst.Count > 0) {
-                        if (UcStrCounterAndAccountVM.DepartmentLst.Where(obj => obj.Title.ToString() == UcStrCounterAndAccountVM.DeptFollwedCdText.ToString()).FirstOrDefault() == null) {
-                            ShowMessage(DialogType.Caution, string.Format(Lang.msgDeptFollwedError));
-                            return false;
-                        }
-                    }
-                }
+
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffFollwedText)) {
                     if (UcStrCounterAndAccountVM.StaffFollLst != null && UcStrCounterAndAccountVM.StaffFollLst.Count > 0) {
                         if (UcStrCounterAndAccountVM.StaffFollLst.Where(obj => obj.wCName.ToString() == UcStrCounterAndAccountVM.StaffFollwedText.ToString()).FirstOrDefault() == null) {
