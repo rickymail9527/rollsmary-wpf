@@ -475,6 +475,12 @@ namespace RollsMary.Base.ViewModel {
                     string _pUserDefActionCode = "";
                     string _pCardActionCode = "";
 
+                    //加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy
+                    bool _isFromCRM = false;
+                    _isFromCRM = (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
+                    if (_isFromCRM && pCheckType == Action_CheckingType.ActionCode)
+                        __authorized = null;
+                    ////加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy ---- end
                     //Authorized from popup 
                     if (__authorized != null) {
                         if (pCheckType == Action_CheckingType.ActionCode) {
