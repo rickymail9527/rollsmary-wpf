@@ -205,6 +205,7 @@ namespace CRM.Inventory.ViewModel {
         private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
                     pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
                     pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
                     pCounterRid = 0,

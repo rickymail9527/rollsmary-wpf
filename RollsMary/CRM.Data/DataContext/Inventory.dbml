@@ -1205,6 +1205,7 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetWarehouseLst" Method="GetWarehouseLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pName" Type="System.String" DbType="NVarChar(100)" />
     <Parameter Name="pDepartmentCode" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pCounterRid" Type="System.Int64" DbType="BigInt" />

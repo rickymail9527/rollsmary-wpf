@@ -250,6 +250,9 @@ namespace CRM.Inventory.ViewModel {
             } else if (WarehouseResultData.wStatus == default(char) || WarehouseResultData.wStatus == ' ') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStatus)));
                 return false;
+            } else if (IsDuplicated()) {
+                ShowMessage(DialogType.Caution, string.Concat(Lang.txtDefaultWarehouse, " - ", Lang.global_msgRecordExist));
+                return false;
             }
             return base.Before_SaveCommand();
         }
@@ -334,6 +337,32 @@ namespace CRM.Inventory.ViewModel {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+        }
+        private bool IsDuplicated() {
+            bool _rtn = false;
+            if (IsDefault) {
+                GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
+                    pName = string.Empty,
+                    pDepartmentCode = SelectedDepartment,
+                    pCounterRid = Func.ConvertStringToInt64(selectedServiceCounter),
+                    pIsDefault = 'Y',
+                    pStatus = 'A',
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue
+                };
+                GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        if (ParamIn.bActionType == ActionType.INSERT) {
+                            _rtn = true;
+                        } else if (_u.wLst.Where(q => q.RowID != WarehouseResultData.RowID).Any()) {
+                            _rtn = true;
+                        }
+                    }
+                }
+            }
+            return _rtn;
         }
 
         #region CloseCommand

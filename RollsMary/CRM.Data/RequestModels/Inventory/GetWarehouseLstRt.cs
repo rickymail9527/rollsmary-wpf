@@ -3,6 +3,8 @@ namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
     public class GetWarehouseLstRt : BaseListRt {
         [DataMember]
+        public long pRowID { get; set; }
+        [DataMember]
         public string pName { get; set; }
         [DataMember]
         public string pDepartmentCode { get; set; }

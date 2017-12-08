@@ -1409,6 +1409,9 @@ namespace CRM.Inventory.InventoryService {
         private System.Nullable<int> pPageSizeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -1468,6 +1471,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pPageSizeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
             }
         }
         
