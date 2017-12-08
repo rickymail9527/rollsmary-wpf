@@ -284,5 +284,6 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
 
+        GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
     }
 }

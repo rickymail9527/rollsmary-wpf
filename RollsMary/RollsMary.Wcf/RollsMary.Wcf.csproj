@@ -468,6 +468,7 @@
     <Compile Include="ResponseModels\Base\GetAddressListRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
+    <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripDtlList_Month_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripList_Month_MDDRp.cs" />
