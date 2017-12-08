@@ -1686,7 +1686,7 @@ namespace RollsMary.Place.ViewModel {
 
                 var wOperateType = GetOrgValueByProp("wOperateType") as string;
                 if (__custWinLossDiff.Where(m => m.Prop == "wOperateType" && m.IsDiff == true).Any()) {
-                    _returnStr += "<wtxtCheckOut>：" + LoginInfo.wLineGrpCompCName;
+                    _returnStr += LoginInfo.wLineGrpCompCName;
 
                     if (!string.IsNullOrEmpty(wOperateType))
                         _returnStr += "[" + "<wtxt" + wOperateType + ">" + "]" + Environment.NewLine;

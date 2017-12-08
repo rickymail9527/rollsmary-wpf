@@ -2489,6 +2489,20 @@ namespace RollsMary.Data.Infos.Place {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetAgentTypeRatioResult> GetAgentTypeRatio(GetAgentTypeRatioRt pRt, ref string pMsg) {
+            List<GetAgentTypeRatioResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentTypeRatio(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public GetAgent_ByKeyResult GetAgent_ByKey(GetAgentByKeyRt pRt, ref string pMsg) {
             GetAgent_ByKeyResult _rtn = null;

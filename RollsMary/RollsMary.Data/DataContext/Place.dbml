@@ -2799,6 +2799,17 @@
       <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentTypeRatio" Method="GetAgentTypeRatio">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetAgentTypeRatioResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wYearMonth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetAgent_ByKey" Method="GetAgent_ByKey">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgent_ByKeyResult">

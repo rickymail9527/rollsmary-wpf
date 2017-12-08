@@ -987,6 +987,7 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentTypeRatioRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />

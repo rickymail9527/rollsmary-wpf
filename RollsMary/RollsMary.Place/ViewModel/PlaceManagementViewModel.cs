@@ -204,6 +204,19 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private string _ScrollVecEnable = "Disabled";
+
+        public string ScrollVecEnable {
+            get {
+                return _ScrollVecEnable;
+            }
+            set {
+                Set(() => ScrollVecEnable, ref _ScrollVecEnable, value);
+
+
+            }
+        }
+
         private bool _wEnableEdit = false;
         public bool wEnableEdit {
             get {
@@ -995,7 +1008,7 @@ namespace RollsMary.Place.ViewModel {
             switch (SelectedPlayType) {
                 case "":
 
-
+                    ScrollVecEnable = "Disabled";
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.txtAll,
                         //wMaxHeight = "500",
@@ -1011,6 +1024,7 @@ namespace RollsMary.Place.ViewModel {
                     break;
 
                 case "B":
+                    ScrollVecEnable = "Auto";
                     var CurrCodeList = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wCurrCode).Select(x => x.wCurrCode).Distinct();
 
                     foreach (var currCode in CurrCodeList) {
@@ -1029,6 +1043,7 @@ namespace RollsMary.Place.ViewModel {
                     break;
 
                 case "C":
+                    ScrollVecEnable = "Auto";
                     var ProductTypeList = GetRollTranInForPlaceByCageV2List.OrderBy(x => x.wProductType).Select(x => x.wProductType).Distinct();
 
                     foreach (var ProductType in ProductTypeList) {
@@ -1045,7 +1060,7 @@ namespace RollsMary.Place.ViewModel {
                     break;
 
                 case "D":
-
+                    ScrollVecEnable = "Auto";
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
@@ -1168,7 +1183,7 @@ namespace RollsMary.Place.ViewModel {
                     GetSwitchPlaceShift();
                 }
                 IsShiftCutOff = false;
-            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.PLACEV2TRAVEL)
+            } else if (pFunctionCd != ViewModelCode.UCCAPTIALROLLDTL && pFunctionCd != ViewModelCode.PLACEV2TRAVEL && base.UpdateUserRid != null)
                 Run_SearchCommand();
         }
 

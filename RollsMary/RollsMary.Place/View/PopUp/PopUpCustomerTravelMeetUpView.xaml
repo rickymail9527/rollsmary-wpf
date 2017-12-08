@@ -151,6 +151,8 @@
                                 DockPanel.Dock="Left"
                                 Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Label_V2_Bold}" Text="{x:Static lang:Lang.txtCustomerTravelList}" />
+                                
+                                
                             </StackPanel>
 
                             <Button
@@ -212,6 +214,16 @@
                                 DockPanel.Dock="Left"
                                 Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Label_V2_Bold}" Text="{x:Static lang:Lang.txtCustomerTravel}" />
+
+                                <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtMeetUpAgentType}" VerticalAlignment="Bottom" Margin="20,0,0,0"/>
+                                <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " VerticalAlignment="Bottom" />
+                                <TextBlock Text="{Binding wRatioStr}" VerticalAlignment="Bottom">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_Label_V2}">
+                                            <Setter Property="Foreground" Value="#d84658"/>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                             </StackPanel>
 
                             <Button

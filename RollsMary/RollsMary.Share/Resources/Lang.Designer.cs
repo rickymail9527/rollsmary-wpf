@@ -29233,6 +29233,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD判定.
+        /// </summary>
+        public static string txtMDDetermine {
+            get {
+                return ResourceManager.GetString("txtMDDetermine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 改.
         /// </summary>
         public static string txtMDEdit {

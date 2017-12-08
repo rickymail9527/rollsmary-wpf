@@ -10156,6 +10156,26 @@ namespace RollsMary.Place.PlaceService {
                 this.pGroupField = value;
             }
         }
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentTypeRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentTypeRatioRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pRollTranNo {
@@ -34315,6 +34335,151 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentTypeRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentTypeRatioRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Place.PlaceService.GetAgentTypeRatioResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Place.PlaceService.GetAgentTypeRatioResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentTypeRatioResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentTypeRatioResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAgentCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wAgentCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wGamblersCapitalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wGamblersCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearMonthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAgentCapital {
+            get {
+                return this.wAgentCapitalField;
+            }
+            set {
+                if ((this.wAgentCapitalField.Equals(value) != true)) {
+                    this.wAgentCapitalField = value;
+                    this.RaisePropertyChanged("wAgentCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wAgentCount {
+            get {
+                return this.wAgentCountField;
+            }
+            set {
+                if ((this.wAgentCountField.Equals(value) != true)) {
+                    this.wAgentCountField = value;
+                    this.RaisePropertyChanged("wAgentCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wGamblersCapital {
+            get {
+                return this.wGamblersCapitalField;
+            }
+            set {
+                if ((this.wGamblersCapitalField.Equals(value) != true)) {
+                    this.wGamblersCapitalField = value;
+                    this.RaisePropertyChanged("wGamblersCapital");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wGamblersCount {
+            get {
+                return this.wGamblersCountField;
+            }
+            set {
+                if ((this.wGamblersCountField.Equals(value) != true)) {
+                    this.wGamblersCountField = value;
+                    this.RaisePropertyChanged("wGamblersCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYearMonth {
+            get {
+                return this.wYearMonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearMonthField, value) != true)) {
+                    this.wYearMonthField = value;
+                    this.RaisePropertyChanged("wYearMonth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Place.PlaceService.SetSMSTableRollRt))]
@@ -35274,11 +35439,7 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgent_ByKey", ReplyAction="http://tempuri.org/IPlaceService/GetAgent_ByKeyResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgent_ByKeyRp> GetAgent_ByKeyAsync(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetAgent", ReplyAction="http://tempuri.org/IPlaceService/SetAgentResponse")]
-        RollsMary.Place.PlaceService.SetAgentRp SetAgent(RollsMary.Place.PlaceService.SetAgentRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetAgent", ReplyAction="http://tempuri.org/IPlaceService/SetAgentResponse")]
-        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetAgentRp> SetAgentAsync(RollsMary.Place.PlaceService.SetAgentRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -36152,8 +36313,6 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.GetCustWinLossTran_MDAgentTypeAsync(pRt);
         }
         
-        public RollsMary.Place.PlaceService.GetAgent_ByKeyRp GetAgent_ByKey(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt) {
-            return base.Channel.GetAgent_ByKey(pRt);
         }
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgent_ByKeyRp> GetAgent_ByKeyAsync(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt) {
@@ -36164,8 +36323,6 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.SetAgent(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetAgentRp> SetAgentAsync(RollsMary.Place.PlaceService.SetAgentRt pRt) {
-            return base.Channel.SetAgentAsync(pRt);
         }
     }
 }
