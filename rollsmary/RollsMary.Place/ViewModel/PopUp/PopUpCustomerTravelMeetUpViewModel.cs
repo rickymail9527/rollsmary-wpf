@@ -637,6 +637,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
+                Load_AgentTypeRatio(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+
                 FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
             } else if (ParamIn.bData is GetCustWinLossTranByCompV2Result) {
@@ -664,7 +666,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 FunctionCd = ViewModelCode.PLACEV2TRAVEL;
 
 
-                Load_AgentTypeRatio(curGetCustWinLossTranByCompV2.wAgentCodeIn);
+
 
 
 
@@ -913,10 +915,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _u = await __repository.SetProcessWinLoss_MDTravelMeetUp(_rt);
                 if (_u.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    PopupClose(true);
+                    //PopupClose(true);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
+                Run_CloseCommand(PopupResultType.Success);
 
 
             } catch (Exception _ex) {
@@ -995,10 +999,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    PopupClose(true);
+                    //PopupClose(true);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
                 }
+
+
             } finally {
                 IsBusy = false;
             }

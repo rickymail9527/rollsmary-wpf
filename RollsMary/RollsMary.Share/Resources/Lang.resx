@@ -24391,5 +24391,14 @@
   <data name="txtCreateAccount" xml:space="preserve">
     <value>開戶</value>
   </data>
+  <data name="txtCustomerCRMStatus" xml:space="preserve">
+    <value>慨況</value>
+  </data>
+  <data name="txtPlaceSMSStatus" xml:space="preserve">
+    <value>訊息狀態</value>
+  </data>
+  <data name="global_txtOperateTypeV2" xml:space="preserve">
+    <value>營運種類:</value>
+  </data>
   
 </root>

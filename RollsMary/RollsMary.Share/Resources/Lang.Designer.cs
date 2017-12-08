@@ -8791,6 +8791,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 營運種類:.
+        /// </summary>
+        public static string global_txtOperateTypeV2 {
+            get {
+                return ResourceManager.GetString("global_txtOperateTypeV2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 排序.
         /// </summary>
         public static string global_txtOrder {
@@ -22365,6 +22374,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 慨況.
+        /// </summary>
+        public static string txtCustomerCRMStatus {
+            get {
+                return ResourceManager.GetString("txtCustomerCRMStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人兌換貨幣.
         /// </summary>
         public static string txtCustomerCurrency {
@@ -33750,6 +33768,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPlaceShiftDate {
             get {
                 return ResourceManager.GetString("txtPlaceShiftDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訊息狀態.
+        /// </summary>
+        public static string txtPlaceSMSStatus {
+            get {
+                return ResourceManager.GetString("txtPlaceSMSStatus", resourceCulture);
             }
         }
         

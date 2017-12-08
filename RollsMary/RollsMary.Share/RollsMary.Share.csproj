@@ -125,6 +125,7 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />
+    <Compile Include="Global\OptionLst\PlaceSMSStatusOpt.cs" />
     <Compile Include="Global\OptionLst\ProductTypeLst.cs" />
     <Compile Include="Global\OptionLst\SwitchedCommOptLst.cs" />
     <Compile Include="Global\OptionLst\MeetUpReasonOptLst.cs" />

@@ -2696,6 +2696,9 @@ namespace RollsMary.Place.PlaceService {
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSMSStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pShowOfflineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2798,6 +2801,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.pRowIDField.Equals(value) != true)) {
                     this.pRowIDField = value;
                     this.RaisePropertyChanged("pRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSMSStatus {
+            get {
+                return this.pSMSStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSMSStatusField, value) != true)) {
+                    this.pSMSStatusField = value;
+                    this.RaisePropertyChanged("pSMSStatus");
                 }
             }
         }
@@ -10156,26 +10172,6 @@ namespace RollsMary.Place.PlaceService {
                 this.pGroupField = value;
             }
         }
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentTypeRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
-    [System.SerializableAttribute()]
-    public partial class GetAgentTypeRatioRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pRollTranNo {
@@ -12662,6 +12658,26 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.pDeptCodeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentTypeRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentTypeRatioRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
             }
         }
     }
@@ -35433,13 +35449,23 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetCustWinLossTran_MDAgentType", ReplyAction="http://tempuri.org/IPlaceService/GetCustWinLossTran_MDAgentTypeResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossTran_MDAgentTypeRp> GetCustWinLossTran_MDAgentTypeAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgentTypeRatio", ReplyAction="http://tempuri.org/IPlaceService/GetAgentTypeRatioResponse")]
+        RollsMary.Place.PlaceService.GetAgentTypeRatioRp GetAgentTypeRatio(RollsMary.Place.PlaceService.GetAgentTypeRatioRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgentTypeRatio", ReplyAction="http://tempuri.org/IPlaceService/GetAgentTypeRatioResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentTypeRatioRp> GetAgentTypeRatioAsync(RollsMary.Place.PlaceService.GetAgentTypeRatioRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgent_ByKey", ReplyAction="http://tempuri.org/IPlaceService/GetAgent_ByKeyResponse")]
         RollsMary.Place.PlaceService.GetAgent_ByKeyRp GetAgent_ByKey(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgent_ByKey", ReplyAction="http://tempuri.org/IPlaceService/GetAgent_ByKeyResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgent_ByKeyRp> GetAgent_ByKeyAsync(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetAgent", ReplyAction="http://tempuri.org/IPlaceService/SetAgentResponse")]
+        RollsMary.Place.PlaceService.SetAgentRp SetAgent(RollsMary.Place.PlaceService.SetAgentRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetAgent", ReplyAction="http://tempuri.org/IPlaceService/SetAgentResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetAgentRp> SetAgentAsync(RollsMary.Place.PlaceService.SetAgentRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -36313,6 +36339,16 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.GetCustWinLossTran_MDAgentTypeAsync(pRt);
         }
         
+        public RollsMary.Place.PlaceService.GetAgentTypeRatioRp GetAgentTypeRatio(RollsMary.Place.PlaceService.GetAgentTypeRatioRt pRt) {
+            return base.Channel.GetAgentTypeRatio(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentTypeRatioRp> GetAgentTypeRatioAsync(RollsMary.Place.PlaceService.GetAgentTypeRatioRt pRt) {
+            return base.Channel.GetAgentTypeRatioAsync(pRt);
+        }
+        
+        public RollsMary.Place.PlaceService.GetAgent_ByKeyRp GetAgent_ByKey(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt) {
+            return base.Channel.GetAgent_ByKey(pRt);
         }
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgent_ByKeyRp> GetAgent_ByKeyAsync(RollsMary.Place.PlaceService.GetAgentByKeyRt pRt) {
@@ -36323,6 +36359,8 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.SetAgent(pRt);
         }
         
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetAgentRp> SetAgentAsync(RollsMary.Place.PlaceService.SetAgentRt pRt) {
+            return base.Channel.SetAgentAsync(pRt);
         }
     }
 }

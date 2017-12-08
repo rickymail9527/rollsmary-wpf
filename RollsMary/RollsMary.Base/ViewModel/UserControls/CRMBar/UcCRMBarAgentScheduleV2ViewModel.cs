@@ -422,8 +422,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             } finally {
                 IsBusy = false;
             }
-
-            OnSelectDateComand(ScheduleTableLst[3]);
+            if (ScheduleTableLst != null)
+                OnSelectDateComand(ScheduleTableLst[3]);
         }
 
         public async void GetAgentAgentSchedule(string pAgentCodeIn) {
