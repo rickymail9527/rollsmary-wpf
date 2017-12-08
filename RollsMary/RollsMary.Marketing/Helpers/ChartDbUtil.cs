@@ -55,7 +55,12 @@ namespace RollsMary.Marketing.Helpers {
                 case MDChartGroupType.AreaManilaProduct:
                 case MDChartGroupType.AreaOversea:
                 case MDChartGroupType.AreaOverseaProduct:
-                case MDChartGroupType.AccountMainStructure:
+                case MDChartGroupType.AllCountHead:
+                case MDChartGroupType.AllAgent:
+                case MDChartGroupType.AllGamblers:
+                case MDChartGroupType.AllCreditAccount:
+                case MDChartGroupType.AgentCredit:
+                case MDChartGroupType.GamblersCredit:
                     switch (pPercentBy) {
                         case MDChartGroupPercentBy.GroupAgentCnt:
                             _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
@@ -93,6 +98,8 @@ namespace RollsMary.Marketing.Helpers {
                 case MDChartGroupType.RollingRatio:
                 case MDChartGroupType.RollingCashAndMarker:
                 case MDChartGroupType.ContactTypeAgentCnt:
+                case MDChartGroupType.AccountMainStructure:
+                case MDChartGroupType.AllAccount:
                     _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
                     _dataList.ForEach(t => _pieList.Add(new ChartPieModel() {
                         wPercent = (_totalValue == 0) ? (1 / (decimal)_dataList.Count()) : ((t.wGroupAgentCnt ?? 0) / _totalValue),

@@ -193,6 +193,46 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_Active", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_Active }); //戶口主結構(總結) - 有效
             _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_BlackList", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_BlackList }); //戶口主結構(總結) - 壞賬
             _lst.Add(new Option() { Key = "Account_Main_Structure_Summary_Inactive", Title = Lang.txtMDFilter_Account_Main_Structure_Summary_Inactive }); //戶口主結構(總結) - 不活躍
+
+            //總客戶
+            _lst.Add(new Option() { Key = "All_Account_GAMBLERS", Title = Lang.txtMDFilter_All_Account_GAMBLERS }); //總客戶 - 玩家
+            _lst.Add(new Option() { Key = "All_Account_AGENT", Title = Lang.txtMDFilter_All_Account_AGENT }); //總客戶 - 代理
+
+            //總客戶
+            _lst.Add(new Option() { Key = "AGENT_All_Count_Head_Count", Title = Lang.txtMDFilter_All_Count_Head_Count_Agent }); //總客戶 - 流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_All_Count_Head_NotCount", Title = Lang.txtMDFilter_All_Count_Head_NotCount_Agent }); //總客戶 - 流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Count_Head_Count", Title = Lang.txtMDFilter_All_Count_Head_Count_Rolltran }); //總客戶 - 流量(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Count_Head_NotCount", Title = Lang.txtMDFilter_All_Count_Head_NotCount_Rolltran }); //總客戶 - 流量(計流量-業績)
+
+            //代理總客戶
+            _lst.Add(new Option() { Key = "AGENT_All_Agent_Count", Title = Lang.txtMDFilter_All_Agent_Count_Agent }); //代理總客戶 - 代理計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_All_Agent_NotCount", Title = Lang.txtMDFilter_All_Agent_NotCount_Agent }); //代理總客戶 - 代理不計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Agent_Count", Title = Lang.txtMDFilter_All_Agent_Count_Rolltran }); //代理總客戶 - 代理計流量(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Agent_NotCount", Title = Lang.txtMDFilter_All_Agent_NotCount_Rolltran }); //代理總客戶 - 代理不計流量(計流量-業績)
+
+            //玩家總客戶
+            _lst.Add(new Option() { Key = "AGENT_All_Gamblers_Count", Title = Lang.txtMDFilter_All_Gamblers_Count_Agent }); //玩家總客戶 - 玩家計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_All_Gamblers_NotCount", Title = Lang.txtMDFilter_All_Gamblers_NotCount_Agent }); //玩家總客戶 - 玩家不計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Gamblers_Count", Title = Lang.txtMDFilter_All_Gamblers_Count_Rolltran }); //玩家總客戶 - 玩家計流量(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Gamblers_NotCount", Title = Lang.txtMDFilter_All_Gamblers_NotCount_Rolltran }); //玩家總客戶 - 玩家不計流量(計流量-業績)
+
+            //總批額戶
+            _lst.Add(new Option() { Key = "AGENT_All_Credit_Count", Title = Lang.txtMDFilter_All_Credit_Count_Agent }); //總批額戶 - 計流量批額(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_All_Credit_NotCount", Title = Lang.txtMDFilter_All_Credit_NotCount_Agent }); //總批額戶 - 不計流量批額(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Credit_Count", Title = Lang.txtMDFilter_All_Credit_Count_Rolltran }); //總批額戶 - 計流量批額(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_All_Credit_NotCount", Title = Lang.txtMDFilter_All_Credit_NotCount_Rolltran }); //總批額戶 - 不計流量批額(計流量-業績)
+
+            //代理有批額戶
+            _lst.Add(new Option() { Key = "AGENT_Agent_Credit_Count", Title = Lang.txtMDFilter_Agent_Credit_Count_Agent }); //代理有批額戶 - 有批額計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_Agent_Credit_NotCount", Title = Lang.txtMDFilter_Agent_Credit_NotCount_Agent }); //代理有批額戶 - 有批額不計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_Agent_Credit_Count", Title = Lang.txtMDFilter_Agent_Credit_Count_Rolltran }); //代理有批額戶 - 有批額計流量(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_Agent_Credit_NotCount", Title = Lang.txtMDFilter_Agent_Credit_NotCount_Rolltran }); //代理有批額戶 - 有批額不計流量(計流量-業績)
+
+            //玩家有批額戶
+            _lst.Add(new Option() { Key = "AGENT_Gamblers_Credit_Count", Title = Lang.txtMDFilter_Gamblers_Credit_Count_Agent }); //玩家有批額戶 - 有批額計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "AGENT_Gamblers_Credit_NotCount", Title = Lang.txtMDFilter_Gamblers_Credit_NotCount_Agent }); //玩家有批額戶 - 有批額不計流量(計流量-戶口數)
+            _lst.Add(new Option() { Key = "ROLLTRAN_Gamblers_Credit_Count", Title = Lang.txtMDFilter_Gamblers_Credit_Count_Rolltran }); //玩家有批額戶 - 有批額計流量(計流量-業績)
+            _lst.Add(new Option() { Key = "ROLLTRAN_Gamblers_Credit_NotCount", Title = Lang.txtMDFilter_Gamblers_Credit_NotCount_Rolltran }); //玩家有批額戶 - 有批額不計流量(計流量-業績)
             #endregion
         }
 

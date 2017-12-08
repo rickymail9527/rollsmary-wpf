@@ -1654,7 +1654,42 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 戶口結構-> 戶口主結構(總結)
         /// </summary>
-        AccountMainStructure_Summary
+        AccountMainStructure_Summary,
+
+        /// <summary>
+        /// 戶口結構-> 總客戶
+        /// </summary>
+        AllAccount,
+
+        /// <summary>
+        /// 戶口結構-> 總客戶
+        /// </summary>
+        AllCountHead,
+
+        /// <summary>
+        /// 戶口結構-> 代理總客戶
+        /// </summary>
+        AllAgent,
+
+        /// <summary>
+        /// 戶口結構-> 玩家總客戶
+        /// </summary>
+        AllGamblers,
+
+        /// <summary>
+        /// 戶口結構-> 總批額戶
+        /// </summary>
+        AllCreditAccount,
+
+        /// <summary>
+        /// 戶口結構-> 代理有批額戶
+        /// </summary>
+        AgentCredit,
+
+        /// <summary>
+        /// 戶口結構-> 玩家有批額戶
+        /// </summary>
+        GamblersCredit
     }
 
     /// <summary>
@@ -1931,5 +1966,12 @@ namespace RollsMary.Share.Global.Constants {
         Transfer
     }
 
+    /// <summary>
+    /// 市場部Pie Chart 戶口結構按哪些值來計算流量
+    /// </summary>
+    public enum MDChartAccountStructureCount {
+        AGENT,
+        ROLLTRAN
+    }
     #endregion "Marketing"
 }

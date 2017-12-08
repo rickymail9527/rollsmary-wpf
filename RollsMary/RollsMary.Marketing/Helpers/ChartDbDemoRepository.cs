@@ -1440,6 +1440,160 @@ namespace RollsMary.Marketing.Data {
                 wGroupOtherAmtHKD = 0,
                 wOrder = 0
             });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllAccount",
+                wGroupName = "玩家",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllAccount",
+                wGroupName = "代理",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllCountHead",
+                wGroupName = "計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllCountHead",
+                wGroupName = "不計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllAgent",
+                wGroupName = "代理計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllAgent",
+                wGroupName = "代理不計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllGamblers",
+                wGroupName = "玩家計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllGamblers",
+                wGroupName = "玩家不計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllCreditAccount",
+                wGroupName = "有批額計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AllCreditAccount",
+                wGroupName = "有批額不計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AgentCredit",
+                wGroupName = "有批額計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AgentCredit",
+                wGroupName = "有批額不計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "GamblersCredit",
+                wGroupName = "有批額計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "GamblersCredit",
+                wGroupName = "有批額計流量",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
             #endregion
 
             //需求及投訴個案 

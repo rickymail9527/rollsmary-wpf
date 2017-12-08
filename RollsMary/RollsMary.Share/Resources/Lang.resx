@@ -24346,4 +24346,109 @@
   <data name="txtTotalRollingReturnM" xml:space="preserve">
     <value>已回M轉碼數</value>
   </data>
+  <data name="txtAllAccount" xml:space="preserve">
+    <value>總客戶</value>
+  </data>
+  <data name="global_txtCountAgent" xml:space="preserve">
+    <value>計流量-戶口數</value>
+  </data>
+  <data name="global_txtCountRollTran" xml:space="preserve">
+    <value>計流量-業績</value>
+  </data>
+  <data name="txtAgentCredit" xml:space="preserve">
+    <value>代理有批額戶</value>
+  </data>
+  <data name="txtAllAgent" xml:space="preserve">
+    <value>代理總客戶</value>
+  </data>
+  <data name="txtAllCountHead" xml:space="preserve">
+    <value>總客戶</value>
+  </data>
+  <data name="txtAllCreditAccount" xml:space="preserve">
+    <value>總批額戶</value>
+  </data>
+  <data name="txtAllGamblers" xml:space="preserve">
+    <value>玩家總客戶</value>
+  </data>
+  <data name="txtGamblersCredit" xml:space="preserve">
+    <value>玩家有批額戶</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_Count_Agent" xml:space="preserve">
+    <value>代理有批額戶 - 有批額計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_NotCount_Agent" xml:space="preserve">
+    <value>代理有批額戶 - 有批額不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Account_AGENT" xml:space="preserve">
+    <value>總客戶 - 代理</value>
+  </data>
+  <data name="txtMDFilter_All_Account_GAMBLERS" xml:space="preserve">
+    <value>總客戶 - 玩家</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_Count_Agent" xml:space="preserve">
+    <value>代理總客戶 - 代理計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_NotCount_Agent" xml:space="preserve">
+    <value>代理總客戶 - 代理不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_Count_Agent" xml:space="preserve">
+    <value>總客戶 - 計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_NotCount_Agent" xml:space="preserve">
+    <value>總客戶 - 不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_Count_Agent" xml:space="preserve">
+    <value>總批額戶 - 計流量批額(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_NotCount_Agent" xml:space="preserve">
+    <value>總批額戶 - 不計流量批額(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_Count_Agent" xml:space="preserve">
+    <value>玩家總客戶 - 玩家計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_NotCount_Agent" xml:space="preserve">
+    <value>玩家總客戶 - 玩家不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_Count_Agent" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_NotCount_Agent" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_Count_Rolltran" xml:space="preserve">
+    <value>代理有批額戶 - 有批額計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>代理有批額戶 - 有批額不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_Count_Rolltran" xml:space="preserve">
+    <value>代理總客戶 - 代理計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_NotCount_Rolltran" xml:space="preserve">
+    <value>代理總客戶 - 代理不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_Count_Rolltran" xml:space="preserve">
+    <value>總客戶 - 流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_NotCount_Rolltran" xml:space="preserve">
+    <value>總客戶 - 流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_Count_Rolltran" xml:space="preserve">
+    <value>總批額戶 - 計流量批額(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>總批額戶 - 不計流量批額(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_Count_Rolltran" xml:space="preserve">
+    <value>玩家總客戶 - 玩家計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_NotCount_Rolltran" xml:space="preserve">
+    <value>玩家總客戶 - 玩家不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_Count_Rolltran" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額不計流量(計流量-業績)</value>
+  </data>
 </root>

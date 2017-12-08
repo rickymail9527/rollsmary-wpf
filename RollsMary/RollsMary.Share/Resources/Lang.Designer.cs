@@ -7270,6 +7270,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 計流量-戶口數.
+        /// </summary>
+        public static string global_txtCountAgent {
+            get {
+                return ResourceManager.GetString("global_txtCountAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 櫃.
         /// </summary>
         public static string global_txtCounter {
@@ -7284,6 +7293,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtCounterRolling {
             get {
                 return ResourceManager.GetString("global_txtCounterRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 計流量-業績.
+        /// </summary>
+        public static string global_txtCountRollTran {
+            get {
+                return ResourceManager.GetString("global_txtCountRollTran", resourceCulture);
             }
         }
         
@@ -16000,6 +16018,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 代理有批額戶.
+        /// </summary>
+        public static string txtAgentCredit {
+            get {
+                return ResourceManager.GetString("txtAgentCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口文件.
         /// </summary>
         public static string txtAgentDoc {
@@ -16486,11 +16513,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總客戶.
+        /// </summary>
+        public static string txtAllAccount {
+            get {
+                return ResourceManager.GetString("txtAllAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理總客戶.
+        /// </summary>
+        public static string txtAllAgent {
+            get {
+                return ResourceManager.GetString("txtAllAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全部借款人.
         /// </summary>
         public static string txtAllBorrower {
             get {
                 return ResourceManager.GetString("txtAllBorrower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶.
+        /// </summary>
+        public static string txtAllCountHead {
+            get {
+                return ResourceManager.GetString("txtAllCountHead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總批額戶.
+        /// </summary>
+        public static string txtAllCreditAccount {
+            get {
+                return ResourceManager.GetString("txtAllCreditAccount", resourceCulture);
             }
         }
         
@@ -16518,6 +16581,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAllFiles {
             get {
                 return ResourceManager.GetString("txtAllFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家總客戶.
+        /// </summary>
+        public static string txtAllGamblers {
+            get {
+                return ResourceManager.GetString("txtAllGamblers", resourceCulture);
             }
         }
         
@@ -25437,6 +25509,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 玩家有批額戶.
+        /// </summary>
+        public static string txtGamblersCredit {
+            get {
+                return ResourceManager.GetString("txtGamblersCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭枱要求.
         /// </summary>
         public static string txtGambleTableRequirement {
@@ -29262,6 +29343,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 代理有批額戶 - 有批額計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_Agent_Credit_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Agent_Credit_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理有批額戶 - 有批額計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_Agent_Credit_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Agent_Credit_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理有批額戶 - 有批額不計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_Agent_Credit_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Agent_Credit_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理有批額戶 - 有批額不計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_Agent_Credit_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Agent_Credit_NotCount_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 需求及投訴個案 - 1月.
         /// </summary>
         public static string txtMDFilter_AgentComplaintCnt_1 {
@@ -29366,6 +29483,168 @@ namespace RollsMary.Share.Resources {
         public static string txtMDFilter_AgentComplaintCnt_9 {
             get {
                 return ResourceManager.GetString("txtMDFilter_AgentComplaintCnt_9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 代理.
+        /// </summary>
+        public static string txtMDFilter_All_Account_AGENT {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Account_AGENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 玩家.
+        /// </summary>
+        public static string txtMDFilter_All_Account_GAMBLERS {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Account_GAMBLERS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理總客戶 - 代理計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Agent_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Agent_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理總客戶 - 代理計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Agent_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Agent_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理總客戶 - 代理不計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Agent_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Agent_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理總客戶 - 代理不計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Agent_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Agent_NotCount_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Count_Head_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Count_Head_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Count_Head_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Count_Head_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 不計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Count_Head_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Count_Head_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總客戶 - 流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Count_Head_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Count_Head_NotCount_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總批額戶 - 計流量批額(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Credit_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Credit_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總批額戶 - 計流量批額(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Credit_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Credit_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總批額戶 - 不計流量批額(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Credit_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Credit_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總批額戶 - 不計流量批額(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Credit_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Credit_NotCount_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家總客戶 - 玩家計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Gamblers_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Gamblers_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家總客戶 - 玩家計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Gamblers_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Gamblers_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家總客戶 - 玩家不計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_All_Gamblers_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Gamblers_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家總客戶 - 玩家不計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_All_Gamblers_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_All_Gamblers_NotCount_Rolltran", resourceCulture);
             }
         }
         
@@ -29933,6 +30212,42 @@ namespace RollsMary.Share.Resources {
         public static string txtMDFilter_ForeignTourCnt_9 {
             get {
                 return ResourceManager.GetString("txtMDFilter_ForeignTourCnt_9", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家有批額戶 - 有批額計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_Gamblers_Credit_Count_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Gamblers_Credit_Count_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家有批額戶 - 有批額計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_Gamblers_Credit_Count_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Gamblers_Credit_Count_Rolltran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家有批額戶 - 有批額不計流量(計流量-戶口數).
+        /// </summary>
+        public static string txtMDFilter_Gamblers_Credit_NotCount_Agent {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Gamblers_Credit_NotCount_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家有批額戶 - 有批額不計流量(計流量-業績).
+        /// </summary>
+        public static string txtMDFilter_Gamblers_Credit_NotCount_Rolltran {
+            get {
+                return ResourceManager.GetString("txtMDFilter_Gamblers_Credit_NotCount_Rolltran", resourceCulture);
             }
         }
         

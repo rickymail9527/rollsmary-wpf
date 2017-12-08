@@ -33,6 +33,8 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
 
         public static List<Option> OptionsSummaryColor { get { return __lst2Color; } }
 
+        public static List<Option> OptionsColor2 { get { return __lst3Color; } }
+
         static MDChartAccountStructureColorOptLst() {
             __lstColor.Add(new Option() { Key = "1", Title = "#4C98AF", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#4C98AF")), wDescr = "4C98AF Hippie Blue" });
             __lstColor.Add(new Option() { Key = "2", Title = "#4B73A6", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#4B73A6")), wDescr = "4B73A6 San Marino" });
@@ -43,6 +45,9 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColor.Add(new Option() { Key = "7", Title = "#8AA552", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#8AA552")), wDescr = "8AA552 Chelsea Cucumber" });
 
             __lst2Color = __lstColor.GetRange(0, 3);
+
+            __lst3Color.Add(__lstColor[0]);
+            __lst3Color.Add(__lstColor[4]);
         }
     }
 }

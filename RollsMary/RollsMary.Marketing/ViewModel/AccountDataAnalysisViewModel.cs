@@ -142,6 +142,34 @@ namespace RollsMary.Marketing.ViewModel {
             if (_UcChartPieAccountMainStructure_SummaryVM != null) {
                 _UcChartPieAccountMainStructure_SummaryVM.Cleanup();
             }
+
+            if (_UcChartPieAllAccountVM != null) {
+                _UcChartPieAllAccountVM.Cleanup();
+            }
+
+            if (_UcChartPieAllCountHeadVM != null) {
+                _UcChartPieAllCountHeadVM.Cleanup();
+            }
+
+            if (_UcChartPieAllAgentVM != null) {
+                _UcChartPieAllAgentVM.Cleanup();
+            }
+
+            if (_UcChartPieAllGamblersVM != null) {
+                _UcChartPieAllGamblersVM.Cleanup();
+            }
+
+            if (_UcChartPieAllCreditAccountVM != null) {
+                _UcChartPieAllCreditAccountVM.Cleanup();
+            }
+
+            if (_UcChartPieAgentCreditVM != null) {
+                _UcChartPieAgentCreditVM.Cleanup();
+            }
+
+            if (_UcChartPieGamblersCreditVM != null) {
+                _UcChartPieGamblersCreditVM.Cleanup();
+            }
             #endregion
 
             base.Cleanup();
@@ -152,6 +180,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private properties"
         private MDChartGroupPercentBy __piePercentBy = MDChartGroupPercentBy.GroupAgentCnt;
+        private MDChartAccountStructureCount __accountStructureType = MDChartAccountStructureCount.AGENT;
         private IMarketingRepository __repository;
         #endregion "private properties"
 
@@ -1005,12 +1034,119 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UcChartPieAccountMainStructure_SummaryVM;
             }
         }
+
+        private UcChartPieViewModel _UcChartPieAllAccountVM;
+        public UcChartPieViewModel UcChartPieAllAccountVM {
+            get {
+                if (_UcChartPieAllAccountVM == null) {
+                    _UcChartPieAllAccountVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAllAccount,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAllAccountVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAllCountHeadVM;
+        public UcChartPieViewModel UcChartPieAllCountHeadVM {
+            get {
+                if (_UcChartPieAllCountHeadVM == null) {
+                    _UcChartPieAllCountHeadVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAllCountHead,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAllCountHeadVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAllAgentVM;
+        public UcChartPieViewModel UcChartPieAllAgentVM {
+            get {
+                if (_UcChartPieAllAgentVM == null) {
+                    _UcChartPieAllAgentVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAllAgent,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAllAgentVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAllGamblersVM;
+        public UcChartPieViewModel UcChartPieAllGamblersVM {
+            get {
+                if (_UcChartPieAllGamblersVM == null) {
+                    _UcChartPieAllGamblersVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAllGamblers,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAllGamblersVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAllCreditAccountVM;
+        public UcChartPieViewModel UcChartPieAllCreditAccountVM {
+            get {
+                if (_UcChartPieAllCreditAccountVM == null) {
+                    _UcChartPieAllCreditAccountVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAllCreditAccount,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAllCreditAccountVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieAgentCreditVM;
+        public UcChartPieViewModel UcChartPieAgentCreditVM {
+            get {
+                if (_UcChartPieAgentCreditVM == null) {
+                    _UcChartPieAgentCreditVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtAgentCredit,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieAgentCreditVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieGamblersCreditVM;
+        public UcChartPieViewModel UcChartPieGamblersCreditVM {
+            get {
+                if (_UcChartPieGamblersCreditVM == null) {
+                    _UcChartPieGamblersCreditVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtGamblersCredit,
+                        ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieGamblersCreditVM;
+            }
+        }
         #endregion
 
         private List<GetTeamListByUsrIdResult> __teamListByUsrIdResultList;
         public List<GetTeamListByUsrIdResult> TeamList {
             get { return __teamListByUsrIdResultList; }
             set { Set(() => TeamList, ref __teamListByUsrIdResultList, value); }
+        }
+
+        private List<Option> _AccountStructureTypeOptionLst = Share.Global.OptionLst.MDChartAccountStructureSelectTypeLst.Options;
+        public List<Option> AccountStructureTypeOptionLst {
+
+            get {
+                return _AccountStructureTypeOptionLst;
+            }
+            set { Set(() => AccountStructureTypeOptionLst, ref _AccountStructureTypeOptionLst, value); }
         }
 
         #endregion "getter and setter"
@@ -1034,6 +1170,16 @@ namespace RollsMary.Marketing.ViewModel {
                     _ShowPage_Command = new RelayCommand<object>((param) => OnShowPageCommand(param));
                 }
                 return _ShowPage_Command;
+            }
+        }
+
+        private ICommand _AccountStructureTypeChangedCommand;
+        public ICommand AccountStructureTypeChangedCommand {
+            get {
+                if (_AccountStructureTypeChangedCommand == null) {
+                    _AccountStructureTypeChangedCommand = new RelayCommand<object>((param) => OnAccountStructureTypeChangedCommand(param));
+                }
+                return _AccountStructureTypeChangedCommand;
             }
         }
         #endregion
@@ -1120,6 +1266,7 @@ namespace RollsMary.Marketing.ViewModel {
             try {
                 long _usrID = 0;
                 long.TryParse(_spvm.wText1, out _usrID);
+                string _tabType = pTabType.ToString();
 
                 #region Busy Loading -> true
                 switch (pTabType) {
@@ -1139,6 +1286,7 @@ namespace RollsMary.Marketing.ViewModel {
                         IsContectBusy = true;
                         break;
                     case MDChartTabType.AccountStructure:
+                        _tabType += "_" + __accountStructureType.ToString();
                         IsAccountStructureBusy = true;
                         break;
                     default:
@@ -1153,7 +1301,7 @@ namespace RollsMary.Marketing.ViewModel {
                 } else {
                     GetMD_AgentDataAnalysisRp _u = await __repository.GetMD_AgentDataAnalysis(new GetMD_AgentDataAnalysisRt() {
                         pUsrRid = _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID,
-                        pTabType = pTabType.ToString(),
+                        pTabType = _tabType,
                         pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                         pLineGrp = LoginInfo.wLineGrp,
                         pRole = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.wDescr : "",
@@ -1275,6 +1423,7 @@ namespace RollsMary.Marketing.ViewModel {
                 IsWinLossRankBusy = false;
             }
         }
+
         private async void LoadChartData() {
             List<GetMD_AgentDataAnalysisResult> _dataList = ChartDbDemoRepository.GetMD_AgentDataAnalysis();
             LoadChartPieData(_dataList, MDChartTabType.Achieve);
@@ -1401,7 +1550,33 @@ namespace RollsMary.Marketing.ViewModel {
                 List<ChartPieModel> _AccountMainStructure_SummaryDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AccountMainStructure_Summary, MDChartGroupPercentBy.GroupAgentCnt, true);
                 UcChartPieAccountMainStructure_SummaryVM.PieDataList = _AccountMainStructure_SummaryDataList;
 
+                //6.3 戶口結構-> 總客戶
+                List<ChartPieModel> _AllAccountDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AllAccount, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAllAccountVM.PieDataList = _AllAccountDataList;
 
+                //6.4 戶口結構-> 總客戶
+                List<ChartPieModel> _AllCountHeadDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AllCountHead, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAllCountHeadVM.PieDataList = _AllCountHeadDataList;
+
+                //6.5 戶口結構-> 代理總客戶
+                List<ChartPieModel> _AllAgentDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AllAgent, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAllAgentVM.PieDataList = _AllAgentDataList;
+
+                //6.6 戶口結構-> 玩家總客戶
+                List<ChartPieModel> _AllGamblersDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AllGamblers, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAllGamblersVM.PieDataList = _AllGamblersDataList;
+
+                //6.7 戶口結構-> 總批額戶
+                List<ChartPieModel> _AllCreditAccountDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AllCreditAccount, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAllCreditAccountVM.PieDataList = _AllCreditAccountDataList;
+
+                //6.8 戶口結構-> 代理有批額戶
+                List<ChartPieModel> _AgentCreditDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.AgentCredit, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieAgentCreditVM.PieDataList = _AgentCreditDataList;
+
+                //6.9 戶口結構-> 玩家有批額戶
+                List<ChartPieModel> _GamblersCreditDataList = ChartDbUtil.GetChartPieDataList(pDataList, MDChartGroupType.GamblersCredit, MDChartGroupPercentBy.GroupAgentCnt, true);
+                UcChartPieGamblersCreditVM.PieDataList = _GamblersCreditDataList;
             }
 
 
@@ -1618,7 +1793,6 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-
         private void OpenTrackingView(long _pUsrID, bool _pIsSameNewAssignYearMth = false, bool _pIsSameTransferYearMth = false) {
             UCMDAgentListVM.UsrID = _pUsrID.ToString();
             UCMDNewAssignListVM.UsrID = _pUsrID.ToString();
@@ -1653,6 +1827,18 @@ namespace RollsMary.Marketing.ViewModel {
                 filterTeamListByYearMonth();
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private void OnAccountStructureTypeChangedCommand(object param) {
+            if (param.ToString() != __accountStructureType.ToString()) {
+                if (param.ToString() == MDChartAccountStructureCount.AGENT.ToString()) {
+                    __accountStructureType = MDChartAccountStructureCount.AGENT;
+                } else if (param.ToString() == MDChartAccountStructureCount.ROLLTRAN.ToString()) {
+                    __accountStructureType = MDChartAccountStructureCount.ROLLTRAN;
+                }
+
+                LoadChartDataFromDb(MDChartTabType.AccountStructure);
             }
         }
         #endregion "private function"

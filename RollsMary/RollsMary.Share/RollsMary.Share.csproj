@@ -122,6 +122,7 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartPlaceInColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartRollingColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowRecordTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />
