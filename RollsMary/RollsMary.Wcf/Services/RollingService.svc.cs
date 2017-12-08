@@ -1100,5 +1100,35 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+
+        public GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt) {
+            GetAgentExtByAgentCodeInRp _rp = new GetAgentExtByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetAgentExtByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public string SetAgentExt(SetAgentExtRt pRt) {
+            string _rtn = String.Empty;
+
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            long? _RecRowID = 0;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rtn = _info.SetAgentExt(pRt, ref _RecRowID, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
     }
 }

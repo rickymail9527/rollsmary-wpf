@@ -1969,5 +1969,42 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetAgentExtByAgentCodeIn_RollingResult> GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentExtByAgentCodeIn_RollingResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentExtByAgentCodeIn_Rolling(pRt.pAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetAgentExt(SetAgentExtRt pRt, ref long? pRtnRecRID, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetAgentExtByAgentCodeIn_RollingResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
