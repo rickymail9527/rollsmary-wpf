@@ -24325,4 +24325,7 @@
   <data name="wClientNameNotExists" xml:space="preserve">
     <value>客戶名稱不存在</value>
   </data>
+  <data name="SMS_SHAREROLLING_COMPANYGROUP" xml:space="preserve">
+    <value>轉碼日結(集團股東)</value>
+  </data>
 </root>

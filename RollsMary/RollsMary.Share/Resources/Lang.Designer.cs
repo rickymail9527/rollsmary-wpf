@@ -14281,6 +14281,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼日結(集團股東).
+        /// </summary>
+        public static string SMS_SHAREROLLING_COMPANYGROUP {
+            get {
+                return ResourceManager.GetString("SMS_SHAREROLLING_COMPANYGROUP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼日結(澳門股東).
         /// </summary>
         public static string SMS_SHAREROLLING_MACAU {
