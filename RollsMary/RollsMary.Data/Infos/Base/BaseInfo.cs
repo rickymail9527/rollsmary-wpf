@@ -2368,6 +2368,23 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetCheckIVRResult> GetCheckIVR(GetCheckIVRRt pRt, ref string pMsg) {
+            List<GetCheckIVRResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCheckIVR(pRt.pIVRPwd, pRt.pAgentCodeIn, pRt.pCheckAgentCodeIn, pRt.pPageAgentCodeIn, pRt.pGuid).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCheckIVR", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }
