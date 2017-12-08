@@ -925,7 +925,10 @@ namespace RollsMary.Base.ViewModel {
                         // 如果DB 有設定同時CODE 有處理
                         if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
                             _IVR = Check_FunctionEvent(_u, "IVR", _IVR);
-                            if (!_IVR) {
+                            // CASHTRANSFERDTL -- 來自 CRM 扣存卡操作，CRM 要求不需要 popup 二次授權  -- ligy 2017-12-08
+                            bool _isFromCRM = false;
+                            _isFromCRM = _IVR && (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
+                            if (!_IVR || _isFromCRM) {
                                 _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
                             }
                         }
@@ -1170,8 +1173,10 @@ namespace RollsMary.Base.ViewModel {
 
                                     Messenger.Default.Send(new CountDownMessage {
                                         AgentCode_Display = _u.wLst.FirstOrDefault().wAgentCode_Display
-                                        , AgentLock_RowID = AgentLock_RowID
-                                        , timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
+                                        ,
+                                        AgentLock_RowID = AgentLock_RowID
+                                        ,
+                                        timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
                                     });
                                 }
 
