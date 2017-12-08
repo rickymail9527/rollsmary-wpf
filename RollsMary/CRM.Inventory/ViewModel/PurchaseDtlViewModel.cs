@@ -10,6 +10,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -50,6 +51,7 @@ namespace CRM.Inventory.ViewModel {
         private string OrgCurrCode = "";
         private decimal OrgFxRate = 0;
         private string OrgPurchaseStatus = "";
+        private bool isReadOnly = false;
         #endregion private properties
         public PurchaseDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -103,6 +105,7 @@ namespace CRM.Inventory.ViewModel {
             _param.bData = PurchaseResultData;
             _param.bRowID = CurrentRid;
             _param.bRefNo = SelectedPurchaseStatus;
+            _param.bType = isReadOnly ? "Y" : "N";
 
             CreatePopup(typeof(PurchaseItemDtlView), "", _param, true, ActionType.INSERT, true, false);
             LoadData(CurrentRid);
@@ -217,6 +220,23 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Provider.WarehouseSuggestionProvider __InWarehouseProvider;
+        public Provider.WarehouseSuggestionProvider InWarehouseProvider {
+            get { return __InWarehouseProvider; }
+            set { Set(() => InWarehouseProvider, ref __InWarehouseProvider, value); }
+        }
+
+        private ObservableCollection<Option> __InWarehouseLst;
+        public ObservableCollection<Option> InWarehouseLst {
+            get { return this.__InWarehouseLst; }
+            set {
+                Set(() => InWarehouseLst, ref __InWarehouseLst, value);
+                if (value != null) {
+                    this.InWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
+                }
+
+            }
+        }
 
         private string _SelectedWarehouse;
         public string SelectedWarehouse {
@@ -306,6 +326,15 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => PurchaseResultOldData, ref __PurchaseResultOldData, value);
                 RaisePropertyChanged("GetPurchaseResultOldData");
+            }
+        }
+
+        private List<GetWarehouseLstResult> __WarehouseLstResultData;
+        public List<GetWarehouseLstResult> WarehouseLstResultData {
+            get { return __WarehouseLstResultData; }
+            set {
+                Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value);
+                RaisePropertyChanged("GetWarehouseLstResultData");
             }
         }
 
@@ -470,6 +499,26 @@ namespace CRM.Inventory.ViewModel {
                 Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                     (string.Equals(PurchaseResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
             }
+
+            // If Not Current Department Login (Read Only)
+            if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
+                IsVisItem = Visibility.Collapsed;
+                IsEnable = false;
+                IsEnableCustomerOrder = false;
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.AddCommand, false);
+                Set_CommandEnable(CommandLst.DelCommand, false);
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                isReadOnly = true;
+                if (PurchaseDtlLstData != null && PurchaseDtlLstData.Count > 0) {
+                    PurchaseDtlLstData.Foreach(fe => fe.wIsDenyDel = "N");
+                    PurchaseDtlLstData.Foreach(fe => fe.wIsEnableConfirmQty = false);
+                }
+                if (PurchaseDtlLstOldData != null && PurchaseDtlLstOldData.Count > 0) {
+                    PurchaseDtlLstOldData.Foreach(fe => fe.wIsDenyDel = "N");
+                    PurchaseDtlLstOldData.Foreach(fe => fe.wIsEnableConfirmQty = false);
+                }
+            }
             base.Preload();
         }
 
@@ -495,7 +544,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             GetPurchaseDtlLstResult result = pRecord as GetPurchaseDtlLstResult;
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = PurchaseResultData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PURCHASEDTL };
+            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = PurchaseResultData, bType = isReadOnly ? "Y" : "N", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.PURCHASEDTL };
             CreatePopup(typeof(PurchaseItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
             LoadData(CurrentRid);
             LoadDtlLstData(CurrentRid);
@@ -618,7 +667,15 @@ namespace CRM.Inventory.ViewModel {
                             Set_CommandEnable(CommandLst.AddCommand, false);
                         }
 
-
+                        // For refresh mode
+                        if (isReadOnly) {
+                            IsVisItem = Visibility.Collapsed;
+                            IsEnable = false;
+                            IsEnableCustomerOrder = false;
+                            Set_CommandEnable(CommandLst.SaveCommand, false);
+                            Set_CommandEnable(CommandLst.AddCommand, false);
+                            Set_CommandEnable(CommandLst.Ext1Command, false);
+                        }
 
                         if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                             IsCustomerOrder = true;
@@ -666,9 +723,12 @@ namespace CRM.Inventory.ViewModel {
                         }
 
                         _u.wLst.ToList().ForEach(fe => fe.wIsEnableConfirmQty = (fe.wIsSerialItem == 'N' && SelectedPurchaseStatus == "OPEN") ? true : false);
-
-
                         _u.wLst.ToList().ForEach(fe => fe.wConfirmQty = (fe.wIsSerialItem == 'Y' ? fe.wSerialItemCount : fe.wStockInQty));
+
+                        if (isReadOnly) {
+                            _u.wLst.ToList().ForEach(fe => fe.wIsDenyDel = "N");
+                            _u.wLst.ToList().ForEach(fe => fe.wIsEnableConfirmQty = false);
+                        }
 
                         PurchaseDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>(_lst);
 
@@ -1113,12 +1173,19 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+
+                WarehouseLstResultData = new List<GetWarehouseLstResult>();
+
                 GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedWarehouse) ? "0" : SelectedWarehouse)).ToList())
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || q.wDepartmentCode == LoginInfo.wDept)).ToList()) {
+                        WarehouseLstResultData.Add(result);
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                    }
+
                 }
                 WarehouseLst = _lst;
+                InWarehouseLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

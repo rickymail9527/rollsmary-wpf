@@ -20,7 +20,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
                 </ResourceDictionary.MergedDictionaries>
                 <providers:VendorNameSuggestionProvider x:Key="VendorNameSuggestionProvider"/>
-                <providers:OutWarehouseSuggestionProvider x:Key="OutWarehouseSuggestionProvider"/>
+                
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}"></TextBlock>
@@ -124,19 +124,24 @@
                                     <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnable}" Margin="25,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInWarehouse}"></TextBlock>
                                         <!--<ComboBox ItemsSource="{Binding WarehouseLst}" SelectedValue="{Binding SelectedWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" />-->
-                                        <editors:AutoCompleteTextBox HorizontalAlignment="Left"                                                                         
-                                                                         Watermark=""
-                                                                         Text=""
-                                                                         MaxLength="50"                         
-                                                                         CharacterCasing="Upper"
-                                                                         DisplayMember="Title"
-                                                                         Height="26"
-                                                                         Width="220"                                                                     
-                                                                         Provider="{StaticResource ResourceKey=OutWarehouseSuggestionProvider}"
-                                                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                                                         >
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{Binding InWarehouseProvider}"
+                                            Text=""
+                                            Watermark="">   
                                             <editors:AutoCompleteTextBox.SelectedItem>
-                                                <Binding Path="Selectedhouse" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True"/>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="Selectedhouse"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" /> 
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
