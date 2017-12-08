@@ -1972,11 +1972,12 @@ namespace RollsMary.Rolling.ViewModel {
 
             if (IsSysEnableNationVM && IsEnableNationVM) {
                 string _provinceCode = UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "";
+                long wSessionID = _data.Count() > 0 ? (_data.FirstOrDefault().wTelbSessionID ?? -1) : -1;
                 if (_provinceCode == "" && // 無入
                     UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
                     wOperateRefNo == "" && // 唔係營運數
                     wForeignRefNo == "" && // 唔係海外數
-                    (_data.FirstOrDefault().wTelbSessionID ?? -1) != -1 // 唔係電投數                    
+                    wSessionID != -1 // 唔係電投數                    
                     ) {
                     ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
                     __isSaveRolling = false;
