@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
@@ -502,55 +503,66 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+
+
         private void OnSelectDateComand(object pRecord) {
 
-            IsBusy = true;
+            new Task(() => {
 
-            List<CRMBarScheduleLst> _lst = new List<CRMBarScheduleLst>();
+                IsBusy = true;
+                try {
+                    List<CRMBarScheduleLst> _lst = new List<CRMBarScheduleLst>();
 
-            (from p in this.ScheduleTableLst select p).ToList()
-                                      .ForEach(x => { x.wHeadColor = "#cfe4fc"; x.wBackColor = "Transparent"; });
-            ((CRMBarScheduleTableLst)pRecord).wHeadColor = "#b6c7d9";
-            ((CRMBarScheduleTableLst)pRecord).wBackColor = "#daebeb";
+                    (from p in this.ScheduleTableLst select p).ToList()
+                                              .ForEach(x => { x.wHeadColor = "#cfe4fc"; x.wBackColor = "Transparent"; });
+                    ((CRMBarScheduleTableLst)pRecord).wHeadColor = "#b6c7d9";
+                    ((CRMBarScheduleTableLst)pRecord).wBackColor = "#daebeb";
 
-            foreach (var item in this.SUNCRM_GetAgentScheduleByDateLst
-                .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
+                    foreach (var item in this.SUNCRM_GetAgentScheduleByDateLst
+                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
-                string _MentionTime = "";
-                if (DateTime.Now.Date == item.wStartDateTime.Value.Date && DateTime.Now < item.wStartDateTime) {
-                    TimeSpan ts = DateTime.Now.Subtract(item.wStartDateTime.Value);
-                    if (ts.TotalMinutes < 60) {
-                        _MentionTime = "1" + Lang.txtWithInHour;
-                    } else {
-                        _MentionTime = ts.TotalHours.ToString() + Lang.txtAfterHour;
+                        string _MentionTime = "";
+                        if (DateTime.Now.Date == item.wStartDateTime.Value.Date && DateTime.Now < item.wStartDateTime) {
+                            TimeSpan ts = DateTime.Now.Subtract(item.wStartDateTime.Value);
+                            if (ts.TotalMinutes < 60) {
+                                _MentionTime = "1" + Lang.txtWithInHour;
+                            } else {
+                                _MentionTime = ts.TotalHours.ToString() + Lang.txtAfterHour;
+                            }
+                        } else if (item.wStartDateTime > DateTime.Now) {
+
+                            _MentionTime = (item.wStartDateTime.Value - DateTime.Now).TotalDays.ToString() + Lang.txtAfterDay;
+                        }
+
+                        _lst.Add(new CRMBarScheduleLst {
+                            wStartDate = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
+                            wStartTime = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
+                            wEndDate = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
+                            wEndTime = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
+                            wNoEndTime = (item.wEndDateTime == null),
+                            wIsPast = ((item.wStartDateTime == null && item.wEndDateTime == null) || DateTime.Now > item.wStartDateTime.Value),
+                            wType = item.wCategoryDetailType,
+                            wTypeImage = GetImg(item.wCategoryType + "_" + item.wCategoryDetailType),
+                            wVisInOut = (item.wCategoryDetailType == "IN_OUT"),
+                            wTitle = item.wCategoryName + " | " + item.wLocationName,
+                            wDesc = item.wRemark,
+                            wStatus = item.wStatus,
+                            wStatusColor = GetStatusColor(item.wStatus),
+                            wMentionTime = _MentionTime
+
+                        });
+
                     }
-                } else if (item.wStartDateTime > DateTime.Now) {
 
-                    _MentionTime = (item.wStartDateTime.Value - DateTime.Now).TotalDays.ToString() + Lang.txtAfterDay;
+                    this.ScheduleLst = _lst;
+
+                } catch (Exception ex) {
+
+                } finally {
+                    IsBusy = false;
                 }
 
-                _lst.Add(new CRMBarScheduleLst {
-                    wStartDate = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
-                    wStartTime = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                    wEndDate = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
-                    wEndTime = item.wEndDateTime == null ? "" : item.wEndDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
-                    wNoEndTime = (item.wEndDateTime == null),
-                    wIsPast = ((item.wStartDateTime == null && item.wEndDateTime == null) || DateTime.Now > item.wStartDateTime.Value),
-                    wType = item.wCategoryDetailType,
-                    wTypeImage = GetImg(item.wCategoryType + "_" + item.wCategoryDetailType),
-                    wVisInOut = (item.wCategoryDetailType == "IN_OUT"),
-                    wTitle = item.wCategoryName + " | " + item.wLocationName,
-                    wDesc = item.wRemark,
-                    wStatus = item.wStatus,
-                    wStatusColor = GetStatusColor(item.wStatus),
-                    wMentionTime = _MentionTime
-
-                });
-
-            }
-
-            this.ScheduleLst = _lst;
-            IsBusy = false
+            }).Start();
 
         }
         private void OnClickLeftCommand() {
@@ -745,34 +757,5 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion private functions
     }
 
-    //public class BeforeItem2 {
-    //    public string wCategoryName { get; set; }
-    //    public string wRemark { get; set; }
-    //    public string wLocationName { get; set; }
-    //    //public string wStatus { get; set; }
-    //    public string wDateTime { get; set; }
 
-    //}
-
-    //public class NowItem2 {
-    //    public string wTime { get; set; }
-    //    public string wCategoryName { get; set; }
-    //    public string wRemark { get; set; }
-    //    public string wLocationName { get; set; }
-    //    public string wStatus { get; set; }
-    //    public Visibility wAlertVis { get; set; }
-    //    public string wStatusColor { get; set; }
-
-    //}
-
-    //public class AfterItem2 {
-    //    public string wCategoryName { get; set; }
-    //    public string wRemark { get; set; }
-    //    public string wLocationName { get; set; }
-    //    public string wStatus { get; set; }
-    //    public string wStatusColor { get; set; }
-    //    public string wDateTimeRange { get; set; }
-
-
-    //}
 }

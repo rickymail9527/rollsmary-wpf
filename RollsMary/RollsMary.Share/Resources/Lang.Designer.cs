@@ -20682,6 +20682,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開戶.
+        /// </summary>
+        public static string txtCreateAccount {
+            get {
+                return ResourceManager.GetString("txtCreateAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 建立經手人.
         /// </summary>
         public static string txtCreateCName {
@@ -20727,6 +20736,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額金額.
+        /// </summary>
+        public static string txtCreditAmount {
+            get {
+                return ResourceManager.GetString("txtCreditAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信用額.
         /// </summary>
         public static string txtCreditAmt {
@@ -20759,6 +20777,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCreditAppointmentStatus {
             get {
                 return ResourceManager.GetString("txtCreditAppointmentStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額/佣金條件.
+        /// </summary>
+        public static string txtCreditCommision {
+            get {
+                return ResourceManager.GetString("txtCreditCommision", resourceCulture);
             }
         }
         
@@ -24143,6 +24170,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpireAmt {
             get {
                 return ResourceManager.GetString("txtExpireAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 過期/未過期.
+        /// </summary>
+        public static string txtExpired_NoExipired {
+            get {
+                return ResourceManager.GetString("txtExpired_NoExipired", resourceCulture);
             }
         }
         
@@ -31282,6 +31318,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMth {
             get {
                 return ResourceManager.GetString("txtMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 平均轉碼數(每月).
+        /// </summary>
+        public static string txtMthAvgRolling {
+            get {
+                return ResourceManager.GetString("txtMthAvgRolling", resourceCulture);
             }
         }
         
@@ -40549,6 +40594,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 近6個月最高轉碼.
+        /// </summary>
+        public static string txtSixMthHighestRoll {
+            get {
+                return ResourceManager.GetString("txtSixMthHighestRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 小禮品.
         /// </summary>
         public static string txtSmallGift {
@@ -45041,7 +45095,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 累積殺數率.
+        ///   Looks up a localized string similar to 殺數率.
         /// </summary>
         public static string txtWinLossRatio {
             get {
@@ -49163,6 +49217,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額/佣金條件.
+        /// </summary>
+        public static string typeCRMBAR_CREDITCOMMISSION_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_CREDITCOMMISSION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費紀錄.
         /// </summary>
         public static string typeCRMBAR_EXPENSES_Core {
@@ -49195,6 +49258,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMBAR_PREFERENCE_Core {
             get {
                 return ResourceManager.GetString("typeCRMBAR_PREFERENCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績.
+        /// </summary>
+        public static string typeCRMBAR_RIGHT_PERFORMANCE_Core {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_RIGHT_PERFORMANCE_Core", resourceCulture);
             }
         }
         

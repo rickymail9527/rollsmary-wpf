@@ -396,6 +396,7 @@
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYRankBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCommentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCreditCommisionViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesRecordViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCheckinActivitiesViewModel.cs" />
@@ -418,6 +419,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarSubHeaderViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
@@ -640,6 +642,9 @@
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCommentView.xaml.cs">
       <DependentUpon>UcCRMBarAgentCommentView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCreditCommisionView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCreditCommisionView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCreditView.xaml.cs">
       <DependentUpon>UcCRMBarAgentCreditView.xaml</DependentUpon>
     </Compile>
@@ -699,6 +704,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarSubHeaderView.xaml.cs">
       <DependentUpon>UcCRMBarSubHeaderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml.cs">
+      <DependentUpon>UcCRMRightBarAgentPerformanceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMRightBarView.xaml.cs">
       <DependentUpon>UcCRMRightBarView.xaml</DependentUpon>
@@ -1179,7 +1187,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCreditCommisionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
