@@ -30583,6 +30583,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口國籍為[中國]必須補充[省/縣/市]資料方可進行買碼/轉碼/退碼!.
+        /// </summary>
+        public static string txtMissingNationErrMsg {
+            get {
+                return ResourceManager.GetString("txtMissingNationErrMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 週一.
         /// </summary>
         public static string txtMonday {

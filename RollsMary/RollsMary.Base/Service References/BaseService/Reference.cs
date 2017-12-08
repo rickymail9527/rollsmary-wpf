@@ -26588,6 +26588,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<char> wIsDirectCreditAccField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsOtherLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -26604,6 +26607,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMthInterestAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNickNameField;
@@ -27079,6 +27085,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsOtherLineGrp {
+            get {
+                return this.wIsOtherLineGrpField;
+            }
+            set {
+                if ((this.wIsOtherLineGrpField.Equals(value) != true)) {
+                    this.wIsOtherLineGrpField = value;
+                    this.RaisePropertyChanged("wIsOtherLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLang1 {
             get {
                 return this.wLang1Field;
@@ -27152,6 +27171,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wMthInterestAmtField.Equals(value) != true)) {
                     this.wMthInterestAmtField = value;
                     this.RaisePropertyChanged("wMthInterestAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNationality {
+            get {
+                return this.wNationalityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNationalityField, value) != true)) {
+                    this.wNationalityField = value;
+                    this.RaisePropertyChanged("wNationality");
                 }
             }
         }

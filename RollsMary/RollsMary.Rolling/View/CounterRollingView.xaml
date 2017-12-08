@@ -54,6 +54,9 @@
                         <Button Command="{Binding PrintQRCodeCommand}" Content="{Binding printQR}" Width="60" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_Global}" Padding="0" MinHeight="23" 
                              Visibility="{Binding PrintQRCode,Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </StackPanel>
+                    <StackPanel Visibility="{Binding IsNationVMVisibility}">
+                        <uc:UcNationView DataContext="{Binding UcNationVM}"/>
+                    </StackPanel>
                     <uc:UcAgentRollingInfoView Margin="0,3,0,0" DataContext="{Binding UcAgentRollingInfoVM}" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.txtRollChipOpt}" Style="{StaticResource LabelStyle}" />
