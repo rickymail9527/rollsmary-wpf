@@ -235,6 +235,17 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("MovementStatusLst");
             }
         }
+
+        private List<GetWarehouseLstResult> __WarehouseLstResultByLoginData;
+        public List<GetWarehouseLstResult> WarehouseLstResultByLoginData {
+            get { return __WarehouseLstResultByLoginData; }
+            set {
+                Set(() => WarehouseLstResultByLoginData, ref __WarehouseLstResultByLoginData, value);
+                RaisePropertyChanged("GetWarehouseLstResultByLoginData");
+            }
+        }
+
+
         #endregion
 
         #region Function
@@ -243,6 +254,8 @@ namespace CRM.Inventory.ViewModel {
             var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 StockMovementLstData = new ObservableCollection<GetStockMovementLstResult>(list);
+                StockMovementLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wOutWarehouseRid).Any()) ? false : true));
+
                 __UcPagerVM.RecordCount = StockMovementLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -318,11 +331,16 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
 
+                WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
+
                 GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 9999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+
+                    WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 }
+                
                 WarehouseLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

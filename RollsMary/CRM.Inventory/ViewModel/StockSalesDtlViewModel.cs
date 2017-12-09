@@ -59,6 +59,7 @@ namespace CRM.Inventory.ViewModel {
         private string _lastWarehouse = string.Empty;
         private bool _isUpdateGrid = false;
         private bool _isReloadGrid = false;
+        private bool isReadOnly = false;
         #endregion private properties
         public StockSalesDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -188,6 +189,32 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => SelectedDepartment, ref __selectedDepartment, value);
                 wDepartment = value != null ? value.Key : string.Empty;
+            }
+        }
+
+        private Provider.WarehouseSuggestionProvider __OutWarehouseProvider;
+        public Provider.WarehouseSuggestionProvider OutWarehouseProvider {
+            get { return __OutWarehouseProvider; }
+            set { Set(() => OutWarehouseProvider, ref __OutWarehouseProvider, value); }
+        }
+
+        private ObservableCollection<Option> __OutWarehouseList;
+        public ObservableCollection<Option> OutWarehouseList {
+            get { return this.__OutWarehouseList; }
+            set {
+                Set(() => OutWarehouseLst, ref __OutWarehouseLst, value);
+                if (value != null) {
+                    this.OutWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
+                }
+            }
+        }
+
+        private List<GetWarehouseLstResult> __WarehouseLstResultData;
+        public List<GetWarehouseLstResult> WarehouseLstResultData {
+            get { return __WarehouseLstResultData; }
+            set {
+                Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value);
+                RaisePropertyChanged("GetWarehouseLstResultData");
             }
         }
 
@@ -491,6 +518,14 @@ namespace CRM.Inventory.ViewModel {
             get { return __IsEnable_Warehouse; }
             set {
                 Set(() => IsEnable_Warehouse, ref __IsEnable_Warehouse, value);
+            }
+        }
+
+        private bool __IsEnableTopSection;
+        public bool IsEnableTopSection {
+            get { return __IsEnableTopSection; }
+            set {
+                Set(() => IsEnableTopSection, ref __IsEnableTopSection, value);
             }
         }
 
@@ -1090,7 +1125,7 @@ namespace CRM.Inventory.ViewModel {
             SalesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false);
 
             IsVisEditMode = Visibility.Collapsed;
-
+            IsEnableTopSection = true;
 
             UcAgentVM.wIsEnabled = true;
             UcAgentVM.wAgentCodeText = Lang.wDebitAgent;
@@ -1177,6 +1212,10 @@ namespace CRM.Inventory.ViewModel {
                 IsEnable_SalesDateTime = true;
                 IsEnable_DebitDate = true;
                 SelectedCancelReasonCd = string.Empty;
+
+
+
+
                 /*
                 if (StockSalesDtlLstData != null) {
                     StockSalesDtlLstData.CollectionChanged -= StockSalesDtlLstDataCollectionChanged;
@@ -1213,6 +1252,33 @@ namespace CRM.Inventory.ViewModel {
             }
 
             Set_CommandEnable(CommandLst.DelCommand, CanDelete && (string.Equals(StockSalesResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+
+            // Load Defatult OutWarehouse
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                if (WarehouseLstResultData != null && WarehouseLstResultData.Where(x => x.wDepartmentCode == LoginInfo.wDept && x.wCounterRid == LoginInfo.wServiceCounterRid && x.wIsDefault == 'Y').Any()) {
+                    GetWarehouseLstResult _rc = WarehouseLstResultData.Where(x => x.wDepartmentCode == LoginInfo.wDept && x.wCounterRid == LoginInfo.wServiceCounterRid && x.wIsDefault == 'Y').FirstOrDefault();
+                    SelectedOutWarehouse = _rc.RowID.ToString();
+                    if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                        Selectedhouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();
+                    }
+                }
+            }
+
+            // If Not Current Department Login (Read Only)
+            if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.AddCommand, false);
+                Set_CommandEnable(CommandLst.DelCommand, false);
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                Set_CommandEnable(CommandLst.Ext2Command, false);
+                IsEnableTopSection = false;
+                isReadOnly = true;
+
+                if (StockSalesDtlLstData != null & StockSalesDtlLstData.Count > 0) {
+                    StockSalesDtlLstData.ToList().ForEach(fe => fe.wIsEnableDel = false);
+                }
+            }
+
             IsInitState = false;
             base.Preload();
         }
@@ -2455,11 +2521,16 @@ namespace CRM.Inventory.ViewModel {
         private void LoadOutWarehouse() {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+                WarehouseLstResultData = new List<GetWarehouseLstResult>();
                 GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedOutWarehouse) ? "0" : SelectedOutWarehouse)).ToList())
+                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedOutWarehouse) ? "0" : SelectedOutWarehouse)).ToList())
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) || q.wDepartmentCode == LoginInfo.wDept)).ToList()) {
+                        WarehouseLstResultData.Add(result);
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                    }
                 }
+                OutWarehouseList = _lst;
                 OutWarehouseLst = _lst;
                 if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
                     Selectedhouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();

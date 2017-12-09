@@ -45,7 +45,7 @@ namespace CRM.Inventory.ViewModel {
         #region private properties
         private IInventoryRepository _repository;
         private string __orgWarehouse = "";
-
+        private bool isReadOnly = false;
         #endregion private properties
         public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -86,6 +86,32 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedStatus, ref _SelectedStatus, value);
             }
         }
+
+        private Provider.WarehouseSuggestionProvider __WarehouseProvider;
+        public Provider.WarehouseSuggestionProvider WarehouseProvider {
+            get { return __WarehouseProvider; }
+            set { Set(() => WarehouseProvider, ref __WarehouseProvider, value); }
+        }
+
+        private ObservableCollection<Option> __AdjWarehouseLst;
+        public ObservableCollection<Option> AdjWarehouseLst {
+            get { return this.__AdjWarehouseLst; }
+            set {
+                Set(() => AdjWarehouseLst, ref __AdjWarehouseLst, value);
+                if (value != null) {
+                    this.WarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
+                }
+            }
+        }
+        private List<GetWarehouseLstResult> __WarehouseLstResultData;
+        public List<GetWarehouseLstResult> WarehouseLstResultData {
+            get { return __WarehouseLstResultData; }
+            set {
+                Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value);
+                RaisePropertyChanged("GetWarehouseLstResultData");
+            }
+        }
+
         private string _SelectedWarehouse;
         public string SelectedWarehouse {
             get { return this._SelectedWarehouse; }
@@ -397,12 +423,12 @@ namespace CRM.Inventory.ViewModel {
             IsEnable_Warehouse = true;
             IsVisEditMode = Visibility.Visible;
             StockAdjustmentResultData = new GetStockAdjustmentResult();
-            
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadStockAdjustment(ParamIn.bRowID);
                     LoadDtlLstData(ParamIn.bRowID);
-                    StockAdjustmentRid = ParamIn.bRowID;                    
+                    StockAdjustmentRid = ParamIn.bRowID;
                 } else {
                     StockAdjustmentResultData.wStatus = 'A';
                 }
@@ -424,6 +450,18 @@ namespace CRM.Inventory.ViewModel {
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(StockAdjustmentResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+
+            // If Not Current Department Login (Read Only)
+            if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.AddCommand, false);
+                Set_CommandEnable(CommandLst.DelCommand, false);
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                Set_CommandEnable(CommandLst.Ext2Command, false);       
+                         
+                IsEnable_Details = false;
+                isReadOnly = true;               
+            }
 
             IsInitState = false;
             base.Preload();
@@ -764,13 +802,19 @@ namespace CRM.Inventory.ViewModel {
                 GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
                 if (_u.msg == "OK") {
                     ObservableCollection<Option> warehouseList = new ObservableCollection<Option>();
+
+                    WarehouseLstResultData = new List<GetWarehouseLstResult>();
+
                     //warehouseList.Add(new Option { Title = "", Key = "" });
                     if (_u.wRecordCount > 0) {
                         GetWarehouseLstResult[] _lst = _u.wLst;
-                        foreach (GetWarehouseLstResult result in _lst) {
+                        //foreach (GetWarehouseLstResult result in _lst) {
+                        foreach (GetWarehouseLstResult result in _u.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || q.wDepartmentCode == LoginInfo.wDept)).ToList()) {
+                            WarehouseLstResultData.Add(result);
                             warehouseList.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? result.wEName : result.wCName, Key = result.RowID.ToString() });
-                        }
+                        }                       
                     }
+                    AdjWarehouseLst = warehouseList;
                     WarehouseLst = warehouseList;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);

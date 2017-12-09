@@ -106,7 +106,7 @@
                                             DisplayMember="Title"
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=OutWarehouseSuggestionProvider}"
+                                            Provider="{Binding WarehouseProvider}"
                                             Text=""
                                             Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
