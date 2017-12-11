@@ -1192,6 +1192,8 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pBookingResult.wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText;
             ActionAdditionalExpensesResultData.pBookingResult.wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn;
             ActionAdditionalExpensesResultData.pBookingResult.wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt;
+            ActionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionAdditionalExpensesResultData.pBookingResult.wBookingStatus = ucAdditionalExpensesDtlVM.ExpenseStatusId;
 
             ActionAdditionalExpensesResultData.pBookingResult.wCrtDt = DateTime.Now;
             ActionAdditionalExpensesResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
@@ -1425,7 +1427,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone,
-                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -2498,6 +2500,7 @@ namespace CRM.Booking.ViewModel {
                 wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText,
                 wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn,
                 wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt,
+                wDepositDebitDt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
                 wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid,
@@ -2624,6 +2627,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffTelephone = tempBookingResultData.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempBookingResultData.wOwnerAuthTelephone;
                 BookingResultData.wDepositAmt = tempBookingResultData.wDepositAmt;
+                BookingResultData.wDepositDebitDt = tempBookingResultData.wDepositDebitDt;
                 BookingResultData.wGiftReasonCd = tempBookingResultData.wGiftReasonCd;
             }
         }

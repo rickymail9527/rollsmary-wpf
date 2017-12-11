@@ -2136,7 +2136,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt,
+                wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt
             };
 
             actionBooking.pBookingVisaResult = new GetBookingVisaResult {
@@ -2315,7 +2315,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                     BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
 
@@ -2817,6 +2817,8 @@ namespace CRM.Booking.ViewModel {
             ActionBookingVisaDtlResultData.pBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             ActionBookingVisaDtlResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             ActionBookingVisaDtlResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            ActionBookingVisaDtlResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionBookingVisaDtlResultData.pBookingResult.wBookingStatus = VisaBookingStatus;
 
             return ActionBookingVisaDtlResultData.pBookingResult;
         }
@@ -2897,10 +2899,10 @@ namespace CRM.Booking.ViewModel {
             ActionBookingVisaDtlResultData.pBookingVisaResult.wRemark = string.IsNullOrEmpty(ActionBookingVisaDtlResultData.pBookingVisaResult.wRemark) ? string.Empty : ActionBookingVisaDtlResultData.pBookingVisaResult.wRemark;
             ActionBookingVisaDtlResultData.pBookingVisaResult.wAdditionalExp = ActionBookingVisaDtlResultData.pBookingVisaResult.wAdditionalExp;
 
-            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard == null || ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard == '\0')
+            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard == '\0')
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard = 'N';
 
-            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wStatus == null || ActionBookingVisaDtlResultData.pBookingVisaResult.wStatus == '\0')
+            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wStatus == '\0')
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wStatus = 'A';
         }
 

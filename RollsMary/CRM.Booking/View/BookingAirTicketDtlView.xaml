@@ -600,7 +600,7 @@
                         <ucShare:ucAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
-                            DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"
+                            DataContext="{Binding ucAdditionalExpensesLstVM}"
                             DockPanel.Dock="Top" />
                     </DockPanel>
 

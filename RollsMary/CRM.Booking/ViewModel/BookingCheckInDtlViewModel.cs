@@ -2952,7 +2952,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                     BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -3782,6 +3782,9 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
                 ActionCheckInServiceDtlResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+                ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+                ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = Status;
+
                 return ActionCheckInServiceDtlResultData.pBookingResult;
             } else {
                 return ActionCheckInServiceDtlResultData.pBookingResult;
@@ -3964,8 +3967,6 @@ namespace CRM.Booking.ViewModel {
             //ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wStatus = this.StatusName;
             string tempStatus = ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus != null ? ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus : "P";
             if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
-                //if (ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus.Trim() != "P"
-                //&& ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus.Trim() != "CL" && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus.Trim() != "UQ") {
                 if (string.IsNullOrEmpty(ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus) || ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInServiceDtl, " " + Lang.wStatus)));
                     return false;
@@ -3994,7 +3995,6 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInServiceDtl, " " + Lang.wPlaceOfDeparture)));
                     return false;
                 }
-                //}               
             }
             if (string.IsNullOrWhiteSpace(ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wRemark)) {
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wRemark = string.Empty;

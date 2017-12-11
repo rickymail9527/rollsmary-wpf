@@ -24334,4 +24334,7 @@
   <data name="txtDefaultWarehouse" xml:space="preserve">
     <value>預設倉庫</value>
   </data>
+  <data name="wDepositDebitDt" xml:space="preserve">
+    <value>按金日期</value>
+  </data>
 </root>

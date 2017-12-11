@@ -3472,6 +3472,8 @@ namespace CRM.Booking.ViewModel {
             //_setBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             _setBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
             _setBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            _setBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            _setBookingResult.wBookingStatus = Status;
             _setBookingResult.wBookingType = "ROOM";
             if (BookingResultData != null) {
                 _setBookingResult.wUpdDt = BookingResultData.wUpdDt;
@@ -3576,7 +3578,7 @@ namespace CRM.Booking.ViewModel {
                             BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                             BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                             BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.SetOldObject();

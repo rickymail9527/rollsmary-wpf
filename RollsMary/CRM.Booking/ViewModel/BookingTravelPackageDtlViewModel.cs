@@ -3358,7 +3358,7 @@ namespace CRM.Booking.ViewModel {
                             BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                             BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                             BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                         UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                         UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -4633,7 +4633,9 @@ namespace CRM.Booking.ViewModel {
             ActionBookingTravelPackageResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
 
             ActionBookingTravelPackageResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            ActionBookingTravelPackageResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
             ActionBookingTravelPackageResultData.pBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
+            ActionBookingTravelPackageResultData.pBookingResult.wBookingStatus = BookingTravelPackageResultData.wBookingStatus;
 
             return ActionBookingTravelPackageResultData.pBookingResult;
         }
