@@ -136,7 +136,7 @@ SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.*
 					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
 					wAgentLevel08, wAgentLevel09, wAgentLevel10,
 					'TWD',  0.240000, 'HKD', wPlayType
-				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHP'
+				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
 	*/
 
 
