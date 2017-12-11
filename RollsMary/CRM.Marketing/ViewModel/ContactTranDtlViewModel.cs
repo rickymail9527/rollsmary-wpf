@@ -775,7 +775,7 @@ namespace CRM.Marketing.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _contactTranStatusLst = new ObservableCollection<Option>();
-                _contactTranStatusLst.Add(new Option { Title = string.Empty, Key = "" });
+                //_contactTranStatusLst.Add(new Option { Title = string.Empty, Key = "" });
                 if (SysInfo.mLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                     foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CONTACT_TRAN_STATUS").ToList())
                         _contactTranStatusLst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });

@@ -184,7 +184,7 @@ namespace CRM.Marketing.ViewModel {
                     pCategoryCd = __contactCategoryKey,
                     pFromDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
-                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                    pContactStatus = __statusKey,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = __UcPagerVM.PageSize,
                     bPageNum = __UcPagerVM.PageNum
@@ -295,7 +295,7 @@ namespace CRM.Marketing.ViewModel {
                 ObservableCollection<Option> statusList = new ObservableCollection<Option>();
                 statusList.Add(new Option { Title = string.Empty, Key = "" });
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "CONTACT_TRAN_STATUS").ToList())
                         statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 StatusLst = statusList;
@@ -347,7 +347,8 @@ namespace CRM.Marketing.ViewModel {
                      });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 4, pVisibility = true,
+                        pSeq = 4,
+                        pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wDate,
                         pDatePeriod_IsShowDateShift = false,
@@ -371,7 +372,7 @@ namespace CRM.Marketing.ViewModel {
                     break;
             }
         }
-   
+
         #endregion
     }
 }

@@ -259,7 +259,15 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetWarehouseLst(pRt.pRowID, pRt.pName, pRt.pDepartmentCode, pRt.pCounterRid, pRt.pIsDefault, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    string _pXMLStr;
+
+                    XElement _warehouseRidXML = null;
+                    if (pRt.pWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
+                        _warehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetWarehouseLst(pRt.pRowID, pRt.pName, pRt.pDepartmentCode, pRt.pCounterRid, pRt.pIsDefault, _warehouseRidXML, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

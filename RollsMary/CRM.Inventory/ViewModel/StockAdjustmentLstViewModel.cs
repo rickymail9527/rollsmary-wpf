@@ -254,8 +254,8 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = false;
         }
 
-        private async Task<GetStockAdjustmentLstResult[]> LoadData(int pageNum, int pageSize) {       
-            
+        private async Task<GetStockAdjustmentLstResult[]> LoadData(int pageNum, int pageSize) {
+
             try {
                 GetStockAdjustmentLstRt _rt = new GetStockAdjustmentLstRt() {
                     pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : long.Parse(__warehouseKey),
@@ -277,8 +277,8 @@ namespace CRM.Inventory.ViewModel {
 
                         GetStockAdjustmentLstResult[] _lst = _u.wLst;
                         //var list = new ObservableCollection<GetStockAdjustmentLstResult>(_lst);
-                        return _lst;                        
-                    } else {                      
+                        return _lst;
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -312,6 +312,7 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = string.Empty,
                     pCounterRid = 0,
                     pIsDefault = ' ',
+                    pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,
@@ -329,7 +330,7 @@ namespace CRM.Inventory.ViewModel {
                             warehouseList.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? result.wEName : result.wCName, Key = result.RowID.ToString() });
                         }
 
-                       WarehouseLstResultByLoginData = _u.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
+                        WarehouseLstResultByLoginData = _u.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                     }
                     WarehouseLst = warehouseList;
 
