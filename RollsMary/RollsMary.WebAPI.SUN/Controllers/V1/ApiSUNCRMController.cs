@@ -906,7 +906,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wAgentCName = _m.wAgentCName,
                     wAgentCodeIn = _m.wAgentCodeIn,
                     wAgentCode_Display = _m.wAgentCode_Display,
-                    wAgentType = _m.wAgentType,
+                    wAgentType = _m.wAgentType == "AGENT" ? "A" : "P",
                     wCapitalAmt = _m.wCapital,
                     wcapital_remark = Getcapital_remark(rst2, _m.wCustWinLossTranRID),
                     wCompCName = _m.wCompCName,
