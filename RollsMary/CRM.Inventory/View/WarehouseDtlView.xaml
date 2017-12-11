@@ -86,21 +86,21 @@
                             <!--  Details  -->
                             <StackPanel>
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock
                                             IsEnabled="True"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtChinsesName}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding WarehouseResultData.wCName, Mode=TwoWay}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock
                                             IsEnabled="True"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtEnglishName}" />
                                         <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding WarehouseResultData.wEName, Mode=TwoWay}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepartment}" />
                                         <!--<ComboBox ItemsSource="{Binding DepartmentLst}" SelectedValue="{Binding SelectedDepartment, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"
                                                   IsEditable="True" IsTextSearchEnabled="True"/>-->
@@ -114,7 +114,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                            Text=""
+                                            Text="{Binding DepartName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding
@@ -131,16 +131,16 @@
                                             <!--<Run Foreground="Red" Text="*" />-->
                                         </TextBlock>
                                         <editors:AutoCompleteTextBox
-                                                    Width="220"
-                                                    Height="26"
-                                                    HorizontalAlignment="Left"
-                                                    CharacterCasing="Upper"
-                                                    DisplayMember="Title"                                                  
-                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                                    MaxLength="50"
-                                                    Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                                                    Text=""
-                                                    Watermark="">
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                                            Text=""
+                                            Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding
                                                     Mode="TwoWay"
@@ -150,13 +150,13 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="105,5,0,5">
-                                        <CheckBox IsChecked="{Binding IsDefault, Mode=TwoWay}" 
-                                                  Style="{StaticResource CheckBoxTextStyle}"                                                
-                                                  Content="{x:Static lang:Lang.txtDefaultWarehouse}">
-                                        </CheckBox>
+                                    <StackPanel Margin="105,5,0,5" Orientation="Horizontal">
+                                        <CheckBox
+                                            Content="{x:Static lang:Lang.txtDefaultWarehouse}"
+                                            IsChecked="{Binding IsDefault, Mode=TwoWay}"
+                                            Style="{StaticResource CheckBoxTextStyle}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"

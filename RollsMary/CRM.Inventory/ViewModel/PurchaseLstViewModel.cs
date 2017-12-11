@@ -90,7 +90,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
 
-            var list =  this.LoadData(1, int.MaxValue);
+            var list = this.LoadData(1, int.MaxValue);
             if (list?.Any() == true) {
                 ExportToExcel.ExportFromListView<GetPurchaseLstResult>(pListView as ListView, list);
             }
@@ -117,7 +117,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-         
+
             LoadData();
             base.Run_SearchCommand();
         }
@@ -273,6 +273,16 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("PurchaseLst");
             }
         }
+
+        private List<GetWarehouseLstResult> __WarehouseLstResultByLoginData;
+        public List<GetWarehouseLstResult> WarehouseLstResultByLoginData {
+            get { return __WarehouseLstResultByLoginData; }
+            set {
+                Set(() => WarehouseLstResultByLoginData, ref __WarehouseLstResultByLoginData, value);
+                RaisePropertyChanged("GetWarehouseLstResultByLoginData");
+            }
+        }
+
         #endregion
 
         #region Function
@@ -280,9 +290,10 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData() {
             this.IsBusy = true;
 
-            var list =  this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+            var list = this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(list);
+                PurchaseLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wInWarehouseRid).Any()) ? false : true));
                 __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -298,7 +309,7 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private GetPurchaseLstResult[] LoadData(int pageNum, int pageSize) {
-            
+
             try {
 
                 GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
@@ -326,9 +337,9 @@ namespace CRM.Inventory.ViewModel {
                         _u.wLst.ToList().ForEach(fe => fe.wPurchaseTypeName = PurchaseTypeLst.Where(v => v.Key == fe.wType).Select(s => s.Title).FirstOrDefault() ?? "");
                         _u.wLst.ToList().ForEach(fe => fe.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == fe.wPurchaseStatus).Select(s => s.Title).FirstOrDefault() ?? "");
 
-                        GetPurchaseLstResult[] _lst = _u.wLst;                      
+                        GetPurchaseLstResult[] _lst = _u.wLst;
                         return _lst;
-                    } else {   
+                    } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -420,12 +431,15 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 9999 });
+                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 9999 });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+
+                    WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 }
+
                 WarehouseLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

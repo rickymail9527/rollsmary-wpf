@@ -555,6 +555,20 @@ namespace CRM.Booking.ViewModel {
                 Set(() => TourGuideStatus, ref _tourGuidestatus, value);
             }
         }
+        private string _supplierName;
+        public string SupplierName {
+            get { return this._supplierName; }
+            set {
+                Set(() => SupplierName, ref _supplierName, value);
+            }
+        }
+        private string _regionName;
+        public string RegionName {
+            get { return this._regionName; }
+            set {
+                Set(() => RegionName, ref _regionName, value);
+            }
+        }
 
         private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
         public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
@@ -1562,7 +1576,9 @@ namespace CRM.Booking.ViewModel {
                     wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt,
-                    wGiftReasonCd = SelectedGiftReasonCd
+                    wDepositDebitDt = BookingResultData.wDepositDebitDt ?? DateTime.Today,
+                    wGiftReasonCd = SelectedGiftReasonCd,
+                    wBookingStatus = BookingTourResultData.wBookingStatus
                 };
 
                 actionBooking.pBookingTourResult = LoadBookingTourResult();
@@ -1818,7 +1834,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool BeforeSaveBookingResult() {
             SetBookingDetailObject();
-            if (!ValiStrCounterAndAccount()) return false;
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDebitStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wDebitServiceCounter)));
                 return false;
@@ -1837,7 +1853,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingTourResultData.wBookingStatus != null && BookingTourResultData.wBookingStatus != "P") {
+            string tempStatus = BookingTourResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -1849,7 +1866,7 @@ namespace CRM.Booking.ViewModel {
             }
             return true;
         }
-        private bool ValiStrCounterAndAccount() {
+        private bool ValidateAutoComplete() {
             //要求同事
             if (UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.StaffReqName) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -1946,12 +1963,44 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
+            // 供應商
+            if (SelectedSupplier == null) {
+                if (!string.IsNullOrWhiteSpace(SupplierName) && SupplierLst != null && SupplierLst.Count > 0) {
+                    if (SupplierLst.Where(obj => obj.Title == SupplierName).ToList().Count == 0) {
+                        SupplierName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        SelectedSupplier = SupplierLst.Where(dl => dl.Title == SupplierName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SupplierName) && (SupplierLst == null || SupplierLst.Count == 0)) {
+                    SupplierName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRegionError);
+                    return false;
+                }
+            }
             return true;
         }
 
         private bool BeforeSaveBookingTourResult() {
-            if (BookingTourResultData.wBookingStatus != null && BookingTourResultData.wBookingStatus != "P"
-                 && BookingTourResultData.wBookingStatus != "CL" && BookingTourResultData.wBookingStatus != "UQ") {
+            string tempStatus = BookingTourResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrEmpty(BookingTourResultData.wRegion) || BookingTourResultData.wRegion.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wRegion)));
                     return false;
@@ -2333,7 +2382,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -3017,6 +3066,7 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             BookingResultData.wOtherReason = string.Empty;
             BookingResultData.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            BookingResultData.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate;
 
             if (UCDebitDateVM.IsEnable) {
                 BookingResultData.wDebitDt = (DateTime)UCDebitDateVM.wDebitDate;
@@ -3158,7 +3208,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingTourRt rt) {
-            if (rt.pBookingTourResult.wBookingStatus == null || rt.pBookingTourResult.wBookingStatus == "P") {
+            string tempStatus = rt.pBookingTourResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingTourResult.wPaymentMethod = (rt.pBookingTourResult.wPaymentMethod = rt.pBookingTourResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingTourResult.wPaymentMethod;
                 rt.pBookingTourResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingTourResult.wOrderNo.Trim()) ? "0" : rt.pBookingTourResult.wOrderNo;

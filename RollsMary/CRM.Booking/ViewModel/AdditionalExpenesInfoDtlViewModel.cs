@@ -959,21 +959,15 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
 
-            //确认消费时要check確認戶主/授權人 
-            if (ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails?.wBookingStatus == "C" && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.AgentData.wType == "AGENT" && string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbOwnerText)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wAccOwnerAuthorizer)));
-                return false;
-            }
-
-            if (ucAdditionalExpensesDtlVM.ExpenseStatusId != "P") {
+            string tempStatus = ucAdditionalExpensesDtlVM.ExpenseStatusId;
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
+                //确认消费时要check確認戶主/授權人 
+                if (ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails?.wBookingStatus == "C" && ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.AgentData.wType == "AGENT" && string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.cmbOwnerText)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wAccOwnerAuthorizer)));
+                    return false;
+                }
                 if (string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepartmentRequested) || ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wDepReqForBooking)));
-                    return false;
-                } else if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtExpenseDateTime)));
-                    return false;
-                } else if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtDebitDate)));
                     return false;
                 } else if ((!((!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) : 0) > 0) && ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.wTravelPackage)));
@@ -981,6 +975,15 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
+            if (tempStatus != "P") {
+                if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime == null) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtExpenseDateTime)));
+                    return false;
+                } else if (ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate == null) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.txtDebitDate)));
+                    return false;
+                }
+            }
             return true;
         }
         private bool ValiAutoCompleteData() {
@@ -1189,6 +1192,8 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pBookingResult.wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText;
             ActionAdditionalExpensesResultData.pBookingResult.wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn;
             ActionAdditionalExpensesResultData.pBookingResult.wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt;
+            ActionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionAdditionalExpensesResultData.pBookingResult.wBookingStatus = ucAdditionalExpensesDtlVM.ExpenseStatusId;
 
             ActionAdditionalExpensesResultData.pBookingResult.wCrtDt = DateTime.Now;
             ActionAdditionalExpensesResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
@@ -1234,17 +1239,13 @@ namespace CRM.Booking.ViewModel {
                     //    return false;
                 }
 
-                string strStatus = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus;
+                string strStatus = ucAdditionalExpensesDtlVM?.AdditionalExpensesModel?.pAdditionalExpensesDetails?.wBookingStatus ?? "P";
 
-                if (strStatus != "" && strStatus != "P" && strStatus != "CL" && strStatus != "UQ") {
-                    if (ucAdditionalExpensesDtlVM.ExpenseTypeId <= 0) {
-                        ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAddExp, " " + Lang.msgExpenseTypeError)));
-                        return false;
-                    } else if (string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.PaymentMethod) || ucAdditionalExpensesDtlVM.PaymentMethod.Trim() == "") {
+                if (strStatus != "P" && strStatus != "CL" && strStatus != "UQ" && strStatus != "RF") {
+                    if (string.IsNullOrEmpty(ucAdditionalExpensesDtlVM.PaymentMethod) || ucAdditionalExpensesDtlVM.PaymentMethod.Trim() == "") {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                         return false;
                     }
-
                     //現在成本可以為負數
                     // else if (ucAdditionalExpensesDtlVM.Cost < 0) {
                     // ShowMessage(DialogType.Caution, Lang.msgCostMustBeGreaterThanZero);
@@ -1256,7 +1257,10 @@ namespace CRM.Booking.ViewModel {
                         ucAdditionalExpensesDtlVM.ReceiptNo = string.Empty;
                     }
                 }
-                if (!ucAdditionalExpensesDtlVM.UcDebitDateVM.ValidateCancelStatus(strStatus, Lang.wAddExp)) {
+                if (ucAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "UQ") {
+                    ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAddExp, " " + Lang.msgExpenseTypeError)));
+                    return false;
+                } else if (!ucAdditionalExpensesDtlVM.UcDebitDateVM.ValidateCancelStatus(strStatus, Lang.wAddExp)) {
                     return false;
                 }
             }
@@ -1423,7 +1427,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone,
-                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -2449,8 +2453,9 @@ namespace CRM.Booking.ViewModel {
 
         #region Set Default Value
         public void SetDefualtValue(ActionBookingAdditionalExpensesRt rt) {
-            if ((ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus ?? "p") == "P") {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+            string pStatus = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus ?? "P";
+            if (pStatus == "P" || pStatus == "CL" || pStatus == "RF" || pStatus == "UQ") {
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pAdditionalExpenses.wPaymentMethod = rt.pAdditionalExpenses.wPaymentMethod ?? "DA";
             }
         }
@@ -2495,6 +2500,7 @@ namespace CRM.Booking.ViewModel {
                 wAsstBooker = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText,
                 wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn,
                 wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt,
+                wDepositDebitDt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
                 wUseTravelPkg = ((ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) || !ucAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(ucAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid),
                 wEventCodeRid = ucAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid,
@@ -2621,6 +2627,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffTelephone = tempBookingResultData.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempBookingResultData.wOwnerAuthTelephone;
                 BookingResultData.wDepositAmt = tempBookingResultData.wDepositAmt;
+                BookingResultData.wDepositDebitDt = tempBookingResultData.wDepositDebitDt;
                 BookingResultData.wGiftReasonCd = tempBookingResultData.wGiftReasonCd;
             }
         }

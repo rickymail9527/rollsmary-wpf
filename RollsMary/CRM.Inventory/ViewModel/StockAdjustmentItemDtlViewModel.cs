@@ -502,7 +502,7 @@ namespace CRM.Inventory.ViewModel {
             } else {
                 StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>();
             }
-
+            /*
             GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
                 pWarehouseRid = ActionInventoryStockAdjustmentDtlData.pLst.Select(s => s.wWarehouseRid).FirstOrDefault(),
                 pPurchaseRid = Func.ConvertStringToInt64(SelectedLotNo),
@@ -510,13 +510,21 @@ namespace CRM.Inventory.ViewModel {
                 pLang = "zh-TW",
                 pPageNum = 1,
                 pPageSize = int.MaxValue
+            });*/
+
+            GetPurchaseDtlLstRp _PurchaseDtlLstRp = _repository.GetPurchaseDtlLst(new GetPurchaseDtlLstRt() {
+                pPurchaseRid = Func.ConvertStringToInt64(SelectedLotNo),
+                pStatus = 'A',
+                pLang = "zh-TW",
+                pPageNum = 1,
+                pPageSize = int.MaxValue
             });
 
-            if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
-                GetPurchaseDtlLstByItemResult _rc = new GetPurchaseDtlLstByItemResult();
-                _rc = _PurchaseDtlLstByItemRp.wLst.FirstOrDefault();
+            if (_PurchaseDtlLstRp != null && _PurchaseDtlLstRp.wLst.Count() > 0) {
+                GetPurchaseDtlLstResult _rc = new GetPurchaseDtlLstResult();
+                _rc = _PurchaseDtlLstRp.wLst.Where(x => x.wItemRid == Func.ConvertStringToInt64(SelectedItem)).FirstOrDefault();
                 _sUnitCost = _rc.wUnitCost * _rc.wCurrRate;
-                _sLotNo = _rc.wLotNo;
+                _sLotNo = _rc.wLotNo.Substring(7);
                 _sBatchNo = _rc.wBatchNo;
             }
 
@@ -683,7 +691,7 @@ namespace CRM.Inventory.ViewModel {
             if (list?.Any() == true) {
                 list.ToList().ForEach(fe => fe.wIsEnableConfirmQty = (ActionInventoryStockAdjustmentDtlData.pLst.Select(s => s.wAdjustmentStatus).FirstOrDefault() == "OPEN" ? true : false));
                 //StockAdjustmentItemLstData = new ObservableCollection<GetStockAdjustmentItemLstResult>(list);                
-                foreach (GetStockAdjustmentItemLstResult _rc in list) {               
+                foreach (GetStockAdjustmentItemLstResult _rc in list) {
                     _isUpdateGrid = true;
                     _rc.wOrgQty = StockInventoryLstResultData.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Select(s => s.wQty - s.wOnHoldQty).FirstOrDefault();
                     // _rc.wConfirmQty = _rc.wQty;                   

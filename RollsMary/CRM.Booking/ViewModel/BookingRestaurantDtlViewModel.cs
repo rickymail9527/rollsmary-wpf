@@ -2072,8 +2072,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-
-            if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus != null && (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus ?? "P") != "P") {
+            string tempStatus = ActionBookingRestaurantResultData?.pSetBookingRestaurantResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -2245,7 +2245,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public void SetDefualtValue(ActionBookingRestaurantRt rt) {
-            if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == null || (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus ?? "P") == "P") {
+            string tempStatus = ActionBookingRestaurantResultData?.pSetBookingRestaurantResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pResult.pBookingResult.wReqDepartment = (rt.pResult.pBookingResult.wReqDepartment = rt.pResult.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pResult.pBookingResult.wReqDepartment;
                 rt.pResult.pSetBookingRestaurantResult.wBookingDt = rt.pResult.pSetBookingRestaurantResult.wBookingDt.ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Now : rt.pResult.pSetBookingRestaurantResult.wBookingDt;
             }

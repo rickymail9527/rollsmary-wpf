@@ -4723,6 +4723,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}輸入不正確，請重新填寫.
+        /// </summary>
+        public static string global_msgInfoFieldInputError {
+            get {
+                return ResourceManager.GetString("global_msgInfoFieldInputError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 必需填入{0}.
         /// </summary>
         public static string global_msgInfoFieldInputMissing {
@@ -61392,6 +61401,15 @@ namespace RollsMary.Share.Resources {
         public static string wDepositAmt {
             get {
                 return ResourceManager.GetString("wDepositAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 按金日期.
+        /// </summary>
+        public static string wDepositDebitDt {
+            get {
+                return ResourceManager.GetString("wDepositDebitDt", resourceCulture);
             }
         }
         

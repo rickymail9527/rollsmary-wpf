@@ -142,6 +142,30 @@ namespace CRM.Share.ViewModel {
 
         #endregion option list
 
+        #region AutoComplete TextBinding
+        private string __deptCdName;
+        public string DeptCdName {
+            get { return this.__deptCdName; }
+            set {
+                Set(() => DeptCdName, ref __deptCdName, value);
+            }
+        }
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this.__serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+            }
+        }
+        private string __reasonName;
+        public string ReasonName {
+            get { return this.__reasonName; }
+            set {
+                Set(() => ReasonName, ref __reasonName, value);
+            }
+        }
+        #endregion
+
         #region UC
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentVM1;
@@ -250,6 +274,8 @@ namespace CRM.Share.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (string.IsNullOrWhiteSpace(UnqualifiedResultData.wDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgDepartmentError)));
                 return false;
@@ -272,7 +298,58 @@ namespace CRM.Share.ViewModel {
             SetUnqualified();
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //部門
+            if (SelectedDeptCd == null) {
+                if (!string.IsNullOrWhiteSpace(DeptCdName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DeptCdName).ToList().Count == 0) {
+                        DeptCdName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDeptCd = DepartmentLst.Where(dl => dl.Title == DeptCdName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DeptCdName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DeptCdName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
+            //服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
+                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                    return false;
+                }
+            }
+            //原因
+            if (SelectedReason == null) {
+                if (!string.IsNullOrWhiteSpace(ReasonName) && UnqualifiedReasonLst != null && UnqualifiedReasonLst.Count > 0) {
+                    if (UnqualifiedReasonLst.Where(obj => obj.Title == ReasonName).ToList().Count == 0) {
+                        ReasonName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReason)));
+                        return false;
+                    } else {
+                        SelectedReason = UnqualifiedReasonLst.Where(dl => dl.Title == ReasonName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ReasonName) && (UnqualifiedReasonLst == null || UnqualifiedReasonLst.Count == 0)) {
+                    ReasonName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReason)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 bool isNoError = SaveResults();

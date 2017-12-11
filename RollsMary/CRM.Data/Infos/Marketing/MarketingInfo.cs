@@ -316,7 +316,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

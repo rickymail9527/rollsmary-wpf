@@ -302,11 +302,13 @@ namespace CRM.Booking.ViewModel {
             TravelAgencyInvoiceResult.wEndDate = EndDate.GetValueOrDefault(DateTime.MinValue);
             TravelAgencyInvoiceResult.wStartDate = StartDate.GetValueOrDefault(DateTime.MinValue);
             TravelAgencyInvoiceResult.wNumberOfRoom = string.IsNullOrWhiteSpace(NumberOfRoom) ? -1 : Convert.ToInt32(NumberOfRoom);
-            if (!string.IsNullOrEmpty(HotelText)) {
+            if (SelectedHotel == null && !string.IsNullOrEmpty(HotelText)) {
                 if (HotelLst?.Count > 0) {
                     if (HotelLst.FirstOrDefault(obj => obj.Title == HotelText) == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgHotelNameError));
                         return false;
+                    } else {
+                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelText).FirstOrDefault();
                     }
                 }
             }

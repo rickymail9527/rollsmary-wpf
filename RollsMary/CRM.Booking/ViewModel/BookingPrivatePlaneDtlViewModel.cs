@@ -3319,7 +3319,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                     BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -4053,6 +4053,9 @@ namespace CRM.Booking.ViewModel {
             ActionBookingPrivatePlaneResultData.pBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             ActionBookingPrivatePlaneResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             ActionBookingPrivatePlaneResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            ActionBookingPrivatePlaneResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionBookingPrivatePlaneResultData.pBookingResult.wBookingStatus = ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus;
+
             return ActionBookingPrivatePlaneResultData.pBookingResult;
         }
 
@@ -4672,7 +4675,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (!string.IsNullOrEmpty(ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus) && !ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus.Equals("P")) {
+            string tempStatus = ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -4899,7 +4903,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wExpAmt)));
                 return false;
             }
-            if (!string.IsNullOrEmpty(ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus) && !ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus.Equals("P")) {
+            string tempStatus = ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
                 if (string.IsNullOrEmpty(ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod) || ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -4934,8 +4939,8 @@ namespace CRM.Booking.ViewModel {
                 }
                 if (item.City != null && !string.IsNullOrWhiteSpace(item.City.Key))
                     item.PrivatePlaneRoute.wCityCd = item.City.Key;
-                if (!string.IsNullOrEmpty(ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus) && !ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus.Equals("P")
-                    && !ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus.Equals("CL") && !ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus.Equals("UQ")) {
+                string tempStatus = ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wBookingStatus ?? "P";
+                if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "RF" && tempStatus != "UQ") {
                     //if (string.IsNullOrWhiteSpace(item.PrivatePlaneRoute.wCityCd)) {
                     //    ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wBookingPrivatePlane, " " + Lang.msgDepartureCityError)));
                     //    _return = false;
@@ -4993,24 +4998,16 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingPrivatePlaneRt rt) {
-            if (rt.pBookingPrivatePlaneResult.wBookingStatus == null || rt.pBookingPrivatePlaneResult.wBookingStatus == "P") {
+            string tempStatus = rt.pBookingPrivatePlaneResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "CL" && tempStatus == "RF" && tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingPrivatePlaneResult.wPaymentMethod = (rt.pBookingPrivatePlaneResult.wPaymentMethod = rt.pBookingPrivatePlaneResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingPrivatePlaneResult.wPaymentMethod;
                 rt.pBookingPrivatePlaneResult.wBookingType = (rt.pBookingPrivatePlaneResult.wBookingType = rt.pBookingPrivatePlaneResult.wBookingType ?? "ONEWAY") == "" ? "ONEWAY" : rt.pBookingPrivatePlaneResult.wBookingType;
-                //rt.pSetPrivatePlaneRouteDtlResult.wArrivalAirportCityCd ="0";
-                //rt.pBookingPrivatePlaneResult=1
-                //rt.pBookingPrivatePlaneResult.wDepartureAirportRid
                 if (rt.pSetPrivatePlaneRouteDtlResult != null) {
                     for (int i = 0; i < rt.pSetPrivatePlaneRouteDtlResult.Length; i++) {
                         if (string.IsNullOrEmpty(rt.pSetPrivatePlaneRouteDtlResult[i].wCityCd)) {
                             rt.pSetPrivatePlaneRouteDtlResult[i].wCityCd = string.Empty;
                         }
-                        //if (rt.pSetPrivatePlaneRouteDtlResult[i].wArrivalAirportRid == 0) {
-                        //    rt.pSetPrivatePlaneRouteDtlResult[i].wArrivalAirportRid = -1;
-                        //}
-                        //if (rt.pSetPrivatePlaneRouteDtlResult[i].wDepartureAirportRid == 0) {
-                        //    rt.pSetPrivatePlaneRouteDtlResult[i].wDepartureAirportRid = 1;
-                        //}
                     }
                 }
             }

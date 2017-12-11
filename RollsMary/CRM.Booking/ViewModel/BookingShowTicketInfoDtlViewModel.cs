@@ -2529,7 +2529,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -3370,6 +3370,8 @@ namespace CRM.Booking.ViewModel {
             ActionBookingShowTicketResultData.pBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             ActionBookingShowTicketResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             ActionBookingShowTicketResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            ActionBookingShowTicketResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionBookingShowTicketResultData.pBookingResult.wBookingStatus = Status;
 
             return ActionBookingShowTicketResultData.pBookingResult;
         }
@@ -3552,7 +3554,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (Status != "P" && Status != "CL" && Status != "UQ") {
+            if (Status != "P" && Status != "CL" && Status != "UQ" && Status != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -3765,7 +3767,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ValidateShowBookingObject() {
-            if (Status != "P" && Status != "CL" && Status != "UQ") {
+            if (Status != "P" && Status != "CL" && Status != "UQ" && Status != "RF") {
                 if (string.IsNullOrEmpty(ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo) || ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.wOrderNo)));
                     return false;
@@ -3833,7 +3835,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         public void SetDefualtValue(ActionBookingShowTicketRt rt) {
-            if (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus == null || (ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus ?? "P") == "P") {
+            string tempStatus = ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" && tempStatus == "UQ" && tempStatus == "RF" && tempStatus == "CL") {
                 rt.pResult.pBookingResult.wReqDepartment = (rt.pResult.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pResult.pBookingResult.wReqDepartment;
                 rt.pResult.pBookingShowTicketResult.wOrderNo = (rt.pResult.pBookingShowTicketResult.wOrderNo = rt.pResult.pBookingShowTicketResult.wOrderNo ?? "0") == "" ? "0" : rt.pResult.pBookingShowTicketResult.wOrderNo;
                 rt.pResult.pBookingShowTicketResult.wCurrCode = (rt.pResult.pBookingShowTicketResult.wCurrCode = rt.pResult.pBookingShowTicketResult.wCurrCode ?? "HKD") == "" ? "HKD" : rt.pResult.pBookingShowTicketResult.wCurrCode;

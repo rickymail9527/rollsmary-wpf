@@ -287,7 +287,7 @@
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{Binding AllotmentRoomProvider}"
-                                                Text=""
+                                                Text="{Binding AllotmentRoomName, Mode=TwoWay}"
                                                 Visibility="{Binding IsDisplayRoomAllotment, Converter={StaticResource VisiblityConverter}}"
                                                 Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
@@ -330,7 +330,7 @@
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{Binding RoomProvider}"
-                                                Text=""
+                                                Text="{Binding RoomName, Mode=TwoWay}"
                                                 Visibility="{Binding IsDisplayRoomAllotment, Converter={StaticResource VisiblityConverter}}"
                                                 Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>

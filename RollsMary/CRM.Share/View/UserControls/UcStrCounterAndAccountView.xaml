@@ -15,6 +15,7 @@
         <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
         <providers:EventCodeSuggestionProvider x:Key="EventCodeSuggestionProvider" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <DataTemplate x:Key="AutoTemplate">
             <Grid>
                 <TextBlock Text="{Binding Path=Title}" />
@@ -75,6 +76,15 @@
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowDepositAmt, Converter={StaticResource VisiblityConverter}}">
+                                    <TextBlock
+                                        Width="160"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wDepositDebitDt}" />
+                                    <TextBox
+                                        Width="220"
+                                        IsEnabled="{Binding IsEnableDepositAmt}"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wDepositDebitDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
                                     <TextBlock
                                         Width="160"
                                         Style="{StaticResource LabelStyle}"

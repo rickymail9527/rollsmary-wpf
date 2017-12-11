@@ -54,21 +54,29 @@
 
         <StackPanel DockPanel.Dock="Top">
             <StackPanel Orientation="Vertical">
-                <StackPanel  Orientation="Vertical">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <StackPanel Orientation="Vertical">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeSTOCKADJUSTMENTDTL_Core}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Vertical">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,0,5,10">
+                    <StackPanel
+                        Margin="5,0,5,10"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
                         <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                        <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding StatusText}" />
-                        <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" 
-                                                    Text="{Binding SelectedAdjustmentStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='INVENTORY_ADJUSTMENT'}" />
+                        <TextBlock
+                            Margin="5,0,0,0"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{Binding StatusText}" />
+                        <TextBlock
+                            Margin="5,0,0,0"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{Binding SelectedAdjustmentStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='INVENTORY_ADJUSTMENT'}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-        </StackPanel>       
+        </StackPanel>
         <AdornerDecorator>
             <DockPanel IsEnabled="{Binding StockAdjustmentResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
                 <DockPanel.Resources>
@@ -98,23 +106,23 @@
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtWarehouse}" />
                                             <!--<ComboBox ItemsSource="{Binding WarehouseLst}" SelectedValue="{Binding SelectedWarehouse, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title"/>-->
                                             <editors:AutoCompleteTextBox
-                                            Width="220"
-                                            Height="26"
-                                            IsEnabled="{Binding IsEnable_Warehouse}"
-                                            HorizontalAlignment="Left"
-                                            CharacterCasing="Upper"
-                                            DisplayMember="Title"
-                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
-                                            MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=OutWarehouseSuggestionProvider}"
-                                            Text=""
-                                            Watermark="">
+                                                Width="220"
+                                                Height="26"
+                                                HorizontalAlignment="Left"
+                                                CharacterCasing="Upper"
+                                                DisplayMember="Title"
+                                                IsEnabled="{Binding IsEnable_Warehouse}"
+                                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                MaxLength="50"
+                                                Provider="{Binding WarehouseProvider}"
+                                                Text="{Binding HouseName, Mode=TwoWay}"
+                                                Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
                                                     <Binding
-                                                    Mode="TwoWay"
-                                                    Path="Selectedhouse"
-                                                    UpdateSourceTrigger="PropertyChanged"
-                                                    ValidatesOnDataErrors="True" />
+                                                        Mode="TwoWay"
+                                                        Path="Selectedhouse"
+                                                        UpdateSourceTrigger="PropertyChanged"
+                                                        ValidatesOnDataErrors="True" />
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
@@ -125,10 +133,10 @@
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAdjustDt}" />
                                             <TextBox
-                                            Width="220"
-                                            Margin="5,0,0,0"
-                                            Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding StockAdjustmentResultData.wAdjustDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                Width="220"
+                                                Margin="5,0,0,0"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding StockAdjustmentResultData.wAdjustDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                 <i:Interaction.Behaviors>
                                                     <basebehav:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
@@ -137,15 +145,18 @@
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                             <TextBox
-                                            HorizontalAlignment="Left"
-                                            AcceptsReturn="True"
-                                            Style="{StaticResource TextBoxMultiple}"
-                                            Text="{Binding StockAdjustmentResultData.wRemarks, Mode=TwoWay}"
-                                            TextWrapping="Wrap"
-                                            VerticalScrollBarVisibility="Visible" />
+                                                HorizontalAlignment="Left"
+                                                AcceptsReturn="True"
+                                                Style="{StaticResource TextBoxMultiple}"
+                                                Text="{Binding StockAdjustmentResultData.wRemarks, Mode=TwoWay}"
+                                                TextWrapping="Wrap"
+                                                VerticalScrollBarVisibility="Visible" />
                                         </StackPanel>
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="Collapsed">
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        Orientation="Horizontal"
+                                        Visibility="Collapsed">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAdjustmentStatus}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
@@ -154,7 +165,10 @@
                                             SelectedValue="{Binding SelectedAdjustmentStatus, Mode=TwoWay}"
                                             SelectedValuePath="Key" />
                                     </StackPanel>
-                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal"  Visibility="Collapsed">
+                                    <StackPanel
+                                        Margin="0,0,0,5"
+                                        Orientation="Horizontal"
+                                        Visibility="Collapsed">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
@@ -197,7 +211,7 @@
                                             MaxHeight="200"
                                             Margin="0,0,0,5"
                                             HorizontalAlignment="Left"
-                                            VerticalAlignment="Top"                                            
+                                            VerticalAlignment="Top"
                                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                             ItemsSource="{Binding StockAdjustmentDtlLstData}"
@@ -219,8 +233,8 @@
                                                                     <Button
                                                                         Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                         CommandParameter="{Binding}"
-                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" 
-                                                                        IsEnabled="{Binding wIsEnableDel}"/>
+                                                                        IsEnabled="{Binding wIsEnableDel}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>

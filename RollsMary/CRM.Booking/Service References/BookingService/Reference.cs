@@ -16246,6 +16246,9 @@ namespace CRM.Booking.BookingService {
         private string wAsstBookerEmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBookingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16280,6 +16283,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDepositAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wDepositDebitDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDeptFollwedCdField;
@@ -16440,6 +16446,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingStatus {
+            get {
+                return this.wBookingStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingStatusField, value) != true)) {
+                    this.wBookingStatusField = value;
+                    this.RaisePropertyChanged("wBookingStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wBookingType {
             get {
                 return this.wBookingTypeField;
@@ -16591,6 +16610,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepositAmtField.Equals(value) != true)) {
                     this.wDepositAmtField = value;
                     this.RaisePropertyChanged("wDepositAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wDepositDebitDt {
+            get {
+                return this.wDepositDebitDtField;
+            }
+            set {
+                if ((this.wDepositDebitDtField.Equals(value) != true)) {
+                    this.wDepositDebitDtField = value;
+                    this.RaisePropertyChanged("wDepositDebitDt");
                 }
             }
         }
@@ -90137,6 +90169,9 @@ namespace CRM.Booking.BookingService {
         private decimal wDepositAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wDepositDebitDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDeptFollwedCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -90420,6 +90455,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepositAmtField.Equals(value) != true)) {
                     this.wDepositAmtField = value;
                     this.RaisePropertyChanged("wDepositAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wDepositDebitDt {
+            get {
+                return this.wDepositDebitDtField;
+            }
+            set {
+                if ((this.wDepositDebitDtField.Equals(value) != true)) {
+                    this.wDepositDebitDtField = value;
+                    this.RaisePropertyChanged("wDepositDebitDt");
                 }
             }
         }

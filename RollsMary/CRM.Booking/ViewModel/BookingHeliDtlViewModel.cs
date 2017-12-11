@@ -2743,7 +2743,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid, BookingResultData.wStaffTelephone,
-                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -3585,6 +3585,8 @@ namespace CRM.Booking.ViewModel {
 
             ActionBookingHelicopterResultData.pBookingResult.wReqUserRid = 0;
             ActionBookingHelicopterResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            ActionBookingHelicopterResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionBookingHelicopterResultData.pBookingResult.wBookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
 
             //if (UcStrCounterAndAccountVM.IsEnable) {
             //    if ((!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wStaffRequested)) && UcStrCounterAndAccountVM.StaffReqLst != null && UcStrCounterAndAccountVM.StaffReqLst.Count > 0) {
@@ -3871,8 +3873,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingHelicopter, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-
-            if ((ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus ?? "P") != "P") {
+            string tempStatus = ActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "UQ" && tempStatus != "CL") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingHelicopter, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -4032,9 +4034,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ValidateHelicopterBookingObject() {
-            if ((ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus ?? "P") != "P"
-                && (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus ?? "P") != "CL"
-                && (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus ?? "P") != "UQ") {
+            string tempStatus = ActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrEmpty(ActionBookingHelicopterResultData.pBookingHeliResult.wOrderNo)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingHelicopter, " " + Lang.wOrderNoOrConfirmationNo)));
                     return false;
@@ -4114,7 +4115,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingHeliRt rt) {
-            if ((ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus ?? "P") == "P") {
+            string tempStatus = ActionBookingHelicopterResultData?.pBookingHeliResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingHeliResult.wPaymentMethod = (rt.pBookingHeliResult.wPaymentMethod = rt.pBookingHeliResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingHeliResult.wPaymentMethod;
                 rt.pBookingHeliResult.wRouteRid = rt.pBookingHeliResult.wRouteRid == 0 ? 1 : rt.pBookingHeliResult.wRouteRid;

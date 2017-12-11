@@ -3,21 +3,20 @@ using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using RollsMary.Share.Helper.Report;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.Collections.Generic;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -45,7 +44,7 @@ namespace CRM.Inventory.ViewModel {
         #region private properties
         private IInventoryRepository _repository;
         private string __orgWarehouse = "";
-
+        private bool isReadOnly = false;
         #endregion private properties
         public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
@@ -86,11 +85,44 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedStatus, ref _SelectedStatus, value);
             }
         }
+
+        private Provider.WarehouseSuggestionProvider __WarehouseProvider;
+        public Provider.WarehouseSuggestionProvider WarehouseProvider {
+            get { return __WarehouseProvider; }
+            set { Set(() => WarehouseProvider, ref __WarehouseProvider, value); }
+        }
+
+        private ObservableCollection<Option> __AdjWarehouseLst;
+        public ObservableCollection<Option> AdjWarehouseLst {
+            get { return this.__AdjWarehouseLst; }
+            set {
+                Set(() => AdjWarehouseLst, ref __AdjWarehouseLst, value);
+                if (value != null) {
+                    this.WarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
+                }
+            }
+        }
+        private List<GetWarehouseLstResult> __WarehouseLstResultData;
+        public List<GetWarehouseLstResult> WarehouseLstResultData {
+            get { return __WarehouseLstResultData; }
+            set {
+                Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value);
+                RaisePropertyChanged("GetWarehouseLstResultData");
+            }
+        }
+
         private string _SelectedWarehouse;
         public string SelectedWarehouse {
             get { return this._SelectedWarehouse; }
             set {
                 Set(() => SelectedWarehouse, ref _SelectedWarehouse, value);
+            }
+        }
+        private string _HouseName;
+        public string HouseName {
+            get { return this._HouseName; }
+            set {
+                Set(() => HouseName, ref _HouseName, value);
             }
         }
 
@@ -397,12 +429,12 @@ namespace CRM.Inventory.ViewModel {
             IsEnable_Warehouse = true;
             IsVisEditMode = Visibility.Visible;
             StockAdjustmentResultData = new GetStockAdjustmentResult();
-            
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadStockAdjustment(ParamIn.bRowID);
                     LoadDtlLstData(ParamIn.bRowID);
-                    StockAdjustmentRid = ParamIn.bRowID;                    
+                    StockAdjustmentRid = ParamIn.bRowID;
                 } else {
                     StockAdjustmentResultData.wStatus = 'A';
                 }
@@ -424,6 +456,18 @@ namespace CRM.Inventory.ViewModel {
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(StockAdjustmentResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+
+            // If Not Current Department Login (Read Only)
+            if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+                Set_CommandEnable(CommandLst.AddCommand, false);
+                Set_CommandEnable(CommandLst.DelCommand, false);
+                Set_CommandEnable(CommandLst.Ext1Command, false);
+                Set_CommandEnable(CommandLst.Ext2Command, false);
+
+                IsEnable_Details = false;
+                isReadOnly = true;
+            }
 
             IsInitState = false;
             base.Preload();
@@ -570,6 +614,22 @@ namespace CRM.Inventory.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //倉庫
+            if (Selectedhouse == null) {
+                if (!string.IsNullOrWhiteSpace(HouseName) && WarehouseLst != null && WarehouseLst.Count > 0) {
+                    if (WarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
+                        HouseName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtWarehouse)));
+                        return false;
+                    } else {
+                        Selectedhouse = WarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HouseName) && (WarehouseLst == null || WarehouseLst.Count == 0)) {
+                    HouseName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtWarehouse)));
+                    return false;
+                }
+            }
             if (string.IsNullOrWhiteSpace(SelectedWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
                 return false;
@@ -756,6 +816,7 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = string.Empty,
                     pCounterRid = 0,
                     pIsDefault = ' ',
+                    pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,
@@ -764,13 +825,19 @@ namespace CRM.Inventory.ViewModel {
                 GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
                 if (_u.msg == "OK") {
                     ObservableCollection<Option> warehouseList = new ObservableCollection<Option>();
+
+                    WarehouseLstResultData = new List<GetWarehouseLstResult>();
+
                     //warehouseList.Add(new Option { Title = "", Key = "" });
                     if (_u.wRecordCount > 0) {
                         GetWarehouseLstResult[] _lst = _u.wLst;
-                        foreach (GetWarehouseLstResult result in _lst) {
+                        //foreach (GetWarehouseLstResult result in _lst) {
+                        foreach (GetWarehouseLstResult result in _u.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || q.wDepartmentCode == LoginInfo.wDept)).ToList()) {
+                            WarehouseLstResultData.Add(result);
                             warehouseList.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? result.wEName : result.wCName, Key = result.RowID.ToString() });
                         }
                     }
+                    AdjWarehouseLst = warehouseList;
                     WarehouseLst = warehouseList;
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);

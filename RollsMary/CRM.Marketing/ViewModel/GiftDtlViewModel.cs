@@ -377,7 +377,20 @@ namespace CRM.Marketing.ViewModel {
                 }
             }
         }
-
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this.__serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+            }
+        }
+        private string __departmentName;
+        public string DepartmentName {
+            get { return this.__departmentName; }
+            set {
+                Set(() => DepartmentName, ref __departmentName, value);
+            }
+        }
         private ObservableCollection<Option> __departmentLst;
 
         public ObservableCollection<Option> DepartmentLst {
@@ -821,6 +834,39 @@ namespace CRM.Marketing.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
+                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                    return false;
+                }
+            }
+            //部門
+            if (SelectedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(DepartmentName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartmentName).ToList().Count == 0) {
+                        DepartmentName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDepartment = DepartmentLst.Where(dl => dl.Title == DepartmentName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartmentName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartmentName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(selectedServiceCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
                 return false;
@@ -857,7 +903,7 @@ namespace CRM.Marketing.ViewModel {
 
                 SetGiftRt pRt = new SetGiftRt();
                 GetGiftResult _data = Utils.CloneObject(GiftResultData) as GetGiftResult;
-                _data.wReqCounterRid = LoginInfo.wServiceCounterRid;
+                _data.wDebitCounterRid = LoginInfo.wServiceCounterRid;
                 pRt.pLst = new GetGiftResult[] { _data };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
@@ -889,8 +935,8 @@ namespace CRM.Marketing.ViewModel {
                 GiftResultData.wDate = UcDateVM.wDate.Value;
                 GiftResultData.wReqAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
 
-                GiftResultData.wReqCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
-                GiftResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == GiftResultData.wReqCounterRid).FirstOrDefault().wRollexCompNo;
+                GiftResultData.wDebitCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
+                GiftResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == GiftResultData.wDebitCounterRid).FirstOrDefault().wRollexCompNo;
 
                 // It would be pass to SP to handle
                 GiftResultData.wCageCodeIn = "";
@@ -961,8 +1007,8 @@ namespace CRM.Marketing.ViewModel {
 
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                     ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                    if (SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).Any() && GiftResultData.wReqCounterRid > 0) {
-                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).FirstOrDefault();
+                    if (SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wDebitCounterRid).Any() && GiftResultData.wDebitCounterRid > 0) {
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wDebitCounterRid).FirstOrDefault();
                         _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
                         SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
                     }

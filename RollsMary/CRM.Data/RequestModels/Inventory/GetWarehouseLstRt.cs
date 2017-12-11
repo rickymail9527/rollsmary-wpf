@@ -1,4 +1,6 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
     public class GetWarehouseLstRt : BaseListRt {
@@ -12,6 +14,8 @@ namespace CRM.Data.RequestModels.Inventory {
         public long pCounterRid { get; set; }
         [DataMember]
         public char? pIsDefault { get; set; }
+        [DataMember]
+        public List<MultipleSelection<long>> pWarehouseRidXML { get; set; }
         [DataMember]
         public char? pStatus { get; set; }
         [DataMember]

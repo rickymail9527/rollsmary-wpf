@@ -827,6 +827,24 @@ namespace CRM.Booking.ViewModel {
                 Set(() => HotelName, ref __hotelName, value);
             }
         }
+        private string __allotmentRoomName;
+        public string AllotmentRoomName {
+            get {
+                return __allotmentRoomName;
+            }
+            set {
+                Set(() => AllotmentRoomName, ref __allotmentRoomName, value);
+            }
+        }
+        private string __roomName;
+        public string RoomName {
+            get {
+                return __roomName;
+            }
+            set {
+                Set(() => RoomName, ref __roomName, value);
+            }
+        }
 
         private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
         public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
@@ -2604,7 +2622,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (Status != "P") {
+            if (Status != "P" && Status != "UQ" && Status != "CL" && Status != "RF") {
                 if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wTravelPackage)));
                     return false;
@@ -2739,6 +2757,38 @@ namespace CRM.Booking.ViewModel {
                 } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
                     HotelName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgHotelNameError);
+                    return false;
+                }
+            }
+            //配額名稱 
+            if (SelectedAllotmentRoom == null) {
+                if (!string.IsNullOrWhiteSpace(AllotmentRoomName) && AllotmentRoomNameLst != null && AllotmentRoomNameLst.Count > 0) {
+                    if (AllotmentRoomNameLst.Where(obj => obj.Title == AllotmentRoomName).ToList().Count == 0) {
+                        AllotmentRoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgAllotmentNameError);
+                        return false;
+                    } else {
+                        SelectedAllotmentRoom = AllotmentRoomNameLst.Where(dl => dl.Title == AllotmentRoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(AllotmentRoomName) && (AllotmentRoomNameLst == null || AllotmentRoomNameLst.Count == 0)) {
+                    AllotmentRoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgAllotmentNameError);
+                    return false;
+                }
+            }
+            //房間類型
+            if (SelectedRoom == null) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
+                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                        RoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRoomNameError);
+                        return false;
+                    } else {
+                        SelectedRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
+                    RoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRoomNameError);
                     return false;
                 }
             }
@@ -3472,6 +3522,8 @@ namespace CRM.Booking.ViewModel {
             //_setBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             _setBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
             _setBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            _setBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            _setBookingResult.wBookingStatus = Status;
             _setBookingResult.wBookingType = "ROOM";
             if (BookingResultData != null) {
                 _setBookingResult.wUpdDt = BookingResultData.wUpdDt;
@@ -3576,7 +3628,7 @@ namespace CRM.Booking.ViewModel {
                             BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                             BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                             BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.SetOldObject();
@@ -4362,7 +4414,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionRoomBookingDetailsRt rt) {
-            if ((rt.pSetRoomBookingDetailsResult.wBookingStatus == "" || rt.pSetRoomBookingDetailsResult.wBookingStatus == "P")) {
+            string tempStatus = rt.pSetRoomBookingDetailsResult?.wBookingStatus ?? "P";
+            if ((tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" && tempStatus == "UQ")) {
                 rt.pSetRoomBookingDetailsResult.wPaymentMethod = rt.pSetRoomBookingDetailsResult.wPaymentMethod == null || rt.pSetRoomBookingDetailsResult.wPaymentMethod == "" ? tempPaymentMethod : SelectedPaymentMethod;
             }
         }

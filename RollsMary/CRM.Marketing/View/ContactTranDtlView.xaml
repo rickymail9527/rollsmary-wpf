@@ -105,7 +105,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=GiftDepartureSuggestionProvider}"
-                        Text=""
+                        Text="{Binding DepartureName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -215,6 +215,16 @@
                         Text="{Binding ContactTranResultData.wCancelRemark, Mode=TwoWay}"
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wContactTranStatus}" />
+                    </TextBlock>
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding ContactTranStatusLst}"
+                        SelectedValue="{Binding ContactTranResultData.wContactStatus}"
+                        SelectedValuePath="Key" />
                 </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"

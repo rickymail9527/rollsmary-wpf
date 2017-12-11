@@ -1718,7 +1718,9 @@ namespace CRM.Booking.ViewModel {
                     wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt,
-                    wGiftReasonCd = SelectedGiftReasonCd
+                    wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
+                    wGiftReasonCd = SelectedGiftReasonCd,
+                    wBookingStatus = BookingPickUpResultData.wBookingStatus
                 };
 
                 actionBooking.pBookingPickUpResult = LoadBookingPickUpResult();
@@ -1994,7 +1996,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeSaveBookingPickUpResult() {
-            if (!string.IsNullOrEmpty(BookingPickUpResultData.wBookingStatus) && BookingPickUpResultData.wBookingStatus != null && BookingPickUpResultData.wBookingStatus != "P" && BookingPickUpResultData.wBookingStatus != "CL" && BookingPickUpResultData.wBookingStatus != "UQ") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrWhiteSpace(PaymentMethod)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -2054,7 +2057,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingPickUpResultData.wBookingStatus != null && BookingPickUpResultData.wBookingStatus != "P") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -2581,7 +2585,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
+                    BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -3246,6 +3250,7 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             BookingResultData.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             BookingResultData.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
+            BookingResultData.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate;
         }
 
         private SetBookingResult SetBookingDetailsFromAdditionalExpensesServiceCounter(AdditionalExpenseServiceCounter pAdditionalExpensesServiceCounter) {
@@ -3373,7 +3378,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingPickUpRt rt) {
-            if (BookingPickUpResultData.wBookingStatus == null || BookingPickUpResultData.wBookingStatus == "P") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "CL" || tempStatus == "RF") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingPickUpResult.wPaymentMethod = (rt.pBookingPickUpResult.wPaymentMethod = rt.pBookingPickUpResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingPickUpResult.wPaymentMethod;
                 rt.pBookingPickUpResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingPickUpResult.wOrderNo.Trim()) ? "0" : rt.pBookingPickUpResult.wOrderNo;

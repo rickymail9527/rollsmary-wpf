@@ -372,6 +372,12 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
+        private DateTime? __wDepositDebitDate = DateTime.Now;
+        public DateTime? wDepositDebitDate {
+            get { return __wDepositDebitDate; }
+            set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
+        }
+
         private string __staffFollwedText;
 
         public string StaffFollwedText {
@@ -1641,7 +1647,7 @@ namespace CRM.Share.ViewModel.UserControls {
         public void SetServiceCounterAndAccount(long pDebitCounterRid, long pReqCounterRid, string pReqAgentCodeIn, string pDebitAgentCodeIn, string pAsstBooker,
                     string pAssBookerTel, long pReqCustomerRid, string pReqDepartment, long pReqUserRid, long pDebitCustomerRid, string pApprovalAgentCodeIn,
                     //long pEventCodeRid,
-                    string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0) {
+                    string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0, DateTime? pDepositDebitDt = null) {
             wDebitStrCounter = pDebitCounterRid.ToString();
             if (!string.IsNullOrEmpty(wDebitStrCounter) && DepartmentLst != null && DepartmentLst.Count > 0) {
                 SelectedDebitStrCounter = ServiceCountLst.Where(dl => dl.Key == wDebitStrCounter).FirstOrDefault();
@@ -1775,6 +1781,7 @@ namespace CRM.Share.ViewModel.UserControls {
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
             wDepositAmt = pDepositAmt;
+            wDepositDebitDate = pDepositDebitDt;
 
             _oldStrValues.pDebitCounterRid = pDebitCounterRid;
             _oldStrValues.pReqCounterRid = pReqCounterRid;
@@ -1797,6 +1804,7 @@ namespace CRM.Share.ViewModel.UserControls {
             _oldStrValues.pAsstBookerEmail = pAsstBookerEmail;
 
             _oldStrValues.pDepositAmt = pDepositAmt;
+            _oldStrValues.pDepositDebitDate = pDepositDebitDt;
             if (!string.IsNullOrEmpty(wDebitStrCounter))
                 _oldStrValues.pDebitCounterRid = Convert.ToInt64(wDebitStrCounter);
             if (!string.IsNullOrEmpty(wReqStrCounter))
@@ -1833,7 +1841,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareLongAndString(_oldStrValues.pDebitCustomerRid, wDebitClientAccount) ||
                 CompareLongAndString(_oldStrValues.pReqCounterRid, wReqStrCounter) ||
                 CompareLongAndString(_oldStrValues.pReqCustomerRid, wClientRequested) ||
-                CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested)) {
+                CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested) ||
+                _oldStrValues.pDepositDebitDate != wDepositDebitDate) {
                 return true;
             } else {
                 return false;
