@@ -736,16 +736,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             string _rtn = "";
 
             switch (pStatus) {
-                case "在場":
-                case "未領取":
+                case "離場":
+                case "已領取":
                 case "已處理":
-                case "未確認":
+                case "已確認":
                     _rtn = "#89bf75";
                     break;
-                case "進場":
-                case "已領取":
+                case "在場":
+                case "未領取":
                 case "未完成":
-                case "已確認":
+                case "未確認":
                     _rtn = "#e59393";
                     break;
 
