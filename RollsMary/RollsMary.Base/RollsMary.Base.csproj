@@ -393,6 +393,7 @@
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYRankBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcTeamLocationAnalysisViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCommentViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesRecordViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelViewModel.cs" />
@@ -593,6 +594,9 @@
     <Compile Include="View\SearchPanelView.xaml.cs">
       <DependentUpon>SearchPanelView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartSidebySideStackedBarView.xaml.cs">
+      <DependentUpon>UcChartSidebySideStackedBarView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\Chart\UcMDChartTopInfoView.xaml.cs">
       <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
     </Compile>
@@ -609,6 +613,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupTeamMemberListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartSidebySideStackedBarView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -484,6 +484,37 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
-    }
 
+        public List<GetMD_AgentLocationDataAnalysisResult> GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt, ref string pMsg) {
+            List<GetMD_AgentLocationDataAnalysisResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetMD_AgentLocationDataAnalysis(pRt.pGroupType, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentLocationDataAnalysis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentLocationDataAnalysisDtlResult> GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt, ref string pMsg) {
+            List<GetMD_AgentLocationDataAnalysisDtlResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetMD_AgentLocationDataAnalysisDtl(pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentLocationDataAnalysisDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+    }
 }

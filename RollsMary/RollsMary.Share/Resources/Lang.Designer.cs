@@ -56411,6 +56411,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶組別分析.
+        /// </summary>
+        public static string typeTeamAnalysis_Core {
+            get {
+                return ResourceManager.GetString("typeTeamAnalysis_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 部門組別管理.
         /// </summary>
         public static string typeTEAMMEMBERDTL_Core {

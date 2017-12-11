@@ -828,6 +828,8 @@
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />

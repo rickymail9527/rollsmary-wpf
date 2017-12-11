@@ -24451,4 +24451,7 @@
   <data name="txtMDFilter_Gamblers_Credit_NotCount_Rolltran" xml:space="preserve">
     <value>玩家有批額戶 - 有批額不計流量(計流量-業績)</value>
   </data>
+  <data name="typeTeamAnalysis_Core" xml:space="preserve">
+    <value>客戶組別分析</value>
+  </data>
 </root>
