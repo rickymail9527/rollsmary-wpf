@@ -28,7 +28,8 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                </ResourceDictionary.MergedDictionaries>             
+                </ResourceDictionary.MergedDictionaries>
+                <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -115,6 +116,7 @@
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
                                         </StackPanel>
+                                        
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutStockDt}" />
                                             <TextBox
@@ -126,6 +128,29 @@
                                                     <basebehav:ClickSelectAllBehavior />
                                                 </i:Interaction.Behaviors>
                                             </TextBox>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepartment}" />
+                                           <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                                            Text=""
+                                            Watermark="">
+                                                <editors:AutoCompleteTextBox.SelectedItem>
+                                                    <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedDepart"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                                </editors:AutoCompleteTextBox.SelectedItem>
+                                            </editors:AutoCompleteTextBox>
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInWarehouse}" />

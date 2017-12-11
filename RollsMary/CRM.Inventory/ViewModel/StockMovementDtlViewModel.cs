@@ -231,6 +231,24 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private List<GetWarehouseLstResult> __AllWarehouseLstResultData;
+        public List<GetWarehouseLstResult> AllWarehouseLstResultData {
+            get { return __AllWarehouseLstResultData; }
+            set {
+                Set(() => AllWarehouseLstResultData, ref __AllWarehouseLstResultData, value);
+                RaisePropertyChanged("GetWarehouseLstResultDataAll");
+            }
+        }
+
+        private ObservableCollection<Option> __DepartmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return this.__DepartmentLst; }
+            set {
+                Set(() => DepartmentLst, ref __DepartmentLst, value);
+                RaisePropertyChanged("DepartmentLst");
+            }
+        }
+
 
         private ObservableCollection<Option> __InWarehouseLst;
         public ObservableCollection<Option> InWarehouseLst {
@@ -356,6 +374,24 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Option __selectedDepart;
+        public Option SelectedDepart {
+            get { return this.__selectedDepart; }
+            set {
+                Set(() => SelectedDepart, ref __selectedDepart, value);
+                SelectedDepartment = value != null ? value.Key : string.Empty;
+            }
+        }
+
+        private string _SelectedDepartment;
+        public string SelectedDepartment {
+            get { return this._SelectedDepartment; }
+            set {
+                Set(() => SelectedDepartment, ref _SelectedDepartment, value);
+                LoadInWarehouse();
+                SelectedInhouse = new Option { Key = string.Empty, Title = "" };
+            }
+        }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
@@ -393,11 +429,35 @@ namespace CRM.Inventory.ViewModel {
                 SelectedStatus = "A";
                 IsEnableCtrl = true;
             }
-            LoadInWarehouse();
+
             LoadOutWarehouse();
             LoadMovementStatus();
             LoadStatus();
-            if (InWarehouseLst != null && InWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedInWarehouse)) {
+            LoadDepartment();
+
+          
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                SelectedDepartment = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wInWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
+                if (DepartmentLst != null && DepartmentLst.Count > 0 && SelectedDepartment != null) {
+                    SelectedDepart = DepartmentLst.Where(obj => obj.Key == SelectedDepartment).FirstOrDefault();
+                }
+            
+            }
+
+            if (DepartmentLst != null && DepartmentLst.Count > 0 && SelectedDepartment != null) {
+                SelectedDepart = DepartmentLst.Where(obj => obj.Key == SelectedDepartment).FirstOrDefault();
+            }
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
+                if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
+                    SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
+                }
+            }
+
+
+                if (InWarehouseLst != null && InWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedInWarehouse)) {
                 SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
             }
             if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
@@ -548,6 +608,7 @@ namespace CRM.Inventory.ViewModel {
                         UcUserVM_In.SetUsrData(StockMovementResultData.wInUsrRid);
                         SelectedMovementStatus = StockMovementResultData.wMovementStatus;
                         SelectedStatus = StockMovementResultData.wStatus.ToString();
+
                         if (SelectedMovementStatus != "OPEN") {
                             IsVisCtrl = Visibility.Collapsed;
                             IsEnableCtrl = false;
@@ -884,16 +945,17 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 ObservableCollection<Option> _list = new ObservableCollection<Option>();
 
-
                 GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
 
                     // Need to add filter by wDept
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
+                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || q.wDepartmentCode == SelectedDepartment)).ToList()) {
                         _list.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                     }
 
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
+                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || q.wDepartmentCode == SelectedDepartment)).ToList()) {
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                     }
                 }
@@ -910,6 +972,9 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 WarehouseLstResultData = new List<GetWarehouseLstResult>();
+
+                AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
+               
                 GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedOutWarehouse) ? "0" : SelectedOutWarehouse)).ToList())
@@ -917,6 +982,9 @@ namespace CRM.Inventory.ViewModel {
                         WarehouseLstResultData.Add(result);
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                     }
+                    
+                    // All Warehouse
+                    AllWarehouseLstResultData = _rp.wLst.ToList();
                 }
                 OutWarehouseList = _lst;
                 OutWarehouseLst = _lst;
@@ -931,6 +999,14 @@ namespace CRM.Inventory.ViewModel {
             if (!IsInitState) {
                 DelAllDtl();
                 LoadDtlLstData(CurrentRid);
+            }
+        }
+
+        private void LoadDepartment() {
+            try {
+                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
     }
