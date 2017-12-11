@@ -159,6 +159,7 @@ namespace RollsMary.Place.ViewModel {
             get { return _GetCustWinLossTranByCompV2Lst; }
             set {
                 Set(() => GetCustWinLossTranByCompV2Lst, ref _GetCustWinLossTranByCompV2Lst, value);
+                LoadWinLossTopBar();
             }
         }
 
@@ -168,6 +169,7 @@ namespace RollsMary.Place.ViewModel {
             get { return _GetRollTranInForPlaceByCageV2List; }
             set {
                 Set(() => GetRollTranInForPlaceByCageV2List, ref _GetRollTranInForPlaceByCageV2List, value);
+
             }
         }
 
@@ -186,17 +188,17 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private ObservableCollection<GetCustWinLossTranByCompResult> __custWinLossTranByCompDataList;
+        //private ObservableCollection<GetCustWinLossTranByCompResult> __custWinLossTranByCompDataList;
 
-        public ObservableCollection<GetCustWinLossTranByCompResult> CustWinLossTranByCompDataList {
-            get {
-                return __custWinLossTranByCompDataList;
-            }
-            set {
-                Set(() => CustWinLossTranByCompDataList, ref __custWinLossTranByCompDataList, value);
-                LoadWinLossTopBar();
-            }
-        }
+        //public ObservableCollection<GetCustWinLossTranByCompResult> CustWinLossTranByCompDataList {
+        //    get {
+        //        return __custWinLossTranByCompDataList;
+        //    }
+        //    set {
+        //        Set(() => CustWinLossTranByCompDataList, ref __custWinLossTranByCompDataList, value);
+        //        LoadWinLossTopBar();
+        //    }
+        //}
 
         private string _SelectedPlayType = "";
 
@@ -672,7 +674,7 @@ namespace RollsMary.Place.ViewModel {
 
 
             FilterDateTime = UcDateVM.wDate;
-            LoadCustWinLoss();
+            //LoadCustWinLoss();
             LoadCustomer();
             GetCustomerCountTelebetTran();
             LoadOperateNotifyCount();
@@ -747,37 +749,35 @@ namespace RollsMary.Place.ViewModel {
 
         //}
 
-        private async void LoadCustWinLoss() {
+        //private async void LoadCustWinLoss() {
 
-            try {
+        //    try {
 
-                GetCustWinLossTranByCompRp _wlRp = await __repository.GetCustWinLossTranByComp(
-                           "",
-                           "",
-                           UcCompanyVM.wCompNo,
-                           UcCompanyVM.wCageCodeIn,
-                           LoginInfo.wLineGrp,
-                           UcDateVM.wDate ?? System.DateTime.Now,
-                           UcCurrCodeVM.wCurrCode ?? "",
-                           99999,
-                           1);
+        //        GetCustWinLossTranByCompRp _wlRp = await __repository.GetCustWinLossTranByComp(
+        //                   "",
+        //                   "",
+        //                   UcCompanyVM.wCompNo,
+        //                   UcCompanyVM.wCageCodeIn,
+        //                   LoginInfo.wLineGrp,
+        //                   UcDateVM.wDate ?? System.DateTime.Now,
+        //                   UcCurrCodeVM.wCurrCode ?? "",
+        //                   99999,
+        //                   1);
 
-                if (_wlRp.wRecordCount > 0) {
-                    CustWinLossTranByCompDataList = new ObservableCollection<GetCustWinLossTranByCompResult>(_wlRp.wLst);
-
-
-                } else {
-                    CustWinLossTranByCompDataList = new ObservableCollection<GetCustWinLossTranByCompResult>();
-
-                }
-
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
-            }
-
-        }
+        //        if (_wlRp.wRecordCount > 0) {
+        //            CustWinLossTranByCompDataList = new ObservableCollection<GetCustWinLossTranByCompResult>(_wlRp.wLst);
 
 
+        //        } else {
+        //            CustWinLossTranByCompDataList = new ObservableCollection<GetCustWinLossTranByCompResult>();
+
+        //        }
+
+        //    } catch (Exception _ex) {
+        //        ShowMessage(DialogType.Error, _ex.Message);
+        //    }
+
+        //}
 
 
         private void LoadWinLossTopBar() {
@@ -790,17 +790,17 @@ namespace RollsMary.Place.ViewModel {
             List<CustomerWinLossDataItem> _DaylstItem = new List<CustomerWinLossDataItem>();
             _DaylstItem.Add(new CustomerWinLossDataItem {
                 wTitle = Lang.wFullDay,
-                wValue = CustWinLossTranByCompDataList.Count.ToString()
+                wValue = this.GetCustWinLossTranByCompV2Lst.Count.ToString()
 
             });
             _DaylstItem.Add(new CustomerWinLossDataItem {
                 wTitle = Lang.global_btnStatusAOnly,
-                wValue = CustWinLossTranByCompDataList.Where(q => q.wStatus == 'O').Count().ToString()
+                wValue = GetCustWinLossTranByCompV2Lst.Where(q => q.wStatus == 'O').Count().ToString()
 
             });
             _DaylstItem.Add(new CustomerWinLossDataItem {
                 wTitle = Lang.RollStatusOptC,
-                wValue = CustWinLossTranByCompDataList.Where(q => q.wStatus == 'C').Count().ToString()
+                wValue = GetCustWinLossTranByCompV2Lst.Where(q => q.wStatus == 'C').Count().ToString()
 
             });
 
@@ -841,9 +841,71 @@ namespace RollsMary.Place.ViewModel {
 
             this.CustomerWinLossLst = _lst;
 
-
-
         }
+
+
+        //private void LoadWinLossTopBar() {
+
+
+
+        //    List<CustomerWinLossItem> _lst = new List<CustomerWinLossItem>();
+
+
+        //    List<CustomerWinLossDataItem> _DaylstItem = new List<CustomerWinLossDataItem>();
+        //    _DaylstItem.Add(new CustomerWinLossDataItem {
+        //        wTitle = Lang.wFullDay,
+        //        wValue = CustWinLossTranByCompDataList.Count.ToString()
+
+        //    });
+        //    _DaylstItem.Add(new CustomerWinLossDataItem {
+        //        wTitle = Lang.global_btnStatusAOnly,
+        //        wValue = CustWinLossTranByCompDataList.Where(q => q.wStatus == 'O').Count().ToString()
+
+        //    });
+        //    _DaylstItem.Add(new CustomerWinLossDataItem {
+        //        wTitle = Lang.RollStatusOptC,
+        //        wValue = CustWinLossTranByCompDataList.Where(q => q.wStatus == 'C').Count().ToString()
+
+        //    });
+
+
+        //    _lst.Add(new CustomerWinLossItem {
+        //        wTitle = Lang.txtAllDayCustomer,
+        //        wBackColor = "#347bcc",
+        //        wWidth = 24,
+        //        CustomerWinLossDataItemList = _DaylstItem
+
+        //    });
+
+        //    _lst.Add(new CustomerWinLossItem {
+        //        wTitle = Lang.txtWinLossTotal,
+        //        wBackColor = "#347bcc",
+        //        wWidth = 36,
+        //        CustomerWinLossDataItemList = GetCustomerWinLossDataLst("TOTAL")
+
+        //    });
+
+        //    _lst.Add(new CustomerWinLossItem {
+        //        wTitle = Lang.txtTotalWin,
+        //        wBackColor = "#b0ca00",
+        //        wWidth = 36,
+        //        CustomerWinLossDataItemList = GetCustomerWinLossDataLst("WIN")
+
+        //    });
+
+        //    _lst.Add(new CustomerWinLossItem {
+        //        wTitle = Lang.txtTotalLoss,
+        //        wBackColor = "#e56464",
+        //        wWidth = 36,
+        //        CustomerWinLossDataItemList = GetCustomerWinLossDataLst("LOSS")
+
+        //    });
+
+
+
+        //    this.CustomerWinLossLst = _lst;
+
+        //}
 
         private List<CustomerWinLossDataItem> GetCustomerWinLossDataLst(string pType) {
             List<CustomerWinLossDataItem> _lstItem = new List<CustomerWinLossDataItem>();
@@ -851,7 +913,7 @@ namespace RollsMary.Place.ViewModel {
             switch (pType) {
                 case "TOTAL":
                     List<CustWinLossSummaryModel> _dataLstGrpSum = new List<CustWinLossSummaryModel>();
-                    _dataLstGrpSum = CustWinLossTranByCompDataList.Where(q => UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode)
+                    _dataLstGrpSum = GetCustWinLossTranByCompV2Lst.Where(q => UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode)
                                                   .GroupBy(x => new { wCurrCode = x.wCurrCode })
                                                   .Select(g => new CustWinLossSummaryModel() {
                                                       wCurrCode = g.First().wCurrCode,
@@ -870,7 +932,7 @@ namespace RollsMary.Place.ViewModel {
                     break;
                 case "WIN":
                     List<CustWinLossSummaryModel> _dataLstGrpWinSum = new List<CustWinLossSummaryModel>();
-                    _dataLstGrpWinSum = CustWinLossTranByCompDataList.Where(q => (UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode) && (q.wWinLoss ?? 0) >= 0)
+                    _dataLstGrpWinSum = GetCustWinLossTranByCompV2Lst.Where(q => (UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode) && (q.wWinLoss ?? 0) >= 0)
                                                 .GroupBy(x => new { wCurrCode = x.wCurrCode })
                                                 .Select(g => new CustWinLossSummaryModel() {
                                                     wCurrCode = g.First().wCurrCode,
@@ -887,7 +949,7 @@ namespace RollsMary.Place.ViewModel {
                     break;
                 case "LOSS":
                     List<CustWinLossSummaryModel> _dataLstGrpLossSum = new List<CustWinLossSummaryModel>();
-                    _dataLstGrpLossSum = CustWinLossTranByCompDataList.Where(q => (UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode) && (q.wWinLoss ?? 0) < 0)
+                    _dataLstGrpLossSum = GetCustWinLossTranByCompV2Lst.Where(q => (UcCurrCodeVM.wCurrCode == "" || q.wCurrCode == UcCurrCodeVM.wCurrCode) && (q.wWinLoss ?? 0) < 0)
                                                 .GroupBy(x => new { wCurrCode = x.wCurrCode })
                                                 .Select(g => new CustWinLossSummaryModel() {
                                                     wCurrCode = g.First().wCurrCode,
@@ -1158,7 +1220,7 @@ namespace RollsMary.Place.ViewModel {
 
             (from p in pLst select p).ToList().ForEach(
                                                         x => {
-                                                            x.wIsCustomerExist = CustWinLossTranByCompDataList.Where(w => w.wRollTranNo == x.wTranNo).Any();
+                                                            x.wIsCustomerExist = GetCustWinLossTranByCompV2Lst.Where(w => w.wRollTranNo == x.wTranNo).Any();
                                                         });
 
             foreach (var item in pLst.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0)) {
@@ -1548,8 +1610,8 @@ namespace RollsMary.Place.ViewModel {
         private void OnPlaceShiftCutCommand() {
             try {
                 int switchShiftCount = 0;
-                if (CustWinLossTranByCompDataList != null) {
-                    switchShiftCount = CustWinLossTranByCompDataList.Where(s => s.wFollowStatus == 'O').Count();
+                if (GetCustWinLossTranByCompV2Lst != null) {
+                    switchShiftCount = GetCustWinLossTranByCompV2Lst.Where(s => s.wFollowStatus == 'O').Count();
                 }
 
                 IsShiftCutOff = true;
