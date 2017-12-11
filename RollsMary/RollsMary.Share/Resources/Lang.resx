@@ -24400,5 +24400,7 @@
   <data name="global_txtOperateTypeV2" xml:space="preserve">
     <value>營運種類:</value>
   </data>
-  
+  <data name="global_txtOperateAll" xml:space="preserve">
+    <value>營運+私營</value>
+  </data>
 </root>
