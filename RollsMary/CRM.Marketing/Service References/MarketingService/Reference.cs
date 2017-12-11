@@ -6149,6 +6149,9 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDebitCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6350,6 +6353,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDebitCounterRid {
+            get {
+                return this.wDebitCounterRidField;
+            }
+            set {
+                if ((this.wDebitCounterRidField.Equals(value) != true)) {
+                    this.wDebitCounterRidField = value;
+                    this.RaisePropertyChanged("wDebitCounterRid");
                 }
             }
         }
@@ -12175,6 +12191,12 @@ namespace CRM.Marketing.MarketingService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitCounterNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDebitCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12208,6 +12230,9 @@ namespace CRM.Marketing.MarketingService {
         private string wReqAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReqCounterNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wReqCounterRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12215,9 +12240,6 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wReqStaffRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wServiceCounterNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStaffNameField;
@@ -12410,6 +12432,32 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitCounterName {
+            get {
+                return this.wDebitCounterNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitCounterNameField, value) != true)) {
+                    this.wDebitCounterNameField = value;
+                    this.RaisePropertyChanged("wDebitCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDebitCounterRid {
+            get {
+                return this.wDebitCounterRidField;
+            }
+            set {
+                if ((this.wDebitCounterRidField.Equals(value) != true)) {
+                    this.wDebitCounterRidField = value;
+                    this.RaisePropertyChanged("wDebitCounterRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wEventCodeRid {
             get {
                 return this.wEventCodeRidField;
@@ -12553,6 +12601,19 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReqCounterName {
+            get {
+                return this.wReqCounterNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReqCounterNameField, value) != true)) {
+                    this.wReqCounterNameField = value;
+                    this.RaisePropertyChanged("wReqCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wReqCounterRid {
             get {
                 return this.wReqCounterRidField;
@@ -12587,19 +12648,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.wReqStaffRidField.Equals(value) != true)) {
                     this.wReqStaffRidField = value;
                     this.RaisePropertyChanged("wReqStaffRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wServiceCounterName {
-            get {
-                return this.wServiceCounterNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wServiceCounterNameField, value) != true)) {
-                    this.wServiceCounterNameField = value;
-                    this.RaisePropertyChanged("wServiceCounterName");
                 }
             }
         }

@@ -857,7 +857,7 @@ namespace CRM.Marketing.ViewModel {
 
                 SetGiftRt pRt = new SetGiftRt();
                 GetGiftResult _data = Utils.CloneObject(GiftResultData) as GetGiftResult;
-                _data.wReqCounterRid = LoginInfo.wServiceCounterRid;
+                _data.wDebitCounterRid = LoginInfo.wServiceCounterRid;
                 pRt.pLst = new GetGiftResult[] { _data };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
@@ -889,8 +889,8 @@ namespace CRM.Marketing.ViewModel {
                 GiftResultData.wDate = UcDateVM.wDate.Value;
                 GiftResultData.wReqAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
 
-                GiftResultData.wReqCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
-                GiftResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == GiftResultData.wReqCounterRid).FirstOrDefault().wRollexCompNo;
+                GiftResultData.wDebitCounterRid = Func.ConvertStringToInt64(selectedServiceCounter);
+                GiftResultData.wCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == GiftResultData.wDebitCounterRid).FirstOrDefault().wRollexCompNo;
 
                 // It would be pass to SP to handle
                 GiftResultData.wCageCodeIn = "";
@@ -961,8 +961,8 @@ namespace CRM.Marketing.ViewModel {
 
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                     ObservableCollection<Option> _strCounterList = new ObservableCollection<Option>();
-                    if (SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).Any() && GiftResultData.wReqCounterRid > 0) {
-                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wReqCounterRid).FirstOrDefault();
+                    if (SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wDebitCounterRid).Any() && GiftResultData.wDebitCounterRid > 0) {
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(s => s.RowID == GiftResultData.wDebitCounterRid).FirstOrDefault();
                         _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
                         SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
                     }
