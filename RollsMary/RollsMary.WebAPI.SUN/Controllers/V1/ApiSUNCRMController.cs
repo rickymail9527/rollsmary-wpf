@@ -310,7 +310,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wUsrCName = rstItem.wUsrCName,
                             wPhone = rstItem.wPhone,
                             wIsMainInCharge = rstItem.wIsMainInCharge,
-
+                            wIsMDTranFollow = rstItem.wIsMDTranFollow,
 
                         });
                     }

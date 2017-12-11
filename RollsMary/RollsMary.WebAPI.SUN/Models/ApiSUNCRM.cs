@@ -204,6 +204,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "is_main_in_charge")]
         public char wIsMainInCharge { get; set; }
 
+        [JsonProperty(PropertyName = "is_md_tran_follow")]
+        public string wIsMDTranFollow { get; set; }
+
     }
 
 
