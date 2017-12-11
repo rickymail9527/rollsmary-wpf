@@ -816,6 +816,7 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = string.Empty,
                     pCounterRid = 0,
                     pIsDefault = ' ',
+                    pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,

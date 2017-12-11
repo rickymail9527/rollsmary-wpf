@@ -1414,6 +1414,9 @@ namespace CRM.Inventory.InventoryService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pStatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.MultipleSelection<long>[] pWarehouseRidXMLField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long pCounterRid {
             get {
@@ -1491,6 +1494,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.MultipleSelection<long>[] pWarehouseRidXML {
+            get {
+                return this.pWarehouseRidXMLField;
+            }
+            set {
+                this.pWarehouseRidXMLField = value;
             }
         }
     }

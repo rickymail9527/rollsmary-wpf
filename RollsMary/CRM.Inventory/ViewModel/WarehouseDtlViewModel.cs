@@ -370,6 +370,7 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = SelectedDepartment,
                     pCounterRid = Func.ConvertStringToInt64(selectedServiceCounter),
                     pIsDefault = 'Y',
+                    pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = int.MaxValue
