@@ -63,7 +63,6 @@ namespace CRM.Master.ViewModel {
             get { return this._statusLst; }
             set {
                 Set(() => StatusLst, ref _statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -72,7 +71,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__hotelLst; }
             set {
                 Set(() => HotelLst, ref __hotelLst, value);
-                RaisePropertyChanged("HotelLst");
             }
         }
 
@@ -81,7 +79,6 @@ namespace CRM.Master.ViewModel {
             get { return __createdBy; }
             set {
                 Set(() => CreatedBy, ref __createdBy, value);
-                RaisePropertyChanged("CreatedBy");
             }
         }
 
@@ -101,7 +98,6 @@ namespace CRM.Master.ViewModel {
             get { return __sequenceNo; }
             set {
                 Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
             }
         }
 
@@ -118,18 +114,16 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
 
-        private string __hotelText;
-        public string HotelText {
+        private string __hotelName;
+        public string HotelName {
             get {
-                return __hotelText;
+                return __hotelName;
             }
             set {
-                Set(() => HotelText, ref __hotelText, value);
-                RaisePropertyChanged("HotelText");
+                Set(() => HotelName, ref __hotelName, value);
             }
         }
         private Option __selectedHotel;
@@ -232,21 +226,28 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
-
+            //酒店
+            if (SelectedHotel == null) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
+                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                        HotelName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
+                        return false;
+                    } else {
+                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
+                    HotelName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(SpaDetailResultData.wName) || SpaDetailResultData.wName.Trim() == "0") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSpa, " " + Lang.wSpaName)));
                 return false;
             } else if (SpaDetailResultData.wStatus.Equals('\0')) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSpa, " " + Lang.wStatus)));
                 return false;
-            }
-            if (!string.IsNullOrEmpty(HotelText)) {
-                if (HotelLst != null && HotelLst.Count > 0) {
-                    if (HotelLst.Where(obj => obj.Title.ToString() == HotelText.ToString()).FirstOrDefault() == null) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.msgHotelNameError));
-                        return false;
-                    }
-                }
             }
 
             return base.Before_SaveCommand();

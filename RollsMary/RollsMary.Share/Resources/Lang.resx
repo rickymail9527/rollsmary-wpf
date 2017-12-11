@@ -24337,4 +24337,7 @@
   <data name="wDepositDebitDt" xml:space="preserve">
     <value>按金日期</value>
   </data>
+  <data name="global_msgInfoFieldInputError" xml:space="preserve">
+    <value>{0}輸入不正確，請重新填寫</value>
+  </data>
 </root>

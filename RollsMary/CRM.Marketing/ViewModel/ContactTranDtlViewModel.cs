@@ -159,7 +159,13 @@ namespace CRM.Marketing.ViewModel {
                 return SysInfo.CurrencyList;
             }
         }
-
+        private string __departureName;
+        public string DepartureName {
+            get { return this.__departureName; }
+            set {
+                Set(() => DepartureName, ref __departureName, value);
+            }
+        }
 
         public GetTaskSheetLst_Base_ShareRt TaskSheetLstRt {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstViewModel.TaskSheetLstRt); }
@@ -597,6 +603,22 @@ namespace CRM.Marketing.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //部門
+            if (SelectedDeparture == null) {
+                if (!string.IsNullOrWhiteSpace(DepartureName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartureName).ToList().Count == 0) {
+                        DepartureName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDeparture = DepartmentLst.Where(dl => dl.Title == DepartureName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartureName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartureName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ContactTranResultData.wContactTypeName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wContactTypeName)));
                 return false;

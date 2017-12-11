@@ -254,6 +254,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //簽發地
+            if (SelectedIssueAt == null) {
+                if (!string.IsNullOrWhiteSpace(IssueAtName) && PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0) {
+                    if (PersonTraveIssueAt.Where(obj => obj.Title == IssueAtName).ToList().Count == 0) {
+                        IssueAtName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wIssueAt)));
+                        return false;
+                    } else {
+                        SelectedIssueAt = PersonTraveIssueAt.Where(dl => dl.Title == IssueAtName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(IssueAtName) && (PersonTraveIssueAt == null || PersonTraveIssueAt.Count == 0)) {
+                    IssueAtName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wIssueAt)));
+                    return false;
+                }
+            }
             if (!IsClientSettingInfo && PersonTravelResultData.wPersonRID.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
                 return false;
@@ -572,7 +588,13 @@ namespace CRM.Master.ViewModel {
                 Set(() => AccountNo, ref __accountNo, value);
             }
         }
-
+        private string __issueAtName;
+        public string IssueAtName {
+            get { return this.__issueAtName; }
+            set {
+                Set(() => IssueAtName, ref __issueAtName, value);
+            }
+        }
         private void DeleteFileData() {
             try {
                 if (MessageBox.Show(Lang.msgAskConfirmDelFile, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {

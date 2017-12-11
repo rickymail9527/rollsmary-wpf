@@ -494,7 +494,27 @@ namespace CRM.Other.ViewModel {
                 Set(() => RefNo, ref __RefNo, value);
             }
         }
-
+        private string __receivedDepName;
+        public string ReceivedDepName {
+            get { return __receivedDepName; }
+            set {
+                Set(() => ReceivedDepName, ref __receivedDepName, value);
+            }
+        }
+        private string __complainDepName;
+        public string ComplainDepName {
+            get { return __complainDepName; }
+            set {
+                Set(() => ComplainDepName, ref __complainDepName, value);
+            }
+        }
+        private string __compNoName;
+        public string CompNoName {
+            get { return __compNoName; }
+            set {
+                Set(() => CompNoName, ref __compNoName, value);
+            }
+        }
         private GetComplaintResult __ComplaintResultData;
         public GetComplaintResult ComplaintResultData {
             get { return __ComplaintResultData; }
@@ -791,6 +811,7 @@ namespace CRM.Other.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrEmpty(SelectedComplaintStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wComplaintStatus)));
                 return false;
@@ -852,7 +873,57 @@ namespace CRM.Other.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //接收部門
+            if (SelectedReceivedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(ReceivedDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == ReceivedDepName).ToList().Count == 0) {
+                        ReceivedDepName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
+                        return false;
+                    } else {
+                        SelectedReceivedDepartment = DepartmentLst.Where(dl => dl.Title == ReceivedDepName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ReceivedDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    ReceivedDepName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
+                    return false;
+                }
+            }
+            //投訴部門
+            if (SelectedComplainDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(ComplainDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == ComplainDepName).ToList().Count == 0) {
+                        ComplainDepName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
+                        return false;
+                    } else {
+                        SelectedComplainDepartment = DepartmentLst.Where(dl => dl.Title == ComplainDepName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ComplainDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    ComplainDepName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
+                    return false;
+                }
+            }
+            //投訴場館
+            if (SelectedCompNo == null) {
+                if (!string.IsNullOrWhiteSpace(CompNoName) && ComplainCompNoLst != null && ComplainCompNoLst.Count > 0) {
+                    if (ComplainCompNoLst.Where(obj => obj.Title == CompNoName).ToList().Count == 0) {
+                        CompNoName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainCompNo)));
+                        return false;
+                    } else {
+                        SelectedCompNo = ComplainCompNoLst.Where(dl => dl.Title == CompNoName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CompNoName) && (ComplainCompNoLst == null || ComplainCompNoLst.Count == 0)) {
+                    CompNoName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainCompNo)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 bool isNoError = SaveResults();

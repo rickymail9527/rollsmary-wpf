@@ -105,7 +105,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=GiftDepartureSuggestionProvider}"
-                        Text=""
+                        Text="{Binding DepartureName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding

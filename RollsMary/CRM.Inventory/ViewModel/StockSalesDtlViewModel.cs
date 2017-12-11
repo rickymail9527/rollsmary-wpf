@@ -1102,7 +1102,27 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => InputSerialNo, ref _inputSerialNo, value);
             }
         }
-
+        private string _serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this._serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref _serviceStrCounterName, value);
+            }
+        }
+        private string _houseName;
+        public string HouseName {
+            get { return this._houseName; }
+            set {
+                Set(() => HouseName, ref _houseName, value);
+            }
+        }
+        private string _departmentName;
+        public string DepartmentName {
+            get { return this._departmentName; }
+            set {
+                Set(() => DepartmentName, ref _departmentName, value);
+            }
+        }
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -2196,6 +2216,8 @@ namespace CRM.Inventory.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgOutWarehouseError)));
                 return false;
@@ -2258,7 +2280,58 @@ namespace CRM.Inventory.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //扣數服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
+                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtQueryDebitServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtQueryDebitServiceCounter)));
+                    return false;
+                }
+            }
+            //出貨倉庫 
+            if (Selectedhouse == null) {
+                if (!string.IsNullOrWhiteSpace(HouseName) && OutWarehouseLst != null && OutWarehouseLst.Count > 0) {
+                    if (OutWarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
+                        HouseName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wOutWarehouse)));
+                        return false;
+                    } else {
+                        Selectedhouse = OutWarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HouseName) && (OutWarehouseLst == null || OutWarehouseLst.Count == 0)) {
+                    HouseName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wOutWarehouse)));
+                    return false;
+                }
+            }
+            //銷售部門
+            if (SelectedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(DepartmentName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartmentName).ToList().Count == 0) {
+                        DepartmentName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtDeptForSales)));
+                        return false;
+                    } else {
+                        SelectedDepartment = DepartmentLst.Where(dl => dl.Title == DepartmentName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartmentName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartmentName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtDeptForSales)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
                 case "COMPLETE":

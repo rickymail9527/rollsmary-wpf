@@ -7,17 +7,15 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Controls;
-using System.Collections.Generic;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -293,6 +291,21 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedStatus, ref _SelectedStatus, value);
             }
         }
+        private string _outhouseName;
+        public string OuthouseName {
+            get { return this._outhouseName; }
+            set {
+                Set(() => OuthouseName, ref _outhouseName, value);
+            }
+        }
+        private string _inhouseName;
+        public string InhouseName {
+            get { return this._inhouseName; }
+            set {
+                Set(() => InhouseName, ref _inhouseName, value);
+            }
+        }
+
         private ObservableCollection<Option> __StatusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__StatusLst; }
@@ -709,6 +722,38 @@ namespace CRM.Inventory.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //出貨倉庫
+            if (SelectedOuthouse == null) {
+                if (!string.IsNullOrWhiteSpace(OuthouseName) && OutWarehouseLst != null && OutWarehouseLst.Count > 0) {
+                    if (OutWarehouseLst.Where(obj => obj.Title == OuthouseName).ToList().Count == 0) {
+                        OuthouseName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wOutWarehouse)));
+                        return false;
+                    } else {
+                        SelectedOuthouse = OutWarehouseLst.Where(dl => dl.Title == OuthouseName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(OuthouseName) && (OutWarehouseLst == null || OutWarehouseLst.Count == 0)) {
+                    OuthouseName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wOutWarehouse)));
+                    return false;
+                }
+            }
+            //入貨倉庫
+            if (SelectedInhouse == null) {
+                if (!string.IsNullOrWhiteSpace(InhouseName) && InWarehouseLst != null && InWarehouseLst.Count > 0) {
+                    if (InWarehouseLst.Where(obj => obj.Title == InhouseName).ToList().Count == 0) {
+                        InhouseName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
+                        return false;
+                    } else {
+                        SelectedInhouse = InWarehouseLst.Where(dl => dl.Title == InhouseName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(InhouseName) && (InWarehouseLst == null || InWarehouseLst.Count == 0)) {
+                    InhouseName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutWarehouse)));
                 return false;

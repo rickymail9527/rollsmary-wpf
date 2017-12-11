@@ -94,7 +94,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                                            Text=""
+                                            Text="{Binding ServiceStrCounterName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding
@@ -161,7 +161,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{Binding TypeProvide}"
-                                            Text=""
+                                            Text="{Binding TypeName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding
@@ -190,7 +190,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{Binding SubTypeProvide}"
-                                            Text=""
+                                            Text="{Binding SubTypeName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding

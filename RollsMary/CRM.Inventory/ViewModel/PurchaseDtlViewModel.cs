@@ -293,6 +293,21 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedStatus, ref _SelectedStatus, value);
             }
         }
+        private string _vendorName;
+        public string VendorName {
+            get { return this._vendorName; }
+            set {
+                Set(() => VendorName, ref _vendorName, value);
+            }
+        }
+        private string _houseName;
+        public string HouseName {
+            get { return this._houseName; }
+            set {
+                Set(() => HouseName, ref _houseName, value);
+            }
+        }
+
         private ObservableCollection<Option> __StatusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__StatusLst; }
@@ -762,6 +777,38 @@ namespace CRM.Inventory.ViewModel {
         public override bool Before_SaveCommand() {
             string _msgStr = "";
             PurchaseConfirmQtyDtlLstData = null;
+            //供應商
+            if (SelectedVendorName == null) {
+                if (!string.IsNullOrWhiteSpace(VendorName) && VendorLst != null && VendorLst.Count > 0) {
+                    if (VendorLst.Where(obj => obj.Title == VendorName).ToList().Count == 0) {
+                        VendorName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                        return false;
+                    } else {
+                        SelectedVendorName = VendorLst.Where(dl => dl.Title == VendorName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(VendorName) && (VendorLst == null || VendorLst.Count == 0)) {
+                    VendorName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgSupplierError);
+                    return false;
+                }
+            }
+            //入貨倉庫
+            if (Selectedhouse == null) {
+                if (!string.IsNullOrWhiteSpace(HouseName) && WarehouseLst != null && WarehouseLst.Count > 0) {
+                    if (WarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
+                        HouseName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
+                        return false;
+                    } else {
+                        Selectedhouse = WarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HouseName) && (WarehouseLst == null || WarehouseLst.Count == 0)) {
+                    HouseName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(InputLotNo)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wLotNo)));
                 return false;

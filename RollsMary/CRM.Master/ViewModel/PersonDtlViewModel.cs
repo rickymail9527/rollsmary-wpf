@@ -282,6 +282,13 @@ namespace CRM.Master.ViewModel {
                 Set(() => Nationality, ref __Nationality, value);
             }
         }
+        private string __nationalityName;
+        public string NationalityName {
+            get { return this.__nationalityName; }
+            set {
+                Set(() => NationalityName, ref __nationalityName, value);
+            }
+        }
         private bool __isUpdatingNationality;
         public bool IsUpdatingNationality {
             get {
@@ -406,6 +413,22 @@ namespace CRM.Master.ViewModel {
 
         #region Validation
         private bool ValidationPerson() {
+            //國籍
+            if (SelectedNationality == null) {
+                if (!string.IsNullOrWhiteSpace(NationalityName) && PersonNationalityList != null && PersonNationalityList.Count > 0) {
+                    if (PersonNationalityList.Where(obj => obj.Title == NationalityName).ToList().Count == 0) {
+                        NationalityName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wNationality)));
+                        return false;
+                    } else {
+                        SelectedNationality = PersonNationalityList.Where(dl => dl.Title == NationalityName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(NationalityName) && (PersonNationalityList == null || PersonNationalityList.Count == 0)) {
+                    NationalityName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wNationality)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) || UcAgentVM.wAgentCodeIn.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPerson, " " + Lang.wAgentCodeIn)));
                 return false;

@@ -827,6 +827,24 @@ namespace CRM.Booking.ViewModel {
                 Set(() => HotelName, ref __hotelName, value);
             }
         }
+        private string __allotmentRoomName;
+        public string AllotmentRoomName {
+            get {
+                return __allotmentRoomName;
+            }
+            set {
+                Set(() => AllotmentRoomName, ref __allotmentRoomName, value);
+            }
+        }
+        private string __roomName;
+        public string RoomName {
+            get {
+                return __roomName;
+            }
+            set {
+                Set(() => RoomName, ref __roomName, value);
+            }
+        }
 
         private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
         public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
@@ -2739,6 +2757,38 @@ namespace CRM.Booking.ViewModel {
                 } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
                     HotelName = string.Empty;
                     ShowMessage(DialogType.Warning, Lang.msgHotelNameError);
+                    return false;
+                }
+            }
+            //配額名稱 
+            if (SelectedAllotmentRoom == null) {
+                if (!string.IsNullOrWhiteSpace(AllotmentRoomName) && AllotmentRoomNameLst != null && AllotmentRoomNameLst.Count > 0) {
+                    if (AllotmentRoomNameLst.Where(obj => obj.Title == AllotmentRoomName).ToList().Count == 0) {
+                        AllotmentRoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgAllotmentNameError);
+                        return false;
+                    } else {
+                        SelectedAllotmentRoom = AllotmentRoomNameLst.Where(dl => dl.Title == AllotmentRoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(AllotmentRoomName) && (AllotmentRoomNameLst == null || AllotmentRoomNameLst.Count == 0)) {
+                    AllotmentRoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgAllotmentNameError);
+                    return false;
+                }
+            }
+            //房間類型
+            if (SelectedRoom == null) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
+                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                        RoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRoomNameError);
+                        return false;
+                    } else {
+                        SelectedRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
+                    RoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRoomNameError);
                     return false;
                 }
             }

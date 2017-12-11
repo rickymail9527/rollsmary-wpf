@@ -190,6 +190,32 @@ namespace CRM.Share.ViewModel {
         }
         #endregion Option List
 
+        #region AutoComplete TextBing
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this.__serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+            }
+        }
+
+        private string __typeName;
+        public string TypeName {
+            get { return this.__typeName; }
+            set {
+                Set(() => TypeName, ref __typeName, value);
+            }
+        }
+
+        private string __subTypeName;
+        public string SubTypeName {
+            get { return this.__subTypeName; }
+            set {
+                Set(() => SubTypeName, ref __subTypeName, value);
+            }
+        }
+        #endregion
+
         #region Related Booking
 
         private string __bookingRefNo;
@@ -388,6 +414,7 @@ namespace CRM.Share.ViewModel {
 
         public override bool Before_SaveCommand() {
             SetTaskSheet();
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrEmpty(selectedServiceCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
                 return false;
@@ -409,7 +436,58 @@ namespace CRM.Share.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
+                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                    return false;
+                }
+            }
+            //類別
+            if (SelectedType == null) {
+                if (!string.IsNullOrWhiteSpace(TypeName) && TaskTypeLst != null && TaskTypeLst.Count > 0) {
+                    if (TaskTypeLst.Where(obj => obj.Title == TypeName).ToList().Count == 0) {
+                        TypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtType)));
+                        return false;
+                    } else {
+                        SelectedType = TaskTypeLst.Where(dl => dl.Title == TypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(TypeName) && (TaskTypeLst == null || TaskTypeLst.Count == 0)) {
+                    TypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtType)));
+                    return false;
+                }
+            }
+            //副類別
+            if (SelectedSubType == null) {
+                if (!string.IsNullOrWhiteSpace(SubTypeName) && SubTaskTypeLst != null && SubTaskTypeLst.Count > 0) {
+                    if (SubTaskTypeLst.Where(obj => obj.Title == SubTypeName).ToList().Count == 0) {
+                        SubTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtSubType)));
+                        return false;
+                    } else {
+                        SelectedSubType = SubTaskTypeLst.Where(dl => dl.Title == SubTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SubTypeName) && (SubTaskTypeLst == null || SubTaskTypeLst.Count == 0)) {
+                    SubTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtSubType)));
+                    return false;
+                }
+            }
+            return true;
+        }
         private void SetTaskSheet() {
             if (!string.IsNullOrEmpty(selectedServiceCounter)) {
                 TaskSheetResultData.wCounterRid = Convert.ToInt64(selectedServiceCounter);
