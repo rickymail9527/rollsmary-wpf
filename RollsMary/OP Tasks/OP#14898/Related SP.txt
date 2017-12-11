@@ -1,3 +1,7 @@
+spq.GetCRMAgentCheckIn
+spq.GetAgentSummary_CheckInDetail
+spq.GetAgentLabel_MD
+apiGet.SUNCRM_GetAgentCheckIn_tags
 apiGet.SUNCRM_GetAgentLastActivity
 spq.GetMDAgentList_MDD
 spq.GetMDAgentNewAssignList_MDD
