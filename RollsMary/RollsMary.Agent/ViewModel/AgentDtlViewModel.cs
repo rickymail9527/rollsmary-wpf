@@ -783,6 +783,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentCdVM1 == null) {
                     __ucAgentCdVM1 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                     __ucAgentCdVM1.wAgentCodeText = Lang.wRelatedAgentCodeIn;
+                    __ucAgentCdVM1.IsShowAgentRemark = false;
                 }
                 return __ucAgentCdVM1;
             }
@@ -796,6 +797,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentCdVM2 == null) {
                     __ucAgentCdVM2 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                     __ucAgentCdVM2.wAgentCodeText = Lang.wIntroducerCodeIn + " 1";
+                    __ucAgentCdVM2.IsShowAgentRemark = false;
                 }
                 return __ucAgentCdVM2;
             }
@@ -809,6 +811,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (__ucAgentCdVM3 == null) {
                     __ucAgentCdVM3 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
                     __ucAgentCdVM3.wAgentCodeText = Lang.wIntroducerCodeIn + " 2";
+                    __ucAgentCdVM3.IsShowAgentRemark = false;
                 }
                 return __ucAgentCdVM3;
             }
