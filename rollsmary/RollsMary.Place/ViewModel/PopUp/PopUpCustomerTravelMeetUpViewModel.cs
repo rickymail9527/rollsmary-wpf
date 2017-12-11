@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -320,6 +319,17 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private GetAgent_ByKeyResult _agentDtlResult;
+
+        public GetAgent_ByKeyResult AgentDtlResult {
+            get {
+                return _agentDtlResult;
+            }
+            set {
+                Set(() => AgentDtlResult, ref _agentDtlResult, value);
+            }
+        }
+
         //private GetAgentTripListByRollInTimeResult _AgentTripDtlSelectedData;
         //public GetAgentTripListByRollInTimeResult AgentTripDtlSelectedData {
         //    get { return _AgentTripDtlSelectedData; }
@@ -366,6 +376,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 Set(() => ReferralFollowKey, ref _ReferralFollowKey, value);
             }
         }
+
+        //private string _wNickName;
+        //public string wNickName {
+        //    get { return _wNickName; }
+        //    set {
+        //        Set(() => wNickName, ref _wNickName, value);
+        //    }
+        //}
 
 
         private string _MeetUpAgentTypeKey;
@@ -536,6 +554,66 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
+        private ObservableCollection<GetAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>();
+        public ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList {
+            get { return __agentTypeRatioList; }
+            set {
+                Set(() => AgentTypeRatioList, ref __agentTypeRatioList, value);
+            }
+        }
+
+        private int __wAgentCountRatio = 0;
+
+        public int wAgentCountRatio {
+            get { return __wAgentCountRatio; }
+            set {
+                Set(() => wAgentCountRatio, ref __wAgentCountRatio, value);
+            }
+        }
+
+        private int __wGamblersCountRatio = 0;
+
+        public int wGamblersCountRatio {
+            get { return __wGamblersCountRatio; }
+            set {
+                Set(() => wGamblersCountRatio, ref __wGamblersCountRatio, value);
+            }
+        }
+
+        //private int __wAgentCapitalRatio = 0;
+
+        //public int wAgentCapitalRatio {
+        //    get { return __wAgentCapitalRatio; }
+        //    set {
+        //        Set(() => wAgentCapitalRatio, ref __wAgentCapitalRatio, value);
+        //    }
+        //}
+
+        //private int __wGamblersCapitalRatio = 0;
+
+        //public int wGamblersCapitalRatio {
+        //    get { return __wGamblersCapitalRatio; }
+        //    set {
+        //        Set(() => wGamblersCapitalRatio, ref __wGamblersCapitalRatio, value);
+        //    }
+        //}
+
+        private string __wRatioStr = "";
+
+        public string wRatioStr {
+            get { return __wRatioStr; }
+            set {
+                Set(() => wRatioStr, ref __wRatioStr, value);
+            }
+        }
+        private GetAgentTripListByRollInTimeRt _curGetAgentTripListByRollInTimeRt;
+        public GetAgentTripListByRollInTimeRt curGetAgentTripListByRollInTimeRt {
+            get { return _curGetAgentTripListByRollInTimeRt; }
+            set { Set(() => curGetAgentTripListByRollInTimeRt, ref _curGetAgentTripListByRollInTimeRt, value); }
+
+        }
+
+
         public override void Preload() {
 
             if (ParamIn.bData is GetRollTranInForPlaceByCageV2Result) {
@@ -548,6 +626,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 curGetRollTranInForPlaceByCageV2 = (GetRollTranInForPlaceByCageV2Result)ParamIn.bData;
 
                 wAgentDisplay = curGetRollTranInForPlaceByCageV2.wAgentCode_Display + " " + curGetRollTranInForPlaceByCageV2.wCName + " (" + curGetRollTranInForPlaceByCageV2.wNickName + ")";
+                //wNickName = curGetRollTranInForPlaceByCageV2.wNickName;
                 wMthRollCount = curGetRollTranInForPlaceByCageV2.wMthRollCount ?? 0;
                 GetRollTranInForPlaceByCageV2Data.Add(curGetRollTranInForPlaceByCageV2);
 
@@ -555,6 +634,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 LoadMDContactNotes(new GetMDContactNotesByRollTranNoRt() {
                     pRollTranNo = curGetRollTranInForPlaceByCageV2.wTranNo
                 });
+
+                LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+
+                Load_AgentTypeRatio(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
                 FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
@@ -565,21 +648,27 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 LoadMDAgentType(curGetCustWinLossTranByCompV2.RowID);
                 //MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
-
-                LoadTravelList(new GetAgentTripListByRollInTimeRt {
+                curGetAgentTripListByRollInTimeRt = new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
                     pCompNo = curGetCustWinLossTranByCompV2.wCompNo,
                     pRollInTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
                     pRollTranRowID = curGetCustWinLossTranByCompV2.RowID
 
 
-                });
+                };
+                LoadTravelList(curGetAgentTripListByRollInTimeRt);
 
                 LoadTravel(new GetAgentTripDtlByTranRt {
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
                     pCustWinLossTranRowID = curGetCustWinLossTranByCompV2.RowID
                 });
+
                 FunctionCd = ViewModelCode.PLACEV2TRAVEL;
+
+
+
+
+
 
             }
             base.Set_ViewModel();
@@ -664,7 +753,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (MeetUpReasonCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                           
+
                             MeetUpReasonCB.SelectItemStr = SetMeetUpReasonCBStr();
                             this.MeetUpReasonCBStr = MeetUpReasonCB.SelectItemStr;
                         }
@@ -679,7 +768,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (ServiceChoiceCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                          
+
                             ServiceChoiceCB.SelectItemStr = SetServiceChoiceStr();
                             this.ServiceChoiceStr = ServiceChoiceCB.SelectItemStr;
                         }
@@ -693,7 +782,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         }
 
                         if (SwitchedCommCB.ItemList.Where(x => x.IsSelected == true).Any()) {
-                           
+
                             SwitchedCommCB.SelectItemStr = SetSwitchedCommStr();
                             this.SwitchedCommStr = SwitchedCommCB.SelectItemStr;
                         }
@@ -733,6 +822,19 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        public async void LoadMAgent(string AgentCodeIn) {
+            GetAgent_ByKeyRp _rp = await __repository.GetAgent_ByKey(null, AgentCodeIn);
+
+            if (_rp != null) {
+                if (_rp.msg == "OK" && _rp.wResult != null) {
+                    AgentDtlResult = _rp.wResult;
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
+        }
+
         private void AddTravel() {
             bool rtnResult = false;
 
@@ -745,14 +847,16 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pRowTranRid = curGetCustWinLossTranByCompV2.RowID,
                     pTranNo = curGetCustWinLossTranByCompV2.wRollTranNo,
                     pStartTime = curGetCustWinLossTranByCompV2.wFirstRealStartTime,
-                   // pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
+                    // pEndTime = curGetCustWinLossTranByCompV2.wEndTime,
                     pLocationGrp = curGetCustWinLossTranByCompV2.wCompLocationGrp
 
 
                 },
                 false, ActionType.NONE, true, true, false, ScrollBarVisibility.Auto, Lang.txtAddNewCustomerTravel);
             if (rtnResult)
-                base.Run_CloseCommand(PopupResultType.Success);
+                LoadTravelList(curGetAgentTripListByRollInTimeRt);
+            //   base.Run_CloseCommand(PopupResultType.Success);
+
 
         }
 
@@ -811,10 +915,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _u = await __repository.SetProcessWinLoss_MDTravelMeetUp(_rt);
                 if (_u.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    PopupClose(true);
+                    //PopupClose(true);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
+                Run_CloseCommand(PopupResultType.Success);
 
 
             } catch (Exception _ex) {
@@ -893,15 +999,26 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    PopupClose(true);
+                    //PopupClose(true);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
                 }
+
+
             } finally {
                 IsBusy = false;
             }
 
 
+        }
+
+        private async void SaveAgentData() {
+            var _rtn = await __repository.SetAgent(
+                    new List<GetAgent_ByKeyResult>() { AgentDtlResult },
+                    new List<GetUsrSMSTel_ByUserResult>(),
+                    new List<GetUsrSMSGroupSetResult>(),
+                    'U');
         }
 
         private string SetMeetUpReasonCBStr() {
@@ -975,6 +1092,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         }
 
+
         private void OnSaveTravelCommand() {
             Check_ActionCodeProcess("EDIT", new ModelBase() {
                 bActionType = ActionType.EDIT
@@ -984,7 +1102,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
-                SaveMDContact();
+                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y" && string.IsNullOrEmpty(AgentDtlResult.wNickName)) {
+
+                    ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
+                } else {
+                    SaveMDContact();
+                    SaveAgentData();
+                }
+
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "INSERT") {
                 AddTravel();
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "EDIT") {
@@ -992,6 +1117,41 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
 
         }
+
+        private async void Load_AgentTypeRatio(string wAgentCodeIn) {
+            GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+
+
+            __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+                pAgentCodeIn = wAgentCodeIn
+            });
+            if (__agentTypeRatioRp.wLst != null) {
+                AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+                int wAgentCount, wGamblersCount;
+                wAgentCount = wGamblersCount = 0;
+                decimal wAgentCapital, wGamblersCapital;
+                wAgentCapital = wGamblersCapital = decimal.Zero;
+                if (AgentTypeRatioList.Any()) {
+                    wAgentCount = AgentTypeRatioList.Sum(s => s.wAgentCount) ?? 0;
+                    // wAgentCapital = AgentTypeRatioList.Sum(s => s.wAgentCapital) ?? 0;
+                    wGamblersCount = AgentTypeRatioList.Sum(s => s.wGamblersCount) ?? 0;
+                    //wGamblersCapital = AgentTypeRatioList.Sum(s => s.wGamblersCapital) ?? 0;
+                }
+
+                if (wAgentCount + wGamblersCount > 0) {
+                    wAgentCountRatio = (int)(((decimal)wAgentCount / (decimal)(wAgentCount + wGamblersCount)) * 100);
+                    wGamblersCountRatio = (100 - wAgentCountRatio);
+                }
+                //if (wAgentCapital + wGamblersCapital > 0) {
+                //    wAgentCapitalRatio = (int)((wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100);
+                //    wGamblersCapitalRatio = (100 - wAgentCapitalRatio);
+                //}
+            }
+
+            wRatioStr = "[" + Lang.txtMDDetermine + "] " + Lang.wGamblersRatio + wGamblersCountRatio + "% | " + wAgentCountRatio + "%" + Lang.wAgentRatio;
+        }
+
+
 
     }
 

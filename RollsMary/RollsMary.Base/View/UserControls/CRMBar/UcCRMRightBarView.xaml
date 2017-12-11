@@ -22,14 +22,31 @@
             </StackPanel>
 
 
-            <StackPanel Margin="0,0,0,2">
-                <!--行程 CRMBarAgentSchedule-->
+            <!--<StackPanel Margin="0,0,0,2">
+                --><!--行程 CRMBarAgentSchedule--><!--
                 <uc:UcCRMBarAgentScheduleView DataContext="{Binding UcCRMBarAgentScheduleViewModel}"  />
+            </StackPanel>-->
+
+            <StackPanel Margin="0,0,0,2">
+                <!--行程 CRMBarAgentScheduleV2-->
+                <uc:UcCRMBarAgentScheduleV2View DataContext="{Binding UcCRMBarAgentScheduleV2ViewModel}"  />
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">
                 <!--客戶接觸 CRMBarAgentMeetUp-->
                 <uc:UcCRMBarAgentMeetUpView DataContext="{Binding UcCRMBarAgentMeetUpViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!--業積 CRMRightBarAgentPerformance-->
+                <uc:UcCRMRightBarAgentPerformanceView DataContext="{Binding UcCRMRightBarAgentPerformanceViewModel}"  />
+            </StackPanel>
+
+            
+
+            <StackPanel Margin="0,0,0,2">
+                <!--批額/佣金條件 CRMBarAgentCreditCommision-->
+                <uc:UcCRMBarAgentCreditCommisionView DataContext="{Binding UcCRMBarAgentCreditCommisionViewModel}"  />
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">

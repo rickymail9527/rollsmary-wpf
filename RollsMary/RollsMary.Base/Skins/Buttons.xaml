@@ -2658,7 +2658,48 @@
 		</Setter>
 	</Style>
 
-	<Style
+    <Style
+		x:Key="ButtonStyle_PlaceShowCRM"
+		BasedOn="{StaticResource {x:Type Button}}"
+		TargetType="Button">
+        <Setter Property="Width" Value="100" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Background" Value="#17b498" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="Cursor" Value="Hand" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"  CornerRadius="2" Background="#2ea1dc" BorderThickness="1" >
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#90d2f4" />
+                            <Setter Property="Cursor" Value="Hand" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock>
+                        <TextBlock.Inlines>
+                            <Run Foreground="White" Style="{DynamicResource FontAwesome}" Text="&#xf05a;" />
+                            <Run Foreground="White" FontWeight="Bold" Text="{x:Static lang:Lang.txtCustomerCRMStatus}" />
+                        </TextBlock.Inlines>
+                    </TextBlock>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
 		x:Key="ButtonStyle_Detail_CRM"
 		BasedOn="{StaticResource {x:Type Button}}"
 		TargetType="Button">
