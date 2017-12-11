@@ -1,0 +1,7 @@
+apiGet.SUNCRM_GetAgentLastActivity
+spq.GetMDAgentList_MDD
+spq.GetMDAgentNewAssignList_MDD
+spq.GetMDAgentTransferList_MDD
+spq.GetMDCashAgentInfo
+apiGet.SUNCRM_GetAgentPerformance
+apiGet.SUNCRM_GetAgentCheckIn
