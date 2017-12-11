@@ -1935,7 +1935,8 @@ namespace CRM.Booking.ViewModel {
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt,
                     wDepositDebitDt = BookingResultData.wDepositDebitDt ?? DateTime.Today,
-                    wGiftReasonCd = BookingResultData.wGiftReasonCd ?? ""
+                    wGiftReasonCd = BookingResultData.wGiftReasonCd ?? "",
+                    wBookingStatus = BookingFerryResultData.wBookingStatus
                 };
                 if (BookingFerryResultData.wBookingStatus == "RF" || BookingFerryResultData.wBookingStatus == "UQ" || BookingFerryResultData.wBookingStatus == "CL") {
                     actionBooking.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
