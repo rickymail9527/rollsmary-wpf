@@ -4322,7 +4322,8 @@ namespace CRM.Booking.ViewModel {
             if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null
                 && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "P"
                 && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "UQ"
-                && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "CL") {
+                && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "CL"
+                && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "RF") {
                 if (!ValidateAirBookingObject())
                     return false;
                 else if (!ValidateRoutes())
@@ -4359,14 +4360,15 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wDebitAccount)));
                 return false;
             }
+            string tempStatus = ActionBookingAirTicketResultData.pBookingAirTicketResult?.wBookingStatus;
+            if (tempStatus != "" && tempStatus != "P" && tempStatus != "RF" && tempStatus != "UQ" && tempStatus != "CL") {
+                //确认消费时要check確認戶主/授權人
+                if (ActionBookingAirTicketResultData.pBookingAirTicketResult?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wAccOwnerAuthorizer)));
+                    return false;
+                }
 
-            //确认消费时要check確認戶主/授權人
-            if (ActionBookingAirTicketResultData.pBookingAirTicketResult?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wAccOwnerAuthorizer)));
-                return false;
-            }
-
-            if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "P") {
+                //if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null && (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus ?? "P") != "P") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == string.Empty) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -4390,6 +4392,7 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
 
+                //}
             }
             return true;
         }
@@ -4666,7 +4669,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingAirTicketRt rt) {
-            if ((rt.pBookingAirTicketResult.wBookingStatus ?? "P") == "P") {
+            string tempStatus = rt.pBookingAirTicketResult.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingAirTicketResult.wPaymentMethod = (rt.pBookingAirTicketResult.wPaymentMethod ?? "") == "" ? "DA" : rt.pBookingAirTicketResult.wPaymentMethod;
                 rt.pBookingAirTicketResult.wFlightType = (rt.pBookingAirTicketResult.wFlightType ?? "") == "" ? "ONEWAY" : rt.pBookingAirTicketResult.wFlightType;

@@ -2604,7 +2604,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (Status != "P") {
+            if (Status != "P" && Status != "UQ" && Status != "CL" && Status != "RF") {
                 if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wTravelPackage)));
                     return false;
@@ -4362,7 +4362,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionRoomBookingDetailsRt rt) {
-            if ((rt.pSetRoomBookingDetailsResult.wBookingStatus == "" || rt.pSetRoomBookingDetailsResult.wBookingStatus == "P")) {
+            string tempStatus = rt.pSetRoomBookingDetailsResult?.wBookingStatus ?? "P";
+            if ((tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" && tempStatus == "UQ")) {
                 rt.pSetRoomBookingDetailsResult.wPaymentMethod = rt.pSetRoomBookingDetailsResult.wPaymentMethod == null || rt.pSetRoomBookingDetailsResult.wPaymentMethod == "" ? tempPaymentMethod : SelectedPaymentMethod;
             }
         }

@@ -2429,7 +2429,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeSaveBookingFerryResult() {
-            if (BookingFerryResultData != null && (BookingFerryResultData.wBookingStatus ?? "P") != "P" && (BookingFerryResultData.wBookingStatus ?? "P") != "CL" && (BookingFerryResultData.wBookingStatus ?? "P") != "UQ") {
+            string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrEmpty(BookingFerryResultData.wOrderNo)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wOrderNoOrConfirmationNo)));
                     return false;
@@ -2471,7 +2472,7 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
             }
-            if (!string.IsNullOrEmpty(TicketType) && TicketType.Trim() == "CT" && Cost < 0) {
+            if (!string.IsNullOrEmpty(TicketType) && TicketType.Trim() == "CT" && Cost < 0 && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUnitPrice + Lang.wCannotLessThan + Lang.wRebatePrice)));
                 return false;
             }
@@ -2501,8 +2502,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-
-            if (BookingFerryResultData != null && (BookingFerryResultData.wBookingStatus ?? "P") != "P") {
+            string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "UQ" && tempStatus != "CL") {
                 if (string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested) || UcStrCounterAndAccountVM.wDepartmentRequested.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -3999,7 +4000,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingFerryRt rt) {
-            if (BookingFerryResultData == null || (BookingFerryResultData.wBookingStatus ?? "P") == "P") {
+            string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 //rt.pBookingHotelResult.wQuantity = Quantity == 0 || Quantity == null ? 0 : (int)Quantity;
                 rt.pBookingFerryResult.wPaymentMethod = rt.pBookingFerryResult.wPaymentMethod ?? "DA";

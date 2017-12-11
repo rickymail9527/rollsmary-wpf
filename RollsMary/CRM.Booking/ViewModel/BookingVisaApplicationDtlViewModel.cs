@@ -911,10 +911,6 @@ namespace CRM.Booking.ViewModel {
 
             ShowAddionalExpInProgressMsg(true);
 
-            if (ActionBookingVisaDtlResultData != null && ActionBookingVisaDtlResultData.pVisaCollectionResult != null && IsVisaCollected && string.IsNullOrWhiteSpace(ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollRemark)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wRemarks)));
-                return false;
-            }
             return base.Before_SaveCommand();
         }
 
@@ -3380,7 +3376,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != null && ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != "P") {
+            string tempStatus = ActionBookingVisaDtlResultData?.pBookingVisaResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "UQ" && tempStatus != "CL") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -3551,8 +3548,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ValidateVisaBookingObject() {
-            if (ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != null && ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != "P"
-                && ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != "CL" && ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus != "UQ") {
+            string tempStatus = ActionBookingVisaDtlResultData?.pBookingVisaResult?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrEmpty(PaymentMethod)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -3566,6 +3563,18 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingVisa, " " + Lang.wTotalAmount)));
                     return false;
                 }
+                //If clicked on ticket collection
+
+                if (ActionBookingVisaDtlResultData != null && ActionBookingVisaDtlResultData.pVisaCollectionResult != null && IsVisaCollected && string.IsNullOrWhiteSpace(ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollRemark)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wRemarks)));
+                    return false;
+                }
+                if (IsVisaCollected) {
+                    if (string.IsNullOrWhiteSpace(ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint)) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingVisa, " " + Lang.wTicketCollectionPoint)));
+                        return false;
+                    }
+                }
             }
             //所有客户都已经取消或退款
             //没有客户资料，set false
@@ -3575,13 +3584,6 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
 
-            //If clicked on ticket collection
-            if (IsVisaCollected) {
-                if (string.IsNullOrWhiteSpace(ActionBookingVisaDtlResultData.pVisaCollectionResult.wTicCollPoint)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingVisa, " " + Lang.wTicketCollectionPoint)));
-                    return false;
-                }
-            }
             if (!string.IsNullOrEmpty(PlaceOfIssueText)) {
                 if (PlaceOfIssueLst != null && PlaceOfIssueLst.Count > 0) {
                     if (PlaceOfIssueLst.Where(obj => obj.Title.ToString() == PlaceOfIssueText.ToString()).FirstOrDefault() == null) {
@@ -3600,7 +3602,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingVisaRt rt) {
-            if (rt.pBookingVisaResult.wBookingStatus == null || rt.pBookingVisaResult.wBookingStatus == "P") {
+            string tempStatus = rt.pBookingVisaResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "RF" || tempStatus == "CL") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingVisaResult.wPaymentMethod = (rt.pBookingVisaResult.wPaymentMethod = rt.pBookingVisaResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingVisaResult.wPaymentMethod;
                 rt.pBookingVisaResult.wOrderNo = (rt.pBookingVisaResult.wOrderNo = rt.pBookingVisaResult.wOrderNo ?? "0") == "" ? "0" : rt.pBookingVisaResult.wOrderNo;

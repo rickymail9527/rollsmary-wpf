@@ -1837,7 +1837,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingTourResultData.wBookingStatus != null && BookingTourResultData.wBookingStatus != "P") {
+            string tempStatus = BookingTourResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "RF" && tempStatus != "CL" && tempStatus != "UQ") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -1950,8 +1951,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeSaveBookingTourResult() {
-            if (BookingTourResultData.wBookingStatus != null && BookingTourResultData.wBookingStatus != "P"
-                 && BookingTourResultData.wBookingStatus != "CL" && BookingTourResultData.wBookingStatus != "UQ") {
+            string tempStatus = BookingTourResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrEmpty(BookingTourResultData.wRegion) || BookingTourResultData.wRegion.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wRegion)));
                     return false;
@@ -3158,7 +3159,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingTourRt rt) {
-            if (rt.pBookingTourResult.wBookingStatus == null || rt.pBookingTourResult.wBookingStatus == "P") {
+            string tempStatus = rt.pBookingTourResult?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingTourResult.wPaymentMethod = (rt.pBookingTourResult.wPaymentMethod = rt.pBookingTourResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingTourResult.wPaymentMethod;
                 rt.pBookingTourResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingTourResult.wOrderNo.Trim()) ? "0" : rt.pBookingTourResult.wOrderNo;

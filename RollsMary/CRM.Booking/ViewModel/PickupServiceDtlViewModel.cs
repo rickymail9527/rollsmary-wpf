@@ -1994,7 +1994,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeSaveBookingPickUpResult() {
-            if (!string.IsNullOrEmpty(BookingPickUpResultData.wBookingStatus) && BookingPickUpResultData.wBookingStatus != null && BookingPickUpResultData.wBookingStatus != "P" && BookingPickUpResultData.wBookingStatus != "CL" && BookingPickUpResultData.wBookingStatus != "UQ") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrWhiteSpace(PaymentMethod)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -2054,7 +2055,8 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingPickUpResultData.wBookingStatus != null && BookingPickUpResultData.wBookingStatus != "P") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDepReqForBooking)));
                     return false;
@@ -3373,7 +3375,8 @@ namespace CRM.Booking.ViewModel {
 
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingPickUpRt rt) {
-            if (BookingPickUpResultData.wBookingStatus == null || BookingPickUpResultData.wBookingStatus == "P") {
+            string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
+            if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "CL" || tempStatus == "RF") {
                 rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingPickUpResult.wPaymentMethod = (rt.pBookingPickUpResult.wPaymentMethod = rt.pBookingPickUpResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingPickUpResult.wPaymentMethod;
                 rt.pBookingPickUpResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingPickUpResult.wOrderNo.Trim()) ? "0" : rt.pBookingPickUpResult.wOrderNo;
