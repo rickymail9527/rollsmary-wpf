@@ -4249,13 +4249,13 @@ namespace CRM.Marketing.MarketingService {
         private string pCategoryCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pContactStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFromDateTimeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pToDateTimeField;
@@ -4267,6 +4267,16 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pCategoryCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pContactStatus {
+            get {
+                return this.pContactStatusField;
+            }
+            set {
+                this.pContactStatusField = value;
             }
         }
         
@@ -4287,16 +4297,6 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pFromDateTimeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
             }
         }
         

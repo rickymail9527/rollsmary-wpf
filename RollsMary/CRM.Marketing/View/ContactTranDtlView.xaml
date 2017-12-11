@@ -216,6 +216,16 @@
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wContactTranStatus}" />
+                    </TextBlock>
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding ContactTranStatusLst}"
+                        SelectedValue="{Binding ContactTranResultData.wContactStatus}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"
                     IsEnabled="False"
