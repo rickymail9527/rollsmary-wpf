@@ -1365,7 +1365,7 @@
 
                                                                                     <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTravelStatus}" DisplayMemberBinding="{Binding wTravelStatusStr}"/>
                                                                                     <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtIpadStatus}" DisplayMemberBinding="{Binding wIpadStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}"/>
-                                                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTableAmt_IPad}" DisplayMemberBinding="{Binding wTableAmt_IPad, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtTableAmt_IPad}" DisplayMemberBinding="{Binding wTableAmt_IPad, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
 
 
 
