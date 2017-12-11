@@ -85,6 +85,7 @@ namespace CRM.Inventory.ViewModel {
             __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
             __spvm.UcList1VM.SelectedValue = LoginInfo.wDept;
 
+            __departmentKey= LoginInfo.wDept;
             LoadData();
 
             base.Preload();
@@ -229,7 +230,7 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
                     pCounterRid = 0,
                     pIsDefault = ' ',
-                    pWarehouseRidXML = __warehouseRidXMLKeys.ToArray(),
+                    pWarehouseRidXML = __warehouseRidXMLKeys ==null ? null : __warehouseRidXMLKeys.ToArray(),
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,

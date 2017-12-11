@@ -146,7 +146,7 @@
                                                 IsEnabled="{Binding IsEnable}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
-                                                Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                                                Provider="{Binding OutDepartmentProvider}"
                                                 Text=""
                                                 Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>

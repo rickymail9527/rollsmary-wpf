@@ -99,6 +99,7 @@
     <Compile Include="Model\Extend\GetPurchaseLstResult.cs" />
     <Compile Include="Model\Extend\GetItemLstResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\DeptSuggestionProvider.cs" />
     <Compile Include="Provider\WarehouseSuggestionProvider.cs" />
     <Compile Include="Provider\CompNoSuggestionProvider.cs" />
     <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
