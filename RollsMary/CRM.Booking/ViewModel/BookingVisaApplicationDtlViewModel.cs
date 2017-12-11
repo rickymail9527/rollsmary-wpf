@@ -3606,7 +3606,7 @@ namespace CRM.Booking.ViewModel {
         public void SetDefualtValue(ActionBookingVisaRt rt) {
             string tempStatus = rt.pBookingVisaResult?.wBookingStatus ?? "P";
             if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "RF" || tempStatus == "CL") {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingVisaResult.wPaymentMethod = (rt.pBookingVisaResult.wPaymentMethod = rt.pBookingVisaResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingVisaResult.wPaymentMethod;
                 rt.pBookingVisaResult.wOrderNo = (rt.pBookingVisaResult.wOrderNo = rt.pBookingVisaResult.wOrderNo ?? "0") == "" ? "0" : rt.pBookingVisaResult.wOrderNo;
                 //rt.pBookingVisaResult.wTravelAgencyRid = rt.pBookingVisaResult.wTravelAgencyRid <= 0 ? 1 : rt.pBookingVisaResult.wTravelAgencyRid;
