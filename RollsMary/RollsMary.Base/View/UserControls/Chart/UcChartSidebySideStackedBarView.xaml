@@ -10,125 +10,117 @@
     xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:local="clr-namespace:RollsMary.Base.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    d:DesignHeight="430"
-    d:DesignWidth="430"
+    d:DesignHeight="400"
+    d:DesignWidth="800"
     Background="Transparent"
-    mc:Ignorable="d">
-    <DockPanel>
-        <DockPanel.Resources>
+    mc:Ignorable="d"
+    >
+    <StackPanel Margin="{Binding TotalMargin}" Orientation="Horizontal">
+        <StackPanel.Resources>
             <ResourceDictionary>
-
                 <dxc:BrushOverlayConverter x:Key="brushOverlayConverter" />
-                <dxc:CustomPie2DModel x:Key="customPieModel">
-                    <dxc:CustomPie2DModel.PointTemplate>
-                        <ControlTemplate>
-                            <Grid
-                                x:Name="model"
-                                Background="Transparent"
-                                Cursor="Hand"
-                                RenderTransformOrigin="0.5,0.5">
-                                <Grid.RenderTransform>
-                                    <ScaleTransform />
-                                </Grid.RenderTransform>
-                                <Ellipse
-                                    x:Name="keyPoint"
-                                    Fill="{Binding Path=PointColor, ConverterParameter=Gray, Converter={StaticResource brushOverlayConverter}}"
-                                    Stroke="Yellow"
-                                    StrokeThickness="0" />
-                                <Grid.Triggers>
-                                    <EventTrigger RoutedEvent="MouseEnter">
-                                        <BeginStoryboard>
-                                            <Storyboard TargetName="model">
-                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="keyPoint" Storyboard.TargetProperty="StrokeThickness">
-                                                    <EasingDoubleKeyFrame KeyTime="0:0:0.25" Value="3">
-                                                        <EasingDoubleKeyFrame.EasingFunction>
-                                                            <BackEase Amplitude="3" EasingMode="EaseOut" />
-                                                        </EasingDoubleKeyFrame.EasingFunction>
-                                                    </EasingDoubleKeyFrame>
-                                                    <EasingDoubleKeyFrame KeyTime="0:0:0.5" Value="2" />
-                                                </DoubleAnimationUsingKeyFrames>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                    <EventTrigger RoutedEvent="MouseLeave">
-                                        <BeginStoryboard>
-                                            <Storyboard TargetName="model">
-                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="keyPoint" Storyboard.TargetProperty="StrokeThickness">
-                                                    <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="2">
-                                                        <EasingDoubleKeyFrame.EasingFunction>
-                                                            <BackEase Amplitude="2" EasingMode="EaseOut" />
-                                                        </EasingDoubleKeyFrame.EasingFunction>
-                                                    </EasingDoubleKeyFrame>
-                                                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0" />
-                                                </DoubleAnimationUsingKeyFrames>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </Grid.Triggers>
-                                <Grid.InputBindings>
-                                    <MouseBinding
-                                        Command="{Binding Path=DataContext.ViewPieCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
-                                        CommandParameter="{Binding LabelText}"
-                                        MouseAction="LeftClick" />
-                                </Grid.InputBindings>
-                            </Grid>
-                        </ControlTemplate>
-                    </dxc:CustomPie2DModel.PointTemplate>
-                </dxc:CustomPie2DModel>
+                <DataTemplate x:Key="Template_ChartXYBar_BarNotText">
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        Cursor="Hand"
+                        Orientation="Horizontal">
+                        <StackPanel.InputBindings>
+                            <MouseBinding
+                                Command="{Binding Path=DataContext.ViewBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                CommandParameter="{Binding Text}"
+                                MouseAction="LeftClick" />
+                        </StackPanel.InputBindings>
+                    </StackPanel>
+                </DataTemplate>
             </ResourceDictionary>
-        </DockPanel.Resources>
-        <!--  Pie Chart  -->
-        <dxc:ChartControl
-            Width="{Binding ChartWidth}"
-            Height="{Binding ChartHeight}"
+        </StackPanel.Resources>
+
+        <StackPanel Orientation="Vertical">
+            <Label
+                Margin="-3,0,0,0"
+                HorizontalAlignment="Left"
+                Panel.ZIndex="1"
+                Content="{Binding AxisXTitle}" />
+
+            <dxc:ChartControl
+            Name="chart"
             BorderThickness="0"
-            Palette="{Binding PiePalette}">
-            <dxc:ChartControl.Diagram>
-                <dxc:SimpleDiagram2D>
-                    <dxc:SimpleDiagram2D.Series>
-                        <dxc:PieSeries2D
-                            x:Name="Series"
-                            AnimationAutoStartMode="SetStartState"
-                            ArgumentDataMember="wGroupDisplay"
-                            ArgumentScaleType="Qualitative"
-                            DataSource="{Binding Path=PieDataList}"
-                            HoleRadiusPercent="0"
-                            Model="{StaticResource ResourceKey=customPieModel}"
-                            Rotation="{Binding Path=ChartRotation}"
-                            SweepDirection="{Binding ChartSweepDirection}"
-                            ToolTipEnabled="False"
-                            ValueDataMember="wPercent">
-                            <dxc:PieSeries2D.Label>
-                                <dxc:SeriesLabel
-                                    dxc:PieSeries.LabelPosition="Outside"
-                                    ElementTemplate="{StaticResource Template_ChartPieText}"
-                                    RenderMode="Rectangle"
-                                    ResolveOverlappingMode="{Binding ChartResolveOverlappingMode}"
-                                    TextPattern="{}{A}"
+            AnimationMode="Disabled"
+            CrosshairEnabled="True"
+            DataSource="{Binding DataList}"
+            >
+                <!--<dxc:ChartControl.Legend>
+                <dxc:Legend
+                    HorizontalPosition="Right" />
+            </dxc:ChartControl.Legend>-->
+                <dxc:ChartControl.Diagram>
+                    <dxc:XYDiagram2D
+                    BarDistance="0.04"
+                    SeriesDataMember="GenderAge">
+                        <!--<dxc:XYDiagram2D.DefaultPane>
+                        <dxc:Pane
+                            MirrorHeight="100.0" >
+                            <dxc:BarStackedSeries2D.TotalLabel>
+                                <dxc:StackedBarTotalLabel
+                                    Visible="True"
+                                    TextPattern="{}{G}&#10;{TV:0,,.0}"
+                                    ResolveOverlappingMode="Default"/>
+                            </dxc:BarStackedSeries2D.TotalLabel>
+                        </dxc:Pane>
+                    </dxc:XYDiagram2D.DefaultPane>-->
+                        <dxc:XYDiagram2D.AxisX>
+                            <dxc:AxisX2D
+                            TickmarksLength="1">
+                            </dxc:AxisX2D>
+                        </dxc:XYDiagram2D.AxisX>
+                        <dxc:XYDiagram2D.AxisY>
+                            <dxc:AxisY2D>
+                                <dxc:AxisY2D.Title>
+                                    <dxc:AxisTitle
+                                    Content="客戶統計" />
+                                </dxc:AxisY2D.Title>
+                                <dxc:AxisY2D.Label>
+                                    <dxc:AxisLabel
+                                    TextPattern="{}{V1}" />
+                                </dxc:AxisY2D.Label>
+                            </dxc:AxisY2D>
+                        </dxc:XYDiagram2D.AxisY>
+                        <dxc:XYDiagram2D.SeriesTemplate>
+                            <dxc:BarSideBySideStackedSeries2D
+                            AnimationAutoStartMode="SetFinalState"
+                            CrosshairLabelPattern="{}{S}&#10;{V1}"
+                            ArgumentDataMember="Country"
+                            ValueDataMember="Population">
+                                <dxc:BarSideBySideStackedSeries2D.Label>
+                                    <dxc:SeriesLabel
+                                    TextPattern="{}{V1}"
+                                    ResolveOverlappingMode="Default"
                                     Visible="True" />
-                            </dxc:PieSeries2D.Label>
-                        </dxc:PieSeries2D>
-                    </dxc:SimpleDiagram2D.Series>
-                </dxc:SimpleDiagram2D>
-            </dxc:ChartControl.Diagram>
-            <dxc:ChartControl.Titles>
+                                </dxc:BarSideBySideStackedSeries2D.Label>
+                            </dxc:BarSideBySideStackedSeries2D>
+                        </dxc:XYDiagram2D.SeriesTemplate>
+                    </dxc:XYDiagram2D>
+                </dxc:ChartControl.Diagram>
+                <!--<dxc:ChartControl.Titles>
                 <dxc:Title
-                    HorizontalAlignment="Center"
-                    Content="{Binding Path=ChartTitle}"
                     Dock="Top"
-                    FontSize="19"
-                    FontWeight="Bold"
-                    Foreground="#5789D1">
-                    <dxc:Title.InputBindings>
-                        <MouseBinding
-                            Command="{Binding Path=DataContext.ViewPieCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DockPanel}}}"
-                            CommandParameter="{Binding}"
-                            MouseAction="LeftClick" />
-                    </dxc:Title.InputBindings>
-                </dxc:Title>
+                    HorizontalAlignment="Center">Population: Age Structure</dxc:Title>
+                <dxc:Title
+                    Dock="Top"
+                    HorizontalAlignment="Center"
+                    FontSize="16">Data estimate for end-2016</dxc:Title>
+                <dxc:Title
+                    Dock="Bottom"
+                    HorizontalAlignment="Right"
+                    FontSize="12"
+                    Foreground="Silver"
+                    Margin="0,10,0,0">From www.cia.gov</dxc:Title>
+            </dxc:ChartControl.Titles>-->
+            </dxc:ChartControl>
 
-            </dxc:ChartControl.Titles>
-        </dxc:ChartControl>
-
-    </DockPanel>
+            <StackPanel Margin="0,-23,0,0" HorizontalAlignment="Right">
+                <Label Content="{Binding AxisYTitle}" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
 </local:BaseCore>

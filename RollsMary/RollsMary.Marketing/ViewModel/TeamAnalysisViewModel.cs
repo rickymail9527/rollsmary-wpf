@@ -88,6 +88,19 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private UcChartSidebySideStackedBarViewModel _UcChartSidebySideStackedBarVM;
+        public UcChartSidebySideStackedBarViewModel UcChartSidebySideStackedBarVM {
+            get {
+                if (_UcChartSidebySideStackedBarVM == null) {
+                    _UcChartSidebySideStackedBarVM = new UcChartSidebySideStackedBarViewModel() {
+                        ChartTitle = Lang.txtLocation,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor
+                    };
+                }
+                return _UcChartSidebySideStackedBarVM;
+            }
+        }
+
         //private IBaseRepository __repository = new BaseRepository();
         //private string __ParentFunctionCd;
         //public string ParentFunctionCd { get { return __ParentFunctionCd; } set { Set(() => ParentFunctionCd, ref __ParentFunctionCd, value); LoadControl(); } }
@@ -197,6 +210,8 @@ namespace RollsMary.Marketing.ViewModel {
 
             //List<GetMD_AgentDataAnalysisResult> _dataList = ChartDbDemoRepository.GetMD_AgentDataAnalysis();
             //UcChartPieAccountMainStructureVM.PieDataList = _dataList;
+
+            UcChartSidebySideStackedBarVM.DataList = UcChartSidebySideStackedBarVM.GetDemoList();
         }
 
         private void LoadChartPieData<T>(T pDataList, MDChartTeamAnalsyisGroupType pGroupType) {

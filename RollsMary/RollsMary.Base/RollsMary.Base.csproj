@@ -388,6 +388,7 @@
     <Compile Include="ViewModel\SearchPanelV2ControlViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartSidebySideStackedBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedVerticalViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcMDChartTopInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartPieViewModel.cs" />

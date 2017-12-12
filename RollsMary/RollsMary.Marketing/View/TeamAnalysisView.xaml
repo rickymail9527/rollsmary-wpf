@@ -28,11 +28,13 @@
         </StackPanel>
 
         <StackPanel>
-            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
-                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
-                <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
-            </StackPanel>
+            <ScrollViewer>
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <ucChart:UcChartSidebySideStackedBarView DataContext="{Binding UcChartSidebySideStackedBarViewModel}" />
+                    <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                </StackPanel>
+            </ScrollViewer>
 
             <ItemsControl AlternationCount="2" ItemsSource="{Binding FilterControl}">
                 <ItemsControl.ItemTemplate>
