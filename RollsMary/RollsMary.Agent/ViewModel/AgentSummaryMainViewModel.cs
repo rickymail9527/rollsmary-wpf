@@ -352,8 +352,8 @@ namespace RollsMary.Agent.ViewModel {
                 return;
             }
 
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<RollsMary.Base.Model.Messages.AuthorizedMessage>(
-            new RollsMary.Base.Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+            UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
         }
 
 
