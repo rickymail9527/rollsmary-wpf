@@ -1,4 +1,5 @@
-﻿using RollsMary.Base.Model.Messages;
+﻿using RollsMary.Base.Model;
+using RollsMary.Base.Model.Messages;
 using RollsMary.Share.Global;
 using System.Linq;
 using System.Threading;
@@ -200,7 +201,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         }
 
+        public void UpdatePageAgentCodeIn(string pPageAgentCodeIn) {
+            __PageAgentCodeIn = pPageAgentCodeIn;
+            UcCRMBarAgentLastActivityViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCheckinActivitiesViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentFavoriteVIPHotelViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentScheduleViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCommentRequestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentExpensesRecordViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCommentComplainViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentPreferenceAndInterestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentMeetUpViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+        }
 
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentScheduleViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentExpensesRecordViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentPreferenceAndInterestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentMeetUpViewModel.UpdateAuthorized(pAuthorized);
+        }
         #endregion
 
         #region "private functions"

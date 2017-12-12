@@ -156,9 +156,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -179,7 +178,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 // 
                 case "SHOWTAB":
                     AuthorizedModel _Authorized = __Authorized;
-                    string _crmBarFunctionCd = (__BarCommentType == "R")? "CRMBAR_COMMENTREQUEST" : "CRMBAR_COMMENTCOMPLAIN";
+                    string _crmBarFunctionCd = (__BarCommentType == "R") ? "CRMBAR_COMMENTREQUEST" : "CRMBAR_COMMENTCOMPLAIN";
                     Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, _Authorized);
                     break;
                 default:

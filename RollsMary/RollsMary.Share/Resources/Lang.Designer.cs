@@ -11122,6 +11122,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 暱稱不能包含 小姐、少姐、先生 字眼.
+        /// </summary>
+        public static string msgAgent_Nickname_Error {
+            get {
+                return ResourceManager.GetString("msgAgent_Nickname_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 航機輸入不正確，請重新填寫.
         /// </summary>
         public static string msgAirlineError {
@@ -31372,6 +31381,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMsgNoRecord {
             get {
                 return ResourceManager.GetString("txtMsgNoRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 權限只能使用英文.
+        /// </summary>
+        public static string txtMsgOnlyEnglishCharacterAllowed {
+            get {
+                return ResourceManager.GetString("txtMsgOnlyEnglishCharacterAllowed", resourceCulture);
             }
         }
         

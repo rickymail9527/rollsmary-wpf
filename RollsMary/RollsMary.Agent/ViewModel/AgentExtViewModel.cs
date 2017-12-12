@@ -294,6 +294,14 @@ namespace RollsMary.Agent.ViewModel {
         }
         #endregion
 
+        public override bool Before_SaveCommand() {
+            if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+
         #region private functions
         private async void SaveData() {
             if (UcPhotoVM.NewPhoto && !string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossAgentCodeIn)) {

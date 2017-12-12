@@ -5090,7 +5090,35 @@ namespace RollsMary.Agent.AgentService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+<<<<<<< HEAD
         private decimal wTelbBPlayRatioField;
+=======
+        private System.Nullable<int> wStatusRecoverCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wStoreAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStoreLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStoreNegativeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wStoreNegativeAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStoreNoIntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSubCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelOtherField;
+>>>>>>> 201712_LittleTask
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTelbCreditField;
@@ -7466,7 +7494,24 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+<<<<<<< HEAD
         public string wAuOtherRemark {
+=======
+        public System.Nullable<int> wStatusRecoverCount {
+            get {
+                return this.wStatusRecoverCountField;
+            }
+            set {
+                if ((this.wStatusRecoverCountField.Equals(value) != true)) {
+                    this.wStatusRecoverCountField = value;
+                    this.RaisePropertyChanged("wStatusRecoverCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wStoreAmt {
+>>>>>>> 201712_LittleTask
             get {
                 return this.wAuOtherRemarkField;
             }
