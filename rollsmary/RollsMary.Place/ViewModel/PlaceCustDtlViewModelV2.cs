@@ -50,6 +50,7 @@ namespace RollsMary.Place.ViewModel {
         private List<GetRemark_PLACEResult> __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>();
         private List<GetRemark_PLACEResult> __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>();
         private GetCustWinLossStaffResult __custWinLossStaffResult = new GetCustWinLossStaffResult();
+
         #endregion
 
         public override void Set_ViewModel() {
@@ -1320,12 +1321,18 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (!Check_AgentNickname(UcAgentVM.wAgentNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
-
         private void OnSaveCommand() {
-            Before_SaveCommand();
+            if (!Before_SaveCommand()) {
+                return;
+            }
 
             if (CustWinLossData != null) {
                 if ((CustWinLossData.wStatus == 'C' && (CustWinLossData.wWinLoss == null || __UcDateVM_Out.wDate == null))

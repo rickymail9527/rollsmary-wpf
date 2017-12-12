@@ -1092,6 +1092,7 @@ namespace RollsMary.Marketing.ViewModel {
                 };
             } else {
                 VisTeamDetailLst = Visibility.Collapsed;
+                UcMDChartTopInfoVM.IsTeamDetailLst = false;
             }
         }
 

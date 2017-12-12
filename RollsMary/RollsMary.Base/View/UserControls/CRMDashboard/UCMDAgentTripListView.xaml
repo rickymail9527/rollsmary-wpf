@@ -515,6 +515,11 @@
                                                                                         <ImageBrush ImageSource="{Binding wMDBossPhotoImage}" />
 
                                                                                     </Ellipse.Fill>
+                                                                                    <Ellipse.ToolTip>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <Image Source="{Binding wMDBossPhotoImage}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                                                        </StackPanel>
+                                                                                    </Ellipse.ToolTip>
                                                                                 </Ellipse>
                                                                                 <StackPanel Orientation="Vertical">
                                                                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossCName}" />
