@@ -10,6 +10,7 @@ namespace RollsMary.Base.Helpers {
 
         public static MDTopAccountModel GetMDTopAccountData(List<GetMD_AgentDataAnalysisResult> pDataList) {
             MDTopAccountModel _accountData = new MDTopAccountModel();
+
             _accountData.UserName = GetGroupAgentName(pDataList, MDTopAccountType.UserName);
             _accountData.LeaderName = GetGroupAgentName(pDataList, MDTopAccountType.LeaderName);
             _accountData.TotalAchieveTeamRank = GetGroupAgentName(pDataList, MDTopAccountType.TotalAchieveTeamRank);
@@ -21,42 +22,39 @@ namespace RollsMary.Base.Helpers {
             _accountData.TotalRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingCNY);
             _accountData.TotalRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingOperate);
             _accountData.TotalRollingReturnM = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingReturnM);
-            _accountData.TotalOverSeaAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalOverSeaAgentCnt);
-            _accountData.TotalForeignAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalForeignAgentCnt);
-            _accountData.FlowAwayAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.FlowAwayAgentCnt);
+            _accountData.TotalOverSeaRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalOverSeaRolling);
+            _accountData.TotalForeignTourCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.TotalForeignTourCnt);
+            _accountData.CurrentMonthNewAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.CurrentMonthNewAgentCnt);
             _accountData.tmpRollingMultiple = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingRatio);
-            _accountData.FirstUseProdAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.FirstUseProdAgentCnt);
+            _accountData.CurrentMonthNewMarkerAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.CurrentMonthNewMarkerAgentCnt);
             _accountData.TotalAchieve = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalAchieve);
             _accountData.PlaceInAgentCustCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.PlaceInAgentCustCnt);
             _accountData.PlaceInAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.PlaceInAgentCnt);
             _accountData.PlaceInRate = GetGroupAgentCnt(pDataList, MDTopAccountType.PlaceInRate);
             _accountData.tmpCRMContactCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.ContactCnt);
             _accountData.tmpCRMUnContactAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.NoContactAgentCnt);
-
             _accountData.tmpCRMUnHanderDemandCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.TotalAdviceOpenCnt);
-
             _accountData.tmpCRMUnHanderComplaintCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.TotalComplaintOpenCnt);
-
             _accountData.tmpTotalAgentMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalMarkerAmtHKD);
-
             _accountData.tmpTotalAgentMarkerExpired = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalOverdueMarkerAmtHKD);
-
             _accountData.tmpTotalAgentMarkerRate = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalMarkerRatio);
-
             _accountData.TotalCreditAmtHKD = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalCreditAmtHKD);
-
             _accountData.TargetRollingCash = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCash);
-
             _accountData.TargetRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCNY);
-
             _accountData.TargetRollingMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMarker);
-
             _accountData.TargetRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingOperate);
-
             _accountData.Role = GetGroupCode(pDataList, MDTopAccountType.Role);
-            _accountData.GoalPercent = GetGroupAmtHKD(pDataList, MDTopAccountType.GoalPercent);
-
-
+            _accountData.CurrentMonthNewAgentRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.CurrentMonthNewAgentRolling);
+            _accountData.RetentionRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.RetentionRatio);
+            _accountData.BookingAgentRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.BookingAgentRatio);
+            _accountData.TargetRollingMultiple = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMultiple);
+            _accountData.TargetTotalOverseaRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetTotalOverseaRolling);
+            _accountData.TargetTotalForeignTourCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.TargetTotalForeignTourCnt);
+            _accountData.TargetCurrentMonthNewAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetCurrentMonthNewAgentCnt);
+            _accountData.TargetCurrentMonthNewAgentRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetCurrentMonthNewAgentRolling);
+            _accountData.TargetCurrentMonthNewMarkerAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetCurrentMonthNewMarkerAgentCnt);
+            _accountData.TargetRetentionRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetRetentionRatio);
+            _accountData.TargetBookingAgentRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetBookingAgentRatio);
 
             return _accountData;
         }
@@ -134,7 +132,6 @@ namespace RollsMary.Base.Helpers {
             return _data.wGroupCode;
             //return "";
         }
-
 
 
     }

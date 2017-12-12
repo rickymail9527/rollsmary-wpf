@@ -1,6 +1,7 @@
 ﻿using System;
 
 namespace RollsMary.Share.Global.Constants {
+
     public enum RpRadioEnum {
         EXP_M, // 過期 M
         ALL // 全部
@@ -36,6 +37,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum DepCondSearchType {
+
         /// <summary>
         /// Lang.global_txtChipTranTypeI, 存單
         /// </summary>
@@ -88,6 +90,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum RemoteOpType {
+
         /// <summary>
         /// Lang.txtRoll 轉碼
         /// </summary>
@@ -113,6 +116,7 @@ namespace RollsMary.Share.Global.Constants {
     /// CounterBalV2->
     /// </summary>
     public enum CounterBalActionType {
+
         /// <summary>
         /// BuyChipCurrMthRpt 操作
         /// </summary>
@@ -179,6 +183,7 @@ namespace RollsMary.Share.Global.Constants {
     /// Messenger.Default.Register  string (this, Action);
     /// </summary>
     public enum MessengerAction {
+
         /// <summary>
         /// 櫃數表或B數櫃數表刷新
         /// </summary>
@@ -188,6 +193,7 @@ namespace RollsMary.Share.Global.Constants {
         /// 借款還款後刷新
         /// </summary>
         RETURN_REFRESH,
+
         /// <summary>
         /// 返回上一個頁面(用于NotAllowToUseThisFunction）
         /// </summary>
@@ -203,6 +209,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum SysTableItemCode {
+
         /// <summary>
         /// 月息日
         /// </summary>
@@ -225,6 +232,7 @@ namespace RollsMary.Share.Global.Constants {
     ///        個人借貸, wIOUType = 'CH'
     /// </summary>
     public enum IOUType {
+
         /// <summary>
         /// 一般借貸
         /// </summary>
@@ -240,6 +248,7 @@ namespace RollsMary.Share.Global.Constants {
     /// MarkerLst-->
     /// </summary>
     public enum MarkerActionType {
+
         /// <summary>
         /// Marker
         /// </summary>
@@ -257,6 +266,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum SpecialMarkerActionType {
+
         /// <summary>
         ///還款
         /// </summary>
@@ -540,6 +550,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum RptEnum {
+
         /// <summary>
         /// 存碼現況總數表
         /// </summary>
@@ -962,6 +973,7 @@ namespace RollsMary.Share.Global.Constants {
 
     [Flags]
     public enum ActionType {
+
         /// <summary>
         /// No action
         /// </summary>
@@ -1049,6 +1061,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum RoleFunctionActionType {
+
         /// <summary>
         /// In menu or not
         /// </summary>
@@ -1087,6 +1100,7 @@ namespace RollsMary.Share.Global.Constants {
 
     [Flags]
     public enum PlaceActionType {
+
         /// <summary>
         /// None action
         /// </summary>
@@ -1149,6 +1163,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum Action_CheckingType {
+
         /// <summary>
         /// 經手人
         /// </summary>
@@ -1176,6 +1191,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum PopupResultType {
+
         /// <summary>
         /// 成功
         /// </summary>
@@ -1193,6 +1209,7 @@ namespace RollsMary.Share.Global.Constants {
     }
 
     public enum DialogType {
+
         /// <summary>
         /// 資訊
         /// <para>例:沒有數據,重新登錄</para>
@@ -1295,6 +1312,7 @@ namespace RollsMary.Share.Global.Constants {
 
     [Flags]
     public enum ActionCodeType {
+
         /// <summary>
         /// Action Code basic
         /// </summary>
@@ -1326,42 +1344,52 @@ namespace RollsMary.Share.Global.Constants {
     /// GetOpValue_SMSOperateCustStatus_ByKeyList用到的wTableName
     /// </summary>
     public enum OpValue_Table_SMSOpCust {
+
         /// <summary>
         /// mCurrency  on  eOperateTranDtl.wCapitalCurrCode = m.wCurrCode
         /// </summary>
         mCurrency,
+
         /// <summary>
         /// mCurrency_m2  on eOperateTranDtl.wCustCurrCode = m2.wCurrCode
         /// </summary>
         mCurrency_m2,
+
         /// <summary>
         /// mCurrency_m3  on eOperateTranDtl.wSettleCurrCode = m3.wCurrCode
         /// </summary>
         mCurrency_m3,
+
         /// <summary>
         /// mCustomer cust  on eOperateTran.wCustomerRID = cust.RowID
         /// </summary>
         mCustomer,
+
         /// <summary>
         /// mUsr u  on eOperateTranDtl.wUpdBy = u.RowID
         /// </summary>
         mUsr,
+
         /// <summary>
         /// mUsr u  on eOperateTranDtl.wFollowStaff = u.RowID
         /// </summary>
         mUsr_m2,
+
         /// <summary>
         /// mLookup mlup  on mlup.wType = 'PLAYTYPE' and mlup.wCode = eOperateTranDtl.wPlayType
         /// </summary>
         mLookup,
+
         /// <summary>
         /// mAgent mg eOperateTranDtl.wAgentCodeIn = mg.wAgentCodeIn
         /// </summary>
         mAgent,
+
         /// <summary>
         /// mAgent mg2  on mg2.wAgentCodeIn = eOperateTranDtl.wIntroducer
         /// </summary>
         mAgent_m2,
+
         /// <summary>
         /// mFollow on u.RowId = eOperateTranDtl.wFollowStaff
         /// </summary>
@@ -1436,22 +1464,31 @@ namespace RollsMary.Share.Global.Constants {
     /// ComparisonConverter, ComparisonToValueConverter
     /// </summary>
     public enum CompareType {
+
         //Contains()
         Contains = 0,
+
         //==
         Equals = 1,
+
         //a.ToLower() == b.ToLower()
         EqualsIgnoreCase = 2,
+
         //Color Equal
         ColorEquals = 3,
+
         //string.IsNullOrEmtpy()
         NullOrEmpty = 4,
+
         //>
         GT = 5,
+
         //>=
         GE = 6,
+
         //<
         LT = 7,
+
         //<=
         LE = 8
     }
@@ -1460,60 +1497,75 @@ namespace RollsMary.Share.Global.Constants {
     /// CalculationConverter
     /// </summary>
     public enum OperatorType {
+
         // +
         Add = 0,
+
         // -
         Minus = 1,
+
         // *
         Multiply = 2,
+
         // param / value
         DividedByValue = 3,
+
         // value / param
         DividedByParam = 4,
+
         // dt.AddDays(value)
         AddDays = 5
     }
 
-    #endregion
-
+    #endregion Converter
 
     #region "Marketing"
+
     /// <summary>
     /// 用于市場部 客戶數據分析
     /// </summary>
     public enum MDChartGroupType {
+
         /// <summary>
         /// 業績 --> 1.1 地區分佈
         /// </summary>
         Area,
+
         /// <summary>
-        /// 業績 --> 1.2 產品分佈 
+        /// 業績 --> 1.2 產品分佈
         /// </summary>
         Product,
+
         /// <summary>
         /// 業績 --> 1.3 現金及借貸業績比例
         /// </summary>
         RollingCashAndMarker,
+
         /// <summary>
         /// 業績 -->1.4 海外團出團次數
         /// </summary>
         ForeignTourCnt,
+
         /// <summary>
         /// 2.1 澳門產品分佈 pie
         /// </summary>
         AreaMacauProduct,
+
         /// <summary>
         /// 2.2 馬尼拉產品分佈 pie
         /// </summary>
         AreaManilaProduct,
+
         /// <summary>
         /// 2.3 海外廳轉碼分佈 pie
         /// </summary>
         AreaOversea,
+
         /// <summary>
-        /// 2.4 海外廳產品分佈  pie 
+        /// 2.4 海外廳產品分佈  pie
         /// </summary>
         AreaOverseaProduct,
+
         /// <summary>
         /// 3.1 入場-> 本月入場
         /// </summary>
@@ -1523,18 +1575,22 @@ namespace RollsMary.Share.Global.Constants {
         ///  3.2 入場-> 批額入場
         /// </summary>
         CreditPlaceIn,
+
         /// <summary>
         ///  3.3 入場-> 現金及借貸入場
         /// </summary>
         CashAndMarkerPlaceIn,
+
         /// <summary>
         ///  3.3 入場-> 類別
         /// </summary>
         TripType,
+
         /// <summary>
         ///  3.3 入場-> 入場禮遇
         /// </summary>
         PlaceInGift,
+
         /// <summary>
         ///  3.3 入場-> 入場記錄
         /// </summary>
@@ -1544,6 +1600,7 @@ namespace RollsMary.Share.Global.Constants {
         /// 借貸-> 批額戶口
         /// </summary>
         Credit,
+
         /// <summary>
         /// 借貸-> 過期額
         /// </summary>
@@ -1568,16 +1625,19 @@ namespace RollsMary.Share.Global.Constants {
         /// 本月戶口接觸
         /// </summary>
         ContactAgentCnt,
+
         /// <summary>
         /// 本月接觸類型
         /// </summary>
         ContactTypeAgentCnt,
+
         /// <summary>
         /// 累計約見/需求/投訴
         /// </summary>
         ContactTypeCnt,
+
         /// <summary>
-        /// 需求及投訴個案 
+        /// 需求及投訴個案
         /// </summary>
         AgentComplaintCnt,
 
@@ -1590,9 +1650,7 @@ namespace RollsMary.Share.Global.Constants {
         /// 戶口結構-> 戶口主結構
         /// </summary>
         AccountMainStructure
-
     }
-
 
     /// <summary>
     /// 市場部Pie Chart按哪些值來顯示百分比
@@ -1608,26 +1666,29 @@ namespace RollsMary.Share.Global.Constants {
     public enum MDChartBarType {
         Rolling,
         WinLoss
-
     }
 
     /// <summary>
     ///  客戶數據分析頁面Top上面的數據
     /// </summary>
     public enum MDTopAccountType {
+
         /// <summary>
         /// 1.登入系統市場部同事 (如登入者已經是TEAM LEADER, (1) & (2) 姓名會相同)
         /// </summary>
         UserName,
+
         /// <summary>
         /// 2.登入系統市場部同事TEAM LEADER
         /// </summary>
         LeaderName,
+
         /// <summary>
         /// 3.同TEAM 同事之間的業績排名 (如登入者是TEAM LEADER, 不用顯示排名)
         /// </summary>
 
         TotalAchieveTeamRank,
+
         /// <summary>
         /// 4.登入系統市場部同事下的戶口數量 (如登入者是TEAM LEADER, 包含所有TEAM MEMBER的所有戶口數)
         /// </summary>
@@ -1642,139 +1703,203 @@ namespace RollsMary.Share.Global.Constants {
         /// 6.新移除的戶口數量(7天; 詳情請參考Layer 2)
         /// </summary>
         NewRemoveAgentCnt,
+
         /// <summary>
         /// 7.所有跟進戶口總M轉碼 (HKD) *指不包"現金"類型轉碼
         /// </summary>
         TotalRollingMarker,
+
         /// <summary>
         /// 8.所有跟進戶口現金轉碼 (HKD)
         /// </summary>
         TotalRollingCash,
+
         /// <summary>
         /// 9.所有跟進戶口CNY轉碼 (CNY)
         /// </summary>
 
         TotalRollingCNY,
+
         /// <summary>
         /// 10.所有跟進戶口營運轉碼 (HKD)
         /// </summary>
         TotalRollingOperate,
+
         /// <summary>
         /// 11.所有跟進戶口已回M轉碼 (HKD)
         /// </summary>
         TotalRollingReturnM,
-        /// <summary>
-        /// 12.所有跟進戶口有到海外廳轉碼獨立戶口數量 
-        /// </summary>
 
-        TotalOverSeaAgentCnt,
         /// <summary>
-        /// 13.所有跟進戶口有出海外團獨立戶口數量 
+        /// 12.所有跟進戶口海外廳轉碼(HKD), 韓國,澳洲,越南加總3個海外廳總轉碼(不包括菲律賓及馬尼拉)
         /// </summary>
+        TotalOverSeaRolling,
 
-        TotalForeignAgentCnt,
         /// <summary>
-        /// 14.所有跟進戶口90天或以上沒有入場記錄戶口數量
+        /// 13.所有跟進戶口出海外團出團次數, 戶口在海外點開工團次(相同週期),(相同地點)(只計一團次)
         /// </summary>
+        TotalForeignTourCnt,
 
-        FlowAwayAgentCnt,
         /// <summary>
-        /// 15.所有跟進戶口有批額的戶口總轉碼數除以總批額數 
+        /// 14.所有跟進戶口當月新開戶口數量
+        /// </summary>
+        CurrentMonthNewAgentCnt,
+
+        /// <summary>
+        /// 15.所有跟進戶口有批額的戶口總轉碼數除以總批額數
         /// </summary>
         TotalRollingRatio,
 
         /// <summary>
-        /// 16.所有跟進戶口本月首次進行[A數]/[B數]/[電投]/[營運]/[人民幣數]的獨立戶口數量
-        /// </summary>
-        FirstUseProdAgentCnt,
-
-        /// <summary>
-        /// 17.所有跟進戶口本月總轉碼 (A數+B數+營運+海外團) (HKD)
+        /// 16.所有跟進戶口本月總轉碼 (A數+B數+營運+海外團) (HKD)
         /// </summary>
         TotalAchieve,
 
         /// <summary>
-        /// 18.所有跟進戶口場面入場(客人)入場次數
+        /// 17.所有跟進戶口場面入場(客人)入場次數
         /// </summary>
         PlaceInAgentCustCnt,
 
         /// <summary>
-        /// 19.所有跟進戶口場面入場獨立戶口數量 
+        /// 18.所有跟進戶口場面入場獨立戶口數量
         /// </summary>
         PlaceInAgentCnt,
 
         /// <summary>
-        /// 20.所有跟進戶口場面入場獨立戶口數量除以所有跟進戶口% 
+        /// 19.所有跟進戶口場面入場獨立戶口數量除以所有跟進戶口%
         /// </summary>
         PlaceInRate,
 
         /// <summary>
-        /// 21.所有跟進戶口CRM 接觸記錄 (包括入場接獨, 約見, 應酬, 致電, 飯局, 數碼通訊) 次數 
+        /// 20.所有跟進戶口CRM 接觸記錄 (包括入場接獨, 約見, 應酬, 致電, 飯局, 數碼通訊) 次數
         /// </summary>
         ContactCnt,
+
         /// <summary>
-        /// 22.所大跟進戶口本月未進行CRM接觸的獨立戶口數量 
+        /// 21.所大跟進戶口本月未進行CRM接觸的獨立戶口數量
         /// </summary>
         NoContactAgentCnt,
 
         /// <summary>
-        /// 23.所有跟進戶口CRM未處理的需求個案
+        /// 22.所有跟進戶口CRM未處理的需求個案
         /// </summary>
         TotalAdviceOpenCnt,
+
         /// <summary>
-        /// 24.所有跟進戶口CRM未處理的投訴個案
+        /// 23.所有跟進戶口CRM未處理的投訴個案
         /// </summary>
         TotalComplaintOpenCnt,
+
         /// <summary>
-        /// 25.所有跟進戶口總M大數 (HKD)
+        /// 24.所有跟進戶口總M大數 (HKD)
         /// </summary>
         TotalMarkerAmtHKD,
 
-
         /// <summary>
-        /// 26.所有跟進戶口總過期M大數 (HKD)
+        /// 25.所有跟進戶口總過期M大數 (HKD)
         /// </summary>
         TotalOverdueMarkerAmtHKD,
+
         /// <summary>
-        /// 27.所有跟進戶口總M大數除以總批額%
+        /// 26.所有跟進戶口總M大數除以總批額%
         /// </summary>
 
         TotalMarkerRatio,
 
         /// <summary>
-        /// 28.總批額
+        /// 27.總批額
         /// </summary>
         TotalCreditAmtHKD,
 
         /// <summary>
-        /// 29.目標M轉碼
+        /// 28.目標M轉碼
         /// </summary>
         TargetRollingMarker,
 
         /// <summary>
-        /// 30.目標現金轉碼
+        /// 29.目標現金轉碼
         /// </summary>
         TargetRollingCash,
 
         /// <summary>
-        /// 31.目標營運轉碼
+        /// 30.目標營運轉碼
         /// </summary>
         TargetRollingOperate,
 
         /// <summary>
-        /// 32.目標人民幣轉碼
+        /// 31.目標人民幣轉碼
         /// </summary>
         TargetRollingCNY,
 
         /// <summary>
-        /// 33.身份
+        /// 32.身份
         /// </summary>
         Role,
 
         /// <summary>
-        /// 34.達標率
+        /// 33.達標率
         /// </summary>
-        GoalPercent
+        GoalPercent,
+
+        /// <summary>
+        /// 34.新開戶轉碼(億)
+        /// </summary>
+        CurrentMonthNewAgentRolling,
+
+        /// <summary>
+        /// 35.新批M戶口
+        /// </summary>
+        CurrentMonthNewMarkerAgentCnt,
+
+        /// <summary>
+        /// 36.回頭率
+        /// </summary>
+        RetentionRatio,
+
+        /// <summary>
+        /// 37.預約戶比例
+        /// </summary>
+        BookingAgentRatio,
+
+        /// <summary>
+        /// 38.目標轉碼倍數
+        /// </summary>
+        TargetRollingMultiple,
+
+        /// <summary>
+        /// 39.目標海外廳轉碼
+        /// </summary>
+        TargetTotalOverseaRolling,
+
+        /// <summary>
+        /// 40.目標海外點團次
+        /// </summary>
+        TargetTotalForeignTourCnt,
+
+        /// <summary>
+        /// 41.目標新開戶
+        /// </summary>
+        TargetCurrentMonthNewAgentCnt,
+
+        /// <summary>
+        /// 42.目標新開戶轉碼
+        /// </summary>
+        TargetCurrentMonthNewAgentRolling,
+
+        /// <summary>
+        /// 43.目標新批M戶口
+        /// </summary>
+        TargetCurrentMonthNewMarkerAgentCnt,
+
+        /// <summary>
+        /// 44.目標回頭率
+        /// </summary>
+        TargetRetentionRatio,
+
+        /// <summary>
+        /// 45.目標預約戶比例
+        /// </summary>
+        TargetBookingAgentRatio
     }
 
     /// <summary>
@@ -1790,7 +1915,6 @@ namespace RollsMary.Share.Global.Constants {
         AccountStructure
     }
 
-
     /// <summary>
     /// 市場部數據分析Page->點Detail時換View
     ///  （LAYER 1 > 2 只是換了下面的VIEW, TOP 不要重新LOAD）
@@ -1801,5 +1925,6 @@ namespace RollsMary.Share.Global.Constants {
         NewAssign,
         Transfer
     }
+
     #endregion "Marketing"
 }
