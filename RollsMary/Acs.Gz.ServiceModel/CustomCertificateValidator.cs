@@ -1,13 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
-using System.ServiceModel;
-using System.ServiceModel.Description;
-using System.Security.Cryptography.X509Certificates;
 using System.IdentityModel.Selectors;
+using System.Security.Cryptography.X509Certificates;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
     /// <summary>
     /// A class derived from X509CertificateValidator to validate the client certificate using a specific 
     /// list of certificates.

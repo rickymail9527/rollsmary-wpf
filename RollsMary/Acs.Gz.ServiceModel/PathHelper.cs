@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
     /// <summary>
     /// Static class with path related methods.
     /// </summary>

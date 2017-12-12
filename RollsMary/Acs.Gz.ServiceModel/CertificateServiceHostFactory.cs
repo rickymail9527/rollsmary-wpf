@@ -1,11 +1,8 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.ServiceModel;
 using System.ServiceModel.Activation;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
 
     //ISS .svc example
     //<%@ServiceHost Service="YourCalculatorService"
