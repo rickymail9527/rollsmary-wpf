@@ -280,6 +280,10 @@ namespace CRM.Inventory.ViewModel {
                     pInToDt = __InToDt,
                     pMovementStatus = __movementstatusKey,
                     pAgentCodeIn = __agentCodeKey,
+                    pOutDepartmentCode = "",
+                    pOutWarehouseRidXML = null,
+                    pInDepartmentCode = "",
+                    pInWarehouseRidXML = null,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
@@ -340,7 +344,7 @@ namespace CRM.Inventory.ViewModel {
 
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 }
-                
+
                 WarehouseLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

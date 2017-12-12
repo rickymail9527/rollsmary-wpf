@@ -262,6 +262,8 @@ namespace CRM.Inventory.ViewModel {
                     pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                     pRefNo = __refnoKey,
                     pAgentCodeIn = __agentCodeKey,
+                    pDepartmentCode = "",
+                    pWarehouseRidXML = null,
                     pSalesFromDt = __fromDate,
                     pSalesToDt = __toDate,
                     pSalesStatus = string.IsNullOrEmpty(__salesStatusKey) ? "" : __salesStatusKey,

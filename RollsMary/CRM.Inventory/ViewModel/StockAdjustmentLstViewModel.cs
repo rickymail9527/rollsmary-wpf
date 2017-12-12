@@ -263,6 +263,8 @@ namespace CRM.Inventory.ViewModel {
                     pAdjustToDt = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDateTime : null,
                     pAdjustmentStatus = string.IsNullOrEmpty(__adjustmentStatusKey) ? "" : __adjustmentStatusKey,
                     pAgentCodeIn = __agentCodeKey,
+                    pDepartmentCode = "",
+                    pWarehouseRidXML = null,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
