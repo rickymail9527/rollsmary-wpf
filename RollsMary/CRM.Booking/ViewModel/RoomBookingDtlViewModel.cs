@@ -1958,7 +1958,7 @@ namespace CRM.Booking.ViewModel {
                         GetBookingHotelResult[] _lst = _u.wLst;
                         RoomBookingHotelResult = new ObservableCollection<GetBookingHotelResult>(_lst)[0];
                         //更新当前房间预订状态
-                        RoomBookingDetailsResultData.wBookingStatus = RoomBookingHotelResult.wBookingStatus;
+                        //RoomBookingDetailsResultData.wBookingStatus = RoomBookingHotelResult.wBookingStatus;--房间的状态 不应该和酒店的状态一样
                         RoomBookingDetailsResultData.wHasClientGetKey = roomBookingDetails.wHasClientGetKey;
                         RoomBookingDetailsResultData.wHasStaffGetKey = roomBookingDetails.wHasStaffGetKey;
                         //fiexd bug 進入「更改入住日期」續房或其他更改動作後，系統會把房間預訂的场馆及户口数据 变得跟酒店预订的一樣
@@ -1983,6 +1983,7 @@ namespace CRM.Booking.ViewModel {
                         BookingNumber = _bookingNo;
                         UcStrCounterAndAccountVM.IsEditMode = true;
                         Status = roomBookingDetails.wBookingStatus.Trim();
+                        UCDebitDateVM.wCancelReason = UCDebitDateVM.wCancelReason ?? BookingResultData.wCancelReasonCd;
                         RoomNumber = roomBookingDetails.wRoomNo;
                         BookingNumber = BookingNumber.Split('-')[0];
                         DisplayAgencyHotel = (roomBookingDetails.wDisplayAgencyHotel == 'Y');
