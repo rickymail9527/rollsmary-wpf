@@ -2697,6 +2697,115 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckIVRRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetCheckIVRRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCheckAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIVRPwdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pPageAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCheckAgentCodeIn {
+            get {
+                return this.pCheckAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCheckAgentCodeInField, value) != true)) {
+                    this.pCheckAgentCodeInField = value;
+                    this.RaisePropertyChanged("pCheckAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGuid {
+            get {
+                return this.pGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
+                    this.pGuidField = value;
+                    this.RaisePropertyChanged("pGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIVRPwd {
+            get {
+                return this.pIVRPwdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIVRPwdField, value) != true)) {
+                    this.pIVRPwdField = value;
+                    this.RaisePropertyChanged("pIVRPwd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pPageAgentCodeIn {
+            get {
+                return this.pPageAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pPageAgentCodeInField, value) != true)) {
+                    this.pPageAgentCodeInField = value;
+                    this.RaisePropertyChanged("pPageAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckActionAuthorityRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class GetCheckActionAuthorityRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -18576,6 +18685,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDTeamContactRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckIVRRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -19538,6 +19648,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDTeamContactRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckIVRRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -19904,6 +20015,29 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckIVRRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetCheckIVRRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.GetCheckIVRResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.GetCheckIVRResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -26205,6 +26339,51 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossAgentCodeInField, value) != true)) {
                     this.wMDBossAgentCodeInField = value;
                     this.RaisePropertyChanged("wMDBossAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckIVRResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
+    [System.SerializableAttribute()]
+    public partial class GetCheckIVRResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wResultField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
+                    this.wResultField = value;
+                    this.RaisePropertyChanged("wResult");
                 }
             }
         }
@@ -54360,6 +54539,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetMDBossPhoto_ByAgentCodeIn", ReplyAction="http://tempuri.org/IBaseService/GetMDBossPhoto_ByAgentCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckIVR", ReplyAction="http://tempuri.org/IBaseService/GetCheckIVRResponse")]
+        RollsMary.Base.BaseService.GetCheckIVRRp GetCheckIVR(RollsMary.Base.BaseService.GetCheckIVRRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckIVR", ReplyAction="http://tempuri.org/IBaseService/GetCheckIVRResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCheckIVRRp> GetCheckIVRAsync(RollsMary.Base.BaseService.GetCheckIVRRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -55250,6 +55435,14 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeInAsync(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRt pRt) {
             return base.Channel.GetMDBossPhoto_ByAgentCodeInAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.GetCheckIVRRp GetCheckIVR(RollsMary.Base.BaseService.GetCheckIVRRt pRt) {
+            return base.Channel.GetCheckIVR(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCheckIVRRp> GetCheckIVRAsync(RollsMary.Base.BaseService.GetCheckIVRRt pRt) {
+            return base.Channel.GetCheckIVRAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt) {

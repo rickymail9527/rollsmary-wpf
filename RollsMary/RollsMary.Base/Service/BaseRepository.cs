@@ -1990,5 +1990,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt) {
+            GetCheckIVRRp _rtn = new GetCheckIVRRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCheckIVR(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

@@ -2532,5 +2532,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+
+        public GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt) {
+            GetCheckIVRRp _rp = new GetCheckIVRRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetCheckIVR(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }

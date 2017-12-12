@@ -579,6 +579,35 @@ namespace RollsMary.Base.ViewModel {
                     break;
 
                 case Action_CheckingType.IVR:
+                    //Double Checking for IVR
+                    if (SysInfo.IVR != null) {
+                        try {
+
+                            string _CiscoGuid = "";
+                            if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                                _CiscoGuid = SysInfo.CiscoIn.Guid;
+                            }
+                            if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                                _CiscoGuid = SysInfo.CiscoOut.Guid;
+                            }
+
+                            GetCheckIVRRp _rp = _repository.GetCheckIVR(new GetCheckIVRRt() {
+                                pIVRPwd = SysInfo.IVR.wIVRpw,
+                                pAgentCodeIn = SysInfo.IVR.wAgentCodeIn,
+                                pCheckAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn,
+                                pPageAgentCodeIn = __PageAgentCodeIn,
+                                pGuid = _CiscoGuid
+                            });
+
+                            if (_rp.wLst.FirstOrDefault().wResult == "N") {
+                                SysInfo.IVR = null;
+                            }
+
+                        } catch (Exception) {
+                            SysInfo.IVR = null;
+                        }
+                    }
+
                     if (SysInfo.IVR != null) {
                         if (SysInfo.IVR.wExpireDateTime > DateTime.UtcNow.AddHours(8) && SysInfo.IVR.wAgentCodeIn == __PageAgentCodeIn) {
 

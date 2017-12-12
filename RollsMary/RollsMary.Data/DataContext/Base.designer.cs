@@ -988,6 +988,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetMDTeamAnalysisResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCheckIVR")]
+		public ISingleResult<GetCheckIVRResult> GetCheckIVR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pIVRPwd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCheckAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pPageAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pGuid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pIVRPwd, pAgentCodeIn, pCheckAgentCodeIn, pPageAgentCodeIn, pGuid);
+			return ((ISingleResult<GetCheckIVRResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentByAgentCode_UserControl")]
 		public ISingleResult<GetAgentByAgentCode_UserControlResult> GetAgentByAgentCode_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeTerminate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation)
 		{
@@ -41577,6 +41584,32 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wGoalPercent != value))
 				{
 					this._wGoalPercent = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCheckIVRResult
+	{
+		
+		private string _wResult;
+		
+		public GetCheckIVRResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResult", DbType="VarChar(1)")]
+		public string wResult
+		{
+			get
+			{
+				return this._wResult;
+			}
+			set
+			{
+				if ((this._wResult != value))
+				{
+					this._wResult = value;
 				}
 			}
 		}

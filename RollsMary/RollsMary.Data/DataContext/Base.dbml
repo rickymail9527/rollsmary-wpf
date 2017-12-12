@@ -3189,6 +3189,16 @@
       <Column Name="wGoalPercent" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCheckIVR" Method="GetCheckIVR">
+    <Parameter Name="pIVRPwd" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCheckAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPageAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetCheckIVRResult">
+      <Column Name="wResult" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetAgentByAgentCode_UserControl" Method="GetAgentByAgentCode_UserControl">
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
