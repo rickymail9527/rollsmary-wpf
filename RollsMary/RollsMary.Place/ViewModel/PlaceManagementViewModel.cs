@@ -238,6 +238,20 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private decimal _wMaxWidth = 2000;
+        public decimal wMaxWidth {
+            get {
+                return _wMaxWidth;
+            }
+            set {
+                Set(() => wMaxWidth, ref _wMaxWidth, value);
+
+
+            }
+        }
+
+
+
         private UcCompanyViewModel _UcCompanyVM;
         public UcCompanyViewModel UcCompanyVM {
             get {
@@ -2035,7 +2049,7 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnRightBarClickCommand() {
             ShowCRMRightBar = !ShowCRMRightBar;
-
+            wMaxWidth = ShowCRMRightBar ? 1550 : 2000;
         }
 
 
