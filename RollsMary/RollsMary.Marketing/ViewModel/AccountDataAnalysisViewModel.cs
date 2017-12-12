@@ -1014,6 +1014,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAccountMainStructureVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAccountMainStructure,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1028,6 +1030,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAccountMainStructure_SummaryVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAccountMainStructure_Summary,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsSummaryColor,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1042,6 +1046,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAllAccountVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAllAccount,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1056,6 +1062,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAllCountHeadVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAllCountHead,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1070,6 +1078,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAllAgentVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAllAgent,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1084,6 +1094,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAllGamblersVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAllGamblers,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1098,6 +1110,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAllCreditAccountVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAllCreditAccount,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1112,6 +1126,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieAgentCreditVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAgentCredit,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -1126,6 +1142,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieGamblersCreditVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtGamblersCredit,
                         ColorOptList = MDChartAccountStructureColorOptLst.OptionsColor2,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

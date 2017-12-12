@@ -352,5 +352,45 @@ namespace RollsMary.Marketing.Helpers {
             return _ChartRotation;
         }
 
+        public static List<ChartXYBarModel> GetXYBarDataList(List<GetMD_AgentLocationDataAnalysisResult> pDataList) {
+            List<ChartXYBarModel> _barDataList = new List<ChartXYBarModel>();
+            if (pDataList == null || pDataList.Count() == 0) {
+                return _barDataList;
+            }
+
+            int _totalAgentCnt = (int)pDataList.Sum(s => s.wGroupAgentCnt + s.wGroupOtherCnt);
+            foreach (GetMD_AgentLocationDataAnalysisResult _item in pDataList) {
+                string _barDesc = string.Empty;
+                int _totalNoOfAgent = 0;
+                decimal _ratio;
+                decimal _allRatio;
+
+                _totalNoOfAgent = (int)(_item.wGroupAgentCnt + _item.wGroupOtherCnt);
+                _allRatio = (decimal)(_totalAgentCnt == 0 ? 0 : _totalNoOfAgent / _totalAgentCnt);
+
+                //Count
+                _ratio = (decimal)(_totalNoOfAgent == 0 ? 0 : _item.wGroupAgentCnt / _totalNoOfAgent);
+                _barDesc = string.Format("{0}, {1} : {2:P0}, {3} : {4}, {5} : {6:P0}", _item.wGroupAgentCnt ?? 0, Lang.txtMDChartTeamIndividualRatio,
+                    Lang.txtMDChartTeamAgent, _totalNoOfAgent, _ratio, Lang.txtMDChartTeamAgentRatio, _allRatio);
+                _barDataList.Add(GetNewChartXYBar(_item.wGroupAgentCnt ?? 0, _barDesc, _item.wGroupName, Lang.txtMDChartTeamCountAgent));
+
+                //NotCount
+                _ratio = (decimal)(_totalNoOfAgent == 0 ? 0 : _item.wGroupOtherCnt / _totalNoOfAgent);
+                _barDesc = string.Format("{0}, {1} : {2:P0}, {3} : {4}, {5} : {6:P0}", _item.wGroupOtherCnt ?? 0, Lang.txtMDChartTeamIndividualRatio,
+                    Lang.txtMDChartTeamAgent, _totalNoOfAgent, _ratio, Lang.txtMDChartTeamAgentRatio, _allRatio);
+                _barDataList.Add(GetNewChartXYBar(_item.wGroupOtherCnt ?? 0, _barDesc, _item.wGroupName, Lang.txtMDChartTeamNotCountAgent));
+            };
+
+            return _barDataList;
+        }
+
+        private static ChartXYBarModel GetNewChartXYBar(int pBarValue, string pBarDesc, string pArgumentDesc, string pGroupTypeCode) {
+            return new ChartXYBarModel() {
+                wBarValue = pBarValue,
+                wBarDesc = pBarDesc,
+                wArgumentDesc = pArgumentDesc,
+                wGroupTypeCode = pGroupTypeCode
+            };
+        }
     }
 }

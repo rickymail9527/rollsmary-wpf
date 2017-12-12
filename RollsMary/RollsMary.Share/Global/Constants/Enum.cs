@@ -1944,7 +1944,7 @@ namespace RollsMary.Share.Global.Constants {
 
     /// <summary>
     /// 市場部 Chart ->Tab類型，用于Load數據時分TabType
-    ///Top(Top總數部分),Achieve(業績),PlaceIn(入場),Marker(借貸),Contact(接觸)
+    ///Top(Top總數部分),Achieve(業績),PlaceIn(入場),Marker(借貸),Contact(接觸), AccountStructure (戶口結構)
     /// </summary>
     public enum MDChartTabType {
         Top,

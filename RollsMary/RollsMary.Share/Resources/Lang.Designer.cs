@@ -29208,6 +29208,60 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 組別比較.
+        /// </summary>
+        public static string txtMDChartTeam {
+            get {
+                return ResourceManager.GetString("txtMDChartTeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總戶口.
+        /// </summary>
+        public static string txtMDChartTeamAgent {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 大圍比佔百分比.
+        /// </summary>
+        public static string txtMDChartTeamAgentRatio {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamAgentRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 計流量戶.
+        /// </summary>
+        public static string txtMDChartTeamCountAgent {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamCountAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 自身比較佔百分比.
+        /// </summary>
+        public static string txtMDChartTeamIndividualRatio {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamIndividualRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不計流量戶.
+        /// </summary>
+        public static string txtMDChartTeamNotCountAgent {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamNotCountAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本月駐場接觸.
         /// </summary>
         public static string txtMDContactCount {

@@ -24454,4 +24454,22 @@
   <data name="typeTeamAnalysis_Core" xml:space="preserve">
     <value>客戶組別分析</value>
   </data>
+  <data name="txtMDChartTeam" xml:space="preserve">
+    <value>組別比較</value>
+  </data>
+  <data name="txtMDChartTeamAgent" xml:space="preserve">
+    <value>總戶口</value>
+  </data>
+  <data name="txtMDChartTeamAgentRatio" xml:space="preserve">
+    <value>大圍比佔百分比</value>
+  </data>
+  <data name="txtMDChartTeamCountAgent" xml:space="preserve">
+    <value>計流量戶</value>
+  </data>
+  <data name="txtMDChartTeamIndividualRatio" xml:space="preserve">
+    <value>自身比較佔百分比</value>
+  </data>
+  <data name="txtMDChartTeamNotCountAgent" xml:space="preserve">
+    <value>不計流量戶</value>
+  </data>
 </root>

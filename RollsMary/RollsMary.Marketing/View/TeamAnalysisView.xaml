@@ -22,7 +22,7 @@
         <StackPanel>
             <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.typeTeamAnalysis_Core}" />
         </StackPanel>
-        
+
         <StackPanel>
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
         </StackPanel>
@@ -30,18 +30,17 @@
         <StackPanel>
             <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                 <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
             </StackPanel>
-            
-            <ItemsControl ItemsSource="{Binding FilterControl}" AlternationCount="2">
+
+            <ItemsControl AlternationCount="2" ItemsSource="{Binding FilterControl}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Left">
-                                <local:SearchPanelV2ControlView DataContext="{Binding SPV2CtlVM}"/>
+                                <local:SearchPanelV2ControlView DataContext="{Binding SPV2CtlVM}" />
                             </StackPanel>
-                            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
-
-                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" DockPanel.Dock="Right" />
                         </DockPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
