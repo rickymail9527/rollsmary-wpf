@@ -21,13 +21,28 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             __valCollect = valCollect;
             base.InitParam();
         }
+
         public byte[] ExportExcelReport() {
+            ReportInfo _info = new ReportInfo();
+            ///2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東
+            ///ON OFF FLAG ,  IS_ENABLE_COMPGROUP_ROLLINGSHARE="Y"時,用CompGroup
+            if (_info.GetIsEnableCompGroupRollingShare()) {
+                return CompGroupRollingShare_ExportExcelReport();
+            } else {
+                return MacauManilaRollingShare_ExportExcelReport();
+            }
+        }
+        /// <summary>
+        /// 2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東
+        /// </summary>
+        /// <returns></returns>
+        public byte[] CompGroupRollingShare_ExportExcelReport() {
             int _sBase = 10000;
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
 
-            string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShareTemp.xlsx";
+            string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShare_CompGroupTemp.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
                 List<GetRptRollingShareResult> _lst = new List<GetRptRollingShareResult>();
@@ -233,11 +248,13 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             return __streamArr;
         }
 
+
+
         /// <summary>
-        /// 2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東,  以下是未修改前的版本, Backup已经不用,
+        /// 2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東,  以下是未修改前的版本,
         /// </summary>
         /// <returns></returns>
-        public byte[] Old_ExportExcelReport() {
+        public byte[] MacauManilaRollingShare_ExportExcelReport() {
             int _sBase = 10000;
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
