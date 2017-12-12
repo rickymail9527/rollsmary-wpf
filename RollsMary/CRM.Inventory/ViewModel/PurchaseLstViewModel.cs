@@ -28,7 +28,11 @@ namespace CRM.Inventory.ViewModel {
                 __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 __UcPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+            if (__spvm != null) {
+                __spvm.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
+                __spvm.Cleanup();
+            }
+            
             base.Cleanup();
 
             /***************** 一定要加 ************************************/
@@ -573,17 +577,16 @@ namespace CRM.Inventory.ViewModel {
                         });*/
 
                     __spvm.SearchPanelModel.Add(
-                                      new SearchPanelModel {
-                                          pControl = SearchControl.UcList6,
-                                          pUcList_ItemListName = Lang.wDepartment,
-                                          pVisibility = true,
-                                          pSeq = 3,
-                                          pParentPanel = ParentPanel.NormalPanel,
-                                          pUcList_ItemList = DepartmentLst.ToList(),
-                                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                                          pUcList_ShowType = UcListShowType.ComboBox
-                                      });
-
+                        new SearchPanelModel {
+                            pControl = SearchControl.UcList6,
+                            pUcList_ItemListName = Lang.wDepartment,
+                            pVisibility = true,
+                            pSeq = 3,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pUcList_ItemList = DepartmentLst.ToList(),
+                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                            pUcList_ShowType = UcListShowType.ComboBox
+                        });
 
                     __spvm.SearchPanelModel.Add(
                    new SearchPanelModel {

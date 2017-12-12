@@ -41575,6 +41575,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入貨部門.
+        /// </summary>
+        public static string txtStockInDepartment {
+            get {
+                return ResourceManager.GetString("txtStockInDepartment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貨品庫存查詢.
         /// </summary>
         public static string txtStockInventoryLst {
@@ -41607,6 +41616,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStockMovementLst {
             get {
                 return ResourceManager.GetString("txtStockMovementLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出貨部門.
+        /// </summary>
+        public static string txtStockOutDepartment {
+            get {
+                return ResourceManager.GetString("txtStockOutDepartment", resourceCulture);
             }
         }
         

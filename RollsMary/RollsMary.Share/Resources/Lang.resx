@@ -24340,4 +24340,10 @@
   <data name="global_msgInfoFieldInputError" xml:space="preserve">
     <value>{0}輸入不正確，請重新填寫</value>
   </data>
+  <data name="txtStockInDepartment" xml:space="preserve">
+    <value>入貨部門</value>
+  </data>
+  <data name="txtStockOutDepartment" xml:space="preserve">
+    <value>出貨部門</value>
+  </data>
 </root>

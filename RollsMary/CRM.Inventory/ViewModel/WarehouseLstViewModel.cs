@@ -29,6 +29,7 @@ namespace CRM.Inventory.ViewModel {
                 __UcPagerVM.Cleanup();
             }
             if (__spvm != null) {
+                __spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
                 __spvm.Cleanup();
             }
             base.Cleanup();
