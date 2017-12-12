@@ -57,6 +57,14 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool CreatePopup(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true, bool IsPopupFullScreen = false, ScrollBarVisibility pScrollBarVisibility = ScrollBarVisibility.Auto) {
+            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView)) {
+                if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && SysInfo.CiscoIn.IsWaitingIVR)
+                    || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && SysInfo.CiscoOut.IsWaitingIVR)) {
+                    ShowMessage(DialogType.Warning, "IVR in progress");
+                    return false;
+                }
+            }
+
             bool _rtnResult = true;
 
             if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
@@ -406,7 +414,7 @@ namespace RollsMary.Base.ViewModel {
                 IsPopupAutoLocation = false,
                 pScrollBarVisibility = ScrollBarVisibility.Disabled,
                 IsPopupFullScreen = false,
-                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn}
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
             });
 
         }
