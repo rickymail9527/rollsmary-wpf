@@ -194,6 +194,8 @@
     <Compile Include="Helpers\ShortSearchPanelDataTemplateSelector.cs" />
     <Compile Include="Helpers\WaterMarkTextHelper.cs" />
     <Compile Include="Model\CalendarControl.cs" />
+    <Compile Include="Model\CRMBarScheduleLst.cs" />
+    <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
     <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
@@ -394,6 +396,7 @@
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYRankBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCommentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCreditCommisionViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentExpensesRecordViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentFavoriteVIPHotelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentCheckinActivitiesViewModel.cs" />
@@ -408,6 +411,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentPreferenceAndInterestViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentProfileViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentScheduleV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentScheduleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentTypeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentWinLossViewModel.cs" />
@@ -415,6 +419,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarSubHeaderViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
@@ -637,6 +642,9 @@
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCommentView.xaml.cs">
       <DependentUpon>UcCRMBarAgentCommentView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCreditCommisionView.xaml.cs">
+      <DependentUpon>UcCRMBarAgentCreditCommisionView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentCreditView.xaml.cs">
       <DependentUpon>UcCRMBarAgentCreditView.xaml</DependentUpon>
     </Compile>
@@ -673,6 +681,9 @@
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentProfileView.xaml.cs">
       <DependentUpon>UcCRMBarAgentProfileView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml.cs">
+      <DependentUpon>UcCRMBarAgentScheduleV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleView.xaml.cs">
       <DependentUpon>UcCRMBarAgentScheduleView.xaml</DependentUpon>
     </Compile>
@@ -693,6 +704,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMBarSubHeaderView.xaml.cs">
       <DependentUpon>UcCRMBarSubHeaderView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml.cs">
+      <DependentUpon>UcCRMRightBarAgentPerformanceView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMBar\UcCRMRightBarView.xaml.cs">
       <DependentUpon>UcCRMRightBarView.xaml</DependentUpon>
@@ -1170,6 +1184,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\Chart\UcChartXYStackedBarView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentCreditCommisionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarAgentScheduleV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMRightBarAgentPerformanceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1734,6 +1760,39 @@
     <None Include="Service References\BaseService\BaseService5.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService510.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService511.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService55.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService56.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService57.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService58.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService59.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService6.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2158,6 +2217,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IVRService\IVRService.wsdl" />

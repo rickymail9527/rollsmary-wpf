@@ -99,7 +99,7 @@
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="50"></RowDefinition>
-                            <RowDefinition Height="60"></RowDefinition>
+                            <RowDefinition Height="80"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>                            
@@ -228,12 +228,14 @@
                         </StackPanel >
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="1">
-                            <StackPanel Orientation="Horizontal">
+                            <!--<StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.global_txtOperateType}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                            </StackPanel>
-                            <ComboBox x:Name="cbOperateType" ItemsSource="{x:Static opt:OperateTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="{Binding Path=wIsEnableOperateType}"
-                                 SelectedValue="{Binding Path=CustWinLossData.wOperateType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+                            </StackPanel>-->
+                            
+                            <!--<ComboBox x:Name="cbOperateType" ItemsSource="{x:Static opt:OperateTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="{Binding Path=wIsEnableOperateType}"
+                                 SelectedValue="{Binding Path=CustWinLossData.wOperateType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>-->
+                            <uc:UcListV2View Margin="0,2,0,0" DataContext="{Binding OperateTypeCB}"  IsEnabled="{Binding Path=wIsEnableOperateType}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="1">

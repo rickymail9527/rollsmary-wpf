@@ -1708,6 +1708,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
+    <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrChipCapitalBalRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrDepositWithdrawRequestRt.cs" />
@@ -1939,7 +1940,10 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />

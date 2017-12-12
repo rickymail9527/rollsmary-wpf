@@ -24304,6 +24304,9 @@
   <data name="typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core" xml:space="preserve">
     <value>櫃台日志</value>
   </data>
+  <data name="txtMDDetermine" xml:space="preserve">
+    <value>MD判定</value>
+  </data>
   <data name="txtInvalidQuantity" xml:space="preserve">
     <value>數量錯誤</value>
   </data>
@@ -24342,5 +24345,95 @@
   </data>
   <data name="global_msgInfoFieldInputError" xml:space="preserve">
     <value>{0}輸入不正確，請重新填寫</value>
+  </data>
+<data name="txtMustFillNickName" xml:space="preserve">
+    <value>需要填寫暱稱</value>
+  </data>
+ <data name="txtInOutPlace" xml:space="preserve">
+    <value>入/離場</value>
+  </data>
+  <data name="txtJanuary" xml:space="preserve">
+    <value>一月</value>
+  </data>
+  <data name="txtFebruary" xml:space="preserve">
+    <value>二月</value>
+  </data>
+  <data name="txtMarch" xml:space="preserve">
+    <value>三月</value>
+  </data>
+  <data name="txtApril" xml:space="preserve">
+    <value>四月</value>
+  </data>
+  <data name="txtMay" xml:space="preserve">
+    <value>五月</value>
+  </data>
+  <data name="txtJune" xml:space="preserve">
+    <value>六月</value>
+  </data>
+  <data name="txtJuly" xml:space="preserve">
+    <value>七月</value>
+  </data>
+  <data name="txtAugust" xml:space="preserve">
+    <value>八月</value>
+  </data>
+  <data name="txtSeptember" xml:space="preserve">
+    <value>九月</value>
+  </data>
+  <data name="txtOctober" xml:space="preserve">
+    <value>十月</value>
+  </data>
+  <data name="txtNovember" xml:space="preserve">
+    <value>十一月</value>
+  </data>
+  <data name="txtDecember" xml:space="preserve">
+    <value>十二月</value>
+  </data>
+  <data name="txtWithInHour" xml:space="preserve">
+    <value>小時內</value>
+  </data>
+  <data name="txtAfterHour" xml:space="preserve">
+    <value>小時後</value>
+  </data>
+  <data name="txtAfterDay" xml:space="preserve">
+    <value>日後</value>
+  </data>
+  <data name="txtCreditAmount" xml:space="preserve">
+    <value>批額金額</value>
+  </data>
+  <data name="txtExpired_NoExipired" xml:space="preserve">
+    <value>過期/未過期</value>
+  </data>
+<data name="txtCreditCommision" xml:space="preserve">
+    <value>批額/佣金條件</value>
+  </data>
+  <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
+    <value>批額/佣金條件</value>
+  </data>
+  <data name="typeCRMBAR_RIGHT_PERFORMANCE_Core" xml:space="preserve">
+    <value>業績</value>
+  </data>
+  <data name="txtSixMthHighestRoll" xml:space="preserve">
+    <value>近6個月最高轉碼</value>
+  </data>
+  <data name="txtMthAvgRolling" xml:space="preserve">
+    <value>平均轉碼數(每月)</value>
+  </data>
+  <data name="txtWinLossRatio" xml:space="preserve">
+    <value>殺數率</value>
+  </data>
+  <data name="txtCreateAccount" xml:space="preserve">
+    <value>開戶</value>
+  </data>
+  <data name="txtCustomerCRMStatus" xml:space="preserve">
+    <value>慨況</value>
+  </data>
+  <data name="txtPlaceSMSStatus" xml:space="preserve">
+    <value>訊息狀態</value>
+  </data>
+  <data name="global_txtOperateTypeV2" xml:space="preserve">
+    <value>營運種類:</value>
+  </data>
+  <data name="global_txtOperateAll" xml:space="preserve">
+    <value>營運+私營</value>
   </data>
 </root>

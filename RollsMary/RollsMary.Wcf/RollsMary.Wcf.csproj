@@ -737,6 +737,7 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentTreeViewRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentType_tagsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentWinLossDtlRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\SUNCRM_GetAgentScheduleByDateRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrChipCapitalBalRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrDepositWithdrawRequestRp.cs" />
@@ -989,6 +990,8 @@
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentTypeRatioRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
@@ -1034,6 +1037,7 @@
     <Compile Include="ResponseModels\Place\GetTable_ByRowIdRp.cs" />
     <Compile Include="ResponseModels\Place\GetTable_MaroonRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTableStaff_ShifCutRp.cs" />
+    <Compile Include="ResponseModels\Place\SetAgentRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaff_ShifCutRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaffRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTranForTableRp.cs" />
