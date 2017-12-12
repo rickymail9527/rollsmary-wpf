@@ -31,6 +31,7 @@
             <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                 <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
                 <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
             </StackPanel>
 
             <ItemsControl AlternationCount="2" ItemsSource="{Binding FilterControl}">

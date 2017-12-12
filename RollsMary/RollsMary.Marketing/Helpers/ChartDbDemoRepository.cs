@@ -1939,7 +1939,6 @@ namespace RollsMary.Marketing.Data {
             return _lst;
         }
 
-
         public static List<GetMD_AgentRollingAndWinLossRankResult> GetMD_AgentRollingAndWinLossRank() {
             List<GetMD_AgentRollingAndWinLossRankResult> _lst = new List<GetMD_AgentRollingAndWinLossRankResult>();
             _lst.Add(new GetMD_AgentRollingAndWinLossRankResult() {
@@ -2016,5 +2015,60 @@ namespace RollsMary.Marketing.Data {
             return _lst;
         }
 
+        public static List<GetMD_AgentLocationDataAnalysisResult> GetMD_AgentLocationDataAnalysis() {
+            List<GetMD_AgentLocationDataAnalysisResult> _lst = new List<GetMD_AgentLocationDataAnalysisResult>();
+
+            #region 地區
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "australia",
+                wGroupName = "澳洲",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "korea",
+                wGroupName = "韓國",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "macau",
+                wGroupName = "澳門",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "manila",
+                wGroupName = "馬尼拉",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "philippines",
+                wGroupName = "菲律賓",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+
+            _lst.Add(new GetMD_AgentLocationDataAnalysisResult() {
+                wGroupType = "Location",
+                wGroupCode = "vietnam",
+                wGroupName = "越南",
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0
+            });
+            #endregion
+
+            return _lst;
+        }
     }
 }

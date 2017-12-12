@@ -9,7 +9,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.ViewModel {
 
@@ -19,6 +18,9 @@ namespace RollsMary.Marketing.ViewModel {
         public override void Cleanup() {
             if (_UcChartXYBarTeamVM != null) {
                 _UcChartXYBarTeamVM.Cleanup();
+            }
+            if (UcChartPieLocationVM != null) {
+                UcChartPieLocationVM.Cleanup();
             }
 
             base.Cleanup();
@@ -49,12 +51,6 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private List<GetMD_AgentLocationDataAnalysisResult> __MD_AgentLocationDataAnalysisList;
-        public List<GetMD_AgentLocationDataAnalysisResult> MD_AgentLocationDataAnalysisList {
-            get { return __MD_AgentLocationDataAnalysisList; }
-            set { Set(() => MD_AgentLocationDataAnalysisList, ref __MD_AgentLocationDataAnalysisList, value); }
-        }
-
         private List<GetMD_AgentLocationDataAnalysisDtlResult> __MD_AgentLocationDataAnalysisDtlList;
         public List<GetMD_AgentLocationDataAnalysisDtlResult> MD_AgentLocationDataAnalysisDtlList {
             get { return __MD_AgentLocationDataAnalysisDtlList; }
@@ -67,12 +63,28 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_UcChartXYBarTeamVM == null) {
                     _UcChartXYBarTeamVM = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtMDChartTeam,
-                        ColorOptList = MDChartTeamColorOptLst.OptionsColor,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsTeamColor,
                         AxisXTitle = null,
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
                     };
                 }
                 return _UcChartXYBarTeamVM;
+            }
+        }
+
+        private UcChartPieViewModel _UcChartPieLocationVM;
+        public UcChartPieViewModel UcChartPieLocationVM {
+            get {
+                if (_UcChartPieLocationVM == null) {
+                    _UcChartPieLocationVM = new UcChartPieViewModel() {
+                        ChartTitle = Lang.txtLocation,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _UcChartPieLocationVM;
             }
         }
 
@@ -108,15 +120,15 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void LoadData() {
-            Task.Run(async () => { await GetDataList(); }).Wait();
-            LoadCharXYBarData(MD_AgentLocationDataAnalysisList);
+            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
+            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
             LoadChartData();
         }
 
-        private async Task GetDataList() {
+        private async void LoadChartDataFromDb(MDChartTeamAnalsyisGroupType pGroupType) {
             try {
                 GetMD_AgentLocationDataAnalysisRt _rt = new GetMD_AgentLocationDataAnalysisRt() {
-                    pGroupType = "Team",
+                    pGroupType = pGroupType.ToString(),
                     pYearMth = _spvm.UcDateVM.wYearMth
                 };
 
@@ -124,7 +136,8 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        MD_AgentLocationDataAnalysisList = new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst);
+                        LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
+                        LoadChartPieData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -186,11 +199,22 @@ namespace RollsMary.Marketing.ViewModel {
             //UcChartPieAccountMainStructureVM.PieDataList = _dataList;
         }
 
-        private void LoadChartPieData(List<GetMD_AgentDataAnalysisResult> pDataList, MDChartTabType pTabType) {
+        private void LoadChartPieData<T>(T pDataList, MDChartTeamAnalsyisGroupType pGroupType) {
+            if (pGroupType == MDChartTeamAnalsyisGroupType.Location) {
+                List<GetMD_AgentLocationDataAnalysisResult> _dataList = new List<GetMD_AgentLocationDataAnalysisResult>();
+                if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>)
+                    _dataList = pDataList as List<GetMD_AgentLocationDataAnalysisResult>;
+                UcChartPieLocationVM.PieDataList = ChartDbUtil.GetChartPieDataList(_dataList);
+            }
         }
 
-        private void LoadCharXYBarData(List<GetMD_AgentLocationDataAnalysisResult> pDataList) {
-            UcChartXYBarTeamVM.BarDataList = ChartDbUtil.GetXYBarDataList(pDataList);
+        private void LoadCharXYBarData<T>(T pDataList, MDChartTeamAnalsyisGroupType pGroupType) {
+            if (pGroupType == MDChartTeamAnalsyisGroupType.Team) {
+                List<GetMD_AgentLocationDataAnalysisResult> _dataList = new List<GetMD_AgentLocationDataAnalysisResult>();
+                if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>)
+                    _dataList = pDataList as List<GetMD_AgentLocationDataAnalysisResult>;
+                UcChartXYBarTeamVM.BarDataList = ChartDbUtil.GetXYBarDataList(_dataList);
+            }
         }
 
         /* temp

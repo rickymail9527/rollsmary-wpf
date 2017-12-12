@@ -1973,5 +1973,10 @@ namespace RollsMary.Share.Global.Constants {
         AGENT,
         ROLLTRAN
     }
+
+    public enum MDChartTeamAnalsyisGroupType {
+        Team,
+        Location
+    }
     #endregion "Marketing"
 }
