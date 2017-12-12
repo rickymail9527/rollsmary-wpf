@@ -293,6 +293,7 @@ namespace RollsMary.Agent.ViewModel {
 
             //Load Bar
             if (__crmBarV2_OnOff) {
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
                 UpdateCRMBarAuthorized();
                 UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
                 UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
@@ -353,7 +354,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             UcCRMRightBarVM.UpdateAuthorized(Authorized);
-            UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
+
         }
 
 
