@@ -154,9 +154,7 @@ namespace RollsMary.Marketing.ViewModel {
                     GetMD_AgentLocationDataAnalysisDtlRp _rp = await __repository.GetMD_AgentLocationDataAnalysisDtl(_rt);
 
                     if (_rp.msg == "OK") {
-                        if (_rp.wRecordCount > 0) {
-                            LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisDtlResult>(_rp.wLst), pGroupType);
-                        }
+                        LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisDtlResult>(_rp.wLst), pGroupType);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
@@ -169,10 +167,8 @@ namespace RollsMary.Marketing.ViewModel {
                     GetMD_AgentLocationDataAnalysisRp _rp = await __repository.GetMD_AgentLocationDataAnalysis(_rt);
 
                     if (_rp.msg == "OK") {
-                        if (_rp.wRecordCount > 0) {
-                            LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
-                            LoadChartPieData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
-                        }
+                        LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
+                        LoadChartPieData(new List<GetMD_AgentLocationDataAnalysisResult>(_rp.wLst), pGroupType);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
