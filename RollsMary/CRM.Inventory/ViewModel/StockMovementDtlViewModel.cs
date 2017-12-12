@@ -43,6 +43,7 @@ namespace CRM.Inventory.ViewModel {
         private IInventoryRepository _repository;
         private bool isReadOnly = false;
         private string _currentDeptCd = "";
+        private long _currentServiceCounter = 0;
 
         #endregion private properties
         public StockMovementDtlViewModel(IInventoryRepository pRepository) {
@@ -408,20 +409,21 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private Option __selectedDepart;
-        public Option SelectedDepart {
-            get { return this.__selectedDepart; }
+        private Option __SelectedServiceCounter;
+        public Option SelectedServiceCounter {
+            get { return this.__SelectedServiceCounter; }
             set {
-                Set(() => SelectedDepart, ref __selectedDepart, value);
-                SelectedDepartment = value != null ? value.Key : string.Empty;
+                Set(() => SelectedServiceCounter, ref __SelectedServiceCounter, value);
+                SelectedServCounter = value != null ? value.Key : string.Empty;
             }
         }
 
-        private string _SelectedDepartment;
-        public string SelectedDepartment {
-            get { return this._SelectedDepartment; }
+        private string _SelectedServCounter;
+        public string SelectedServCounter {
+            get { return this._SelectedServCounter; }
             set {
-                Set(() => SelectedDepartment, ref _SelectedDepartment, value);
+                Set(() => SelectedServCounter, ref _SelectedServCounter, value);
+                _currentServiceCounter = Func.ConvertStringToInt64(_SelectedServCounter);
                 LoadInWarehouse();
                 SelectedInhouse = new Option { Key = string.Empty, Title = "" };
             }
@@ -474,21 +476,20 @@ namespace CRM.Inventory.ViewModel {
 
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                SelectedDepartment = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wInWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
-                _currentDeptCd = SelectedDepartment;
-                if (DepartmentLst != null && DepartmentLst.Count > 0 && SelectedDepartment != null) {
-                    SelectedDepart = DepartmentLst.Where(obj => obj.Key == SelectedDepartment).FirstOrDefault();
+                _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
+                _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
+                SelectedServCounter = _currentServiceCounter.ToString();
+                if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                    mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
+                    SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
                 }
             } else {
                 _currentDeptCd = LoginInfo.wDept;
             }
 
-            if (DepartmentLst != null && DepartmentLst.Count > 0 && SelectedDepartment != null) {
-                SelectedDepart = DepartmentLst.Where(obj => obj.Key == SelectedDepartment).FirstOrDefault();
-            }
-
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
+                LoadInWarehouse();
                 if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
                     SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
                 }
@@ -1013,32 +1014,22 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                ObservableCollection<Option> _list = new ObservableCollection<Option>();
 
-                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
-                if (_rp != null && _rp.wLst.Count() > 0) {
+                if (!string.IsNullOrEmpty(_currentDeptCd) && _currentServiceCounter > 0) {
+                    GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))).ToList()) {
+                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                        }
 
-                    // Need to add filter by wDept
-                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || q.wDepartmentCode == SelectedDepartment)).ToList()) {
-                        _list.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                    }
-
-                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)).ToList()) {
-
-                    string _deptCode = "";
-                    _deptCode = AllWarehouseLstResultData.Where(q => q.RowID == Func.ConvertStringToInt64(SelectedOuthouse.Key)).Select(s => s.wDepartmentCode).FirstOrDefault();
-
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || q.wDepartmentCode == _deptCode)).ToList()) {
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                    }
-
-                    if (SelectedOuthouse.Key == "PURCHASEDEPT") {
-                        GetWarehouseLstResult _rc = AllWarehouseLstResultData.Where(q => q.RowID == Func.ConvertStringToInt64(SelectedOuthouse.Key)).FirstOrDefault();
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? _rc.wCName : _rc.wEName), Key = _rc.RowID.ToString() });
+                        // Load Special Option for Central Purchase Dept's Service Counters
+                        List<GetWarehouseLstResult> _list = AllWarehouseLstResultData.Where(q => q.wDepartmentCode == "CENTRALPURCHASE" && q.wCounterRid == _currentServiceCounter && !_lst.Where(x => x.Key == q.RowID.ToString()).Any()).ToList();
+                        foreach (GetWarehouseLstResult _rc in _list) {
+                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? _rc.wCName : _rc.wEName), Key = _rc.RowID.ToString() });
+                        }
                     }
                 }
-                InWarehouseList = _list;
+                InWarehouseList = _lst;
                 InWarehouseLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -1078,8 +1069,7 @@ namespace CRM.Inventory.ViewModel {
 
                 GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    //foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedOutWarehouse) ? "0" : SelectedOutWarehouse)).ToList())
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid))).ToList()) {
+                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept))).ToList()) {
                         WarehouseLstResultData.Add(result);
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                     }

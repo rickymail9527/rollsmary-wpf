@@ -39298,6 +39298,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務櫃台.
+        /// </summary>
+        public static string txtServiceCounter {
+            get {
+                return ResourceManager.GetString("txtServiceCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 場館及戶口.
         /// </summary>
         public static string txtServiceCounterAndAccount {
@@ -69042,15 +69051,6 @@ namespace RollsMary.Share.Resources {
         public static string wServiceCounter {
             get {
                 return ResourceManager.GetString("wServiceCounter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 服務櫃台.
-        /// </summary>
-        public static string wServiceCounter1 {
-            get {
-                return ResourceManager.GetString("wServiceCounter1", resourceCulture);
             }
         }
         

@@ -19764,7 +19764,7 @@
   <data name="wServiceCounter" xml:space="preserve">
     <value>場館</value>
   </data>
-  <data name="wServiceCounter1" xml:space="preserve">
+  <data name="txtServiceCounter" xml:space="preserve">
     <value>服務櫃台</value>
   </data>
   <data name="wServiceCounterAndAccount" xml:space="preserve">
