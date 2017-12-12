@@ -726,11 +726,12 @@ namespace RollsMary.Place.ViewModel {
                 __seatNumberList.Add(new Option() { Key = "1", Title = "1" });
                 __seatNumberList.Add(new Option() { Key = "2", Title = "2" });
                 __seatNumberList.Add(new Option() { Key = "3", Title = "3" });
-                __seatNumberList.Add(new Option() { Key = "4", Title = "4" });
+                //__seatNumberList.Add(new Option() { Key = "4", Title = "4" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
                 __seatNumberList.Add(new Option() { Key = "5", Title = "5" });
                 __seatNumberList.Add(new Option() { Key = "6", Title = "6" });
                 __seatNumberList.Add(new Option() { Key = "7", Title = "7" });
                 __seatNumberList.Add(new Option() { Key = "8", Title = "8" });
+                __seatNumberList.Add(new Option() { Key = "9", Title = "9" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
 
                 return __seatNumberList;
             }
