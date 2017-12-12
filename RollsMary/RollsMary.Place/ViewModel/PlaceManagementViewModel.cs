@@ -2028,6 +2028,11 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnLoadCRMBar(object pData) {
 
+            foreach (var item in CustomerLst) {
+                (from p in item.CustomerDataLst select p).ToList().ForEach(x => x.GetRollTranInForPlaceByCageV2Data.wIsSelected = false);
+            }
+
+            ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wIsSelected = true;
 
             string _AgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
             LoadCRMBAR(_AgentCodeIn);
