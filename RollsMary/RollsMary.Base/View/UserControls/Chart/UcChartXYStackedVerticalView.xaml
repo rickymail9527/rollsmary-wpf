@@ -31,7 +31,8 @@
                 CrosshairEnabled="False"
                 DataSource="{Binding Path=BarDataList}"
                 IsManipulationEnabled="True"
-                Palette="{Binding PiePalette}">
+                Palette="{Binding PiePalette}"
+                ToolTipEnabled="True">
                 <dxc:ChartControl.Diagram>
                     <dxc:XYDiagram2D BarDistance="0.04" SeriesDataMember="wGroupTypeCode">
                         <dxc:XYDiagram2D.AxisX>
@@ -64,6 +65,7 @@
                                 BarWidth="0.75"
                                 LabelsVisibility="True"
                                 ToolTipHintDataMember="wBarDesc"
+                                ToolTipPointPattern="{}"
                                 ValueDataMember="wBarValue">
                                 <dxc:BarStackedSeries2D.Label>
                                     <dxc:SeriesLabel

@@ -29253,6 +29253,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 各組客戶統計.
+        /// </summary>
+        public static string txtMDChartTeamMembers {
+            get {
+                return ResourceManager.GetString("txtMDChartTeamMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不計流量戶.
         /// </summary>
         public static string txtMDChartTeamNotCountAgent {

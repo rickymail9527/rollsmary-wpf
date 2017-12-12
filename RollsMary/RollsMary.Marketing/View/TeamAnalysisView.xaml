@@ -18,36 +18,37 @@
     xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
 
-    <StackPanel Orientation="Vertical">
-        <StackPanel>
-            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.typeTeamAnalysis_Core}" />
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel
+            HorizontalAlignment="Left"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeTeamAnalysis_Core}" />
         </StackPanel>
+        <AdornerDecorator>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel>
+                        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+                    </StackPanel>
 
-        <StackPanel>
-            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
-        </StackPanel>
-
-        <StackPanel>
-            <ScrollViewer>
-                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
-                    <ucChart:UcChartSidebySideStackedBarView DataContext="{Binding UcChartSidebySideStackedBarViewModel}" />
-                    <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
-                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  8.2地區  -->
+                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                            <!--  9組別比較  -->
+                            <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  8.1各組客戶統計  -->
+                            <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamMembersVM}" />
+                        </StackPanel>
+                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
-
-            <ItemsControl AlternationCount="2" ItemsSource="{Binding FilterControl}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <DockPanel>
-                            <StackPanel DockPanel.Dock="Left">
-                                <local:SearchPanelV2ControlView DataContext="{Binding SPV2CtlVM}" />
-                            </StackPanel>
-                            <StackPanel HorizontalAlignment="Right" DockPanel.Dock="Right" />
-                        </DockPanel>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
-    </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
 </local:BaseCore>

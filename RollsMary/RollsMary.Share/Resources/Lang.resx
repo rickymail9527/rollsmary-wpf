@@ -24472,4 +24472,7 @@
   <data name="txtMDChartTeamNotCountAgent" xml:space="preserve">
     <value>不計流量戶</value>
   </data>
+  <data name="txtMDChartTeamMembers" xml:space="preserve">
+    <value>各組客戶統計</value>
+  </data>
 </root>

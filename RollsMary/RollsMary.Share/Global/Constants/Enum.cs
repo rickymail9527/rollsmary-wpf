@@ -1976,6 +1976,7 @@ namespace RollsMary.Share.Global.Constants {
 
     public enum MDChartTeamAnalsyisGroupType {
         Team,
+        TeamMember,
         Location
     }
     #endregion "Marketing"

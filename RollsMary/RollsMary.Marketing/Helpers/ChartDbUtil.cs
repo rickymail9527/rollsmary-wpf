@@ -345,6 +345,37 @@ namespace RollsMary.Marketing.Helpers {
                         Lang.txtMDChartTeamAgentRatio, _allRatio);
                     _barDataList.Add(GetNewChartXYBar(_item.wGroupOtherCnt ?? 0, _barDesc, _item.wGroupName, Lang.txtMDChartTeamNotCountAgent));
                 };
+            } else if (pDataList is List<GetMD_AgentLocationDataAnalysisDtlResult>) {
+                List<GetMD_AgentLocationDataAnalysisDtlResult> _tmpDataList = pDataList as List<GetMD_AgentLocationDataAnalysisDtlResult>;
+                int _totalAgentCnt = (int)_tmpDataList.Sum(s => s.wGroupAgentCnt + s.wGroupOtherCnt);
+
+                foreach (GetMD_AgentLocationDataAnalysisDtlResult _item in _tmpDataList) {
+                    string _barDesc = string.Empty;
+                    int _totalNoOfAgent = 0;
+                    decimal _ratio;
+                    decimal _allRatio;
+                    string _argumentDesc = _item.wFirstGroupName + " - " + _item.wSecondGroupName;
+
+                    _totalNoOfAgent = (int)(_item.wGroupAgentCnt + _item.wGroupOtherCnt);
+                    _allRatio = (decimal)(_totalAgentCnt == 0 ? 0 : _totalNoOfAgent / _totalAgentCnt);
+
+                    //Count
+                    _ratio = (decimal)(_totalNoOfAgent == 0 ? 0 : _item.wGroupAgentCnt / _totalNoOfAgent);
+                    _barDesc = string.Format("{0}, {1}: {2:P0}, {3}: {4}, {5}: {6:P0}", _item.wGroupAgentCnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _totalNoOfAgent,
+                        Lang.txtMDChartTeamAgentRatio, _allRatio);
+                    _barDataList.Add(GetNewChartXYBar(_item.wGroupAgentCnt ?? 0, _barDesc, _argumentDesc, Lang.txtMDChartTeamCountAgent));
+
+
+                    //NotCount
+                    _ratio = (decimal)(_totalNoOfAgent == 0 ? 0 : _item.wGroupOtherCnt / _totalNoOfAgent);
+                    _barDesc = string.Format("{0}, {1}: {2:P0}, {3}: {4}, {5}: {6:P0}", _item.wGroupOtherCnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _totalNoOfAgent,
+                        Lang.txtMDChartTeamAgentRatio, _allRatio);
+                    _barDataList.Add(GetNewChartXYBar(_item.wGroupOtherCnt ?? 0, _barDesc, _argumentDesc, Lang.txtMDChartTeamNotCountAgent));
+                }
             }
 
             return _barDataList;

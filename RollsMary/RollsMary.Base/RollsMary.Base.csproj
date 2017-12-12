@@ -388,7 +388,6 @@
     <Compile Include="ViewModel\SearchPanelV2ControlViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\Chart\UcChartSidebySideStackedBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedVerticalViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcMDChartTopInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartPieViewModel.cs" />
@@ -596,9 +595,6 @@
     <Compile Include="View\SearchPanelView.xaml.cs">
       <DependentUpon>SearchPanelView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\Chart\UcChartSidebySideStackedBarView.xaml.cs">
-      <DependentUpon>UcChartSidebySideStackedBarView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\UserControls\Chart\UcChartXYStackedVerticalView.xaml.cs">
       <DependentUpon>UcChartXYStackedVerticalView.xaml</DependentUpon>
     </Compile>
@@ -618,10 +614,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupTeamMemberListView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\UserControls\Chart\UcChartSidebySideStackedBarView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

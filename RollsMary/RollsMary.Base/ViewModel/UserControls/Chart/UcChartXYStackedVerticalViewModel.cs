@@ -144,12 +144,6 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 Set(() => BarDataList, ref _barDataList, value);
             }
         }
-
-        private List<ChartXYBarModel> _bar2DataList;
-        public List<ChartXYBarModel> Bar2DataList {
-            get { return _bar2DataList; }
-            set { Set(() => Bar2DataList, ref _bar2DataList, value); }
-        }
         #endregion "getter and setter"
 
         #region "Private function"
