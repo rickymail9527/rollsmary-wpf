@@ -284,11 +284,13 @@
                             </StackPanel>
 
 
-                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowFilterCommand}"/>
-
-                            <Button Style="{StaticResource ButtonStyle_PlaceShowCRM}" DockPanel.Dock="Right" Command="{Binding RightBarClickCommand}" />
-
                             
+
+                            <Button Style="{StaticResource ButtonStyle_PlaceShowCRM}" DockPanel.Dock="Right" Command="{Binding RightBarClickCommand}" Margin="1,0,1,0" />
+
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowFilterCommand}" Margin="1,0,1,0"/>
+
+
 
                             <b:ListBoxEx ItemsSource="{Binding PlaceManagementTypeLst}"  SelectionMode="Single" SelectedIndex="0"
                                  SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding SelectedPlayType}"
@@ -356,6 +358,7 @@
                                                 </Border>
 
                                                 <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue" Grid.Column="0" Grid.Row="1">
+                                                    
                                                     <Grid>
                                                         
                                                         <Grid.ColumnDefinitions>
@@ -718,9 +721,57 @@
 
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate>
-                                                                <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" >
+                                                                <Border>
+                                                                    <Border.Style>
+                                                                        <Style TargetType="Border">
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="False">
+                                                                                    <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                                                                    <Setter Property="BorderBrush" Value="LightGray" />
+                                                                                    
+                                                                                </DataTrigger>
+                                                                                <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="True">
+                                                                                    
+                                                                                    <Setter Property="BorderThickness" Value="1" />
+                                                                                    <Setter Property="BorderBrush">
+                                                                                        <Setter.Value>
+                                                                                            <DrawingBrush
+                                                                                                TileMode="Tile"
+                                                                                                Viewport="0,0,8,8"
+                                                                                                ViewportUnits="Absolute">       
+                                                                                                <DrawingBrush.Drawing>
+                                                                                                    <DrawingGroup>
+                                                                                                        <GeometryDrawing Brush="#7cb0ff">
+                                                                                                            <GeometryDrawing.Geometry>
+                                                                                                                <GeometryGroup>
+                                                                                                                    <RectangleGeometry Rect="0,0,50,50" />
+                                                                                                                    <RectangleGeometry Rect="50,50,50,50" />
+                                                                                                                </GeometryGroup>
+                                                                                                            </GeometryDrawing.Geometry>
+                                                                                                        </GeometryDrawing>
+                                                                                                    </DrawingGroup>
+                                                                                                </DrawingBrush.Drawing>
+                                                                                            </DrawingBrush>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Border.Style>
 
-                                                                    <Grid Background="{Binding wBackColor}" >
+                                                                    <Grid>
+                                                                        <Grid.Style>
+                                                                            <Style TargetType="Grid">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="False">
+                                                                                        <Setter Property="Background" Value="{Binding wBackColor}"/>
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="True">
+                                                                                        <Setter Property="Background" Value="#D4EEFE" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Grid.Style>
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="MouseLeftButtonDown">
                                                                                 <i:InvokeCommandAction Command="{Binding DataContext.LoadCRMBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
@@ -1323,12 +1374,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                <!--<DockPanel LastChildFill="False" DockPanel.Dock="Right"  HorizontalAlignment="Right" 
-                                       Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
                                 
-                                        <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Right" DataContext="{Binding UcCRMRightBarVM}" />
-                                
-                                </DockPanel>-->
 
                             </DockPanel>
                         </ScrollViewer>
