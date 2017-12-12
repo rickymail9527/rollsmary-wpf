@@ -85,7 +85,8 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             __spvm.UcList5VM.SelectedValue = "A";
             __statusKey = "A";
-
+            __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+            __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
 
             __spvm.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
             __spvm.UcList6VM.PropertyChanged += UcList6VM_PropertyChanged;
@@ -150,13 +151,14 @@ namespace CRM.Inventory.ViewModel {
             if (!pIsInit) {
                 __lotNoKey = __spvm.wText1;
                 __vendorKey = __spvm.UcList1VM.Key;
-                __warehouseKey = __spvm.UcList2VM.Key;
+                // __warehouseKey = __spvm.UcList2VM.Key;
                 __categoryKey = __spvm.UcList3VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
                 __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
                 __toDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
                 __purchaseStatusKey = __spvm.UcList4VM.Key;
                 __statusKey = __spvm.UcList5VM.Key;
+                __departmentKey = __spvm.UcList6VM.Key;
                 __spvm.UcList7VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
             }
         }
@@ -343,6 +345,8 @@ namespace CRM.Inventory.ViewModel {
                     pFromDt = __fromDate,
                     pToDt = __toDate,
                     pPurchaseStatus = string.IsNullOrEmpty(__purchaseStatusKey) ? "" : __purchaseStatusKey,
+                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
@@ -492,7 +496,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
-                DepartmentLst.Add(new Option { Title = "", Key = "" });
+                DepartmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

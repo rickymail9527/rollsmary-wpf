@@ -1751,6 +1751,9 @@ namespace CRM.Inventory.InventoryService {
         private System.Nullable<long> pCategoryRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDepartmentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pFromDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1780,6 +1783,9 @@ namespace CRM.Inventory.InventoryService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pWarehouseRidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.MultipleSelection<long>[] pWarehouseRidXMLField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -1797,6 +1803,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pCategoryRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDepartmentCode {
+            get {
+                return this.pDepartmentCodeField;
+            }
+            set {
+                this.pDepartmentCodeField = value;
             }
         }
         
@@ -1897,6 +1913,16 @@ namespace CRM.Inventory.InventoryService {
             }
             set {
                 this.pWarehouseRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.MultipleSelection<long>[] pWarehouseRidXML {
+            get {
+                return this.pWarehouseRidXMLField;
+            }
+            set {
+                this.pWarehouseRidXMLField = value;
             }
         }
     }
