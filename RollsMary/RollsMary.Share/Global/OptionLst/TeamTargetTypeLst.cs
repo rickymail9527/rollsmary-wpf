@@ -16,6 +16,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "CREDIT_TOTAL_ROLLING", Title = Lang.txtCreditAccount + Lang.txtTotalRolling });
             __lst.Add(new Option() { Key = "CASH_TOTAL_ROLLING", Title = Lang.txtCashAccount + Lang.txtTotalRolling });
             __lst.Add(new Option() { Key = "ROLLING_MULTIPLE", Title = Lang.txttmpRollingMultiple });
+            __lst.Add(new Option() { Key = "TOTAL_ROLLING_RETURNM", Title = Lang.txtTotalRollingReturnM });
+            __lst.Add(new Option() { Key = "TOTAL_ROLLING_MARKER", Title = Lang.txtTotalRollingMarker });
             __lst.Add(new Option() { Key = "TOTAL_OVERSEA_ROLLING", Title = Lang.txtTotalOverSeaRolling });
             __lst.Add(new Option() { Key = "TOTAL_FOREIGN_TOUR_CNT", Title = Lang.txtTotalForeignTourCnt });
             __lst.Add(new Option() { Key = "CURRENT_MONTH_NEW_AGENT_CNT", Title = Lang.txtCurrentMonthNewAgentCnt });

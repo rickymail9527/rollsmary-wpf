@@ -255,6 +255,20 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrId);
 			return ((ISingleResult<GetTeamListByUsrIdResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentLocationDataAnalysis")]
+		public ISingleResult<GetMD_AgentLocationDataAnalysisResult> GetMD_AgentLocationDataAnalysis([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGroupType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGroupType, pYearMth);
+			return ((ISingleResult<GetMD_AgentLocationDataAnalysisResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentLocationDataAnalysisDtl")]
+		public ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult> GetMD_AgentLocationDataAnalysisDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
+			return ((ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgent_MDMonthlyReportResult
@@ -4674,6 +4688,7 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			}
 		}
 	}
+	
 	public partial class GetMD_AgentDataAnalysisResult
 	{
 		
@@ -5161,6 +5176,238 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wRole != value))
 				{
 					this._wRole = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMD_AgentLocationDataAnalysisResult
+	{
+		
+		private string _wGroupType;
+		
+		private string _wGroupCode;
+		
+		private string _wGroupName;
+		
+		private System.Nullable<int> _wGroupAgentCnt;
+		
+		private System.Nullable<int> _wGroupOtherCnt;
+		
+		public GetMD_AgentLocationDataAnalysisResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupType", DbType="VarChar(30)")]
+		public string wGroupType
+		{
+			get
+			{
+				return this._wGroupType;
+			}
+			set
+			{
+				if ((this._wGroupType != value))
+				{
+					this._wGroupType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupCode", DbType="VarChar(50)")]
+		public string wGroupCode
+		{
+			get
+			{
+				return this._wGroupCode;
+			}
+			set
+			{
+				if ((this._wGroupCode != value))
+				{
+					this._wGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupAgentCnt", DbType="Int")]
+		public System.Nullable<int> wGroupAgentCnt
+		{
+			get
+			{
+				return this._wGroupAgentCnt;
+			}
+			set
+			{
+				if ((this._wGroupAgentCnt != value))
+				{
+					this._wGroupAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupOtherCnt", DbType="Int")]
+		public System.Nullable<int> wGroupOtherCnt
+		{
+			get
+			{
+				return this._wGroupOtherCnt;
+			}
+			set
+			{
+				if ((this._wGroupOtherCnt != value))
+				{
+					this._wGroupOtherCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMD_AgentLocationDataAnalysisDtlResult
+	{
+		
+		private string _wGroupType;
+		
+		private string _wFirstGroupCode;
+		
+		private string _wFirstGroupName;
+		
+		private string _wSecondGroupCode;
+		
+		private string _wSecondGroupName;
+		
+		private System.Nullable<int> _wGroupAgentCnt;
+		
+		private System.Nullable<int> _wGroupOtherCnt;
+		
+		public GetMD_AgentLocationDataAnalysisDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupType", DbType="VarChar(30)")]
+		public string wGroupType
+		{
+			get
+			{
+				return this._wGroupType;
+			}
+			set
+			{
+				if ((this._wGroupType != value))
+				{
+					this._wGroupType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupCode", DbType="VarChar(50)")]
+		public string wFirstGroupCode
+		{
+			get
+			{
+				return this._wFirstGroupCode;
+			}
+			set
+			{
+				if ((this._wFirstGroupCode != value))
+				{
+					this._wFirstGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupName", DbType="NVarChar(30)")]
+		public string wFirstGroupName
+		{
+			get
+			{
+				return this._wFirstGroupName;
+			}
+			set
+			{
+				if ((this._wFirstGroupName != value))
+				{
+					this._wFirstGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupCode", DbType="VarChar(50)")]
+		public string wSecondGroupCode
+		{
+			get
+			{
+				return this._wSecondGroupCode;
+			}
+			set
+			{
+				if ((this._wSecondGroupCode != value))
+				{
+					this._wSecondGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupName", DbType="NVarChar(30)")]
+		public string wSecondGroupName
+		{
+			get
+			{
+				return this._wSecondGroupName;
+			}
+			set
+			{
+				if ((this._wSecondGroupName != value))
+				{
+					this._wSecondGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupAgentCnt", DbType="Int")]
+		public System.Nullable<int> wGroupAgentCnt
+		{
+			get
+			{
+				return this._wGroupAgentCnt;
+			}
+			set
+			{
+				if ((this._wGroupAgentCnt != value))
+				{
+					this._wGroupAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupOtherCnt", DbType="Int")]
+		public System.Nullable<int> wGroupOtherCnt
+		{
+			get
+			{
+				return this._wGroupOtherCnt;
+			}
+			set
+			{
+				if ((this._wGroupOtherCnt != value))
+				{
+					this._wGroupOtherCnt = value;
 				}
 			}
 		}

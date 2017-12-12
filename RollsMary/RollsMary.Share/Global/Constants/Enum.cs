@@ -1649,7 +1649,47 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 戶口結構-> 戶口主結構
         /// </summary>
-        AccountMainStructure
+        AccountMainStructure,
+
+        /// <summary>
+        /// 戶口結構-> 戶口主結構(總結)
+        /// </summary>
+        AccountMainStructure_Summary,
+
+        /// <summary>
+        /// 戶口結構-> 總客戶
+        /// </summary>
+        AllAccount,
+
+        /// <summary>
+        /// 戶口結構-> 總客戶
+        /// </summary>
+        AllCountHead,
+
+        /// <summary>
+        /// 戶口結構-> 代理總客戶
+        /// </summary>
+        AllAgent,
+
+        /// <summary>
+        /// 戶口結構-> 玩家總客戶
+        /// </summary>
+        AllGamblers,
+
+        /// <summary>
+        /// 戶口結構-> 總批額戶
+        /// </summary>
+        AllCreditAccount,
+
+        /// <summary>
+        /// 戶口結構-> 代理有批額戶
+        /// </summary>
+        AgentCredit,
+
+        /// <summary>
+        /// 戶口結構-> 玩家有批額戶
+        /// </summary>
+        GamblersCredit
     }
 
     /// <summary>
@@ -1904,7 +1944,7 @@ namespace RollsMary.Share.Global.Constants {
 
     /// <summary>
     /// 市場部 Chart ->Tab類型，用于Load數據時分TabType
-    ///Top(Top總數部分),Achieve(業績),PlaceIn(入場),Marker(借貸),Contact(接觸)
+    ///Top(Top總數部分),Achieve(業績),PlaceIn(入場),Marker(借貸),Contact(接觸), AccountStructure (戶口結構)
     /// </summary>
     public enum MDChartTabType {
         Top,
@@ -1926,5 +1966,18 @@ namespace RollsMary.Share.Global.Constants {
         Transfer
     }
 
+    /// <summary>
+    /// 市場部Pie Chart 戶口結構按哪些值來計算流量
+    /// </summary>
+    public enum MDChartAccountStructureCount {
+        AGENT,
+        ROLLTRAN
+    }
+
+    public enum MDChartTeamAnalsyisGroupType {
+        Team,
+        TeamMember,
+        Location
+    }
     #endregion "Marketing"
 }

@@ -21,7 +21,6 @@ namespace RollsMary.Base.Helpers {
             _accountData.TotalRollingCash = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingCash);
             _accountData.TotalRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingCNY);
             _accountData.TotalRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingOperate);
-            _accountData.TotalRollingReturnM = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRollingReturnM);
             _accountData.TotalOverSeaRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalOverSeaRolling);
             _accountData.TotalForeignTourCnt = GetGroupOtherCnt(pDataList, MDTopAccountType.TotalForeignTourCnt);
             _accountData.CurrentMonthNewAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.CurrentMonthNewAgentCnt);
@@ -41,7 +40,7 @@ namespace RollsMary.Base.Helpers {
             _accountData.TotalCreditAmtHKD = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalCreditAmtHKD);
             _accountData.TargetRollingCash = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCash);
             _accountData.TargetRollingCNY = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingCNY);
-            _accountData.TargetRollingMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMarker);
+            _accountData.TargetRollingMarker = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingMarker); // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
             _accountData.TargetRollingOperate = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetRollingOperate);
             _accountData.Role = GetGroupCode(pDataList, MDTopAccountType.Role);
             _accountData.CurrentMonthNewAgentRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.CurrentMonthNewAgentRolling);

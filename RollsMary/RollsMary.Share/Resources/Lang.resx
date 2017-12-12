@@ -11545,7 +11545,7 @@
     <value>CNY轉碼</value>
   </data>
   <data name="txtTeamTargetType_IOURolling" xml:space="preserve">
-    <value>M轉碼</value>
+    <value>M轉碼 (Obsolete)</value>
   </data>
   <data name="txtTeamTargetType_OperateRolling" xml:space="preserve">
     <value>營運轉碼</value>
@@ -22551,7 +22551,7 @@
   <data name="txtTotalRollingCNY_10M" xml:space="preserve">
     <value>人民幣轉碼 (億)</value>
   </data>
-  <data name="txtTotalRollingMarker" xml:space="preserve">
+  <data name="txtTotalRollingMarker_10M" xml:space="preserve">
     <value>總轉碼 (億)</value>
   </data>
   <data name="txtTotalRollingOperate_10M" xml:space="preserve">
@@ -22618,7 +22618,7 @@
     <value>批額轉碼倍數 (本月)</value>
   </data>
   <data name="txtCashRollingCurrMonth" xml:space="preserve">
-    <value>現金轉碼 
+    <value>現金轉碼
 (本月)</value>
   </data>
   <data name="txtMRollingCurrMonth" xml:space="preserve">
@@ -22626,23 +22626,23 @@
 (本月)</value>
   </data>
   <data name="txtCNYRollingCurrMonth" xml:space="preserve">
-    <value>人民幣轉碼 
+    <value>人民幣轉碼
 (本月)</value>
   </data>
   <data name="txtOPRollingCurrMonth" xml:space="preserve">
-    <value>營運轉碼 
+    <value>營運轉碼
 (本月)</value>
   </data>
   <data name="txtForeignAreaRollingCurrMonth" xml:space="preserve">
-    <value>海外廳轉碼 
+    <value>海外廳轉碼
 (本月)</value>
   </data>
   <data name="txtOverseaRollingCurrMonth" xml:space="preserve">
-    <value>海外點轉碼 
+    <value>海外點轉碼
 (本月)</value>
   </data>
   <data name="txtTelbRollingCurrMonth" xml:space="preserve">
-    <value>電投轉碼 
+    <value>電投轉碼
 (本月)</value>
   </data>
   <data name="txtWinLossCurrMonth" xml:space="preserve">
@@ -23893,9 +23893,6 @@
   <data name="txtNotActiveRatio" xml:space="preserve">
     <value>不活躍比例</value>
   </data>
-  <data name="txtLastMthRank" xml:space="preserve">
-    <value>上月排名</value>
-  </data>
   <data name="txtMemberList" xml:space="preserve">
     <value>組員列表</value>
   </data>
@@ -24055,7 +24052,7 @@
   <data name="SMS_AGENT_FOLLOW_UPD" xml:space="preserve">
     <value>戶口跟進人變動</value>
   </data>
-  <data name="txtTotalRollingReturnM" xml:space="preserve">
+  <data name="txtTotalRollingReturnM_10M" xml:space="preserve">
     <value>已回M總轉碼 (億)</value>
   </data>
   <data name="txtTargetRollingReturnM" xml:space="preserve">
@@ -24498,5 +24495,179 @@
   </data>
   <data name="wBookingAgentRatio" xml:space="preserve">
     <value>預約戶比例</value>
+  </data>
+  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
+    <value>[市場部系統]新代理跟進</value>
+  </data>
+  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
+    <value>Ipad輸贏數(萬)</value>
+  </data>
+  <data name="txtxFailedTofind" xml:space="preserve">
+    <value>查詢不到</value>
+  </data>
+  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
+    <value>停用或完成的狀態下不能保存</value>
+  </data>
+  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
+  </data>
+  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
+    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
+  </data>
+  <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
+    <value>黑名單客人不能開營運數</value>
+  </data>
+  <data name="global_msgInfoCustBlackList" xml:space="preserve">
+    <value>黑名單: {0} , 黑名單備註: {1}</value>
+  </data>
+  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
+    <value>新增客戶旅程</value>
+  </data>
+  <data name="txtAccountMainStructure_Summary" xml:space="preserve">
+    <value>戶口主結構(總結)</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_Active" xml:space="preserve">
+    <value>戶口主結構(總結) - 有效</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_BlackList" xml:space="preserve">
+    <value>戶口主結構(總結) - 壞賬</value>
+  </data>
+  <data name="txtMDFilter_Account_Main_Structure_Summary_Inactive" xml:space="preserve">
+    <value>戶口主結構(總結) - 不活躍</value>
+  </data>
+  <data name="txtTotalRollingMarker" xml:space="preserve">
+    <value>總轉碼數, M+現</value>
+  </data>
+  <data name="txtTotalRollingReturnM" xml:space="preserve">
+    <value>已回M轉碼數</value>
+  </data>
+  <data name="txtAllAccount" xml:space="preserve">
+    <value>總客戶</value>
+  </data>
+  <data name="global_txtCountAgent" xml:space="preserve">
+    <value>計流量-戶口數</value>
+  </data>
+  <data name="global_txtCountRollTran" xml:space="preserve">
+    <value>計流量-業績</value>
+  </data>
+  <data name="txtAgentCredit" xml:space="preserve">
+    <value>代理有批額戶</value>
+  </data>
+  <data name="txtAllAgent" xml:space="preserve">
+    <value>代理總客戶</value>
+  </data>
+  <data name="txtAllCountHead" xml:space="preserve">
+    <value>總客戶</value>
+  </data>
+  <data name="txtAllCreditAccount" xml:space="preserve">
+    <value>總批額戶</value>
+  </data>
+  <data name="txtAllGamblers" xml:space="preserve">
+    <value>玩家總客戶</value>
+  </data>
+  <data name="txtGamblersCredit" xml:space="preserve">
+    <value>玩家有批額戶</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_Count_Agent" xml:space="preserve">
+    <value>代理有批額戶 - 有批額計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_NotCount_Agent" xml:space="preserve">
+    <value>代理有批額戶 - 有批額不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Account_AGENT" xml:space="preserve">
+    <value>總客戶 - 代理</value>
+  </data>
+  <data name="txtMDFilter_All_Account_GAMBLERS" xml:space="preserve">
+    <value>總客戶 - 玩家</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_Count_Agent" xml:space="preserve">
+    <value>代理總客戶 - 代理計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_NotCount_Agent" xml:space="preserve">
+    <value>代理總客戶 - 代理不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_Count_Agent" xml:space="preserve">
+    <value>總客戶 - 計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_NotCount_Agent" xml:space="preserve">
+    <value>總客戶 - 不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_Count_Agent" xml:space="preserve">
+    <value>總批額戶 - 計流量批額(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_NotCount_Agent" xml:space="preserve">
+    <value>總批額戶 - 不計流量批額(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_Count_Agent" xml:space="preserve">
+    <value>玩家總客戶 - 玩家計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_NotCount_Agent" xml:space="preserve">
+    <value>玩家總客戶 - 玩家不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_Count_Agent" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_NotCount_Agent" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額不計流量(計流量-戶口數)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_Count_Rolltran" xml:space="preserve">
+    <value>代理有批額戶 - 有批額計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Agent_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>代理有批額戶 - 有批額不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_Count_Rolltran" xml:space="preserve">
+    <value>代理總客戶 - 代理計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Agent_NotCount_Rolltran" xml:space="preserve">
+    <value>代理總客戶 - 代理不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_Count_Rolltran" xml:space="preserve">
+    <value>總客戶 - 流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Count_Head_NotCount_Rolltran" xml:space="preserve">
+    <value>總客戶 - 流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_Count_Rolltran" xml:space="preserve">
+    <value>總批額戶 - 計流量批額(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>總批額戶 - 不計流量批額(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_Count_Rolltran" xml:space="preserve">
+    <value>玩家總客戶 - 玩家計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_All_Gamblers_NotCount_Rolltran" xml:space="preserve">
+    <value>玩家總客戶 - 玩家不計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_Count_Rolltran" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額計流量(計流量-業績)</value>
+  </data>
+  <data name="txtMDFilter_Gamblers_Credit_NotCount_Rolltran" xml:space="preserve">
+    <value>玩家有批額戶 - 有批額不計流量(計流量-業績)</value>
+  </data>
+  <data name="typeTeamAnalysis_Core" xml:space="preserve">
+    <value>客戶組別分析</value>
+  </data>
+  <data name="txtMDChartTeam" xml:space="preserve">
+    <value>組別比較</value>
+  </data>
+  <data name="txtMDChartTeamAgent" xml:space="preserve">
+    <value>總戶口</value>
+  </data>
+  <data name="txtMDChartTeamAgentRatio" xml:space="preserve">
+    <value>大圍比佔百分比</value>
+  </data>
+  <data name="txtMDChartTeamCountAgent" xml:space="preserve">
+    <value>計流量戶</value>
+  </data>
+  <data name="txtMDChartTeamIndividualRatio" xml:space="preserve">
+    <value>自身比較佔百分比</value>
+  </data>
+  <data name="txtMDChartTeamNotCountAgent" xml:space="preserve">
+    <value>不計流量戶</value>
+  </data>
+  <data name="txtMDChartTeamMembers" xml:space="preserve">
+    <value>各組客戶統計</value>
   </data>
 </root>
