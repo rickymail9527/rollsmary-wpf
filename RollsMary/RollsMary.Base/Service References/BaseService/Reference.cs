@@ -32235,6 +32235,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wPhilips_PHPField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wPhilips_TWDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProcessTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32444,6 +32447,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wPhilips_PHPField.Equals(value) != true)) {
                     this.wPhilips_PHPField = value;
                     this.RaisePropertyChanged("wPhilips_PHP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wPhilips_TWD {
+            get {
+                return this.wPhilips_TWDField;
+            }
+            set {
+                if ((this.wPhilips_TWDField.Equals(value) != true)) {
+                    this.wPhilips_TWDField = value;
+                    this.RaisePropertyChanged("wPhilips_TWD");
                 }
             }
         }
@@ -45078,6 +45094,9 @@ namespace RollsMary.Base.BaseService {
         private string wPointTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTWD_PointField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wYearMthField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -45242,6 +45261,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wPointTypeField, value) != true)) {
                     this.wPointTypeField = value;
                     this.RaisePropertyChanged("wPointType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTWD_Point {
+            get {
+                return this.wTWD_PointField;
+            }
+            set {
+                if ((this.wTWD_PointField.Equals(value) != true)) {
+                    this.wTWD_PointField = value;
+                    this.RaisePropertyChanged("wTWD_Point");
                 }
             }
         }

@@ -1692,7 +1692,7 @@ namespace RollsMary.Data.Infos {
             List<GetSettleTranDtlSumDeduct_ReportResult> _rtn = new List<GetSettleTranDtlSumDeduct_ReportResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
-                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, "zh-TW").ToList();
                 }
             } catch (Exception _ex) {
                 //pMsg = _ex.Message;
