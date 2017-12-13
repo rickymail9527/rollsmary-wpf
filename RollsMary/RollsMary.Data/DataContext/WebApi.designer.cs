@@ -3631,13 +3631,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<SUNCRM_GetAgentCheckinActivitiesDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCodeIn")]
-		public ISingleResult<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAgentCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode);
-			return ((ISingleResult<SUNCRM_GetAgentCodeInResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentComment")]
 		public ISingleResult<SUNCRM_GetAgentCommentResult> SUNCRM_GetAgentComment([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
 		{
@@ -3889,6 +3882,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentCreditResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCodeIn")]
+		public ISingleResult<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode);
+			return ((ISingleResult<SUNCRM_GetAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -141728,68 +141728,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 	}
 	
-	public partial class SUNCRM_GetAgentCodeInResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCName;
-		
-		public SUNCRM_GetAgentCodeInResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNCRM_GetAgentCommentResult
 	{
 		
@@ -148267,6 +148205,68 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wCreditCapitalAmt != value))
 				{
 					this._wCreditCapitalAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentCodeInResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		public SUNCRM_GetAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
 				}
 			}
 		}

@@ -11112,14 +11112,6 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentCodeIn" Method="SUNCRM_GetAgentCodeIn">
-    <Parameter Name="pAgentCode" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="SUNCRM_GetAgentCodeInResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNCRM_GetAgentComment" Method="SUNCRM_GetAgentComment">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
@@ -11663,6 +11655,14 @@
       <Column Name="wTtlRealOutStanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wTtlRealOutStanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCreditCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCodeIn" Method="SUNCRM_GetAgentCodeIn">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="SUNCRM_GetAgentCodeInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
