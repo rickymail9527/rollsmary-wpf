@@ -333,7 +333,7 @@
                     <DockPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" LastChildFill="False">
                         
-                        <ScrollViewer  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="{Binding ScrollVecEnable}" ScrollViewer.CanContentScroll="True" MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                        <ScrollViewer  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True" MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
                             <DockPanel DockPanel.Dock="Top" LastChildFill="False" >
                                 <ItemsControl ItemsSource="{Binding CustomerLst}" HorizontalAlignment="Left" >
                                     
@@ -705,8 +705,8 @@
                                                         <Style TargetType="ScrollViewer">
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Disabled">
-                                                                    <Setter Property="MaxHeight" Value="{Binding Path=ActualHeight, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
-                                                                    <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+                                                                    <Setter Property="MaxHeight" Value="500" />
+                                                                    <!--<Setter Property="VerticalScrollBarVisibility" Value="Disabled" />-->
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Auto">
                                                                     <Setter Property="MaxHeight" Value="250" />
