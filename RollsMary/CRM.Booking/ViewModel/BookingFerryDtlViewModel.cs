@@ -4005,7 +4005,7 @@ namespace CRM.Booking.ViewModel {
         public void SetDefualtValue(ActionBookingFerryRt rt) {
             string tempStatus = BookingFerryResultData?.wBookingStatus ?? "P";
             if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 //rt.pBookingHotelResult.wQuantity = Quantity == 0 || Quantity == null ? 0 : (int)Quantity;
                 rt.pBookingFerryResult.wPaymentMethod = rt.pBookingFerryResult.wPaymentMethod ?? "DA";
             }

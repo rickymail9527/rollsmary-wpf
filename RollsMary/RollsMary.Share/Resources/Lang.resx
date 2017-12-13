@@ -19764,7 +19764,7 @@
   <data name="wServiceCounter" xml:space="preserve">
     <value>場館</value>
   </data>
-  <data name="wServiceCounter1" xml:space="preserve">
+  <data name="txtServiceCounter" xml:space="preserve">
     <value>服務櫃台</value>
   </data>
   <data name="wServiceCounterAndAccount" xml:space="preserve">
@@ -24349,10 +24349,10 @@
   <data name="global_msgInfoFieldInputError" xml:space="preserve">
     <value>{0}輸入不正確，請重新填寫</value>
   </data>
-<data name="txtMustFillNickName" xml:space="preserve">
+  <data name="txtMustFillNickName" xml:space="preserve">
     <value>需要填寫暱稱</value>
   </data>
- <data name="txtInOutPlace" xml:space="preserve">
+  <data name="txtInOutPlace" xml:space="preserve">
     <value>入/離場</value>
   </data>
   <data name="txtJanuary" xml:space="preserve">
@@ -24669,5 +24669,11 @@
   </data>
   <data name="txtMDChartTeamMembers" xml:space="preserve">
     <value>各組客戶統計</value>
+  </data>
+  <data name="txtStockInDepartment" xml:space="preserve">
+    <value>入貨部門</value>
+  </data>
+  <data name="txtStockOutDepartment" xml:space="preserve">
+    <value>出貨部門</value>
   </data>
 </root>

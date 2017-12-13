@@ -3380,7 +3380,7 @@ namespace CRM.Booking.ViewModel {
         public void SetDefualtValue(ActionBookingPickUpRt rt) {
             string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
             if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "CL" || tempStatus == "RF") {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingPickUpResult.wPaymentMethod = (rt.pBookingPickUpResult.wPaymentMethod = rt.pBookingPickUpResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingPickUpResult.wPaymentMethod;
                 rt.pBookingPickUpResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingPickUpResult.wOrderNo.Trim()) ? "0" : rt.pBookingPickUpResult.wOrderNo;
                 //rt.pBookingPickUpResult.wTravelAgencyRid = rt.pBookingPickUpResult.wTravelAgencyRid <= 0 ? 1 : rt.pBookingPickUpResult.wTravelAgencyRid;

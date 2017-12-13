@@ -3836,8 +3836,8 @@ namespace CRM.Booking.ViewModel {
 
         public void SetDefualtValue(ActionBookingShowTicketRt rt) {
             string tempStatus = ActionBookingShowTicketResultData?.pBookingShowTicketResult?.wBookingStatus ?? "P";
-            if (tempStatus == "P" && tempStatus == "UQ" && tempStatus == "RF" && tempStatus == "CL") {
-                rt.pResult.pBookingResult.wReqDepartment = (rt.pResult.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pResult.pBookingResult.wReqDepartment;
+            if (tempStatus == "P" || tempStatus == "UQ" || tempStatus == "RF" || tempStatus == "CL") {
+                rt.pResult.pBookingResult.wReqDepartment = (rt.pResult.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pResult.pBookingResult.wReqDepartment;
                 rt.pResult.pBookingShowTicketResult.wOrderNo = (rt.pResult.pBookingShowTicketResult.wOrderNo = rt.pResult.pBookingShowTicketResult.wOrderNo ?? "0") == "" ? "0" : rt.pResult.pBookingShowTicketResult.wOrderNo;
                 rt.pResult.pBookingShowTicketResult.wCurrCode = (rt.pResult.pBookingShowTicketResult.wCurrCode = rt.pResult.pBookingShowTicketResult.wCurrCode ?? "HKD") == "" ? "HKD" : rt.pResult.pBookingShowTicketResult.wCurrCode;
                 rt.pResult.pBookingShowTicketResult.wOtherName = (rt.pResult.pBookingShowTicketResult.wOtherName = rt.pResult.pBookingShowTicketResult.wOtherName ?? "0") == "" ? "0" : rt.pResult.pBookingShowTicketResult.wOtherName;

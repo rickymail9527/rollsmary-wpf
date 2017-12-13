@@ -1257,7 +1257,7 @@ namespace CRM.Booking.ViewModel {
                         ucAdditionalExpensesDtlVM.ReceiptNo = string.Empty;
                     }
                 }
-                if (ucAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "UQ") {
+                if (ucAdditionalExpensesDtlVM.ExpenseTypeId <= 0 && strStatus != "CL" && strStatus != "UQ") {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAddExp, " " + Lang.msgExpenseTypeError)));
                     return false;
                 } else if (!ucAdditionalExpensesDtlVM.UcDebitDateVM.ValidateCancelStatus(strStatus, Lang.wAddExp)) {
