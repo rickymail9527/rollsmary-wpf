@@ -771,13 +771,13 @@ namespace RollsMary.Data.DataContext.RollingContext
 			return ((ISingleResult<GetAgentExtByAgentCodeIn_RollingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAgentExt")]
-		public ISingleResult<SetAgentExtResult> SetAgentExt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAgentNation")]
+		public ISingleResult<SetAgentNationResult> SetAgentNation([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((ISingleResult<SetAgentExtResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pXML, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetAgentNationResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -24597,12 +24597,12 @@ namespace RollsMary.Data.DataContext.RollingContext
 		}
 	}
 	
-	public partial class SetAgentExtResult
+	public partial class SetAgentNationResult
 	{
 		
 		private string _wAgentCodeIn;
 		
-		public SetAgentExtResult()
+		public SetAgentNationResult()
 		{
 		}
 		

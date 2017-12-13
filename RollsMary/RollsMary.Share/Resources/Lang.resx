@@ -24676,4 +24676,10 @@
   <data name="txtStockOutDepartment" xml:space="preserve">
     <value>出貨部門</value>
   </data>
+  <data name="txtOwnerNotInPlace" xml:space="preserve">
+    <value>戶主不在場</value>
+  </data>
+    <data name="action_SKIP_type" xml:space="preserve">
+      <value>跳過</value>
+  </data>
 </root>
