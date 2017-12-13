@@ -344,7 +344,7 @@ namespace RollsMary.Place.ViewModel {
             get {
                 if (__OperateTypeCB == null) {
                     __OperateTypeCB = new UcListV2ViewModel() {
-                        ItemList = Share.Global.OptionLst.OperateTypeLst.Options,
+                        ItemList = Share.Global.OptionLst.OperateTypeLst.OptionsV2,
                         ShowType = UcListShowType.ComboCheckBox,
                         ItemListName = Lang.global_txtOperateTypeV2,
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple

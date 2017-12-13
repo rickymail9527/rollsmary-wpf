@@ -238,6 +238,20 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private decimal _wMaxWidth = 2000;
+        public decimal wMaxWidth {
+            get {
+                return _wMaxWidth;
+            }
+            set {
+                Set(() => wMaxWidth, ref _wMaxWidth, value);
+
+
+            }
+        }
+
+
+
         private UcCompanyViewModel _UcCompanyVM;
         public UcCompanyViewModel UcCompanyVM {
             get {
@@ -2014,6 +2028,11 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnLoadCRMBar(object pData) {
 
+            foreach (var item in CustomerLst) {
+                (from p in item.CustomerDataLst select p).ToList().ForEach(x => x.GetRollTranInForPlaceByCageV2Data.wIsSelected = false);
+            }
+
+            ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wIsSelected = true;
 
             string _AgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
             LoadCRMBAR(_AgentCodeIn);
@@ -2035,7 +2054,7 @@ namespace RollsMary.Place.ViewModel {
 
         private void OnRightBarClickCommand() {
             ShowCRMRightBar = !ShowCRMRightBar;
-
+            wMaxWidth = ShowCRMRightBar ? 1550 : 2000;
         }
 
 

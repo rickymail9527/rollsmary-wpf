@@ -138,10 +138,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
         public void LoadData(string pAgentCodeIn) {
-            
+
             GetAgentPerformance(pAgentCodeIn);
             GetAgentPerformanceRolling(pAgentCodeIn);
-           
+
         }
 
 
@@ -207,8 +207,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
 
-            }
-            finally {
+            } finally {
                 IsBusy = false;
             }
 
@@ -223,7 +222,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private decimal GetBarChartHeight(decimal pRollingAmt, decimal pTotalRollingAmt) {
             decimal _MaxHeight = 100;
-            decimal _rtn = (pRollingAmt / pTotalRollingAmt) * _MaxHeight;
+            decimal _rtn = pTotalRollingAmt > 0 ? (pRollingAmt / pTotalRollingAmt) * _MaxHeight : 0;
             _rtn = _rtn > 0 && _rtn < 5 ? 5 : _rtn;
             //_rtn = _rtn < 5 ? 100 : _rtn;
             return _rtn;

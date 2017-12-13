@@ -8764,6 +8764,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 營運+私營.
+        /// </summary>
+        public static string global_txtOperateAll {
+            get {
+                return ResourceManager.GetString("global_txtOperateAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 私營.
         /// </summary>
         public static string global_txtOperateExternal {
@@ -22064,6 +22073,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCurrAmt {
             get {
                 return ResourceManager.GetString("txtCurrAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 幣值.
+        /// </summary>
+        public static string txtCurrcenyName {
+            get {
+                return ResourceManager.GetString("txtCurrcenyName", resourceCulture);
             }
         }
         

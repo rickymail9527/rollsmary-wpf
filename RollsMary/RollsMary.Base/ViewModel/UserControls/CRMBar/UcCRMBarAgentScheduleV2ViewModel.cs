@@ -386,17 +386,17 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                                  && x.wCategoryType == "CONTACT"
                                                  && x.wCategoryDetailType == "GIFT").Any(),
                         wIsFlight = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "FLIGHT"
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && x.wCategoryType == "BOOKING"
+                                                 && x.wCategoryDetailType == "FLIGHT").Any(),
                         wIsLimo = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "LIMO"
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && x.wCategoryType == "BOOKING"
+                                                 && x.wCategoryDetailType == "LIMO").Any(),
                         wIsHotel = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "HOTEL"
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && x.wCategoryType == "BOOKING"
+                                                 && x.wCategoryDetailType == "HOTEL").Any(),
                         wIsOther = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && (x.wCategoryType == "OTHERS" || x.wCategoryType == "FERRY")
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && (x.wCategoryDetailType == "OTHERS" || x.wCategoryDetailType == "FERRY")
+                                                 && x.wCategoryType == "BOOKING").Any(),
                         wIsComplain = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
                                                  && x.wCategoryType == "COMPLAIN"
                                                  && x.wCategoryDetailType == "COMPLAIN").Any(),
