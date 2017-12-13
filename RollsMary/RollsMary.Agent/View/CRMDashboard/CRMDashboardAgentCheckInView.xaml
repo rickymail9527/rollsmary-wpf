@@ -88,7 +88,7 @@
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
                             </StackPanel>
 
-                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentCheckInTime}" />
+                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wRecentTranTime}" />
 
                             <StackPanel Grid.Column="6" Grid.Row="0" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCurMthCustWinLossAmt}"/>
@@ -186,7 +186,7 @@
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtCheckInType}"/>
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
                             </StackPanel>
-                            <TextBlock Grid.Column="5" Grid.Row="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckInType}" />
+                            <TextBlock Grid.Column="5" Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= CheckInInfoList.wCheckInType}" />
 
                             <StackPanel Grid.Column="8" Grid.Row="3" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDWTimes}"/>
@@ -197,7 +197,7 @@
                     </StackPanel>
 
                 </StackPanel>
-                
+
             </AdornerDecorator>
 
 
@@ -269,8 +269,8 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtCapitalRemark}" CellTemplate="{StaticResource Template_CapitalRemark}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtLeaveRemark}" CellTemplate="{StaticResource Template_LeaveRemark}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtRemark}" CellTemplate="{StaticResource Template_Remark}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wRealStartTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtEndTime}" DisplayMemberBinding="{Binding wRealEndTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wWinLossHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeLst.Options}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtBPlayRefNo2}" DisplayMemberBinding="{Binding wRefNoBPlay}" />

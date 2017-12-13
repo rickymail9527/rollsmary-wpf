@@ -999,21 +999,18 @@ namespace CRM.Data.Infos.Share {
 
         #region Booking
 
-        public List<GetRoomBookingDetails_ShareResult> GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt, ref string pMsg) {
-            List<GetRoomBookingDetails_ShareResult> list = null;
+        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoByRidResult> list = null;
 
             try {
                 using (var dc = new ShareDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingDetails_Share(pRt.pOrderNo, pRt.pDate, pRt.pDebitCounterRid, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pRequestAgentCodeIn, pRt.pRequestDeptCd,
-                        pRt.pFollowUpDeptCd, pRt.pBookerTel, pRt.pRoomRid, pRt.pRoomSerialNo, pRt.pReceiptNo, pRt.pConfirmNo, pRt.pRoomNo, pRt.pGetKeyMethod,
-                        pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckInDate, pRt.pNote, pRt.pHotelBookingRID, pRt.pRoomBookingRID, pRt.pTravelPkgRid,
-                        pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingDetails", e);
+                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoByRid", e);
             }
 
             return list;

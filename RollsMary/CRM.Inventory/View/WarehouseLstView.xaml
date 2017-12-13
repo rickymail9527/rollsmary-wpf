@@ -96,6 +96,14 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtChinsesName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.txtEnglishName}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDepartmentCode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wDepartment}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCounterName}" Header="{x:Static lang:Lang.global_txtServiceCounter}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaultWarehouse}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsDefault, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />

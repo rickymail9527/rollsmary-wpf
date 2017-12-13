@@ -206,7 +206,7 @@ namespace RollsMary.Master.ViewModel {
 
                 TeamMemberTransaction = new ObservableCollection<SetTeamMemberDTL>(tmp);
 
-                foreach (GetTeamMemberListResult Member in MemberListData) {                  
+                foreach (GetTeamMemberListResult Member in MemberListData) {
                     if (Member.RowID != 0) {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'U', wStatus = 'A', RowID = Member.RowID ?? 0, wRole = Member.wRole });
                     } else
@@ -222,7 +222,8 @@ namespace RollsMary.Master.ViewModel {
                     wUpdBy = LoginInfo.wUserRid ?? 0,
                     wStatus = Team.wStatus,
                     wGroupID = Team.wGroupID,
-                    wSunPeopleID = Team.wSunPeopleID
+                    wSunPeopleID = Team.wSunPeopleID,
+                    wLocation = Team.wLocation,
                 });
 
                 rt.pLst = list.ToArray();

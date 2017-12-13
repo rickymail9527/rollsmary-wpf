@@ -2002,5 +2002,29 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt) {
+            GetCheckIVRRp _rtn = new GetCheckIVRRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCheckIVR(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
+            SUNCRM_GetAgentScheduleByDateRp _rtn = new SUNCRM_GetAgentScheduleByDateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNCRM_GetAgentScheduleByDateAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

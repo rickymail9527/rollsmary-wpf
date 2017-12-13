@@ -193,6 +193,8 @@
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentDailyRecordRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentNoServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomAllotmentRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomBookingLstByHotelRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomBookingLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomBookingDetailslRp.cs" />
     <Compile Include="ResponseModels\Booking\GetRoomExpensesByRoomBookingIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCasinoByPersonRp.cs" />
@@ -251,6 +253,8 @@
     <Compile Include="ResponseModels\Booking\SetTravelAgencyRp.cs" />
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
     <Compile Include="ResponseModels\Global\BaseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockAdjustmentRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemByKeyRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemCategoryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemCategoryRp.cs" />
@@ -370,6 +374,7 @@
     <Compile Include="ResponseModels\Master\GetRestaurantSettingsRp.cs" />
     <Compile Include="ResponseModels\Master\GetRoomAllotmentRp.cs" />
     <Compile Include="ResponseModels\Master\GetRoomBookingDetailslRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRoomBookingRefNoByRidRp.cs" />
     <Compile Include="ResponseModels\Master\GetRouteRp.cs" />
     <Compile Include="ResponseModels\Master\GetServiceCounterLogDtRp.cs" />
     <Compile Include="ResponseModels\Master\GetServiceCounterLogLstRp.cs" />
@@ -426,6 +431,7 @@
     <Compile Include="ResponseModels\Share\GetPersonAuth_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetRestaurantSettingByName_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomBookingDetailsl_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRoomBookingRefNoByRid_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetShiftDetails_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentSMSPreferenceRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />

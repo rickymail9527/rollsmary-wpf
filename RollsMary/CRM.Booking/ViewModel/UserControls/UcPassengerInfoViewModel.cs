@@ -64,6 +64,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         #region PUBLIC VARIABLES
         public AdditionalExpensesDetails _additionalExpensesDetails;
         public GetDocumentByRowIDResult[] GetDocumentByRowID = null;
+        public GetPersonTravelDocListResult[] tempLst = null;
         #endregion PUBLIC VARIABLES
 
         #region PROPERTY
@@ -667,7 +668,13 @@ namespace CRM.Booking.ViewModel.UserControls {
                 Set(() => OldBookingClientStatus, ref __oldBookingClientStatus, value);
             }
         }
-
+        private string __clientText;
+        public string ClientText {
+            get { return __clientText; }
+            set {
+                Set(() => ClientText, ref __clientText, value);
+            }
+        }
         private UcAgentViewModel __ucAgentVM;
         public UcAgentViewModel UcAgentVM {
             get {
@@ -811,8 +818,22 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         public override bool Before_SaveCommand() {
             if (ClientId <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wClientName)));
-                return false;
+                if (!string.IsNullOrEmpty(ClientText) && ClientProvider.ClientLst != null) {
+                    if (ClientProvider.ClientLst.Where(obj => obj.Title == ClientText).ToList().Count == 0) {
+                        ClientText = string.Empty;
+                        ShowMessage(DialogType.Caution, Lang.wClientNameNotExists);
+                        return false;
+                    } else {
+                        SelectedClient = ClientProvider.ClientLst.Where(obj => obj.Title == ClientText).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ClientText) && (ClientProvider.ClientLst == null)) {
+                    ClientText = string.Empty;
+                    ShowMessage(DialogType.Caution, Lang.wClientNameNotExists);
+                    return false;
+                } else {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wClientName)));
+                    return false;
+                }
             }
             if (!Validate())
                 return false;
@@ -1633,52 +1654,67 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private void AddedDocument(GetPersonTravelDocListResult pDocument) {
-            if (pDocument != null && pDocument.wRefRID > 0) {
-                string _extension = pDocument.wDocExtension.ToLower();
+            //SelectedImageList.Clear();
+            //for (int i = 0; l && i < tempLst.Length; i++) {
+            if (tempLst != null && tempLst.Length > 0 && pDocument != null) {
+                foreach (var s in tempLst) {
+                    if (s.RowID == pDocument.RowID) {
+                        pDocument = s;
+                        if (pDocument != null && pDocument.wDocExtension != null) {
+                            string _extension = pDocument.wDocExtension.ToLower();
 
-                try {
-                    Image = new BitmapImage();
-                    BitmapImage _img = new BitmapImage();
+                            try {
+                                Image = new BitmapImage();
+                                BitmapImage _img = new BitmapImage();
 
-                    var _imgFile = new Image();
-                    IsImageAvailableToShow = false;
+                                var _imgFile = new Image();
+                                IsImageAvailableToShow = false;
 
-                    //null值判断
-                    if (_extension.Equals("pdf")) {
-                        _imgFile = new Image {
-                            Source = new BitmapImage(
-                            new Uri(
-                            "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatPdf.png"))
-                        };
-                        _img = _imgFile.Source as BitmapImage;
-                        Image = _img;
-                        ImageHeight = 80;
-                        ImageWidth = 80;
-                    } else if (_extension.Equals("doc") || _extension.Equals("docx")) {
-                        _imgFile = new Image {
-                            Source = new BitmapImage(
-                           new Uri(
-                           "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatDoc.png"))
-                        };
-                        _img = _imgFile.Source as BitmapImage;
-                        Image = _img;
-                        ImageHeight = 80;
-                        ImageWidth = 80;
+                                //null值判断
+                                if (_extension.Equals("pdf")) {
+                                    _imgFile = new Image {
+                                        Source = new BitmapImage(
+                                        new Uri(
+                                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatPdf.png"))
+                                    };
+                                    _img = _imgFile.Source as BitmapImage;
+                                    Image = _img;
+                                    ImageHeight = 80;
+                                    ImageWidth = 80;
+                                } else if (_extension.Equals("doc") || _extension.Equals("docx")) {
+                                    _imgFile = new Image {
+                                        Source = new BitmapImage(
+                                       new Uri(
+                                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatDoc.png"))
+                                    };
+                                    _img = _imgFile.Source as BitmapImage;
+                                    Image = _img;
+                                    ImageHeight = 80;
+                                    ImageWidth = 80;
+                                } else {
+                                    __fileData = pDocument.wFileData.ToArray();
+                                    MemoryStream ms = new MemoryStream(__fileData);
+                                    ms.Seek(0, SeekOrigin.Begin);
+                                    _img.BeginInit();
+                                    _img.StreamSource = ms;
+                                    _img.EndInit();
+                                    Image = _img;
+                                    ImageHeight = 150;
+                                    ImageWidth = 300;
+                                }
+                                //if (!SelectedImageList.Any(x => x.Id == pDocument.RowID))
+                                SelectedImageList.Add(new ImageExtension(pDocument.RowID, Image, ImageWidth, ImageHeight, pDocument));
+                            } catch (Exception ex) {
+                                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "LoadImage ", ParamIn.bActionType.ToString(), ex.Message));
+                            }
+                        } else {
+                            Image = null;
+                            IsImageAvailableToShow = true;
+                        }
                     } else {
-                        __fileData = pDocument.wFileData.ToArray();
-                        MemoryStream ms = new MemoryStream(__fileData);
-                        ms.Seek(0, SeekOrigin.Begin);
-                        _img.BeginInit();
-                        _img.StreamSource = ms;
-                        _img.EndInit();
-                        Image = _img;
-                        ImageHeight = 150;
-                        ImageWidth = 300;
+                        Image = null;
+                        IsImageAvailableToShow = true;
                     }
-                    if (!SelectedImageList.Any(x => x.Id == pDocument.RowID))
-                        SelectedImageList.Add(new ImageExtension(pDocument.RowID, Image, ImageWidth, ImageHeight, pDocument));
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "LoadImage ", ParamIn.bActionType.ToString(), ex.Message));
                 }
             } else {
                 Image = null;
@@ -2468,7 +2504,26 @@ namespace CRM.Booking.ViewModel.UserControls {
                 GetPersonTravelDocListRp _u = __repository.GetPersonTravelDocList(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
-                        GetPersonTravelDocListResult[] _lst = _u.wLst;
+                        tempLst = _u.wLst;
+                        GetPersonTravelDocListResult[] _lst = null;
+                        List<GetPersonTravelDocListResult> plst = new List<GetPersonTravelDocListResult>();
+                        //客户旅遊證件 与图片是一对多 有些记录 只有图片数据不一样 所以要过滤一些客户旅遊證件数据重复的数据 以免显示多条一样是数据
+                        for (int i = 0; tempLst != null && tempLst.Length > 0 && i < tempLst.Length; i++) {
+                            if (plst.Count > 0) {
+                                bool flag = true;
+                                foreach (var s in plst) {
+                                    if (s.RowID == tempLst[i].RowID) {
+                                        flag = false;
+                                        break;
+                                    }
+                                }
+                                if (flag)
+                                    plst.Add(tempLst[i]);
+                            } else {
+                                plst.Add(tempLst[i]);
+                            }
+                        }
+                        _lst = plst.ToArray();
                         PersonTravelDocListResult = new ObservableCollection<GetPersonTravelDocListResult>(_lst);
                         SelectedTravelDocIds = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").Select(p => p.RowID.ToString()).ToList();
                         IsAllTravelDocSelected = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").ToList().Count == PersonTravelDocListResult.Count ? "Y" : "N";
@@ -2768,7 +2823,6 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         private void SelectTravelDocCommand(object pRecord) {
             GetPersonTravelDocListResult _result = pRecord as GetPersonTravelDocListResult;
-
             if (_result == null)
                 return;
 
@@ -2781,13 +2835,16 @@ namespace CRM.Booking.ViewModel.UserControls {
                         }
                     }
                 }
+                SelectedImageList = new ObservableCollection<ImageExtension>();//只能选一个证件的 就要清空
             }
 
             if (_result != null) {
-                if (_result.IsSelected == "Y")
+                if (_result.IsSelected == "Y") {
                     AddedDocument(_result);
-                else if (SelectedImageList.Any(x => x.Id == _result.RowID))
-                    SelectedImageList.Remove(SelectedImageList.First(x => x.Id == _result.RowID));
+                } else if (SelectedImageList.Any(x => x.Id == _result.RowID))
+                    while (SelectedImageList.Any(x => x.Id == _result.RowID)) {
+                        SelectedImageList.Remove(SelectedImageList.First(x => x.Id == _result.RowID));
+                    }
             }
 
             IsAllTravelDocSelected = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").ToList().Count == PersonTravelDocListResult.Count ? "Y" : "N";
@@ -3004,6 +3061,61 @@ namespace CRM.Booking.ViewModel.UserControls {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wClientInfo, " " + Lang.wValidTill)));
                     return false;
                 }
+                if (UcRouteDetailsVM != null && UcRouteDetailsVM.AirRouteLst != null && UcRouteDetailsVM.AirRouteLst.Count > 0) {
+                    for (int i = 0; i < UcRouteDetailsVM.AirRouteLst.Count; i++) {
+                        //出發機場
+                        if (UcRouteDetailsVM.AirRouteLst[i].SelectedDepartureAirport == null) {
+                            if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName) && __airportLst != null && __airportLst.Count > 0) {
+                                if (__airportLst.Where(obj => obj.Title == UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName).ToList().Count == 0) {
+                                    UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName = string.Empty;
+                                    ShowMessage(DialogType.Warning, Lang.msgDepartureAirportError);
+                                    return false;
+                                } else {
+                                    UcRouteDetailsVM.AirRouteLst[i].SelectedDepartureAirport = __airportLst.Where(dl => dl.Title == UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName).FirstOrDefault();
+                                }
+                            } else if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
+                                UcRouteDetailsVM.AirRouteLst[i].DepartureAirportName = string.Empty;
+                                ShowMessage(DialogType.Warning, Lang.msgDepartureAirportError);
+                                return false;
+                            }
+                        }
+                        //抵達機場
+                        if (UcRouteDetailsVM.AirRouteLst[i].SelectedArrivalAirport == null) {
+                            if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName) && __airportLst != null && __airportLst.Count > 0) {
+                                if (__airportLst.Where(obj => obj.Title == UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName).ToList().Count == 0) {
+                                    UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName = string.Empty;
+                                    ShowMessage(DialogType.Warning, Lang.msgArrivalAirportError);
+                                    return false;
+                                } else {
+                                    UcRouteDetailsVM.AirRouteLst[i].SelectedArrivalAirport = __airportLst.Where(dl => dl.Title == UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName).FirstOrDefault();
+                                }
+                            } else if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName) && (__airportLst == null || __airportLst.Count == 0)) {
+                                UcRouteDetailsVM.AirRouteLst[i].ArrivalAirportName = string.Empty;
+                                ShowMessage(DialogType.Warning, Lang.msgArrivalAirportError);
+                                return false;
+                            }
+                        }
+                        //航機
+                        if (UcRouteDetailsVM.AirRouteLst[i].SelectedAirline == null) {
+                            var __airLineList = Helper.Utils.GetLookupList("AIRLINES");
+                            if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].AirlineName) && __airLineList != null && __airLineList.Count > 0) {
+                                if (__airLineList.Where(obj => obj.Title == UcRouteDetailsVM.AirRouteLst[i].AirlineName).ToList().Count == 0) {
+                                    UcRouteDetailsVM.AirRouteLst[i].AirlineName = string.Empty;
+                                    ShowMessage(DialogType.Warning, Lang.msgAirlineError);
+                                    return false;
+                                } else {
+                                    UcRouteDetailsVM.AirRouteLst[i].SelectedAirline = __airLineList.Where(dl => dl.Title == UcRouteDetailsVM.AirRouteLst[i].AirlineName).FirstOrDefault();
+                                }
+                            } else if (!string.IsNullOrWhiteSpace(UcRouteDetailsVM.AirRouteLst[i].AirlineName) && (__airLineList == null || __airLineList.Count == 0)) {
+                                UcRouteDetailsVM.AirRouteLst[i].AirlineName = string.Empty;
+                                ShowMessage(DialogType.Warning, Lang.msgAirlineError);
+                                return false;
+                            }
+                        }
+
+                    }
+                }
+
             }
             return true;
         }

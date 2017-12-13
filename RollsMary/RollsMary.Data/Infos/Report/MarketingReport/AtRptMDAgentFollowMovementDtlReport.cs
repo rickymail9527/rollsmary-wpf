@@ -1,6 +1,7 @@
 ﻿using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -14,8 +15,8 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportPDFReport() {
-            string pAgentFollowTranRid = "-1";
-            if (__valCollect["pAgentFollowTranRid"] is string) pAgentFollowTranRid = __valCollect["pAgentFollowTranRid"].ToString();
+            string pAgentFollowMovementRid = "-1";
+            if (__valCollect["pAgentFollowMovementRid"] is string) pAgentFollowMovementRid = __valCollect["pAgentFollowMovementRid"].ToString();
             if (__valCollect["pUpdBy"] is string) pUpdBy = __valCollect["pUpdBy"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
 
@@ -25,9 +26,9 @@ namespace RollsMary.Data.Infos.Report {
             if (!Int64.TryParse(pUpdBy, out _updBy))
                 _updBy = -1;
 
-            Int64 _agentFollowTranRid = -1;
-            if (!Int64.TryParse(pAgentFollowTranRid, out _agentFollowTranRid))
-                _agentFollowTranRid = -1;
+            Int64 _agentFollowMovementRid = -1;
+            if (!Int64.TryParse(pAgentFollowMovementRid, out _agentFollowMovementRid))
+                _agentFollowMovementRid = -1;
 
             string _pOutExportPDFVersion = string.Empty;
             DateTime? _pOutExportPDFDate = null;
@@ -35,10 +36,13 @@ namespace RollsMary.Data.Infos.Report {
 
             AtRptMDAgentFollowMovementDtl rpMDAgentFollow = new AtRptMDAgentFollowMovementDtl();
 
-            List<GetRptMDAgentFollowMovementDtlResult> _MDAgentFollowLst = _info.GetRptMDAgentFollowMovementDtl(_agentFollowTranRid, _updBy, pLineGrp, ref _pOutExportPDFVersion, ref _pOutExportPDFDate, ref _pOutExportPDFByCName).ToList();
+            List<GetRptMDAgentFollowMovementDtlResult> _MDAgentFollowLst = _info.GetRptMDAgentFollowMovementDtl(_agentFollowMovementRid, _updBy, pLineGrp, ref _pOutExportPDFVersion, ref _pOutExportPDFDate, ref _pOutExportPDFByCName).ToList();
 
+            rpMDAgentFollow.SetParam(_pOutExportPDFVersion, _pOutExportPDFDate == null ? null : (((DateTime)_pOutExportPDFDate).ToString(ConstantString.STR_DATEMINUTE)), _pOutExportPDFByCName);
             if (_MDAgentFollowLst.Count() > 0) {
-                //rpIOUt.SetParam(_IOUTranDataLst);
+                _MDAgentFollowLst.ForEach(s => s.wIsMainInCharge_org_Title = MDAgentFollowMainInChargeOptLst.Options.Where(w => w.Key == (s.wIsMainInCharge_org ?? ' ').ToString()).Select(r => r.Title).FirstOrDefault());
+                _MDAgentFollowLst.ForEach(s => s.wAction_Title = MDAgentFollowEditTypeOptLst.Options.Where(w => w.Key == s.wAction.ToString()).Select(r => r.Title).FirstOrDefault());
+                _MDAgentFollowLst.ForEach(s => s.wIsMainInCharge_Title = MDAgentFollowMainInChargeOptLst.Options.Where(w => w.Key == (s.wIsMainInCharge ?? ' ').ToString()).Select(r => r.Title).FirstOrDefault());
                 rpMDAgentFollow.DataSource = _MDAgentFollowLst;
 
                 rpMDAgentFollow.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pOutExportPDFVersion", Value = _pOutExportPDFVersion, PromptUser = false });

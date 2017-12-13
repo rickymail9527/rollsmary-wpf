@@ -104,8 +104,23 @@ namespace CRM.Data.Infos.Share.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetTaskSheetResult> _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetTaskSheetResult> _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
@@ -527,8 +542,23 @@ namespace CRM.Data.Infos.Share.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetVoucherResult> _rtnList = __info.SetVoucher(JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetVoucherResult> _rtnList = __info.SetVoucher(JsonConvert.DeserializeObject<SetVoucher_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))

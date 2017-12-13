@@ -158,14 +158,14 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private List<GetRoomBookingDetailsResult> __getRoomBookingLst;
-        public List<GetRoomBookingDetailsResult> GetRoomBookingLst {
+        private List<GetRoomBookingLstResult> __getRoomBookingLst;
+        public List<GetRoomBookingLstResult> GetRoomBookingLst {
             get { return __getRoomBookingLst; }
             set { Set(() => GetRoomBookingLst, ref __getRoomBookingLst, value); }
         }
 
-        private ObservableCollection<GetRoomBookingDetailsResult> __roomBookingDetailsResult;
-        public ObservableCollection<GetRoomBookingDetailsResult> RoomBookingDetailsResult {
+        private ObservableCollection<GetRoomBookingLstResult> __roomBookingDetailsResult;
+        public ObservableCollection<GetRoomBookingLstResult> RoomBookingDetailsResult {
             get { return __roomBookingDetailsResult; }
             set { Set(() => RoomBookingDetailsResult, ref __roomBookingDetailsResult, value); }
         }
@@ -516,7 +516,7 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private void EditRoomRoomBooking(object pRecord) {
-            GetRoomBookingDetailsResult result = pRecord as GetRoomBookingDetailsResult;
+            GetRoomBookingLstResult result = pRecord as GetRoomBookingLstResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ROOMBOOKINGDETAILS };
             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
             GetFilterResult(false);
@@ -749,7 +749,7 @@ namespace CRM.Booking.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingDetailsResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 
@@ -799,7 +799,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SendSMS(object pRecord) {
             try {
-                GetRoomBookingDetailsResult result = pRecord as GetRoomBookingDetailsResult;
+                GetRoomBookingLstResult result = pRecord as GetRoomBookingLstResult;
 
                 // Send SMS
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
@@ -831,7 +831,7 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList11VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList11VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingDetailsResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
             __spvm.PropertyChanged -= SPVM_PropertyChanged;
@@ -857,7 +857,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingDetailsResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetRoomBookingLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
@@ -891,7 +891,7 @@ namespace CRM.Booking.ViewModel {
         #region CONSTRUCTOR
         public RoomBookingLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
-            GetRoomBookingLst = new List<GetRoomBookingDetailsResult>();
+            GetRoomBookingLst = new List<GetRoomBookingLstResult>();
         }
         #endregion CONSTRUCTOR
 
@@ -925,7 +925,7 @@ namespace CRM.Booking.ViewModel {
                         list = list.OrderBy(s => s.wCrtDt).ToArray();
                     }
                 }
-                RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingDetailsResult>(list);
+                RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingLstResult>(list);
                 __UcPagerVM.RecordCount = RoomBookingDetailsResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -940,8 +940,8 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        private async Task<GetRoomBookingDetailsResult[]> LoadData(int pageNum, int pageSize) {
-            GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
+        private async Task<GetRoomBookingLstResult[]> LoadData(int pageNum, int pageSize) {
+            GetRoomBookingLstRt request = new GetRoomBookingLstRt() {
                 pOrderNo = __orderNoKey,
                 pFromDt = __fromDtKey,
                 pToDt = __toDtKey,
@@ -958,9 +958,6 @@ namespace CRM.Booking.ViewModel {
                 pHasClientGetKey = __hasClientGetKey,
                 pGetKeyPasscode = __getKeyPassCodeKey,
                 pCheckOutDt = __checkOutDtKey,
-                pHotelBookingRID = null,
-                pRoomBookingRID = null,
-                pTravelPkgRid = null,
                 pRefNo = __refNoKey,
                 pCounterRid = LoginInfo.wServiceCounterRid,
                 pConfirmationNo = __confirmationNo,
@@ -983,7 +980,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var response = await __repository.GetRoomBookingDetailsAsync(request);
+                var response = await __repository.GetRoomBookingLstAsync(request);
                 if (response.msg == "OK") {
                     if (response.wRecordCount > 0) {
                         RollsMary.Share.Helper.Converters.CRMRoomHintsConverter _converter = new RollsMary.Share.Helper.Converters.CRMRoomHintsConverter();
@@ -1019,7 +1016,7 @@ namespace CRM.Booking.ViewModel {
 
             var list = await this.LoadData(1, int.MaxValue);
             if (list?.Any() == true) {
-                ExportToExcel.ExportFromListView<GetRoomBookingDetailsResult>(pListView as ListView, list);
+                ExportToExcel.ExportFromListView<GetRoomBookingLstResult>(pListView as ListView, list);
             }
 
             this.IsBusy = false;

@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using DevExpress.XtraScheduler;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using System;
 using System.Collections.Generic;
@@ -90,12 +91,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => SelectionOpacity, ref _SelectionOpacity, value); }
         }
 
+        //Used to disable horizontal scroll bar
+        private TimeInterval _limitInterval = new TimeInterval() { Start = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1), End = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddMonths(1).AddDays(-1) };
+        public TimeInterval LimitInterval {
+            get { return _limitInterval; }
+            set { Set(() => LimitInterval, ref _limitInterval, value); }
+        }
 
         #endregion
 
         private void StartChangedMessage() {
             if (!_IsFrmCalendar) {
                 StartTimeChangedSendMessage(true);
+            } else {
+                //Used to disable horizontal scroll bar
+                LimitInterval = new TimeInterval() { Start = StartTime, End = new DateTime(StartTime.Year, StartTime.Month, 1).AddMonths(1).AddDays(-1) };
             }
 
         }

@@ -241,6 +241,8 @@ namespace CRM.Inventory.ViewModel {
                     pLotNo = "",
                     pVendorRid = 0,
                     pPurchaseStatus = "",
+                    pDepartmentCode = "",
+                    pWarehouseRidXML = null,
                     pStatus = ' ',
                     pPageNum = 1,
                     pPageSize = 999999
@@ -257,7 +259,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-       
+
     }
 
 }

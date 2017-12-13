@@ -400,6 +400,7 @@
             ActiveViewType="Month"
             FormCustomizationUsingMVVMLocal="True"
             IsEnabled="True"
+            LimitInterval="{Binding LimitInterval}"
             MouseLeftButtonDown="schedulerControl1_MouseLeftButtonDown"
             PopupMenuShowing="scheduler_PopupMenuShowing"
             ShowBorder="False"

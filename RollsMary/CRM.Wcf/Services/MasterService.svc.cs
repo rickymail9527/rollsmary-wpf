@@ -1708,13 +1708,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            var response = new GetRoomBookingDetailsRp();
+        public GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt) {
+            var response = new GetRoomBookingRefNoByRidRp();
             string msg = string.Empty;
 
             try {
                 var info = new MasterInfo();
-                response.wLst = info.GetRoomBookingDetails(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
                 response.wRecordCount = response.wLst.Count;
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {

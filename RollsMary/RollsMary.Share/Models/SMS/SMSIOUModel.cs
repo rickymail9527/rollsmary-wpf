@@ -184,16 +184,17 @@ namespace RollsMary.Share.Models.SMS {
         public List<SMSCentreIOUAmountModel> wIOULst { get; set; }
 
         private decimal __wIOUAmountV2 = decimal.Zero;
-        
-        public decimal wIOUAmountV2 { get {
+
+        public decimal wIOUAmountV2 {
+            get {
                 decimal _rtn = decimal.Zero;
                 foreach (SMSCentreIOUAmountModel result in wIOULst) {
                     _rtn += result.wAmount ?? decimal.Zero;
                 }
                 return _rtn;
             }
-            set {__wIOUAmountV2 = value; }
-        } 
+            set { __wIOUAmountV2 = value; }
+        }
 
         private string __wIOUTranRtnStr = "";
         public string wIOUTranRtnStr {
@@ -296,6 +297,35 @@ namespace RollsMary.Share.Models.SMS {
         public string wIOUSource { get; set; }
 
         public decimal wMaxIOUHoldAmt { get; set; }
+
+        public List<SMSAgentFollowModel> wSMSAgentFollowList { get; set; }
+
+        private string __wSMSAgentFollowStr = "";
+        public string wSMSAgentFollowStr {
+            get {
+                string _rtnStr = "";
+
+                if (wSMSAgentFollowList.Count > 0) {
+                    _rtnStr += Environment.NewLine + "跟進組別/人員 : ";
+
+                    foreach (var _af in wSMSAgentFollowList) {
+                        if (_af.wIsMainInCharge == 'Y') {
+                            _rtnStr += Environment.NewLine + string.Format("{0} - {1} - {2}{3}",
+                                _af.wDeptCName,
+                                _af.wTeamName,
+                                _af.wCName,
+                                (_af.wIsMainInCharge == 'Y' ? " (主)" : ""));
+                        }
+                    }
+
+                    _rtnStr += " \r\n";
+                }
+
+                return _rtnStr;
+            }
+
+            set { __wSMSAgentFollowStr = value; }
+        }
 
         #region V2
         public string wIsIOUV2 { get; set; }

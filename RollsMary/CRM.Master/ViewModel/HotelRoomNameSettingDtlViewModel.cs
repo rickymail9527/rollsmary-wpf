@@ -39,7 +39,13 @@ namespace CRM.Master.ViewModel {
             get { return this.__wCreatedBy; }
             set {
                 Set(() => wCreatedBy, ref __wCreatedBy, value);
-                RaisePropertyChanged("wCreatedBy");
+            }
+        }
+        private string __hotelName;
+        public string HotelName {
+            get { return this.__hotelName; }
+            set {
+                Set(() => HotelName, ref __hotelName, value);
             }
         }
 
@@ -48,7 +54,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__isEditMode; }
             set {
                 Set(() => IsEditMode, ref __isEditMode, value);
-                RaisePropertyChanged("IsEditMode");
             }
         }
 
@@ -57,7 +62,6 @@ namespace CRM.Master.ViewModel {
             get { return __sequenceNo; }
             set {
                 Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
             }
         }
 
@@ -89,7 +93,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -98,7 +101,6 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
 
@@ -200,8 +202,24 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //酒店名稱
+            if (SelectedHotel == null) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
+                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                        HotelName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                        return false;
+                    } else {
+                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
+                    HotelName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                    return false;
+                }
+            }
             if (HotelRoomResultData.wHotelRid.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.msgHotelNameError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wHotelName)));
                 return false;
             } else if (string.IsNullOrWhiteSpace(HotelRoomResultData.wRoomCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelRoom, " " + Lang.wCode)));

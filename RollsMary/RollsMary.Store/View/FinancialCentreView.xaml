@@ -1145,6 +1145,7 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtPenaltyAmt10K}" DisplayMemberBinding="{Binding wPenaltyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wCreditDay}" DisplayMemberBinding="{Binding wCreditDay}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}" DisplayMemberBinding="{Binding wDaysPassed}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDaysLeft}" DisplayMemberBinding="{Binding wDaysLeft}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wFreezeAmt}" DisplayMemberBinding="{Binding wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wRemark}">

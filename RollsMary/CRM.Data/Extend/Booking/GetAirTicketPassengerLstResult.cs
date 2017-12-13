@@ -2,40 +2,15 @@
 
 namespace CRM.Data.DataContext.BookingDataContext {
     public partial class GetAirTicketPassengerLstResult {
-        private string _wDepartureAirportAndCity;
-        private string _wArrivalAirportAndCity;
-        private string _wFirstDepartureAirportAndCity;
-        private string _wLastAirportAndCity;
-        private string _wRefNoAndSeqNo;
-
         [DataMember]
-        public string wDepartureAirportAndCity {
-            get { return _wDepartureAirportAndCity; }
-            set { _wDepartureAirportAndCity = value; }
-        }
-
+        public string wDepartureAirportAndCity { get; set; }
         [DataMember]
-        public string wArrivalAirportAndCity {
-            get { return _wArrivalAirportAndCity; }
-            set { _wArrivalAirportAndCity = value; }
-        }
-
+        public string wArrivalAirportAndCity { get; set; }
         [DataMember]
-        public string wFirstDepartureAirportAndCity {
-            get { return _wFirstDepartureAirportAndCity; }
-            set { _wFirstDepartureAirportAndCity = value; }
-        }
-
+        public string wFirstDepartureAirportAndCity { get; set; }
         [DataMember]
-        public string wLastAirportAndCity {
-            get { return _wLastAirportAndCity; }
-            set { _wLastAirportAndCity = value; }
-        }
-
+        public string wLastAirportAndCity { get; set; }
         [DataMember]
-        public string wRefNoAndSeqNo {
-            get { return _wRefNoAndSeqNo; }
-            set { _wRefNoAndSeqNo = value; }
-        }
+        public string wRefNoAndSeqNo { get; set; }
     }
 }

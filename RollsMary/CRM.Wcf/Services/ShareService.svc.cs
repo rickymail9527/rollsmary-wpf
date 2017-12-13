@@ -1036,13 +1036,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
-            var response = new GetRoomBookingDetails_ShareRp();
+        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
+            var response = new GetRoomBookingRefNoByRid_ShareRp();
             string msg = string.Empty;
 
             try {
                 var info = new ShareInfo();
-                response.wLst = info.GetRoomBookingDetails(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {
                 response.msg = (e.Message ?? "") + (msg ?? "");

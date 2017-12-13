@@ -284,7 +284,7 @@ namespace CRM.Share.Service {
         #region Booking
         GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
 
-        GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt);
+        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
 
         GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt);
         #endregion

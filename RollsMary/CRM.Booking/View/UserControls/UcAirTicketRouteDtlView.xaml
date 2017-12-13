@@ -34,7 +34,7 @@
                     </Grid>
                 </DataTemplate>
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                
+
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style
@@ -114,7 +114,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                        Text=""
+                                        Text="{Binding DepartureAirportName, Mode=TwoWay}"
                                         Watermark="{x:Static lang:Lang.wDepartureAirport}">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -169,7 +169,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                        Text=""
+                                        Text="{Binding ArrivalAirportName, Mode=TwoWay}"
                                         Watermark="{x:Static lang:Lang.wArrivalAirport}">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -276,7 +276,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=AirlineSuggestionProviderKey}"
-                                        Text="">
+                                        Text="{Binding AirlineName, Mode=TwoWay}">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
                                                 Mode="TwoWay"
@@ -304,31 +304,28 @@
                                             IsEnabled="{Binding IsEnableReturnBtn, Mode=TwoWay}" />
                                     </StackPanel>-->
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock 
-                                            Style="{StaticResource TextBolockDerivedStyleForDyn}"
-                                            Visibility="{Binding IsWtAndExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}">
-                                        <Run Text="{x:Static lang:Lang.wWaitingDepart}" />
-                                        <Run Foreground="Red" Text="*" />
-                                    </TextBlock>
+                                        <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Visibility="{Binding IsWtAndExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}">
+                                            <Run Text="{x:Static lang:Lang.wWaitingDepart}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
                                         <CheckBox
-                                        Width="220"
-                                        Margin="5,0,0,0" 
-                                        Command="{Binding DataContext.CheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                        CommandParameter="{Binding}"  
-                                        Visibility="{Binding IsWtAndExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}"
-                                        IsEnabled="{Binding IsWtAndExpiryDtEnable}"
-                                        IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
-                                        </CheckBox>
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Command="{Binding DataContext.CheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                            CommandParameter="{Binding}"
+                                            IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            IsEnabled="{Binding IsWtAndExpiryDtEnable}"
+                                            Visibility="{Binding IsWtAndExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}" />
                                         <TextBlock
-                                        Text="{x:Static lang:Lang.wValidTill}"                                  
-                                        Style="{StaticResource TextBolockDerivedStyleForDyn}"                                         
-                                        Visibility="{Binding IsExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}"/>
+                                            Style="{StaticResource TextBolockDerivedStyleForDyn}"
+                                            Text="{x:Static lang:Lang.wValidTill}"
+                                            Visibility="{Binding IsExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}" />
                                         <TextBox
-                                        Width="220"
-                                        Margin="5,0,0,0"
-                                        Style="{StaticResource TextBoxStyleForDyn}"
-                                        Visibility="{Binding IsExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}"
-                                        Text="{Binding wExpiryDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource TextBoxStyleForDyn}"
+                                            Text="{Binding wExpiryDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                            Visibility="{Binding IsExpiryDtVisible, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>

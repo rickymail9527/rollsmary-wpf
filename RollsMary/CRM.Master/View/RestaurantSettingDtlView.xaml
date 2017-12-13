@@ -23,7 +23,7 @@
     <local:BaseCore.Resources>
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
     </local:BaseCore.Resources>
-        
+
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -575,7 +575,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=RegionSuggestionProvider}"
-                            Text=""
+                            Text="{Binding RegionName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding
@@ -630,7 +630,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=HotelSuggestionProvider}"
-                            Text=""
+                            Text="{Binding HotelText, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding
@@ -677,13 +677,12 @@
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Visible" />
                         <!--<TextBox Width="150" MaxWidth="220" Style="{StaticResource TextBoxMultiple}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" Text="{Binding SetRestaurantSettingResultData.wWorkHours, Mode=TwoWay}" />-->
-                        <TextBlock                          
-                            Style="{StaticResource LabelStyle}">
-                           <Run Text="{x:Static lang:Lang.wDressRequire}" />
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.wDressRequire}" />
                         </TextBlock>
                         <TextBox
                             Width="220"
-                            Height="120"                          
+                            Height="120"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             AcceptsReturn="True"

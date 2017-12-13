@@ -176,6 +176,22 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetCustWinLossTran_MDAgentTypeRp> GetCustWinLossTran_MDAgentType(long rowid) {
+            GetCustWinLossTran_MDAgentTypeRp _rtn = new GetCustWinLossTran_MDAgentTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GetByRowIdRt _rt = new GetByRowIdRt() {
+                        RowID = rowid
+                    };
+                    _rtn = await _client.GetCustWinLossTran_MDAgentTypeAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetTableDtl_ByTableCodeInRp> GetTableDtl_ByTableCodeIn(string pTableCodeIn, int pPageSize, int pPageNum) {
             GetTableDtl_ByTableCodeInRp _rtn = new GetTableDtl_ByTableCodeInRp();
             using (var _client = CreateClient()) {
@@ -1471,7 +1487,49 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
+		public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+            GetAgentTypeRatioRp _rtn = new GetAgentTypeRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeRatioAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null) {
+            GetAgent_ByKeyRp _rtn = new GetAgent_ByKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgent_ByKeyAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCode, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
+
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType) {
+            SetAgentRp _rtn = new SetAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAsync(new SetAgentRt() {
+                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
+                        pAgentLstData = pCustomerData.ToArray(),
+                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
+                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        bActionType = pActionType,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
 
     }
 }

@@ -69,32 +69,35 @@ namespace RollsMary.Web.Api_For_UO {
 
                     //return;
 
-                    try {
-                        List<GetUOAPP_UsrResult> _result = _WebApiInfo.GetUOAPP_Usr(ref __errMsg);
-                        _resultCount = _result.Count;
-                        __responseXml = new XElement("result",
-                                        new XElement("token", _token),
-                                        new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
-                                        from p in _result
-                                        select new XElement("Data",
-                                                new XElement("acsid", p.RowID.ToString()),
-                                                new XElement("groupCd", p.wDept),
-                                                new XElement("usrId", p.wUsrId),
-                                                new XElement("name", p.wCName),
-                                                new XElement("status", p.wStatus == "ACTIVE" ? "A" : "D")
-                                            )
-                                        );
+                    string __systableErrMsg = "";
+                    string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    if (__UOAppAddress != "") {
+                        try {
+                            List<GetUOAPP_UsrResult> _result = _WebApiInfo.GetUOAPP_Usr(ref __errMsg);
+                            _resultCount = _result.Count;
+                            __responseXml = new XElement("result",
+                                            new XElement("token", _token),
+                                            new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
+                                            from p in _result
+                                            select new XElement("Data",
+                                                    new XElement("acsid", p.RowID.ToString()),
+                                                    new XElement("groupCd", p.wDept),
+                                                    new XElement("usrId", p.wUsrId),
+                                                    new XElement("name", p.wCName),
+                                                    new XElement("status", p.wStatus == "ACTIVE" ? "A" : "D")
+                                                )
+                                            );
 
-                        _log.pResponse = __responseXml.ToString();
+                            _log.pResponse = __responseXml.ToString();
 
-                        string __systableErrMsg = "";
-                        string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault();
-                        //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
 
-                        string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + _log.pResponse);
-                    } catch (Exception ex) {
-                        _errorCode = 1;
-                        _errorMsg = "Unhandled Exception: " + ex.Message;
+                            //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
+
+                            string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + _log.pResponse);
+                        } catch (Exception ex) {
+                            _errorCode = 1;
+                            _errorMsg = "Unhandled Exception: " + ex.Message;
+                        }
                     }
 
                     __responseXml = new XElement("result",

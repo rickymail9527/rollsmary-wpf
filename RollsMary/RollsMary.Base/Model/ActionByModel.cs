@@ -93,5 +93,7 @@ namespace RollsMary.Base.Model {
 
         [DefaultValue(false)]
         public bool pIsV2 { get; set; }
+
+        public long? pByPassUserRid { get; set; }
     }
 }

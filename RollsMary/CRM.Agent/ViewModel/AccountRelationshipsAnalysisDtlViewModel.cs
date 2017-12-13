@@ -877,7 +877,7 @@ namespace CRM.Agent.ViewModel {
             LoadDefaultValueForDownliner();
             LoadDefaultValueFromUpliners();
             LoadDropDown();
-            DownlineSettingsType = DefaultValueFromUpliners.wUplineSettingsType;
+            DownlineSettingsType = DefaultValueFromUpliners.wUplineSettingsType ?? "DEF";
 
         }
         #endregion
@@ -1096,7 +1096,7 @@ namespace CRM.Agent.ViewModel {
 
                     DefaultValueFromUpliners = new GetDownlineSettingsResult();
                     if (DownlineSettingsType == "DEF") {
-                        DownlineSettingsType = "NIL";
+                        //DownlineSettingsType = "NIL";
                         DefaultValueFromUpliners.RowID = RowId;
                     }
                     IsMeetingReminderUpliner = string.Empty;

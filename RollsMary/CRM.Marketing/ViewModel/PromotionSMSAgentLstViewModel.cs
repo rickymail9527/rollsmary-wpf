@@ -568,13 +568,24 @@ namespace CRM.Marketing.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                         });
 
+                    //有轉碼
+                    __spvm.SearchPanelModel.Add(
+                        new SearchPanelModel {
+                            pName = "pHasRolling",
+                            pControl = SearchControl.CheckBox1,
+                            pSeq = 2,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.NormalPanel,
+                            pCheckBox_Text = Lang.txtHaveRolling
+                        });
+
                     //日期類別
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pName = "pDateType",
                            pControl = SearchControl.UcList1,
-                           pSeq = 2,
-                           pVisibility = true,
+                           pSeq = 3,
+                           pVisibility = false,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = new List<Option> { new Option { Key = "", Title = "" }, new Option { Key = "pDatePeriod", Title = Lang.txtDatetime }, new Option { Key = "pDateCycle", Title = Lang.txtYearMth } },
                            pUcList_ItemListName = Lang.txtDateType,
@@ -587,33 +598,23 @@ namespace CRM.Marketing.ViewModel {
                         new SearchPanelModel {
                             pName = "pDatePeriod",
                             pControl = SearchControl.DateTimePeriod,
-                            pSeq = 3,
+                            pSeq = 4,
                             pVisibility = false,
                             pDatePeriod_txtDatePeriod = string.Empty,
                             pDatePeriod_IsShowDateShift = false,
                             pDatePeriod_IsShowTime = false
                         });
+
                     //週期
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pName = "pDateCycle",
                             pControl = SearchControl.Date,
-                            pSeq = 4,
+                            pSeq = 5,
                             pVisibility = false,
                             pDate_YearMthText = string.Empty,
                             pDateIsShowYearMth = true,
                             pDateIsShowDate = false
-                        });
-
-                    //有轉碼
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pHasRolling",
-                            pControl = SearchControl.CheckBox1,
-                            pSeq = 5,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Text = Lang.txtHaveRolling
                         });
 
                     //轉碼數
@@ -735,9 +736,9 @@ namespace CRM.Marketing.ViewModel {
             var spvm = sender as SearchPanelViewModel;
             if (spvm != null) {
                 if (e.PropertyName == "wCheckBox1") {
-                    var keys = new[] { "pRollingType", "pAvgRollingAmt", "pTotalRollingAmt" };
+                    var keys = new[] { "pDateType", "pDatePeriod", "pDateCycle", "pRollingType", "pAvgRollingAmt", "pTotalRollingAmt" };
                     foreach (var item in __spvm.SearchPanelModel.Where(item => keys.Contains(item.pName)))
-                        item.pVisibility = spvm.wCheckBox1 == "Y" && (item.pName == "pRollingType" || spvm.UcList2VM.SelectedValue == item.pName);
+                        item.pVisibility = spvm.wCheckBox1 == "Y" && (item.pName == "pRollingType" || item.pName == "pDateType" || item.pName == spvm.UcList1VM.SelectedValue || item.pName == spvm.UcList2VM.SelectedValue);
                 }
             }
 

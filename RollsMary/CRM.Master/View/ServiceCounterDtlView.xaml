@@ -112,7 +112,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=RollexCompRegionSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding RollexCompName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -143,7 +143,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=EvenCodeRegionSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding RegionName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -171,7 +171,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=HotelCodeSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding HotelCodeName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -227,14 +227,14 @@
                                 <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wHandlingFee, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAddress}" />
                                 <TextBox
-                                        Width="220"
-                                        Height="90"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        AcceptsReturn="True"                                      
-                                        Style="{StaticResource TextBoxMultiple}"
-                                        Text="{Binding ServiceCounterResultData.wAddress, Mode=TwoWay}"
-                                        TextWrapping="Wrap" />
+                                    Width="220"
+                                    Height="90"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    AcceptsReturn="True"
+                                    Style="{StaticResource TextBoxMultiple}"
+                                    Text="{Binding ServiceCounterResultData.wAddress, Mode=TwoWay}"
+                                    TextWrapping="Wrap" />
                             </StackPanel>
                         </StackPanel>
                         <!--  Updated By User Control  -->

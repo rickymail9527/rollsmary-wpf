@@ -900,6 +900,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private GetAgentSummary_RollingLvResult __agentSummary_RollingLv = new GetAgentSummary_RollingLvResult();
+
+        public GetAgentSummary_RollingLvResult AgentSummary_RollingLv {
+            get { return __agentSummary_RollingLv; }
+            set {
+                Set(() => AgentSummary_RollingLv, ref __agentSummary_RollingLv, value);
+            }
+        }
+
 
         private GetAgentSummaryResult __agentSummaryData = new GetAgentSummaryResult();
 
@@ -990,6 +999,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 Set(() => GetAgentAccountTypeTranList, ref __GetAgentAccountTypeTranList, value);
             }
         }
+
+
 
         private ObservableCollection<GetAgentSummary_AgentAuthResult> __agentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>();
         public ObservableCollection<GetAgentSummary_AgentAuthResult> AgentAuthByCodeInDataList {
@@ -1666,35 +1677,42 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 _UcPagerVM.PageSize = 4;
                 _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
             }
-
-
         }
 
-        public void Load_AgentLevel() {
+        public async void Load_AgentLevel() {
             List<AgentLevel> Lst = new List<AgentLevel>();
 
             string Path = "/RollsMary.Share;Component/Resources/images/";
             wLevelImage = Path + "Card_" + AgentSummaryData.wAccountType + "-gradient_s.png";
             wLevelCondition = getLevelTitle(AgentSummaryData.wAccountType);
 
+            GetAgentSummary_RollingLvRp _rp = await __repository.GetAgentSummary_RollingLv(new GetAgentSummary_RollingLvRt {
+                pAgentCodeIn = AgentSummaryData.wAgentCodeIn
+
+            });
+
+            if (_rp.msg == "OK") {
+                this.AgentSummary_RollingLv = _rp.wData;
+            }
+
             //wUpgradeRequireTxt = AgentSummaryData.wRollingToNextLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
 
             if (AgentSummaryData.wAccountType == "7") {
                 wUpgradeRequireTxt = "-";
-            } else if (AgentSummaryData.wRollingToNextLv <= 0) {
+            } else if (AgentSummary_RollingLv.wRollingToNextLv <= 0) {
                 wUpgradeRequireTxt = Lang.txtAchieved;
-            } else if (AgentSummaryData.wRollingToNextLv == 1) {
+            } else if (AgentSummary_RollingLv.wRollingToNextLv == 1) {
                 wUpgradeRequireTxt = Lang.txtFirstRolling;
             } else {
-                wUpgradeRequireTxt = (AgentSummaryData.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+                wUpgradeRequireTxt = (AgentSummary_RollingLv.wRollingToNextLv / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
             }
 
-            wUpgradeExpireTxt = AgentSummaryData.wLastValidDateToNextLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToNextLv).ToString(ConstantString.STR_DATE) : "";
-            wKeepRequireTxt = AgentSummaryData.wRollingToKeepLv <= 0 ? Lang.txtAchieved : (AgentSummaryData.wRollingToKeepLv / 1000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
-            wKeepExpireTxt = AgentSummaryData.wLastValidDateToKeepLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummaryData.wLastValidDateToKeepLv).ToString(ConstantString.STR_DATE) : "";
+            wUpgradeExpireTxt = AgentSummary_RollingLv.wLastValidDateToNextLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummary_RollingLv.wLastValidDateToNextLv).ToString(ConstantString.STR_DATE) : "";
+            wKeepRequireTxt = AgentSummary_RollingLv.wRollingToKeepLv <= 0 ? Lang.txtAchieved : (AgentSummary_RollingLv.wRollingToKeepLv / 1000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.tenk;
+            wKeepExpireTxt = AgentSummary_RollingLv.wLastValidDateToKeepLv != null ? Lang.txtExpireTo + ((DateTime)AgentSummary_RollingLv.wLastValidDateToKeepLv).ToString(ConstantString.STR_DATE) : "";
 
-            wUpgradePercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-            wKeepPercentTxt = AgentSummaryData.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            wUpgradePercentTxt = AgentSummary_RollingLv.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            wKeepPercentTxt = AgentSummary_RollingLv.wRollingToPercentKeepLv.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 
 
             //for (int i = 1; i < 8; i++) {

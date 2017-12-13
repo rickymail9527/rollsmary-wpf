@@ -15,6 +15,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wTelNo { get; set; }
 
+        public string wExtraTelNo { get; set; }
+
         public string wMessage { get; set; }
 
         public DateTime wCurDateTime { get; set; }

@@ -1,6 +1,9 @@
 ﻿namespace CRM.Inventory.InventoryService {
     partial class GetStockMovementDtlLstResult {
-        public string wItemName { get; set; }       
+
+        public bool wIsEnableDel { get; set; }
+        public string wItemName { get; set; }
+
 
     }
 }
