@@ -370,6 +370,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 DateTime _dateEnd = new DateTime();
                 if (IsFrmCalendar) {
                     Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
+                    //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
+                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                     UcMDMonthScheduleVM.IsFrmCalendar = true;
                     UcMDMonthScheduleVM.StartTime = _dateBegin;
                 } else {
