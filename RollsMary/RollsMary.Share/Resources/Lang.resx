@@ -24400,5 +24400,10 @@
   <data name="global_txtOperateTypeV2" xml:space="preserve">
     <value>營運種類:</value>
   </data>
-  
+  <data name="typePLACERPT_ReportGrp" xml:space="preserve">
+    <value>場面報表</value>
+  </data>
+  <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
+    <value>場面數修改明細報表</value>
+  </data>
 </root>

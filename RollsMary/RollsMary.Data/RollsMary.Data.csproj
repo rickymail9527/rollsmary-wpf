@@ -749,6 +749,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
+    <Compile Include="Infos\Report\PlaceReport\ExRptPlaceDtlChange.cs" />
     <Compile Include="Infos\Report\ReportAccountInfo.cs" />
     <Compile Include="Infos\Report\ReportInfo.ActiveReportEntrance.cs" />
     <Compile Include="Infos\Report\ReportInfo.cs" />
