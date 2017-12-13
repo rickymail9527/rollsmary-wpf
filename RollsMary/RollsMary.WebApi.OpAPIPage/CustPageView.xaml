@@ -218,9 +218,10 @@
                                                     Margin="5,0,0,0"
                                                     Text="佔成:" />
                                                 <TextBlock
-                                                    MinWidth="100"
+                                                    MaxWidth="270"
                                                     Margin="5,0,0,0"
-                                                    Text="{Binding OccupiedRatio}" />
+                                                    Text="{Binding OccupiedRatio}"
+                                                    TextWrapping="Wrap" />
                                             </StackPanel>
 
                                         </StackPanel>

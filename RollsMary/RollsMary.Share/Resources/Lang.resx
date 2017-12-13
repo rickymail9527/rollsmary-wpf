@@ -24682,4 +24682,7 @@
     <data name="action_SKIP_type" xml:space="preserve">
       <value>跳過</value>
   </data>
+  <data name="SMS_SHAREROLLING_COMPANYGROUP" xml:space="preserve">
+    <value>轉碼日結(集團股東)</value>
+  </data>
 </root>
