@@ -103,6 +103,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt) {
+            GetAgentFurtherInfoByAgentCodeUCRp _rp = new GetAgentFurtherInfoByAgentCodeUCRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.mAgentFurtherData = _info.GetAgentFurtherInfoByAgentCodeUC(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.mAgentFurtherData = null;
+            }
+
+            return _rp;
+        }
+
         public GetSettlePeriodListRp GetSettlePeriodList(GetSettlePeriodListRt pRt) {
             GetSettlePeriodListRp _rp = new GetSettlePeriodListRp();
             string _msg = String.Empty;

@@ -82,6 +82,22 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public GetAgentFurtherInfoByAgentCode_UserControlResult GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt, ref string pMsg) {
+            GetAgentFurtherInfoByAgentCode_UserControlResult _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtn = _dc.GetAgentFurtherInfoByAgentCode_UserControl(pRt.pAgentCodeIn, pRt.bMainCompNo, pRt.pUserRid, pRt.pIncludeTerminate).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFurtherInfoByAgentCodeUC", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomer_UserControlResult> GetCustomer_UserControl(GetCustomerUCRt pRt, ref string pMsg) {
             List<GetCustomer_UserControlResult> _rtnList = null;
             try {

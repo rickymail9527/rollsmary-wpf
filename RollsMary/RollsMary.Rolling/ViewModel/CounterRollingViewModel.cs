@@ -342,7 +342,7 @@ namespace RollsMary.Rolling.ViewModel {
                         __UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                         __UcWriteTempCardVM.wCName = selectedRollTran.wCName;
                         if (UcAgentVM.AgentData != null)
-                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
                     }
                     wOperateRefNo = selectedRollTran.wOperateRefNo;
                     wForeignRefNo = selectedRollTran.wForeignRefNo;
@@ -459,7 +459,7 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
 
                 }
                 SearchByRollingTranData();
