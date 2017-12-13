@@ -36,6 +36,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -88,9 +96,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
+                    //__Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -128,20 +136,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_RIGHT_PERFORMANCE":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        LoadData(wAgentCodeIn);
+                    }
                     break;
-
-
-
-
-
             }
         }
         public void LoadData(string pAgentCodeIn) {
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-            GetAgentPerformance(pAgentCodeIn);
-            GetAgentPerformanceRolling(pAgentCodeIn);
+            if (IsShowTab) {
 
+                GetAgentPerformance(pAgentCodeIn);
+                GetAgentPerformanceRolling(pAgentCodeIn);
+            }
         }
 
 

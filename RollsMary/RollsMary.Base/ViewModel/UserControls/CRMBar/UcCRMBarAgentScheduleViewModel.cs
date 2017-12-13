@@ -40,6 +40,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -208,7 +216,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_SCHEDULE":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentAgentSchedule(wAgentCodeIn);
+                    }
                     break;
 
                 case "SHOWBEFORE":
@@ -232,76 +242,85 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
         public async void GetAgentAgentSchedule(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-            try {
-                GetAgentScheduleRp _rtn = await __repository.GetAgentScheduleAsync(_rt);
-                if (_rtn.wData != null) {
-                    List<SUNCRM_GetAgentScheduleResult> Lst = new List<SUNCRM_GetAgentScheduleResult>();
-                    Lst = _rtn.wData.ToList();
-                    DateTime Before24DateTime = DateTime.Now.AddHours(-24);
-                    DateTime After24DateTime = DateTime.Now.Date.AddHours(24);
+            if (IsShowTab) {
+                IsBusy = true;
 
-                    //wBeforeCount = "(" + Lst.Where(x => x.wStatus.Equals("COMPLETED")).Count().ToString() + ")";
-                    wNowCount = "(" + Lst.Where(x => x.wDatetime <= After24DateTime && x.wDatetime >= Before24DateTime).Count().ToString() + ")";
-                    wAfterCount = "(" + Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime).Count().ToString() + ")";
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
 
-                    List<BeforeItem> _beforeLst = new List<BeforeItem>();
-                    List<NowItem> _nowLst = new List<NowItem>();
-                    List<AfterItem> _afterLst = new List<AfterItem>();
+                try {
+                    GetAgentScheduleRp _rtn = await __repository.GetAgentScheduleAsync(_rt);
+                    if (_rtn.wData != null) {
+                        List<SUNCRM_GetAgentScheduleResult> Lst = new List<SUNCRM_GetAgentScheduleResult>();
+                        Lst = _rtn.wData.ToList();
+                        DateTime Before24DateTime = DateTime.Now.AddHours(-24);
+                        DateTime After24DateTime = DateTime.Now.Date.AddHours(24);
 
-                    foreach (SUNCRM_GetAgentScheduleResult item
-                        in Lst
-                            //.Where(x => x.wStatus.Equals("COMPLETED"))
-                            .Where(x => x.wDatetime < Before24DateTime)
-                            .OrderByDescending(x => x.wDatetime)
-                            .Take(10)
-                            .OrderBy(x => x.wDatetime)) {
+                        //wBeforeCount = "(" + Lst.Where(x => x.wStatus.Equals("COMPLETED")).Count().ToString() + ")";
+                        wNowCount = "(" + Lst.Where(x => x.wDatetime <= After24DateTime && x.wDatetime >= Before24DateTime).Count().ToString() + ")";
+                        wAfterCount = "(" + Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime).Count().ToString() + ")";
 
-                        _beforeLst.Add(new BeforeItem() {
-                            wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
-                            wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
-                            wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
-                            wDateTime = item.wDatetime.Value.ToString(ConstantString.STR_DATEMINUTE)
+                        List<BeforeItem> _beforeLst = new List<BeforeItem>();
+                        List<NowItem> _nowLst = new List<NowItem>();
+                        List<AfterItem> _afterLst = new List<AfterItem>();
 
-                        });
+                        foreach (SUNCRM_GetAgentScheduleResult item
+                            in Lst
+                                //.Where(x => x.wStatus.Equals("COMPLETED"))
+                                .Where(x => x.wDatetime < Before24DateTime)
+                                .OrderByDescending(x => x.wDatetime)
+                                .Take(10)
+                                .OrderBy(x => x.wDatetime)) {
+
+                            _beforeLst.Add(new BeforeItem() {
+                                wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
+                                wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
+                                wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
+                                wDateTime = item.wDatetime.Value.ToString(ConstantString.STR_DATEMINUTE)
+
+                            });
+                        }
+                        if (_beforeLst.Count > 0) BeforeList = _beforeLst;
+
+                        foreach (SUNCRM_GetAgentScheduleResult item in Lst.Where(x => x.wDatetime <= After24DateTime && x.wDatetime >= Before24DateTime)) {
+
+                            _nowLst.Add(new NowItem() {
+                                wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
+                                wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
+                                wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
+                                wStatus = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault() ?? "",
+                                wStatusColor = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault() ?? "",
+                                wAlertVis = DateTime.Now >= item.wDatetime.Value.AddHours(-2) && DateTime.Now <= item.wDatetime.Value ? Visibility.Visible : Visibility.Collapsed,
+                                wTime = item.wDatetime.Value.ToString(ConstantString.STR_DATE_HOURMIN)
+
+                            });
+                        }
+                        if (_nowLst.Count > 0) NowList = _nowLst;
+
+                        foreach (SUNCRM_GetAgentScheduleResult item in Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime)) {
+
+                            _afterLst.Add(new AfterItem() {
+                                wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
+                                wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
+                                wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
+                                wDateTimeRange = item.wDatetime.Value.ToString(ConstantString.STR_DATE) + " " + Lang.txtTo + " " + item.wEndDatetime.Value.ToString(ConstantString.STR_DATE),
+                                wStatus = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault() ?? "",
+                                wStatusColor = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault() ?? "",
+
+                            });
+                        }
+                        if (_afterLst.Count > 0) AfterList = _afterLst;
+
                     }
-                    if (_beforeLst.Count > 0) BeforeList = _beforeLst;
-
-                    foreach (SUNCRM_GetAgentScheduleResult item in Lst.Where(x => x.wDatetime <= After24DateTime && x.wDatetime >= Before24DateTime)) {
-
-                        _nowLst.Add(new NowItem() {
-                            wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
-                            wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
-                            wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
-                            wStatus = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault() ?? "",
-                            wStatusColor = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault() ?? "",
-                            wAlertVis = DateTime.Now >= item.wDatetime.Value.AddHours(-2) && DateTime.Now <= item.wDatetime.Value ? Visibility.Visible : Visibility.Collapsed,
-                            wTime = item.wDatetime.Value.ToString(ConstantString.STR_DATE_HOURMIN)
-
-                        });
-                    }
-                    if (_nowLst.Count > 0) NowList = _nowLst;
-
-                    foreach (SUNCRM_GetAgentScheduleResult item in Lst.Where(x => x.wStatus != "COMPLETED" && x.wDatetime > After24DateTime)) {
-
-                        _afterLst.Add(new AfterItem() {
-                            wCategoryName = item.wCategoryName != string.Empty ? item.wCategoryName + " | " : string.Empty,
-                            wLocationName = item.wLocationName != string.Empty ? item.wLocationName + " | " : string.Empty,
-                            wRemark = item.wRemark != string.Empty ? item.wRemark + " | " : string.Empty,
-                            wDateTimeRange = item.wDatetime.Value.ToString(ConstantString.STR_DATE) + " " + Lang.txtTo + " " + item.wEndDatetime.Value.ToString(ConstantString.STR_DATE),
-                            wStatus = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault() ?? "",
-                            wStatusColor = ScheduleStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault() ?? "",
-
-                        });
-                    }
-                    if (_afterLst.Count > 0) AfterList = _afterLst;
-
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 

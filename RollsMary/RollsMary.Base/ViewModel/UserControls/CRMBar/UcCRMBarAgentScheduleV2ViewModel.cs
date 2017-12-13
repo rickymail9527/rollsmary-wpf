@@ -259,9 +259,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
+                    //__Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -299,7 +299,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_SCHEDULE":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        LoadData(wAgentCodeIn);
+                    }
                     break;
 
                 case "SHOWBEFORE":
@@ -321,9 +323,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
         public void LoadData(string pAgentCodeIn) {
-            this.wAgentCodeIn = pAgentCodeIn;
-            GetAgentAgentScheduleTable(pAgentCodeIn);
-            GetAgentAgentSchedule(pAgentCodeIn);
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
+            if (IsShowTab) {
+                GetAgentAgentScheduleTable(pAgentCodeIn);
+                GetAgentAgentSchedule(pAgentCodeIn);
+            }
         }
 
         public async void GetAgentAgentScheduleTable(string pAgentCodeIn) {

@@ -20,6 +20,6 @@ namespace RollsMary.Share.Global.OptionLst {
         }
 
         public static List<Option> Options { get { return __lst; } }
-        public static List<Option> OptionsV2 { get { return __lst; } }
+        public static List<Option> OptionsV2 { get { return __lstV2; } }
     }
 }
