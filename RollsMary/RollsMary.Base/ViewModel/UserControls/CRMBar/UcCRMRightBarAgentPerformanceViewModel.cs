@@ -153,7 +153,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     AgentCodeIn = pAgentCodeIn
                 });
 
-                if (_rtn.wData.Count() > 0) {
+                if (_rtn.wData != null) {
                     AgentPerformanceData = _rtn.wData.ToList().FirstOrDefault();
 
                 }
@@ -179,7 +179,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     AgentTypeAP = "AGENT"
                 });
 
-                if (_rtn.wData.Count() > 0) {
+                if (_rtn.wData != null) {
                     List<BarCharItem> _list = new List<BarCharItem>();
 
                     _TotalRolling = _rtn.wData.Select(x => x.wRollingHKD).Sum() ?? 0;

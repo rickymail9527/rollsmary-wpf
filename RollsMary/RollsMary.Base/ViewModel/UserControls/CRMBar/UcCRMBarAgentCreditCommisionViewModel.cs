@@ -156,7 +156,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 });
 
 
-                if (_rtn.wData.Count() > 0) {
+                if (_rtn.wData != null) {
                     AgentCreditList = _rtn.wData.ToList().FirstOrDefault();
 
                     ConditionColor = Share.Global.OptionLst.CommissionConditionTypeLst.Color_Options.Where(x => x.Key == AgentCreditList.wCommCondition).FirstOrDefault().Title;

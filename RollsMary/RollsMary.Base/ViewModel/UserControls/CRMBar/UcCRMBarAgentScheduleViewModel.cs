@@ -238,7 +238,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             try {
                 GetAgentScheduleRp _rtn = await __repository.GetAgentScheduleAsync(_rt);
-                if (_rtn.wData.Count() > 0) {
+                if (_rtn.wData != null) {
                     List<SUNCRM_GetAgentScheduleResult> Lst = new List<SUNCRM_GetAgentScheduleResult>();
                     Lst = _rtn.wData.ToList();
                     DateTime Before24DateTime = DateTime.Now.AddHours(-24);
