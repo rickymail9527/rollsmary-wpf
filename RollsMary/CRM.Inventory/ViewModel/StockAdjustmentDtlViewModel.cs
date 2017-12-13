@@ -469,6 +469,15 @@ namespace CRM.Inventory.ViewModel {
                 isReadOnly = true;
             }
 
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                if (WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Any()) {
+                    SelectedWarehouse = WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Select(s => s.RowID).FirstOrDefault().ToString();
+                    if (WarehouseLst != null && WarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedWarehouse)) {
+                        Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
+                    }
+                }
+            }
+
             IsInitState = false;
             base.Preload();
         }

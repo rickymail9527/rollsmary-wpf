@@ -4534,7 +4534,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不可遲於 {1}.
+        ///   Looks up a localized string similar to {0} 不可遲於 {1}.
         /// </summary>
         public static string global_msgFieldATimeLessThanFieldBTime {
             get {

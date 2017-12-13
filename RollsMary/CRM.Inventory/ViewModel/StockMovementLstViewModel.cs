@@ -89,6 +89,11 @@ namespace CRM.Inventory.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+
+            __spvm.UcDateTimePeriod2VM.wFmDate = null;
+            __spvm.UcDateTimePeriod2VM.wToDate = null;
+            __InFromDt = null;
+            __InToDt = null;
             __spvm.UcList4VM.SelectedValue = "A";
             __statusKey = "A";
 
@@ -415,7 +420,7 @@ namespace CRM.Inventory.ViewModel {
                     GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue });
                     foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
-                    }                  
+                    }
                 } else {
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
                 }
@@ -482,7 +487,7 @@ namespace CRM.Inventory.ViewModel {
             __outdepartmentKey = "";
             __outwarehouseRidXMLKeys = new List<MultipleSelection<long>>();
             __indepartmentKey = "";
-            __inwarehouseRidXMLKeys = new List<MultipleSelection<long>>();            
+            __inwarehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
                 //__warehouseOutKey = __spvm.UcList1VM.Key;

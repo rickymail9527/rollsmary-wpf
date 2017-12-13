@@ -1474,7 +1474,7 @@
     <value>{0}不能與{1}相同</value>
   </data>
   <data name="global_msgFieldATimeLessThanFieldBTime" xml:space="preserve">
-    <value>不可遲於 {1}</value>
+    <value>{0} 不可遲於 {1}</value>
   </data>
   <data name="global_msgFollowerRepeated" xml:space="preserve">
     <value>跟單員工已存在</value>

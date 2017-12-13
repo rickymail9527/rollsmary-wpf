@@ -118,7 +118,7 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnableCtrl}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
                                         </StackPanel>
@@ -126,6 +126,7 @@
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutStockDt}" />
                                             <TextBox
+                                                IsEnabled="{Binding IsEnableCtrl}" 
                                                 Width="220"
                                                 Margin="5,0,0,0"
                                                 Style="{StaticResource TextBoxStyle}"
@@ -143,7 +144,7 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                IsEnabled="{Binding IsEnable}"
+                                                IsEnabled="{Binding IsEnableCtrl}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
@@ -167,7 +168,7 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                IsEnabled="{Binding IsEnable}"
+                                                IsEnabled="{Binding IsEnableCtrl}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{Binding InWarehouseProvider}"

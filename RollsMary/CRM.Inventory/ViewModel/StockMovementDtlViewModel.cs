@@ -437,6 +437,7 @@ namespace CRM.Inventory.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
 
+
             IsVisEditMode = Visibility.Visible;
             IsEnableTopSection = true;
             isReadOnly = false;
@@ -455,7 +456,7 @@ namespace CRM.Inventory.ViewModel {
                 StockMovementResultData = new GetStockMovementResult {
                     wOutWarehouseRid = 0,
                     wInWarehouseRid = 0,
-                    wInDt = DateTime.UtcNow.AddHours(8),
+                    wInDt = null,  // DateTime.UtcNow.AddHours(8),
                     wOutDt = DateTime.UtcNow.AddHours(8),
                     wRemarks = "",
                     wMovementStatus = "OPEN",
@@ -466,6 +467,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedMovementStatus = StockMovementResultData.wMovementStatus;
                 SelectedStatus = "A";
                 IsEnableCtrl = true;
+                IsDirty = true;
             }
 
             LoadOutWarehouse();
@@ -516,6 +518,15 @@ namespace CRM.Inventory.ViewModel {
                 IsEnableCtrl = false;
                 IsEnableTopSection = false;
                 isReadOnly = true;
+            }
+
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                if (WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Any()) {
+                    SelectedOutWarehouse = WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Select(s => s.RowID).FirstOrDefault().ToString();
+                    if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                        SelectedOuthouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();
+                    }
+                }
             }
 
             IsInitState = false;
@@ -651,6 +662,10 @@ namespace CRM.Inventory.ViewModel {
                         if (SelectedMovementStatus != "OPEN") {
                             IsVisCtrl = Visibility.Collapsed;
                             IsEnableCtrl = false;
+                            if (SelectedMovementStatus == "STOCK_IN") {
+                                isReadOnly = true;
+                                IsEnableTopSection = false;
+                            }
                         } else {
                             IsVisCtrl = Visibility.Visible;
                             IsEnableCtrl = true;
@@ -795,11 +810,14 @@ namespace CRM.Inventory.ViewModel {
             } else if (UcUserVM_In == null || UcUserVM_In.UsrData == null || UcUserVM_In.UsrData.RowID == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInUsr)));
                 return false;
-            } else if (StockMovementResultData.wInDt == null) {
+            } else if (SelectedMovementStatus == "STOCK_IN" && StockMovementResultData.wInDt == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInStockDt)));
                 return false;
             } else if (StockMovementResultData.wOutDt == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutStockDt)));
+                return false;
+            } else if (SelectedMovementStatus == "STOCK_IN" && StockMovementResultData.wInDt != null && StockMovementResultData.wOutDt > StockMovementResultData.wInDt) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgFieldATimeLessThanFieldBTime, string.Concat(Lang.wOutStockDt), string.Concat(Lang.wInStockDt)));
                 return false;
             }
             return base.Before_SaveCommand();
@@ -811,12 +829,45 @@ namespace CRM.Inventory.ViewModel {
                 if (isNoError) {
                     if (ParamIn.bActionType == ActionType.INSERT) {
                         ParamIn.bActionType = ActionType.UPDATE;
+                        IsDirty = false;
                     }
+
+                    // Clear Memory
+                    ActionInventoryStockMovementData.pLst = null;
+                    ActionInventoryStockMovementData.pDtlLst = null;
+                    ActionInventoryStockMovementData.pItemLst = null;
+
+                    IsInitState = true;
+                    LoadData(CurrentRid);
+                    LoadDtlLstData(CurrentRid);
+                    LoadMovementStatus();
+
+                    SelectedMovementStatus = StockMovementResultData.wMovementStatus;
+
+                    // reload setting
+                    _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
+                    _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
+                    SelectedServCounter = _currentServiceCounter.ToString();
+                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
+                        SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
+                    }
+
+                    SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
+                    LoadInWarehouse();
+                    if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
+                        SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
+                    }
+                    IsInitState = false;
+
+                    //} else {
+                    //    Run_CloseCommand();
+                    //}
                     //  IsVisEditMode = Visibility.Visible;
                     // LoadMovementStatus();
                     // LoadData(CurrentRid);
                     //} else {
-                    Run_CloseCommand();
+
                     //}
 
                 }
@@ -848,6 +899,9 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
                 StockMovementResultData.RowID = CurrentRid;
+                if (StockMovementResultData.wInDt != null && StockMovementResultData.wInDt <= Convert.ToDateTime("1900-01-01")) {
+                    StockMovementResultData.wInDt = null;
+                }
                 StockMovementResultData.wOutWarehouseRid = Convert.ToInt64(SelectedOutWarehouse);
                 StockMovementResultData.wOutUsrRid = UcUserVM_Out.UsrData.RowID;
                 StockMovementResultData.wInWarehouseRid = Convert.ToInt64(SelectedInWarehouse);
