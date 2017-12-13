@@ -30,6 +30,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             base.Cleanup();
 
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleStartTimeChangedMessage>(this, OnStartTimeChanged);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleSingleDateSelectedMessage>(this, OnSingleDateChanged);
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UCMDAgentTripListViewModel>(TypeKey);
         }
@@ -469,7 +470,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 if (_rp.msg == "OK") {
                     List<MDAgentTripDataList_Month_MDDModel> _tripDataLst = new List<MDAgentTripDataList_Month_MDDModel>();
                     List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
-
+                    GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt();
                     if (_rp.wRecordCount > 0) {
 
                         List<string> _agentLst = _rp.wLst.GroupBy(g => g.wAgentCodeIn).Select(s => s.Key).ToList();
@@ -582,7 +583,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                   select new GetMDAgentTripList_Month_MDDResult() {
                                                                                       RowID = g.Key
                                                                                   }).ToList();
-                            GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
+                            _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
                                 pLst = _rowIDLst.ToArray(),
                                 //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
                                 pYearMth = yearMth,
@@ -667,9 +668,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                     }
 
                     DateTime _dt = new DateTime();
-                    if (_dtlLst != null && _dtlLst.Count() > 0) {
-                        DateTime.TryParse(_dtlLst.Select(s => s.wStartDateTime.ToString()).FirstOrDefault(), out _dt);
-                    }
+                    DateTime.TryParse(_dtlRt.pCurrDate.ToString(), out _dt);
 
                     if (!string.IsNullOrEmpty(yearMth) || _dtlLst.Count <= 0 || (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString())) {
                         MDAgentTripDataList = _tripDataLst;
