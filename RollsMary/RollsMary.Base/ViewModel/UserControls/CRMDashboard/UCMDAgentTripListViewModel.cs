@@ -465,11 +465,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 GetMDAgentTripList_Month_MDDRp _rp = await __repository.GetMDAgentTripList_Month_MDD(_rt);
                 if (_rp.msg == "OK") {
                     List<MDAgentTripDataList_Month_MDDModel> _tripDataLst = new List<MDAgentTripDataList_Month_MDDModel>();
+                    List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
 
                     if (_rp.wRecordCount > 0) {
 
-
-                        List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
                         List<string> _agentLst = _rp.wLst.GroupBy(g => g.wAgentCodeIn).Select(s => s.Key).ToList();
 
                         List<MDAgentTripDataList_Month_MDDModel> _tempTripDataLst = (from o in _rp.wLst
@@ -500,8 +499,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                         _tripDataLst = (from o in _tempTripDataLst
                                         group o by new {
-                                            o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wTripTitleLstStr, o.wTripTypeLstStr, o.wTripDateStrForDtlLstStr, o.wTripDateLstStr, o.wTripRIDLst,
-                                            o.wNickName, o.wHasMDBoss, o.wMDBossCName, o.wMDBossNickName, o.wMDBossPhotoImage, o.wMDFontColor, o.wPhotoStrokeColor
+                                            o.wAgentCodeIn,
+                                            o.wAgentCode_Display,
+                                            o.wCName,
+                                            o.wTripTitleLstStr,
+                                            o.wTripTypeLstStr,
+                                            o.wTripDateStrForDtlLstStr,
+                                            o.wTripDateLstStr,
+                                            o.wTripRIDLst,
+                                            o.wNickName,
+                                            o.wHasMDBoss,
+                                            o.wMDBossCName,
+                                            o.wMDBossNickName,
+                                            o.wMDBossPhotoImage,
+                                            o.wMDFontColor,
+                                            o.wPhotoStrokeColor
                                         } into g
                                         select new MDAgentTripDataList_Month_MDDModel {
                                             wAgentCodeIn = g.Key.wAgentCodeIn,
@@ -651,7 +663,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                     }
 
-                    MDAgentTripDataList = _tripDataLst;
+                    DateTime _dt = new DateTime();
+                    if (_dtlLst != null && _dtlLst.Count() > 0) {
+                        DateTime.TryParse(_dtlLst.Select(s => s.wStartDateTime.ToString()).FirstOrDefault(), out _dt);
+                    }
+
+                    if (!string.IsNullOrEmpty(yearMth) || _dtlLst.Count <= 0 || (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString())) {
+                        MDAgentTripDataList = _tripDataLst;
+                    }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
