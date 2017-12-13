@@ -69,7 +69,7 @@
                             <GridViewColumn>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox x:Name="tbRoveRefNo_ManualNo" Width="100" Text="{Binding wRoveRefNo_ManualNo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" PreviewTextInput="PositiveIntValidationTextBox" IsEnabled="True" MaxLength="6" >
+                                        <TextBox x:Name="tbRoveRefNo_ManualNo" Width="100" Text="{Binding wRoveRefNo_ManualNo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" PreviewTextInput="PositiveIntValidationTextBox" IsEnabled="True" MaxLength="10" >
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="TextChanged">
                                                     <i:InvokeCommandAction Command="{Binding DataContext.RoveRefNoChange, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"

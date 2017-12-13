@@ -10752,6 +10752,7 @@
       <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRoveRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRoveUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wReturnRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wReturnRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wReturnDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
@@ -10759,6 +10760,7 @@
       <Column Name="wReturnRoveRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wReturnTranType" Type="System.String" DbType="NVarChar(2)" CanBeNull="true" />
       <Column Name="wReturnUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wReturnRoveUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
