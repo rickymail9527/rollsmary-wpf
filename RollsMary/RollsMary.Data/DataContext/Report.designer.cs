@@ -142953,6 +142953,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wUserName;
 		
+		private string _wRoveUserName;
+		
 		private System.Nullable<long> _wReturnRID;
 		
 		private string _wReturnRefNo;
@@ -142966,6 +142968,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private string _wReturnTranType;
 		
 		private string _wReturnUserName;
+		
+		private string _wReturnRoveUserName;
 		
 		public GetRptGamblingIOUResult()
 		{
@@ -143147,6 +143151,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoveUserName", DbType="NVarChar(30)")]
+		public string wRoveUserName
+		{
+			get
+			{
+				return this._wRoveUserName;
+			}
+			set
+			{
+				if ((this._wRoveUserName != value))
+				{
+					this._wRoveUserName = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReturnRID", DbType="BigInt")]
 		public System.Nullable<long> wReturnRID
 		{
@@ -143255,6 +143275,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wReturnUserName != value))
 				{
 					this._wReturnUserName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReturnRoveUserName", DbType="NVarChar(30)")]
+		public string wReturnRoveUserName
+		{
+			get
+			{
+				return this._wReturnRoveUserName;
+			}
+			set
+			{
+				if ((this._wReturnRoveUserName != value))
+				{
+					this._wReturnRoveUserName = value;
 				}
 			}
 		}
