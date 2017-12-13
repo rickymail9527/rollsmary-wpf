@@ -18,6 +18,19 @@
         <StackPanel.Resources>
             <ResourceDictionary>
                 <dxc:BrushOverlayConverter x:Key="brushOverlayConverter" />
+                <DataTemplate x:Key="Template_ChartXYStackVerticalBar_BarToolTip">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,5,0"
+                                Padding="0"
+                                FontSize="14"
+                                FontWeight="DemiBold"
+                                Foreground="#1264C1"
+                                Text="{Binding Path=wBarDesc}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
             </ResourceDictionary>
         </StackPanel.Resources>
         <StackPanel Orientation="Vertical">
@@ -51,7 +64,11 @@
                         <dxc:XYDiagram2D.AxisY>
                             <dxc:AxisY2D TickmarksMinorVisible="False" TickmarksVisible="False">
                                 <dxc:AxisY2D.Label>
-                                    <dxc:AxisLabel />
+                                    <dxc:AxisLabel
+                                        Padding="0,0,5,4"
+                                        ElementTemplate="{StaticResource Template_ChartXYBar_ArgumentLabel}"
+                                        Tag="{}{A}"
+                                        TextPattern="{}{A}" />
                                 </dxc:AxisY2D.Label>
                                 <dxc:AxisY2D.NumericOptions>
                                     <dxc:NumericOptions Format="Number" Precision="0" />
@@ -65,7 +82,7 @@
                                 BarWidth="0.75"
                                 LabelsVisibility="True"
                                 ToolTipHintDataMember="wBarDesc"
-                                ToolTipPointPattern="{}"
+                                ToolTipPointPattern=" "
                                 ValueDataMember="wBarValue">
                                 <dxc:BarStackedSeries2D.Label>
                                     <dxc:SeriesLabel

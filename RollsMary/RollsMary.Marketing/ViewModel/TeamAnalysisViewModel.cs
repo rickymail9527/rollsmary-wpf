@@ -9,6 +9,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.ViewModel {
 
@@ -131,20 +132,19 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Run_SearchCommand() {
             LoadData();
-
             base.Run_SearchCommand();
         }
 
-        private void LoadData() {
-
-            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
-            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
-            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.TeamMember);
+        private async void LoadData() {
+            IsBusy = true;
+            await LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.TeamMember);
+            await LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
+            await LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
+            IsBusy = false;
         }
 
-        private async void LoadChartDataFromDb(MDChartTeamAnalsyisGroupType pGroupType) {
+        private async Task LoadChartDataFromDb(MDChartTeamAnalsyisGroupType pGroupType) {
             try {
-                IsBusy = true;
                 if (pGroupType == MDChartTeamAnalsyisGroupType.TeamMember) {
 
                     GetMD_AgentLocationDataAnalysisDtlRt _rt = new GetMD_AgentLocationDataAnalysisDtlRt() {
@@ -176,7 +176,6 @@ namespace RollsMary.Marketing.ViewModel {
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                IsBusy = false;
             }
         }
 
@@ -199,7 +198,7 @@ namespace RollsMary.Marketing.ViewModel {
                 List<GetMD_AgentLocationDataAnalysisResult> _dataList = new List<GetMD_AgentLocationDataAnalysisResult>();
                 if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>)
                     _dataList = pDataList as List<GetMD_AgentLocationDataAnalysisResult>;
-                UcChartPieLocationVM.PieDataList = ChartDbUtil.GetChartPieDataList(_dataList);
+                UcChartPieLocationVM.PieDataList = ChartDbUtil.GetChartPieDataList(_dataList, pIsNotDataLoadDefaultData: true);
             }
         }
 
