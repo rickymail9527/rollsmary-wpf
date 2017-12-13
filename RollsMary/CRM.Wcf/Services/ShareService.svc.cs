@@ -587,6 +587,41 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type) {
+            GetTaskSheetUsr_ShareRp _rp = new GetTaskSheetUsr_ShareRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.SetTaskSheetUsr(pRt, type, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pRt) {
+            GetTaskSheetUsrLstRp _rp = new GetTaskSheetUsrLstRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetTaskSheetUsrLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
         #endregion
 
         #region Restaurant Settings

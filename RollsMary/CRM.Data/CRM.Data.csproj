@@ -578,6 +578,7 @@
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetTaskSheetType_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetTaskSheetUsrLstRt.cs" />
     <Compile Include="RequestModels\Share\GetTravelPackageList_ShareRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonRelationshipRt.cs" />
     <Compile Include="RequestModels\Master\GetPersonPreferenceRt.cs" />
@@ -642,6 +643,7 @@
     <Compile Include="RequestModels\Master\SetLookUpRt.cs" />
     <Compile Include="RequestModels\Master\SetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Share\SetDocument_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\SetTaskSheetUsr_ShareRt.cs" />
     <Compile Include="RequestModels\Share\SetUnqualifiedRt.cs" />
     <Compile Include="RequestModels\Share\SetCustomQueryColumn_ShareRt.cs" />
     <Compile Include="RequestModels\Share\SetCustomQueryFilter_ShareRt.cs" />

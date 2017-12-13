@@ -139,6 +139,7 @@
     <Compile Include="ViewModel\Popup\PopupTaskSheetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupUploadFileViewModel.cs" />
     <Compile Include="ViewModel\TaskSheetDtlViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\UnqualifiedDtlViewModel.cs" />
     <Compile Include="ViewModel\UnqualifiedLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcBookingRelatedExpTranLstViewModel.cs" />
@@ -167,6 +168,9 @@
     </Compile>
     <Compile Include="View\eVoucherLstView.xaml.cs">
       <DependentUpon>eVoucherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetFollowDtlView.xaml.cs">
+      <DependentUpon>TaskSheetFollowDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UnqualifiedDtlView.xaml.cs">
       <DependentUpon>UnqualifiedDtlView.xaml</DependentUpon>
@@ -312,7 +316,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomAllotment_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingDetails_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
@@ -337,6 +341,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetType_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsrLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheetUsr_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTaskSheet_ShareRp.datasource">
@@ -464,6 +474,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\eVoucherLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TaskSheetFollowDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

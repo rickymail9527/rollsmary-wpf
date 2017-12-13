@@ -24346,4 +24346,10 @@
   <data name="txtStockOutDepartment" xml:space="preserve">
     <value>出貨部門</value>
   </data>
+  <data name="typeCRM_TASKSHEETFOLLOW_Core" xml:space="preserve">
+    <value>相關員工</value>
+  </data>
+  <data name="wRelatedStaff" xml:space="preserve">
+    <value>相關員工</value>
+  </data>
 </root>

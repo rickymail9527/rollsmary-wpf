@@ -437,6 +437,8 @@
     <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTaskSheetType_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetUsrLstRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetUsr_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetTravelPackageList_ShareRp.cs" />
     <Compile Include="ResponseModels\Master\GetRoomAllotmentServiceCounterRp.cs" />
     <Compile Include="ResponseModels\Share\GetRoomAllotment_ShareRp.cs" />
@@ -631,7 +633,9 @@
     <Content Include="Services\MasterService.svc" />
     <Content Include="Services\OtherService.svc" />
     <Content Include="Services\ReportService.svc" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -651,7 +655,9 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="NLog.config" />
+    <Content Include="NLog.config">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">

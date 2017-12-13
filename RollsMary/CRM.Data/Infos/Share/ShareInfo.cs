@@ -99,6 +99,43 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<SetTaskSheetUsrResult> SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetTaskSheetUsrResult> _rtn = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTaskSheetUsrLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    var a = _dc.SetTaskSheetUsr(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, ref pErrCode, ref pMsg);
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTaskSheetUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTaskSheetUsrLstResult> GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pRt, ref string pMsg) {
+            List<GetTaskSheetUsrLstResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTaskSheetUsrLst(pRt.pTaskSheetRid, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTaskSheetUsrLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         #endregion
 
         #region Agent Auth
