@@ -20,7 +20,9 @@
 
     <DockPanel>
         <DockPanel.Resources>
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="TeamMembersBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="LocationBusyCtrl" />
         </DockPanel.Resources>
         <StackPanel
             HorizontalAlignment="Left"
@@ -35,16 +37,30 @@
                         <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
                     </StackPanel>
 
-                    <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                    <StackPanel>
                         <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                             <!--  8.2地區  -->
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource LocationBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsLocationBusy}">
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieLocationVM}" />
+                            </StackPanel>
                             <!--  9組別比較  -->
-                            <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamBusy}">
+                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                            </StackPanel>
                         </StackPanel>
                         <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                             <!--  8.1各組客戶統計  -->
-                            <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamMembersVM}" />
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamMembersBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamMembersBusy}">
+                                <ListView ItemsSource="{Binding UcChartXYBarTeamMembersVMList}">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="0,30,0,0">
+                                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
