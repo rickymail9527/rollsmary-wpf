@@ -349,16 +349,12 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool Check_AgentNickname(string value) {
-
-            string _regexString = "^.+(@)$";
-            string namesString = "";
+            string _regexString = "";
             foreach (var item in _NicknameViolateLst) {
-                if (namesString.Length != 0)
-                    namesString += "|";
-                namesString += item;
+                if (_regexString.Length != 0)
+                    _regexString += "|";
+                _regexString += item;
             }
-            _regexString = _regexString.Replace("@", namesString);
-
             Regex rgx = new Regex(_regexString, RegexOptions.IgnoreCase);
             MatchCollection matches = rgx.Matches(value.Replace(" ", ""));
             if (matches.Count > 0)  //Violated the Rule
