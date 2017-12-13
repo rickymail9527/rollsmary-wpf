@@ -1603,6 +1603,23 @@ namespace CRM.Data.Infos.Master {
 
             return resultList;
         }
+
+        public byte[] GetRptTaskSheet(GetRptTaskSheetRt pRt, out string pMsg) {
+            try {
+                using (var dc = new MasterDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var rltLst = dc.GetRptTaskSheet(pRt.pAgentCodeIn, pRt.pDeptCd, pRt.pCounterRid, pRt.pFromDate, pRt.pToDate, pRt.pTaskSheetStatus, pRt.pLangCd).ToArray();
+                    string msg = null;
+                    var buffer = new TaskSheetReport().Export(rltLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptTaskSheet", e);
+                return null;
+            }
+        }
         #endregion
 
         #region GetPersonAuthByAgentCodeIn

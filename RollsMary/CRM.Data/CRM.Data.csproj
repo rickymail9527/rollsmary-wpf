@@ -163,7 +163,10 @@
     <Compile Include="Infos\Log\LogInfo.cs" />
     <Compile Include="Infos\Management\ManagementInfo.cs" />
     <Compile Include="Infos\Marketing\MarketingInfo.cs" />
+    <Compile Include="Infos\Master\ExcelReport\TaskSheetReport.cs" />
     <Compile Include="Infos\Master\MasterInfo.cs" />
+    <Compile Include="Infos\Other\ExcelReport\AdviceReport.cs" />
+    <Compile Include="Infos\Other\ExcelReport\ComplaintReport.cs" />
     <Compile Include="Infos\Other\OtherInfo.cs" />
     <Compile Include="Infos\Report\ExcelReport\AdditionalExpensesReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingAirTicketReport.cs" />
@@ -271,6 +274,7 @@
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoomBookingDetailsRt.cs" />
+    <Compile Include="RequestModels\Master\GetRptTaskSheetRt.cs" />
     <Compile Include="RequestModels\Master\GetTravelPackageTypeRt.cs" />
     <Compile Include="RequestModels\Master\GetHotelRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelRequestDtlLstRt.cs" />
@@ -528,6 +532,8 @@
     <Compile Include="RequestModels\Other\GetCompByUserRidRt.cs" />
     <Compile Include="RequestModels\Other\GetCompByUserRt.cs" />
     <Compile Include="RequestModels\Other\GetProcessLstRt.cs" />
+    <Compile Include="RequestModels\Other\GetRptAdviceRt.cs" />
+    <Compile Include="RequestModels\Other\GetRptComplaintRt.cs" />
     <Compile Include="RequestModels\Other\GetUsers_ByDeptRt.cs" />
     <Compile Include="RequestModels\Report\GetAccessTokenRt.cs" />
     <Compile Include="RequestModels\Report\GetRptAdditionalExpensesRt.cs" />

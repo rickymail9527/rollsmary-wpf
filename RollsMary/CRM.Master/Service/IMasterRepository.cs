@@ -238,6 +238,8 @@ namespace CRM.Master.Service {
 
         #region Work Log
         Task<GetWorkLogRp> GetWorkLogAsync(GetWorkLogRt getWorkLogRt);
+
+        GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
         #region Counter Log

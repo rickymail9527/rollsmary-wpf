@@ -357,6 +357,7 @@
     <Compile Include="ResponseModels\Master\GetCmpLineGrpRp.cs" />
     <Compile Include="ResponseModels\Master\GetComplaintRp.cs" />
     <Compile Include="ResponseModels\Master\GetDocumentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRptTaskSheetRp.cs" />
     <Compile Include="ResponseModels\Master\GetTravelPackageTypeRp.cs" />
     <Compile Include="ResponseModels\Master\GetEventCodeRp.cs" />
     <Compile Include="ResponseModels\Master\GetExpenseSubtypeRp.cs" />
@@ -398,6 +399,8 @@
     <Compile Include="ResponseModels\Other\GetCompByUserRidRp.cs" />
     <Compile Include="ResponseModels\Other\GetCompByUserRp.cs" />
     <Compile Include="ResponseModels\Other\GetProcessLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptAdviceRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptComplaintRp.cs" />
     <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
     <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />
@@ -688,6 +691,9 @@
     <Content Include="ExcelTemplate\VoucherRpt.xlsx" />
     <Content Include="ExcelTemplate\CounterLogRpt.xlsx" />
     <Content Include="ExcelTemplate\CheckFlightBookingExpenseRpt.xlsx" />
+    <Content Include="ExcelTemplate\AdviceRpt.xlsx" />
+    <Content Include="ExcelTemplate\ComplaintRpt.xlsx" />
+    <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>
