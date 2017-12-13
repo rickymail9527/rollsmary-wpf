@@ -48,7 +48,7 @@ namespace CRM.Share.ViewModel {
                 }
                 SelectedStatus = 'A';
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                TaskSheetUsrData = ParamIn.bData as GetTaskSheetUsrLstResult;
+                TaskSheetUsrData = (GetTaskSheetUsrLstResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
                 if (FollowDeptCdLst != null && FollowDeptCdLst.Count > 0 && TaskSheetUsrData.wDeptCd != null) {
                     SelectedDeptCd = FollowDeptCdLst.Where(obj => obj.Key == TaskSheetUsrData.wDeptCd).FirstOrDefault();
                 }
@@ -198,7 +198,6 @@ namespace CRM.Share.ViewModel {
             get {
                 if (__ucUserVM_FollowBy == null) {
                     __ucUserVM_FollowBy = new UcUserViewModel();
-                    __ucUserVM_FollowBy.PropertyChanged += __ucUserVM_FollowBy_PropertyChanged;
                 }
                 return __ucUserVM_FollowBy;
             }
@@ -209,28 +208,6 @@ namespace CRM.Share.ViewModel {
             get { return this.__FollowDeptCdLst; }
             set {
                 Set(() => FollowDeptCdLst, ref __FollowDeptCdLst, value);
-                RaisePropertyChanged("FollowDeptCdLst");
-            }
-        }
-
-        private string _SelectedFollowDeptCd;
-        public string SelectedFollowDeptCd {
-            get { return this._SelectedFollowDeptCd; }
-            set {
-                Set(() => SelectedFollowDeptCd, ref _SelectedFollowDeptCd, value);
-            }
-        }
-
-        void __ucUserVM_FollowBy_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wDeptCd") {
-                if (FollowDeptCdLst != null) {
-                    var _q = FollowDeptCdLst.Where(q => q.Key == __ucUserVM_FollowBy.wDeptCd);
-                    if (_q.Any()) {
-                        SelectedFollowDeptCd = __ucUserVM_FollowBy.wDeptCd;
-                    } else {
-                        SelectedFollowDeptCd = "";
-                    }
-                }
             }
         }
 
@@ -242,6 +219,11 @@ namespace CRM.Share.ViewModel {
                 Set(() => SelectedDeptCd, ref __selectedDeptCd, value);
                 if (TaskSheetUsrData != null) {
                     TaskSheetUsrData.wDeptCd = value != null ? value.Key : string.Empty;
+                }
+                if (value != null && value.Key != "") {
+                    UcUserVM_FollowBy.UsrDataLst = UcUserVM_FollowBy.UsrDataFullLst.Where(x => x.wDept == value.Key).ToList();
+                } else {
+                    UcUserVM_FollowBy.UsrDataLst = UcUserVM_FollowBy.UsrDataFullLst;
                 }
             }
         }
