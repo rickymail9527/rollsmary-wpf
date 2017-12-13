@@ -11,6 +11,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static PlaceSMSStatusOpt() {
             _lst.Add(new Option() { Key = "O", Title = Lang.txtNotYetSend });
             _lst.Add(new Option() { Key = "C", Title = Lang.txtAlreadySend });
+            _lst.Add(new Option() { Key = "A", Title = Lang.global_txtAll });
         }
 
         public static List<Option> Options {
