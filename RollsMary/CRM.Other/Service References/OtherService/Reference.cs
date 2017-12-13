@@ -5785,12 +5785,6 @@ namespace CRM.Other.OtherService {
         private string wAdviceStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAdviceSubTypeNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAdviceTypeNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5888,32 +5882,6 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wAdviceStatusField, value) != true)) {
                     this.wAdviceStatusField = value;
                     this.RaisePropertyChanged("wAdviceStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAdviceSubTypeName {
-            get {
-                return this.wAdviceSubTypeNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAdviceSubTypeNameField, value) != true)) {
-                    this.wAdviceSubTypeNameField = value;
-                    this.RaisePropertyChanged("wAdviceSubTypeName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAdviceTypeName {
-            get {
-                return this.wAdviceTypeNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAdviceTypeNameField, value) != true)) {
-                    this.wAdviceTypeNameField = value;
-                    this.RaisePropertyChanged("wAdviceTypeName");
                 }
             }
         }

@@ -234,5 +234,8 @@
         public const string SMS_SHAREROLLING_MACAU = "SMS_SHAREROLLING_MACAU";
         public const string SMS_SHAREROLLING_MANILA = "SMS_SHAREROLLING_MANILA";
         public const string SMS_SHAREROLLING_MIX = "SMS_SHAREROLLING_MIX";
+
+        //轉碼日結(集團股東)
+        public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
     }
 }

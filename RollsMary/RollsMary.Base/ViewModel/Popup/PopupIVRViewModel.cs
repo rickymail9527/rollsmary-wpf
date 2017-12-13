@@ -819,7 +819,9 @@ namespace RollsMary.Base.ViewModel.Popup {
         #region Function
 
         private void ByPass() {
+            ByPassIVRUpdateUserRid = ((Model.ActionByModel)ParamIn).pByPassUserRid;
             Check_ActionCodeProcess("BYPASS", null);
+            ByPassIVRUpdateUserRid = null;
         }
 
         private void OnChangeAgentCommand() {
@@ -2153,7 +2155,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _rp.wLst.ToList().ForEach(e => {
                         e.wIVRMethod = IVRMethod;
                         e.wCName = e.wGrpSeq == 1 ? e.wCName : "";
-                        e.wAgentCode = e.wGrpSeq == 1 ? e.wAgentCode : "";
+                        //e.wAgentCode = e.wGrpSeq == 1 ? e.wAgentCode : "";
                         e.wType = e.wGrpSeq == 1 ? e.wType : "";
                     });
 

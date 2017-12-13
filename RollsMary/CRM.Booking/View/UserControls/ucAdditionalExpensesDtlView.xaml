@@ -125,7 +125,6 @@
                                         DisplayMemberPath="Title"
                                         IsEditable="True"
                                         IsEnabled="{Binding IsPaymentInProgress}"
-                                        IsTextSearchEnabled="True"
                                         ItemsSource="{Binding PaymentMethodLst}"
                                         SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
@@ -178,7 +177,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -204,7 +203,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=ExpenseTypeProvider}"
-                                        Text=""
+                                        Text="{Binding ExpenseTypeTextName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -233,7 +232,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=RestaurantOptionProvider}"
-                                            Text=""
+                                            Text="{Binding RestaurantName, Mode=TwoWay}"
                                             Visibility="{Binding IsExpenseTypeRestaurant, Converter={StaticResource BoolToVisibilityConverter}}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
@@ -254,7 +253,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=SpaOptionProvider}"
-                                            Text=""
+                                            Text="{Binding SpaName, Mode=TwoWay}"
                                             Visibility="{Binding IsExpenseTypeRestaurant, Converter={convert:ValueToVisibilityConverter IsInverse=True}}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>

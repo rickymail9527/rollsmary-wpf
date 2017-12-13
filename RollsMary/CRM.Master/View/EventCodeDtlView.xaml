@@ -117,7 +117,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=EvenCodeRegionSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding RegionName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

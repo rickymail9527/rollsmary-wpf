@@ -2,6 +2,7 @@
 using CRM.Other.OtherService;
 using CRM.Other.Service;
 using CRM.Other.View;
+using CRM.Share.Global;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -169,9 +170,9 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        private List<Other.OtherService.GetUsers_ByDeptResult> __tmpReceivedStaffLst;
-        private List<Other.OtherService.GetUsers_ByDeptResult> __ReceivedStaffLst;
-        public List<Other.OtherService.GetUsers_ByDeptResult> ReceivedStaffLst {
+        private List<Share.ShareService.GetUsers_ByDeptResult> __tmpReceivedStaffLst;
+        private List<Share.ShareService.GetUsers_ByDeptResult> __ReceivedStaffLst;
+        public List<Share.ShareService.GetUsers_ByDeptResult> ReceivedStaffLst {
             get { return this.__ReceivedStaffLst; }
             set {
                 Set(() => ReceivedStaffLst, ref __ReceivedStaffLst, value);
@@ -180,9 +181,9 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        private Other.OtherService.GetUsers_ByDeptResult __selectedReceivedStaff;
+        private Share.ShareService.GetUsers_ByDeptResult __selectedReceivedStaff;
 
-        public Other.OtherService.GetUsers_ByDeptResult SelectedReceivedStaff {
+        public Share.ShareService.GetUsers_ByDeptResult SelectedReceivedStaff {
             get { return this.__selectedReceivedStaff; }
             set {
                 Set(() => SelectedReceivedStaff, ref __selectedReceivedStaff, value);
@@ -259,22 +260,22 @@ namespace CRM.Other.ViewModel {
                 Set(() => wReceivedDepartment, ref __wReceivedDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                        ReceivedMUsersLists = _repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                        if (ReceivedMUsersLists.msg.Equals("OK") && ReceivedMUsersLists.wRecordCount > 0) {
-                            ReceivedStaffLst = ReceivedMUsersLists.wLst.ToList();
+                        var tempReceivedMUsersLists = Common.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        if (tempReceivedMUsersLists != null && tempReceivedMUsersLists.Count > 0) {
+                            ReceivedStaffLst = tempReceivedMUsersLists;
                             __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
                         }
                     } else {
-                        ReceivedStaffLst = new List<OtherService.GetUsers_ByDeptResult>();
-                        __tmpReceivedStaffLst = new List<OtherService.GetUsers_ByDeptResult>();
+                        ReceivedStaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
+                        __tmpReceivedStaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
                         wReceivedStaffName = string.Empty;
                         wReceivedStaff = string.Empty;
                     }
                 }
                 if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                    ReceivedMUsersLists = _repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                    if (ReceivedMUsersLists.msg.Equals("OK") && ReceivedMUsersLists.wRecordCount > 0) {
-                        ReceivedStaffLst = ReceivedMUsersLists.wLst.ToList();
+                    var pReceivedMUsersLists = Common.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang);  //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    if (pReceivedMUsersLists != null && pReceivedMUsersLists.Count() > 0) {
+                        ReceivedStaffLst = pReceivedMUsersLists;
                         __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
                     }
                 }
@@ -337,9 +338,9 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        private List<Other.OtherService.GetUsers_ByDeptResult> __tmpComplainStaffLst;
-        private List<Other.OtherService.GetUsers_ByDeptResult> __ComplainStaffLst;
-        public List<Other.OtherService.GetUsers_ByDeptResult> ComplainStaffLst {
+        private List<Share.ShareService.GetUsers_ByDeptResult> __tmpComplainStaffLst;
+        private List<Share.ShareService.GetUsers_ByDeptResult> __ComplainStaffLst;
+        public List<Share.ShareService.GetUsers_ByDeptResult> ComplainStaffLst {
             get { return this.__ComplainStaffLst; }
             set {
                 Set(() => ComplainStaffLst, ref __ComplainStaffLst, value);
@@ -348,9 +349,9 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        private Other.OtherService.GetUsers_ByDeptResult __selectedComplainStaff;
+        private Share.ShareService.GetUsers_ByDeptResult __selectedComplainStaff;
 
-        public Other.OtherService.GetUsers_ByDeptResult SelectedComplainStaff {
+        public Share.ShareService.GetUsers_ByDeptResult SelectedComplainStaff {
             get { return this.__selectedComplainStaff; }
             set {
                 Set(() => SelectedComplainStaff, ref __selectedComplainStaff, value);
@@ -410,22 +411,22 @@ namespace CRM.Other.ViewModel {
                 Set(() => wComplainDepartment, ref __wComplainDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                        ComplainMUsersLists = _repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                        if (ComplainMUsersLists.msg.Equals("OK") && ComplainMUsersLists.wRecordCount > 0) {
-                            ComplainStaffLst = ComplainMUsersLists.wLst.ToList();
+                        var tempComplainMUsersLists = Common.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang);//_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        if (tempComplainMUsersLists != null && tempComplainMUsersLists.Count() > 0) {
+                            ComplainStaffLst = tempComplainMUsersLists;
                             __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
                         }
                     } else {
-                        ComplainStaffLst = new List<OtherService.GetUsers_ByDeptResult>();
-                        __tmpComplainStaffLst = new List<OtherService.GetUsers_ByDeptResult>();
+                        ComplainStaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
+                        __tmpComplainStaffLst = new List<Share.ShareService.GetUsers_ByDeptResult>();
                         wComplainStaffName = string.Empty;
                         wComplainStaff = string.Empty;
                     }
                 }
                 if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                    ComplainMUsersLists = _repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                    if (ComplainMUsersLists.msg.Equals("OK") && ComplainMUsersLists.wRecordCount > 0) {
-                        ComplainStaffLst = ComplainMUsersLists.wLst.ToList();
+                    var pComplainMUsersLists = Common.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    if (pComplainMUsersLists != null && pComplainMUsersLists.Count() > 0) {
+                        ComplainStaffLst = pComplainMUsersLists;
                         __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
                     }
                 }
@@ -493,7 +494,27 @@ namespace CRM.Other.ViewModel {
                 Set(() => RefNo, ref __RefNo, value);
             }
         }
-
+        private string __receivedDepName;
+        public string ReceivedDepName {
+            get { return __receivedDepName; }
+            set {
+                Set(() => ReceivedDepName, ref __receivedDepName, value);
+            }
+        }
+        private string __complainDepName;
+        public string ComplainDepName {
+            get { return __complainDepName; }
+            set {
+                Set(() => ComplainDepName, ref __complainDepName, value);
+            }
+        }
+        private string __compNoName;
+        public string CompNoName {
+            get { return __compNoName; }
+            set {
+                Set(() => CompNoName, ref __compNoName, value);
+            }
+        }
         private GetComplaintResult __ComplaintResultData;
         public GetComplaintResult ComplaintResultData {
             get { return __ComplaintResultData; }
@@ -790,6 +811,7 @@ namespace CRM.Other.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrEmpty(SelectedComplaintStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wComplaintStatus)));
                 return false;
@@ -851,7 +873,57 @@ namespace CRM.Other.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //接收部門
+            if (SelectedReceivedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(ReceivedDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == ReceivedDepName).ToList().Count == 0) {
+                        ReceivedDepName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
+                        return false;
+                    } else {
+                        SelectedReceivedDepartment = DepartmentLst.Where(dl => dl.Title == ReceivedDepName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ReceivedDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    ReceivedDepName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
+                    return false;
+                }
+            }
+            //投訴部門
+            if (SelectedComplainDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(ComplainDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == ComplainDepName).ToList().Count == 0) {
+                        ComplainDepName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
+                        return false;
+                    } else {
+                        SelectedComplainDepartment = DepartmentLst.Where(dl => dl.Title == ComplainDepName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ComplainDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    ComplainDepName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
+                    return false;
+                }
+            }
+            //投訴場館
+            if (SelectedCompNo == null) {
+                if (!string.IsNullOrWhiteSpace(CompNoName) && ComplainCompNoLst != null && ComplainCompNoLst.Count > 0) {
+                    if (ComplainCompNoLst.Where(obj => obj.Title == CompNoName).ToList().Count == 0) {
+                        CompNoName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainCompNo)));
+                        return false;
+                    } else {
+                        SelectedCompNo = ComplainCompNoLst.Where(dl => dl.Title == CompNoName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CompNoName) && (ComplainCompNoLst == null || ComplainCompNoLst.Count == 0)) {
+                    CompNoName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainCompNo)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 bool isNoError = SaveResults();

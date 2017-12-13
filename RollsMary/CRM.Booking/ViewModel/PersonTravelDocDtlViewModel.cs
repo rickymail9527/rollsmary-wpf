@@ -139,6 +139,7 @@ namespace CRM.Booking.ViewModel {
 
             PersonTravelResultData.wStatus = (char)Status.Active;
             LoadPersonTravelData();
+            LoadImage(PersonTravelResultData.RowID);
             if (ParamIn.bActionType.Equals(ActionType.UPDATE) && PersonTravelResultData != null) {
                 wExpiryDate = PersonTravelResultData.wExpiryDate;
                 if (PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0 && !string.IsNullOrEmpty(PersonTravelResultData.wIssueAt)) {
@@ -159,6 +160,22 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            // 簽發地
+            if (SelectedIssueAt == null) {
+                if (!string.IsNullOrWhiteSpace(IssueAtName) && PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0) {
+                    if (PersonTraveIssueAt.Where(obj => obj.Title == IssueAtName).ToList().Count == 0) {
+                        IssueAtName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                        return false;
+                    } else {
+                        SelectedIssueAt = PersonTraveIssueAt.Where(dl => dl.Title == IssueAtName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(IssueAtName) && (PersonTraveIssueAt == null || PersonTraveIssueAt.Count == 0)) {
+                    IssueAtName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgPlaceOfIssueError);
+                    return false;
+                }
+            }
             if (PersonTravelResultData.wPersonRID.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
                 return false;
@@ -228,7 +245,7 @@ namespace CRM.Booking.ViewModel {
             if (Image != null) {
                 if (PersonTravelResultData != null) {
                     SaveImageData(ref pRefId, PersonTravelResultData);
-                    PersonTravelResultData.wRefRID = (long)pRefId;
+                    PersonTravelResultData.wRefRID = pRefId == null ? 0 : (long)pRefId;
                 }
             } else {
                 PersonTravelResultData.wRefRID = -1;
@@ -241,44 +258,50 @@ namespace CRM.Booking.ViewModel {
                 pRefId = getPersonTravelDocResult.wRefRID;
                 return;
             }
-            PersonTravelResultData.wFileData = new System.Data.Linq.Binary(__fileData);
-            PersonTravelResultData.wDocExt = FilePath.Substring(FilePath.IndexOf('.') + 1);
+            PersonTravelResultData.wFileData = __fileData == null ? null : new System.Data.Linq.Binary(__fileData);
+            PersonTravelResultData.wDocExt = FilePath == null ? null : FilePath.Substring(FilePath.IndexOf('.') + 1);
             try {
-                var list = new List<GetDocumentResult>();
+                if (SelectedImageList != null && SelectedImageList.Count() > 0)
+                    foreach (var tempImage in SelectedImageList) {
+                        if (tempImage.wRefRID == getPersonTravelDocResult.RowID && tempImage.RowID == 0) {//保存新增的图片                           
+                            var list = new List<GetDocumentResult>();
+                            list.Add(
+                                     new GetDocumentResult {
+                                         RowID = 0,// getPersonTravelDocResult.wRefRID,
+                                         wCageCodeIn = LoginInfo.wCageCodeIn,
+                                         wCompNo = LoginInfo.wCompMainNo,
+                                         wFileData = tempImage.wFileData,
+                                         wDesc = "Image File",
+                                         wType = PersonTraveldType.Where(objTraveld => objTraveld.Key.ToLower().Equals(PersonTravelResultData.wIDType.ToLower())).FirstOrDefault().Title, //getPersonTravelDocResult.wDocumentName,
+                                         wDocExt = tempImage.wDocExt,
+                                         wRefTable = "mPersonTravelDoc",
+                                         wRefRID = getPersonTravelDocResult.RowID, //long.Parse(getPersonTravelDocResult.wAgentCodeIn),
+                                         wDocName = tempImage.wDocName,
+                                         wCategory = "Customer",
+                                         wStatus = 'A',
+                                         wSysRemark = "Test",
+                                         //wUpdBy = (long)LoginInfo.wUserRid,
+                                         wUpdBy = base.UpdateUserRid ?? 0,
+                                         wUpdDt = DateTime.Now,
+                                     });
 
-                list.Add(
-                         new GetDocumentResult {
-                             RowID = getPersonTravelDocResult.wRefRID,
-                             wCageCodeIn = LoginInfo.wCageCodeIn,
-                             wCompNo = LoginInfo.wCompMainNo,
-                             wFileData = __fileData,
-                             wDesc = "Image File",
-                             wType = PersonTraveldType.Where(objTraveld => objTraveld.Key.ToLower().Equals(PersonTravelResultData.wIDType.ToLower())).FirstOrDefault().Title, //getPersonTravelDocResult.wDocumentName,
-                             wDocExt = PersonTravelResultData.wDocExt,
-                             wRefTable = "mPersonTravelDoc",
-                             wRefRID = long.Parse(getPersonTravelDocResult.wAgentCodeIn),
-                             wDocName = "Customer",
-                             wCategory = "Customer",
-                             wStatus = 'A',
-                             wSysRemark = "Test",
-                             //wUpdBy = (long)LoginInfo.wUserRid,
-                             wUpdBy = base.UpdateUserRid ?? 0,
-                             wUpdDt = DateTime.Now,
-                         });
+                            var request = new SetDocumentRt();
+                            request.pByteFile = tempImage.wFileData.ToArray();
+                            request.pDocumentModel = list.ToArray();
+                            request.bUsrId = LoginInfo.wUserId;
+                            request.bMainCompNo = LoginInfo.wCompMainNo;
+                            request.bActionType = 'I';
 
-                var request = new SetDocumentRt();
-                request.pByteFile = getPersonTravelDocResult.wFileData.ToArray();
-                request.pDocumentModel = list.ToArray();
-                request.bUsrId = LoginInfo.wUserId;
-                request.bMainCompNo = LoginInfo.wCompMainNo;
-                request.bActionType = 'I';
-
-                var response = __repository.SetDocument(request);
-                if (response.msg == "OK") {
-                    if (response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
-                        pRefId = response.wLst[0].RowID;
+                            var response = __repository.SetDocument(request);
+                            pRefId = 0;
+                            //if (response.msg == "OK") {
+                            //    if (response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
+                            //        pRefId = response.wLst[0].RowID;
+                            //    }
+                            //}
+                        }
                     }
-                }
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "SaveImageData", ParamIn.bActionType.ToString(), ex.Message));
             }
@@ -345,6 +368,15 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => Image, ref __image, value); }
         }
 
+        private ObservableCollection<CRM.Share.Model.ImageExtension> __selectedImageList = new ObservableCollection<CRM.Share.Model.ImageExtension>();
+        public ObservableCollection<CRM.Share.Model.ImageExtension> SelectedImageList {
+            get { return this.__selectedImageList; }
+            set {
+                Set(() => SelectedImageList, ref __selectedImageList, value);
+                RaisePropertyChanged("Image");
+            }
+        }
+
         private int __imageWidth;
         public int ImageWidth {
             get { return this.__imageWidth; }
@@ -373,10 +405,96 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ICommand __deleteVisaImageCmomand;
+        public ICommand DeleteVisaImageCmomand {
+            get {
+                return __deleteVisaImageCmomand ?? (__deleteVisaImageCmomand = new RelayCommand<CRM.Share.Model.ImageExtension>((param) => DeleteFileData(param)));
+            }
+        }
+
+        private ICommand __viewImage;
+        public ICommand ViewImageCmd {
+            get {
+                if (__viewImage == null) {
+                    __viewImage = new RelayCommand<object>((param) => ViewImage(param));
+                }
+                return __viewImage;
+            }
+        }
+
+        private void ViewImage(object pRecord) {
+            CRM.Share.Model.ImageExtension _imageDetails = pRecord as CRM.Share.Model.ImageExtension;
+
+            ExportFileType exportFileType;
+            switch (_imageDetails.wDocExt) {
+                case "pdf":
+                    exportFileType = ExportFileType.PDF;
+                    break;
+
+                case "doc":
+                    exportFileType = ExportFileType.DOC;
+                    break;
+
+                case "docx":
+                    exportFileType = ExportFileType.DOCX;
+                    break;
+
+                default:
+                    exportFileType = ExportFileType.OTHER;
+                    break;
+            }
+
+            Open_Files(_imageDetails.wFileData.ToArray(), string.Empty, exportFileType);
+        }
+
+
+        private void DeleteFileData(CRM.Share.Model.ImageExtension param) {
+            try {
+                if (MessageBox.Show(Lang.msgAskConfirmDelFile, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                    __fileData = null;
+                    Image = null;
+                    ImageHeight = 0;
+                    ImageWidth = 0;
+                    SetDocumentRt rt = new SetDocumentRt();
+                    List<GetDocumentResult> GetDocumentResultList = new List<GetDocumentResult>();
+                    GetDocumentResultList.Add(new GetDocumentResult {
+                        RowID = param.RowID, //PersonTravelResultData.wRefRID,
+                        wCageCodeIn = LoginInfo.wCageCodeIn,
+                        wCompNo = LoginInfo.wCompMainNo,
+                        wFileData = null,
+                        wDesc = "Image File",
+                        wType = PersonTravelResultData.wIDType ?? "", //getPersonTravelDocResult.wDocumentName,
+                        wDocExt = string.Empty,
+                        wRefTable = "mPersonTravelDoc",
+                        wDocName = string.Empty,
+                        wCategory = "Customer",
+                        wStatus = 'T',
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wUpdDt = DateTime.Now,
+                    });
+                    rt.pDocumentModel = GetDocumentResultList.ToArray();
+                    rt.bUsrId = LoginInfo.wUserId;
+                    rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bActionType = 'D';
+                    var rp = __repository.SetDocument(rt);
+                    if (rp.msg.Equals("OK"))
+                        SelectedImageList.Remove(param);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "SaveFileData", ParamIn.bActionType.ToString(), ex.Message));
+            }
+        }
+
+
         private string __accountNo;
         public string AccountNo {
             get { return this.__accountNo; }
             set { Set(() => AccountNo, ref __accountNo, value); }
+        }
+        private string __issueAtName;
+        public string IssueAtName {
+            get { return this.__issueAtName; }
+            set { Set(() => IssueAtName, ref __issueAtName, value); }
         }
 
         public void DropBox_DragOver(object sender, DragEventArgs e) {
@@ -401,6 +519,7 @@ namespace CRM.Booking.ViewModel {
         private void RenderImageFromPath(string filePath) {
             FilePath = filePath;
             string extension = Path.GetExtension(FilePath).ToLower();
+            string wDocName = Path.GetFileNameWithoutExtension(FilePath);
             if (FilePath.Trim().Length > 0) {
                 MemoryStream ms = new MemoryStream();
                 __fileData = File.ReadAllBytes(FilePath);
@@ -436,9 +555,17 @@ namespace CRM.Booking.ViewModel {
                     ImageHeight = 100;
                     ImageWidth = 100;
                 }
+                string[] _exts = FilePath.Split('.');
+                if (_exts != null)
+                    PersonTravelResultData.wDocExt = _exts[_exts.Length - 1];
+                SelectedImageList.Add(new CRM.Share.Model.ImageExtension(0, PersonTravelResultData.RowID, Image, _exts[_exts.Length - 1], __fileData, wDocName));
             }
         }
         private void AddFileData() {
+            if (PersonTravelResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.msg_PersonTravelDoclistFisrtSave, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
+                return;
+            }
             FilePath = "";
             __fileData = null;
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -461,21 +588,39 @@ namespace CRM.Booking.ViewModel {
             var response = __repository.GetDocumentByRowID(request);
             if (response.msg == "OK") {
                 if (response.wRecordCount > 0) {
-                    GetDocumentByRowIDResult[] _lst = response.wLst;
-                    GetDocumentByRowID = response.wLst;
-                    _lst.Select(x => x.wFileData).FirstOrDefault();
-                    foreach (var result in _lst) {
-                        __fileData = result.wFileData.ToArray();
-                    }
                     try {
-                        Image = new BitmapImage();
-                        BitmapImage img = new BitmapImage();
-                        MemoryStream ms = new MemoryStream(__fileData);
-                        ms.Seek(0, SeekOrigin.Begin);
-                        img.BeginInit();
-                        img.StreamSource = ms;
-                        img.EndInit();
-                        Image = img;
+                        GetDocumentByRowIDResult[] _lst = response.wLst;
+                        foreach (var pLst in _lst) {
+                            __fileData = pLst.wFileData.ToArray();
+                            //GetDocumentByRowID = response.wLst;
+                            if (pLst.wDocExt != "pdf" && pLst.wDocExt != "doc" && pLst.wDocExt != "docx") {
+                                Image = new BitmapImage();
+                                BitmapImage img = new BitmapImage();
+                                MemoryStream ms = new MemoryStream(__fileData.ToArray());
+                                ms.Seek(0, SeekOrigin.Begin);
+                                img.BeginInit();
+                                img.StreamSource = ms;
+                                img.EndInit();
+                                Image = img;
+                            } else if (pLst.wDocExt == "pdf") {
+                                Image fileTypeimage = new Image {
+                                    Source = new BitmapImage(
+                                    new Uri(
+                                    "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatPdf.png"))
+                                };
+                                BitmapImage img = fileTypeimage.Source as BitmapImage;
+                                Image = img;
+                            } else if (pLst.wDocExt == "doc" || pLst.wDocExt == "docx") {
+                                Image fileTypeimage = new Image {
+                                    Source = new BitmapImage(
+                                   new Uri(
+                                   "pack://application:,,,/RollsMary.Share;Component/Resources/Images/FileFormatDoc.png"))
+                                };
+                                BitmapImage img = fileTypeimage.Source as BitmapImage;
+                                Image = img;
+                            }
+                            SelectedImageList.Add(new CRM.Share.Model.ImageExtension(pLst.RowID, RefID, Image, pLst.wDocExt, __fileData, pLst.wDocName));
+                        }
                     } catch (Exception ex) {
 
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "LoadImage ", ParamIn.bActionType.ToString(), ex.Message));

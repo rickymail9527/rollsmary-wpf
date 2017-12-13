@@ -976,7 +976,6 @@ namespace CRM.Booking.ViewModel {
                                     bPageNum = 1,
                                     bPageSize = 999,
                                     bLangCd = LoginInfo.wUsrSysLang,
-                                    pHotelBookingRID = null,
                                     pRoomBookingRID = _response.RoomBookingRid
                                 }));
                                 if (_u.msg == "OK") {

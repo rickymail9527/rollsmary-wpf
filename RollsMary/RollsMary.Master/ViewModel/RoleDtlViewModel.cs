@@ -295,6 +295,10 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+            if (!new Regex(@"^[\x00-\x7F]+$").IsMatch(RoleResult.wRoleCd)) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgOnlyEnglishCharacterAllowed);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 

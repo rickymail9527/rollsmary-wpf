@@ -1026,16 +1026,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetBookingAirTicketLstRp> GetBookingAirTicketLstAsync(GetBookingAirTicketLstRt getBookingAirTicketRt) {
-            GetBookingAirTicketLstRp _rtn = new GetBookingAirTicketLstRp();
+        public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingAirTicketLstAsync(getBookingAirTicketRt);
-                } catch {
-                    throw;
-                }
+                return _client.GetBookingAirTicketLst(getBookingAirTicketRt);
             }
-            return _rtn;
         }
 
         public ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType) {
@@ -1123,6 +1117,17 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetBookingVisaLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt) {
+            GetBookingVisaLstRp _rtn = new GetBookingVisaLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingVisaLst(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -2108,7 +2113,40 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
+        public async Task<GetRoomBookingLstRp> GetRoomBookingLstAsync(GetRoomBookingLstRt GetRoomBookingLstRt) {
+            GetRoomBookingLstRp _rtn = new GetRoomBookingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRoomBookingLstAsync(GetRoomBookingLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt GetRoomBookingLstRt) {
+            GetRoomBookingLstRp _rtn = new GetRoomBookingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRoomBookingLst(GetRoomBookingLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt) {
+            GetRoomBookingLstByHotelRidRp _rtn = new GetRoomBookingLstByHotelRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion RoomBookingDetails
 
         public GetAssignedRoomBookingDetailsRp GetAssignedRoomBookingDetails(GetAssignedRoomBookingDetailsRt getAssignedRoomBookingDetails) {

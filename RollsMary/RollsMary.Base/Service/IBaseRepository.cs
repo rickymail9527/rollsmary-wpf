@@ -284,5 +284,9 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
 
+        Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
+        GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
+
+
     }
 }

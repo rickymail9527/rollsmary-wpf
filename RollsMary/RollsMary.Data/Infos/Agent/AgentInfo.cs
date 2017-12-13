@@ -91,6 +91,39 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public GetAgentSummary_RollingLvResult GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt, ref string pMsg) {
+            GetAgentSummary_RollingLvResult _rtn = null;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentSummary_RollingLv(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCName, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+
+                    if (_rtn == null && !string.IsNullOrEmpty(pRt.pAgentCName)) {
+                        string _simplifiedStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.TraditionalToSimplified);
+
+                        if (!string.IsNullOrEmpty(_simplifiedStr) && pRt.pAgentCName != _simplifiedStr) {
+                            _rtn = _dc.GetAgentSummary_RollingLv(pRt.bCageCodeIn, pRt.pAgentCode, _simplifiedStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                        }
+                    }
+
+                    if (_rtn == null && !string.IsNullOrEmpty(pRt.pAgentCName)) {
+                        string _traditionStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.SimplifiedToTraditional);
+
+                        if (!string.IsNullOrEmpty(_traditionStr) && pRt.pAgentCName != _traditionStr) {
+                            _rtn = _dc.GetAgentSummary_RollingLv(pRt.bCageCodeIn, pRt.pAgentCode, _traditionStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                        }
+                    }
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetAgentFollowGroupDetailResult> GetAgentFollowGroupDetail(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
             List<GetAgentFollowGroupDetailResult> _rtn = null;
 
@@ -468,7 +501,7 @@ namespace RollsMary.Data.Infos.Agent {
             using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault();
+                return _dc.GetSysTable_ByItemCode("UOAPP_URL").Select(s => s.wValue).FirstOrDefault() ?? "";
             }
 
         }

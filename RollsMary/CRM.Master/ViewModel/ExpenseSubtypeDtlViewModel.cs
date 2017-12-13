@@ -126,6 +126,14 @@ namespace CRM.Master.ViewModel {
 
             }
         }
+        private string __expenseTypeName;
+        public string ExpenseTypeName {
+            get { return __expenseTypeName; }
+            set {
+                Set(() => ExpenseTypeName, ref __expenseTypeName, value);
+            }
+        }
+
         private Option __selectedExpenseType;
         public Option SelectedExpenseType {
             get {
@@ -238,6 +246,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //消費類型
+            if (SelectedExpenseType == null) {
+                if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && ExpenseTypeLst != null && ExpenseTypeLst.Count > 0) {
+                    if (ExpenseTypeLst.Where(obj => obj.Title == ExpenseTypeName).ToList().Count == 0) {
+                        ExpenseTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
+                        return false;
+                    } else {
+                        SelectedExpenseType = ExpenseTypeLst.Where(dl => dl.Title == ExpenseTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && (ExpenseTypeLst == null || ExpenseTypeLst.Count == 0)) {
+                    ExpenseTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wCode) || ExpenseSubtypeResultData.wCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wCode)));
                 return false;

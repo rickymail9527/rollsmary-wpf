@@ -332,7 +332,7 @@ namespace CRM.Inventory.ViewModel {
                 IsAddMode = true;
             }
 
-            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN") {
+            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N") {
                 IsEnable = true;
             } else {
                 IsEnable = false;
@@ -454,7 +454,7 @@ namespace CRM.Inventory.ViewModel {
             }
             base.Run_SaveCommand();
         }
-     
+
 
         private bool SaveResults() {
             try {

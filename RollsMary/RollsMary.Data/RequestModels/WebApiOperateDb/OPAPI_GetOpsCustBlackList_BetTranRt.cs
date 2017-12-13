@@ -8,7 +8,7 @@ namespace RollsMary.Data.RequestModels.WebApiOperateDb {
     public class OPAPI_GetOpsCustBlackList_BetTranRt : BaseListRt {
 
         [DataMember]
-        public List<WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel> pLst { get; set; }
+        public List<OPAPI_GetOpsCustBlackList_BetTranModel> pLst { get; set; }
 
 
 

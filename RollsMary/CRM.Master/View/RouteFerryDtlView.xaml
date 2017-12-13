@@ -82,7 +82,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=RouteFerryRegionSuggestionProvider}"
-                            Text=""
+                            Text="{Binding RouteFromName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding
@@ -110,7 +110,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=RouteFerryRegionSuggestionProvider}"
-                            Text=""
+                            Text="{Binding RouteToName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding

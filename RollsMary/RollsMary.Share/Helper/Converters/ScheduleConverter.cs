@@ -103,7 +103,7 @@ namespace RollsMary.Share.Helper.Converters {
                     return Lang.wHelicopter + Lang.global_btnBook;
                 } else if (_type.Contains("RESTAURANT")) {
                     return Lang.wBookingRestaurant;
-                } else if (_type.Contains("LEADING_SERVICE")) {
+                } else if (_type.Contains("LEADINGSERVICE")) {
                     return Lang.SMS_CRM_LEADINGBOOKING;
                 } else if (_type.Contains("TOUR")) {
                     return Lang.wIsTourGuide;
@@ -228,7 +228,7 @@ namespace RollsMary.Share.Helper.Converters {
                     switch (_param) {
                         case "TITLE1_IMAGE":
                             //門票icon
-                            return "\uf236";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa-ticket.png";
+                            return "\uf145";// return @"/RollsMary.Share;Component/Resources/images/Marketing/fa-ticket.png";
                         default:
                             break;
                     }

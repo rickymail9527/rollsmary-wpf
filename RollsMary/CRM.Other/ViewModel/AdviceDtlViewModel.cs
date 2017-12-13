@@ -165,6 +165,13 @@ namespace CRM.Other.ViewModel {
                 Set(() => SelectedAdviceStatus, ref _SelectedAdviceStatus, value);
             }
         }
+        private string _deptCdName;
+        public string DeptCdName {
+            get { return this._deptCdName; }
+            set {
+                Set(() => DeptCdName, ref _deptCdName, value);
+            }
+        }
 
         private long _AdviceRid;
         public long AdviceRid {
@@ -360,6 +367,22 @@ namespace CRM.Other.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //收集部門
+            if (SelectedDeptCd == null) {
+                if (!string.IsNullOrWhiteSpace(DeptCdName) && ReceivedDeptCdLst != null && ReceivedDeptCdLst.Count > 0) {
+                    if (ReceivedDeptCdLst.Where(obj => obj.Title == DeptCdName).ToList().Count == 0) {
+                        DeptCdName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCollectDeptCd)));
+                        return false;
+                    } else {
+                        SelectedDeptCd = ReceivedDeptCdLst.Where(dl => dl.Title == DeptCdName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DeptCdName) && (ReceivedDeptCdLst == null || ReceivedDeptCdLst.Count == 0)) {
+                    DeptCdName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCollectDeptCd)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(AdviceResultData.wAim)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSubject)));
                 return false;

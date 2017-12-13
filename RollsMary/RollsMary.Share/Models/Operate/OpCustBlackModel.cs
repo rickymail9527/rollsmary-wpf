@@ -11,5 +11,14 @@ namespace RollsMary.Share.Models {
         public long CustomerID { get; set; }
         [DataMember]
         public string CustCName { get; set; }
+
+        [DataMember]
+        public string IsFromParam { get; set; }
+
+        [DataMember]
+        public string NickName { get; set; }
+
+
+
     }
 }

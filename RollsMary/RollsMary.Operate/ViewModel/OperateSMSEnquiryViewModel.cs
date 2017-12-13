@@ -159,7 +159,15 @@ namespace RollsMary.Operate.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.Text6,
                         pVisibility = true,
+                        pSeq = 8,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+                    //交易編號
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.Text7,
+                        pVisibility = true,
                         pSeq = 7,
+                        pText_Text = Lang.wTranNo,
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
@@ -448,6 +456,7 @@ namespace RollsMary.Operate.ViewModel {
                     pToDate = _spvm.UcDateTimePeriodVM.wToDate,
                     pMessage = _spvm.wText1,
                     pStatus = _spvm.UcList2VM.SelectedItem == null ? "" : _spvm.UcList2VM.SelectedItem.Key,
+                    pRefNo = _spvm.wText7,
                     bPageNum = UcPagerVM.PageNum,
                     bPageSize = UcPagerVM.PageSize
                 };

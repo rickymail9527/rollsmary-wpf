@@ -1,13 +1,14 @@
 ﻿using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.WebApi.OpAPIPage.Model;
 using RollsMary.WebAPI.OpAPI.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Web.Http;
 
 namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
-
     public class ApiOpAPIController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();
         private string __errMsg = string.Empty;
@@ -18,46 +19,92 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         public string GetVersion() {
             return "v1";
         }
+        public byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
+            return RollsMary.WebApi.OpAPIPage.Helper.OpApiPageUtil.GetCustImage(pCustName, pCustList, pCustBetTranList, pCustPhoto);
+        }
+
+        [HttpPost]
+        public byte[] GetOpsCustPhotoDemo() {
+            byte[] _photo = null;
+
+            try {
+                string _custName = "畢佬";
+                List<OpApiCustListModel> _custList = new List<OpApiCustListModel>();
+                List<OpApiCustBetTranModel> _cstBetTranList = new List<OpApiCustBetTranModel>();
+
+                _custList.Add(new OpApiCustListModel() { AgentCode_Display = "(AA)001組9999", CustCName = "明哥" });
+                _custList.Add(new OpApiCustListModel() { AgentCode_Display = "(AA)001組9999", CustCName = "畢總" });
+                _custList.Add(new OpApiCustListModel() { AgentCode_Display = "(AA)001組9999", CustCName = "陳總" });
+                _custList.Add(new OpApiCustListModel() { AgentCode_Display = "(AA)001組9999", CustCName = "明哥" });
 
 
+                _cstBetTranList.Add(new OpApiCustBetTranModel() { Index = 1, RefNo = "YTA100731", Capital = 100, Date = DateTime.Now, WinLoss = 10, Multiply = 22, Rolling = 12, OccupiedRatio = "王100" });
+                _cstBetTranList.Add(new OpApiCustBetTranModel() { Index = 2, RefNo = "YTA100833", Capital = 100, Date = DateTime.Now, WinLoss = 10, Multiply = 22, Rolling = 12, OccupiedRatio = "王200" });
+                _cstBetTranList.Add(new OpApiCustBetTranModel() { Index = 3, RefNo = "YTA101136", Capital = 100, Date = DateTime.Now, WinLoss = 10, Multiply = 22, Rolling = 12, OccupiedRatio = "王300" });
+
+                var thread = new Thread(() => {
+                    _photo = LoadOpsCustPhoto(_custName, _custList, _cstBetTranList, null);
+                });
+                thread.SetApartmentState(ApartmentState.STA);
+                thread.Start();
+
+                while (thread.IsAlive) {
+                    System.Threading.Thread.Sleep(20);
+                }
+
+
+
+            } catch (Exception _ex) {
+                // _rtn.ThrowException(_ex);
+            }
+            return _photo;
+        }
         // 1.1 GetOpsCustBlackListInfo
         [HttpPost]
         public OPAPI_GetOpsCustBlackListInfo GetOpsCustBlackListInfo(OPAPI_GetOpsCustBlackListInfoRt _rt) {
+            byte[] _rtnPhoto = null;
             OPAPI_GetOpsCustBlackListInfo _rtn = new OPAPI_GetOpsCustBlackListInfo();
-            _rtn.CustList = new List<OPAPI_GetOpsCustBlackList>();
-            _rtn.PhotoList = new List<OPAPI_GetOpsCustPhoto>();
-            _rtn.BetTranList = new List<OPAPI_GetOpsBetTran>();
+            var _rtnCustList = new List<OPAPI_GetOpsCustBlackList>();
+            var _rtnPhotoList = new List<OPAPI_GetOpsCustPhoto>();
+            var _rtnBetTranList = new List<OPAPI_GetOpsBetTran>();
             List<Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel> _custBetRtList = new List<Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel>();
             bool _isValid = true;
             try {
                 //checking parametersOPAPI_GetOpsCustBlackListInfo
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.AgentCodeIn)) {
+                    if (String.IsNullOrEmpty(_rt.AgentCodeIn) && String.IsNullOrEmpty(_rt.AgentCode)) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: agent_code; ";
+                        _rtn.wMsg += "Missing parameter: AgentCodeIn/AgentCode; ";
+                        _isValid = false;
+                    }
+
+                    if (String.IsNullOrEmpty(_rt.CustName)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: CustName; ";
                         _isValid = false;
                     }
                 }
+
                 if (_isValid) {
-                    Data.WS_OPDB.GetCustBlackListRt _custRt = new Data.WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pCust = _rt.CustName };
+                    Data.WS_OPDB.GetCustBlackListRt _custRt = new Data.WS_OPDB.GetCustBlackListRt() { pAgentCodeIn = _rt.AgentCodeIn, pAgentCode = _rt.AgentCode, pCust = _rt.CustName };
                     Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt _betRt = new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRt() { };
 
                     var _custPhotoList = _webApiInfo.OPAPI_GetCustBlackList(_custRt, ref __errMsg);
                     if (_custPhotoList == null || _custPhotoList.Count() == 0) {
                         _rtn.wSuccess = false;
-                        _rtn.wMsg += "Information Not Found by Agent Code ";
+                        _rtn.wMsg += "沒有資料";
                         _isValid = false;
                         return _rtn;
                     } else {
                         foreach (var _custPhoto in _custPhotoList) {
                             if (_custPhoto != null && _custPhoto.wCustLst != null && _custPhoto.wCustLst.Count() != 0) {
-                                _custPhoto.wCustLst.ToList().ForEach(s => _rtn.CustList.Add(new OPAPI_GetOpsCustBlackList() { AgentCodeIn = s.AgentCodeIn, AgentDisplay = s.AgentDisplay, CustCName = s.CustCName, CustomerID = s.CustomerID }));
-                                _custPhoto.wCustLst.ToList().ForEach(s => _custBetRtList.Add(new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel() { wAgentCodeIn = s.AgentCodeIn, wCustomerRID = s.CustomerID }));
-                            }
-                            if (_custPhoto != null && _custPhoto.wPhotoLst != null && _custPhoto.wPhotoLst.Count() != 0) {
-                                _custPhoto.wPhotoLst.ToList().ForEach(s => _rtn.PhotoList.Add(new OPAPI_GetOpsCustPhoto() { Photo = s.Photo }));
+                                _custPhoto.wCustLst.ToList().ForEach(s => _rtnCustList.Add(new OPAPI_GetOpsCustBlackList() { AgentCodeIn = s.AgentCodeIn, AgentDisplay = s.AgentDisplay, CustCName = s.CustCName, CustomerID = s.CustomerID, IsFromParam = s.IsFromParam, NickName = s.NickName }));
+                                _custPhoto.wCustLst.ToList().ForEach(s => _custBetRtList.Add(new Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranModel() { wAgentCodeIn = s.AgentCodeIn, wCustomerRID = s.CustomerID, IsFromParam = s.IsFromParam }));
                             }
 
+                            if (_custPhoto != null && _custPhoto.wPhotoLst != null && _custPhoto.wPhotoLst.Count() != 0) {
+                                _custPhoto.wPhotoLst.ToList().ForEach(s => _rtnPhotoList.Add(new OPAPI_GetOpsCustPhoto() { Photo = s.Photo }));
+                            }
                         }
 
                         if (_custBetRtList != null && _custBetRtList.Count() > 0) {
@@ -66,18 +113,49 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                             _betTranRt.pLst = _custBetRtList.ToArray();
                             var _betTranResultLst = _webApiInfo.OPAPI_GetOpsCustBlackList_BetTran(_betTranRt, ref _msg);
                             if (_betTranResultLst != null && _betTranResultLst.Count() > 0) {
-                                _betTranResultLst.ForEach(s => _rtn.BetTranList.Add(new OPAPI_GetOpsBetTran() { Index = s.wRowId, WinLoss = s.wWinLoss, Capital = s.wCapital, Date = s.wCurDateTime ?? DateTime.Now, Multiply = s.wMutiplyPercentage, OccupiedRatio = s.wOperateCompPortionRemark, RefNo = s.wRefNo, Rolling = s.wRolling }));
+                                _betTranResultLst.OrderBy(o => o.wRowId).Take(5).ToList().ForEach(s => _rtnBetTranList.Add(new OPAPI_GetOpsBetTran() { Index = s.wRowId, WinLoss = s.wWinLoss, Capital = s.wCapital, Date = s.wCurDateTime ?? DateTime.Now, Multiply = s.wMutiplyPercentage, OccupiedRatio = s.wOperateCompPortionRemark, RefNo = s.wRefNo, Rolling = s.wRolling }));
                             }
                         }
-
 
                         //_webApiInfo.OPAPI_GetOpsCustBlackList_BetTran()
                     }
 
+                    try {
+                        string _custName = "";
+                        List<OpApiCustListModel> _custList = new List<OpApiCustListModel>();
+                        List<OpApiCustBetTranModel> _cstBetTranList = new List<OpApiCustBetTranModel>();
+
+                        if (_rtnCustList != null && _rtnCustList.Count() > 0) {
+                            _custList = (from o in _rtnCustList
+                                         group o by new { o.AgentDisplay, o.CustCName } into g
+                                         select new OpApiCustListModel {
+                                             AgentCode_Display = g.Key.AgentDisplay,
+                                             CustCName = g.Key.CustCName
+                                         }).ToList();
+                            _custName = _rtnCustList.Where(r => r.IsFromParam == "Y").Select(s => s.NickName).FirstOrDefault();
+
+                        }
+                        if (_rtnBetTranList != null && _rtnBetTranList.Count() > 0) {
+                            _rtnBetTranList.ForEach(s => _cstBetTranList.Add(new OpApiCustBetTranModel() { Capital = s.Capital, Date = s.Date, Index = s.Index, Multiply = s.Multiply, OccupiedRatio = s.OccupiedRatio, RefNo = s.RefNo, Rolling = s.Rolling, WinLoss = s.WinLoss }));
+                        }
+
+                        var thread = new Thread(() => {
+                            _rtnPhoto = LoadOpsCustPhoto(_custName, _custList, _cstBetTranList, _rtnPhotoList.Select(s => s.Photo).FirstOrDefault());
+                        });
+                        thread.SetApartmentState(ApartmentState.STA);
+                        thread.Start();
+                        while (thread.IsAlive) {
+                            System.Threading.Thread.Sleep(50);
+                        }
+                        _rtn.Photo = _rtnPhoto;
+
+
+                    } catch (Exception _ex) {
+                        _rtn.ThrowException(_ex);
+                    }
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
                 }
-
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
             }
@@ -87,7 +165,6 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
         [HttpPost]
         public string GetList(ListRt pRt) {
-
             return pRt.AgentCodeIn;
         }
     }

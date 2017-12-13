@@ -118,7 +118,7 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>-->
 
-                        <GridViewColumn DisplayMemberBinding="{Binding wRollingIOU, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalRollingMarker}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wRollingIOU, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalRollingMarker_10M}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalRollingCNY_10M}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalRollingOperate_10M}" />
@@ -130,10 +130,12 @@
                         <!--<GridViewColumn Header="{x:Static lang:Lang.txtLastMthRank}" DisplayMemberBinding="{Binding  wRollingRatio,  TargetNullValue='' ,    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" />-->
 
 
-                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtLastMthRank}">
+                        <!--<GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtLastMthRank}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <!--<StackPanel>-->
+                        -->
+                        <!--<StackPanel>-->
+                        <!--
                                     <Grid VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="*" />
@@ -154,14 +156,16 @@
                                             Height="15"
                                             Source="{Binding wRankImage}" />
                                     </Grid>
-                                    <!--</StackPanel>-->
+                        -->
+                        <!--</StackPanel>-->
+                        <!--
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
 
 
-                        <GridViewColumn Header="">
+                        <!--<GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
 
@@ -202,7 +206,9 @@
                                             Grid.Column="0"
                                             HorizontalAlignment="Left"
                                             Orientation="Horizontal">
-                                            <!--<Rectangle Width="200" Fill="Green" />-->
+                        -->
+                        <!--<Rectangle Width="200" Fill="Green" />-->
+                        <!--
                                             <Rectangle
                                                 Width="{Binding wRecWidth}"
                                                 Height="30"
@@ -241,7 +247,7 @@
 
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
 
 
