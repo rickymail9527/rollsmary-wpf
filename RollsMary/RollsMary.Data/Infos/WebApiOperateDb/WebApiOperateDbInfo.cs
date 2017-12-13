@@ -568,6 +568,8 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             }
         }
 
+        #region OpApi
+
         public List<OPAPI_GetOpsCustBlackList_BetTranResult> OPAPI_GetOpsCustBlackList_BetTran(OPAPI_GetOpsCustBlackList_BetTranRt pRt, ref string pMsg) {
             var _rtnList = new List<OPAPI_GetOpsCustBlackList_BetTranResult>();
             int? pErrCode = 0;
@@ -588,6 +590,169 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+        /// <summary>
+        /// API 2.SetCustImage
+        /// Parameters:
+        ///- RefNo(e.g.YTA000001)
+        ///- CustNo(e.g.001010000010)
+        ///-  ImageBytes jpg in byte[])
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public bool OPAPI_SetCustImage(OPAPI_SetCustImageRt pRt, ref string pMsg) {
+
+            System.Drawing.Size _imageSize = Utils.GetImageSize(pRt.ImageBytes);
+            GetDetectFaceRt _rt = new GetDetectFaceRt();
+            _rt.bMainCompNo = 10;
+            _rt.pDetectFaceModel = new DetectFaceModel() {
+                image_byte_array = pRt.ImageBytes,
+                image_width = _imageSize.Width,
+                image_height = _imageSize.Height,
+                max_image_size = 300
+            };
+            string _code = null;
+
+            List<OpFaceModel> _result = GetDetectFace(_rt, ref _code, ref pMsg);
+ 
+            return true;
+        }
+
+        /// <summary>
+        /// 保存face圖,如果是eOperateTran->wFaceGroupGuid有值 ，則調用add_photo，否則add_person
+        /// </summary>
+        private void SetOperateTranFace(string pRefNo, List<OpFaceModel> pFaceData, ref string pMsg) {
+            //從Db取得TranInfo
+            string _addPhotoUrl = __FaceProcessWebApiAdress + "/V1/add_photo";
+            string _addPersonUrl = __FaceProcessWebApiAdress + "/V1/add_person";
+            try {
+                WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    OPAPI_GetOperateTranInfo_ByRefNoResult _tranInfoResult = _dc.OPAPI_GetOperateTranInfo_ByRefNo(pRefNo).FirstOrDefault();
+                    if (_tranInfoResult == null) {
+                        pMsg = "msg_error_OperateTranInfoNotExist";
+                        return;
+                    }
+
+                    //加圖到Face WebApi
+                    var _response = (string)null;
+
+                    //加圖到RollsMary_doc
+                    List<WS_OP.OpDocumentModel> _facePhotoList = new List<WS_OP.OpDocumentModel>();
+
+                    foreach (var _faceItem in pFaceData) {
+                        //wFaceGroupGuid的值為null, add_person
+                        Guid? _photoGuid = null;
+                        if (_tranInfoResult.wFaceGroupGuid == null) {
+                            _response = FaceProcess.Share.Func.PostRequest(
+                                _addPersonUrl,
+                                 JsonConvert.SerializeObject(new AddPersonModel() {
+                                     group_name = _tranInfoResult.wRefNo,
+                                     image_byte_array = _faceItem.ImageArray
+                                 })
+                                 );
+
+                            if (_response != null) {
+                                AddPersonResultModel _apResult = JsonConvert.DeserializeObject<AddPersonResultModel>(_response);
+                                if (_apResult != null && _apResult.code != "0") {
+                                    pMsg = _apResult.msg;
+                                    return;
+                                }
+                                if (_apResult != null && !string.IsNullOrEmpty(_apResult.person_guid)) {
+                                    //設置值 ，第二次時則Add Photo,
+                                    _tranInfoResult.wFaceGroupGuid = new Guid(_apResult.person_guid);
+                                    //save wFaceGroupGuid to db
+                                    _dc.OPDB_SetOperateTranFaceGroupGuid(_tranInfoResult.wOperateTranRID, _tranInfoResult.wFaceGroupGuid);
+
+                                    //從FaceWebApi獲得某個Group的第一張圖片，因為Add Person(Group)時沒有返回圖片Guid，所以要再找一次
+                                    _photoGuid = GetFaceGroupFirstPhotoGruid(_apResult.person_guid, ref pMsg);
+                                }
+                            }
+
+
+                        } else {
+                            //有值, add_photo
+                            _response = FaceProcess.Share.Func.PostRequest(
+                                _addPhotoUrl,
+                                 JsonConvert.SerializeObject(new AddPhotoModel() {
+                                     group_guid = _tranInfoResult.wFaceGroupGuid.Value.ToString(),
+                                     image_byte_array = _faceItem.ImageArray
+                                 })
+                                 );
+
+                            if (_response != null) {
+                                AddPhotoResultModel _apResult = JsonConvert.DeserializeObject<AddPhotoResultModel>(_response);
+
+                                if (_apResult != null && _apResult.code != "0") {
+                                    pMsg = _apResult.msg;
+                                    return;
+                                }
+
+                                if (_apResult != null && !string.IsNullOrEmpty(_apResult.photo_guid)) {
+                                    //_apResult.photo_guid
+                                    _photoGuid = new Guid(_apResult.photo_guid);
+
+                                }
+
+                            }
+                        }
+
+
+                        //加圖到doc
+                        _facePhotoList = new List<WS_OP.OpDocumentModel>();
+                        _facePhotoList.Add(new WS_OP.OpDocumentModel() {
+                            RowID = 0,
+                            wCageCodeIn = _tranInfoResult.wCageCodeIn,
+                            wCompNo = _tranInfoResult.wCompNo,
+                            wRefTable = "eOperateTran",
+                            wRefRID = _tranInfoResult.wOperateTranRID,
+                            wFileDataStreamID = _photoGuid,
+                            wStatus = 'A',
+                            wType = "PHOTO",
+                            wUpdDt = DateTime.Now,
+                            wCategory = "OPERATETRAND_FACE",
+                            wDesc = _tranInfoResult.wCustCName,
+                            wDocExt = ".jpg",
+                            wDocName = _tranInfoResult.wRefNo,
+                            wUpdBy = null,
+                            wSysRemark = _tranInfoResult.wCustCName
+
+
+                        });
+                        //doc
+                        //WS_OP.OP_SetDocumentRt _docRt = new WS_OP.OP_SetDocumentRt() {
+                        //    bActionType = 'I',
+                        //    pDocumentModel = _facePhotoList.ToArray(),
+                        //    pByteFile = _faceItem.ImageArray,
+                        //    bMainCompNo = pRt.bMainCompNo
+                        //};
+                        //客人修改為營運Db
+                        int? _ErrorCode = null;
+                        XElement pXML = null;
+                        string _pXMLStr = Transform.ToXML<WS_OP.OpDocumentModel>(_facePhotoList).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                        string _docMsg = string.Empty;
+                        var _docRtn = _dc.OPDB_SetDocument(pXML, 'I', 10, _faceItem.ImageArray, 'N', string.Empty, ref _ErrorCode, ref _docMsg);
+                        if (!string.IsNullOrEmpty(_docMsg) && _docMsg != "OK") {
+                            pMsg = _docMsg;
+                            return;
+                        }
+
+
+
+                    }//end for 加圖到face WebApi
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        #endregion
+
 
         #region FaceProcess
         private string __FaceProcessWebApiAdress = AcsUtils.GetWebConfigValue("FaceProcessWebApiAdress");
@@ -676,6 +841,41 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             }
         }
 
+
+        /// <summary>
+        /// 獲得某個Group的第一張圖片，因為Add Person(Group)時沒有返回圖片Guid，所以要再找一次
+        /// </summary>
+        private Guid? GetFaceGroupFirstPhotoGruid(string pPerson_guid, ref string pMsg) {
+            string _address = __FaceProcessWebApiAdress + "/V1/list_group_photos";
+            Guid? _photoGruid = null;
+            try {
+                var _response = FaceProcess.Share.Func.PostRequest(
+                                 _address,
+                                  JsonConvert.SerializeObject(new GetPersonPhotosModel() {
+                                      group_guid = pPerson_guid
+                                  })
+                              );
+
+                if (_response != null) {
+                    GetPersonPhotosResultModel _gapResult = JsonConvert.DeserializeObject<GetPersonPhotosResultModel>(_response);
+
+                    if (_gapResult != null && _gapResult.code != "0") {
+                        pMsg = _gapResult.msg ?? "";
+                        return null;
+                    }
+
+                    if (_gapResult != null && _gapResult.photo_guid_list.Count() > 0) {
+                        _photoGruid = new Guid(_gapResult.photo_guid_list.FirstOrDefault());
+                    }
+
+                }
+                return _photoGruid;
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                return null;
+            }
+        }
         #endregion
     }
 }

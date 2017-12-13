@@ -19,7 +19,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         public string GetVersion() {
             return "v1";
         }
-        public byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
+        private byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
             return RollsMary.WebApi.OpAPIPage.Helper.OpApiPageUtil.GetCustImage(pCustName, pCustList, pCustBetTranList, pCustPhoto);
         }
 
@@ -161,6 +161,12 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             }
 
             return _rtn;
+        }
+
+
+        [HttpPost]
+        public OPAPI_GetInvoiceInfo GetInvoiceInfo() {
+            return null;
         }
 
         [HttpPost]
