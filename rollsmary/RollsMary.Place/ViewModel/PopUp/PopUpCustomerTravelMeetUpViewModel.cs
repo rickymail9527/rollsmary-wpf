@@ -953,7 +953,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                // 用SAVE 資料的經手人 密碼 去UPDATE
                 if (SelectedMDType == "A") {
                     _model.wOnSiteContactBy = _model.wMDUpdBy;
+                    _model.wMDFollowBy = MDContactNotesData.wFollowBy;
                 } else {
+                    _model.wOnSiteContactBy = MDContactNotesData.wOnSiteContactBy;
                     _model.wMDFollowBy = _model.wMDUpdBy;
                 }
                 //_model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;

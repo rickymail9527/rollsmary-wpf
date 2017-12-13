@@ -172,6 +172,10 @@ namespace RollsMary.Marketing.ViewModel {
             }
             #endregion
 
+            if (_UCMDAgentTripListVM != null) {
+                _UCMDAgentTripListVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AccountDataAnalysisViewModel>(TypeKey);

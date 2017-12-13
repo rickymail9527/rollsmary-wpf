@@ -146,7 +146,7 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOpenAmount_10k}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOutDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}, Converter={converter:DateTimeConverter}}" Header="{x:Static lang:Lang.wOutDateTime}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wOnSitContactByCName}" Header="{x:Static lang:Lang.txtMDOnSiteContacter}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wOnSiteContactByCName}" Header="{x:Static lang:Lang.txtMDOnSiteContacter}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.txtMDFollower}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wContactUpdByCName}" Header="{x:Static lang:Lang.txtFollower}" />
                             </GridView>
