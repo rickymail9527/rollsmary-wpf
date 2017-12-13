@@ -772,6 +772,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跳過.
+        /// </summary>
+        public static string action_SKIP_type {
+            get {
+                return ResourceManager.GetString("action_SKIP_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 手動SMS.
         /// </summary>
         public static string action_SMS_MANUAL_type {
@@ -33039,6 +33048,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOwner {
             get {
                 return ResourceManager.GetString("txtOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶主不在場.
+        /// </summary>
+        public static string txtOwnerNotInPlace {
+            get {
+                return ResourceManager.GetString("txtOwnerNotInPlace", resourceCulture);
             }
         }
         

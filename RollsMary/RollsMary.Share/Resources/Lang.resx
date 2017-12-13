@@ -24313,4 +24313,10 @@
   <data name="txtMissingNationErrMsg" xml:space="preserve">
     <value>戶口國籍為[中國]必須補充[省/縣/市]資料方可進行買碼/轉碼/退碼!</value>
   </data>
+  <data name="txtOwnerNotInPlace" xml:space="preserve">
+    <value>戶主不在場</value>
+  </data>
+  <data name="action_SKIP_type" xml:space="preserve">
+      <value>跳過</value>
+  </data>
 </root>

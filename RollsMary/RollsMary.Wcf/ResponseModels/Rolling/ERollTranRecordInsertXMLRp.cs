@@ -13,7 +13,10 @@ namespace RollsMary.Wcf.ResponseModels.Rolling {
         [DataMember]
         public long? wRollTranDtlRID { get; set; }
 
-		[DataMember]
-		public long? wRollTranRID { get; set; }
-	}
+        [DataMember]
+        public long? wRollTranRID { get; set; }
+
+        [DataMember]
+        public string wAgentMsg { get; set; }
+    }
 }

@@ -528,16 +528,18 @@ namespace RollsMary.Wcf.Services {
         public ERollTranRecordInsertXMLRp ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
+            string _agentMsg = String.Empty;
             ERollTranRecordInsertXMLRp _rp = new ERollTranRecordInsertXMLRp();
             long? wRollTranDtlRID = 0;
             long? wRollTranRID = 0;
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID);
+                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID, ref _agentMsg);
                 _rp.wRollTranDtlRID = wRollTranDtlRID;
                 _rp.wRollTranRID = wRollTranRID;
                 _rp.msg = _msg;
+                _rp.wAgentMsg = _agentMsg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wRollTranDtlRID = 0;
@@ -1116,19 +1118,5 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public string SetAgentExt(SetAgentExtRt pRt) {
-            string _rtn = String.Empty;
-
-            int? _ErrCode = 0;
-            string _msg = String.Empty;
-            long? _RecRowID = 0;
-            try {
-                RollingInfo _info = new RollingInfo();
-                _rtn = _info.SetAgentExt(pRt, ref _RecRowID, ref _ErrCode, ref _msg);
-            } catch (Exception _ex) {
-                _rtn = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rtn;
-        }
     }
 }
