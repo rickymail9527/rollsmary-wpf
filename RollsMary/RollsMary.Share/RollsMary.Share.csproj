@@ -102,6 +102,7 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentMeetUpTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentRelationTypeLst.cs" />

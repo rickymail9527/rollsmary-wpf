@@ -121,13 +121,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 }
 
-                OnSelectionChanged(_dateSelected);
+                OnSelectionChanged(_dateSelected, Guid.NewGuid());
             }
 
 
         }
 
-        private void OnSelectionChanged(DateTime _dt) {
+        private void OnSelectionChanged(DateTime _dt, Guid pGuid) {
             if (DateDic == null) {
                 DateDic = new Dictionary<DateTime, int>();
             }
@@ -142,7 +142,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 }
                 DateDic.Add(_dt, 1);
                 //查詢當天的數據
-                SingleDateSendMessage(_dt);
+                SingleDateSendMessage(_dt, pGuid);
                 SelectionColor = "#C4D3F1";
             }
         }
@@ -152,15 +152,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
         }
 
-        private void SingleDateSendMessage(DateTime dt) {
-            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt };
+        private void SingleDateSendMessage(DateTime dt, Guid pGuid) {
+            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt, pGuid = pGuid };
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
         }
 
         private void OnSelectionChangedMessage(MDMthSchedulerSelectionChangedMessage _message) {
             if (_message != null) {
-                OnSelectionChanged(_message.wStartDate);
+                OnSelectionChanged(_message.wStartDate, _message.pGuid);
             }
 
 

@@ -29,7 +29,7 @@ namespace RollsMary.Base.View.UserControls {
                 DevExpress.Xpf.Scheduler.SchedulerControl schl = (DevExpress.Xpf.Scheduler.SchedulerControl)sender;
                 if (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval != null) {
                     DateTime _dt = (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval).Start;
-                    MDMthSchedulerSelectionChangedMessage _message = new MDMthSchedulerSelectionChangedMessage() { wStartDate = _dt };
+                    MDMthSchedulerSelectionChangedMessage _message = new MDMthSchedulerSelectionChangedMessage() { wStartDate = _dt, pGuid =  Guid.NewGuid() };
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
                 }
             }

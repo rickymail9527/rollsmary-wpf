@@ -1547,6 +1547,7 @@
     <Compile Include="RequestModels\Base\GetAddressListRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthList_AgentCodeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetCheckIVRRt.cs" />

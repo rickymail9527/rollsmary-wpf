@@ -65,6 +65,18 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public async Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt) {
+            GetAgentFurtherInfoByAgentCodeUCRp _rtn = new GetAgentFurtherInfoByAgentCodeUCRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFurtherInfoByAgentCodeUCAsync(pGetAgentFurtherInfoByAgentCodeUCRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt) {
             GetTeamMemberList_BaseRp _rtn = new GetTeamMemberList_BaseRp();
             using (var _client = CreateClient()) {

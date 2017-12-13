@@ -12,6 +12,8 @@ namespace RollsMary.Base.Service {
         GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
 
         Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+        Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt);
+
         GetTeamList_BaseRp GetTeamList_Base(GetTeamList_BaseRt pRt);
         Task<GetCustomerUCRp> GetCustomerUCAsync(GetCustomerUCRt pGetCustomerUCRy);
         GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt);

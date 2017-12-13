@@ -43152,6 +43152,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 代理組.
+        /// </summary>
+        public static string txtTeamAGENT {
+            get {
+                return ResourceManager.GetString("txtTeamAGENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 組員.
         /// </summary>
         public static string txtTeamMember {
@@ -43184,6 +43193,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTeamName {
             get {
                 return ResourceManager.GetString("txtTeamName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家組.
+        /// </summary>
+        public static string txtTeamPLAYER {
+            get {
+                return ResourceManager.GetString("txtTeamPLAYER", resourceCulture);
             }
         }
         
