@@ -22,6 +22,7 @@ namespace CRM.Share.ViewModel {
         }
         #region private properties
         private IShareRepository __repository;
+        private UcUserViewModel UcUserVM_FollowByCopy;
         #endregion
 
         public TaskSheetFollowDtlViewModel(IShareRepository pRepository) {
@@ -31,7 +32,7 @@ namespace CRM.Share.ViewModel {
         #region override functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.SERVICE_COUNTER_RELATIVETOLOGDTBOOK;
+            FunctionCd = ViewModelCode.CRM_TASKSHEETFOLLOW;
             ModuleTitle = "CRM_TASKSHEETFOLLOW";
             TitleName = Lang.typeCRM_TASKSHEETFOLLOW_Core;
             base.Set_ViewModel();
@@ -220,10 +221,12 @@ namespace CRM.Share.ViewModel {
                 if (TaskSheetUsrData != null) {
                     TaskSheetUsrData.wDeptCd = value != null ? value.Key : string.Empty;
                 }
+                if (UcUserVM_FollowByCopy == null)
+                    UcUserVM_FollowByCopy = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_FollowBy);
                 if (value != null && value.Key != "") {
-                    UcUserVM_FollowBy.UsrDataLst = UcUserVM_FollowBy.UsrDataFullLst.Where(x => x.wDept == value.Key).ToList();
+                    UcUserVM_FollowBy.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst.Where(x => x.wDept == value.Key).ToList();
                 } else {
-                    UcUserVM_FollowBy.UsrDataLst = UcUserVM_FollowBy.UsrDataFullLst;
+                    UcUserVM_FollowBy.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst;
                 }
             }
         }
