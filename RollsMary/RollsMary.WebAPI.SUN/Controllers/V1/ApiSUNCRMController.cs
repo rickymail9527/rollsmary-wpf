@@ -1739,6 +1739,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
 
             foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
+                List<RegionModel> regionLst = new List<RegionModel>();
+                string[] _regions = _m.wRegionLstStr.Split(',');
+                foreach (string region in _regions) {
+                    regionLst.Add(new RegionModel { wRegion = region });
+                }
 
                 lst.Add(new AgentScheduleByDatedatasetModel() {
 
@@ -1750,7 +1755,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wCategoryName = _m.wCategoryName,
                     wLocationName = _m.wLocationName,
                     wRemark = _m.wRemark,
-                    wStatus = _m.wStatus
+                    wStatus = _m.wStatus,
+                    wRegionList = regionLst,
+                    wTripTitle = _m.wTripTitle
                 });
             }
 

@@ -1211,6 +1211,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "end_datetime")]
         public DateTime? wEndDateTime { get; set; }
 
+        [JsonProperty(PropertyName = "region_list")]
+        public List<RegionModel> wRegionList { get; set; }
+
         [JsonProperty(PropertyName = "category_name")]
         public string wCategoryName { get; set; }
 
@@ -1222,6 +1225,14 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "trip_name")]
+        public string wTripTitle { get; set; }
+    }
+
+    public class RegionModel {
+        [JsonProperty(PropertyName = "region")]
+        public string wRegion { get; set; }
     }
 
     public class IsAgentFollowModel : SUNApiResponseBase {
