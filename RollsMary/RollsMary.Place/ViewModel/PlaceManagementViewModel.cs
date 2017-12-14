@@ -2042,9 +2042,18 @@ namespace RollsMary.Place.ViewModel {
 
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
+
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+
+        }
+
         private void LoadCRMBAR(string pAgentCodeIn) {
             if (__crmBarV2_OnOff) {
-
+                UpdateCRMBarAuthorized();
 
                 new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn); }).Start();
 
