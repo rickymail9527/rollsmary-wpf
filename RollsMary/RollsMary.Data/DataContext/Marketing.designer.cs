@@ -249,13 +249,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			return ((ISingleResult<GetMD_AgentRollingAndWinLossRankResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamListByUsrId")]
-		public ISingleResult<GetTeamListByUsrIdResult> GetTeamListByUsrId([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrId)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrId);
-			return ((ISingleResult<GetTeamListByUsrIdResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentLocationDataAnalysis")]
 		public ISingleResult<GetMD_AgentLocationDataAnalysisResult> GetMD_AgentLocationDataAnalysis([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pGroupType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -268,6 +261,13 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
 			return ((ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamListByUsrId")]
+		public ISingleResult<GetTeamListByUsrIdResult> GetTeamListByUsrId([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrId);
+			return ((ISingleResult<GetTeamListByUsrIdResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5083,104 +5083,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		}
 	}
 	
-	public partial class GetTeamListByUsrIdResult
-	{
-		
-		private long _RowID;
-		
-		private string _wName;
-		
-		private long _wTeamRID;
-		
-		private string _wYearMth;
-		
-		private string _wRole;
-		
-		public GetTeamListByUsrIdResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRID", DbType="BigInt NOT NULL")]
-		public long wTeamRID
-		{
-			get
-			{
-				return this._wTeamRID;
-			}
-			set
-			{
-				if ((this._wTeamRID != value))
-				{
-					this._wTeamRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wRole
-		{
-			get
-			{
-				return this._wRole;
-			}
-			set
-			{
-				if ((this._wRole != value))
-				{
-					this._wRole = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMD_AgentLocationDataAnalysisResult
 	{
 		
@@ -5408,6 +5310,122 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wGroupOtherCnt != value))
 				{
 					this._wGroupOtherCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTeamListByUsrIdResult
+	{
+		
+		private long _RowID;
+		
+		private string _wName;
+		
+		private long _wTeamRID;
+		
+		private string _wYearMth;
+		
+		private string _wRole;
+		
+		private string _wGroupID;
+		
+		public GetTeamListByUsrIdResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRID", DbType="BigInt NOT NULL")]
+		public long wTeamRID
+		{
+			get
+			{
+				return this._wTeamRID;
+			}
+			set
+			{
+				if ((this._wTeamRID != value))
+				{
+					this._wTeamRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="NVarChar(4000)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wRole
+		{
+			get
+			{
+				return this._wRole;
+			}
+			set
+			{
+				if ((this._wRole != value))
+				{
+					this._wRole = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wGroupID
+		{
+			get
+			{
+				return this._wGroupID;
+			}
+			set
+			{
+				if ((this._wGroupID != value))
+				{
+					this._wGroupID = value;
 				}
 			}
 		}

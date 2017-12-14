@@ -2325,7 +2325,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pRole, pRt.pTeamRID).ToList();
+                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

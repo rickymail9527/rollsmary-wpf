@@ -190,10 +190,9 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => IsNotMeetTargetCurrentMonthNewMarkerAgentCnt, ref _IsNotMeetTargetCurrentMonthNewMarkerAgentCnt, value); }
         }
 
-        private bool _IsTeamDetailLst = false; // Leader : true; MEMBER : false
-        public bool IsTeamDetailLst {
-            get { return _IsTeamDetailLst; }
-            set { Set(() => IsTeamDetailLst, ref _IsTeamDetailLst, value); }
+        // Agent Team / Player Team
+        public bool IsAgentTeam {
+            get { return TeamGroupID == "AGENT"; }
         }
 
         private decimal _wRecWidth = 0;
@@ -218,6 +217,13 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         public string Role {
             get { return __role; }
             set { Set(() => Role, ref __role, value); }
+        }
+
+        private string __teamGroupID;
+
+        public string TeamGroupID {
+            get { return __teamGroupID; }
+            set { Set(() => TeamGroupID, ref __teamGroupID, value); RaisePropertyChanged("IsAgentTeam"); }
         }
 
         private long __teamRID;
@@ -324,7 +330,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         }
 
         private void SetToolTips() {
-            TargetRollingMarkerTips = (Role == "MEMBER" ? Lang.txtTargetRollingMarker : Lang.txtTargetRollingReturnM) + "\n"
+            TargetRollingMarkerTips = (IsAgentTeam ? Lang.txtTargetRollingReturnM : Lang.txtTargetRollingMarker) + "\n"
                        + (TopAccountData.TargetRollingMarker / 100000000).ToString() + Lang.hundredm; // 代理組 : 已回M轉碼數(億), TOTAL_ROLLING_RETURNM; 玩家組 : 總轉碼數(億) M+現, TOTAL_ROLLING_MARKER;
             TargetRollingCashTips = Lang.txtTargetRollingCash + "\n"
                 + (TopAccountData.TargetRollingCash / 100000000).ToString() + Lang.hundredm;
@@ -354,8 +360,8 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
             IsNotMeetTarget_Marker = (TopAccountData.TargetRollingMarker > TopAccountData.TotalRollingMarker);
             IsNotMeetTarget_Cash = (TopAccountData.TargetRollingCash > TopAccountData.TotalRollingCash);
-            IsNotMeetTarget_CNY = (TopAccountData.TargetRollingOperate > TopAccountData.TotalRollingOperate);
-            IsNotMeetTarget_Operate = (TopAccountData.TargetRollingCNY > TopAccountData.TotalRollingCNY);
+            IsNotMeetTarget_Operate = (TopAccountData.TargetRollingOperate > TopAccountData.TotalRollingOperate);
+            IsNotMeetTarget_CNY = (TopAccountData.TargetRollingCNY > TopAccountData.TotalRollingCNY);
 
             IsNotMeetTargetRollingMultiple = (TopAccountData.TargetRollingMultiple > TopAccountData.tmpRollingMultiple);
             IsNotMeetTargetTotalOverSeaRolling = (TopAccountData.TargetTotalOverseaRolling > TopAccountData.TotalOverSeaRolling);
@@ -370,7 +376,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         private void SetGoalPercent() {
             int _noOfGoals = 0;
             int _noOfGoalsAchieve = 0;
-            if (IsTeamDetailLst) {
+            if (IsAgentTeam) {
                 _noOfGoals = 10;
 
                 _noOfGoalsAchieve += !IsNotMeetTargetRollingMultiple ? 1 : 0;

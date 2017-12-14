@@ -1265,18 +1265,16 @@ namespace RollsMary.Marketing.ViewModel {
                 VisTeamDetailLst = Visibility.Visible;
                 long _usrID = 0;
                 long.TryParse(_spvm.wText1, out _usrID);
+                UcTeamMemberListVM.TeamGroupID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.pYearMth && q.wTeamRID == UcMDChartTopInfoVM.TeamRID).FirstOrDefault().wGroupID;
                 UcTeamMemberListVM.GetMDTeamAnalysisRt = new Base.BaseService.GetMDTeamAnalysisRt {
                     pUsrRid = _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID,
                     pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                     pLineGrp = LoginInfo.wLineGrp,
-                    pRole = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.wDescr : "",
                     pTeamRID = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0
                 };
-                UcMDChartTopInfoVM.IsTeamDetailLst = true;
 
             } else {
                 VisTeamDetailLst = Visibility.Collapsed;
-                UcMDChartTopInfoVM.IsTeamDetailLst = false;
             }
         }
 
@@ -1711,6 +1709,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartTopInfoVM.pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "";
             UcMDChartTopInfoVM.Role = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.wDescr : "";
             UcMDChartTopInfoVM.TeamRID = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0;
+            UcMDChartTopInfoVM.TeamGroupID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.pYearMth && q.wTeamRID == UcMDChartTopInfoVM.TeamRID).FirstOrDefault().wGroupID;
             UcMDChartTopInfoVM.PreLoad();
 
         }

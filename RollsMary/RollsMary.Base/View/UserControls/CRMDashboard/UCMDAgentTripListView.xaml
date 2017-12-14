@@ -576,6 +576,11 @@
                                                                         <Ellipse.Fill>
                                                                             <ImageBrush ImageSource="{Binding wPhoto}" />
                                                                         </Ellipse.Fill>
+                                                                        <Ellipse.ToolTip>
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <Image Source="{Binding wPhoto}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                                            </StackPanel>
+                                                                        </Ellipse.ToolTip>
                                                                     </Ellipse>
 
 

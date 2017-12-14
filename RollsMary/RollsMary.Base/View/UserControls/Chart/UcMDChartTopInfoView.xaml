@@ -381,11 +381,11 @@
                                     <TextBlock
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.txtTotalRollingReturnM_10M}"
-                                        Visibility="{Binding IsTeamDetailLst, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        Visibility="{Binding IsAgentTeam, Converter={StaticResource BoolToVisibilityConverter}}" />
                                     <TextBlock
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.txtTotalRollingMarker_10M}"
-                                        Visibility="{Binding IsTeamDetailLst, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                        Visibility="{Binding IsAgentTeam, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                     <Ellipse
                                         Width="8"
                                         Height="8"
@@ -393,11 +393,10 @@
                                         Fill="Red"
                                         Visibility="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
-                                <TextBlock
-                                    Foreground="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
+                                <TextBlock                                    
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
-                                    ToolTip="{Binding TargetRollingMarkerTips}">
+                                    ToolTip="{Binding TargetRollingMarkerTips}" >
                                     <TextBlock.Resources>
                                         <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                             <Setter Property="BorderBrush" Value="#6daded" />
@@ -423,7 +422,6 @@
                                         Visibility="{Binding IsNotMeetTarget_Operate, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTarget_Operate, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetRollingOperateTips}">
@@ -452,7 +450,6 @@
                                         Visibility="{Binding IsNotMeetTarget_CNY, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTarget_CNY, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetRollingCNYTips}">
@@ -471,7 +468,7 @@
                                 Grid.Column="4"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                Visibility="{Binding IsTeamDetailLst, Converter={StaticResource BoolToVisibilityConverter}}">
+                                Visibility="{Binding IsAgentTeam, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtTotalRollingCash_10M}" />
                                     <Ellipse
@@ -482,7 +479,6 @@
                                         Visibility="{Binding IsNotMeetTarget_Cash, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTarget_Cash, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetRollingCashTips}">
@@ -501,7 +497,7 @@
                                 Grid.Column="4"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                Visibility="{Binding IsTeamDetailLst, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                Visibility="{Binding IsAgentTeam, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtRetentionRatio}" />
                                     <Ellipse
@@ -512,7 +508,6 @@
                                         Visibility="{Binding IsNotMeetTargetRetentionRatio, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetRetentionRatio, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.RetentionRatio}"
                                     ToolTip="{Binding TargetRetentionRatioTips}">
@@ -531,7 +526,7 @@
                                 Grid.Column="5"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                Visibility="{Binding IsTeamDetailLst, Converter={StaticResource BoolToVisibilityConverter}}">
+                                Visibility="{Binding IsAgentTeam, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txttmpRollingMultiple}" />
                                     <Ellipse
@@ -542,7 +537,6 @@
                                         Visibility="{Binding IsNotMeetTargetRollingMultiple, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetRollingMultiple, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.tmpRollingMultiple, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetRollingMultipleTips}">
@@ -561,7 +555,7 @@
                                 Grid.Column="5"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                Visibility="{Binding IsTeamDetailLst, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                Visibility="{Binding IsAgentTeam, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtBookingAgentRatio}" />
                                     <Ellipse
@@ -572,7 +566,6 @@
                                         Visibility="{Binding IsNotMeetTargetBookingAgentRatio, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetBookingAgentRatio, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.BookingAgentRatio}"
                                     ToolTip="{Binding TargetBookingAgentRatioTips}">
@@ -601,7 +594,6 @@
                                         Visibility="{Binding IsNotMeetTargetTotalOverSeaRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetTotalOverSeaRolling, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalOverSeaRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetTotalOverSeaRollingTips}">
@@ -630,7 +622,6 @@
                                         Visibility="{Binding IsNotMeetTargetTotalForeignTourCnt, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetTotalForeignTourCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalForeignTourCnt}"
                                     ToolTip="{Binding TargetTotalForeignTourCntTips}">
@@ -659,7 +650,6 @@
                                         Visibility="{Binding IsNotMeetTargetCurrentMonthNewAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetCurrentMonthNewAgentCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.CurrentMonthNewAgentCnt}"
                                     ToolTip="{Binding TargetCurrentMonthNewAgentCntTips}">
@@ -688,7 +678,6 @@
                                         Visibility="{Binding IsNotMeetTargetCurrentMonthNewAgentRolling, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetCurrentMonthNewAgentRolling, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.CurrentMonthNewAgentRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
                                     ToolTip="{Binding TargetCurrentMonthNewAgentRollingTips}">
@@ -707,7 +696,7 @@
                                 Grid.Column="10"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
-                                Visibility="{Binding IsTeamDetailLst, Converter={StaticResource BoolToVisibilityConverter}}">
+                                Visibility="{Binding IsAgentTeam, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName}" Text="{x:Static lang:Lang.txtCurrentMonthNewMarkerAgentCnt}" />
                                     <Ellipse
@@ -718,7 +707,6 @@
                                         Visibility="{Binding IsNotMeetTargetCurrentMonthNewMarkerAgentCnt, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
                                 <TextBlock
-                                    Foreground="{Binding IsNotMeetTargetCurrentMonthNewMarkerAgentCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.CurrentMonthNewMarkerAgentCnt}"
                                     ToolTip="{Binding TargetCurrentMonthNewMarkerAgentCntTips}">

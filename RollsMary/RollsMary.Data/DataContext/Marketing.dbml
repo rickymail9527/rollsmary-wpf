@@ -454,16 +454,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetTeamListByUsrId" Method="GetTeamListByUsrId">
-    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
-    <ElementType Name="GetTeamListByUsrIdResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
-      <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMD_AgentLocationDataAnalysis" Method="GetMD_AgentLocationDataAnalysis">
     <Parameter Name="pGroupType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -485,6 +475,17 @@
       <Column Name="wSecondGroupName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTeamListByUsrId" Method="GetTeamListByUsrId">
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetTeamListByUsrIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
