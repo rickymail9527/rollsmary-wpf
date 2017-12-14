@@ -74,6 +74,256 @@ namespace CRM.Other.OtherService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptAdviceRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptAdviceRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAdviceStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAdviceStatus {
+            get {
+                return this.pAdviceStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAdviceStatusField, value) != true)) {
+                    this.pAdviceStatusField = value;
+                    this.RaisePropertyChanged("pAdviceStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCd {
+            get {
+                return this.pDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptCdField, value) != true)) {
+                    this.pDeptCdField = value;
+                    this.RaisePropertyChanged("pDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDate {
+            get {
+                return this.pFromDateField;
+            }
+            set {
+                if ((this.pFromDateField.Equals(value) != true)) {
+                    this.pFromDateField = value;
+                    this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptComplaintRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptComplaintRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pComplaintStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pFromDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pToDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pComplaintStatus {
+            get {
+                return this.pComplaintStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pComplaintStatusField, value) != true)) {
+                    this.pComplaintStatusField = value;
+                    this.RaisePropertyChanged("pComplaintStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pFromDate {
+            get {
+                return this.pFromDateField;
+            }
+            set {
+                if ((this.pFromDateField.Equals(value) != true)) {
+                    this.pFromDateField = value;
+                    this.RaisePropertyChanged("pFromDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
+                    this.pRefNoField = value;
+                    this.RaisePropertyChanged("pRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                if ((this.pStatusField.Equals(value) != true)) {
+                    this.pStatusField = value;
+                    this.RaisePropertyChanged("pStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pToDate {
+            get {
+                return this.pToDateField;
+            }
+            set {
+                if ((this.pToDateField.Equals(value) != true)) {
+                    this.pToDateField = value;
+                    this.RaisePropertyChanged("pToDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetCasinoCardRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Other")]
     [System.SerializableAttribute()]
     public partial class SetCasinoCardRt : CRM.Share.ShareService.BaseListRt {
@@ -3957,6 +4207,46 @@ namespace CRM.Other.OtherService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptAdviceRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptAdviceRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptComplaintRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Other")]
+    [System.SerializableAttribute()]
+    public partial class GetRptComplaintRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
             }
         }
     }
@@ -8188,6 +8478,12 @@ namespace CRM.Other.OtherService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/SetAdvice", ReplyAction="http://tempuri.org/IOtherService/SetAdviceResponse")]
         System.Threading.Tasks.Task<CRM.Other.OtherService.SetAdviceRp> SetAdviceAsync(CRM.Other.OtherService.SetAdviceRt pRt, RollsMary.Share.Global.Constants.ActionType type);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptAdvice", ReplyAction="http://tempuri.org/IOtherService/GetRptAdviceResponse")]
+        CRM.Other.OtherService.GetRptAdviceRp GetRptAdvice(CRM.Other.OtherService.GetRptAdviceRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptAdvice", ReplyAction="http://tempuri.org/IOtherService/GetRptAdviceResponse")]
+        System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptAdviceRp> GetRptAdviceAsync(CRM.Other.OtherService.GetRptAdviceRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetPointsTradingLst", ReplyAction="http://tempuri.org/IOtherService/GetPointsTradingLstResponse")]
         CRM.Other.OtherService.GetPointsTradingLstRp GetPointsTradingLst(CRM.Other.OtherService.GetPointsTradingLstRt pRt);
         
@@ -8259,6 +8555,12 @@ namespace CRM.Other.OtherService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetCompByUserRid", ReplyAction="http://tempuri.org/IOtherService/GetCompByUserRidResponse")]
         System.Threading.Tasks.Task<CRM.Other.OtherService.GetCompByUserRidRp> GetCompByUserRidAsync(CRM.Other.OtherService.GetCompByUserRidRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptComplaint", ReplyAction="http://tempuri.org/IOtherService/GetRptComplaintResponse")]
+        CRM.Other.OtherService.GetRptComplaintRp GetRptComplaint(CRM.Other.OtherService.GetRptComplaintRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetRptComplaint", ReplyAction="http://tempuri.org/IOtherService/GetRptComplaintResponse")]
+        System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptComplaintRp> GetRptComplaintAsync(CRM.Other.OtherService.GetRptComplaintRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOtherService/GetAgentAuthList_ByAgentCode", ReplyAction="http://tempuri.org/IOtherService/GetAgentAuthList_ByAgentCodeResponse")]
         CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRp GetAgentAuthList_ByAgentCode(CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRt pRt);
@@ -8436,6 +8738,14 @@ namespace CRM.Other.OtherService {
             return base.Channel.SetAdviceAsync(pRt, type);
         }
         
+        public CRM.Other.OtherService.GetRptAdviceRp GetRptAdvice(CRM.Other.OtherService.GetRptAdviceRt pRt) {
+            return base.Channel.GetRptAdvice(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptAdviceRp> GetRptAdviceAsync(CRM.Other.OtherService.GetRptAdviceRt pRt) {
+            return base.Channel.GetRptAdviceAsync(pRt);
+        }
+        
         public CRM.Other.OtherService.GetPointsTradingLstRp GetPointsTradingLst(CRM.Other.OtherService.GetPointsTradingLstRt pRt) {
             return base.Channel.GetPointsTradingLst(pRt);
         }
@@ -8530,6 +8840,14 @@ namespace CRM.Other.OtherService {
         
         public System.Threading.Tasks.Task<CRM.Other.OtherService.GetCompByUserRidRp> GetCompByUserRidAsync(CRM.Other.OtherService.GetCompByUserRidRt pRt) {
             return base.Channel.GetCompByUserRidAsync(pRt);
+        }
+        
+        public CRM.Other.OtherService.GetRptComplaintRp GetRptComplaint(CRM.Other.OtherService.GetRptComplaintRt pRt) {
+            return base.Channel.GetRptComplaint(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Other.OtherService.GetRptComplaintRp> GetRptComplaintAsync(CRM.Other.OtherService.GetRptComplaintRt pRt) {
+            return base.Channel.GetRptComplaintAsync(pRt);
         }
         
         public CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRp GetAgentAuthList_ByAgentCode(CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRt pRt) {

@@ -4543,7 +4543,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 不可遲於 {1}.
+        ///   Looks up a localized string similar to {0} 不可遲於 {1}.
         /// </summary>
         public static string global_msgFieldATimeLessThanFieldBTime {
             get {
@@ -49895,6 +49895,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關員工.
+        /// </summary>
+        public static string typeCRM_TASKSHEETFOLLOW_Core {
+            get {
+                return ResourceManager.GetString("typeCRM_TASKSHEETFOLLOW_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 工作日誌類型記錄.
         /// </summary>
         public static string typeCRM_TASKSHEETTYPEDTL_Core {
@@ -68685,6 +68694,15 @@ namespace RollsMary.Share.Resources {
         public static string wRelatedOrderNumber {
             get {
                 return ResourceManager.GetString("wRelatedOrderNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 相關員工.
+        /// </summary>
+        public static string wRelatedStaff {
+            get {
+                return ResourceManager.GetString("wRelatedStaff", resourceCulture);
             }
         }
         

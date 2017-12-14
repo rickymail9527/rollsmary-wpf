@@ -168,6 +168,9 @@ namespace CRM.Share.Service {
 
         Task<GetTaskSheetType_ShareRp> GetTaskSheetTypeAsync(GetTaskSheetType_ShareRt pRt);
 
+        GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt SetTaskSheet_ShareRt, ActionType pType);
+
+        GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt GetTaskSheetUsrRt);
         #endregion
 
         #region Task Sheet Type

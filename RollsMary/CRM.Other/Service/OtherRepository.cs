@@ -22,7 +22,7 @@ namespace CRM.Other.Service {
             GetComplaintRp _rtn = new GetComplaintRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.GetComplaint(GetComplaintRt);
+                    _rtn = _client.GetComplaint(GetComplaintRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -132,6 +132,12 @@ namespace CRM.Other.Service {
                 }
             }
             return _rtn;
+        }
+
+        public GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptAdvice(pRt);
+            }
         }
         #endregion
 
@@ -250,7 +256,7 @@ namespace CRM.Other.Service {
             GetProcessLstRp _rtn = new GetProcessLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.GetProcessLst(GetProcessLstRt);
+                    _rtn = _client.GetProcessLst(GetProcessLstRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -282,6 +288,12 @@ namespace CRM.Other.Service {
                 }
             }
             return _rtn;
+        }
+
+        public GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptComplaint(pRt);
+            }
         }
         #endregion
 

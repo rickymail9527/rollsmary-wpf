@@ -6225,7 +6225,7 @@ namespace CRM.Inventory.InventoryService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wInDtField;
+        private System.Nullable<System.DateTime> wInDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wInUsrRidField;
@@ -6320,7 +6320,7 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wInDt {
+        public System.Nullable<System.DateTime> wInDt {
             get {
                 return this.wInDtField;
             }
@@ -14706,7 +14706,7 @@ namespace CRM.Inventory.InventoryService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wInDtField;
+        private System.Nullable<System.DateTime> wInDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wInUsrNameField;
@@ -14832,7 +14832,7 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wInDt {
+        public System.Nullable<System.DateTime> wInDt {
             get {
                 return this.wInDtField;
             }

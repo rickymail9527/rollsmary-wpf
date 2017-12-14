@@ -204,6 +204,16 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetType")]
         ResponseModels.Share.GetTaskSheetType_ShareRp GetTaskSheetType(Data.RequestModels.Share.GetTaskSheetType_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheetUsr")]
+        ResponseModels.Share.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(Data.RequestModels.Share.SetTaskSheetUsr_ShareRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetUsrLst")]
+        ResponseModels.Share.GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pRt);
         #endregion
 
         #region Restaurant Setting

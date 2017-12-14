@@ -1781,7 +1781,7 @@ namespace CRM.Share.ViewModel.UserControls {
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
             wDepositAmt = pDepositAmt;
-            wDepositDebitDate = pDepositDebitDt;
+            wDepositDebitDate = pDepositDebitDt ?? DateTime.Today;
 
             _oldStrValues.pDebitCounterRid = pDebitCounterRid;
             _oldStrValues.pReqCounterRid = pReqCounterRid;

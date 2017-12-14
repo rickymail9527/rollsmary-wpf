@@ -892,6 +892,9 @@
         public const string CRM_UCTASKSHEETLST = "CRM_UCTASKSHEETLST";
         public const string WORK_LOGBOOK = "WORK_LOGBOOK";
 
+        ////CRM  TASK Sheet 工作日誌-相關員工
+        public const string CRM_TASKSHEETFOLLOW = "CRM_TASKSHEETFOLLOW";
+
         //CRM Task Sheet 
         public const string CRM_TASKSHEETDTL = "CRM_TASKSHEETDTL";
         public const string CRM_POPUPTASKSHEET = "CRM_POPUPTASKSHEET";

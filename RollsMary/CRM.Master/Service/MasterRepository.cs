@@ -1339,6 +1339,12 @@ namespace CRM.Master.Service {
             }
             return result;
         }
+
+        public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetRptTaskSheet(pRt);
+            }
+        }
         #endregion
 
         #region Counter Log

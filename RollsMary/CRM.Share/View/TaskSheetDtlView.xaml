@@ -20,7 +20,8 @@
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
-        <providers:EventCodeSuggestionProvider x:Key="EventCodeSuggestionProvider" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
         <DataTemplate x:Key="AutoTemplate">
             <Grid>
                 <TextBlock Text="{Binding Path=Title}" />
@@ -295,6 +296,66 @@
                                             </Hyperlink>
                                         </TextBlock>
                                     </StackPanel>
+                                    <Grid Margin="5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="145*" />
+                                            <ColumnDefinition Width="79*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Margin="5,1,0,0.6"
+                                            HorizontalAlignment="Left"
+                                            FontWeight="Bold"
+                                            Style="{StaticResource TextStyle_Data}"
+                                            Text="{x:Static lang:Lang.wRelatedStaff}" />
+                                        <Button
+                                            Grid.Column="1"
+                                            Margin="0,0,0.4,-0.4"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddFollowStaff}"
+                                            IsEnabled="{Binding IsShowAdd}"
+                                            Style="{StaticResource GridAddButton}" />
+                                    </Grid>
+                                    <Border BorderBrush="Black" BorderThickness="0,2,0,0">
+                                        <b:ListViewEx
+                                        x:Name="lvPersonTravelDoc"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                        b:GridViewSort.DataSort="True"
+                                        ItemsSource="{Binding TaskSheetUsrLst}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectionMode="Single"
+                                        Tag="PersonTravelDocData">
+                                            <b:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn Header="">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.EditFollowStaff, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"                                                                   
+                                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.RemoveFollowStaff, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.txtCRMDept}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUsrName}" Header="{x:Static lang:Lang.txtStaff}" />
+                                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtByName}" Header="{x:Static lang:Lang.wCreatedBy}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreatedDateTime}" />
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
+                                    </Border>
+
                                 </StackPanel>
                             </StackPanel>
                         </StackPanel>

@@ -111,48 +111,41 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             switch (obj.wType) {
                                 case "002":
                                     rowIDVU++;
-                                    obj.RowId = rowIDVU;
-                                    this.ExportVehicleUnqualified(obj, workSheet, ref rowNumber);
+                                    this.ExportVehicleUnqualified(obj, workSheet, ref rowNumber, rowIDVU);
                                     break;
                                 case "08":
                                     rowIDOU++;
-                                    obj.RowId = rowIDOU;
-                                    this.ExportOthersUnqualified(obj, workSheet, ref rowNumber);
+                                    this.ExportOthersUnqualified(obj, workSheet, ref rowNumber, rowIDOU);
                                     break;
                                 case "13":
                                 case "14":
                                 case "15":
                                 case "16":
                                 case "17":
+                                case "003":
                                     rowIDSC++;
-                                    obj.RowId = rowIDSC;
-                                    this.ExportSugAndComplain(obj, workSheet, ref rowNumber);
+                                    this.ExportSugAndComplain(obj, workSheet, ref rowNumber, rowIDSC);
                                     break;
                                 case "20":
                                 case "21":
                                     rowIDPE++;
-                                    obj.RowId = rowIDPE;
-                                    this.ExportPlaceEvents(obj, workSheet, ref rowNumber);
+                                    this.ExportPlaceEvents(obj, workSheet, ref rowNumber, rowIDPE);
                                     break;
                                 case "25":
                                     rowIDOPE++;
-                                    obj.RowId = rowIDOPE;
-                                    this.ExportOthersPlaceEvents(obj, workSheet, ref rowNumber);
+                                    this.ExportOthersPlaceEvents(obj, workSheet, ref rowNumber, rowIDOPE);
                                     break;
                                 case "29":
                                     rowIDUE++;
-                                    obj.RowId = rowIDUE;
-                                    this.ExportUnexpectedEvents(obj, workSheet, ref rowNumber);
+                                    this.ExportUnexpectedEvents(obj, workSheet, ref rowNumber, rowIDUE);
                                     break;
                                 case "30":
                                     rowIDSE++;
-                                    obj.RowId = rowIDSE;
-                                    this.ExportSecurityEvents(obj, workSheet, ref rowNumber);
+                                    this.ExportSecurityEvents(obj, workSheet, ref rowNumber, rowIDSE);
                                     break;
                                 case "31":
                                     rowIDBE++;
-                                    obj.RowId = rowIDBE;
-                                    this.BookingEvents(obj, workSheet, ref rowNumber);
+                                    this.BookingEvents(obj, workSheet, ref rowNumber, rowIDBE);
                                     break;
                                 default:
                                     break;
@@ -169,7 +162,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         }
 
         #region 顧客建議及投訴
-        public void ExportSugAndComplain(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportSugAndComplain(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wSugAndComplain;
@@ -184,7 +177,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -240,7 +233,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 場面事項
-        public void ExportPlaceEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportPlaceEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wPlaceEvents;
@@ -255,7 +248,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -315,7 +308,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
         #region 不達標
         #region 車務不達標
-        public void ExportVehicleUnqualified(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportVehicleUnqualified(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 2, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 2, 0).Value = Lang.wUnqualified;
@@ -361,7 +354,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 不達標-其他
-        public void ExportOthersUnqualified(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportOthersUnqualified(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wUnqualified;
@@ -376,7 +369,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -437,7 +430,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 突發事項 
-        public void ExportUnexpectedEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportUnexpectedEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wUnexpectedEvents;
@@ -452,7 +445,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -511,7 +504,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 保安部事項  
-        public void ExportSecurityEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportSecurityEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wSecurityEvents;
@@ -526,7 +519,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -586,7 +579,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 其他場面事項
-        public void ExportOthersPlaceEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void ExportOthersPlaceEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wOthersPlaceEvents;
@@ -602,7 +595,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
@@ -654,7 +647,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region  訂務事項
-        public void BookingEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber) {
+        public void BookingEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wBookingEvent;
@@ -669,7 +662,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = obj.RowId.ToString();
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
             workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 

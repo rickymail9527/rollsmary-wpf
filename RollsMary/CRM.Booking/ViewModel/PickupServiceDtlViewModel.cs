@@ -1997,7 +1997,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool BeforeSaveBookingPickUpResult() {
             string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
-            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
+            if (tempStatus != "" && tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrWhiteSpace(PaymentMethod)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -2058,7 +2058,7 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
             string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
-            if (tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
+            if (tempStatus != "" && tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDepReqForBooking)));
                     return false;
