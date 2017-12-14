@@ -32,7 +32,26 @@
                 <Setter Property="FontWeight" Value="Bold" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
                 <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Cursor" Value="Hand"/>
             </Style>
+
+            <Style
+                x:Key="FilterBtn_Style" TargetType="Button">
+                <Setter Property="Background" Value="#cfe4fc" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="MaxWidth" Value="80" />
+                <Setter Property="MinWidth" Value="50"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                
+                
+            </Style>
+
+            <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="Background" Value="Transparent"/>
+                <!--<Setter Property="Width" Value="auto" />-->
+            </Style>
+
+
         </DockPanel.Resources>
 
         <AdornerDecorator>
@@ -59,8 +78,8 @@
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </Image>
-
-                        <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Right.png" Margin="0,5,15,5" Grid.Column="1" Grid.Row="0" 
+                                
+                        <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Right.png" Margin="0,5,65,5" Grid.Column="1" Grid.Row="0" 
                                                   Height="15" Width="10" Cursor="Hand" HorizontalAlignment="Right">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="MouseLeftButtonDown">
@@ -69,29 +88,128 @@
                             </i:Interaction.Triggers>
                         </Image>
 
+                        <Border Background="#92b6ef" BorderThickness="1" HorizontalAlignment="Right" Grid.Column="1" Grid.Row="0" >
+                        <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Today.png" Margin="5,5,30,5" 
+                                                  Height="25" Width="25" Cursor="Hand"  >
+                            
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding DataContext.ClickTodayCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Image>
+                        </Border>
+                        <Button MinHeight="10" MinWidth="10" Cursor="Hand" HorizontalAlignment="Right" Name="btnActivity" Margin="0,5,0,5" Grid.Column="1" Grid.Row="0" Background="#92b6ef" BorderBrush="#92b6ef"
+                                Command="{Binding DataContext.KeyActivityCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="Btn_GotFocus" 
+                                >
+
+                            <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Filter.png"   Height="15" Width="15"
+                                                 />
+
+
+                        </Button>
+
+                        <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupActivityList, Mode=OneWay}" PlacementTarget="{Binding ElementName=btnActivity}" StaysOpen="False" >
+                            <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                                <b:ListBoxEx MaxHeight="300" Background="#92b6ef"
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding ActivityDataLst}" 
+                                 SelectedIndex="{Binding ActivityDataIndex}" 
+                                 SelectedItem="{Binding ActivityData}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                                    <i:Interaction.Behaviors>
+                                        <Behaviors:ScrollIntoViewForListBox />
+                                    </i:Interaction.Behaviors>
+
+                                    <i:Interaction.Triggers>
+                                        <!--<i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                                    </i:EventTrigger>-->
+                                        <i:EventTrigger EventName="MouseDoubleClick">
+                                            <i:InvokeCommandAction Command="{Binding KeyActivityCommand}" CommandParameter="Enter" />
+                                        </i:EventTrigger>
+
+                                        <i:EventTrigger EventName="GotFocus">
+                                            <i:InvokeCommandAction Command="{Binding KeyActivityCommand}" CommandParameter="Lst_GotFocus" />
+                                        </i:EventTrigger>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding KeyActivityCommand}" CommandParameter="Lst_LostFocus" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <b:ListBoxEx.InputBindings>
+                                        <KeyBinding Key="Enter" Command="{Binding KeyActivityCommand}" CommandParameter="Enter" />
+                                    </b:ListBoxEx.InputBindings>
+
+                                    <b:ListBoxEx.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal"  Margin="5">
+                                                <TextBlock  Text="{Binding wActivityStr}" VerticalAlignment="Center" Foreground="GhostWhite" FontWeight="Bold">
+                                                 
+
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding wDateDiffStr}" VerticalAlignment="Center" Foreground="GhostWhite" FontWeight="Normal" FontSize="12" Margin="5,0,0,0"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </b:ListBoxEx.ItemTemplate>
+                                </b:ListBoxEx>
+                            </Border>
+                        </Popup>
+
+
+
+
+
                     </Grid>
                     <StackPanel Orientation="Horizontal">
 
                         <Grid Background="#cfe4fc">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
-                                <RowDefinition Height="32"/>
+                                <RowDefinition Height="35"/>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="45"/>
+                                <ColumnDefinition Width="50"/>
 
                             </Grid.ColumnDefinitions>
 
 
 
-                            <StackPanel Grid.Column="0" Grid.Row="1" >
+                            <!--<StackPanel Grid.Column="0" Grid.Row="1" >
                                 <TextBlock Text="{Binding wYear}" FontSize="12" Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
                                 <TextBlock Text="{Binding wMonth}" FontSize="12"  Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
-                            </StackPanel>
+                            </StackPanel>-->
+                            <StackPanel Grid.Column="0" Grid.Row="1" >
+                                <ToggleButton x:Name="btn" Background="Transparent" BorderThickness="0" BorderBrush="#cfe4fc"  Command="{Binding PopDateCommand}">
+                                    <ToggleButton.Style>
+                                        <Style TargetType="ToggleButton">
+                                            <Setter Property="Width" Value="50" />
+                                            <Setter Property="Height" Value="40" />
+                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                            
+
+                                        </Style>
+                                    </ToggleButton.Style>
+                                <StackPanel>
+                                        <TextBlock Text="{Binding wYear}" FontSize="12" Style="{StaticResource ScTable_LeftTextBlockStyle}" Margin="0"/>
+                                        <TextBlock Text="{Binding wMonth}" FontSize="12"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Margin="0" />
+                                </StackPanel>
+                            </ToggleButton>
+
+                                <Popup IsOpen="{Binding IsPopDate}" StaysOpen="False">
+                                <Calendar x:Name="CalendarControl"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" Style="{StaticResource {x:Type Calendar}}" SelectedDate="{Binding CurDateTime}">
+                                      
+                                    </Calendar>
+                            </Popup>
+
+                            </StackPanel> 
 
                             <StackPanel Grid.Column="0" Grid.Row="2" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInOutPlace}" Margin="0,10,0,0"
@@ -114,7 +232,7 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="0" Grid.Row="5" >
-                                <TextBlock Text="{x:Static lang:Lang.txtComplain}" Margin="0,10,0,0"
+                                <TextBlock Text="{x:Static lang:Lang.txtComplain_Request}" Margin="0,10,0,0"
                                    Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
 
 
@@ -162,7 +280,33 @@
                                                         </i:Interaction.Triggers>
 
                                                         <TextBlock Text="{Binding wWeekDay}" Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#505559" FontWeight="Normal" />
-                                                        <TextBlock Text="{Binding wDay}" FontSize="12"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#505559"/>
+                                                        <TextBlock Text="{Binding wDay}" FontSize="12"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#505559" 
+                                                                   Visibility="{Binding wIsToday,Converter={converter:ValueToVisibilityConverter IsInverse=True}}"/>
+
+                                                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding wIsToday, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Ellipse Height="14" Width="14"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                            
+                                                        </Ellipse>
+
+                                                        <TextBlock Text="{Binding wDay}" FontSize="12"  Style="{StaticResource ScTable_LeftTextBlockStyle}" Foreground="#505559" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Grid>
+
+                                                        <!--<Grid Visibility="{Binding wIsToday, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Rectangle Width="14" Height="14" HorizontalAlignment="Left" Margin="2,0,0,0">
+                                                                <Rectangle.Fill>
+                                                                    <RadialGradientBrush 
+				                                                            GradientOrigin="0.5,0.5" Center="0.5,0.5" 
+				                                                            RadiusX="0.5" RadiusY="0.5">
+                                                                        <GradientStop Color="#1f659b" Offset="0.80" />
+                                                                        <GradientStop Color="#1f659b" Offset="0.90" />
+                                                                        <GradientStop Color="#1f659b" Offset="1" />
+                                                                    </RadialGradientBrush>
+                                                                </Rectangle.Fill>
+
+                                                            </Rectangle>
+
+                                                            
+                                                        </Grid>-->
                                                     </StackPanel>
 
 
@@ -283,6 +427,125 @@
 
                 </StackPanel>
 
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"  Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
+                        <Button Style="{StaticResource FilterBtn_Style}" Name="btnLocation" Command="{Binding KeyLocationCommand}" CommandParameter="Btn_GotFocus" >
+
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Address.png" Width="12" Height="12"/>
+                                <TextBlock Text="{Binding wLocationName}" 
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap" Margin="2,0,0,0"/>
+
+
+                            </StackPanel>
+                        </Button>
+                    </Border>
+
+
+
+                    <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupLocationList, Mode=OneWay}" PlacementTarget="{Binding ElementName=btnLocation}" StaysOpen="False" >
+                        <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                            <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding LocationDataLst}" 
+                                 SelectedIndex="{Binding LocationDataIndex}" 
+                                 SelectedItem="{Binding LocationData}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                                <i:Interaction.Behaviors>
+                                    <Behaviors:ScrollIntoViewForListBox />
+                                </i:Interaction.Behaviors>
+
+                                <i:Interaction.Triggers>
+                                    <!--<i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                                    </i:EventTrigger>-->
+                                    <i:EventTrigger EventName="MouseDoubleClick">
+                                        <i:InvokeCommandAction Command="{Binding KeyLocationCommand}" CommandParameter="Enter" />
+                                    </i:EventTrigger>
+
+                                    <i:EventTrigger EventName="GotFocus">
+                                        <i:InvokeCommandAction Command="{Binding KeyLocationCommand}" CommandParameter="Lst_GotFocus" />
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:InvokeCommandAction Command="{Binding KeyLocationCommand}" CommandParameter="Lst_LostFocus" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <b:ListBoxEx.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding KeyLocationCommand}" CommandParameter="Enter" />
+                                </b:ListBoxEx.InputBindings>
+
+                                <b:ListBoxEx.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" >
+                                            <TextBlock Margin="5" Text="{Binding wLocationName}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </b:ListBoxEx.ItemTemplate>
+                            </b:ListBoxEx>
+                        </Border>
+                    </Popup>
+
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5" >
+                        <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="GAMING">
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding wCheckInCount}" 
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+
+
+                            </StackPanel>
+
+
+                        </Button>
+                    </Border>
+
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"  Margin="2,5,0,5">
+                        <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="CONTACT">
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding wContactCount}" 
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+
+
+                            </StackPanel>
+
+
+                        </Button>
+                    </Border>
+
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
+                        <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="BOOKING">
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding wBookingCount}" 
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+
+
+                            </StackPanel>
+
+
+                        </Button>
+                    </Border>
+
+                    <Border CornerRadius="2" BorderBrush="#cfe4fc" BorderThickness="1" HorizontalAlignment="Center"   Margin="2,5,0,5">
+                        <Button Style="{StaticResource FilterBtn_Style}" Command="{Binding CategoryFilterCommand}" CommandParameter="COMPLAIN">
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding wRequestCount}" 
+                                    Style="{StaticResource ScTable_LeftTextBlockStyle}" TextWrapping="Wrap"/>
+
+
+                            </StackPanel>
+
+
+                        </Button>
+                    </Border>
+
+
+                </StackPanel>
+
                 <ItemsControl ItemsSource="{Binding ScheduleLst }" Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
 
                     <ItemsControl.ItemTemplate>
@@ -374,7 +637,7 @@
 
 
                 <!--將會參與的行程-->
-                <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,5">
+                <!--<StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,5">
 
 
                     <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowAfterVM}" />
@@ -423,7 +686,9 @@
 
 
 
-                </StackPanel>
+                </StackPanel>-->
+                
+                
             </StackPanel>
         </AdornerDecorator>
 
