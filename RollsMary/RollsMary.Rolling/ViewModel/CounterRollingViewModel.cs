@@ -3297,6 +3297,7 @@ namespace RollsMary.Rolling.ViewModel {
                 ProvinceCode = string.Empty
             };
             UcNationVM.VisDetail = Visibility.Collapsed;
+            wIsSkipNation = "N";
 
             if (RollingTranDtlData != null) {
                 RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();
