@@ -357,19 +357,20 @@
                                                 <TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="0"
+                                                    Grid.ColumnSpan="3"
                                                     Margin="5,0,0,0"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
-                                                <TextBlock
+                                                    Text="{Binding SelectFilterDataStr}" />
+                                                <!--<TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="1"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
-                                                <TextBlock
+                                                    Text="" />-->
+                                                <!--<TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="2"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
+                                                    Text="" />-->
                                                 <TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="3"

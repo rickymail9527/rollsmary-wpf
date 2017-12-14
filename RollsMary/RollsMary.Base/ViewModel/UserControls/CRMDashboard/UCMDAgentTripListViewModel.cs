@@ -273,6 +273,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             get { return __teamRID; }
             set { Set(() => TeamRID, ref __teamRID, value); }
         }
+
+
+
+        private string __SelectFilterDataStr = "";
+        public string SelectFilterDataStr { get { return __SelectFilterDataStr; } set { Set(() => SelectFilterDataStr, ref __SelectFilterDataStr, value); } }
+
+
         #endregion
         private void onSearchTripListCommand() {
             if (UcMDMonthScheduleVM != null) {
@@ -459,6 +466,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             //if (!IsSingleDateSelected) {
             //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
             //}
+
+            // RollsMary.Share.Global.Func.AddPLogStr("LoadAgentTripList Start " + SelectFilterDataStr);
+
             GetMDAgentTripList_Month_MDDRt _rt = new GetMDAgentTripList_Month_MDDRt() {
                 //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
                 //pTripType = TripTypeKey,
@@ -698,21 +708,39 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                     if (_isLoad) {
                         MDAgentTripDataList = _tripDataLst;
+                        if (currDate != null) {
+                            SelectFilterDataStr = currDate.Value.ToString(ConstantString.STR_DATE);
+                        } else {
+                            SelectFilterDataStr = FormatYearMth(yearMth);
+                        }
                     }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     if (MDAgentTripDataList != null) {
                         MDAgentTripDataList.Clear();
-
                     }
-
+                    if (currDate != null) {
+                        SelectFilterDataStr = currDate.Value.ToString(ConstantString.STR_DATE);
+                    } else {
+                        SelectFilterDataStr = FormatYearMth(yearMth);
+                    }
                 }
+
+
 
             } finally {
                 IsAgBusy = false;
             }
 
+        }
+
+        private string FormatYearMth(string pYearMth) {
+            string _format = pYearMth;
+            if (pYearMth.Length == 6) {
+                _format = pYearMth.Substring(0, 4) + "-" + pYearMth.Substring(2, 2);
+            }
+            return _format;
         }
 
         public void OnShowSubAgentTrip(object pData) {
