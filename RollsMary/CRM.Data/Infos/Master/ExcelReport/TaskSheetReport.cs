@@ -62,7 +62,7 @@ namespace CRM.Data.Infos.Master {
                     //相關人員號碼
                     ws.Cells[row, 14].Value = item.wRelatedUsrNo;
 
-                    ws.Rows[row].AutoFit();
+                    ws.Rows[row].Style.WrapText = true; // 自動換行
                 }
 
                 return ExportExcelStream(excel);

@@ -64,7 +64,7 @@ namespace CRM.Data.Infos.Other {
                     //經手人
                     ws.Cells[row, 15].Value = item.wUpdBy;
 
-                    ws.Rows[row].AutoFit();
+                    ws.Rows[row].Style.WrapText = true; // 自動換行
                 }
 
                 return ExportExcelStream(excel);

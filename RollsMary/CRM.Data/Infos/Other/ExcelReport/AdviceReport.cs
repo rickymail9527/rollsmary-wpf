@@ -64,7 +64,7 @@ namespace CRM.Data.Infos.Other {
                     //收集時間
                     ws.Cells[row, 15].Value = item.wReceivedDt.ToString("yyyy-MM-dd HH:mm:ss");
 
-                    ws.Rows[row].AutoFit();
+                    ws.Rows[row].Style.WrapText = true; // 自動換行
                 }
 
                 return ExportExcelStream(excel);
