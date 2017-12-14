@@ -2,6 +2,7 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -9,6 +10,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -88,18 +90,22 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private List<SubCatModel> __SubCatList;
-        public List<SubCatModel> SubCatList {
-            get { return __SubCatList; }
-            set {
-                Set(() => SubCatList, ref __SubCatList, value);
-            }
-        }
-
         private List<SUNCRM_GetAgentPreferenceAndInterestResult> __DetailLst;
         public List<SUNCRM_GetAgentPreferenceAndInterestResult> DetailLst {
             get { return __DetailLst; }
             set { Set(() => DetailLst, ref __DetailLst, value); }
+        }
+
+        private List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> __AgentPreferenceAndInterestV2_MasterLst;
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> AgentPreferenceAndInterestV2_MasterLst {
+            get { return __AgentPreferenceAndInterestV2_MasterLst; }
+            set { Set(() => AgentPreferenceAndInterestV2_MasterLst, ref __AgentPreferenceAndInterestV2_MasterLst, value); }
+        }
+
+        private List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> __AgentPreferenceAndInterestV2_DetailsLst;
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> AgentPreferenceAndInterestV2_DetailsLst {
+            get { return __AgentPreferenceAndInterestV2_DetailsLst; }
+            set { Set(() => AgentPreferenceAndInterestV2_DetailsLst, ref __AgentPreferenceAndInterestV2_DetailsLst, value); }
         }
 
         private bool __IsShowTab = false;
@@ -120,63 +126,22 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (IsShowTab) {
 
                 IsBusy = true;
-                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                    AgentCodeIn = pAgentCodeIn
-                };
                 try {
-                    GetAgentPreferenceAndInterestRp _rtn = await __repository.GetAgentPreferenceAndInterestAsync(_rt);
-                    if (_rtn.wData != null) {
-                        ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult> __AgentPreferenceAndInterestResultLst = new ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult>(_rtn.wData);
-                        HeaderCatList = __AgentPreferenceAndInterestResultLst.GroupBy(g => new { g.wCategory, g.wCategoryName }).Select(g => g.FirstOrDefault()).Select(s => new HeaderCatModel() { wCat = s.wCategory, wCatName = s.wCategoryName, wShowDetail = false }).ToList();
-                        foreach (HeaderCatModel header in HeaderCatList) {
-                            List<SubCatModel> _subCatLst = new List<SubCatModel>();
-                            List<SubCatModel> _tmpSubCatLstNotNegative = new List<SubCatModel>();
-                            List<SubCatModel> _tmpSubCatLstNegative = new List<SubCatModel>();
-                            // _tmpSubCatLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat).GroupBy(g => new { g.wItemType, g.wItemName }).Select(g => g.FirstOrDefault()).Select(s => new SubCatModel() { wSubCat = s.wItemType, wSubCatName = s.wItemName, wCatIsNegative = s.wIsNegative }).ToList();
-                            //喜好
-                            List<DetailPreferenceModel> _notNegativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'N').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Green) }).ToList();
-                            if (_notNegativePreferenceLst != null && _notNegativePreferenceLst.Count() > 0) {
-                                _tmpSubCatLstNotNegative.Add(new SubCatModel() {
-                                    wSubCat = Lang.wSubCat_NotNegative,
-                                    wSubCatName = Lang.wSubCat_NotNegative,
-                                    wCatIsNegative = 'N',
-                                    wItemColor = new SolidColorBrush(Colors.Green),
-                                    wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FBFBFB")),
-                                    wDetailPreferenceLst = _notNegativePreferenceLst
-                                });
+                    HeaderCatList = new List<HeaderCatModel>();
+                    DetailLst = new List<SUNCRM_GetAgentPreferenceAndInterestResult>();
 
-                            }
+                    await GetAgentPreferenceMasterAsync();
+                    await GetAgentPreferenceDetailsAsync(pAgentCodeIn);
 
-                            //不喜好
-                            List<DetailPreferenceModel> _negativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'Y').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Red) }).ToList();
-                            if (_negativePreferenceLst != null && _negativePreferenceLst.Count() > 0) {
-                                _tmpSubCatLstNotNegative.Add(new SubCatModel() {
-                                    wSubCat = Lang.wSubCat_Negative,
-                                    wSubCatName = Lang.wSubCat_Negative,
-                                    wCatIsNegative = 'Y',
-                                    wItemColor = new SolidColorBrush(Colors.Red),
-                                    wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FAFAFA")),
-                                    wDetailPreferenceLst = _negativePreferenceLst
-                                });
-                            }
+                    AgentPreferenceAndInterestV2_MasterLst.Where(s => string.IsNullOrEmpty(s.wParentCd)).ToList().ForEach(s => {
+                        HeaderCatList.Add(new HeaderCatModel() {
+                            wCat = s.wPreferenceCd,
+                            wCatName = s.wCName,
+                            wShowDetail = false,
+                            wItemColor = UCCRMBarAgentPreferenceColorOptLst.OptionsColor[HeaderCatList.Count()].Color
+                        });
+                    });
 
-                            _subCatLst.AddRange(_tmpSubCatLstNotNegative);
-                            _subCatLst.AddRange(_tmpSubCatLstNegative);
-
-                            /*foreach (SubCatModel _subCat in _tmpSubCatLst) {
-                                List<SubCatModel> _tmpDetailLst = new List<SubCatModel>();
-
-                                _subCat.wDetailPreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wItemType == _subCat.wSubCat).Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
-                                _subCatLst.Add(_subCat);
-                                _tmpDetailLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wItemType == _subCat.wSubCat).OrderBy(o => o.wSeqNo).Select(s => new SubCatModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
-                                _subCatLst.AddRange(_tmpDetailLst);
-
-
-                            }
-                            */
-                            header.wSubCatLst = _subCatLst;
-                        };
-                    }
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
                 } finally {
@@ -185,10 +150,55 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private async Task GetAgentPreferenceMasterAsync() {
+            try {
+                GetAgentPreferenceAndInterestV2_MasterRp _rtn = await __repository.GetAgentPreferenceAndInterestV2_MasterAsync();
+                if (_rtn.msg == "OK") {
+                    if (_rtn.wData != null) {
+                        AgentPreferenceAndInterestV2_MasterLst = new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>(_rtn.wData);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private async Task GetAgentPreferenceDetailsAsync(string pAgentCodeIn) {
+            try {
+                GetAgentPreferenceAndInterestV2_DetailsRp _rtn = await __repository.GetAgentPreferenceAndInterestV2_DetailsAsync(new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                });
+
+                if (_rtn.msg == "OK") {
+                    if (_rtn.wData != null) {
+                        AgentPreferenceAndInterestV2_DetailsLst = new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>(_rtn.wData);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
+        private List<DetailPreferenceModel> LoadRecurdsion(string pPreferenceCd) {
+            //List<DetailPreferenceModel> _pItemLst = new List<DetailPreferenceModel>();
+            //foreach (SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult _item in AgentPreferenceAndInterestV2_MasterLst.Where(s => s.wParentCd == pPreferenceCd).OrderBy(s => s.wParentCd).ToList()) {
+            //    DetailPreferenceModel _detailItem = new DetailPreferenceModel() {
+            //        wItemCode = _item.wPreferenceCd,
+            //        wItemName = _item.wCName,
+            //        wCatIsNegative = _item.wIsNegative,
+
+            //    }
+
+            //}
+
+            return new List<DetailPreferenceModel>();
+        }
+
         private void OnShowDetail(HeaderCatModel pData) {
             pData.wShowDetail = !pData.wShowDetail;
             RaisePropertyChanged("HeaderCatList");
         }
+
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
@@ -263,7 +273,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 set { wArrowImage = value; }
             }
 
-            public List<SubCatModel> wSubCatLst { get; set; }
+            public List<DetailPreferenceModel> wSubCatLst { get; set; }
+
+            public SolidColorBrush wItemColor { get; set; }
 
             #region Events
 
@@ -287,15 +299,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             #endregion Event invokers
         }
 
-        public class SubCatModel {
-            public string wSubCat { get; set; }
-            public string wSubCatName { get; set; }
+        public class DetailPreferenceModel {
+            public string wItemCode { get; set; }
+            public string wItemName { get; set; }
             public char wCatIsNegative { get; set; }
 
             public string wTypeImage {
                 get {
                     string _source = "";
-                    if (!string.IsNullOrEmpty(wSubCat)) {
+                    if (!string.IsNullOrEmpty(wItemCode)) {
                         if (wCatIsNegative == 'N')
                             _source = "/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-tick-green@2x.png";
                         else
@@ -316,31 +328,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 }
                 set { wItemImage = value; }
             }
+
+            public SolidColorBrush wItemColor { get; set; }
             private SolidColorBrush _wSubCatBackground = new SolidColorBrush(Colors.White);
             public SolidColorBrush wSubCatBackground {
                 get { return _wSubCatBackground; }
                 set { _wSubCatBackground = value; }
             }
-            public string wItemCode { get; set; }
-            public string wItemName { get; set; }
             public List<DetailPreferenceModel> wDetailPreferenceLst { get; set; }
-            public SolidColorBrush wItemColor { get; set; }
-        }
-
-        public class DetailPreferenceModel {
-            public string wItemCode { get; set; }
-            public string wItemName { get; set; }
-            public string wItemImage {
-                get {
-                    string _source = "";
-                    if (!string.IsNullOrEmpty(wItemCode)) {
-                        _source = "/RollsMary.Share;Component/Resources/images/CRMBarImage/player-month-active.png";
-                    }
-                    return _source;
-                }
-                set { wItemImage = value; }
-            }
-            public SolidColorBrush wItemColor { get; set; }
         }
         #endregion private functions
     }

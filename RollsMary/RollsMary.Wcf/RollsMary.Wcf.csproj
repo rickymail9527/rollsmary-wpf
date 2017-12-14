@@ -732,6 +732,8 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPerformanceRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPerformance_RollingRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestV2_DetailsRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestV2_MasterRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentProfileRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentScheduleRp.cs" />

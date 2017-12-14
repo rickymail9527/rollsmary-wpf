@@ -373,5 +373,35 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> GetAgentPreferenceAndInterestV2_Master(ref string pMsg) {
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                    _rtn = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPreferenceAndInterestV2_Master", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                    _rtn = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pRt.AgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPreferenceAndInterestV2_Details", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
