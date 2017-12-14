@@ -1111,7 +1111,7 @@ namespace CRM.Booking.ViewModel {
             //消費類型
             if (ucAdditionalExpensesDtlVM.ExpenseTypeOption == null) {
                 if (!string.IsNullOrWhiteSpace(ucAdditionalExpensesDtlVM.ExpenseTypeTextName) && ucAdditionalExpensesDtlVM.ExpenseTypeLst != null && ucAdditionalExpensesDtlVM.ExpenseTypeLst.Count > 0) {
-                    if (ucAdditionalExpensesDtlVM.SupplierLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.ExpenseTypeTextName).ToList().Count == 0) {
+                    if (ucAdditionalExpensesDtlVM.ExpenseTypeLst.Where(obj => obj.Title == ucAdditionalExpensesDtlVM.ExpenseTypeTextName).ToList().Count == 0) {
                         ucAdditionalExpensesDtlVM.ExpenseTypeTextName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgExpenseTypeError);
                         return false;

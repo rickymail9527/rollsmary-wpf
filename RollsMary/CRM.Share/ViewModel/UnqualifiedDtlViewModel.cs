@@ -302,12 +302,12 @@ namespace CRM.Share.ViewModel {
             //部門
             if (SelectedDeptCd == null) {
                 if (!string.IsNullOrWhiteSpace(DeptCdName) && DepartmentLst != null && DepartmentLst.Count > 0) {
-                    if (DepartmentLst.Where(obj => obj.Title == DeptCdName).ToList().Count == 0) {
+                    if (DepartmentLst.Where(obj => (obj.Key.Trim() + " - " + obj.Title.Trim()) == DeptCdName).ToList().Count == 0) {
                         DeptCdName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
                         return false;
                     } else {
-                        SelectedDeptCd = DepartmentLst.Where(dl => dl.Title == DeptCdName).FirstOrDefault();
+                        SelectedDeptCd = DepartmentLst.Where(obj => (obj.Key.Trim() + " - " + obj.Title.Trim()) == DeptCdName).FirstOrDefault();
                     }
                 } else if (!string.IsNullOrWhiteSpace(DeptCdName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
                     DeptCdName = string.Empty;

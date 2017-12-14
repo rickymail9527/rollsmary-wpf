@@ -875,16 +875,17 @@ namespace CRM.Other.ViewModel {
         }
         private bool ValidateAutoComplete() {
             //接收部門
+            Provider.DepartmentSuggestionProvider _departLst = new Provider.DepartmentSuggestionProvider();
             if (SelectedReceivedDepartment == null) {
-                if (!string.IsNullOrWhiteSpace(ReceivedDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
-                    if (DepartmentLst.Where(obj => obj.Title == ReceivedDepName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(ReceivedDepName) && _departLst.ReceivedDeptCdLst != null) {
+                    if (_departLst.ReceivedDeptCdLst.Where(obj => obj.Title == ReceivedDepName).ToList().Count == 0) {
                         ReceivedDepName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
                         return false;
                     } else {
-                        SelectedReceivedDepartment = DepartmentLst.Where(dl => dl.Title == ReceivedDepName).FirstOrDefault();
+                        SelectedReceivedDepartment = _departLst.ReceivedDeptCdLst.Where(dl => dl.Title == ReceivedDepName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ReceivedDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                } else if (!string.IsNullOrWhiteSpace(ReceivedDepName) && (_departLst.ReceivedDeptCdLst == null)) {
                     ReceivedDepName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReceivedDeptCd)));
                     return false;
@@ -892,15 +893,15 @@ namespace CRM.Other.ViewModel {
             }
             //投訴部門
             if (SelectedComplainDepartment == null) {
-                if (!string.IsNullOrWhiteSpace(ComplainDepName) && DepartmentLst != null && DepartmentLst.Count > 0) {
-                    if (DepartmentLst.Where(obj => obj.Title == ComplainDepName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(ComplainDepName) && _departLst.ReceivedDeptCdLst != null) {
+                    if (_departLst.ReceivedDeptCdLst.Where(obj => obj.Title == ComplainDepName).ToList().Count == 0) {
                         ComplainDepName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
                         return false;
                     } else {
-                        SelectedComplainDepartment = DepartmentLst.Where(dl => dl.Title == ComplainDepName).FirstOrDefault();
+                        SelectedComplainDepartment = _departLst.ReceivedDeptCdLst.Where(dl => dl.Title == ComplainDepName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ComplainDepName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                } else if (!string.IsNullOrWhiteSpace(ComplainDepName) && (_departLst.ReceivedDeptCdLst == null)) {
                     ComplainDepName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wComplainDeptCd)));
                     return false;
