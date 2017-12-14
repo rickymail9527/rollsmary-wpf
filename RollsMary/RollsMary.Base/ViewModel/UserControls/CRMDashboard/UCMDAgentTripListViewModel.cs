@@ -389,8 +389,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                     UcMDMonthScheduleVM.IsFrmCalendar = true;
                     UcMDMonthScheduleVM.StartTime = _dateBegin;
                 } else {
-                    _dateBegin = UcMDMonthScheduleVM.StartTime;
-                    _dateEnd = _dateBegin.AddDays(34);
+                    //_dateBegin = UcMDMonthScheduleVM.StartTime;
+                    //_dateEnd = _dateBegin.AddDays(34);
+                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                 }
 
 
