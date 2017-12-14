@@ -1727,6 +1727,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             new XElement("agentCName", _agent.wCName),
                                             new XElement("agentCodeIn", _agent.wAgentCodeIn),
                                             new XElement("agentCode", _agent.wAgentCode),
+                                            new XElement("nationality", _agent.wNationality),
                                             new XElement("telebetCurrCode", _agent.wTelebetCurrCode ?? "CNY"),
                                             new XElement("isGameOp", _isGameOp),
                                             new XElement("isSysTelbPw", _agent.wIsSysTelbPw ?? 'N'),
