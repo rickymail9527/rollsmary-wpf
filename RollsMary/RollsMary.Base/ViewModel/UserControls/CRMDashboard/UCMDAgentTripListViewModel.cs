@@ -19,12 +19,13 @@ using System.Windows.Media.Imaging;
 namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
     public class UCMDAgentTripListViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (UcAgentCdVM != null) {
-                UcAgentCdVM.Cleanup();
-            }
 
             if (__UcMDMonthScheduleVM != null) {
                 __UcMDMonthScheduleVM.Cleanup();
+            }
+
+            if (__ucAgentCdVM != null) {
+                __ucAgentCdVM.Cleanup();
             }
 
             base.Cleanup();
@@ -440,10 +441,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             }
         }
 
-        private Guid __LastLoadGripMsgGuid = new Guid();
         private void OnSingleDateChanged(UcMDMonthScheduleSingleDateSelectedMessage message) {
-            if (message != null && __LastLoadGripMsgGuid != message.pGuid) {
-                __LastLoadGripMsgGuid = message.pGuid;
+            if (message != null && SysInfo.MDAgentTripLastLoadGripMsgGuid != message.pGuid) {
+                SysInfo.MDAgentTripLastLoadGripMsgGuid = message.pGuid;
                 LoadAgentTripList(string.Empty, message.pCurrDate);
             }
         }
