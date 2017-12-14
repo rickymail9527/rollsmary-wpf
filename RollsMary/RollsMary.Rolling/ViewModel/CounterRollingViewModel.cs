@@ -1985,7 +1985,7 @@ namespace RollsMary.Rolling.ViewModel {
                     UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
                     wOperateRefNo == "" && // 唔係營運數
                     wForeignRefNo == "" && // 唔係海外數
-                    wSessionID != -1 && // 唔係電投數
+                    wSessionID == -1 && // 唔係電投數
                     wIsSkipNation == "N"
                     ) {
                     ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
