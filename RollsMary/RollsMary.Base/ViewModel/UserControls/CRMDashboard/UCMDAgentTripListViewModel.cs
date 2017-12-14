@@ -686,7 +686,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                         }
 
                     } else {
-                        if (__UcMDMonthScheduleVM != null) {
+                        if (__UcMDMonthScheduleVM != null && __UcMDMonthScheduleVM.DateDic != null) {
                             _dt = __UcMDMonthScheduleVM.DateDic.Keys.FirstOrDefault();
                         }
                         if (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString()) {
