@@ -473,8 +473,6 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
-
                 }
 
                 _ProvinceCode_Org = "";
@@ -517,6 +515,10 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log Agent : ", UcAgentVM.wAgentCode, " ", UcAgentVM.wCardCode) +
                     "\r\n"
                     );
+            }
+
+            if (e.PropertyName == "AgentFurtherData") {
+                __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
             }
 
             if (e.PropertyName == "wIsEnabled") {
