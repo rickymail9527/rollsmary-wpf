@@ -348,7 +348,7 @@
                                                     </GridViewColumn>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.txtCRMDept}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wUsrName}" Header="{x:Static lang:Lang.txtStaff}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtByName}" Header="{x:Static lang:Lang.wCreatedBy}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreatedDateTime}" />
                                                 </GridView>
