@@ -231,6 +231,9 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentScheduleRp> GetAgentScheduleAsync(GetAgentCRMBarByKeyRt pRt);
 
+        Task<SUNCRM_GetAgentActivityDateRp> SUNCRM_GetAgentActivityDateAsync(SUNCRM_GetAgentActivityDateRt pRt);
+
+
         Task<GetAgentCommentRp> GetAgentCommentAsync(GetAgentCRMBarByKeyRt pRt);
 
         Task<GetAgentMeetUpRp> GetAgentMeetUpAsync(GetAgentCRMBarByKeyRt pRt);

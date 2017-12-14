@@ -1707,6 +1707,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
+    <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentActivityDateRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrChipCapitalBalRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRt.cs" />

@@ -24415,5 +24415,25 @@
   <data name="txtComplain_Request" xml:space="preserve">
     <value>投訴/需求</value>
   </data>
-  
+  <data name="txtBeforeDay" xml:space="preserve">
+    <value>天前</value>
+  </data>
+<data name="txtRecentContact" xml:space="preserve">
+    <value>最近接觸</value>
+  </data>
+  <data name="txtRecentBooking" xml:space="preserve">
+    <value>最近訂務</value>
+  </data>
+ <data name="txtRecentComplain" xml:space="preserve">
+    <value>最近投訴</value>
+  </data>
+   <data name="txtComingCheckIn" xml:space="preserve">
+    <value>即將入場</value>
+  </data>
+ <data name="txtComingContact" xml:space="preserve">
+    <value>即將接觸</value>
+  </data>
+ <data name="txtComingBooking" xml:space="preserve">
+    <value>即將訂務</value>
+  </data>
 </root>

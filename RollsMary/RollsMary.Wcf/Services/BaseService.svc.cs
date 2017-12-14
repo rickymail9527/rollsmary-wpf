@@ -2046,6 +2046,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SUNCRM_GetAgentActivityDateRp SUNCRM_GetAgentActivityDate(SUNCRM_GetAgentActivityDateRt pRt) {
+            SUNCRM_GetAgentActivityDateRp _rp = new SUNCRM_GetAgentActivityDateRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.SUNCRM_GetAgentActivityDate(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
 
 
 

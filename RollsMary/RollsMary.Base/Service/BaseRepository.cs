@@ -1580,6 +1580,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<SUNCRM_GetAgentActivityDateRp> SUNCRM_GetAgentActivityDateAsync(SUNCRM_GetAgentActivityDateRt pRt) {
+            SUNCRM_GetAgentActivityDateRp _rtn = new SUNCRM_GetAgentActivityDateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNCRM_GetAgentActivityDateAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentCommentRp> GetAgentCommentAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentCommentRp _rtn = new GetAgentCommentRp();
             using (var _client = CreateClient()) {
