@@ -278,6 +278,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Set_ViewModel() {
             this.FunctionCd = ViewModelCode.WORK_LOGBOOK;
+            ModuleTitle = "WORK_LOGBOOK";
             this.TitleName = Lang.typeCRM_UCTASKSHEETLST_Core;
 
             base.Set_ViewModel();
