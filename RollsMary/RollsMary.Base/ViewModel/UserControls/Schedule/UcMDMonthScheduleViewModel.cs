@@ -12,14 +12,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+           // GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDMonthScheduleViewModel>(TypeKey);
         }
 
         public UcMDMonthScheduleViewModel() {
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+
+        }
+
+        public override void Preload() {
+           // GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+           // GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+            base.Preload();
         }
 
 
@@ -84,6 +89,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 }
             }
         }
+        public string BaseParentTypeKey { get; set; }
 
         private double _SelectionOpacity = 0;
         public double SelectionOpacity {
@@ -153,7 +159,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private void SingleDateSendMessage(DateTime dt, Guid pGuid) {
-            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt, pGuid = pGuid };
+            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt, pGuid = pGuid ,pBaseParentTypeKey = this.BaseParentTypeKey};
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
         }
@@ -164,6 +170,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
 
 
+        }
+
+        public void  LoadSelectionChanged(DateTime _dt, Guid pGuid) {
+            OnSelectionChanged(_dt, pGuid);
         }
 
 

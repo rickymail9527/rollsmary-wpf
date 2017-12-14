@@ -142,7 +142,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
-
+                        BaseParentTypeKey = this.TypeKey
                     };
                 }
                 return _UCMDAgentTripListVM;
