@@ -738,7 +738,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         private string FormatYearMth(string pYearMth) {
             string _format = pYearMth;
             if (pYearMth.Length == 6) {
-                _format = pYearMth.Substring(0, 4) + "-" + pYearMth.Substring(2, 2);
+                _format = pYearMth.Substring(0, 4) + "-" + pYearMth.Substring(4, 2);
             }
             return _format;
         }
