@@ -1,5 +1,5 @@
 ﻿using System.Runtime.Serialization;
-
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.DataContext.PlaceContext {
     public partial class GetRollTranInForPlaceByCageV2Result {
@@ -30,6 +30,19 @@ namespace RollsMary.Data.DataContext.PlaceContext {
                 return __wAgentCardCode_Display;
             }
             set { __wAgentCardCode_Display = value; }
+        }
+
+        private BitmapImage _wMDBossPhotoImage;
+        [DataMember]
+        public BitmapImage wMDBossPhotoImage {
+            get {
+
+                return _wMDBossPhotoImage;
+            }
+            set {
+                _wMDBossPhotoImage = value;
+
+            }
         }
 
 
