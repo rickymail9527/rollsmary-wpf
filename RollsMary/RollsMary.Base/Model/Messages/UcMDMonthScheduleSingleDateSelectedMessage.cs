@@ -8,5 +8,7 @@ namespace RollsMary.Base.Model {
 
         public Guid pGuid { get; set; }
 
+        public string pBaseParentTypeKey { get; set; }
+
     }
 }

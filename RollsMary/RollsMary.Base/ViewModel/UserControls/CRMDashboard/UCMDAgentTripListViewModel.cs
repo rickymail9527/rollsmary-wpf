@@ -149,7 +149,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         public UcMDMonthScheduleViewModel UcMDMonthScheduleVM {
             get {
                 if (__UcMDMonthScheduleVM == null) {
-                    __UcMDMonthScheduleVM = new UcMDMonthScheduleViewModel();
+                    __UcMDMonthScheduleVM = new UcMDMonthScheduleViewModel() {
+                        BaseParentTypeKey = this.BaseParentTypeKey
+                    };
                 }
                 return __UcMDMonthScheduleVM;
 
@@ -176,6 +178,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
             }
         }
+
+        public string BaseParentTypeKey { get; set; }
 
         private bool _IsShowSelectDate = false;
         public bool IsShowSelectDate {
@@ -443,13 +447,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
         private Guid __MDAgentTripLastLoadGripMsgGuid = new Guid();
         private void OnSingleDateChanged(UcMDMonthScheduleSingleDateSelectedMessage message) {
-            if (message != null && __MDAgentTripLastLoadGripMsgGuid != message.pGuid) {
+            if (message != null && this.BaseParentTypeKey == message.pBaseParentTypeKey) {
                 __MDAgentTripLastLoadGripMsgGuid = message.pGuid;
                 LoadAgentTripList(string.Empty, message.pCurrDate);
+
             }
         }
 
-        private async void LoadAgentTripList(string yearMth, DateTime? currDate) {
+        public async void LoadAgentTripList(string yearMth, DateTime? currDate) {
             //String _yearMth = String.Empty;
             //if (!IsSingleDateSelected) {
             //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
@@ -671,9 +676,27 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                     }
 
                     DateTime _dt = new DateTime();
-                    DateTime.TryParse(_dtlRt.pCurrDate.ToString(), out _dt);
+                    bool _isLoad = true;
+                    bool _mthSelected = __UcMDMonthScheduleVM.SelectionColor == "#FFFFFF" ? true : false;
+                    if (_mthSelected) {
+                        if (currDate != null) {
+                            _isLoad = false;
+                        } else {
+                            _isLoad = true;
+                        }
 
-                    if (!string.IsNullOrEmpty(yearMth) || _dtlLst.Count <= 0 || (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString())) {
+                    } else {
+                        if (__UcMDMonthScheduleVM != null && __UcMDMonthScheduleVM.DateDic != null) {
+                            _dt = __UcMDMonthScheduleVM.DateDic.Keys.FirstOrDefault();
+                        }
+                        if (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString()) {
+                            _isLoad = true;
+                        } else {
+                            _isLoad = false;
+                        }
+                    }
+
+                    if (_isLoad) {
                         MDAgentTripDataList = _tripDataLst;
                     }
 

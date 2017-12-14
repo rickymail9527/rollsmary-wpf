@@ -16,6 +16,7 @@ using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -1041,7 +1042,8 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
-                        VisSearchPanel = System.Windows.Visibility.Visible
+                        VisSearchPanel = System.Windows.Visibility.Visible,
+                        BaseParentTypeKey = this.TypeKey
                     };
                 }
                 return _UCMDAgentTripListVM;
@@ -1712,6 +1714,8 @@ namespace RollsMary.Marketing.ViewModel {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
+
+
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             if (_message != null && !string.IsNullOrEmpty(_message.wGroupTypeCode)) {

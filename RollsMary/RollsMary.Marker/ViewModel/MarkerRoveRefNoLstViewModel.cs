@@ -85,8 +85,8 @@ namespace RollsMary.Marker.ViewModel {
                 foreach (var item in __tempSaveRecord) {
                     string _manualNo = item.wRoveRefNo.Contains("-") ? item.wRoveRefNo.Split('-')[1] : item.wRoveRefNo;
 
-                    if (_manualNo != null) {
-                        if (!__reg.IsMatch(__IOUTranSetDef.wRoveRefNo_ManualNo)) {
+                    if (!string.IsNullOrEmpty(_manualNo)) {
+                        if (!__reg.IsMatch(_manualNo)) {
                             ShowMessage(DialogType.Caution, String.Format("{0}{1}", Lang.txtRoveRefNo, Lang.txtAccecptNumericOnly));
                             return false;
                         }
