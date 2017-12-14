@@ -50,6 +50,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -106,65 +114,74 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public async void GetAgentPreferenceAndInterest(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
-            try {
-                GetAgentPreferenceAndInterestRp _rtn = await __repository.GetAgentPreferenceAndInterestAsync(_rt);
-                if (_rtn.wData != null) {
-                    ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult> __AgentPreferenceAndInterestResultLst = new ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult>(_rtn.wData);
-                    HeaderCatList = __AgentPreferenceAndInterestResultLst.GroupBy(g => new { g.wCategory, g.wCategoryName }).Select(g => g.FirstOrDefault()).Select(s => new HeaderCatModel() { wCat = s.wCategory, wCatName = s.wCategoryName, wShowDetail = false }).ToList();
-                    foreach (HeaderCatModel header in HeaderCatList) {
-                        List<SubCatModel> _subCatLst = new List<SubCatModel>();
-                        List<SubCatModel> _tmpSubCatLstNotNegative = new List<SubCatModel>();
-                        List<SubCatModel> _tmpSubCatLstNegative = new List<SubCatModel>();
-                        // _tmpSubCatLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat).GroupBy(g => new { g.wItemType, g.wItemName }).Select(g => g.FirstOrDefault()).Select(s => new SubCatModel() { wSubCat = s.wItemType, wSubCatName = s.wItemName, wCatIsNegative = s.wIsNegative }).ToList();
-                        //喜好
-                        List<DetailPreferenceModel> _notNegativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'N').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Green) }).ToList();
-                        if (_notNegativePreferenceLst != null && _notNegativePreferenceLst.Count() > 0) {
-                            _tmpSubCatLstNotNegative.Add(new SubCatModel() {
-                                wSubCat = Lang.wSubCat_NotNegative,
-                                wSubCatName = Lang.wSubCat_NotNegative,
-                                wCatIsNegative = 'N',
-                                wItemColor = new SolidColorBrush(Colors.Green),
-                                wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FBFBFB")),
-                                wDetailPreferenceLst = _notNegativePreferenceLst
-                            });
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-                        }
+            if (IsShowTab) {
 
-                        //不喜好
-                        List<DetailPreferenceModel> _negativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'Y').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Red) }).ToList();
-                        if (_negativePreferenceLst != null && _negativePreferenceLst.Count() > 0) {
-                            _tmpSubCatLstNotNegative.Add(new SubCatModel() {
-                                wSubCat = Lang.wSubCat_Negative,
-                                wSubCatName = Lang.wSubCat_Negative,
-                                wCatIsNegative = 'Y',
-                                wItemColor = new SolidColorBrush(Colors.Red),
-                                wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FAFAFA")),
-                                wDetailPreferenceLst = _negativePreferenceLst
-                            });
-                        }
+                IsBusy = true;
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
+                try {
+                    GetAgentPreferenceAndInterestRp _rtn = await __repository.GetAgentPreferenceAndInterestAsync(_rt);
+                    if (_rtn.wData != null) {
+                        ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult> __AgentPreferenceAndInterestResultLst = new ObservableCollection<SUNCRM_GetAgentPreferenceAndInterestResult>(_rtn.wData);
+                        HeaderCatList = __AgentPreferenceAndInterestResultLst.GroupBy(g => new { g.wCategory, g.wCategoryName }).Select(g => g.FirstOrDefault()).Select(s => new HeaderCatModel() { wCat = s.wCategory, wCatName = s.wCategoryName, wShowDetail = false }).ToList();
+                        foreach (HeaderCatModel header in HeaderCatList) {
+                            List<SubCatModel> _subCatLst = new List<SubCatModel>();
+                            List<SubCatModel> _tmpSubCatLstNotNegative = new List<SubCatModel>();
+                            List<SubCatModel> _tmpSubCatLstNegative = new List<SubCatModel>();
+                            // _tmpSubCatLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat).GroupBy(g => new { g.wItemType, g.wItemName }).Select(g => g.FirstOrDefault()).Select(s => new SubCatModel() { wSubCat = s.wItemType, wSubCatName = s.wItemName, wCatIsNegative = s.wIsNegative }).ToList();
+                            //喜好
+                            List<DetailPreferenceModel> _notNegativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'N').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Green) }).ToList();
+                            if (_notNegativePreferenceLst != null && _notNegativePreferenceLst.Count() > 0) {
+                                _tmpSubCatLstNotNegative.Add(new SubCatModel() {
+                                    wSubCat = Lang.wSubCat_NotNegative,
+                                    wSubCatName = Lang.wSubCat_NotNegative,
+                                    wCatIsNegative = 'N',
+                                    wItemColor = new SolidColorBrush(Colors.Green),
+                                    wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FBFBFB")),
+                                    wDetailPreferenceLst = _notNegativePreferenceLst
+                                });
 
-                        _subCatLst.AddRange(_tmpSubCatLstNotNegative);
-                        _subCatLst.AddRange(_tmpSubCatLstNegative);
+                            }
 
-                        /*foreach (SubCatModel _subCat in _tmpSubCatLst) {
-                            List<SubCatModel> _tmpDetailLst = new List<SubCatModel>();
+                            //不喜好
+                            List<DetailPreferenceModel> _negativePreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wIsNegative == 'Y').Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName, wItemColor = new SolidColorBrush(Colors.Red) }).ToList();
+                            if (_negativePreferenceLst != null && _negativePreferenceLst.Count() > 0) {
+                                _tmpSubCatLstNotNegative.Add(new SubCatModel() {
+                                    wSubCat = Lang.wSubCat_Negative,
+                                    wSubCatName = Lang.wSubCat_Negative,
+                                    wCatIsNegative = 'Y',
+                                    wItemColor = new SolidColorBrush(Colors.Red),
+                                    wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FAFAFA")),
+                                    wDetailPreferenceLst = _negativePreferenceLst
+                                });
+                            }
 
-                            _subCat.wDetailPreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wItemType == _subCat.wSubCat).Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
-                            _subCatLst.Add(_subCat);
-                            _tmpDetailLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wItemType == _subCat.wSubCat).OrderBy(o => o.wSeqNo).Select(s => new SubCatModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
-                            _subCatLst.AddRange(_tmpDetailLst);
+                            _subCatLst.AddRange(_tmpSubCatLstNotNegative);
+                            _subCatLst.AddRange(_tmpSubCatLstNegative);
+
+                            /*foreach (SubCatModel _subCat in _tmpSubCatLst) {
+                                List<SubCatModel> _tmpDetailLst = new List<SubCatModel>();
+
+                                _subCat.wDetailPreferenceLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wItemType == _subCat.wSubCat).Select(s => new DetailPreferenceModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
+                                _subCatLst.Add(_subCat);
+                                _tmpDetailLst = __AgentPreferenceAndInterestResultLst.Where(w => w.wCategory == header.wCat && w.wItemType == _subCat.wSubCat).OrderBy(o => o.wSeqNo).Select(s => new SubCatModel() { wItemCode = s.wItemType, wItemName = s.wItemName }).ToList();
+                                _subCatLst.AddRange(_tmpDetailLst);
 
 
-                        }
-                        */
-                        header.wSubCatLst = _subCatLst;
-                    };
+                            }
+                            */
+                            header.wSubCatLst = _subCatLst;
+                        };
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 
@@ -214,7 +231,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_PREFERENCE":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentPreferenceAndInterest(wAgentCodeIn);
+                    }
                     break;
             }
         }

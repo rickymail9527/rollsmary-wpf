@@ -40,7 +40,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
 
+        private string __wCommentType;
+        public string wCommentType {
+            get { return __wCommentType; }
+            set {
+                Set(() => wCommentType, ref __wCommentType, value);
+            }
+        }
 
         private string __wRecentCount;
         public string wRecentCount {
@@ -196,7 +210,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "CRMBAR_COMMENTREQUEST":
                 case "CRMBAR_COMMENTCOMPLAIN":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentComment(wAgentCodeIn, wCommentType);
+                    }
                     break;
 
                 case "SHOWRECENT":
@@ -221,21 +237,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             wRecentTitle = Lang.txtRecent + wTitle;
             wPastTitle = Lang.txtPast + wTitle;
 
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn,
-                CommentType = pCommentType
-            };
-            try {
-                GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
-                if (_rtn.wData != null) {
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
+            if (wCommentType != pCommentType)
+                wCommentType = pCommentType;
+            if (IsShowTab) {
+                IsBusy = true;
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn,
+                    CommentType = pCommentType
+                };
+                try {
+                    GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
+                    if (_rtn.wData != null) {
 
-                    RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("PENDING")).ToList());
-                    wRecentCount = "(" + RecentList.Count().ToString() + ")";
-                    PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("SETTLED") || x.wStatus.Equals("CANCELED")).ToList());
-                    wPastCount = "(" + PastList.Count().ToString() + ")";
+                        RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("PENDING")).ToList());
+                        wRecentCount = "(" + RecentList.Count().ToString() + ")";
+                        PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("SETTLED") || x.wStatus.Equals("CANCELED")).ToList());
+                        wPastCount = "(" + PastList.Count().ToString() + ")";
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 

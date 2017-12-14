@@ -30,6 +30,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFurtherInfoByAgentCodeUC")]
+        GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTransferCentre")]
         SetTransferCentreRp SetTransferCentre(SetTransferCentreRt pRt);
 

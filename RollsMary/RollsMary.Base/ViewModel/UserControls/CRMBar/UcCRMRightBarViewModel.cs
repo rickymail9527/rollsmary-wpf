@@ -212,6 +212,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentCommentComplainViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
             UcCRMBarAgentPreferenceAndInterestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
             UcCRMBarAgentMeetUpViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMRightBarAgentPerformanceViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCommentRequestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentScheduleV2ViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+
         }
 
         public void UpdateAuthorized(AuthorizedModel pAuthorized) {
@@ -224,6 +228,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentPreferenceAndInterestViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentMeetUpViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMRightBarAgentPerformanceViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentScheduleV2ViewModel.UpdateAuthorized(pAuthorized);
         }
         #endregion
 

@@ -19,205 +19,211 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
         mc:Ignorable="d ignore"
         d:DesignWidth="300">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
 
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
 
-    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" >
-        <StackPanel.Resources>
-            <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
-                <Setter Property="Width" Value="25" />
+            <StackPanel.Resources>
+                <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
+                    <Setter Property="Width" Value="25" />
 
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type Button}">
-                            <Border x:Name="border" Background="Transparent">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" Width="11" Height="6" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Cursor" Value="Hand" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border x:Name="border" Background="Transparent">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" Width="11" Height="6" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Cursor" Value="Hand" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
 
-            <Style x:Key="ButtonStyle_ShowSubDetail" TargetType="Button">
-                <Setter Property="Width" Value="25" />
+                <Style x:Key="ButtonStyle_ShowSubDetail" TargetType="Button">
+                    <Setter Property="Width" Value="25" />
 
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type Button}">
-                            <Border x:Name="border" Background="Transparent">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" Width="20" Height="20" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Cursor" Value="Hand" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border x:Name="border" Background="Transparent">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" Width="20" Height="20" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Cursor" Value="Hand" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
 
-            <Style x:Key="ToggleButtonStyle_ShowSubDetail" TargetType="ToggleButton">
-                <Setter Property="Height" Value="30" />
+                <Style x:Key="ToggleButtonStyle_ShowSubDetail" TargetType="ToggleButton">
+                    <Setter Property="Height" Value="30" />
 
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type ToggleButton}">
-                            <Border x:Name="border" Background="Transparent">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" Width="20" Height="20" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Cursor" Value="Hand" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                <Border x:Name="border" Background="Transparent">
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png" Width="20" Height="20" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Cursor" Value="Hand" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
 
-        </StackPanel.Resources>
+            </StackPanel.Resources>
 
-        <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWTAB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
+            <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWTAB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
 
-        <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
 
-            <DockPanel DockPanel.Dock="Top">
-                <StackPanel Orientation="Vertical">
-                    <Grid Margin="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <ItemsControl ItemsSource="{Binding HeaderCatList }" x:Name="HeaderLst">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <!--<UniformGrid Columns="1" />-->
-                                    <StackPanel />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Vertical">
-                                        <StackPanel Orientation="Horizontal" Margin="5,5,0,0">
-                                            <!--<Image Source="{Binding wSubjectImagePath}" Width="14" Height="14" Margin="2,0,0,0"/>
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Vertical">
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ItemsControl ItemsSource="{Binding HeaderCatList }" x:Name="HeaderLst">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <!--<UniformGrid Columns="1" />-->
+                                        <StackPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical">
+                                            <StackPanel Orientation="Horizontal" Margin="5,5,0,0">
+                                                <!--<Image Source="{Binding wSubjectImagePath}" Width="14" Height="14" Margin="2,0,0,0"/>
                                             <TextBlock Text="{Binding wSubject}"  HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarLargeSubject}"/>-->
-                                            <!--<TextBlock Text="{Binding wCatName}"  HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarLargeSubject}"/>-->
+                                                <!--<TextBlock Text="{Binding wCatName}"  HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarLargeSubject}"/>-->
 
-                                            <!--<ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWIN" Style="{StaticResource ToggleButtonStyle_ShowSubDetail}">-->
-                                            <ToggleButton VerticalAlignment="Top" DataContext="{Binding}" CommandParameter="{Binding}"
+                                                <!--<ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWIN" Style="{StaticResource ToggleButtonStyle_ShowSubDetail}">-->
+                                                <ToggleButton VerticalAlignment="Top" DataContext="{Binding}" CommandParameter="{Binding}"
                                                         Command="{Binding DataContext.ShowDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type Grid}, Mode=FindAncestor}}" Style="{StaticResource ToggleButtonStyle_ShowSubDetail}">
-                                                <ToggleButton.Template>
-                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                                        <Border x:Name="border" Background="#ffffff">
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left" Height="30" VerticalAlignment="Top" >
-                                                                <Grid>
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="250" />
-                                                                        <ColumnDefinition Width="50" />
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="*" />
-                                                                    </Grid.RowDefinitions>
-                                                                    <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0">
-                                                                        <TextBlock Text="{Binding wCatName}" Style="{StaticResource TextStyle_CRMBarHeader_Sub}" Margin="10,0,0,0"/>
-                                                                    </StackPanel>
-                                                                    <Image Grid.Column="1" Grid.Row="0" Source="{Binding wArrowImage}" Width="20" Height="20" Margin="20,0,0,0"/>
-                                                                </Grid>
-                                                            </StackPanel>
-                                                        </Border>
-                                                    </ControlTemplate>
-                                                </ToggleButton.Template>
-                                            </ToggleButton>
-                                        </StackPanel>
+                                                    <ToggleButton.Template>
+                                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                            <Border x:Name="border" Background="#ffffff">
+                                                                <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left" Height="30" VerticalAlignment="Top" >
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="250" />
+                                                                            <ColumnDefinition Width="50" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="*" />
+                                                                        </Grid.RowDefinitions>
+                                                                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0">
+                                                                            <TextBlock Text="{Binding wCatName}" Style="{StaticResource TextStyle_CRMBarHeader_Sub}" Margin="10,0,0,0"/>
+                                                                        </StackPanel>
+                                                                        <Image Grid.Column="1" Grid.Row="0" Source="{Binding wArrowImage}" Width="20" Height="20" Margin="20,0,0,0"/>
+                                                                    </Grid>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </ToggleButton.Template>
+                                                </ToggleButton>
+                                            </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" x:Name="SubCat">
-                                            <!--<StackPanel.Style>
+                                            <StackPanel Orientation="Vertical" x:Name="SubCat">
+                                                <!--<StackPanel.Style>
                                                 <Style TargetType="StackPanel">
                                                     <Style.Triggers>-->
-                                            <!--</Style.Triggers>
+                                                <!--</Style.Triggers>
                                                 </Style>
                                             </StackPanel.Style>-->
-                                            <Grid Margin="0">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <!--<Grid.RowDefinitions>
+                                                <Grid Margin="0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <!--<Grid.RowDefinitions>
                                                     <RowDefinition Height="*" />
                                                 </Grid.RowDefinitions>-->
-                                                <ItemsControl ItemsSource="{Binding wSubCatLst }">
-                                                    <ItemsControl.ItemsPanel>
-                                                        <ItemsPanelTemplate>
-                                                            <!--<UniformGrid Columns="1" />-->
-                                                            <StackPanel/>
-                                                        </ItemsPanelTemplate>
-                                                    </ItemsControl.ItemsPanel>
-                                                    <ItemsControl.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <StackPanel Margin="0,0,0,0" Background="{Binding wSubCatBackground}">
-                                                                <StackPanel Margin="5,10,0,0" Orientation="Horizontal">
-                                                                    <Image Source="{Binding wTypeImage}" Width="20" Height="20" Margin="10,0,0,0"/>
-                                                                    <TextBlock Text="{Binding wSubCatName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarLargeSubject}" Margin="5,0,0,0"/>
-                                                                    <Image Source="{Binding wItemImage}" Width="5" Height="5" Margin="-20,0,0,0"/>
-                                                                    <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDetailText}" Margin="5,0,0,0"/>
-                                                                </StackPanel>
-                                                                <StackPanel Orientation="Vertical" x:Name="DetailLst">
-                                                                    <!--<StackPanel.Style>
+                                                    <ItemsControl ItemsSource="{Binding wSubCatLst }">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <!--<UniformGrid Columns="1" />-->
+                                                                <StackPanel/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Margin="0,0,0,0" Background="{Binding wSubCatBackground}">
+                                                                    <StackPanel Margin="5,10,0,0" Orientation="Horizontal">
+                                                                        <Image Source="{Binding wTypeImage}" Width="20" Height="20" Margin="10,0,0,0"/>
+                                                                        <TextBlock Text="{Binding wSubCatName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarLargeSubject}" Margin="5,0,0,0"/>
+                                                                        <Image Source="{Binding wItemImage}" Width="5" Height="5" Margin="-20,0,0,0"/>
+                                                                        <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDetailText}" Margin="5,0,0,0"/>
+                                                                    </StackPanel>
+                                                                    <StackPanel Orientation="Vertical" x:Name="DetailLst">
+                                                                        <!--<StackPanel.Style>
                                                 <Style TargetType="StackPanel">
                                                     <Style.Triggers>-->
-                                                                    <!--</Style.Triggers>
+                                                                        <!--</Style.Triggers>
                                                 </Style>
                                             </StackPanel.Style>-->
-                                                                    <Grid Margin="0">
-                                                                        <Grid.ColumnDefinitions>
-                                                                            <ColumnDefinition Width="*" />
-                                                                        </Grid.ColumnDefinitions>
-                                                                        <ItemsControl ItemsSource="{Binding wDetailPreferenceLst }">
-                                                                            <ItemsControl.ItemsPanel>
-                                                                                <ItemsPanelTemplate>
-                                                                                    <UniformGrid Columns="1" />                                                                                 
-                                                                                </ItemsPanelTemplate>
-                                                                            </ItemsControl.ItemsPanel>
-                                                                            <ItemsControl.ItemTemplate>
-                                                                                <DataTemplate>
-                                                                                    <StackPanel Margin="5,5,0,0" Orientation="Horizontal">
-                                                                                        <Image Source="{Binding wItemImage}" Width="5" Height="5" Margin="15,0,0,0"/>
-                                                                                        <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Margin="15,0,0,0" Style="{StaticResource TextStyle_CRMBarDetailText}" Foreground="{Binding wItemColor}"/>
-                                                                                    </StackPanel>
-                                                                                </DataTemplate>
-                                                                            </ItemsControl.ItemTemplate>
+                                                                        <Grid Margin="0">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="*" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <ItemsControl ItemsSource="{Binding wDetailPreferenceLst }">
+                                                                                <ItemsControl.ItemsPanel>
+                                                                                    <ItemsPanelTemplate>
+                                                                                        <UniformGrid Columns="1" />
+                                                                                    </ItemsPanelTemplate>
+                                                                                </ItemsControl.ItemsPanel>
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Margin="5,5,0,0" Orientation="Horizontal">
+                                                                                            <Image Source="{Binding wItemImage}" Width="5" Height="5" Margin="15,0,0,0"/>
+                                                                                            <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Margin="15,0,0,0" Style="{StaticResource TextStyle_CRMBarDetailText}" Foreground="{Binding wItemColor}"/>
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
 
-                                                                        </ItemsControl>
-                                                                    </Grid>
+                                                                            </ItemsControl>
+                                                                        </Grid>
 
+                                                                    </StackPanel>
                                                                 </StackPanel>
-                                                            </StackPanel>
-                                                        </DataTemplate>
-                                                    </ItemsControl.ItemTemplate>
-                                                </ItemsControl>
-                                            </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Grid>
 
+                                            </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding wShowDetail}" Value="True">
-                                            <Setter TargetName="SubCat" Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding wShowDetail}" Value="False">
-                                            <Setter TargetName="SubCat" Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </Grid>
-                </StackPanel>
-            </DockPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding wShowDetail}" Value="True">
+                                                <Setter TargetName="SubCat" Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding wShowDetail}" Value="False">
+                                                <Setter TargetName="SubCat" Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
         </StackPanel>
-    </StackPanel>
+    </DockPanel>
 </local:BaseCore>
 
 

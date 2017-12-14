@@ -359,9 +359,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()
                                                 };
-                        string[] _MDStaffFollowSMSLst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
-                                                SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
-                                                SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
+                        string[] _MDStaffFollowSMSLst = {
                                                 SMSTemplateType.SMS_CREDIT.ToString()};
 
                         switch (pRt.pSMSType) {

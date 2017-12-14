@@ -3632,7 +3632,7 @@ namespace RollsMary.Agent.ViewModel {
                         MemoryStream _ms = new MemoryStream();
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
-                        if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
+                        if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
                             BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
 
                             _ms = new MemoryStream();
@@ -3648,10 +3648,12 @@ namespace RollsMary.Agent.ViewModel {
                             var writer = new BinaryWriter(stream);
                             writer.Write(_ms.ToArray());
                         }
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                     } catch (Exception ex) {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
                     }
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 }
             }
         }

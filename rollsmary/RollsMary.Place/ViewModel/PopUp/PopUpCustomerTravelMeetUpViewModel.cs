@@ -942,19 +942,24 @@ namespace RollsMary.Place.ViewModel.PopUp {
             if (curGetRollTranInForPlaceByCageV2 != null) {
                 _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
                 _model.wMDContactRID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
-                _model.wMDUpdBy = LoginInfo.wUserRid ?? 0;
+                _model.wMDUpdBy = this.UpdateUserRid ?? 0;
                 _model.wAgentType = curGetRollTranInForPlaceByCageV2.wAgentType;
                 _model.wFieldIdentity = string.Empty;
                 _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
-                //if (ParamIn.bFunctionCd == "ONSITECONTACT") {
-                //    _model.wOnSiteContactBy = _model.wMDUpdBy;
-                //} else {
-                //    _model.wMDFollowBy = _model.wMDUpdBy;
-                //}
-                _model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;
-                _model.wMDFollowBy = _model.wMDFollowBy ?? 0;
+                //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
+               // MD 原跟進接觸 同一樣
+               // 用SAVE 資料的經手人 密碼 去UPDATE
+                if (SelectedMDType == "A") {
+                    _model.wOnSiteContactBy = _model.wMDUpdBy;
+                    _model.wMDFollowBy = MDContactNotesData.wFollowBy;
+                } else {
+                    _model.wOnSiteContactBy = MDContactNotesData.wOnSiteContactBy;
+                    _model.wMDFollowBy = _model.wMDUpdBy;
+                }
+                //_model.wOnSiteContactBy = _model.wMDUpdBy ?? 0;
+                //_model.wMDFollowBy = _model.wMDFollowBy ?? 0;
                 _model.wMDUpdDt = DateTime.UtcNow.AddHours(8);
             }
 

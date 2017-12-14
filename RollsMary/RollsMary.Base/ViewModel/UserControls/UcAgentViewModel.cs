@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Model.Messages;
 using RollsMary.Base.View.Popup;
 using RollsMary.Helpers.SerialPort;
 using RollsMary.Share.Global;
@@ -12,6 +13,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -148,7 +150,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private void OnShowAgentRemarkCommand() {
             if (AgentData != null) {
-                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = AgentRemarkList, bAgentCodeIn = AgentData.wAgentCodeIn });
+                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = AgentData.wAgentCodeIn });
             }
         }
 
@@ -300,22 +302,20 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 isVisbrdAccountType = (string.IsNullOrEmpty(AgentData.wAccountType)) ? Visibility.Collapsed : Visibility.Visible;
                 isVisbrdAgentType = (!string.IsNullOrEmpty(AgentData.wAgentType)) ? Visibility.Visible : Visibility.Collapsed;
-                isVisbrdHighDeposit = (((AgentData.wGrpTotAmt_Cash ?? 0) + (AgentData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdLevelType = (!string.IsNullOrEmpty(AgentData.wLevelType)) ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdNew = (DateTime.UtcNow.AddHours(8).Subtract(AgentData.wCreateDate).Days < 15) ? Visibility.Visible : Visibility.Collapsed;
-                isVisbrdShare = (AgentData.wCapitalAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
-                isVisbrdShareInt = (AgentData.wMthInterestAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
+
                 isVisbrdStoreLock = (AgentData.wStoreLock == 'Y') ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdMissingIVRPwd = string.IsNullOrEmpty(AgentData.wIVRPwd) ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdMarketLevelType = (AgentData.wMarketLevelType != "EMPTY") ? Visibility.Visible : Visibility.Collapsed;
 
+                ShowAgentRemark();
+                //if (!string.IsNullOrEmpty(__ParentFunctionCd) && AgentData != null && ((AgentData.wHighImportance ?? 0) > 0 || AgentData.wHasLabel == "Y")) {
+                //    Vis_AgentRemark = true;
 
-                if (!string.IsNullOrEmpty(__ParentFunctionCd) && AgentData != null && ((AgentData.wHighImportance ?? 0) > 0 || AgentData.wHasLabel == "Y")) {
-                    Vis_AgentRemark = true;
-                    ShowAgentRemark();
-                } else {
-                    Vis_AgentRemark = false;
-                }
+                //} else {
+                //    Vis_AgentRemark = false;
+                //}
 
                 wAgentCodeIn = AgentData.wAgentCodeIn;
 
@@ -327,23 +327,75 @@ namespace RollsMary.Base.ViewModel.UserControls {
             __ChangeCardCodeOnly = true;
         }
 
-        private async void ShowAgentRemark() {
-            // var __FunctionCd = (__ParentVM.GetType().GetField("FunctionCd").GetValue(__ParentVM) ?? "").ToString();
-            string _AgentCodeIn = AgentData.wAgentCodeIn;
 
-            var rt = new GetAgentRemarkHistoryRt() {
-                pAgentCodeIn = AgentData.wAgentCodeIn,
-                pCompNo = LoginInfo.wCompNo,
-                pUserRid = LoginInfo.wUserRid,
-                pForFunc = GetRemarkFunctionCode(__ParentFunctionCd)
-            };
-            var rp = await __repository.GetAgentRemarkHistoryList(rt);
-            if (rp != null && SysInfo.IsOK(rp.msg) && rp.mLst != null) {
-                AgentRemarkList = rp.mLst;
 
+        private void ShowAgentRemark() {
+            var _taskLst = new List<Task>();
+            _taskLst.Add(Task.Factory.StartNew(() => LoadAgentFurtherInfo()));
+            _taskLst.Add(Task.Factory.StartNew(() => LoadAgentRemark()));
+            _taskLst.Add(Task.Factory.StartNew(() => LoadAgentLabel()));
+
+            Task.WaitAll(_taskLst.ToArray());
+            if (AgentRemarkList != null || AgentLabelList != null) {
                 if (IsShowAgentRemark)
-                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = rp.mLst, bAgentCodeIn = _AgentCodeIn });
+                    CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = AgentLabelList }, bAgentCodeIn = AgentData.wAgentCodeIn });
             }
+        }
+
+        private async Task LoadAgentFurtherInfo() {
+            try {
+                var rt = new GetAgentFurtherInfoByAgentCodeUCRt() {
+                    pAgentCodeIn = AgentData.wAgentCodeIn,
+                    pCompNo = LoginInfo.wCompNo,
+                    pUserRid = LoginInfo.wUserRid,
+                    pIncludeTerminate = IncludeTerminate
+                };
+                var rp = await __repository.GetAgentFurtherInfoByAgentCodeUCAsync(rt);
+                if (rp != null && SysInfo.IsOK(rp.msg)) {
+                    AgentFurtherData = rp.mAgentFurtherData;
+                    isVisbrdHighDeposit = (((AgentFurtherData.wStoreCashChip ?? 0) + (AgentFurtherData.wMthInterestAmt ?? 0)) >= 10000000) ? Visibility.Visible : Visibility.Collapsed;
+                    isVisbrdShare = (AgentFurtherData.wCapitalAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
+                    isVisbrdShareInt = (AgentFurtherData.wMthInterestAmt > 0) ? Visibility.Visible : Visibility.Collapsed;
+
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+
+        }
+
+        private async Task LoadAgentRemark() {
+            try {
+                var rt = new GetAgentRemarkHistoryRt() {
+                    pAgentCodeIn = AgentData.wAgentCodeIn,
+                    pCompNo = LoginInfo.wCompNo,
+                    pUserRid = LoginInfo.wUserRid,
+                    pForFunc = GetRemarkFunctionCode(__ParentFunctionCd)
+                };
+                var rp = await __repository.GetAgentRemarkHistoryList(rt);
+                if (rp != null && SysInfo.IsOK(rp.msg) && rp.mLst != null) {
+                    AgentRemarkList = rp.mLst;
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+
+        }
+
+        private async Task LoadAgentLabel() {
+            try {
+                GetAgentLabelRp _u = await __repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = AgentData.wAgentCodeIn, pType = "AGENTSUMMARY", pLang = LoginInfo.wUsrSysLang });
+                AgentLabelList = null;
+
+                if (_u.wRecordCount > 0) {
+                    AgentLabelList = _u.wLst.ToList();
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+
         }
 
         private async void Load_AgentIdentity() {
@@ -377,7 +429,23 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private int _wAgentCodeMinWidth = 120;
+        private GetAgentFurtherInfoByAgentCode_UserControlResult __agentFurtherData;
+        public GetAgentFurtherInfoByAgentCode_UserControlResult AgentFurtherData {
+            get { return __agentFurtherData; }
+            set {
+                Set(() => AgentFurtherData, ref __agentFurtherData, value);
+            }
+        }
+
+        private List<GetAgentLabelResult> __agentLabelList;
+        public List<GetAgentLabelResult> AgentLabelList {
+            get { return __agentLabelList; }
+            set {
+                Set(() => AgentLabelList, ref __agentLabelList, value);
+            }
+        }
+
+        private int _wAgentCodeMinWidth = 100;
         public int wAgentCodeMinWidth { get { return _wAgentCodeMinWidth; } set { Set(() => wAgentCodeMinWidth, ref _wAgentCodeMinWidth, value); } }
 
         private string _wAgentCodeText = Lang.wAgentCode;

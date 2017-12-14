@@ -20,248 +20,27 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
         mc:Ignorable="d ignore"
         d:DesignWidth="300">
-  
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
 
-    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" >
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
 
-        <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWSUB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
+            <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWSUB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
             <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" Visibility="{Binding IsShowSub, Converter={StaticResource BoolToVisibilityConverter}}" >
 
-            <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderInVM}" />
-            <!--</Border>-->
+                <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderInVM}" />
+                <!--</Border>-->
 
-            <StackPanel Visibility="{Binding IsShowIn, Converter={StaticResource BoolToVisibilityConverter}}" >
-            <!--<StackPanel>-->
-            <Grid Margin="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <ItemsControl ItemsSource="{Binding InDetailList }">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="1" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <DockPanel  DockPanel.Dock="Top">
-                                    <StackPanel>
-
-                                        <DockPanel  DockPanel.Dock="Top">
-                                            <StackPanel Orientation="Vertical">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-
-                                                            <ColumnDefinition Width="100" />
-                                                            <ColumnDefinition Width="50" />
-                                                            <ColumnDefinition Width="50"/>
-                                                            <ColumnDefinition Width="100" />
-
-                                                        </Grid.ColumnDefinitions>
-
-                                                        <Grid.RowDefinitions>
-                                                            <RowDefinition Height="*" />
-
-                                                        </Grid.RowDefinitions>
-                                                        <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wCompCName}"  HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarTitle}"/>
-                                                        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="0">
-                                                            <TextBlock Text="{Binding wDay}"  HorizontalAlignment="right" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarSubject}"/>
-                                                            <TextBlock Text="{x:Static lang:Lang.txtday}" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarSubject}"/>
-                                                        </StackPanel>
-
-                                                        <Border Grid.Column="2" Grid.Row="0" HorizontalAlignment="right" Margin="2,0,0,0">
-                                                            <Border.Background>
-                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                    <GradientStop Color="#ecf5fe" Offset="0.5" />
-                                                                    <!--<GradientStop Color="#848484" Offset="0.5" />-->
-                                                                </LinearGradientBrush>
-                                                            </Border.Background>
-
-                                                            <TextBlock Text="{Binding wAgentType}"   Style="{StaticResource TextStyle_CRMBarTitle_Sub}"/>
-                                                        </Border>
-
-                                                        <Border Grid.Column="3" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                                            <Border.Background>
-                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                    <GradientStop Color="#ecf5fe" Offset="0.5" />
-                                                                    <!--<GradientStop Color="#848484" Offset="0.5" />-->
-                                                                </LinearGradientBrush>
-                                                            </Border.Background>
-                                                            <StackPanel  VerticalAlignment="Center" Orientation="Horizontal">
-                                                                <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-person-grey-small@2x.png" Width="12" Height="12" Margin="2,0,0,0"/>
-                                                                <TextBlock Text="{Binding wCustCName}"  HorizontalAlignment="right" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarTitle_Sub}"/>
-                                                            </StackPanel>
-                                                        </Border>
-
-                                                    </Grid>
-                                                </StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions>
-
-                                                            <ColumnDefinition Width="150" />
-                                                            <ColumnDefinition Width="150" />
-
-
-                                                        </Grid.ColumnDefinitions>
-
-                                                        <Grid.RowDefinitions>
-                                                            <RowDefinition Height="*" />
-
-                                                        </Grid.RowDefinitions>
-                                                        <Border Grid.Column="0" Grid.Row="0">
-                                                            <DockPanel Background="#ecf5fe">
-                                                                <Grid>
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="50" />
-                                                                        <ColumnDefinition Width="95" />
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="*" />
-                                                                        <RowDefinition Height="*" />
-                                                                    </Grid.RowDefinitions>
-                                                                    <TextBlock Grid.Column="0" Grid.RowSpan="2" Text="{x:Static lang:Lang.txtIn}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarLargeTitle}"  VerticalAlignment="Center"/>
-                                                                    <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wStartDate}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
-                                                                    <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wStartTime}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
-                                                                </Grid>
-                                                            </DockPanel>
-                                                        </Border>
-                                                        <Border Grid.Column="1" Grid.Row="0" Margin="5,0,0,0">
-                                                            <DockPanel Background="#ecf5fe">
-                                                                <Grid>
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="50" />
-                                                                        <ColumnDefinition Width="95" />
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="*" />
-                                                                        <RowDefinition Height="*" />
-                                                                    </Grid.RowDefinitions>
-                                                                    <TextBlock Grid.Column="0" Grid.RowSpan="2" Text="{x:Static lang:Lang.txtOut}" HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarLargeTitle}" VerticalAlignment="Center"/>
-                                                                    <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wEndDate}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
-                                                                    <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wEndTime}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
-                                                                </Grid>
-                                                            </DockPanel>
-                                                        </Border>
-                                                    </Grid>
-                                                </StackPanel>
-
-                                                <StackPanel Orientation="Horizontal">
-                                                    <DockPanel>
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-
-                                                                <ColumnDefinition Width="25" />
-                                                                <ColumnDefinition Width="75" />
-
-                                                            </Grid.ColumnDefinitions>
-
-                                                            <Grid.RowDefinitions>
-                                                                <RowDefinition Height="25" />
-                                                                <RowDefinition Height="25" />
-                                                                <RowDefinition Height="25" />
-                                                                <RowDefinition Height="25" />
-
-                                                            </Grid.RowDefinitions>
-
-
-                                                            <Image Grid.Column="0" Grid.Row="0" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-currency-red@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
-                                                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wCurrCode}"  HorizontalAlignment="Right" Margin="0,0,2,0" VerticalAlignment="Center"/>
-
-
-                                                            <Image Grid.Column="0" Grid.Row="1" Source="{Binding wWinLossImage}" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
-                                                            <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                                                                <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" VerticalAlignment="Center"/>
-                                                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Margin="2,0,0,0"/>
-                                                            </StackPanel>
-
-
-                                                            <Image Grid.Column="0" Grid.Row="2" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-rolling-red@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
-                                                            <TextBlock  Grid.Column="1" Grid.Row="2" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" VerticalAlignment="Center"/>
-
-
-                                                            <Image Grid.Column="0" Grid.Row="3" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-Capital@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
-                                                            <StackPanel Grid.Column="1" Grid.Row="3" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" />
-                                                                <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Margin="2,0,0,0"/>
-                                                            </StackPanel>
-
-                                                        </Grid>
-                                                    </DockPanel>
-
-                                                    <DockPanel Margin="10,0,0,2">
-                                                        <Grid >
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <ItemsControl ItemsSource="{Binding PathList }">
-                                                                <ItemsControl.ItemsPanel>
-                                                                    <ItemsPanelTemplate>
-                                                                        <UniformGrid Columns="1" />
-                                                                    </ItemsPanelTemplate>
-                                                                </ItemsControl.ItemsPanel>
-                                                                <ItemsControl.ItemTemplate>
-                                                                    <DataTemplate>
-                                                                        <Grid>
-                                                                            <Grid.ColumnDefinitions>
-
-                                                                                <ColumnDefinition Width="35" />
-                                                                                <ColumnDefinition Width="15" />
-                                                                                <ColumnDefinition Width="30" />
-                                                                                <ColumnDefinition Width="20" />
-                                                                                <ColumnDefinition Width="80" />
-
-                                                                            </Grid.ColumnDefinitions>
-
-                                                                            <Grid.RowDefinitions>
-                                                                                <RowDefinition Height="13" />
-
-                                                                            </Grid.RowDefinitions>
-
-                                                                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wDate}"  HorizontalAlignment="Right" Margin="2,0,0,0"  VerticalAlignment="Top"/>
-                                                                            <Image Grid.Column="1" Grid.Row="0" Source="{Binding wPathImage}" Width="10" Height="{Binding wPathImageHeight}" HorizontalAlignment="Center" Margin="2,2,0,0"  VerticalAlignment="Top"/>
-                                                                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wTime}"  HorizontalAlignment="Left" Margin="2,0,0,0"  VerticalAlignment="Top"/>
-                                                                            <Image Grid.Column="3" Grid.Row="0" Source="{Binding wActionImage}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"  VerticalAlignment="Top"/>
-                                                                            <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wRemark}"  HorizontalAlignment="Left" Margin="2,0,0,0"  VerticalAlignment="Top"/>
-                                                                        </Grid>
-                                                                    </DataTemplate>
-                                                                </ItemsControl.ItemTemplate>
-
-                                                            </ItemsControl>
-                                                        </Grid>
-
-                                                    </DockPanel>
-
-
-                                                </StackPanel>
-
-                                            </StackPanel>
-                                        </DockPanel>
-
-                                    </StackPanel>
-
-                                </DockPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-
-                    </ItemsControl>
-                </Grid>
-            </StackPanel>
-
-
-
-            <!--Out-->
-            <StackPanel>
-    
-                <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderOutVM}" />
-                <StackPanel Visibility="{Binding IsShowOut, Converter={StaticResource BoolToVisibilityConverter}}" >
-
+                <StackPanel Visibility="{Binding IsShowIn, Converter={StaticResource BoolToVisibilityConverter}}" >
+                    <!--<StackPanel>-->
                     <Grid Margin="0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <ItemsControl ItemsSource="{Binding OutDetailList }">
+                        <ItemsControl ItemsSource="{Binding InDetailList }">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <UniformGrid Columns="1" />
@@ -337,15 +116,36 @@
                                                             </Grid.RowDefinitions>
                                                             <Border Grid.Column="0" Grid.Row="0">
                                                                 <DockPanel Background="#ecf5fe">
-                                                                    <TextBlock Text="{x:Static lang:Lang.txtIn}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarTitle}"/>
-                                                                    <TextBlock Text="{Binding wStartTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="50" />
+                                                                            <ColumnDefinition Width="95" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="*" />
+                                                                            <RowDefinition Height="*" />
+                                                                        </Grid.RowDefinitions>
+                                                                        <TextBlock Grid.Column="0" Grid.RowSpan="2" Text="{x:Static lang:Lang.txtIn}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarLargeTitle}"  VerticalAlignment="Center"/>
+                                                                        <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wStartDate}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                        <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wStartTime}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    </Grid>
                                                                 </DockPanel>
                                                             </Border>
-                                                            <Border Grid.Column="1" Grid.Row="0">
+                                                            <Border Grid.Column="1" Grid.Row="0" Margin="5,0,0,0">
                                                                 <DockPanel Background="#ecf5fe">
-
-                                                                    <TextBlock Text="{x:Static lang:Lang.txtOut}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarTitle}"/>
-                                                                    <TextBlock Text="{Binding wEndTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="50" />
+                                                                            <ColumnDefinition Width="95" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="*" />
+                                                                            <RowDefinition Height="*" />
+                                                                        </Grid.RowDefinitions>
+                                                                        <TextBlock Grid.Column="0" Grid.RowSpan="2" Text="{x:Static lang:Lang.txtOut}" HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarLargeTitle}" VerticalAlignment="Center"/>
+                                                                        <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wEndDate}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                        <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding wEndTime}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    </Grid>
                                                                 </DockPanel>
                                                             </Border>
                                                         </Grid>
@@ -423,11 +223,11 @@
 
                                                                                 </Grid.RowDefinitions>
 
-                                                                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wDate}"  HorizontalAlignment="Right" Margin="2,0,0,0" />
-                                                                                <Image Grid.Column="1" Grid.Row="0" Source="{Binding wPathImage}" Height="{Binding wPathImageHeight}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"/>
-                                                                                <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wTime}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
-                                                                                <Image Grid.Column="3" Grid.Row="0" Source="{Binding wActionImage}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"/>
-                                                                                <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wRemark}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wDate}"  HorizontalAlignment="Right" Margin="2,0,0,0"  VerticalAlignment="Top"/>
+                                                                                <Image Grid.Column="1" Grid.Row="0" Source="{Binding wPathImage}" Width="10" Height="{Binding wPathImageHeight}" HorizontalAlignment="Center" Margin="2,2,0,0"  VerticalAlignment="Top"/>
+                                                                                <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wTime}"  HorizontalAlignment="Left" Margin="2,0,0,0"  VerticalAlignment="Top"/>
+                                                                                <Image Grid.Column="3" Grid.Row="0" Source="{Binding wActionImage}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"  VerticalAlignment="Top"/>
+                                                                                <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wRemark}"  HorizontalAlignment="Left" Margin="2,0,0,0"  VerticalAlignment="Top"/>
                                                                             </Grid>
                                                                         </DataTemplate>
                                                                     </ItemsControl.ItemTemplate>
@@ -455,9 +255,213 @@
 
 
 
+                <!--Out-->
+                <StackPanel>
+
+                    <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderOutVM}" />
+                    <StackPanel Visibility="{Binding IsShowOut, Converter={StaticResource BoolToVisibilityConverter}}" >
+
+                        <Grid Margin="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ItemsControl ItemsSource="{Binding OutDetailList }">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel  DockPanel.Dock="Top">
+                                            <StackPanel>
+
+                                                <DockPanel  DockPanel.Dock="Top">
+                                                    <StackPanel Orientation="Vertical">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+
+                                                                    <ColumnDefinition Width="100" />
+                                                                    <ColumnDefinition Width="50" />
+                                                                    <ColumnDefinition Width="50"/>
+                                                                    <ColumnDefinition Width="100" />
+
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="*" />
+
+                                                                </Grid.RowDefinitions>
+                                                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wCompCName}"  HorizontalAlignment="Left" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarTitle}"/>
+                                                                <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="0">
+                                                                    <TextBlock Text="{Binding wDay}"  HorizontalAlignment="right" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarSubject}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.txtday}" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarSubject}"/>
+                                                                </StackPanel>
+
+                                                                <Border Grid.Column="2" Grid.Row="0" HorizontalAlignment="right" Margin="2,0,0,0">
+                                                                    <Border.Background>
+                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                            <GradientStop Color="#ecf5fe" Offset="0.5" />
+                                                                            <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                                                                        </LinearGradientBrush>
+                                                                    </Border.Background>
+
+                                                                    <TextBlock Text="{Binding wAgentType}"   Style="{StaticResource TextStyle_CRMBarTitle_Sub}"/>
+                                                                </Border>
+
+                                                                <Border Grid.Column="3" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                                    <Border.Background>
+                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                            <GradientStop Color="#ecf5fe" Offset="0.5" />
+                                                                            <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                                                                        </LinearGradientBrush>
+                                                                    </Border.Background>
+                                                                    <StackPanel  VerticalAlignment="Center" Orientation="Horizontal">
+                                                                        <Image Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-person-grey-small@2x.png" Width="12" Height="12" Margin="2,0,0,0"/>
+                                                                        <TextBlock Text="{Binding wCustCName}"  HorizontalAlignment="right" Margin="2,0,0,0" Style="{StaticResource TextStyle_CRMBarTitle_Sub}"/>
+                                                                    </StackPanel>
+                                                                </Border>
+
+                                                            </Grid>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+
+                                                                    <ColumnDefinition Width="150" />
+                                                                    <ColumnDefinition Width="150" />
+
+
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="*" />
+
+                                                                </Grid.RowDefinitions>
+                                                                <Border Grid.Column="0" Grid.Row="0">
+                                                                    <DockPanel Background="#ecf5fe">
+                                                                        <TextBlock Text="{x:Static lang:Lang.txtIn}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarTitle}"/>
+                                                                        <TextBlock Text="{Binding wStartTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    </DockPanel>
+                                                                </Border>
+                                                                <Border Grid.Column="1" Grid.Row="0">
+                                                                    <DockPanel Background="#ecf5fe">
+
+                                                                        <TextBlock Text="{x:Static lang:Lang.txtOut}" HorizontalAlignment="Left" Margin="2,0,0,0"  Style="{StaticResource TextStyle_CRMBarTitle}"/>
+                                                                        <TextBlock Text="{Binding wEndTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="5,0,5,0"/>
+                                                                    </DockPanel>
+                                                                </Border>
+                                                            </Grid>
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <DockPanel>
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions>
+
+                                                                        <ColumnDefinition Width="25" />
+                                                                        <ColumnDefinition Width="75" />
+
+                                                                    </Grid.ColumnDefinitions>
+
+                                                                    <Grid.RowDefinitions>
+                                                                        <RowDefinition Height="25" />
+                                                                        <RowDefinition Height="25" />
+                                                                        <RowDefinition Height="25" />
+                                                                        <RowDefinition Height="25" />
+
+                                                                    </Grid.RowDefinitions>
+
+
+                                                                    <Image Grid.Column="0" Grid.Row="0" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-currency-red@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                                    <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding wCurrCode}"  HorizontalAlignment="Right" Margin="0,0,2,0" VerticalAlignment="Center"/>
+
+
+                                                                    <Image Grid.Column="0" Grid.Row="1" Source="{Binding wWinLossImage}" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                                    <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                                        <TextBlock Text="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                                        <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Margin="2,0,0,0"/>
+                                                                    </StackPanel>
+
+
+                                                                    <Image Grid.Column="0" Grid.Row="2" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-rolling-red@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                                    <TextBlock  Grid.Column="1" Grid.Row="2" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" VerticalAlignment="Center"/>
+
+
+                                                                    <Image Grid.Column="0" Grid.Row="3" Source="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-Capital@2x.png" Width="15" Height="15" Margin="2,0,0,0" VerticalAlignment="Center"/>
+                                                                    <StackPanel Grid.Column="1" Grid.Row="3" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                                        <TextBlock Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"  HorizontalAlignment="Right" Margin="2,0,0,0" />
+                                                                        <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Margin="2,0,0,0"/>
+                                                                    </StackPanel>
+
+                                                                </Grid>
+                                                            </DockPanel>
+
+                                                            <DockPanel Margin="10,0,0,2">
+                                                                <Grid >
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="*" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <ItemsControl ItemsSource="{Binding PathList }">
+                                                                        <ItemsControl.ItemsPanel>
+                                                                            <ItemsPanelTemplate>
+                                                                                <UniformGrid Columns="1" />
+                                                                            </ItemsPanelTemplate>
+                                                                        </ItemsControl.ItemsPanel>
+                                                                        <ItemsControl.ItemTemplate>
+                                                                            <DataTemplate>
+                                                                                <Grid>
+                                                                                    <Grid.ColumnDefinitions>
+
+                                                                                        <ColumnDefinition Width="35" />
+                                                                                        <ColumnDefinition Width="15" />
+                                                                                        <ColumnDefinition Width="30" />
+                                                                                        <ColumnDefinition Width="20" />
+                                                                                        <ColumnDefinition Width="80" />
+
+                                                                                    </Grid.ColumnDefinitions>
+
+                                                                                    <Grid.RowDefinitions>
+                                                                                        <RowDefinition Height="13" />
+
+                                                                                    </Grid.RowDefinitions>
+
+                                                                                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding wDate}"  HorizontalAlignment="Right" Margin="2,0,0,0" />
+                                                                                    <Image Grid.Column="1" Grid.Row="0" Source="{Binding wPathImage}" Height="{Binding wPathImageHeight}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"/>
+                                                                                    <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding wTime}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                                                    <Image Grid.Column="3" Grid.Row="0" Source="{Binding wActionImage}" Width="10" HorizontalAlignment="Center" Margin="2,2,0,0"/>
+                                                                                    <TextBlock Grid.Column="4" Grid.Row="0" Text="{Binding wRemark}"  HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                                                </Grid>
+                                                                            </DataTemplate>
+                                                                        </ItemsControl.ItemTemplate>
+
+                                                                    </ItemsControl>
+                                                                </Grid>
+
+                                                            </DockPanel>
+
+
+                                                        </StackPanel>
+
+                                                    </StackPanel>
+                                                </DockPanel>
+
+                                            </StackPanel>
+
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+
+
+
+                </StackPanel>
             </StackPanel>
         </StackPanel>
-    </StackPanel>
 
-
+    </DockPanel>
 </local:BaseCore>

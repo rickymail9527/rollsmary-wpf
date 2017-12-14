@@ -7,5 +7,7 @@ namespace RollsMary.Base.Model {
 
         public DateTime wStartDate { get; set; }
 
+        public Guid pGuid { get; set; }
+
     }
 }

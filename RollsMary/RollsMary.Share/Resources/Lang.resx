@@ -24685,4 +24685,10 @@
   <data name="SMS_SHAREROLLING_COMPANYGROUP" xml:space="preserve">
     <value>轉碼日結(集團股東)</value>
   </data>
+  <data name="txtTeamAGENT" xml:space="preserve">
+    <value>代理組</value>
+  </data>
+  <data name="txtTeamPLAYER" xml:space="preserve">
+    <value>玩家組</value>
+  </data>
 </root>

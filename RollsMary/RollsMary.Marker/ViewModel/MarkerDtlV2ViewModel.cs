@@ -3849,8 +3849,8 @@ namespace RollsMary.Marker.ViewModel {
 
                             string _SearchAgentType = "AGENT";
 
-                            if (UcAgentVM.AgentData != null) {
-                                if (UcAgentVM.AgentData.wCapitalAmt > 0) {
+                            if (UcAgentVM.AgentFurtherData != null) {
+                                if (UcAgentVM.AgentFurtherData.wCapitalAmt > 0) {
                                     _SearchAgentType = "PARTICIPANT";
                                 }
                             }

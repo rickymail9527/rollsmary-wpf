@@ -61,6 +61,7 @@ namespace RollsMary.Place.ViewModel {
 
         public PlaceCustDtlViewModelV2(Service.IPlaceRepository pRepository) {
             __repository = pRepository;
+            __crmBarV2_OnOff = (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y";
             RightBarClickCommand = new RelayCommand(OnRightBarClickCommand);
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
         }
@@ -887,12 +888,22 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
+
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+
+        }
+
         private void __ucAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //Load Agent Html Info
 
                     if (__crmBarV2_OnOff) {
+                        UpdateCRMBarAuthorized();
                         LoadAgentCRMBar();
                     } else { ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn); }
 

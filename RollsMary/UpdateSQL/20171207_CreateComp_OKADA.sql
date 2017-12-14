@@ -139,8 +139,29 @@ SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.*
 				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
 	*/
 
+-- Set rolling RollCombo Drop Down
+SELECT * 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+	/*	
+		update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43'
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+	*/
 
+-- For BPlaySettle ?
+SELECT * 
+	FROM mSysTable s 
+	WHERE wItemCode='MANILA_COMP' 
+	/*
+		update s SET mst.wValue = '33,34,36,37,38,39,41,30,43'
+			FROM mSysTable s 
+			WHERE wItemCode='MANILA_COMP' 
+	*/
 
+SELECT * 
+	FROM mSysTable s 
+	WHERE wItemCode='MANILA_LOCGRP' 
 
 /***********************************************************************************/
 /*  Check Result */
