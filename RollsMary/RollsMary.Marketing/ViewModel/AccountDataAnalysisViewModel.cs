@@ -29,7 +29,12 @@ namespace RollsMary.Marketing.ViewModel {
                 _spvm.Cleanup();
             }
 
-            #region 業績
+            if (_UcMDChartTopInfoVM != null) {
+                _UcMDChartTopInfoVM.PropertyChanged -= UcMDChartTopInfoVM_PropertyChanged;
+                _UcMDChartTopInfoVM.Cleanup();
+            }
+
+            #region 業績 Cleanup
             if (_UcChartPieAreaVM != null) {
                 _UcChartPieAreaVM.Cleanup();
             }
@@ -64,7 +69,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             #endregion
 
-            #region 入場
+            #region 入場 Cleanup
             if (_UcChartPieAreaCurYearMthPlaceInVM != null) {
                 _UcChartPieAreaCurYearMthPlaceInVM.Cleanup();
             }
@@ -91,7 +96,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             #endregion
 
-            #region 接觸
+            #region 接觸 Cleanup
             if (_UcChartPieAreaContactAgentCntVM != null) {
                 _UcChartPieAreaContactAgentCntVM.Cleanup();
             }
@@ -109,7 +114,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
             #endregion
 
-            #region 借貸
+            #region 借貸 Cleanup
             if (_UcChartPieAreaCreditVM != null) {
                 _UcChartPieAreaCreditVM.Cleanup();
             }
@@ -130,11 +135,46 @@ namespace RollsMary.Marketing.ViewModel {
             }
             #endregion
 
+            #region "排名 Cleanup"
+            if (_UcChartXYRollingBarVM != null) {
+                _UcChartXYRollingBarVM.Cleanup();
+            }
+            if (_UcChartXYWinBarVM != null) {
+                _UcChartXYWinBarVM.Cleanup();
+            }
+            if (_UcChartXYLossBarVM != null) {
+                _UcChartXYLossBarVM.Cleanup();
+            }
+            if (_UcChartXYBarDemandAndComplaintVM != null) {
+                _UcChartXYBarDemandAndComplaintVM.Cleanup();
+            }
+            #endregion
+
+            #region "Tracking Cleanup"
+
+            if (_UCMDAgentListVM != null) {
+                _UCMDAgentListVM.Cleanup();
+            }
+            if (_UCMDNewAssignListVM != null) {
+                _UCMDNewAssignListVM.Cleanup();
+            }
+
+            if (_UCMDTransferListVM != null) {
+                _UCMDTransferListVM.Cleanup();
+            }
+
+            if (_UCMDAgentTripListVM != null) {
+                _UCMDAgentTripListVM.Cleanup();
+            }
+
+            #endregion "Tracking Cleanup"
+
+
             if (_UcTeamMemberListVM != null) {
                 _UcTeamMemberListVM.Cleanup();
             }
 
-            #region 戶口結構
+            #region 戶口結構 Cleanup
             if (_UcChartPieAccountMainStructureVM != null) {
                 _UcChartPieAccountMainStructureVM.Cleanup();
             }
@@ -956,6 +996,7 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UcChartXYBarDemandAndComplaintVM;
             }
         }
+
 
         #region "Tracking"
         private UCMDAgentListViewModel _UCMDAgentListVM;
