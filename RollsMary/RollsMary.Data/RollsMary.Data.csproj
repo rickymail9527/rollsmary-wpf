@@ -1863,6 +1863,8 @@
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementRt.cs" />

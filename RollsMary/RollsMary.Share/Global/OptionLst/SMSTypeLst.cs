@@ -68,6 +68,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MACAU.ToString(), Title = Lang.SMS_SHAREROLLING_MACAU });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MANILA.ToString(), Title = Lang.SMS_SHAREROLLING_MANILA });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MIX.ToString(), Title = Lang.SMS_SHAREROLLING_MIX });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_COMPANYGROUP.ToString(), Title = Lang.SMS_SHAREROLLING_COMPANYGROUP });
 
         }
 

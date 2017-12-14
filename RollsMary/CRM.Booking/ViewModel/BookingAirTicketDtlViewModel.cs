@@ -4535,7 +4535,7 @@ namespace CRM.Booking.ViewModel {
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionBookingAirTicketRt rt) {
             if (new[] { "P", "CL", "UQ", "RF" }.Contains(rt.pBookingAirTicketResult.wBookingStatus ?? "P")) {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingAirTicketResult.wPaymentMethod = (rt.pBookingAirTicketResult.wPaymentMethod ?? "") == "" ? "DA" : rt.pBookingAirTicketResult.wPaymentMethod;
                 rt.pBookingAirTicketResult.wFlightType = (rt.pBookingAirTicketResult.wFlightType ?? "") == "" ? "ONEWAY" : rt.pBookingAirTicketResult.wFlightType;
 

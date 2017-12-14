@@ -1,2 +1,7 @@
 [spq].[GetAgentByAgentCode_UserControl]
 [spq].[GetAgentExtByAgentCodeIn_Rolling]
+
+2017-12-12
+[spa].[SetAgentNation]
+[spa].[ProcessTranLog]
+[spq].[GetEnquiryTranLog]

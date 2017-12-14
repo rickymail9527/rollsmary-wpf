@@ -1151,6 +1151,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
         }
+
+        private string _wIsSkipNation = "N";
+        public string wIsSkipNation {
+            get { return _wIsSkipNation; }
+            set {
+                Set(() => wIsSkipNation, ref _wIsSkipNation, value);
+            }
+        }
         #endregion
 
         #region Set enable
@@ -1977,7 +1985,8 @@ namespace RollsMary.Rolling.ViewModel {
                     UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
                     wOperateRefNo == "" && // 唔係營運數
                     wForeignRefNo == "" && // 唔係海外數
-                    wSessionID != -1 // 唔係電投數                    
+                    wSessionID != -1 && // 唔係電投數
+                    wIsSkipNation == "N"
                     ) {
                     ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
                     __isSaveRolling = false;
@@ -2141,6 +2150,47 @@ namespace RollsMary.Rolling.ViewModel {
                 "\r\n"
                 );
 
+                NationModel _nationModel = new NationModel();
+                if (IsSysEnableNationVM &&
+                            (
+                                _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ||
+                                _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ||
+                                _CityCode_Org != UcNationVM.EnteredCity.wCountryCode
+                            ) || wIsSkipNation == "Y") {
+
+                    string _action = "";
+                    bool _isNew = false;
+
+                    if (_ProvinceCode_Org == "" && _CountyCode_Org == "" && _CityCode_Org == "")
+                        _isNew = true;
+
+
+                    if (UcNationVM.EnteredProvince != null) {
+                        _nationModel.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
+                        _action = _isNew ? "I" : _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ? "U" : "";
+                    }
+
+                    if (UcNationVM.EnteredCounty != null) {
+                        _nationModel.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
+                        _action = _isNew ? "I" : _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ? "U" : "";
+                    }
+                    if (UcNationVM.EnteredCity != null) {
+                        _nationModel.wCityCode = UcNationVM.EnteredCity.wCountryCode;
+                        _action = _isNew ? "I" : _CountyCode_Org != UcNationVM.EnteredCity.wCountryCode ? "U" : "";
+                    }
+
+                    if (wIsSkipNation == "Y")
+                        _action = "S";
+
+                    _nationModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                    _nationModel.wUpdBy = base.UpdateUserRid ?? 0;
+                    _nationModel.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _nationModel.wAuthBy = base.UpdateAuthRid ?? 0;
+                    _nationModel.wActionType = _action;
+                }
+
+
+
                 CreatePopup(typeof(View.Popup.PopupRollingConfirmView), ViewModelCode.COUNTERROLLINGCONFIRM, new Model.RollingConfirmModel() {
                     wRollingCard = _RollTranDtl.wAgentCode + _RollTranDtl.wCardCode,
                     wCName = _RollTranDtl.wCName,
@@ -2182,7 +2232,7 @@ namespace RollsMary.Rolling.ViewModel {
                     }
 
                     List<GetRollTranDtlByTranNoResult> RollTranDtlLst = new List<GetRollTranDtlByTranNoResult>() { _RollTranDtl };
-                    ERollTranRecordInsertXMLRt rt = new ERollTranRecordInsertXMLRt() { pData = RollTranDtlLst.ToArray(), pCompNo = LoginInfo.wCompNo, bUserLineGrp = UcAgentVM.AgentData.wLineGrp };
+                    ERollTranRecordInsertXMLRt rt = new ERollTranRecordInsertXMLRt() { pData = RollTranDtlLst.ToArray(), pCompNo = LoginInfo.wCompNo, bUserLineGrp = UcAgentVM.AgentData.wLineGrp, pNationModel = _nationModel };
                     //LogFatal("\r\n" + LoginInfo.wLoginGuid + "    " + DateTime.UtcNow.AddHours(8) + " SaveData ERollTranRecordInsertXML " + UcAgentVM.wAgentCode + UcAgentVM.wCardCode);
 
                     LogFatal(
@@ -2253,13 +2303,7 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                         LoadData(true);
-                        if (IsSysEnableNationVM &&
-                            (
-                                _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ||
-                                _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ||
-                                _CityCode_Org != UcNationVM.EnteredCity.wCountryCode
-                            ))
-                            SetAgentExt();
+
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
                             long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
@@ -2351,6 +2395,10 @@ namespace RollsMary.Rolling.ViewModel {
 
                         SaveStatus = "Success";
                         SetQuickTranRequest();
+
+                        if (_rtn.wAgentMsg != "" && _rtn.wAgentMsg != "OK") {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn.wAgentMsg);
+                        }
 
                     } else {
                         SaveStatus = "Error";
@@ -3307,43 +3355,6 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 SetQuickTranRequestWithLoginUsrRt _rt = new SetQuickTranRequestWithLoginUsrRt() { pCompNo = LoginInfo.wCompNo, pUsrRIDLst = new long[] { this.UpdateUserRid ?? 0 }, bActionType = 'I', bMainCompNo = LoginInfo.wCompMainNo };
                 SetQuickTranRequestWithLoginUsrRp _rp = await __repository.SetQuickTranRequestWithLoginUsrAsync(_rt);
-
-            } finally {
-
-            }
-        }
-
-        private async void SetAgentExt() {
-            try {
-                GetAgentExtByAgentCodeInRt _rt = new GetAgentExtByAgentCodeInRt() { pAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn };
-                GetAgentExtByAgentCodeInRp _rp = __repository.GetAgentExtByAgentCodeIn(_rt);
-                List<GetAgentExtByAgentCodeIn_RollingResult> _tempResult = new List<GetAgentExtByAgentCodeIn_RollingResult>();
-
-                if (_rp.wLst.Count() > 0) {
-                    GetAgentExtByAgentCodeIn_RollingResult _agentExt = _rp.wLst.FirstOrDefault();
-
-                    if (UcNationVM.EnteredProvince != null) {
-                        _agentExt.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
-                    }
-                    if (UcNationVM.EnteredCounty != null) {
-                        _agentExt.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
-                    }
-                    if (UcNationVM.EnteredCity != null) {
-                        _agentExt.wCityCode = UcNationVM.EnteredCity.wCountryCode;
-                    }
-
-                    _agentExt.wUpdBy = base.UpdateUserRid ?? 0;
-                    _agentExt.wUpdDt = DateTime.UtcNow.AddHours(8);
-
-                    _tempResult.Add(_agentExt);
-
-                    SetAgentExtRt _setRt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = 'U', bMainCompNo = LoginInfo.wCompMainNo };
-                    string _msg = await __repository.SetAgentExt(_setRt);
-
-                    if (_msg != "OK") {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
-                    }
-                }
 
             } finally {
 

@@ -122,7 +122,9 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartPlaceInColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartRollingColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowRecordTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartTeamAnalysisColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />
     <Compile Include="Global\OptionLst\PlaceSMSStatusOpt.cs" />
@@ -149,6 +151,7 @@
     <Compile Include="Global\OptionLst\CreidtControlContactsV2ShowInterestLst.cs" />
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
+    <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -731,6 +734,7 @@
     <Compile Include="Models\Operate\OpIdentifyFaceCustModel.cs" />
     <Compile Include="Models\CiscoModel.cs" />
     <Compile Include="Models\PlaceOfIssueModel.cs" />
+    <Compile Include="Models\NationModel.cs" />
     <Compile Include="Models\RollSourceModel.cs" />
     <Compile Include="Models\FinancialDisplayModel.cs" />
     <Compile Include="Models\FinancialTypeComboModel.cs" />

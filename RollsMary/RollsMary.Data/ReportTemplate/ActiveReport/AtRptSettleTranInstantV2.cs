@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-
-using DataDynamics.ActiveReports;
+﻿using DataDynamics.ActiveReports;
 using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
@@ -199,6 +198,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrinkTeleBetPoint_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrinkTeleBetPoint_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrinkTeleBetPoint_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrinkTeleBetPoint_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrinkTeleBetPoint_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrinkTeleBetPoint_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -214,6 +214,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrinkMthIntPoint_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrinkMthIntPoint_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrinkMthIntPoint_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrinkMthIntPoint_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrinkMthIntPoint_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrinkMthIntPoint_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -229,6 +230,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrink_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrink_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrink_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrink_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrink_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrink_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -244,6 +246,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtCurDrink_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtCurDrink_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtCurDrink_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtCurDrink_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtCurDrink_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtCurDrink_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -259,6 +262,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFExp_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFExp_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFExp_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFExp_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFExp_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFExp_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -274,6 +278,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFExpCard_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFExpCard_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFExpCard_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFExpCard_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFExpCard_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFExpCard_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -289,6 +294,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExp_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExp_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExp_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExp_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExp_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExp_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -304,6 +310,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpCard_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpCard_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpCard_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpCard_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpCard_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpCard_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -319,6 +326,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtPointTransfer_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtPointTransfer_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtPointTransfer_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtPointTransfer_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtPointTransfer_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtPointTransfer_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtPointTransfer_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -334,6 +342,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpRemain_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpRemain_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpRemain_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpRemain_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpRemain_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpRemain_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -349,6 +358,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemainDedByComm_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpRemainDedByComm_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpRemainDedByComm_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpRemainDedByComm_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpRemainDedByComm_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpRemainDedByComm_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpRemainDedByComm_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -401,6 +411,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkTeleBetPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrinkTeleBetPoint_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrinkTeleBetPoint_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrinkTeleBetPoint_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrinkTeleBetPoint_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrinkTeleBetPoint_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrinkTeleBetPoint_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -416,6 +427,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrinkMthIntPoint_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrinkMthIntPoint_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrinkMthIntPoint_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrinkMthIntPoint_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrinkMthIntPoint_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrinkMthIntPoint_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrinkMthIntPoint_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -431,6 +443,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFDrink_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFDrink_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFDrink_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFDrink_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFDrink_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFDrink_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -446,6 +459,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtCurDrink_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtCurDrink_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtCurDrink_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtCurDrink_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtCurDrink_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtCurDrink_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtCurDrink_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -461,6 +475,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFExp_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFExp_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFExp_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFExp_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFExp_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFExp_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -476,6 +491,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtBFExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtBFExpCard_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtBFExpCard_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtBFExpCard_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtBFExpCard_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtBFExpCard_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtBFExpCard_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -491,6 +507,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExp_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExp_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExp_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExp_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExp_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExp_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExp_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -506,6 +523,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpCard_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpCard_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpCard_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpCard_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpCard_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpCard_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpCard_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -521,6 +539,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtPointTransfer_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtPointTransfer_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtPointTransfer_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtPointTransfer_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtPointTransfer_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtPointTransfer_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtPointTransfer_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -536,6 +555,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemain_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpRemain_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpRemain_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpRemain_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpRemain_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpRemain_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpRemain_Aust_CNY.Value = item.wRpt_Aust_CNY;
@@ -551,6 +571,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         txtExpRemainDedByComm_Philip_PHP.Value = item.wRpt_Philip_PHP;
                         txtExpRemainDedByComm_Philip_HKD.Value = item.wRpt_Philip_HKD;
                         txtExpRemainDedByComm_Philip_CNY.Value = item.wRpt_Philip_CNY;
+                        txtExpRemainDedByComm_Philip_TWD.Value = item.wRpt_Philip_TWD;
                         txtExpRemainDedByComm_Aust_AUD.Value = item.wRpt_Aust_AUD;
                         txtExpRemainDedByComm_Aust_HKD.Value = item.wRpt_Aust_HKD;
                         txtExpRemainDedByComm_Aust_CNY.Value = item.wRpt_Aust_CNY;

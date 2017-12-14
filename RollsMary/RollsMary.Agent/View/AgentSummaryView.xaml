@@ -691,7 +691,6 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
-                                <ColumnDefinition Width="26" />
                                 <ColumnDefinition Width="114"/>
                                 <ColumnDefinition Width="*" MinWidth="125" />
                                 <ColumnDefinition Width="140" />

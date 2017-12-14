@@ -9380,16 +9380,19 @@ namespace RollsMary.Master.MasterService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCountryCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wDeptRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRowNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wStatusField;
@@ -9437,19 +9440,6 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCountryCode {
-            get {
-                return this.wCountryCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCountryCodeField, value) != true)) {
-                    this.wCountryCodeField = value;
-                    this.RaisePropertyChanged("wCountryCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wDeptRID {
             get {
                 return this.wDeptRIDField;
@@ -9476,6 +9466,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocation {
+            get {
+                return this.wLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
+                    this.wLocationField = value;
+                    this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wName {
             get {
                 return this.wNameField;
@@ -9484,6 +9487,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wNameField, value) != true)) {
                     this.wNameField = value;
                     this.RaisePropertyChanged("wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRowNum {
+            get {
+                return this.wRowNumField;
+            }
+            set {
+                if ((this.wRowNumField.Equals(value) != true)) {
+                    this.wRowNumField = value;
+                    this.RaisePropertyChanged("wRowNum");
                 }
             }
         }
@@ -17172,6 +17188,9 @@ namespace RollsMary.Master.MasterService {
         private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17290,6 +17309,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
                     this.wGroupIDField = value;
                     this.RaisePropertyChanged("wGroupID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocation {
+            get {
+                return this.wLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
+                    this.wLocationField = value;
+                    this.RaisePropertyChanged("wLocation");
                 }
             }
         }

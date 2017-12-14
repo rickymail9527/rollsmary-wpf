@@ -899,17 +899,6 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
-        public async Task<String> SetAgentExt(SetAgentExtRt pRt) {
-            string _rtnList = string.Empty;
-            using (var _client = CreateClient()) {
-                try {
-                    _rtnList = await _client.SetAgentExtAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-            return _rtnList;
-        }
     }
 }
 

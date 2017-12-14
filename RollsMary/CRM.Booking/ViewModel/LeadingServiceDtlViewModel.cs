@@ -2807,7 +2807,7 @@ namespace CRM.Booking.ViewModel {
         public void SetDefualtValue(ActionBookingLeadingRt rt) {
             string tempStatus = BookingLeadingResultData?.wBookingStatus ?? "P";
             if (tempStatus == "P" || tempStatus == "CL" || tempStatus == "UQ" || tempStatus == "RF") {
-                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "-1" : rt.pBookingResult.wReqDepartment;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
                 rt.pBookingLeadingResult.wPaymentMethod = (rt.pBookingLeadingResult.wPaymentMethod = rt.pBookingLeadingResult.wPaymentMethod ?? "DA") == "" ? "DA" : rt.pBookingLeadingResult.wPaymentMethod;
                 rt.pBookingLeadingResult.wOrderNo = string.IsNullOrEmpty(rt.pBookingLeadingResult.wOrderNo) ? "0" : rt.pBookingLeadingResult.wOrderNo;
                 rt.pBookingLeadingResult.wTravelAgencyRid = rt.pBookingLeadingResult.wTravelAgencyRid <= 0 ? 1 : rt.pBookingLeadingResult.wTravelAgencyRid;

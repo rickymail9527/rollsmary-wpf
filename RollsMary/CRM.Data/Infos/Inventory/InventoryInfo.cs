@@ -333,10 +333,18 @@ namespace CRM.Data.Infos.Inventory {
         public List<GetPurchaseLstResult> GetPurchaseLst(GetPurchaseLstRt pRt, ref string pMsg) {
             List<GetPurchaseLstResult> _rtnList = new List<GetPurchaseLstResult>();
             try {
+
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    string _pXMLStr;
+                    XElement _warehouseRidXML = null;
+                    if (pRt.pWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
+                        _warehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
                     _rtnList = _dc.GetPurchaseLst(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pFromDt, pRt.pToDt,
-                                                  pRt.pPurchaseStatus, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                                                  pRt.pPurchaseStatus, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -629,7 +637,14 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockAdjustmentLst(pRt.pWarehouseRid, pRt.pAdjustFromDt, pRt.pAdjustToDt, pRt.pAdjustmentStatus, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    string _pXMLStr;
+                    XElement _warehouseRidXML = null;
+                    if (pRt.pWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
+                        _warehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetStockAdjustmentLst(pRt.pWarehouseRid, pRt.pAdjustFromDt, pRt.pAdjustToDt, pRt.pAdjustmentStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1006,7 +1021,14 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                    string _pXMLStr;
+                    XElement _warehouseRidXML = null;
+                    if (pRt.pWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
+                        _warehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetStockSalesLst(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1917,8 +1939,22 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    string _pXMLStr;
+                    XElement _outWarehouseRidXML = null;
+                    XElement _inWarehouseRidXML = null;
+                    if (pRt.pOutWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pOutWarehouseRidXML).InnerXml;
+                        _outWarehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    if (pRt.pInWarehouseRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pInWarehouseRidXML).InnerXml;
+                        _inWarehouseRidXML = XElement.Parse(_pXMLStr);
+                    }
+
                     _rtnList = _dc.GetStockMovementLst(pRt.pWarehouseInRid, pRt.pWarehouseOutRid, pRt.pOutFromDt, pRt.pOutToDt, pRt.pInFromDt, pRt.pInToDt,
-                                                       pRt.pMovementStatus, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                                                       pRt.pMovementStatus, pRt.pAgentCodeIn, pRt.pOutDepartmentCode, _outWarehouseRidXML, pRt.pInDepartmentCode, _inWarehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

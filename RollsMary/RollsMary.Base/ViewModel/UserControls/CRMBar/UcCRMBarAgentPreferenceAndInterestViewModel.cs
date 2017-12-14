@@ -144,7 +144,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                 wSubCatBackground = (SolidColorBrush)(new BrushConverter().ConvertFrom("#FAFAFA")),
                                 wDetailPreferenceLst = _negativePreferenceLst
                             });
-                        }                   
+                        }
 
                         _subCatLst.AddRange(_tmpSubCatLstNotNegative);
                         _subCatLst.AddRange(_tmpSubCatLstNegative);
@@ -163,8 +163,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         header.wSubCatLst = _subCatLst;
                     };
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
         }
@@ -176,9 +175,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }

@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -41,6 +42,8 @@ namespace RollsMary.Base.ViewModel {
         private List<GetAgentLock_ByRowIDResult> __AgentLockData;
 
         public bool __storeOut_Limit_Check = false; //Checking for Store Out Limit - false popup auth | true Pass
+
+        private string[] _NicknameViolateLst = { "小姐", "少姐", "先生" };
 
         /// <summary>
         /// Event in DB for check popup IVR and Auth
@@ -347,6 +350,20 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
+        public bool Check_AgentNickname(string value) {
+            string _regexString = "";
+            foreach (var item in _NicknameViolateLst) {
+                if (_regexString.Length != 0)
+                    _regexString += "|";
+                _regexString += item;
+            }
+            Regex rgx = new Regex(_regexString, RegexOptions.IgnoreCase);
+            MatchCollection matches = rgx.Matches(value.Replace(" ", ""));
+            if (matches.Count > 0)  //Violated the Rule
+                return false;
+            return true;
+        }
+
         //private functions
 
         /// <summary>
@@ -370,6 +387,11 @@ namespace RollsMary.Base.ViewModel {
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;
+            }
+
+            // Clear Authorized for keep it original when type is SEARCH after updating CRMBar
+            if (pFunctionCd == "AGENT_SUMMARY" && pActionType == ActionType.SEARCH.ToString()) {
+                Authorized = null;
             }
 
             Share.Models.RoleFunctionModel _rf = Get_RoleFunction(pActionType, pFunctionCd);
@@ -475,12 +497,6 @@ namespace RollsMary.Base.ViewModel {
                     string _pUserDefActionCode = "";
                     string _pCardActionCode = "";
 
-                    //加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy
-                    bool _isFromCRM = false;
-                    _isFromCRM = (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
-                    if (_isFromCRM && pCheckType == Action_CheckingType.ActionCode)
-                        __authorized = null;
-                    ////加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy ---- end
                     //Authorized from popup 
                     if (__authorized != null) {
                         if (pCheckType == Action_CheckingType.ActionCode) {
@@ -715,7 +731,8 @@ namespace RollsMary.Base.ViewModel {
                                 if (_resultModel.CheckType == Action_CheckingType.ActionCode) {
                                     //Clear first and fill in again.
                                     Authorized = null;
-                                    if (_resultModel.ActionType != "SEARCH") {
+                                    // if Function is AGENT_SUMMARY, CRMBar have to get same Authorized as well
+                                    if (_resultModel.ActionType != "SEARCH" || _resultModel.FunctionCd == "AGENT_SUMMARY") {
                                         Authorized = new AuthorizedModel() { pActionCode = _resultModel.ActionCode1st, pUserDefActionCode = _resultModel.ActionCode2nd, pCardActionCode = _resultModel.CardActionCode };
                                     }
                                 } else {
@@ -960,12 +977,7 @@ namespace RollsMary.Base.ViewModel {
                         // 如果DB 有設定同時CODE 有處理
                         if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
                             _IVR = Check_FunctionEvent(_u, "IVR", _IVR);
-                            // CASHTRANSFERDTL -- 來自 CRM 扣存卡操作，CRM 要求不需要 popup 二次授權  -- ligy 2017-12-08
-                            bool _isFromCRM = false;
-                            _isFromCRM = _IVR && (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
-                            if (!_IVR || _isFromCRM) {
-                                _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
-                            }
+                            _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
                         }
                     } else {
                         // Case Checking AuthCode mean last checking

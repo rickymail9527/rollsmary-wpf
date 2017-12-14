@@ -102,6 +102,7 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -833,6 +834,8 @@
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />

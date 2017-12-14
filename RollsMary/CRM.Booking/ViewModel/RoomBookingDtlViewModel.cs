@@ -1958,7 +1958,7 @@ namespace CRM.Booking.ViewModel {
                         GetBookingHotelResult[] _lst = _u.wLst;
                         RoomBookingHotelResult = new ObservableCollection<GetBookingHotelResult>(_lst)[0];
                         //更新当前房间预订状态
-                        RoomBookingDetailsResultData.wBookingStatus = RoomBookingHotelResult.wBookingStatus;
+                        //RoomBookingDetailsResultData.wBookingStatus = RoomBookingHotelResult.wBookingStatus;--房间的状态 不应该和酒店的状态一样
                         RoomBookingDetailsResultData.wHasClientGetKey = roomBookingDetails.wHasClientGetKey;
                         RoomBookingDetailsResultData.wHasStaffGetKey = roomBookingDetails.wHasStaffGetKey;
                         //fiexd bug 進入「更改入住日期」續房或其他更改動作後，系統會把房間預訂的场馆及户口数据 变得跟酒店预订的一樣
@@ -1983,6 +1983,7 @@ namespace CRM.Booking.ViewModel {
                         BookingNumber = _bookingNo;
                         UcStrCounterAndAccountVM.IsEditMode = true;
                         Status = roomBookingDetails.wBookingStatus.Trim();
+                        UCDebitDateVM.wCancelReason = UCDebitDateVM.wCancelReason ?? BookingResultData.wCancelReasonCd;
                         RoomNumber = roomBookingDetails.wRoomNo;
                         BookingNumber = BookingNumber.Split('-')[0];
                         DisplayAgencyHotel = (roomBookingDetails.wDisplayAgencyHotel == 'Y');
@@ -2796,7 +2797,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool BeforeRoomBookingDetail() {
-            if (Status != "" && Status != "P" && Status != null && Status != "CL" && Status != "UQ") {
+            if (Status != "" && Status != "P" && Status != null && Status != "CL" && Status != "UQ" && Status != "RF") {
                 if (UseAgencyAllotment && RoomBookingDetailsResultData.wTravelAgencyRid <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wSupplier)));
                     return false;
@@ -3628,7 +3629,7 @@ namespace CRM.Booking.ViewModel {
                             BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                             BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
                             BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
-                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
+                            BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wBookingType == "ROOM" ? BookingResultData.wDepositDebitDt : DateTime.Today);
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.SetOldObject();
@@ -4415,8 +4416,9 @@ namespace CRM.Booking.ViewModel {
         #region PUBLIC FUNCTIONS
         public void SetDefualtValue(ActionRoomBookingDetailsRt rt) {
             string tempStatus = rt.pSetRoomBookingDetailsResult?.wBookingStatus ?? "P";
-            if ((tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" && tempStatus == "UQ")) {
+            if ((tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ")) {
                 rt.pSetRoomBookingDetailsResult.wPaymentMethod = rt.pSetRoomBookingDetailsResult.wPaymentMethod == null || rt.pSetRoomBookingDetailsResult.wPaymentMethod == "" ? tempPaymentMethod : SelectedPaymentMethod;
+                rt.pBookingResult.wReqDepartment = (rt.pBookingResult.wReqDepartment = rt.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pBookingResult.wReqDepartment;
             }
         }
         #endregion PUBLIC FUNCTIONS

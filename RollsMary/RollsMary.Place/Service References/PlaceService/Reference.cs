@@ -31144,6 +31144,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsSelectedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31791,6 +31794,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIsOperateTranField.Equals(value) != true)) {
                     this.wIsOperateTranField = value;
                     this.RaisePropertyChanged("wIsOperateTran");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsSelected {
+            get {
+                return this.wIsSelectedField;
+            }
+            set {
+                if ((this.wIsSelectedField.Equals(value) != true)) {
+                    this.wIsSelectedField = value;
+                    this.RaisePropertyChanged("wIsSelected");
                 }
             }
         }

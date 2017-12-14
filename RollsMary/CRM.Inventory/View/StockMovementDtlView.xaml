@@ -29,7 +29,7 @@
                 <ResourceDictionary.MergedDictionaries>
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
-                <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
+                <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -136,7 +136,7 @@
                                             </TextBox>
                                         </StackPanel>
                                         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepartment}" />
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtServiceCounter}" />
                                             <editors:AutoCompleteTextBox
                                                 Width="220"
                                                 Height="26"
@@ -146,13 +146,13 @@
                                                 IsEnabled="{Binding IsEnable}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
-                                                Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                                                Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
                                                 Text=""
                                                 Watermark="">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
                                                     <Binding
                                                         Mode="TwoWay"
-                                                        Path="SelectedDepart"
+                                                        Path="SelectedServiceCounter"
                                                         UpdateSourceTrigger="PropertyChanged"
                                                         ValidatesOnDataErrors="True" />
                                                 </editors:AutoCompleteTextBox.SelectedItem>

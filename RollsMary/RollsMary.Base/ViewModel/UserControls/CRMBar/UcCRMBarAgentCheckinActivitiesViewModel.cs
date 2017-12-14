@@ -199,8 +199,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wOnSiteCount = "(" + InDetailList.Count + ")";
                 wOutSiteCount = "(" + OutDetailList.Count + ")";
 
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
 
@@ -214,8 +213,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (Type == "IN") {
                 checkLst = CheckinList.Where(x => x.wEndTime.Equals(null)).ToList();
 
-            }
-            else {
+            } else {
                 checkLst = CheckinList.Where(x => x.wEndTime != null).ToList();
             }
 
@@ -300,11 +298,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private string GetWinLossImage(decimal pWinLoss) {
             if (pWinLoss > 0) {
                 return "icn-up-green@2x";
-            }
-            else if (pWinLoss < 0) {
+            } else if (pWinLoss < 0) {
                 return "icn-down-red@2x.png";
-            }
-            else {
+            } else {
                 return string.Empty;
             }
 
@@ -334,9 +330,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                        new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                        new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }

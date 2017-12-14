@@ -28,6 +28,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
+                SimpleIoc.Default.Register<TeamAnalysisViewModel>();
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -42,6 +43,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
+                SimpleIoc.Default.Register<TeamAnalysisViewModel>();
 
             }
 
@@ -125,6 +127,13 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static TeamAnalysisViewModel TeamAnalysisView(string pKey) {
+            string _key = Func.Get_RealKey<TeamAnalysisViewModel>(pKey);
+            TeamAnalysisViewModel _vm = ServiceLocator.Current.GetInstance<TeamAnalysisViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -141,6 +150,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentFollowMovementViewModel>();
             SimpleIoc.Default.Unregister<MDAgentFollowMovementDtlViewModel>();
             SimpleIoc.Default.Unregister<MDAgentFollowPreviewViewModel>();
+            SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
         }
     }
 }

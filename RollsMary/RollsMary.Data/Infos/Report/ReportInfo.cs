@@ -2051,5 +2051,21 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public bool GetIsEnableCompGroupRollingShare() {
+            string _isEnable = "";
+            try {
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _isEnable = _db.GetSysTable_ByItemCode("IS_ENABLE_COMPGROUP_ROLLINGSHARE").Select(s=>s.wValue).FirstOrDefault();
+                    if (_isEnable== "Y") {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
