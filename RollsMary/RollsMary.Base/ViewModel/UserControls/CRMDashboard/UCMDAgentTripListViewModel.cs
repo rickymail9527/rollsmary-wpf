@@ -441,9 +441,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             }
         }
 
+        private Guid __MDAgentTripLastLoadGripMsgGuid = new Guid();
         private void OnSingleDateChanged(UcMDMonthScheduleSingleDateSelectedMessage message) {
-            if (message != null && SysInfo.MDAgentTripLastLoadGripMsgGuid != message.pGuid) {
-                SysInfo.MDAgentTripLastLoadGripMsgGuid = message.pGuid;
+            if (message != null && __MDAgentTripLastLoadGripMsgGuid != message.pGuid) {
+                __MDAgentTripLastLoadGripMsgGuid = message.pGuid;
                 LoadAgentTripList(string.Empty, message.pCurrDate);
             }
         }
