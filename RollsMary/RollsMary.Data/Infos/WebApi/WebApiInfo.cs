@@ -8635,7 +8635,33 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnLst;
         }
 
+        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+            WS_OPDB.OPAPI_GetInvoiceInfoResult _rtn = null;
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtn = _client.OPAPI_GetInvoiceInfo(pRt, ref pMsg);
+            } catch (Exception _ex) {
 
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpsCustBlackList_BetTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt,ref string pMsg) {
+            bool _rtn = false;
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtn = _client.OPAPI_SetCustImage(pRt, ref pMsg);
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpsCustBlackList_BetTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
 
 

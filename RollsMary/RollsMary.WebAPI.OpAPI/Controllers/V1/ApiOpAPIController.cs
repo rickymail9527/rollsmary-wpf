@@ -165,8 +165,68 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
 
         [HttpPost]
-        public OPAPI_GetInvoiceInfo GetInvoiceInfo() {
-            return null;
+        public OPAPI_GetInvoiceInfo GetInvoiceInfo(Data.WS_OPDB.OPAPI_GetInvoiceInfoRt pRt) {
+            OPAPI_GetInvoiceInfo _rtn = new OPAPI_GetInvoiceInfo();
+            bool _isValid = true;
+            string _msg = string.Empty;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.RefNo)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: RefNo; ";
+                        _isValid = false;
+                    }
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_GetInvoiceInfoResult _dbResult = _webApiInfo.OPAPI_GetInvoiceInfo(pRt, ref _msg);
+                    if (_dbResult != null) {
+                        _rtn.RefNo = _dbResult.wRefNo;
+                        _rtn.CustName = _dbResult.wCustCName;
+                        _rtn.CustNo = _dbResult.wCustomerRID;
+                    }
+                    _rtn.wMsg = _msg;
+                    if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public Share.Helper.WsMsg SetCustImage(Data.WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.RefNo)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: RefNo; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.ImageBytes == null || pRt.ImageBytes.Count() == 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: ImageBytes; ";
+                        _isValid = false;
+                    }
+                }
+
+                if (_isValid) {
+                    bool _setResult = _webApiInfo.OPAPI_SetCustImage(pRt, ref pMsg);
+                    _rtn.wSuccess = _setResult;
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
         }
 
         [HttpPost]

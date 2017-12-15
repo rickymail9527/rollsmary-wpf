@@ -590,6 +590,22 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+        public OPAPI_GetInvoiceInfoResult OPDB_GetInvoiceInfoResult(OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
+            try {
+                OPAPI_GetInvoiceInfoResult _return = null;
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _return = _dc.OPAPI_GetInvoiceInfo(pRt.RefNo).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _return;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         /// <summary>
         /// API 2.SetCustImage
         /// Parameters:
@@ -614,8 +630,16 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             string _code = null;
 
             List<OpFaceModel> _result = GetDetectFace(_rt, ref _code, ref pMsg);
- 
-            return true;
+            if (_result != null && _result.Count() > 0) {
+                SetOperateTranFace(pRt.RefNo, _result, ref pMsg);
+                if (string.IsNullOrEmpty(pMsg)|| pMsg=="OK") {
+                    return true;
+                }
+            } else {
+                pMsg = "圖片識別不出";
+            }
+
+            return false;
         }
 
         /// <summary>

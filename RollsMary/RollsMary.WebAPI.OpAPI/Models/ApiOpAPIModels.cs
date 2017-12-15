@@ -88,6 +88,9 @@ namespace RollsMary.WebAPI.OpAPI.Models {
     /// 1.2 GetInvoiceInfo
     /// </summary>
     public class OPAPI_GetInvoiceInfo : WsMsg {
+        public string RefNo { get; set; }
+        public string CustName { get; set; }
+        public long? CustNo { get; set; }
 
     }
 
