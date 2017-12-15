@@ -147761,6 +147761,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wCName;
 		
+		private string _wMDBOSS_CName;
+		
 		public SUNCRM_GetAgentCodeInResult()
 		{
 		}
@@ -147809,6 +147811,22 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wCName != value))
 				{
 					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBOSS_CName", DbType="NVarChar(30)")]
+		public string wMDBOSS_CName
+		{
+			get
+			{
+				return this._wMDBOSS_CName;
+			}
+			set
+			{
+				if ((this._wMDBOSS_CName != value))
+				{
+					this._wMDBOSS_CName = value;
 				}
 			}
 		}
