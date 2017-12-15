@@ -148,8 +148,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void LoadData() {
             LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.TeamMember);
-            //LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
-            //LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
+            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
+            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
         }
 
         private async void LoadChartDataFromDb(MDChartTeamAnalsyisGroupType pGroupType) {
