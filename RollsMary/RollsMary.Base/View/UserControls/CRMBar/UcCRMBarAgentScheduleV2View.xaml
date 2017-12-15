@@ -391,7 +391,7 @@
                                                                 <ColumnDefinition Width="auto"/>
                                                             </Grid.ColumnDefinitions>
                                                             <Image Visibility="{Binding wIsFlight, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="0"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Flight.png" Width="12" Height="12" Margin="2,0,0,0"/>
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Transport.png" Width="12" Height="12" Margin="2,0,0,0"/>
                                                             <Image Visibility="{Binding wIsHotel, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row ="1"
                                                     Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Hotel.png" Width="12" Height="12" Margin="2,2,0,0"/>
                                                             <Image Visibility="{Binding wIsLimo, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="0"
