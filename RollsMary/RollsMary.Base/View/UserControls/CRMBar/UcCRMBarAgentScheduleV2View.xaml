@@ -383,8 +383,8 @@
                                                     <StackPanel  Background="{Binding wBackColor}">
                                                         <Grid>
                                                             <Grid.RowDefinitions>
-                                                                <RowDefinition Height="auto"/>
-                                                                <RowDefinition Height="auto"/>
+                                                                <RowDefinition Height="auto" MinHeight="12"/>
+                                                                <RowDefinition Height="auto" MinHeight="12"/>
                                                             </Grid.RowDefinitions>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="auto"/>
@@ -397,7 +397,7 @@
                                                             <Image Visibility="{Binding wIsLimo, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="0"
                                                     Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Car.png" Width="12" Height="12" Margin="5,0,0,0"/>
                                                             <Image Visibility="{Binding wIsOther, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="1" Grid.Row ="1"
-                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_Other.png" Width="12" Height="12" Margin="5,0,0,0"/>
+                                                    Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/Calendar_OtherV2.png" Width="12" Height="12" Margin="5,0,0,0"/>
 
 
                                                         </Grid>
