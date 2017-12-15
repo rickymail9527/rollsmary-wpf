@@ -1865,6 +1865,12 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_DetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPreferenceAndInterestV2_MasterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

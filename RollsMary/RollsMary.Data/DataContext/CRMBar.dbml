@@ -393,4 +393,20 @@
       <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Master" Method="SUNCRM_GetAgentPreferenceAndInterestV2_Master">
+    <ElementType Name="SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult">
+      <Column Name="wPreferenceCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsOthers" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Details" Method="SUNCRM_GetAgentPreferenceAndInterestV2_Details">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult">
+      <Column Name="wPreferenceCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
