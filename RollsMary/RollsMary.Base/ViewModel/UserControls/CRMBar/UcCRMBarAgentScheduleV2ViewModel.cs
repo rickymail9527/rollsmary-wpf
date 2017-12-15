@@ -41,6 +41,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public ICommand SelectDateCommand {
             get {
                 if (_SelectDateCommand == null) {
+
                     _SelectDateCommand = new RelayCommand<object>((param) => OnSelectDateComand(param));
                 }
                 return _SelectDateCommand;
@@ -482,6 +483,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private int __ActivityDataIndex = 0;
         public int ActivityDataIndex { get { return __ActivityDataIndex; } set { Set(() => ActivityDataIndex, ref __ActivityDataIndex, value); } }
 
+
+        private DateTime __SelectedDate;
+        public DateTime SelectedDate {
+            get { return __SelectedDate; }
+            set {
+                Set(() => SelectedDate, ref __SelectedDate, value);
+
+            }
+        }
+
         #endregion
 
         #region public functions
@@ -823,6 +834,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                     List<ScheduleLocationLst> _LocLst = new List<ScheduleLocationLst>();
 
+
+                    if (((CRMBarScheduleTableLst)pRecord).wDate != SelectedDate) {
+
+                        wLocationName = Lang.wLocation;
+                        SelectedDate = ((CRMBarScheduleTableLst)pRecord).wDate;
+
+                    }
+
+
                     curCRMBarScheduleTableLst = ((CRMBarScheduleTableLst)pRecord);
 
                     (from p in this.ScheduleTableLst select p).ToList()
@@ -836,8 +856,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     });
 
                     foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr))
-                            && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
+                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
 
 
@@ -897,14 +916,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     this.ScheduleLst = _lst;
                     this.LocationDataLst = _LocLst;
 
-                    this.wCheckInCount = Lang.txtInOutPlace + " (" + this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && x.wCategoryType == "GAMING").Count() + ")";
-                    this.wContactCount = Lang.txtContect + " (" + this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && x.wCategoryType == "CONTACT").Count() + ")";
-                    this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && x.wCategoryType == "BOOKING").Count() + ")";
-                    this.wRequestCount = Lang.txtComplain_Request + " (" + this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && x.wCategoryType == "COMPLAIN").Count() + ")";
+                    var _ScheduleLstByLoc = this.SUNCRM_GetAgentScheduleByDateLst
+                    .Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation)
+                        && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate);
+
+
+                    this.wCheckInCount = Lang.txtInOutPlace + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "GAMING").Count() + ")";
+                    this.wContactCount = Lang.txtContect + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "CONTACT").Count() + ")";
+                    this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "BOOKING").Count() + ")";
+                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN").Count() + ")";
 
 
 
