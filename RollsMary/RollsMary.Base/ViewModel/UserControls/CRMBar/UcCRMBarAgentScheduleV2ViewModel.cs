@@ -838,7 +838,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     if (((CRMBarScheduleTableLst)pRecord).wDate != SelectedDate) {
 
                         wLocationName = Lang.wLocation;
-                        wCategoryFilterStr = "";
+
                         SelectedDate = ((CRMBarScheduleTableLst)pRecord).wDate;
 
                     }
