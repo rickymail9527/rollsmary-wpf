@@ -581,6 +581,7 @@
     <Compile Include="Helper\Converters\StatusStrConverter.cs" />
     <Compile Include="Helper\Converters\StatusSymbolConverter.cs" />
     <Compile Include="Helper\Converters\SumValue10KNoLangConverter.cs" />
+    <Compile Include="Helper\Converters\TeamTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ValueDataSummaryPeriodConverter.cs" />
     <Compile Include="Helper\Converters\ValueToDivisorConverter.cs" />
     <Compile Include="Helper\Converters\UnmatchedStrToZeroConverter.cs" />
