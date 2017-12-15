@@ -24690,7 +24690,7 @@
   </data>
   <data name="txtTeamPLAYER" xml:space="preserve">
     <value>玩家組</value>
-  </data>
+</data>
   <data name="typeCRM_TASKSHEETFOLLOW_Core" xml:space="preserve">
     <value>相關員工</value>
   </data>
@@ -24707,4 +24707,137 @@
   <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
     <value>場面數修改明細報表</value>
   </data>
+  <data name="txtBeforeDay" xml:space="preserve">
+    <value>天前</value>
+  </data>
+  <data name="txtRecentContact" xml:space="preserve">
+    <value>最近接觸</value>
+  </data>
+  <data name="txtRecentBooking" xml:space="preserve">
+    <value>最近訂務</value>
+  </data>
+  <data name="txtRecentComplain" xml:space="preserve">
+    <value>最近投訴</value>
+  </data>
+  <data name="txtComingCheckIn" xml:space="preserve">
+    <value>即將入場</value>
+  </data>
+  <data name="txtComingContact" xml:space="preserve">
+    <value>即將接觸</value>
+  </data>
+  <data name="txtComingBooking" xml:space="preserve">
+    <value>即將訂務</value>
+  </data>
+  <data name="txtComplain_Request" xml:space="preserve">
+    <value>投訴/需求</value>
+  </data>
+  <data name="action_CONTACT_type" xml:space="preserve">
+    <value>聯絡資料</value>
+  </data>
+  <data name="txtInvalidQuantity" xml:space="preserve">
+    <value>數量錯誤</value>
+  </data>
+  <data name="txtPresetSMSTelNo" xml:space="preserve">
+    <value>預設短訊號碼</value>
+  </data>
+  <data name="txtMustFillNickName" xml:space="preserve">
+    <value>需要填寫暱稱</value>
+  </data>
+  <data name="txtInOutPlace" xml:space="preserve">
+    <value>入/離場</value>
+  </data>
+  <data name="txtJanuary" xml:space="preserve">
+    <value>一月</value>
+  </data>
+  <data name="txtFebruary" xml:space="preserve">
+    <value>二月</value>
+  </data>
+  <data name="txtMarch" xml:space="preserve">
+    <value>三月</value>
+  </data>
+  <data name="txtApril" xml:space="preserve">
+    <value>四月</value>
+  </data>
+  <data name="txtMay" xml:space="preserve">
+    <value>五月</value>
+  </data>
+  <data name="txtJune" xml:space="preserve">
+    <value>六月</value>
+  </data>
+  <data name="txtJuly" xml:space="preserve">
+    <value>七月</value>
+  </data>
+  <data name="txtAugust" xml:space="preserve">
+    <value>八月</value>
+  </data>
+  <data name="txtSeptember" xml:space="preserve">
+    <value>九月</value>
+  </data>
+  <data name="txtOctober" xml:space="preserve">
+    <value>十月</value>
+  </data>
+  <data name="txtNovember" xml:space="preserve">
+    <value>十一月</value>
+  </data>
+  <data name="txtDecember" xml:space="preserve">
+    <value>十二月</value>
+  </data>
+  <data name="txtWithInHour" xml:space="preserve">
+    <value>小時內</value>
+  </data>
+  <data name="txtAfterHour" xml:space="preserve">
+    <value>小時後</value>
+  </data>
+  <data name="txtAfterDay" xml:space="preserve">
+    <value>日後</value>
+  </data>
+  <data name="txtCreditAmount" xml:space="preserve">
+    <value>批額金額</value>
+  </data>
+  <data name="txtExpired_NoExipired" xml:space="preserve">
+    <value>過期/未過期</value>
+  </data>
+  <data name="txtCreditCommision" xml:space="preserve">
+    <value>批額/佣金條件</value>
+  </data>
+  <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
+    <value>批額/佣金條件</value>
+  </data>
+  <data name="typeCRMBAR_RIGHT_PERFORMANCE_Core" xml:space="preserve">
+    <value>業績</value>
+  </data>
+  <data name="txtSixMthHighestRoll" xml:space="preserve">
+    <value>近6個月最高轉碼</value>
+  </data>
+  <data name="txtMthAvgRolling" xml:space="preserve">
+    <value>平均轉碼數(每月)</value>
+  </data>
+  <data name="txtWinLossRatio" xml:space="preserve">
+    <value>殺數率</value>
+  </data>
+  <data name="txtCreateAccount" xml:space="preserve">
+    <value>開戶</value>
+  </data>
+  <data name="txtCustomerCRMStatus" xml:space="preserve">
+    <value>慨況</value>
+  </data>
+  <data name="txtPlaceSMSStatus" xml:space="preserve">
+    <value>訊息狀態</value>
+  </data>
+  <data name="global_txtOperateTypeV2" xml:space="preserve">
+    <value>營運種類:</value>
+  </data>
+  <data name="global_txtOperateAll" xml:space="preserve">
+    <value>營運+私營</value>
+  </data>
+  <data name="txtCurrcenyName" xml:space="preserve">
+    <value>幣值</value>
+  </data>
+  <data name="typePLACERPT_ReportGrp" xml:space="preserve">
+    <value>場面報表</value>
+  </data>
+  <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
+    <value>場面數修改明細報表</value>
+  </data>
+ 
 </root>

@@ -1651,6 +1651,55 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetAgentPreferenceAndInterestV2_MasterRp> GetAgentPreferenceAndInterestV2_MasterAsync() {
+            GetAgentPreferenceAndInterestV2_MasterRp _rtn = new GetAgentPreferenceAndInterestV2_MasterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentPreferenceAndInterestV2_MasterAsync();
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentPreferenceAndInterestV2_MasterRp GetAgentPreferenceAndInterestV2_Master() {
+            GetAgentPreferenceAndInterestV2_MasterRp _rtn = new GetAgentPreferenceAndInterestV2_MasterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentPreferenceAndInterestV2_Master();
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentPreferenceAndInterestV2_DetailsRp> GetAgentPreferenceAndInterestV2_DetailsAsync(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentPreferenceAndInterestV2_DetailsRp _rtn = new GetAgentPreferenceAndInterestV2_DetailsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentPreferenceAndInterestV2_DetailsAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentPreferenceAndInterestV2_DetailsRp _rtn = new GetAgentPreferenceAndInterestV2_DetailsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentPreferenceAndInterestV2_Details(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<OnlyMsgRp_Base> PostIpad3BoAsync(PostIpad3BORt pRt) {
             OnlyMsgRp_Base _rtn = new OnlyMsgRp_Base();
             using (var _client = CreateClient()) {
@@ -2021,6 +2070,18 @@ namespace RollsMary.Base.Service {
                     _rtn = await _client.SUNCRM_GetAgentScheduleByDateAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SUNCRM_GetAgentActivityDateRp> SUNCRM_GetAgentActivityDateAsync(SUNCRM_GetAgentActivityDateRt pRt) {
+            SUNCRM_GetAgentActivityDateRp _rtn = new SUNCRM_GetAgentActivityDateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNCRM_GetAgentActivityDateAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
                 }
             }
             return _rtn;

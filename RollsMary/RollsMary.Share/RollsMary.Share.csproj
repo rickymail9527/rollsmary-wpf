@@ -152,6 +152,7 @@
     <Compile Include="Global\OptionLst\CreidtControlContactsV2ShowInterestLst.cs" />
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
@@ -1371,6 +1372,13 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\CRMBarImage\CRMBarPerformance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Address.png" />
+    <Resource Include="Resources\Images\Calendar_Filter.png" />
+    <Resource Include="Resources\Images\Calendar_OtherV2.png" />
+    <Resource Include="Resources\Images\Calendar_Today.png" />
+    <Resource Include="Resources\Images\Calendar_Transport.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
