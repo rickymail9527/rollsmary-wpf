@@ -1155,7 +1155,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGamblingIOU(__valCollect);
                     break;
                 #endregion
-
+				
+ 				#region 場面數修改明細報表(PLACEDTLCHGRPT)
+                // 場面數修改明細報表
+                case "PLACEDTLCHGRPT":
+                    _rpt = new ExRptPlaceDtlChange(__valCollect);
+                    //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
