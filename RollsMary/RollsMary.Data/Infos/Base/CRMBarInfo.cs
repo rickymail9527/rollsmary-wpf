@@ -373,25 +373,5 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public List<SUNCRM_GetAgentActivityDateResult> SUNCRM_GetAgentActivityDate(SUNCRM_GetAgentActivityDateRt pRt, ref string pMsg) {
-            List<SUNCRM_GetAgentActivityDateResult> _rtn = null;
-            int? pErrCode = 0;
-            string pErrMsg = "";
-            try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
-                    _rtn = _dc.SUNCRM_GetAgentActivityDate(pRt.AgentCodeIn, pRt.pDate, ref pErrCode, ref pErrMsg).ToList();
-                }
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SUNCRM_GetAgentActivityDate", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-
-
-
     }
 }

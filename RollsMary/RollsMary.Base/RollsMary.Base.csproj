@@ -272,8 +272,6 @@
     <Compile Include="Model\Messages\BottomSearchMessage.cs" />
     <Compile Include="Model\PopupAddressModel.cs" />
     <Compile Include="Model\PopupDevGridModel.cs" />
-    <Compile Include="Model\ScheduleActivityLst.cs" />
-    <Compile Include="Model\ScheduleLocationLst.cs" />
     <Compile Include="Model\ScheduleModel.cs" />
     <Compile Include="Model\WeekScheduleModel.cs" />
     <Compile Include="Model\ShortSearchPanelItemModel.cs" />
@@ -2144,9 +2142,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetUserRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentActivityDateRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SUNCRM_GetAgentScheduleByDateRp.datasource">

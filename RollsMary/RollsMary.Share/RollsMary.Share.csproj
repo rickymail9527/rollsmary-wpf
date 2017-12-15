@@ -1367,17 +1367,6 @@
   <ItemGroup>
     <Resource Include="Resources\Images\CRMBarImage\CRMBarPerformance.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Resources\Images\Calendar_Address.png" />
-    <Resource Include="Resources\Images\Calendar_Transport.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Resources\Images\Calendar_OtherV2.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Resources\Images\Calendar_Filter.png" />
-    <Resource Include="Resources\Images\Calendar_Today.png" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

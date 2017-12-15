@@ -737,7 +737,6 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentTreeViewRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentType_tagsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentWinLossDtlRp.cs" />
-    <Compile Include="ResponseModels\CRMBar\SUNCRM_GetAgentActivityDateRp.cs" />
     <Compile Include="ResponseModels\CRMBar\SUNCRM_GetAgentScheduleByDateRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrChipCapitalBalRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRp.cs" />
