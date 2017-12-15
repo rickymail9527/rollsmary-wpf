@@ -51,15 +51,15 @@
                         <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                             <!--  8.1各組客戶統計  -->
                             <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamMembersBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamMembersBusy}">
-                                <ListView ItemsSource="{Binding UcChartXYBarTeamMembersVMList}">
-                                    <ListView.ItemTemplate>
+                                <ItemsControl ItemsSource="{Binding UcChartXYBarTeamMembersVMList}">
+                                    <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <StackPanel Margin="0,30,0,0">
                                                 <ucChart:UcChartXYStackedVerticalView DataContext="{Binding}" />
                                             </StackPanel>
                                         </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
