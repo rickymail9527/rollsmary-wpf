@@ -196,11 +196,13 @@
                                                                     </Ellipse>
                                                                     <StackPanel Orientation="Vertical">
                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
-                                                                        <StackPanel Orientation="Horizontal">
+                                                                        <!--<StackPanel Orientation="Horizontal">
                                                                             <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
                                                                             <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
                                                                             <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                        </StackPanel>
+                                                                        </StackPanel>-->
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickNameDisplay}" />
+                                                                        
                                                                     </StackPanel>
                                                                 </StackPanel>
 

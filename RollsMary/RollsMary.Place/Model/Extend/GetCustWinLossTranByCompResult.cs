@@ -1,6 +1,4 @@
-﻿using System.Windows.Media.Imaging;
-
-namespace RollsMary.Place.PlaceService {
+﻿namespace RollsMary.Place.PlaceService {
     public partial class GetCustWinLossTranByCompResult {
         public bool wShowMarketLevelType {
             get {
@@ -11,16 +9,6 @@ namespace RollsMary.Place.PlaceService {
             }
         }
 
-        private BitmapImage _wMDBossPhotoImage;
-        public BitmapImage wMDBossPhotoImage {
-            get {
-
-                return _wMDBossPhotoImage;
-            }
-            set {
-                _wMDBossPhotoImage = value;
-            }
-        }
 
         public string wHasMDBoss {
             get {

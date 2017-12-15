@@ -490,7 +490,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                          wReasonStr = o.wReasonStr,
                                                                                          wTripDateStrForDtl = o.wTripDateStrForDtl,
                                                                                          wMDBossCName = o.wMDBossCName,
-                                                                                         wMDBossNickName = o.wMDBossNickName,
+                                                                                         wMDBossNickName = !string.IsNullOrEmpty(o.wMDBossNickName) ? "(" + o.wMDBossNickName + ")" : "",
                                                                                          wHasMDBoss = !string.IsNullOrEmpty(o.wMDBossCName) ? "Y" : "N",
                                                                                          //wHasMDBoss = "Y",
                                                                                          wPhotoStrokeColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "Transparent",

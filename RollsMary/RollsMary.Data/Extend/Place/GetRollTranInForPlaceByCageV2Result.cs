@@ -43,7 +43,21 @@ namespace RollsMary.Data.DataContext.PlaceContext {
                 _wMDBossPhotoImage = value;
 
             }
+
         }
+
+        private string _wMDBossNickNameDisplay;
+        [DataMember]
+        public string wMDBossNickNameDisplay {
+            get {
+                if (!string.IsNullOrEmpty(wMDBossNickName))
+                    _wMDBossNickNameDisplay = "(" + wMDBossNickName + ")";
+
+                return _wMDBossNickNameDisplay;
+            }
+            set { _wMDBossNickNameDisplay = value; }
+        }
+
 
 
         private bool _wIsSelected;

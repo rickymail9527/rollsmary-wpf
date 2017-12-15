@@ -23418,6 +23418,12 @@ namespace RollsMary.Base.BaseService {
         private string wMDBossNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossNickNameDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMasterCasinoCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23910,6 +23916,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossNickNameField, value) != true)) {
                     this.wMDBossNickNameField = value;
                     this.RaisePropertyChanged("wMDBossNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossNickNameDisplay {
+            get {
+                return this.wMDBossNickNameDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossNickNameDisplayField, value) != true)) {
+                    this.wMDBossNickNameDisplayField = value;
+                    this.RaisePropertyChanged("wMDBossNickNameDisplay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
+            get {
+                return this.wMDBossPhotoImageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
+                    this.wMDBossPhotoImageField = value;
+                    this.RaisePropertyChanged("wMDBossPhotoImage");
                 }
             }
         }
@@ -24391,6 +24423,12 @@ namespace RollsMary.Base.BaseService {
         private string wMDBossNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossNickNameDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMasterCasinoCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24883,6 +24921,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossNickNameField, value) != true)) {
                     this.wMDBossNickNameField = value;
                     this.RaisePropertyChanged("wMDBossNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossNickNameDisplay {
+            get {
+                return this.wMDBossNickNameDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossNickNameDisplayField, value) != true)) {
+                    this.wMDBossNickNameDisplayField = value;
+                    this.RaisePropertyChanged("wMDBossNickNameDisplay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
+            get {
+                return this.wMDBossPhotoImageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
+                    this.wMDBossPhotoImageField = value;
+                    this.RaisePropertyChanged("wMDBossPhotoImage");
                 }
             }
         }
@@ -25364,6 +25428,12 @@ namespace RollsMary.Base.BaseService {
         private string wMDBossNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossNickNameDisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMasterCasinoCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25856,6 +25926,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossNickNameField, value) != true)) {
                     this.wMDBossNickNameField = value;
                     this.RaisePropertyChanged("wMDBossNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossNickNameDisplay {
+            get {
+                return this.wMDBossNickNameDisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossNickNameDisplayField, value) != true)) {
+                    this.wMDBossNickNameDisplayField = value;
+                    this.RaisePropertyChanged("wMDBossNickNameDisplay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
+            get {
+                return this.wMDBossPhotoImageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
+                    this.wMDBossPhotoImageField = value;
+                    this.RaisePropertyChanged("wMDBossPhotoImage");
                 }
             }
         }
