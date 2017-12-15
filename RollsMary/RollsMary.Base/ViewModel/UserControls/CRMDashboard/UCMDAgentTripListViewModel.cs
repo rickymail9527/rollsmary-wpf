@@ -2,7 +2,6 @@
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
-using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -381,20 +380,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             try {
                 DateTime _dateBegin = new DateTime();
                 DateTime _dateEnd = new DateTime();
+                //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
+                _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                 if (IsFrmCalendar) {
-                    Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
-                    //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
-                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
-                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
+                    // Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
+                    SysInfo.UcMDMthSchdleCurrMth = SelectedDate;
                     UcMDMonthScheduleVM.IsFrmCalendar = true;
                     UcMDMonthScheduleVM.StartTime = _dateBegin;
-                } else {
-                    //_dateBegin = UcMDMonthScheduleVM.StartTime;
-                    //_dateEnd = _dateBegin.AddDays(34);
-                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
-                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                 }
-
+                //else {
+                //    //_dateBegin = UcMDMonthScheduleVM.StartTime;
+                //    //_dateEnd = _dateBegin.AddDays(34);
+                //    //_dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                //    //_dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
+                //}
 
                 GetMDAgentTripList_MonthSchedule_MDDRt _rt = new GetMDAgentTripList_MonthSchedule_MDDRt() {
                     //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
@@ -420,6 +420,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                      wTitle = o.wAgentCnt == null ? string.Empty : string.Format("{0}{1}", o.wAgentCnt.ToString(), Lang.txtPerson),
                                                      wStatus = o.wReason
                                                  }).ToList();
+
                     UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
