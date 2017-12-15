@@ -115,8 +115,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.agent_list.Add(new AgentcodeInLst() {
                             wAgentCodeIn = _m.wAgentCodeIn,
                             wAgentCode_Display = _m.wAgentCode_Display,
-                            wCName = _m.wCName
-
+                            wCName = _m.wCName,
+                            wMDBOSS_CName = _m.wMDBOSS_CName
                         });
 
                     }
