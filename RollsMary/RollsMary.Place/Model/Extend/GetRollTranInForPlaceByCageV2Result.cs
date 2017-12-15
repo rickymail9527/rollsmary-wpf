@@ -50,16 +50,7 @@ namespace RollsMary.Place.PlaceService {
             }
         }
 
-        private BitmapImage _wMDBossPhotoImage;
-        public BitmapImage wMDBossPhotoImage {
-            get {
 
-                return _wMDBossPhotoImage;
-            }
-            set {
-                _wMDBossPhotoImage = value;
-            }
-        }
 
 
         public string wPhotoStrokeColor {
@@ -130,7 +121,7 @@ namespace RollsMary.Place.PlaceService {
         }
 
 
-        
+
 
 
 

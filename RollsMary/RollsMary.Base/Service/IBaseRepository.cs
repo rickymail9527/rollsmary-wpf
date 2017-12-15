@@ -289,6 +289,8 @@ namespace RollsMary.Base.Service {
         Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
         GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
 
+        Task<SUNCRM_GetAgentActivityDateRp> SUNCRM_GetAgentActivityDateAsync(SUNCRM_GetAgentActivityDateRt pRt);
+
 
     }
 }

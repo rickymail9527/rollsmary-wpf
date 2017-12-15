@@ -237,6 +237,15 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			return ((ISingleResult<SUNCRM_GetAgentPreferenceAndInterestResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentActivityDate")]
+		public ISingleResult<SUNCRM_GetAgentActivityDateResult> SUNCRM_GetAgentActivityDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SUNCRM_GetAgentActivityDateResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentScheduleByDate")]
 		public ISingleResult<SUNCRM_GetAgentScheduleByDateResult> SUNCRM_GetAgentScheduleByDate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -4533,6 +4542,158 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 		}
 	}
 	
+	public partial class SUNCRM_GetAgentActivityDateResult
+	{
+		
+		private System.Nullable<System.DateTime> _wLastGamingStartDate;
+		
+		private System.Nullable<System.DateTime> _wLastContactStartDate;
+		
+		private System.Nullable<System.DateTime> _wLastBookingStartDate;
+		
+		private System.Nullable<System.DateTime> _wLastComplainStartDate;
+		
+		private System.Nullable<System.DateTime> _wNextGamingStartDate;
+		
+		private System.Nullable<System.DateTime> _wNextContactStartDate;
+		
+		private System.Nullable<System.DateTime> _wNextBookingStartDate;
+		
+		private System.Nullable<System.DateTime> _wNextComplainStartDate;
+		
+		public SUNCRM_GetAgentActivityDateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastGamingStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastGamingStartDate
+		{
+			get
+			{
+				return this._wLastGamingStartDate;
+			}
+			set
+			{
+				if ((this._wLastGamingStartDate != value))
+				{
+					this._wLastGamingStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastContactStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastContactStartDate
+		{
+			get
+			{
+				return this._wLastContactStartDate;
+			}
+			set
+			{
+				if ((this._wLastContactStartDate != value))
+				{
+					this._wLastContactStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastBookingStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastBookingStartDate
+		{
+			get
+			{
+				return this._wLastBookingStartDate;
+			}
+			set
+			{
+				if ((this._wLastBookingStartDate != value))
+				{
+					this._wLastBookingStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastComplainStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastComplainStartDate
+		{
+			get
+			{
+				return this._wLastComplainStartDate;
+			}
+			set
+			{
+				if ((this._wLastComplainStartDate != value))
+				{
+					this._wLastComplainStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextGamingStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wNextGamingStartDate
+		{
+			get
+			{
+				return this._wNextGamingStartDate;
+			}
+			set
+			{
+				if ((this._wNextGamingStartDate != value))
+				{
+					this._wNextGamingStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextContactStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wNextContactStartDate
+		{
+			get
+			{
+				return this._wNextContactStartDate;
+			}
+			set
+			{
+				if ((this._wNextContactStartDate != value))
+				{
+					this._wNextContactStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextBookingStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wNextBookingStartDate
+		{
+			get
+			{
+				return this._wNextBookingStartDate;
+			}
+			set
+			{
+				if ((this._wNextBookingStartDate != value))
+				{
+					this._wNextBookingStartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNextComplainStartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wNextComplainStartDate
+		{
+			get
+			{
+				return this._wNextComplainStartDate;
+			}
+			set
+			{
+				if ((this._wNextComplainStartDate != value))
+				{
+					this._wNextComplainStartDate = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUNCRM_GetAgentScheduleByDateResult
 	{
 		
@@ -4557,6 +4718,10 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 		private string _wRemark;
 		
 		private string _wStatus;
+		
+		private string _wRegionLstStr;
+		
+		private string _wTripTitle;
 		
 		public SUNCRM_GetAgentScheduleByDateResult()
 		{
@@ -4734,6 +4899,38 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionLstStr", DbType="NVarChar(50)")]
+		public string wRegionLstStr
+		{
+			get
+			{
+				return this._wRegionLstStr;
+			}
+			set
+			{
+				if ((this._wRegionLstStr != value))
+				{
+					this._wRegionLstStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(50)")]
+		public string wTripTitle
+		{
+			get
+			{
+				return this._wTripTitle;
+			}
+			set
+			{
+				if ((this._wTripTitle != value))
+				{
+					this._wTripTitle = value;
 				}
 			}
 		}

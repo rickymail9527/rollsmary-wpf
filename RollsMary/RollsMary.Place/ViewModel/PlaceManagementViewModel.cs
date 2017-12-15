@@ -1965,13 +1965,13 @@ namespace RollsMary.Place.ViewModel {
 
             if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
-                if (_u.wRecordCount > 0) {
-                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
-                } else {
+            GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
+            if (_u.wRecordCount > 0) {
+                ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
+            } else {
 
-                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
-                }
+                ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+            }
 
             }
         }

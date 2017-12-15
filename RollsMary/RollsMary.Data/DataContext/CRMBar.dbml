@@ -355,6 +355,22 @@
       <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentActivityDate" Method="SUNCRM_GetAgentActivityDate">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetAgentActivityDateResult">
+      <Column Name="wLastGamingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastContactStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastComplainStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextGamingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextContactStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextComplainStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUNCRM_GetAgentScheduleByDate" Method="SUNCRM_GetAgentScheduleByDate">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
@@ -373,6 +389,8 @@
       <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRegionLstStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

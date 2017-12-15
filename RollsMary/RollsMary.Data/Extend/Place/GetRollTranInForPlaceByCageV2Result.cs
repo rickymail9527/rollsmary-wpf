@@ -1,5 +1,5 @@
 ﻿using System.Runtime.Serialization;
-
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.DataContext.PlaceContext {
     public partial class GetRollTranInForPlaceByCageV2Result {
@@ -31,6 +31,33 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             }
             set { __wAgentCardCode_Display = value; }
         }
+
+        private BitmapImage _wMDBossPhotoImage;
+        [DataMember]
+        public BitmapImage wMDBossPhotoImage {
+            get {
+
+                return _wMDBossPhotoImage;
+            }
+            set {
+                _wMDBossPhotoImage = value;
+
+            }
+
+        }
+
+        private string _wMDBossNickNameDisplay;
+        [DataMember]
+        public string wMDBossNickNameDisplay {
+            get {
+                if (!string.IsNullOrEmpty(wMDBossNickName))
+                    _wMDBossNickNameDisplay = "(" + wMDBossNickName + ")";
+
+                return _wMDBossNickNameDisplay;
+            }
+            set { _wMDBossNickNameDisplay = value; }
+        }
+
 
 
         private bool _wIsSelected;
