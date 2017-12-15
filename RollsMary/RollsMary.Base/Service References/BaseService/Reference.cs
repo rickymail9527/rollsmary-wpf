@@ -18899,6 +18899,9 @@ namespace RollsMary.Base.BaseService {
         private string wLocationNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionLstStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18906,6 +18909,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTripTitleField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -19022,6 +19028,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionLstStr {
+            get {
+                return this.wRegionLstStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionLstStrField, value) != true)) {
+                    this.wRegionLstStrField = value;
+                    this.RaisePropertyChanged("wRegionLstStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRemark {
             get {
                 return this.wRemarkField;
@@ -19056,6 +19075,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTripTitle {
+            get {
+                return this.wTripTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTripTitleField, value) != true)) {
+                    this.wTripTitleField = value;
+                    this.RaisePropertyChanged("wTripTitle");
                 }
             }
         }

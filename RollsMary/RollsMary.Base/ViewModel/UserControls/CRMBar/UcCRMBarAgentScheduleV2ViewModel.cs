@@ -839,17 +839,25 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         .Where(x => (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr))
                             && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
-                        if (!_LocLst.Where(x => x.wLocationName == Locateitem.wLocationName).Any()) {
-                            _LocLst.Add(new ScheduleLocationLst {
-                                wLocationName = Locateitem.wLocationName
-                            });
+
+
+                        string[] _region = Locateitem.wRegionLstStr.Split(',');
+                        foreach (var item in _region) {
+
+                            if (!_LocLst.Where(x => x.wLocationName == item).Any())
+                                _LocLst.Add(new ScheduleLocationLst {
+                                    wLocationName = item
+                                });
 
                         }
+
+
+
 
                     }
 
                     foreach (var item in this.SUNCRM_GetAgentScheduleByDateLst
-                    .Where(x => (x.wLocationName == this.wLocationName || this.wLocationName == Lang.wLocation)
+                    .Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation)
                         && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr))
                         && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
