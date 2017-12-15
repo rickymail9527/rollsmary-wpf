@@ -22240,6 +22240,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 幣值.
+        /// </summary>
+        public static string txtCurrcenyName {
+            get {
+                return ResourceManager.GetString("txtCurrcenyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貨幣兌換.
         /// </summary>
         public static string txtCurrCodeExchangeRemark {
@@ -53612,11 +53621,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場面數修改明細報表.
+        /// </summary>
+        public static string typePLACEDTLCHGRPT_Report {
+            get {
+                return ResourceManager.GetString("typePLACEDTLCHGRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金確認資料報表.
         /// </summary>
         public static string typePLACENOTIFYRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typePLACENOTIFYRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面報表.
+        /// </summary>
+        public static string typePLACERPT_ReportGrp {
+            get {
+                return ResourceManager.GetString("typePLACERPT_ReportGrp", resourceCulture);
             }
         }
         
