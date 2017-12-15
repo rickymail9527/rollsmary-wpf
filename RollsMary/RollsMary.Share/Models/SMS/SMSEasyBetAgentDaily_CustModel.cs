@@ -10,5 +10,12 @@
         public decimal wTotRolling_Date { get; set; }
         public decimal wTotWinLoss_Mth { get; set; }
         public decimal wTotRolling_Mth { get; set; }
+        public decimal wTotTableCheckOutAmt { get; set; }
+        public string wTotWinLoss_Date_Str { get; set; }
+        public string wTotRolling_Date_Str { get; set; }
+        public string wTotWinLoss_Mth_Str { get; set; }
+        public string wTotRolling_Mth_Str { get; set; }
+        public string wTotTableCheckOutAmt_Str { get; set; }
+        public string wStatus { get; set; }
     }
 }

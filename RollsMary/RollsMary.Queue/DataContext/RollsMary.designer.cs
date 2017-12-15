@@ -592,20 +592,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<SetQueProcsSalaryPDFResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEasyBetAgentDailySMSCustLst")]
-		public ISingleResult<GetEasyBetAgentDailySMSCustLstResult> GetEasyBetAgentDailySMSCustLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
-			return ((ISingleResult<GetEasyBetAgentDailySMSCustLstResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEasyBetAgentDailySMSInfo")]
-		public ISingleResult<GetEasyBetAgentDailySMSInfoResult> GetEasyBetAgentDailySMSInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
-			return ((ISingleResult<GetEasyBetAgentDailySMSInfoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_ForManage")]
 		public ISingleResult<GetUsrSMSTel_ForManageResult> GetUsrSMSTel_ForManage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pSMSType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pLvlAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
 		{
@@ -634,6 +620,20 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTripRid);
 			return ((ISingleResult<GetTripSMSMsgFromTraceResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEasyBetAgentDailySMSCustLst")]
+		public ISingleResult<GetEasyBetAgentDailySMSCustLstResult> GetEasyBetAgentDailySMSCustLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
+			return ((ISingleResult<GetEasyBetAgentDailySMSCustLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEasyBetAgentDailySMSInfo")]
+		public ISingleResult<GetEasyBetAgentDailySMSInfoResult> GetEasyBetAgentDailySMSInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
+			return ((ISingleResult<GetEasyBetAgentDailySMSInfoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -39715,292 +39715,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class GetEasyBetAgentDailySMSCustLstResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private long _wCustomerRid;
-		
-		private string _wTelbCustomerID;
-		
-		private string _wCustCName;
-		
-		private string _wCustEName;
-		
-		private string _wCurrCode;
-		
-		private System.Nullable<decimal> _wTotWinLoss_Date;
-		
-		private System.Nullable<decimal> _wTotRolling_Date;
-		
-		private System.Nullable<decimal> _wTotWinLoss_Mth;
-		
-		private System.Nullable<decimal> _wTotRolling_Mth;
-		
-		public GetEasyBetAgentDailySMSCustLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRid", DbType="BigInt NOT NULL")]
-		public long wCustomerRid
-		{
-			get
-			{
-				return this._wCustomerRid;
-			}
-			set
-			{
-				if ((this._wCustomerRid != value))
-				{
-					this._wCustomerRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="NVarChar(4000)")]
-		public string wTelbCustomerID
-		{
-			get
-			{
-				return this._wTelbCustomerID;
-			}
-			set
-			{
-				if ((this._wTelbCustomerID != value))
-				{
-					this._wTelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
-		public string wCustCName
-		{
-			get
-			{
-				return this._wCustCName;
-			}
-			set
-			{
-				if ((this._wCustCName != value))
-				{
-					this._wCustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustEName", DbType="NVarChar(40)")]
-		public string wCustEName
-		{
-			get
-			{
-				return this._wCustEName;
-			}
-			set
-			{
-				if ((this._wCustEName != value))
-				{
-					this._wCustEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Date", DbType="Decimal(38,10)")]
-		public System.Nullable<decimal> wTotWinLoss_Date
-		{
-			get
-			{
-				return this._wTotWinLoss_Date;
-			}
-			set
-			{
-				if ((this._wTotWinLoss_Date != value))
-				{
-					this._wTotWinLoss_Date = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Date", DbType="Decimal(38,10)")]
-		public System.Nullable<decimal> wTotRolling_Date
-		{
-			get
-			{
-				return this._wTotRolling_Date;
-			}
-			set
-			{
-				if ((this._wTotRolling_Date != value))
-				{
-					this._wTotRolling_Date = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Mth", DbType="Decimal(38,10)")]
-		public System.Nullable<decimal> wTotWinLoss_Mth
-		{
-			get
-			{
-				return this._wTotWinLoss_Mth;
-			}
-			set
-			{
-				if ((this._wTotWinLoss_Mth != value))
-				{
-					this._wTotWinLoss_Mth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Mth", DbType="Decimal(38,10)")]
-		public System.Nullable<decimal> wTotRolling_Mth
-		{
-			get
-			{
-				return this._wTotRolling_Mth;
-			}
-			set
-			{
-				if ((this._wTotRolling_Mth != value))
-				{
-					this._wTotRolling_Mth = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetEasyBetAgentDailySMSInfoResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private int _wTotCustBetCnt;
-		
-		private int _wTotCustFundInCnt;
-		
-		private string _wTotFundInOutAmt_Date_Str;
-		
-		private string _wTotFundInOutAmt_Mth_Str;
-		
-		public GetEasyBetAgentDailySMSInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotCustBetCnt", DbType="Int NOT NULL")]
-		public int wTotCustBetCnt
-		{
-			get
-			{
-				return this._wTotCustBetCnt;
-			}
-			set
-			{
-				if ((this._wTotCustBetCnt != value))
-				{
-					this._wTotCustBetCnt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotCustFundInCnt", DbType="Int NOT NULL")]
-		public int wTotCustFundInCnt
-		{
-			get
-			{
-				return this._wTotCustFundInCnt;
-			}
-			set
-			{
-				if ((this._wTotCustFundInCnt != value))
-				{
-					this._wTotCustFundInCnt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundInOutAmt_Date_Str", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
-		public string wTotFundInOutAmt_Date_Str
-		{
-			get
-			{
-				return this._wTotFundInOutAmt_Date_Str;
-			}
-			set
-			{
-				if ((this._wTotFundInOutAmt_Date_Str != value))
-				{
-					this._wTotFundInOutAmt_Date_Str = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundInOutAmt_Mth_Str", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
-		public string wTotFundInOutAmt_Mth_Str
-		{
-			get
-			{
-				return this._wTotFundInOutAmt_Mth_Str;
-			}
-			set
-			{
-				if ((this._wTotFundInOutAmt_Mth_Str != value))
-				{
-					this._wTotFundInOutAmt_Mth_Str = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetUsrSMSTel_ForManageResult
 	{
 		
@@ -41442,6 +41156,382 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wSMSMsg != value))
 				{
 					this._wSMSMsg = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEasyBetAgentDailySMSCustLstResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private long _wCustomerRid;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wCustCName;
+		
+		private string _wCustEName;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wTotWinLoss_Date;
+		
+		private System.Nullable<decimal> _wTotRolling_Date;
+		
+		private System.Nullable<decimal> _wTotWinLoss_Mth;
+		
+		private System.Nullable<decimal> _wTotRolling_Mth;
+		
+		private System.Nullable<decimal> _wTotTableCheckOutAmt;
+		
+		private string _wStatus;
+		
+		public GetEasyBetAgentDailySMSCustLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRid", DbType="BigInt NOT NULL")]
+		public long wCustomerRid
+		{
+			get
+			{
+				return this._wCustomerRid;
+			}
+			set
+			{
+				if ((this._wCustomerRid != value))
+				{
+					this._wCustomerRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="NVarChar(4000)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustEName", DbType="NVarChar(40)")]
+		public string wCustEName
+		{
+			get
+			{
+				return this._wCustEName;
+			}
+			set
+			{
+				if ((this._wCustEName != value))
+				{
+					this._wCustEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Date", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotWinLoss_Date
+		{
+			get
+			{
+				return this._wTotWinLoss_Date;
+			}
+			set
+			{
+				if ((this._wTotWinLoss_Date != value))
+				{
+					this._wTotWinLoss_Date = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Date", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotRolling_Date
+		{
+			get
+			{
+				return this._wTotRolling_Date;
+			}
+			set
+			{
+				if ((this._wTotRolling_Date != value))
+				{
+					this._wTotRolling_Date = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Mth", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotWinLoss_Mth
+		{
+			get
+			{
+				return this._wTotWinLoss_Mth;
+			}
+			set
+			{
+				if ((this._wTotWinLoss_Mth != value))
+				{
+					this._wTotWinLoss_Mth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Mth", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotRolling_Mth
+		{
+			get
+			{
+				return this._wTotRolling_Mth;
+			}
+			set
+			{
+				if ((this._wTotRolling_Mth != value))
+				{
+					this._wTotRolling_Mth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotTableCheckOutAmt", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wTotTableCheckOutAmt
+		{
+			get
+			{
+				return this._wTotTableCheckOutAmt;
+			}
+			set
+			{
+				if ((this._wTotTableCheckOutAmt != value))
+				{
+					this._wTotTableCheckOutAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEasyBetAgentDailySMSInfoResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private int _wTotCustBetCnt;
+		
+		private int _wTotCustFundInCnt;
+		
+		private string _wTotFundInAmt;
+		
+		private string _wTotFundOutAmt;
+		
+		private string _wEasyBetTotAmt;
+		
+		public GetEasyBetAgentDailySMSInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotCustBetCnt", DbType="Int NOT NULL")]
+		public int wTotCustBetCnt
+		{
+			get
+			{
+				return this._wTotCustBetCnt;
+			}
+			set
+			{
+				if ((this._wTotCustBetCnt != value))
+				{
+					this._wTotCustBetCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotCustFundInCnt", DbType="Int NOT NULL")]
+		public int wTotCustFundInCnt
+		{
+			get
+			{
+				return this._wTotCustFundInCnt;
+			}
+			set
+			{
+				if ((this._wTotCustFundInCnt != value))
+				{
+					this._wTotCustFundInCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundInAmt", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTotFundInAmt
+		{
+			get
+			{
+				return this._wTotFundInAmt;
+			}
+			set
+			{
+				if ((this._wTotFundInAmt != value))
+				{
+					this._wTotFundInAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundOutAmt", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTotFundOutAmt
+		{
+			get
+			{
+				return this._wTotFundOutAmt;
+			}
+			set
+			{
+				if ((this._wTotFundOutAmt != value))
+				{
+					this._wTotFundOutAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEasyBetTotAmt", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wEasyBetTotAmt
+		{
+			get
+			{
+				return this._wEasyBetTotAmt;
+			}
+			set
+			{
+				if ((this._wEasyBetTotAmt != value))
+				{
+					this._wEasyBetTotAmt = value;
 				}
 			}
 		}
