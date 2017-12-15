@@ -165,7 +165,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
 
         [HttpPost]
-        public OPAPI_GetInvoiceInfo GetInvoiceInfo(Data.WS_OPDB.OPAPI_GetInvoiceInfoRt pRt) {
+        public OPAPI_GetInvoiceInfo GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt) {
             OPAPI_GetInvoiceInfo _rtn = new OPAPI_GetInvoiceInfo();
             bool _isValid = true;
             string _msg = string.Empty;
@@ -179,7 +179,8 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    Data.WS_OPDB.OPAPI_GetInvoiceInfoResult _dbResult = _webApiInfo.OPAPI_GetInvoiceInfo(pRt, ref _msg);
+                    Data.WS_OPDB.OPAPI_GetInvoiceInfoRt _rt = new Data.WS_OPDB.OPAPI_GetInvoiceInfoRt() { RefNo = pRt.RefNo };
+                    Data.WS_OPDB.OPAPI_GetInvoiceInfoResult _dbResult = _webApiInfo.OPAPI_GetInvoiceInfo(_rt, ref _msg);
                     if (_dbResult != null) {
                         _rtn.RefNo = _dbResult.wRefNo;
                         _rtn.CustName = _dbResult.wCustCName;
@@ -200,9 +201,10 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
 
         [HttpPost]
-        public Share.Helper.WsMsg SetCustImage(Data.WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
+        public Share.Helper.WsMsg SetCustImage(OPAPI_SetCustImageRt pRt) {
             Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
             bool _isValid = true;
+            string pMsg = string.Empty;
             try {
                 if (pRt != null) {
                     if (String.IsNullOrEmpty(pRt.RefNo)) {
@@ -219,7 +221,8 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    bool _setResult = _webApiInfo.OPAPI_SetCustImage(pRt, ref pMsg);
+                    Data.WS_OPDB.OPAPI_SetCustImageRt _rt = new Data.WS_OPDB.OPAPI_SetCustImageRt() { RefNo = pRt.RefNo, ImageBytes = pRt.ImageBytes, CustNo = pRt.CustNo };
+                    bool _setResult = _webApiInfo.OPAPI_SetCustImage(_rt, ref pMsg);
                     _rtn.wSuccess = _setResult;
                     _rtn.wMsg = pMsg;
                 }
