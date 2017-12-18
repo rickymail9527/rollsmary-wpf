@@ -62,6 +62,8 @@ namespace CRM.Inventory.ViewModel {
         private bool isReadOnly = false;
         private bool _isFirstLoad;
         #endregion original private properties
+
+        #region original data
         private GetStockSalesResult __originalStockSalesResultData;
         private ObservableCollection<GetStockSalesDtlLstResult> __originalStockSalesDtlLstData;
         private string __originalSelectedCancelReasonCd;
@@ -78,8 +80,6 @@ namespace CRM.Inventory.ViewModel {
         private string __originalInputSerialNo;
         private string __originalSelectedCategory;
         private string __originalSelectedItem;
-        #region original date
-
         #endregion
 
         public StockSalesDtlViewModel(IInventoryRepository pRepository) {
