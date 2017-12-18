@@ -1974,10 +1974,22 @@ namespace RollsMary.Share.Global.Constants {
         ROLLTRAN
     }
 
+    /// <summary>
+    /// 市場部-客戶組別分析,Team, TeamMember, Location Chart
+    /// </summary>
     public enum MDChartTeamAnalsyisGroupType {
         Team,
         TeamMember,
         Location
+    }
+
+    /// <summary>
+    /// 組別目標單位
+    /// </summary>
+    public enum TeamTargetTypeUnit {
+        TenK,
+        Ratio,
+        Person
     }
     #endregion "Marketing"
 }

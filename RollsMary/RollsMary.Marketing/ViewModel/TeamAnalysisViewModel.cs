@@ -242,7 +242,7 @@ namespace RollsMary.Marketing.ViewModel {
                 UcChartXYBarTeamVM.BarDataList = ChartDbUtil.GetXYBarDataList(_dataList);
             } else if (pGroupType == MDChartTeamAnalsyisGroupType.TeamMember) {
                 List<GetMD_AgentLocationDataAnalysisDtlResult> _dataList = new List<GetMD_AgentLocationDataAnalysisDtlResult>();
-                UcChartXYBarTeamMembersVMList = new List<UcChartXYStackedVerticalViewModel>();
+                List<UcChartXYStackedVerticalViewModel> _teamMembersVMList = new List<UcChartXYStackedVerticalViewModel>();
                 if (pDataList is List<GetMD_AgentLocationDataAnalysisDtlResult>) {
                     _dataList = pDataList as List<GetMD_AgentLocationDataAnalysisDtlResult>;
                     List<string> _locationList = _dataList.Select(s => s.wGroupType).Distinct().ToList();
@@ -257,9 +257,10 @@ namespace RollsMary.Marketing.ViewModel {
                             TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
                         };
                         _ucChartXYBarTeamMembersVM.BarDataList = ChartDbUtil.GetXYBarDataList(_dataList.Where(s => s.wGroupType == _location).ToList());
-                        UcChartXYBarTeamMembersVMList.Add(_ucChartXYBarTeamMembersVM);
+                        _teamMembersVMList.Add(_ucChartXYBarTeamMembersVM);
                     }
                 }
+                UcChartXYBarTeamMembersVMList = _teamMembersVMList;
             }
         }
     }
