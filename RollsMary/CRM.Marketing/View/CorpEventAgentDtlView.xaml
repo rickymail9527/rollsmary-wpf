@@ -55,7 +55,7 @@
 
         <AdornerDecorator>
             <DockPanel>
-                <DockPanel.Resources>                                                           
+                <DockPanel.Resources>
                     <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 </DockPanel.Resources>
                 <StackPanel>
@@ -104,7 +104,7 @@
                                             HorizontalAlignment="Left"
                                             AcceptsReturn="True"
                                             Style="{StaticResource TextBoxMultiple}"
-                                            Text="{Binding CorpEventLstResultData.wRemark, Mode=TwoWay}"
+                                            Text="{Binding CorpEventAgentResultData.wRemark, Mode=TwoWay}"
                                             TextWrapping="Wrap"
                                             VerticalScrollBarVisibility="Visible" />
                                     </StackPanel>
@@ -173,7 +173,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wGuestAttend}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />                                        
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                                     </GridView>
                                 </b:ListViewEx.View>

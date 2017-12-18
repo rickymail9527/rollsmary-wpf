@@ -319,10 +319,8 @@ namespace CRM.Marketing.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                bool isNoError = SaveResults();
-                if (isNoError) {
-                    Run_CloseCommand();
-                }
+                SaveResults();
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Corp Event Agent Detail", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
