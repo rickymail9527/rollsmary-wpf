@@ -17,6 +17,9 @@ namespace RollsMary.Share.Models.SMS {
         public string wEasyBetTotAmt { get; set; }
         public string wAgentCode_Display { get; set; }
         public string wAgentCName { get; set; }
+        public string wAgentNickName { get; set; }
+        public string wMDBossCName { get; set; }
+        public string wMDBossNickName { get; set; }
         public List<SMSEasyBetAgentDaily_CustModel> wCustLst { get; set; }
         public List<SMSEasyBetAgentDaily_CustModel> wDistinctCustLst {
             get {
@@ -117,9 +120,9 @@ namespace RollsMary.Share.Models.SMS {
                 if (string.IsNullOrEmpty(wEasyBetTotAmt))
                     return _rtn;
 
-                List<string> _fundoutlst = wEasyBetTotAmt.Split('|').ToList();
+                List<string> _bettotlst = wEasyBetTotAmt.Split('|').ToList();
 
-                foreach (var _totamtlist in _fundoutlst) {
+                foreach (var _totamtlist in _bettotlst) {
                     _rtn = _rtn + _totamtlist.Split(':')[1] + " " + ((wWrittenLang == "ENG") ? " " + "<wtxtMil>" : "<wtxtTenK>") + " " + _totamtlist.Split(':')[0];
                 }
 
@@ -141,6 +144,34 @@ namespace RollsMary.Share.Models.SMS {
                 return _rtn;
             }
             set { wCustDetailStr = value; }
+        }
+
+        public string wMDBossCNameStr {
+            get {
+                string _rtn = "";
+
+                if (string.IsNullOrEmpty(wMDBossCName))
+                    return _rtn;
+
+                _rtn = Environment.NewLine + "幕老： " + wMDBossCName;
+
+                return _rtn;
+            }
+            set { wMDBossCNameStr = value; }
+        }
+
+        public string wMDBossNickNameStr {
+            get {
+                string _rtn = "";
+
+                if (string.IsNullOrEmpty(wMDBossNickName))
+                    return _rtn;
+
+                _rtn = Environment.NewLine + "幕老暱稱： " + wMDBossNickName;
+
+                return _rtn;
+            }
+            set { wMDBossNickNameStr = value; }
         }
     }
 }
