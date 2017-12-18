@@ -1456,12 +1456,12 @@ namespace RollsMary.Marketing.ViewModel {
                 }
 
                 GetMD_AgentRollingAndWinLossRankRp _u = await __repository.GetMD_AgentRollingAndWinLossRank(new GetMD_AgentRollingAndWinLossRankRt() {
-                    pUsrRid = _usrID == 0 ? (LoginInfo.wUserRid ?? 0) : _usrID,
+                    pUsrRid = _usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID,
                     pDataTye = pType.ToString(),//Rolling, WinLoss
                     pIsWin = pIsWin,
                     pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                     pLineGrp = LoginInfo.wLineGrp,
-                    pRole = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? _spvm.UcList1VM.SelectedItem.wDescr : "",
+                    pRole = (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "",
                     pTeamRID = (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0
                 });
                 if (_u.msg == "OK") {
@@ -1757,18 +1757,18 @@ namespace RollsMary.Marketing.ViewModel {
                 UCMDAgentListVM.SearchPanelVM.AddControl("wGroupType", _message.wGroupTypeCode);
                 //UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDAgentListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDAgentListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDAgentListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDNewAssignListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDNewAssignListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDNewAssignListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDTransferListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDTransferListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDTransferListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDAgentTripListVM.SearchPanelVM.ClearControl();
                 UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", _message.wGroupTypeCode);
                 UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDAgentTripListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDAgentTripListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDAgentTripListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
 
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
@@ -1869,16 +1869,16 @@ namespace RollsMary.Marketing.ViewModel {
                 //UCMDAgentListVM.SearchPanelVM.AddControl("wYearMth", _spvm.UcDateVM.wYearMth);
                 UCMDAgentListVM.Sort = _sort;
                 UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDAgentListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDAgentListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDAgentListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDNewAssignListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDNewAssignListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDNewAssignListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDNewAssignListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDTransferListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDTransferListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDTransferListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDTransferListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
-                UCMDAgentTripListVM.Role = _spvm.UcList1VM.SelectedItem.wDescr ?? "";
+                UCMDAgentTripListVM.Role = _spvm.UcList2VM.SelectedItem.wDescr ?? "";
                 UCMDAgentTripListVM.TeamRID = long.Parse(_spvm.UcList1VM.SelectedItem.Key ?? "0");
                 OpenTrackingView(_usrID, _isSameNewAssignYearMth, _isSameTransferYearMth);
                 MDMainViewType = MDAccountDataAnalysicPageType.Tracking;
