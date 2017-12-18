@@ -38,5 +38,9 @@ namespace RollsMary.Marketing.Service {
         Task<SetBaseRp> SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt);
 
         Task<GetTeamListByUsrIdRp> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt);
+
+        Task<GetMD_AgentLocationDataAnalysisRp> GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt);
+
+        Task<GetMD_AgentLocationDataAnalysisDtlRp> GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt);
     }
 }

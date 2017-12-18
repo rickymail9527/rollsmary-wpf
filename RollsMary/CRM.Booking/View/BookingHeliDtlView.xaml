@@ -205,7 +205,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=RouteSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding RouteName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -266,7 +266,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding

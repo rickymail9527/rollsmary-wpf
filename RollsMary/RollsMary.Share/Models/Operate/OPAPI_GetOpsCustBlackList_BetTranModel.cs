@@ -8,5 +8,8 @@ namespace RollsMary.Share.Models {
 
         [DataMember]
         public long wCustomerRID { get; set; }
+
+        [DataMember]
+        public string IsFromParam { get; set; }
     }
 }

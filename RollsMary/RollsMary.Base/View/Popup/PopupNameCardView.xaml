@@ -100,7 +100,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wCountry, Converter={StaticResource LookupConverter}, ConverterParameter='PROVI'}" Header="{x:Static lang:Lang.txtCountry}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCompanyName}" Header="{x:Static lang:Lang.txtCompany}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.txtTitle}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTel}" Header="{x:Static lang:Lang.txtTel}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wPhone}" Header="{x:Static lang:Lang.txtTel}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAddress}" Header="{x:Static lang:Lang.txtAddress}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wEmail}" Header="{x:Static lang:Lang.txtEmail}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />

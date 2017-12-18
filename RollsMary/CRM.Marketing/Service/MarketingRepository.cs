@@ -404,17 +404,6 @@ namespace CRM.Marketing.Service {
             }
             return _rtn;
         }
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt GetRoomBookingDetailsRt) {
-            GetRoomBookingDetailsRp _rtn = new GetRoomBookingDetailsRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetRoomBookingDetails(GetRoomBookingDetailsRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
 
         public GetBookingRoomByBookingRidRp GetBookingRoomByBookingRid(GetBookingRoomByBookingRidRt GetBookingRoomByBookingRidRt) {
             GetBookingRoomByBookingRidRp _rtn = new GetBookingRoomByBookingRidRp();

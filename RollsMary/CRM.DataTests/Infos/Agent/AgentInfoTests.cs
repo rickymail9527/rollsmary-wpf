@@ -178,8 +178,23 @@ namespace CRM.Data.Infos.Agent.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
+                ActionType actiontype;
+                switch (JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson).bActionType) {
+                    case 'I':
+                        actiontype = ActionType.INSERT;
+                        break;
+                    case 'U':
+                        actiontype = ActionType.UPDATE;
+                        break;
+                    case 'D':
+                        actiontype = ActionType.DELETE;
+                        break;
+                    default:
+                        actiontype = ActionType.INSERT;
+                        break;
+                }
                 using (TransactionScope scope = new TransactionScope()) {
-                    List<SetAlterationOfShareResult> _rtnList = __info.SetAlterationOfShare(JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    List<SetAlterationOfShareResult> _rtnList = __info.SetAlterationOfShare(JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))

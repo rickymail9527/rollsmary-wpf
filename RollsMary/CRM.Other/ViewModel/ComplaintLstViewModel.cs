@@ -7,12 +7,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Other.ViewModel {
@@ -95,7 +97,7 @@ namespace CRM.Other.ViewModel {
             __refno = __spvm.wText1;
             __agentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __complaintStatusKey = __spvm.UcList2VM.Key;
-            __statusKey = __spvm.UcList3VM.Key;            
+            __statusKey = __spvm.UcList3VM.Key;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -104,6 +106,36 @@ namespace CRM.Other.ViewModel {
             ModelBase _param = new ModelBase() { bData = ComplaintLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.COMPLAINTLST };
             CreatePopup(typeof(ComplaintDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
+        }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                var _rt = new GetRptComplaintRt {
+                    pRefNo = __spvm.wText1,
+                    pAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn,
+                    pFromDate = __spvm.UcDateTimePeriod2VM.wFmDate,
+                    pToDate = __spvm.UcDateTimePeriod2VM.wToDate,
+                    pComplaintStatus = __spvm.UcList2VM.Key,
+                    pStatus = string.IsNullOrEmpty(__spvm.UcList3VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList3VM.Key),
+                    pLangCd = LoginInfo.wUsrSysLang,
+                };
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRptComplaint(_rt));
+
+                if (_rp.msg == "OK") {
+                    if (_rp.pData == null || _rp.pData.Length == 0) {
+                        throw new CustomException(Lang.global_msgNoRecord);
+                    }
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
         #endregion
 
@@ -191,7 +223,7 @@ namespace CRM.Other.ViewModel {
                     pDateFrom = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pDateTo = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
-                    pComplaintStatus = (__complaintStatusKey == null) ?  "" : __complaintStatusKey,
+                    pComplaintStatus = (__complaintStatusKey == null) ? "" : __complaintStatusKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageSize = __UcPagerVM.PageSize,
@@ -295,7 +327,8 @@ namespace CRM.Other.ViewModel {
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 2, pVisibility = true,
+                        pSeq = 2,
+                        pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wDate,
                         pDatePeriod_IsShowDateShift = false,
@@ -328,7 +361,7 @@ namespace CRM.Other.ViewModel {
                          pControl = SearchControl.UcList3,
                          pUcList_ItemListName = Lang.wStatus,
                          pVisibility = true,
-                         pSeq = 5 ,
+                         pSeq = 5,
                          pParentPanel = ParentPanel.NormalPanel,
                          pUcList_ItemList = __statusLst.ToList(),
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -352,7 +385,7 @@ namespace CRM.Other.ViewModel {
                     break;
             }
         }
-       
+
         #endregion
 
     }

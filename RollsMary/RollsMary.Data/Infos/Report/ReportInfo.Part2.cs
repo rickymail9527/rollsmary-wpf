@@ -1228,5 +1228,19 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptGamblingIOUResult> GetRptGamblingIOU(DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
+            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn) {
+            List<GetRptGamblingIOUResult> _rtnList = new List<GetRptGamblingIOUResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptGamblingIOU(pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptGamblingIOU", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

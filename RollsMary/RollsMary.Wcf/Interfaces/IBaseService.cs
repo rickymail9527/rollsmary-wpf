@@ -30,6 +30,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFurtherInfoByAgentCodeUC")]
+        GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTransferCentre")]
         SetTransferCentreRp SetTransferCentre(SetTransferCentreRt pRt);
 
@@ -591,6 +596,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentShoppingRecord")]
         GetAgentShoppingRecordRp GetAgentShoppingRecord(GetAgentCRMBarByKeyRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNCRM_GetAgentScheduleByDate")]
+        SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
+
 
         #endregion CRMBar
 
@@ -731,5 +741,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDBossPhoto_ByAgentCodeIn")]
         GetMDBossPhoto_ByAgentCodeInRp GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCheckIVR")]
+        GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
     }
 }

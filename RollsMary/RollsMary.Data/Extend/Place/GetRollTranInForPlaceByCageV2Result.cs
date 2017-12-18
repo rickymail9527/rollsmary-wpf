@@ -31,5 +31,18 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             }
             set { __wAgentCardCode_Display = value; }
         }
+
+
+        private bool _wIsSelected;
+        [DataMember]
+        public bool wIsSelected {
+            get {
+
+                return _wIsSelected;
+            }
+            set {
+                _wIsSelected = value;
+            }
+        }
     }
 }

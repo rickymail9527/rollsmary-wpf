@@ -15971,6 +15971,9 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wIOUGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIOURefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsVoidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16233,6 +16236,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wIOUGuidField, value) != true)) {
                     this.wIOUGuidField = value;
                     this.RaisePropertyChanged("wIOUGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIOURefNo {
+            get {
+                return this.wIOURefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOURefNoField, value) != true)) {
+                    this.wIOURefNoField = value;
+                    this.RaisePropertyChanged("wIOURefNo");
                 }
             }
         }

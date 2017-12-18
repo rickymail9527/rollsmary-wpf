@@ -65,6 +65,18 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public async Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt) {
+            GetAgentFurtherInfoByAgentCodeUCRp _rtn = new GetAgentFurtherInfoByAgentCodeUCRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFurtherInfoByAgentCodeUCAsync(pGetAgentFurtherInfoByAgentCodeUCRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt) {
             GetTeamMemberList_BaseRp _rtn = new GetTeamMemberList_BaseRp();
             using (var _client = CreateClient()) {
@@ -1983,6 +1995,30 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetMDBossPhoto_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt) {
+            GetCheckIVRRp _rtn = new GetCheckIVRRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCheckIVR(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
+            SUNCRM_GetAgentScheduleByDateRp _rtn = new SUNCRM_GetAgentScheduleByDateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNCRM_GetAgentScheduleByDateAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -1,4 +1,5 @@
-﻿using CRM.Share.Helper;
+﻿using CRM.Share.Global;
+using CRM.Share.Helper;
 using CRM.Share.Model;
 using CRM.Share.Service;
 using CRM.Share.ShareService;
@@ -15,6 +16,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -255,6 +257,66 @@ namespace CRM.Share.ViewModel.UserControls {
                 RaisePropertyChanged("ShowRequestStaffDropDown");
             }
         }
+        private string __staffReqName;
+
+        public string StaffReqName {
+            get {
+                return __staffReqName;
+            }
+            set {
+                Set(() => StaffReqName, ref __staffReqName, value);
+            }
+        }
+        private string __staffFollName;
+
+        public string StaffFollName {
+            get {
+                return __staffFollName;
+            }
+            set {
+                Set(() => StaffFollName, ref __staffFollName, value);
+            }
+        }
+        private string __departmentName;
+
+        public string DepartmentName {
+            get {
+                return __departmentName;
+            }
+            set {
+                Set(() => DepartmentName, ref __departmentName, value);
+            }
+        }
+        private string __followUpDeptName;
+
+        public string FollowUpDeptName {
+            get {
+                return __followUpDeptName;
+            }
+            set {
+                Set(() => FollowUpDeptName, ref __followUpDeptName, value);
+            }
+        }
+        private string __debitStrCounterName;
+
+        public string DebitStrCounterName {
+            get {
+                return __debitStrCounterName;
+            }
+            set {
+                Set(() => DebitStrCounterName, ref __debitStrCounterName, value);
+            }
+        }
+        private string __requestedStrCounterName;
+
+        public string RequestedStrCounterName {
+            get {
+                return __requestedStrCounterName;
+            }
+            set {
+                Set(() => RequestedStrCounterName, ref __requestedStrCounterName, value);
+            }
+        }
 
         //private bool __isFocusingRequestStaff = false;
         //public bool IsFocusingRequestStaff {
@@ -310,15 +372,10 @@ namespace CRM.Share.ViewModel.UserControls {
             }
         }
 
-        private string __deptFollwedCdText;
-
-        public string DeptFollwedCdText {
-            get {
-                return __deptFollwedCdText;
-            }
-            set {
-                Set(() => DeptFollwedCdText, ref __deptFollwedCdText, value);
-            }
+        private DateTime? __wDepositDebitDate = DateTime.Now;
+        public DateTime? wDepositDebitDate {
+            get { return __wDepositDebitDate; }
+            set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
         }
 
         private string __staffFollwedText;
@@ -584,14 +641,16 @@ namespace CRM.Share.ViewModel.UserControls {
         public GetAgentAuthListsResult SelectedAssistantBooker {
             get { return this.__selectedAssistantBooker; }
             set {
-                Set(() => SelectedAssistantBooker, ref __selectedAssistantBooker, value);
-                if (__selectedAssistantBooker != null) {
-                    wAssistantBooker = __selectedAssistantBooker.wCName;
-                    wAssistantBookerId = __selectedAssistantBooker.wAgentCodeIn;
-                    if (!string.IsNullOrEmpty(wAssistantBookerId)) {
-                        GetAgentAuthListDtl_ByAgentCodeIn_ShareRp agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeIn_ShareRt { pAgentCodeIn = wAssistantBookerId, bLangCd = LoginInfo.wUsrSysLang });
-                        if (agentAuthListDtl.msg.Equals("OK") && agentAuthListDtl.wRecordCount > 0) {
-                            wAssistantBookerPhn = string.IsNullOrEmpty(wAssistantBookerPhn) ? agentAuthListDtl.wLst[0].wTel : wAssistantBookerPhn;
+                // 初始化時，不執行自動關聯
+                if (Set(() => SelectedAssistantBooker, ref __selectedAssistantBooker, value) && !this.IsInitState) {
+                    if (__selectedAssistantBooker != null) {
+                        wAssistantBooker = __selectedAssistantBooker.wCName;
+                        wAssistantBookerId = __selectedAssistantBooker.wAgentCodeIn;
+                        if (!string.IsNullOrEmpty(wAssistantBookerId)) {
+                            GetAgentAuthListDtl_ByAgentCodeIn_ShareRp agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeIn_ShareRt { pAgentCodeIn = wAssistantBookerId, bLangCd = LoginInfo.wUsrSysLang });
+                            if (agentAuthListDtl.msg.Equals("OK") && agentAuthListDtl.wRecordCount > 0) {
+                                wAssistantBookerPhn = string.IsNullOrEmpty(wAssistantBookerPhn) ? agentAuthListDtl.wLst[0].wTel : wAssistantBookerPhn;
+                            }
                         }
                     }
                 }
@@ -920,6 +979,7 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         public void OnGetStaffRequestedCommand(string pInputStaffRequested) {
+
             //if (!string.IsNullOrWhiteSpace(cmbStaffReqText) && __tmpStaffReqLst != null && __tmpStaffReqLst.Count > 0) {
             //    if (__tmpStaffReqLst.Where(obj => obj.wCName.ToLower() == cmbStaffReqText.ToLower()).ToList().Count == 0) {
             //        StaffReqLst.Clear();
@@ -1010,9 +1070,9 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => wDepartmentRequested, ref __wDepartmentRequested, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                        MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                        if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                            StaffReqLst = MUsersLists.wLst.ToList();
+                        var temp = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        if (temp != null && temp.Count() > 0) {
+                            StaffReqLst = temp;
                             __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                         }
                     } else {
@@ -1023,14 +1083,14 @@ namespace CRM.Share.ViewModel.UserControls {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wDepartmentRequested)) {
-                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-                    if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                        StaffReqLst = MUsersLists.wLst.ToList();
+                    var tempMUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
+                        StaffReqLst = tempMUsersLists;
                         __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
                     }
-                    __AllUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
-                    if (__AllUsersLists.msg.Equals("OK") && __AllUsersLists.wRecordCount > 0) {
-                        __AllStaffReqLst = __AllUsersLists.wLst.ToList();
+                    var tempAllUsersLists = Common.GetUsers_ByDept(__wDepartmentRequested, "", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = __wDepartmentRequested, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+                    if (tempAllUsersLists != null && tempAllUsersLists.Count() > 0) {
+                        __AllStaffReqLst = tempAllUsersLists;
                     }
                 }
             }
@@ -1315,13 +1375,20 @@ namespace CRM.Share.ViewModel.UserControls {
         public void LoadData(bool isUpdate) {
             IsBusy = true;
             try {
-                LoadServiceCounter();
-                LoadDepartment();
-                LoadStaffFollwed();
+                List<Task> _taskList = new List<Task>();
+                _taskList.Add(Task.Factory.StartNew(() => LoadServiceCounter()));
+                _taskList.Add(Task.Factory.StartNew(() => LoadDepartment()));
+                Task.WaitAll(_taskList.ToArray());
+
+                List<Task> _taskList2 = new List<Task>();
+                _taskList2.Add(Task.Factory.StartNew(() => LoadStaffFollwed()));
+
                 if (!isUpdate) {
-                    LoadAgentAuthLists();
-                    LoadRequestedClients();
+                    _taskList2.Add(Task.Factory.StartNew(() => LoadAgentAuthLists()));
+                    _taskList2.Add(Task.Factory.StartNew(() => LoadRequestedClients()));
                 }
+
+                Task.WaitAll(_taskList2.ToArray());
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -1380,9 +1447,9 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadRequestedClients() {
-            MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-            if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                StaffReqLst = MUsersLists.wLst.ToList();
+            var tempMUsersLists = Common.GetUsers_ByDept(wDepartmentRequested, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDepartmentRequested, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+            if (tempMUsersLists != null && tempMUsersLists.Count() > 0) {
+                StaffReqLst = tempMUsersLists;
                 __tmpStaffReqLst = StaffReqLst.Select(s => s).ToList();
             }
         }
@@ -1580,7 +1647,7 @@ namespace CRM.Share.ViewModel.UserControls {
         public void SetServiceCounterAndAccount(long pDebitCounterRid, long pReqCounterRid, string pReqAgentCodeIn, string pDebitAgentCodeIn, string pAsstBooker,
                     string pAssBookerTel, long pReqCustomerRid, string pReqDepartment, long pReqUserRid, long pDebitCustomerRid, string pApprovalAgentCodeIn,
                     //long pEventCodeRid,
-                    string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0) {
+                    string pAsstBookerEmail = "", string pDeptFollwedCd = "", long pStaffFollowRid = -1, string pStaffTelephone = "", string pOwnerAuthTelephone = "", decimal pDepositAmt = 0, DateTime? pDepositDebitDt = null) {
             wDebitStrCounter = pDebitCounterRid.ToString();
             if (!string.IsNullOrEmpty(wDebitStrCounter) && DepartmentLst != null && DepartmentLst.Count > 0) {
                 SelectedDebitStrCounter = ServiceCountLst.Where(dl => dl.Key == wDebitStrCounter).FirstOrDefault();
@@ -1698,11 +1765,6 @@ namespace CRM.Share.ViewModel.UserControls {
                 FollowUpDeptCd = DepartmentLst.Where(dl => dl.Key == pDeptFollwedCd).FirstOrDefault();
             }
 
-            //if (wDeptFollwedCd != null && DepartmentLst != null && DepartmentLst.Count > 0) {
-            //    if (DepartmentLst.Where(obj => obj.Key.ToString().Equals(wDeptFollwedCd.ToString())).FirstOrDefault() != null) {
-            //        DeptFollwedCdText = DepartmentLst.Where(obj => obj.Key.ToString().Equals(wDeptFollwedCd.ToString())).FirstOrDefault().Title;
-            //    }
-            //}
             if (StaffFollLst != null && StaffFollLst.Count > 0) {
                 var _q = StaffFollLst.Where(obj => obj.RowID.Equals(pStaffFollowRid));
                 if (_q.Any()) {
@@ -1719,6 +1781,7 @@ namespace CRM.Share.ViewModel.UserControls {
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
             wDepositAmt = pDepositAmt;
+            wDepositDebitDate = pDepositDebitDt ?? DateTime.Today;
 
             _oldStrValues.pDebitCounterRid = pDebitCounterRid;
             _oldStrValues.pReqCounterRid = pReqCounterRid;
@@ -1741,6 +1804,7 @@ namespace CRM.Share.ViewModel.UserControls {
             _oldStrValues.pAsstBookerEmail = pAsstBookerEmail;
 
             _oldStrValues.pDepositAmt = pDepositAmt;
+            _oldStrValues.pDepositDebitDate = pDepositDebitDt;
             if (!string.IsNullOrEmpty(wDebitStrCounter))
                 _oldStrValues.pDebitCounterRid = Convert.ToInt64(wDebitStrCounter);
             if (!string.IsNullOrEmpty(wReqStrCounter))
@@ -1777,7 +1841,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareLongAndString(_oldStrValues.pDebitCustomerRid, wDebitClientAccount) ||
                 CompareLongAndString(_oldStrValues.pReqCounterRid, wReqStrCounter) ||
                 CompareLongAndString(_oldStrValues.pReqCustomerRid, wClientRequested) ||
-                CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested)) {
+                CompareLongAndString(_oldStrValues.pReqUserRid, wStaffRequested) ||
+                _oldStrValues.pDepositDebitDate != wDepositDebitDate) {
                 return true;
             } else {
                 return false;
@@ -1877,16 +1942,16 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void LoadStaffFollwed() {
-            GetUsers_ByDept_ShareRp _rp = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
-            if (_rp.msg.Equals("OK") && _rp.wLst.Count() > 0) {
-                StaffFollLst = _rp.wLst.ToList();
+            var tempStaffFollLst = Common.GetUsers_ByDept(wDeptFollwedCd, "ACTIVE", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+            if (tempStaffFollLst != null && tempStaffFollLst.Count() > 0) {
+                StaffFollLst = tempStaffFollLst;
             } else {
                 StaffFollLst = new List<ShareService.GetUsers_ByDeptResult>();
                 wStaffFollwedRid = -1;
             }
-            GetUsers_ByDept_ShareRp _allrp = __repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
-            if (_allrp.msg.Equals("OK") && _allrp.wLst.Count() > 0) {
-                __AllstaffFollLst = _allrp.wLst.ToList();
+            var tempAllrp = Common.GetUsers_ByDept(wDeptFollwedCd, "", LoginInfo.wUsrSysLang); //__repository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = wDeptFollwedCd, pStatus = "", bLangCd = LoginInfo.wUsrSysLang });
+            if (tempAllrp != null && tempAllrp.Count() > 0) {
+                __AllstaffFollLst = tempAllrp;
             } else {
                 __AllstaffFollLst = new List<ShareService.GetUsers_ByDeptResult>();
             }

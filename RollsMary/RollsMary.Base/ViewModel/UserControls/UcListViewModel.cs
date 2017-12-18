@@ -118,8 +118,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     foreach (var item in ItemList) {
                         item.IsSelected = false;
                     }
-                } else {
-                    SelectedItem = (ItemList != null) ? ItemList[0] : null;
+                } else {                  
+                    SelectedItem = (ItemList != null && ItemList.Count() > 0) ? ItemList[0] : null;             
                 }
 
             }

@@ -76,6 +76,8 @@ namespace RollsMary.Base.ViewModel {
 
         public long? UpdateUserRid { get; private set; }
 
+        public long? ByPassIVRUpdateUserRid { get; set; }
+
         public long? AssignUpdateUserRid { get; set; }
 
         public long? UpdateAuthRid { get; private set; }
@@ -349,16 +351,12 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool Check_AgentNickname(string value) {
-
-            string _regexString = "^.+(@)$";
-            string namesString = "";
+            string _regexString = "";
             foreach (var item in _NicknameViolateLst) {
-                if (namesString.Length != 0)
-                    namesString += "|";
-                namesString += item;
+                if (_regexString.Length != 0)
+                    _regexString += "|";
+                _regexString += item;
             }
-            _regexString = _regexString.Replace("@", namesString);
-
             Regex rgx = new Regex(_regexString, RegexOptions.IgnoreCase);
             MatchCollection matches = rgx.Matches(value.Replace(" ", ""));
             if (matches.Count > 0)  //Violated the Rule
@@ -597,6 +595,35 @@ namespace RollsMary.Base.ViewModel {
                     break;
 
                 case Action_CheckingType.IVR:
+                    //Double Checking for IVR
+                    if (SysInfo.IVR != null) {
+                        try {
+
+                            string _CiscoGuid = "";
+                            if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                                _CiscoGuid = SysInfo.CiscoIn.Guid;
+                            }
+                            if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                                _CiscoGuid = SysInfo.CiscoOut.Guid;
+                            }
+
+                            GetCheckIVRRp _rp = _repository.GetCheckIVR(new GetCheckIVRRt() {
+                                pIVRPwd = SysInfo.IVR.wIVRpw,
+                                pAgentCodeIn = SysInfo.IVR.wAgentCodeIn,
+                                pCheckAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn,
+                                pPageAgentCodeIn = __PageAgentCodeIn,
+                                pGuid = _CiscoGuid
+                            });
+
+                            if (_rp.wLst.FirstOrDefault().wResult == "N") {
+                                SysInfo.IVR = null;
+                            }
+
+                        } catch (Exception) {
+                            SysInfo.IVR = null;
+                        }
+                    }
+
                     if (SysInfo.IVR != null) {
                         if (SysInfo.IVR.wExpireDateTime > DateTime.UtcNow.AddHours(8) && SysInfo.IVR.wAgentCodeIn == __PageAgentCodeIn) {
 
@@ -638,7 +665,8 @@ namespace RollsMary.Base.ViewModel {
                                 pCheckAuth = pIVRAuth,
                                 CheckType = pCheckType,
                                 pToken = __wToken,
-                                pIsAsync = IsAsync
+                                pIsAsync = IsAsync,
+                                pByPassUserRid = UpdateUserRid
                             });
                         }
                     } else {
@@ -653,7 +681,8 @@ namespace RollsMary.Base.ViewModel {
                             pCheckAuth = pIVRAuth,
                             CheckType = pCheckType,
                             pToken = __wToken,
-                            pIsAsync = IsAsync
+                            pIsAsync = IsAsync,
+                            pByPassUserRid = UpdateUserRid
                         });
                     }
 
@@ -857,7 +886,7 @@ namespace RollsMary.Base.ViewModel {
                 UpdateAuthRid = _u.wLst[0].wUpdateUserRid;
 
                 // Check if Auth same as Action Code, Return error
-                if (UpdateAuthRid == UpdateUserRid && LoginInfo.wRoleCd != "Administrator") {
+                if ((UpdateAuthRid == UpdateUserRid || UpdateAuthRid == ByPassIVRUpdateUserRid)) {
                     _u.wLst[0].wResult = 8;
                 }
             }
@@ -948,9 +977,7 @@ namespace RollsMary.Base.ViewModel {
                         // 如果DB 有設定同時CODE 有處理
                         if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
                             _IVR = Check_FunctionEvent(_u, "IVR", _IVR);
-                            if (!_IVR) {
-                                _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
-                            }
+                            _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
                         }
                     } else {
                         // Case Checking AuthCode mean last checking
@@ -1193,8 +1220,10 @@ namespace RollsMary.Base.ViewModel {
 
                                     Messenger.Default.Send(new CountDownMessage {
                                         AgentCode_Display = _u.wLst.FirstOrDefault().wAgentCode_Display
-                                        , AgentLock_RowID = AgentLock_RowID
-                                        , timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
+                                        ,
+                                        AgentLock_RowID = AgentLock_RowID
+                                        ,
+                                        timeoutInseconds = int.Parse(SysInfo.GetLoginInfoSysParam("AGENTLOCK_TIME", ""))
                                     });
                                 }
 

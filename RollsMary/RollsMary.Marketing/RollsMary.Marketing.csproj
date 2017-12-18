@@ -159,6 +159,7 @@
     <Compile Include="ViewModel\MDWinLossViewModel.cs" />
     <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowPreviewViewModel.cs" />
+    <Compile Include="ViewModel\TeamAnalysisViewModel.cs" />
     <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
     <Compile Include="ViewModel\TripDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowMovementViewModel.cs" />
@@ -181,6 +182,9 @@
     </Compile>
     <Compile Include="View\MDAgentFollowPreviewView.xaml.cs">
       <DependentUpon>MDAgentFollowPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamAnalysisView.xaml.cs">
+      <DependentUpon>TeamAnalysisView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TripDtlRelateView.xaml.cs">
       <DependentUpon>TripDtlRelateView.xaml</DependentUpon>
@@ -212,6 +216,30 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService24.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService25.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService26.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService27.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService28.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
@@ -272,6 +300,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentRollingAndWinLossRankRp.datasource">
@@ -356,6 +390,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\TeamAnalysisView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TripDtlRelateView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -374,6 +412,10 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ViewModel\PupUp\" />
+    <Folder Include="View\PopUp\" />
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\MarketingService\" />
   </ItemGroup>
   <ItemGroup>
@@ -390,10 +432,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ViewModel\PupUp\" />
-    <Folder Include="View\PopUp\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

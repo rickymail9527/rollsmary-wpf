@@ -26,6 +26,10 @@ namespace RollsMary.Place.ViewModel {
     public class PlaceCustDtlViewModelV2 : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
+
+            if (__OperateTypeCB != null) {
+                __OperateTypeCB.Cleanup();
+            }
             /*****一定要加***********************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceCustDtlViewModelV2>(TypeKey);
             /************************************************/
@@ -57,6 +61,7 @@ namespace RollsMary.Place.ViewModel {
 
         public PlaceCustDtlViewModelV2(Service.IPlaceRepository pRepository) {
             __repository = pRepository;
+            __crmBarV2_OnOff = (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y";
             RightBarClickCommand = new RelayCommand(OnRightBarClickCommand);
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
         }
@@ -280,24 +285,24 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private int __wTripDay;
-        public int wTripDay {
+        private int? __wTripDay;
+        public int? wTripDay {
             get { return __wTripDay; }
             set {
                 Set(() => wTripDay, ref __wTripDay, value);
             }
         }
 
-        private DateTime __wStartDateTime;
-        public DateTime wStartDateTime {
+        private DateTime? __wStartDateTime;
+        public DateTime? wStartDateTime {
             get { return __wStartDateTime; }
             set {
                 Set(() => wStartDateTime, ref __wStartDateTime, value);
             }
         }
 
-        private DateTime __wEndDateTime;
-        public DateTime wEndDateTime {
+        private DateTime? __wEndDateTime;
+        public DateTime? wEndDateTime {
             get { return __wEndDateTime; }
             set {
                 Set(() => wEndDateTime, ref __wEndDateTime, value);
@@ -320,6 +325,14 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private string __wTripRemark;
+        public string wTripRemark {
+            get { return __wTripRemark; }
+            set {
+                Set(() => wTripRemark, ref __wTripRemark, value);
+            }
+        }
+
         private string __wMeetUpReasonOption;
         public string wMeetUpReasonOption {
             get { return __wMeetUpReasonOption; }
@@ -333,6 +346,54 @@ namespace RollsMary.Place.ViewModel {
             get { return __wReferralFollowOption; }
             set {
                 Set(() => wReferralFollowOption, ref __wReferralFollowOption, value);
+            }
+        }
+
+        private UcListV2ViewModel __OperateTypeCB;
+        public UcListV2ViewModel OperateTypeCB {
+            get {
+                if (__OperateTypeCB == null) {
+                    __OperateTypeCB = new UcListV2ViewModel() {
+                        ItemList = Share.Global.OptionLst.OperateTypeLst.OptionsV2,
+                        ShowType = UcListShowType.ComboCheckBox,
+                        ItemListName = Lang.global_txtOperateTypeV2,
+                        SelectionMode = System.Windows.Controls.SelectionMode.Multiple
+                    };
+
+                    // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
+                }
+                if (__OperateTypeCB != null) {
+                    __OperateTypeCB.PropertyChanged -= __OperateTypeCB_PropertyChanged;
+                    __OperateTypeCB.PropertyChanged += __OperateTypeCB_PropertyChanged;
+                }
+
+                return __OperateTypeCB;
+
+            }
+            //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
+        }
+
+        private void __OperateTypeCB_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (sender != null && sender is UcListV2ViewModel) {
+                        UcListV2ViewModel _m = (UcListV2ViewModel)sender;
+                        __OperateTypeCB.SelectItemStr = __OperateTypeCB.SelectItemStr + "\n" + _m.SelectedItem;
+                        if (CustWinLossData != null) {
+                            if (!__OperateTypeCB.ItemList.Where(x => x.IsSelected == false).Any()) {
+
+                                CustWinLossData.wOperateType = "ALLOP";
+
+                            } else {
+
+                                CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -666,11 +727,12 @@ namespace RollsMary.Place.ViewModel {
                 __seatNumberList.Add(new Option() { Key = "1", Title = "1" });
                 __seatNumberList.Add(new Option() { Key = "2", Title = "2" });
                 __seatNumberList.Add(new Option() { Key = "3", Title = "3" });
-                __seatNumberList.Add(new Option() { Key = "4", Title = "4" });
+                //__seatNumberList.Add(new Option() { Key = "4", Title = "4" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
                 __seatNumberList.Add(new Option() { Key = "5", Title = "5" });
                 __seatNumberList.Add(new Option() { Key = "6", Title = "6" });
                 __seatNumberList.Add(new Option() { Key = "7", Title = "7" });
                 __seatNumberList.Add(new Option() { Key = "8", Title = "8" });
+                __seatNumberList.Add(new Option() { Key = "9", Title = "9" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
 
                 return __seatNumberList;
             }
@@ -760,7 +822,6 @@ namespace RollsMary.Place.ViewModel {
             AllowChipCode = string.IsNullOrEmpty(CustWinLossData.wChipCode);
 
             LoadData();
-            LoadAgentTrip();
 
             GameCName = CustWinLossData.wGameCName;
             Messenger.Default.Unregister<PopupReturnMessage>(this, OnPopupReturnMessage);
@@ -827,11 +888,25 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
+
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+
+        }
+
         private void __ucAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //Load Agent Html Info
-                    ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn);
+
+                    if (__crmBarV2_OnOff) {
+                        UpdateCRMBarAuthorized();
+                        LoadAgentCRMBar();
+                    } else { ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn); }
+
                     // load BPlayTranDtl
                     if (!string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay)) {
                         LoadBPlayTranDtl();
@@ -844,6 +919,11 @@ namespace RollsMary.Place.ViewModel {
             if (new string[] { "wAgentCode_DisPlay", "wCardCode", "wAgentCName", "wAgentNickName" }.Contains(e.PropertyName)) {
                 AgentInfo = string.Format("{0} {1} {2} ({3})", __ucAgentVM.wAgentCode_DisPlay, __ucAgentVM.wCardCode, __ucAgentVM.wAgentCName, __ucAgentVM.wAgentNickName);
             }
+        }
+
+        private async void LoadAgentCRMBar() {
+            UcCRMTopBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
+            UcCRMRightBarVM.LoadAgentCRMBar(__ucAgentVM.wAgentCodeIn);
         }
 
         private async void LoadBPlayTranDtl() {
@@ -887,6 +967,37 @@ namespace RollsMary.Place.ViewModel {
                     CapitalPrefix = (CustWinLossData.wOperateType == null) ? ""
                         : (CustWinLossData.wOperateType == "EXOP") ? EXPO_PREFIX
                         : (CustWinLossData.wOperateType == "OP") ? __opPrefixStr : "";
+
+                    if (CustWinLossData.wOperateType == "ALLOP") {
+                        foreach (var item in OperateTypeCB.ItemList) {
+                            item.IsSelected = true;
+                        }
+
+                    } else {
+                        foreach (var item in OperateTypeCB.ItemList) {
+                            item.IsSelected = false;
+                            if (CustWinLossData.wOperateType == item.Key) {
+                                item.IsSelected = true;
+
+
+                            }
+                        }
+                    }
+
+                    if (OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any()) {
+                        string str = string.Empty;
+
+                        foreach (var item in OperateTypeCB.ItemList.OrderBy(o => o.Key)) {
+                            if (item.IsSelected) {
+                                str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                            }
+                        }
+
+                        OperateTypeCB.SelectItemStr = str;
+
+                    }
+
+
 
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
@@ -932,6 +1043,26 @@ namespace RollsMary.Place.ViewModel {
             } finally {
                 IsBusy = false;
             }
+
+            LoadAgentTrip();
+        }
+
+        private void SetOperateType() {
+
+            if (CustWinLossData != null) {
+                if (!__OperateTypeCB.ItemList.Where(x => x.IsSelected == false).Any()) {
+
+                    CustWinLossData.wOperateType = "ALLOP";
+
+                } else {
+
+                    CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+
+                }
+
+            }
+
+
         }
 
         private async void LoadData() {
@@ -1022,20 +1153,52 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private async void LoadAgentTrip() {
-            GetAgentTripDtlByTranRp tripRp = await __repository.GetAgentTripDtlByTranAsync(new GetAgentTripDtlByTranRt() {
-                pTranNo = CustWinLossData.wRollTranNo,
-                pCustWinLossTranRowID = CustWinLossData.wRelateCustWLTranRID
-            });
-            if (tripRp.wLst != null && tripRp.wLst.Count() > 0) {
-                tripRp.wLst.FirstOrDefault().wAgentType = wAgentType;
-                tripRp.wLst.FirstOrDefault().wStartDateTime = wStartDateTime;
-                tripRp.wLst.FirstOrDefault().wEndDateTime = wEndDateTime;
-                tripRp.wLst.FirstOrDefault().wMeetUpReasonOption = wMeetUpReasonOption;
-                tripRp.wLst.FirstOrDefault().wReferralFollowOption = wReferralFollowOption;
-                tripRp.wLst.FirstOrDefault().wServiceChoiceOption = wServiceChoiceOption;
-                tripRp.wLst.FirstOrDefault().wTripDay = wTripDay;
+            if (CustWinLossData != null) {
+                GetAgentTripDtlByTranRp _tripRp = await __repository.GetAgentTripDtlByTranAsync(new GetAgentTripDtlByTranRt() {
+                    pTranNo = CustWinLossData.wRollTranNo,
+                    pCustWinLossTranRowID = CustWinLossData.RowID
+                });
+                if (_tripRp.msg == "OK") {
+                    if (_tripRp.wLst != null && _tripRp.wLst.Count() > 0) {
+                        var _result = _tripRp.wLst.FirstOrDefault();
+                        wStartDateTime = _result.wStartDateTime;
+                        wEndDateTime = _result.wEndDateTime;
+                        wMeetUpReasonOption = _result.wMeetUpReasonOption;
+                        wReferralFollowOption = _result.wReferralFollowOption;
+                        wServiceChoiceOption = _result.wServiceChoiceOption;
+                        wTripDay = _result.wTripDay;
+                        wTripRemark = _result.wTripRemark;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _tripRp.msg);
+                }
+
+                LoadMDAgentType(CustWinLossData.RowID);
+
             }
         }
+
+        private async void LoadMDAgentType(long pRowID) {
+
+            try {
+
+                GetCustWinLossTran_MDAgentTypeRp _u = await __repository.GetCustWinLossTran_MDAgentType(pRowID);
+                if (_u.msg == "OK") {
+                    if (_u.wData != null) {
+
+                        wAgentType = _u.wData.wMDAgentType;
+
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
+        }
+
 
         private void OnGetWinLossCommand() {
             decimal thisWinLoss = CalWinLoss();
@@ -1095,7 +1258,7 @@ namespace RollsMary.Place.ViewModel {
                 __custWinLossData.wIpadStatus = 'C';
             }
 
-
+            SetOperateType();
 
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {
                 isCheckCustWinLoss = SysInfo.GetLoginInfoSysParam("IS_CHECK_CUSTWINLOSS", "");
@@ -1284,6 +1447,9 @@ namespace RollsMary.Place.ViewModel {
                     decimal.TryParse(_followValue, out _followCapitalAmt);
                 }
 
+
+                SetOperateType();
+
                 if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && IsSameFollower == "Y") {
                     if (pSPActionType == 'U') {
@@ -1439,7 +1605,8 @@ namespace RollsMary.Place.ViewModel {
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
                         UpdateAgentTypeRatio();
                     SetQuickTranRequest(pSPActionType);
-                    Run_CloseCommand();
+                    //Run_CloseCommand();
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }
@@ -1675,6 +1842,8 @@ namespace RollsMary.Place.ViewModel {
 
                     _returnStr += "經手人: " + _displayName + Environment.NewLine;
                 }
+
+                //SetOperateType();
 
                 var wOperateType = GetOrgValueByProp("wOperateType") as string;
                 if (__custWinLossDiff.Where(m => m.Prop == "wOperateType" && m.IsDiff == true).Any()) {
@@ -1916,12 +2085,12 @@ namespace RollsMary.Place.ViewModel {
                 GetCustomerMemberClub_CompanyRp _memClubRp = await __repository.GetCustomerMemberClub_CompanyAsync(_rt);
                 CustomerMemberClubLst = new ObservableCollection<GetCustomerMemberClub_CompanyResult>(_memClubRp.wLst);
 
-                ReloadAgentSummaryHtml();
-                //Load Bar
-                if (__crmBarV2_OnOff) {
-                    UcCRMTopBarVM.LoadAgentCRMBar(pAgentCodeIn);
-                    UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn);
-                }
+                //ReloadAgentSummaryHtml();
+                ////Load Bar
+                //if (__crmBarV2_OnOff) {
+                //    UcCRMTopBarVM.LoadAgentCRMBar(pAgentCodeIn);
+                //    UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn);
+                //}
             } catch (Exception ex) {
                 throw ex;
             } finally {

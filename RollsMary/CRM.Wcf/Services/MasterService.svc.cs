@@ -1,8 +1,11 @@
-﻿using CRM.Data.Infos.Master;
+﻿using CRM.Data.Helpers;
+using CRM.Data.Infos.Master;
 using CRM.Data.RequestModels.Master;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Master;
+using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -1480,6 +1483,28 @@ namespace CRM.Wcf.Services {
 
             return response;
         }
+
+        public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
+            var response = new GetRptTaskSheetRp();
+            try {
+                string msg;
+                var info = new MasterInfo();
+                response.pData = info.GetRptTaskSheet(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MasterService_GetRptTaskSheet", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
+        }
         #endregion
 
         #region GetPersonAuthByAgentCodeIn
@@ -1708,13 +1733,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            var response = new GetRoomBookingDetailsRp();
+        public GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt) {
+            var response = new GetRoomBookingRefNoByRidRp();
             string msg = string.Empty;
 
             try {
                 var info = new MasterInfo();
-                response.wLst = info.GetRoomBookingDetails(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
                 response.wRecordCount = response.wLst.Count;
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {

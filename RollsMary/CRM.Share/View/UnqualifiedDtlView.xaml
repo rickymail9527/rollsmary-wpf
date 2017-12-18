@@ -66,7 +66,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                        Text=""
+                        Text="{Binding DeptCdName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -89,7 +89,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                        Text=""
+                        Text="{Binding ServiceStrCounterName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -144,7 +144,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{Binding ReasonProvider}"
-                        Text=""
+                        Text="{Binding ReasonName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding

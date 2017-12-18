@@ -481,7 +481,7 @@ namespace RollsMary.Wcf.Services {
             int? _errCode = null;
             try {
                 MarketingInfo _info = new MarketingInfo();
-                _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
+                _rp.ReturnRowID = _info.SetProcessMDAgentFollowMovementDtl(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _errCode;
 
@@ -497,6 +497,36 @@ namespace RollsMary.Wcf.Services {
             try {
                 MarketingInfo _info = new MarketingInfo();
                 _rp.wLst = _info.GetTeamListByUsrId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMD_AgentLocationDataAnalysisRp GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt) {
+            GetMD_AgentLocationDataAnalysisRp _rp = new GetMD_AgentLocationDataAnalysisRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentLocationDataAnalysis(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+		
+		public GetMD_AgentLocationDataAnalysisDtlRp GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt) {
+            GetMD_AgentLocationDataAnalysisDtlRp _rp = new GetMD_AgentLocationDataAnalysisDtlRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentLocationDataAnalysisDtl(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count();
             } catch (Exception _ex) {

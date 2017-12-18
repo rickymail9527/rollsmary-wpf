@@ -341,7 +341,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
                     _lst.ForEach(e => _rp.wOlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
 
-                    _rp.wFlst.RemoveAll(i => i.wType == "MD_VISFATOR" || i.wType == "MD_TRANFOLLOW");
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW");
                     _rp.wOlst.RemoveAll(i => i.wType == "MD_SWITCHEDCOMM");
                 }
             } catch (Exception _ex) {
@@ -370,7 +370,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
                         _rtn = _dc.SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo, pRt.pRowID).FirstOrDefault();
-                        _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRowID).ToList();
+                        _rtndtl = _dc.SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo, pRt.pRowID).ToList();
                     }
                     if (_rtn != null) {
                         _rp.result = _rtn.CastWithPropertyNames<MDContactNoteDataModel>();

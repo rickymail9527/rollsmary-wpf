@@ -674,54 +674,6 @@
     <None Include="Service References\AgentService\AgentService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1110.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1120.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService1124.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -740,55 +692,10 @@
     <None Include="Service References\AgentService\AgentService1129.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService1130.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService1131.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1132.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1133.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1134.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1135.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1136.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1137.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1138.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1139.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService119.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
@@ -971,9 +878,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPreferenceByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPreferenceByAgentRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentRemarkHisForAgentSummay_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1040,9 +944,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_CheckInDetailRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_CheckInDetailRp2.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_ChipTran_DtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1086,6 +987,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingAmtRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingLvRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_UpLvInfoRp.datasource">

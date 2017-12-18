@@ -82,7 +82,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=RouteHeliRegionSuggestionProvider}"
-                            Text=""
+                            Text="{Binding RouteFromName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding
@@ -109,7 +109,7 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{StaticResource ResourceKey=RouteHeliRegionSuggestionProvider}"
-                            Text=""
+                            Text="{Binding RouteToName, Mode=TwoWay}"
                             Watermark="">
                             <editors:AutoCompleteTextBox.SelectedItem>
                                 <Binding

@@ -1,0 +1,6 @@
+2017-1201 1044
+GetMD_AgentDataAnalysis
+GetMD_AgentList_DataAnalysisDtl
+spq.GetMDAgentList_MDD
+spq.GetMDAgentNewAssignList_MDD
+spq.GetMDAgentTransferList_MDD

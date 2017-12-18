@@ -295,7 +295,7 @@ namespace RollsMary.Agent.ViewModel {
         #endregion
 
         public override bool Before_SaveCommand() {
-            if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+            if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 return false;
             }

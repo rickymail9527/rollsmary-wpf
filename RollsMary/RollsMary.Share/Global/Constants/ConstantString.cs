@@ -224,7 +224,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_PRECENT_FORMAT = "N2";
 
-        public const double IMAGERESOLUTION = 700.0;
+        public const double IMAGERESOLUTION = 2000.0;
         public const double IMAGERESOLUTION_ACCOUNTING = 1200.0;
         /// <summary>
         /// 傳過去DetectFace的原圖大小(未取得DetectFace前的圖), 因為Wcf圖片過大會有Error

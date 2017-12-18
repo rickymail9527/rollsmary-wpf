@@ -3877,7 +3877,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wHiddenBossPhoto = wBossPhoto,
                                 wMDBossBirthDate = _m.wMDBossBirthDate,
                                 wMDBossAge = _m.wMDBossAge,
-                                wUplvlAgentIdentity = _m.wUplvlAgentIdentity,
+                                wUplvlAgentIdentity = AgentIdentityDtlLst.Options.Where(w => w.Key == _m.wUplvlAgentIdentity).Select(s => s.Title).FirstOrDefault() ?? "",
                                 wUplvlAgentNickName = _m.wUplvlAgentNickName,
                                 wUplvlMDBossCName = _m.wUplvlMDBossCName,
                                 wUplvlMDBossNickName = _m.wUplvlMDBossNickName,

@@ -19,17 +19,19 @@ using System.Windows.Media.Imaging;
 namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
     public class UCMDAgentTripListViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (UcAgentCdVM != null) {
-                UcAgentCdVM.Cleanup();
-            }
 
             if (__UcMDMonthScheduleVM != null) {
                 __UcMDMonthScheduleVM.Cleanup();
             }
 
+            if (__ucAgentCdVM != null) {
+                __ucAgentCdVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleStartTimeChangedMessage>(this, OnStartTimeChanged);
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<UcMDMonthScheduleSingleDateSelectedMessage>(this, OnSingleDateChanged);
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UCMDAgentTripListViewModel>(TypeKey);
         }
@@ -147,7 +149,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         public UcMDMonthScheduleViewModel UcMDMonthScheduleVM {
             get {
                 if (__UcMDMonthScheduleVM == null) {
-                    __UcMDMonthScheduleVM = new UcMDMonthScheduleViewModel();
+                    __UcMDMonthScheduleVM = new UcMDMonthScheduleViewModel() {
+                        BaseParentTypeKey = this.BaseParentTypeKey
+                    };
                 }
                 return __UcMDMonthScheduleVM;
 
@@ -174,6 +178,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
             }
         }
+
+        public string BaseParentTypeKey { get; set; }
 
         private bool _IsShowSelectDate = false;
         public bool IsShowSelectDate {
@@ -370,6 +376,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 DateTime _dateEnd = new DateTime();
                 if (IsFrmCalendar) {
                     Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
+                    //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
+                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                     UcMDMonthScheduleVM.IsFrmCalendar = true;
                     UcMDMonthScheduleVM.StartTime = _dateBegin;
                 } else {
@@ -436,13 +445,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             }
         }
 
+        private Guid __MDAgentTripLastLoadGripMsgGuid = new Guid();
         private void OnSingleDateChanged(UcMDMonthScheduleSingleDateSelectedMessage message) {
-            if (message != null) {
+            if (message != null && this.BaseParentTypeKey == message.pBaseParentTypeKey) {
+                __MDAgentTripLastLoadGripMsgGuid = message.pGuid;
                 LoadAgentTripList(string.Empty, message.pCurrDate);
+
             }
         }
 
-        private async void LoadAgentTripList(string yearMth, DateTime? currDate) {
+        public async void LoadAgentTripList(string yearMth, DateTime? currDate) {
             //String _yearMth = String.Empty;
             //if (!IsSingleDateSelected) {
             //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
@@ -465,11 +477,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                 GetMDAgentTripList_Month_MDDRp _rp = await __repository.GetMDAgentTripList_Month_MDD(_rt);
                 if (_rp.msg == "OK") {
                     List<MDAgentTripDataList_Month_MDDModel> _tripDataLst = new List<MDAgentTripDataList_Month_MDDModel>();
-
+                    List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
+                    GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt();
                     if (_rp.wRecordCount > 0) {
 
-
-                        List<MDAgentTripSubDtlList_Month_MDDModel> _dtlLst = new List<MDAgentTripSubDtlList_Month_MDDModel>();
                         List<string> _agentLst = _rp.wLst.GroupBy(g => g.wAgentCodeIn).Select(s => s.Key).ToList();
 
                         List<MDAgentTripDataList_Month_MDDModel> _tempTripDataLst = (from o in _rp.wLst
@@ -500,8 +511,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                         _tripDataLst = (from o in _tempTripDataLst
                                         group o by new {
-                                            o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wTripTitleLstStr, o.wTripTypeLstStr, o.wTripDateStrForDtlLstStr, o.wTripDateLstStr, o.wTripRIDLst,
-                                            o.wNickName, o.wHasMDBoss, o.wMDBossCName, o.wMDBossNickName, o.wMDBossPhotoImage, o.wMDFontColor, o.wPhotoStrokeColor
+                                            o.wAgentCodeIn,
+                                            o.wAgentCode_Display,
+                                            o.wCName,
+                                            o.wTripTitleLstStr,
+                                            o.wTripTypeLstStr,
+                                            o.wTripDateStrForDtlLstStr,
+                                            o.wTripDateLstStr,
+                                            o.wTripRIDLst,
+                                            o.wNickName,
+                                            o.wHasMDBoss,
+                                            o.wMDBossCName,
+                                            o.wMDBossNickName,
+                                            o.wMDBossPhotoImage,
+                                            o.wMDFontColor,
+                                            o.wPhotoStrokeColor
                                         } into g
                                         select new MDAgentTripDataList_Month_MDDModel {
                                             wAgentCodeIn = g.Key.wAgentCodeIn,
@@ -567,7 +591,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                   select new GetMDAgentTripList_Month_MDDResult() {
                                                                                       RowID = g.Key
                                                                                   }).ToList();
-                            GetMDAgentTripDtlList_Month_MDDRt _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
+                            _dtlRt = new GetMDAgentTripDtlList_Month_MDDRt() {
                                 pLst = _rowIDLst.ToArray(),
                                 //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
                                 pYearMth = yearMth,
@@ -651,7 +675,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                     }
 
-                    MDAgentTripDataList = _tripDataLst;
+                    DateTime _dt = new DateTime();
+                    bool _isLoad = true;
+                    bool _mthSelected = __UcMDMonthScheduleVM.SelectionColor == "#FFFFFF" ? true : false;
+                    if (_mthSelected) {
+                        if (currDate != null) {
+                            _isLoad = false;
+                        } else {
+                            _isLoad = true;
+                        }
+
+                    } else {
+                        if (__UcMDMonthScheduleVM != null && __UcMDMonthScheduleVM.DateDic != null) {
+                            _dt = __UcMDMonthScheduleVM.DateDic.Keys.FirstOrDefault();
+                        }
+                        if (currDate != null && currDate.Value.ToShortDateString() == _dt.ToShortDateString()) {
+                            _isLoad = true;
+                        } else {
+                            _isLoad = false;
+                        }
+                    }
+
+                    if (_isLoad) {
+                        MDAgentTripDataList = _tripDataLst;
+                    }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

@@ -86,55 +86,56 @@ namespace RollsMary.Web.Api_For_UO {
 
 
                     string _res = string.Empty;
-                    try {
-                        List<GetUOAPP_AgentResult> _result = _WebApiInfo.GetUOAPP_Agent(new GetUOAPP_AgentRt() { pUpdDt = _updDt, pAgentCodeIn = _agentCodeIn }, ref _errorMsg);
-                        List<GetUOAPP_AgentResult> _result500 = _result.Take(500).ToList();
-                        _resultCount = _result.Count;
-                        double _totalPage = Math.Ceiling(_result.Count / 500.0);
-                        int i = 0;
-                        while (_result500.Count > 0) {
-                            i = i + 1;
-                            __responseXml = new XElement("result",
-                                            new XElement("token", _token),
-                                            new XElement("totalPage", _totalPage),
-                                            new XElement("page", i),
-                                            new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
-                                            from p in _result500
-                                            select new XElement("Data",
-                                                    new XElement("acsid", p.wAgentCodeIn),
-                                                    new XElement("AgentType", p.wType),
-                                                    new XElement("AgentCode", p.wAgentCode),
-                                                    new XElement("CardNo", p.wCardNo),
-                                                    new XElement("AgentCName", p.wCName),
-                                                    new XElement("AgentEName", p.wEName),
-                                                    new XElement("Sex", p.wSex),
-                                                    new XElement("AccountTypeName", p.wAccountTypeName),
-                                                    new XElement("Nationality", p.wNationality),
-                                                    new XElement("BirthDate", (p.wBirthDate == null ? "" : p.wBirthDate.Value.ToString(ConstantString.STR_DATE))),
-                                                    new XElement("IdCardNo", p.wIDNo),
-                                                    new XElement("IdCardType", p.wIDType),
-                                                    new XElement("ActionType", "I"),
-                                                    new XElement("Tel", p.wBossTel),
-                                                    new XElement("Status", p.wStatus == 'A' ? "A" : "D"),
-                                                    new XElement("IsShareHolder", (p.wCapitalAmt ?? 0) > 0 ? "Y" : "N")
-                                                )
-                                            );
+                    string __systableErrMsg = "";
+                    string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    if (__UOAppAddress != "") {
+                        try {
+                            List<GetUOAPP_AgentResult> _result = _WebApiInfo.GetUOAPP_Agent(new GetUOAPP_AgentRt() { pUpdDt = _updDt, pAgentCodeIn = _agentCodeIn }, ref _errorMsg);
+                            List<GetUOAPP_AgentResult> _result500 = _result.Take(500).ToList();
+                            _resultCount = _result.Count;
+                            double _totalPage = Math.Ceiling(_result.Count / 500.0);
+                            int i = 0;
+                            while (_result500.Count > 0) {
+                                i = i + 1;
+                                __responseXml = new XElement("result",
+                                                new XElement("token", _token),
+                                                new XElement("totalPage", _totalPage),
+                                                new XElement("page", i),
+                                                new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME)),
+                                                from p in _result500
+                                                select new XElement("Data",
+                                                        new XElement("acsid", p.wAgentCodeIn),
+                                                        new XElement("AgentType", p.wType),
+                                                        new XElement("AgentCode", p.wAgentCode),
+                                                        new XElement("CardNo", p.wCardNo),
+                                                        new XElement("AgentCName", p.wCName),
+                                                        new XElement("AgentEName", p.wEName),
+                                                        new XElement("Sex", p.wSex),
+                                                        new XElement("AccountTypeName", p.wAccountTypeName),
+                                                        new XElement("Nationality", p.wNationality),
+                                                        new XElement("BirthDate", (p.wBirthDate == null ? "" : p.wBirthDate.Value.ToString(ConstantString.STR_DATE))),
+                                                        new XElement("IdCardNo", p.wIDNo),
+                                                        new XElement("IdCardType", p.wIDType),
+                                                        new XElement("ActionType", "I"),
+                                                        new XElement("Tel", p.wBossTel),
+                                                        new XElement("Status", p.wStatus == 'A' ? "A" : "D"),
+                                                        new XElement("IsShareHolder", (p.wCapitalAmt ?? 0) > 0 ? "Y" : "N")
+                                                    )
+                                                );
 
-                            _result.RemoveRange(0, _result500.Count);
-                            _result500 = _result.Take(500).ToList();
+                                _result.RemoveRange(0, _result500.Count);
+                                _result500 = _result.Take(500).ToList();
 
+                                //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
 
-                            string __systableErrMsg = "";
-                            string __UOAppAddress = _WebApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "UOAPP_URL" }, ref __systableErrMsg).Select(s => s.wValue).FirstOrDefault();
-                            //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
+                                _res = PostDataToRESTSimple(__UOAppAddress + "CustomerData/ClearCustomerInformation", "data=" + __responseXml.ToString());
+                                _log.pResponse += _res + Environment.NewLine;
+                            }
 
-                            _res = PostDataToRESTSimple(__UOAppAddress + "CustomerData/ClearCustomerInformation", "data=" + __responseXml.ToString());
-                            _log.pResponse += _res + Environment.NewLine;
+                        } catch (Exception ex) {
+                            _errorCode = 1;
+                            _errorMsg = "Unhandled Exception: " + ex.Message;
                         }
-
-                    } catch (Exception ex) {
-                        _errorCode = 1;
-                        _errorMsg = "Unhandled Exception: " + ex.Message;
                     }
 
                     __responseXml = new XElement("result",

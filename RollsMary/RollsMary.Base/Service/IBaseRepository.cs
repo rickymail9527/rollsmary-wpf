@@ -12,6 +12,8 @@ namespace RollsMary.Base.Service {
         GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
 
         Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+        Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt);
+
         GetTeamList_BaseRp GetTeamList_Base(GetTeamList_BaseRt pRt);
         Task<GetCustomerUCRp> GetCustomerUCAsync(GetCustomerUCRt pGetCustomerUCRy);
         GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt);
@@ -283,6 +285,10 @@ namespace RollsMary.Base.Service {
         Task<GetDocumentLstByRefRIDRp> GetDocumentLstByRefRID(GetDocumentLstByRefRIDRt pRt);
 
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
+
+        Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
+        GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
+
 
     }
 }

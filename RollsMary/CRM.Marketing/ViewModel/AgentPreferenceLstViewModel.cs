@@ -119,7 +119,7 @@ namespace CRM.Marketing.ViewModel {
 
                 Run_SearchCommand();
 
-                UcAgentVM.wIsEnabled = false;
+                // UcAgentVM.wIsEnabled = false;
             }
 
             base.Preload();

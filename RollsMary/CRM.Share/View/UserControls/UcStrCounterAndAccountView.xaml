@@ -15,6 +15,7 @@
         <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
         <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
         <providers:EventCodeSuggestionProvider x:Key="EventCodeSuggestionProvider" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <DataTemplate x:Key="AutoTemplate">
             <Grid>
                 <TextBlock Text="{Binding Path=Title}" />
@@ -64,7 +65,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding DebitStrCounterName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -75,6 +76,15 @@
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowDepositAmt, Converter={StaticResource VisiblityConverter}}">
+                                    <TextBlock
+                                        Width="160"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.wDepositDebitDt}" />
+                                    <TextBox
+                                        Width="220"
+                                        IsEnabled="{Binding IsEnableDepositAmt}"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding wDepositDebitDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
                                     <TextBlock
                                         Width="160"
                                         Style="{StaticResource LabelStyle}"
@@ -105,7 +115,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding RequestedStrCounterName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -139,7 +149,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding DepartmentName, Mode=TwoWay}"
                                     Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -183,7 +193,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{Binding StaffReqLstProvide}"
-                                    Text=""
+                                    Text="{Binding StaffReqName, Mode=TwoWay}"
                                     Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
@@ -193,11 +203,6 @@
                                             UpdateSourceTrigger="PropertyChanged"
                                             ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction Command="{Binding Path=GetStaffRequestedCommand}" CommandParameter="{Binding}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
                                 </editors:AutoCompleteTextBox>
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Visibility="{Binding IsUpdate, Converter={StaticResource VisiblityConverter}}">
                                     <Run Text="{Binding wStaffRequestedName}" />
@@ -216,7 +221,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding FollowUpDeptName, Mode=TwoWay}"
                                     Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding
@@ -259,7 +264,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{Binding StaffFollProvide}"
-                                    Text=""
+                                    Text="{Binding StaffFollName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

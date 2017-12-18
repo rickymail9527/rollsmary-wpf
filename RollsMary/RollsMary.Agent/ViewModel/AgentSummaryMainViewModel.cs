@@ -9,6 +9,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace RollsMary.Agent.ViewModel {
     public class AgentSummaryMainViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -293,9 +294,11 @@ namespace RollsMary.Agent.ViewModel {
 
             //Load Bar
             if (__crmBarV2_OnOff) {
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
                 UpdateCRMBarAuthorized();
-                UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
-                UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn);
+                new Task(() => { UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+
             }
 
 
@@ -353,7 +356,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             UcCRMRightBarVM.UpdateAuthorized(Authorized);
-            UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
+
         }
 
 

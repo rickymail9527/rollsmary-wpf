@@ -82,11 +82,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _SelectItemStr; }
             set { Set(() => SelectItemStr, ref _SelectItemStr, value); }
         }
-        private int _wTextMinWidth = 100;
-        public int wTextMinWidth {
-            get { return _wTextMinWidth; }
-            set { Set(() => wTextMinWidth, ref _wTextMinWidth, value); }
+        private Visibility _IsShowComboCheckBox = Visibility.Visible;
+        public Visibility IsShowComboCheckBox {
+            get { return _IsShowComboCheckBox; }
+            set { Set(() => IsShowComboCheckBox, ref _IsShowComboCheckBox, value); }
         }
+
+        private Visibility _IsShowSelectedItem = Visibility.Visible;
+        public Visibility IsShowSelectedItem {
+            get { return _IsShowSelectedItem; }
+            set { Set(() => IsShowSelectedItem, ref _IsShowSelectedItem, value); }
+        }
+
+        private Visibility _IsHiddenSelectedItem = Visibility.Collapsed;
+        public Visibility IsHiddenSelectedItem {
+            get { return _IsHiddenSelectedItem; }
+            set { Set(() => IsHiddenSelectedItem, ref _IsHiddenSelectedItem, value); }
+        }
+
+
+
+
 
         private List<Option> _ItemList;
         public List<Option> ItemList {
@@ -132,6 +148,24 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _ShowListBoxCommand ?? (_ShowListBoxCommand = new RelayCommand(OnShowListBox)); }
         }
 
+        private ICommand _ShowCheckBoxListCommand;
+        public ICommand ShowCheckBoxListCommand {
+            get { return _ShowCheckBoxListCommand ?? (_ShowCheckBoxListCommand = new RelayCommand(OnShowCheckBoxList)); }
+        }
+
+        private ICommand _HiddenCheckBoxListCommand;
+        public ICommand HiddenCheckBoxListCommand {
+            get { return _HiddenCheckBoxListCommand ?? (_HiddenCheckBoxListCommand = new RelayCommand(OnHiddenCheckBoxList)); }
+        }
+
+        private int _wTextMinWidth = 100;
+        public int wTextMinWidth {
+            get { return _wTextMinWidth; }
+            set { Set(() => wTextMinWidth, ref _wTextMinWidth, value); }
+        }
+
+
+
         private bool _isEnabled = true;
         public bool wIsEnabled {
             get { return _isEnabled; }
@@ -141,6 +175,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void OnShowListBox() {
             IsShowCheckList = IsShowCheckList != Visibility.Visible ? Visibility.Visible : Visibility.Collapsed;
         }
+
+        private void OnShowCheckBoxList() {
+            IsShowComboCheckBox = Visibility.Visible;
+            IsShowSelectedItem = Visibility.Collapsed;
+            IsHiddenSelectedItem = Visibility.Visible;
+            IsPopupComboCheckBoxList = true;
+        }
+
+        private void OnHiddenCheckBoxList() {
+            IsShowComboCheckBox = Visibility.Collapsed;
+            IsShowSelectedItem = Visibility.Visible;
+            IsHiddenSelectedItem = Visibility.Collapsed;
+            IsPopupComboCheckBoxList = false;
+        }
+
 
 
         public string Key { get { return _SelectedItem == null ? "" : _SelectedItem.Key; } }
@@ -198,7 +247,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
 
         ////////////////////////////////////
-        public Visibility IsShowComboCheckBox { get { return ShowType == UcListShowType.ComboCheckBox ? Visibility.Visible : Visibility.Collapsed; } }
+        //public Visibility IsShowComboCheckBox { get { return ShowType == UcListShowType.ComboCheckBox ? Visibility.Visible : Visibility.Collapsed; } }
 
         private RelayCommand<object> __ComboCheckBoxListkeyCommand;
         public RelayCommand<object> ComboCheckBoxListKeyCommand {
@@ -238,28 +287,48 @@ namespace RollsMary.Base.ViewModel.UserControls {
             if (ItemList != null) {
                 switch (pKey) {
 
-                    case "Btn_GotFocus":
-                        //IsFocusComboCheckBoxListBtn = true;
-                        IsPopupComboCheckBoxList = true;
+                    //case "Btn_GotFocus":
 
-                        break;
-                    case "Btn_LostFocus":
-                        IsFocusComboCheckBoxListBtn = false;
-                        IsPopupComboCheckBoxList = false;
-                        break;
+                    //    IsPopupComboCheckBoxList = true;
+
+                    //    break;
+                    //case "Btn_LostFocus":
+                    //    IsFocusComboCheckBoxListBtn = false;
+                    //    IsPopupComboCheckBoxList = false;
+                    //    IsShowSelectedItem = Visibility.Visible;
+                    //    IsShowComboCheckBox = Visibility.Collapsed;
+                    //    SelectItemStr = SetSelectItemStr();
+                    //    break;
                     case "Lst_GotFocus":
                         IsFocusComboCheckBoxListLst = true;
                         IsPopupComboCheckBoxList = true;
+                        IsShowSelectedItem = Visibility.Collapsed;
+                        IsHiddenSelectedItem = Visibility.Visible;
                         break;
                     case "Lst_LostFocus":
                         IsFocusComboCheckBoxListLst = false;
                         IsPopupComboCheckBoxList = false;
+                        IsShowComboCheckBox = Visibility.Collapsed;
+                        IsShowSelectedItem = Visibility.Visible;
+                        IsHiddenSelectedItem = Visibility.Collapsed;
+                        SelectItemStr = SetSelectItemStr();
                         break;
 
                     default:
                         break;
                 }
             }
+        }
+
+        private string SetSelectItemStr() {
+            string str = string.Empty;
+            foreach (var item in ItemList.OrderBy(o => o.Key)) {
+                if (item.IsSelected) {
+                    str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                }
+
+            }
+            return str;
         }
 
 

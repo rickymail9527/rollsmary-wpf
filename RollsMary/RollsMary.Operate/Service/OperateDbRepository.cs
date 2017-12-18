@@ -1,6 +1,7 @@
 ﻿using RollsMary.Operate.OperateDbService;
 using RollsMary.Share.Global;
 using System;
+using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
 
@@ -908,6 +909,11 @@ namespace RollsMary.Operate.Service {
             SetDocumentRp _rp = new SetDocumentRp();
             using (var _client = CreateClient()) {
                 try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pRt.pDocumentModel.Any()) {
+                        if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I')
+                            pRt.pByteFile = Share.Utils.ResampleJPG(pRt.pByteFile);
+                    }
                     _rp = _client.SetDocument(pRt);
                 } catch (Exception _ex) {
                     throw _ex;

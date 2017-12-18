@@ -1688,11 +1688,11 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
+        public List<GetSettleTranDtlSumDeduct_ReportResult> GetSettleTranDtlSumDeduct_Report(string pYearMth, string pAgentCodeIn, string pTryRunMode, string pLang) {
             List<GetSettleTranDtlSumDeduct_ReportResult> _rtn = new List<GetSettleTranDtlSumDeduct_ReportResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
-                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                    _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang).ToList();
                 }
             } catch (Exception _ex) {
                 //pMsg = _ex.Message;
@@ -2047,6 +2047,22 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptMDAgentFollowMovementDtl(pAgentFollowMovementRid, pExportPDFBy, pLineGrp, ref pOutExportPDFVersion, ref pOutExportPDFDate, ref pOutExportPDFByCName).ToList();
                 }
                 return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public bool GetIsEnableCompGroupRollingShare() {
+            string _isEnable = "";
+            try {
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _isEnable = _db.GetSysTable_ByItemCode("IS_ENABLE_COMPGROUP_ROLLINGSHARE").Select(s=>s.wValue).FirstOrDefault();
+                    if (_isEnable== "Y") {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }

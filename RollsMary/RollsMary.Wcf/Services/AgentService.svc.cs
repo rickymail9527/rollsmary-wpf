@@ -55,6 +55,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentSummary_RollingLvRp GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt) {
+            GetAgentSummary_RollingLvRp _rp = new GetAgentSummary_RollingLvRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wData = _info.GetAgentSummary_RollingLv(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentFollowGroupDetailRp GetAgentFollowGroupDetail(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
             GetAgentFollowGroupDetailRp _rp = new GetAgentFollowGroupDetailRp();
 

@@ -26,7 +26,7 @@
     </local:BaseCore.Resources>
     <StackPanel>
         <!--Nation-->
-    <StackPanel Orientation="Horizontal">
+        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnableNation}">
             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
             <TextBox x:Name="InputText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCountryName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
             <i:Interaction.Triggers>

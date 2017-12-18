@@ -200,9 +200,9 @@ namespace CRM.Master.ViewModel {
         #region override functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CRM_TASKSHEETDTL;
-            ModuleTitle = "CRM_TASKSHEETDTL";
-            TitleName = Lang.typeSERVICE_COUNTER_LOGBOOK_Core;
+            FunctionCd = ViewModelCode.SERVICE_COUNTER_RELATIVETOLOGDTBOOK;
+            ModuleTitle = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
+            TitleName = Lang.typeSERVICE_COUNTER_RELATIVETOLOGDTBOOK_Core;
             base.Set_ViewModel();
         }
 
@@ -238,7 +238,7 @@ namespace CRM.Master.ViewModel {
                 AgentCode = result.wRelateAgentCode;
                 cmbRelatedClientNameText = result.wRelatePersonName;
                 IsShow = result.wIsClosed == "N" ? "true" : "false";
-                if (result.wLogStatus == 'T') {
+                if (result.wLogStatus == 'T' || ParamIn.bFlowCd == "T") {
                     IsActive = false;
                 }
 

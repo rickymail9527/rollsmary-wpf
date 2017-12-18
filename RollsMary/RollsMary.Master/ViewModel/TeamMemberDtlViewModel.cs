@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
@@ -110,6 +111,18 @@ namespace RollsMary.Master.ViewModel {
                 Team.wStatus = value ? 'A' : 'S';
                 RaisePropertyChanged("IsTeamActivate");
             }
+        }
+
+        private Visibility _isMDGroupVis = Visibility.Collapsed;
+        public Visibility IsMDGroupVis {
+            get { return _isMDGroupVis; }
+            set { Set(() => IsMDGroupVis, ref _isMDGroupVis, value); }
+        }
+
+        private Visibility _isOtherGroupVis = Visibility.Visible;
+        public Visibility IsOtherGroupVis {
+            get { return _isOtherGroupVis; }
+            set { Set(() => IsOtherGroupVis, ref _isOtherGroupVis, value); }
         }
 
         private string __curDept;
@@ -254,6 +267,9 @@ namespace RollsMary.Master.ViewModel {
             Name = Name ?? wSearchText;
             IsBusy = true;
             try {
+                IsMDGroupVis = Visibility.Collapsed;
+                IsOtherGroupVis = Visibility.Visible;
+
                 //GetNonTeamMemberListRp _u = await _repository.GetNonTeamMemberListAsync(new GetNonTeamMemberListRt { pTeamID = ParamIn.bRowID,pDeptCode = DeptCode });
                 GetNonTeamMemberListRp _u = await _repository.GetNonTeamMemberListAsync(new GetNonTeamMemberListRt { pName = Name, pTeamID = ParamIn.bRowID, pDeptRid = Convert.ToInt64(DeptRID) });
 
@@ -261,6 +277,15 @@ namespace RollsMary.Master.ViewModel {
                     var _tmpLst = (_u as GetNonTeamMemberListRp).wLst.Where(n => !TeamMemberTransaction.Where(d => d.RecordState == 'I').Select(m => m.wUsrRID).Contains(n.wUsrRID)).ToList();
                     NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>((_u as GetNonTeamMemberListRp).wLst);
                     ////Move that row between tables
+
+                    string _dept = NonMemberListData.Select(s => s.wDept).FirstOrDefault();
+
+                    if (_dept == "DEVELOP") {
+                        Team.wGroupID = "";
+
+                        IsMDGroupVis = Visibility.Visible;
+                        IsOtherGroupVis = Visibility.Collapsed;
+                    }
                 } else {
                     NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>();
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
