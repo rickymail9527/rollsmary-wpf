@@ -1,0 +1,10 @@
+2017-1218 10:30
+UPDATE dbo.mAgentLabel
+SET wBackGroundColorA = '#E5BBEF', wBackGroundColorB = '#E5BBEF'
+WHERE wlabelcode = 'BOSS_SPECIAL';
+
+UPDATE dbo.mAgentLabel
+SET wBackGroundColorA = '#FFC300', wBackGroundColorB = '#FFC300'
+WHERE wlabelcode = 'HIGHLY_VALUED';
+
+spq.GetAgentLabel
