@@ -369,7 +369,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtnList = _dc.GetTeamMemberList_Marketing(pRt.pTeamRid).ToList();
+                    _rtnList = _dc.GetTeamMemberList_Marketing(pRt.pTeamRid, pRt.pYearMth).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

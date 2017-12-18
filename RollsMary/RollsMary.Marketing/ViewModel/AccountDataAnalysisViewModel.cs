@@ -339,7 +339,10 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
 
+                    Task.Run(async () => { await GetTeamList(); }).Wait();
                     Task.Run(async () => { await LoadTeamMemberList(); }).Wait();
+
+                    IsLeader = TeamList.Where(s => s.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() != "MEMBER";
 
                     //UserId(臨時僅用于特別用戶Demo)
                     if (LoginInfo.wUserRid == 1000001124 || LoginInfo.wUserRid == 10000000019732) {
@@ -365,8 +368,6 @@ namespace RollsMary.Marketing.ViewModel {
 
                     _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
 
-                    Task.Run(async () => { await GetTeamList(); }).Wait();
-
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.CheckBox1,
                         pVisibility = false,
@@ -378,7 +379,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pSeq = 4,
-                        pVisibility = true,
+                        pVisibility = IsLeader,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = new List<Option>(),
                         pUcList_ItemListName = Lang.global_txtTeam,
@@ -389,7 +390,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pSeq = 5,
-                        pVisibility = true,
+                        pVisibility = IsLeader,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = MemberList,
                         pUcList_ItemListName = Lang.global_txtTeamMember,
@@ -1940,7 +1941,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             try {
                 if (pTeamRid > 0) {
-                    GetTeamMemberList_MarketingRp _u = await __repository.GetTeamMemberList_MarketingAsync(new GetTeamMemberList_MarketingRt() { pTeamRid = pTeamRid });
+                    GetTeamMemberList_MarketingRp _u = await __repository.GetTeamMemberList_MarketingAsync(new GetTeamMemberList_MarketingRt() { pTeamRid = pTeamRid, pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "" });
 
                     if (_u.msg == "OK" && _u.wRecordCount > 0) {
                         foreach (GetTeamMemberList_MarketingResult _item in _u.wLst.Where(s => s.wRole == "MEMBER" || s.wUsrRID == (LoginInfo.wUserRid ?? 0))) {

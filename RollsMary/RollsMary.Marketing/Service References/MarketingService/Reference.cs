@@ -7068,6 +7068,9 @@ namespace RollsMary.Marketing.MarketingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pTeamRidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long pTeamRid {
             get {
@@ -7075,6 +7078,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pTeamRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
             }
         }
     }
