@@ -1740,7 +1740,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
                 List<RegionModel> regionLst = new List<RegionModel>();
-                string[] _regions = _m.wRegionLstStr.Split(',');
+                string[] _regions = _m.wRegionCDLstStr.Split(',');
                 foreach (string region in _regions) {
                     regionLst.Add(new RegionModel { wRegion = region });
                 }

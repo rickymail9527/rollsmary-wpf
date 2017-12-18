@@ -11670,6 +11670,7 @@
       <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRegionCDLstStr" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wRegionLstStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>

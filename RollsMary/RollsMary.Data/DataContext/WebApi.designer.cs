@@ -148153,6 +148153,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wStatus;
 		
+		private string _wRegionCDLstStr;
+		
 		private string _wRegionLstStr;
 		
 		private string _wTripTitle;
@@ -148333,6 +148335,22 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCDLstStr", DbType="VarChar(50)")]
+		public string wRegionCDLstStr
+		{
+			get
+			{
+				return this._wRegionCDLstStr;
+			}
+			set
+			{
+				if ((this._wRegionCDLstStr != value))
+				{
+					this._wRegionCDLstStr = value;
 				}
 			}
 		}
