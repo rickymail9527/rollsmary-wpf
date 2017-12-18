@@ -1235,6 +1235,7 @@ namespace RollsMary.Place.ViewModel {
             (from p in pLst select p).ToList().ForEach(
                                                         x => {
                                                             x.wIsCustomerExist = GetCustWinLossTranByCompV2Lst.Where(w => w.wRollTranNo == x.wTranNo).Any();
+                                                            x.wPlaceCount = GetCustWinLossTranByCompV2Lst.Where(w => w.wRollTranNo == x.wTranNo).Count();
                                                         });
 
             foreach (var item in pLst.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0)) {
@@ -1965,13 +1966,13 @@ namespace RollsMary.Place.ViewModel {
 
             if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage == null) {
 
-            GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
-            if (_u.wRecordCount > 0) {
-                ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
-            } else {
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
+                if (_u.wRecordCount > 0) {
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
+                } else {
 
-                ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
-            }
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
 
             }
         }
