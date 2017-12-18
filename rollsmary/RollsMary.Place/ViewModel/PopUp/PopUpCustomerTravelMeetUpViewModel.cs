@@ -938,6 +938,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private async void SaveMDContact() {
 
+
+
             GetMDContactNotesLstResult _model = new GetMDContactNotesLstResult();
             if (curGetRollTranInForPlaceByCageV2 != null) {
                 _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
@@ -949,8 +951,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
-               // MD 原跟進接觸 同一樣
-               // 用SAVE 資料的經手人 密碼 去UPDATE
+                // MD 原跟進接觸 同一樣
+                // 用SAVE 資料的經手人 密碼 去UPDATE
                 if (SelectedMDType == "A") {
                     _model.wOnSiteContactBy = _model.wMDUpdBy;
                     _model.wMDFollowBy = MDContactNotesData.wFollowBy;
@@ -1030,6 +1032,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     new List<GetUsrSMSTel_ByUserResult>(),
                     new List<GetUsrSMSGroupSetResult>(),
                     'U');
+
+            if (_rtn.msg == "OK") {
+                SaveMDContact();
+            } else {
+
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
         }
 
         private string SetMeetUpReasonCBStr() {
@@ -1116,8 +1125,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y" && string.IsNullOrEmpty(AgentDtlResult.wNickName)) {
 
                     ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
+
+                } else if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+                    ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+
                 } else {
-                    SaveMDContact();
+
                     SaveAgentData();
                 }
 
