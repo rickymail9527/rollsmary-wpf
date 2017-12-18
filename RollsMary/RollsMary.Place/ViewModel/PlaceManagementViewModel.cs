@@ -2035,6 +2035,7 @@ namespace RollsMary.Place.ViewModel {
             ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wIsSelected = true;
 
             string _AgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
             LoadCRMBAR(_AgentCodeIn);
 
 

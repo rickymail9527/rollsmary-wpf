@@ -1,6 +1,7 @@
 ﻿using RollsMary.Base.BaseService;
 using RollsMary.Share.Global;
 using System;
+using System.Data.Linq;
 using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
@@ -120,6 +121,16 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetDocumentByRowIDAsync(pGetDocumentRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByRowIDResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -133,6 +144,16 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetDocumentByRowID(pGetDocumentRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByRowIDResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -146,6 +167,17 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetDocumentByCategoryTypeAsync(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -159,6 +191,17 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetDocumentByCategoryType(pGetDocumentByCategoryTypeRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception) {
                     throw;
                 }

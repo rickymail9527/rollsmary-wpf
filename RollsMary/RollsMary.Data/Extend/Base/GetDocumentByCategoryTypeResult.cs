@@ -1,5 +1,4 @@
-﻿using System.Data.Linq;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.DataContext.BaseContext {
@@ -11,10 +10,11 @@ namespace RollsMary.Data.DataContext.BaseContext {
         [DataMember]
         public byte[] wFileDataByte {
             get {
-                Binary bin = wFileData;
-                return bin.ToArray();
+                //Binary bin = wFileData;
+                //return bin.ToArray();
+                return __wFileDataByte;
             }
-            set { }
+            set { __wFileDataByte = value; }
         }
 
         [DataMember]

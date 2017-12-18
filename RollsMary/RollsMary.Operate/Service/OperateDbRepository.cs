@@ -1,6 +1,7 @@
 ﻿using RollsMary.Operate.OperateDbService;
 using RollsMary.Share.Global;
 using System;
+using System.Data.Linq;
 using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
@@ -884,6 +885,16 @@ namespace RollsMary.Operate.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetDocumentByRowIDAsync(pRt);
+                    if (_rp.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rp.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByRowIDResult wResult in _rp.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rp.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -897,6 +908,17 @@ namespace RollsMary.Operate.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.GetDocumentByCategoryTypeAsync(pRt);
+                    if (_rp.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rp.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            wResult.wFileDataByte = bin.ToArray();
+                            i++;
+                        }
+                        _rp.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception _ex) {
                     throw _ex;
                 }

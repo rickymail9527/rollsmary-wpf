@@ -313,12 +313,12 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
+                //if (_rp.wLst.Count > 0) {
+                //foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //    Binary bin = wResult.wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
+                //}
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -338,10 +338,10 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    Binary bin = _rp.wLst[0].wFileData;
-                    _rp.wByteFileLst.Add(bin.ToArray());
-                }
+                //if (_rp.wLst.Count > 0) {
+                //    Binary bin = _rp.wLst[0].wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -2080,7 +2080,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
- 		public GetAgentPreferenceAndInterestV2_MasterRp GetAgentPreferenceAndInterestV2_Master() {
+        public GetAgentPreferenceAndInterestV2_MasterRp GetAgentPreferenceAndInterestV2_Master() {
             GetAgentPreferenceAndInterestV2_MasterRp _rp = new GetAgentPreferenceAndInterestV2_MasterRp();
 
             string _msg = String.Empty;
