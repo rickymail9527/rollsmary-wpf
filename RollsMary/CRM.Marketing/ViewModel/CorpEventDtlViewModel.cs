@@ -352,8 +352,6 @@ namespace CRM.Marketing.ViewModel {
                         IsEnable_AddAgent = true;
                         IsEnable_AddGuest = true;
                         IsVisAddMode = Visibility.Visible;
-                    } else {
-                        Run_CloseCommand();
                     }
                 }
             } catch (Exception ex) {
