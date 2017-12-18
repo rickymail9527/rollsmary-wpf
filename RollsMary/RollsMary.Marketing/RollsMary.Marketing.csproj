@@ -1,0 +1,406 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0AB8F0C5-E7D0-4A15-9BF4-472B7905624A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Marketing</RootNamespace>
+    <AssemblyName>RollsMary.Marketing</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Charts.v15.2.Core">
+      <HintPath>..\Libs\DevExpress\DevExpress.Charts.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Mvvm.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Mvvm.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Printing.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v15.2">
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Charts.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Scheduler.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Scheduler.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.XtraScheduler.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=e7570ab207bcb616, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=5.2.0.37222, Culture=neutral, PublicKeyToken=669f0b5e8f868abf, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform, Version=5.2.0.37226, Culture=neutral, PublicKeyToken=5f873c45e98af8a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\ChartDbDemoRepository.cs" />
+    <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Model\CalendarSelectedMessage.cs" />
+    <Compile Include="Model\Extend\GetMDAgentFollowMovementDtlResult.cs" />
+    <Compile Include="Model\Extend\GetMD_AgentDataAnalysisResult.cs" />
+    <Compile Include="Model\Extend\GetTrip_ByRowIDResult.cs" />
+    <Compile Include="Model\Extend\GetTripListResult.cs" />
+    <Compile Include="Model\MthCalendarSelectedMessage.cs" />
+    <Compile Include="Model\MonthlyReportModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Service References\MarketingService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IMarketingRepository.cs" />
+    <Compile Include="Service\MarketingRepository.cs" />
+    <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
+    <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowMovementDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDWinLossViewModel.cs" />
+    <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowPreviewViewModel.cs" />
+    <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
+    <Compile Include="ViewModel\TripDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentFollowMovementViewModel.cs" />
+    <Compile Include="ViewModel\TripLstViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AccountDataAnalysisView.xaml.cs">
+      <DependentUpon>AccountDataAnalysisView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentMDLstView.xaml.cs">
+      <DependentUpon>AgentMDLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentFollowMovementDtlView.xaml.cs">
+      <DependentUpon>MDAgentFollowMovementDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDWinLossView.xaml.cs">
+      <DependentUpon>MDWinLossView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MonthlyReportView.xaml.cs">
+      <DependentUpon>MonthlyReportView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentFollowPreviewView.xaml.cs">
+      <DependentUpon>MDAgentFollowPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TripDtlRelateView.xaml.cs">
+      <DependentUpon>TripDtlRelateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TripDtlView.xaml.cs">
+      <DependentUpon>TripDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentFollowMovementView.xaml.cs">
+      <DependentUpon>MDAgentFollowMovementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TripLstView.xaml.cs">
+      <DependentUpon>TripLstView.xaml</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\MarketingService\MarketingService.wsdl" />
+    <None Include="Service References\MarketingService\MarketingService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentCredit_AgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossMthDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentRollingAndWinLossRankRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamTarget_MDMonthlyReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeam_MDMonthlyReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTripDtlLst_ByTripRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTripDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTripListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTrip_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\AccountDataAnalysisView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AgentMDLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDAgentFollowMovementDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDWinLossView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MonthlyReportView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDAgentFollowPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TripDtlRelateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TripDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDAgentFollowMovementView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TripLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ViewModel\PupUp\" />
+    <Folder Include="View\PopUp\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MarketingService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MarketingService\MarketingService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MarketingService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MarketingService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MarketingService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

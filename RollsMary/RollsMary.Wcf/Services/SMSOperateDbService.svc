@@ -1,0 +1,2 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="RollsMary.Wcf.Services.SMSOperateDbService" CodeBehind="SMSOperateDbService.svc.cs" 
+Factory="Acs.Gz.ServiceModel.CertificateServiceHostFactory"%>

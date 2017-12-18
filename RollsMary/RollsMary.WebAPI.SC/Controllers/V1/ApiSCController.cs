@@ -1,0 +1,1679 @@
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.DataContext.CRMWebApiContext;
+using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.Infos.IVR;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.Data.Infos.WebApi;
+using RollsMary.Data.RequestModels.SMS;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Converters;
+using RollsMary.Share.Models;
+using RollsMary.Share.Models.SMS;
+using RollsMary.WebAPI.SC.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web.Http;
+using System.Xml.Linq;
+
+
+namespace RollsMary.WebAPI.SC.Controllers.V1 {
+
+    public class ApiSCController : ApiController {
+        WebApiInfo _webApiInfo = new WebApiInfo();
+        SMSInfo _smsInfo = new SMSInfo();
+        IVRInfo _IVRInfo = new IVRInfo();
+
+        private string __errMsg = string.Empty;
+        private int? __errNo = 0;
+
+        private const string __publickey_SC = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw==";
+        private const string __privatekey_SC = "BwIAAACkAABSU0EyAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gq7HBIOr6aXZ5y1cm2MQXnCSbOFipS4PqhFtRZxbxU71kmUrhp9KWga+4YUY3aACZllVZyG2wrhf8LJjWSQwd3dt3rTO48BrYMELLTZzP1EoZ9eMNabclVLfGlog0hcZlL3cwRpY8QNpKpNniUd5oyI8FHKjeVzdh1JVHmuQxFdbHUWZxMLeXGQN3Wg983CtPc/hhB3PaInLFH9/UU3wwEQsxaTv2hgdKuUaMjGJkktBKAeIJD2U8sH62j0gt52Z2pGWAq2pQMkuN95xnE+V3XYPftArnRyhN0e4rK96f9LA2WjOVUkNE8WweDl21k6F/4xeB3/zHpqyI9i4H5MQYWVmiMIcBU4da5xPKGSaG8FO8Huh7xFJjzBGwv+lxC0UApK8qNT7n1na7lCoFDL/nqsXEONVBRGGhEG19JRqt9sEkoeWp0qzJG76vb1eT3EbTXq06p+uM8QNaU5tn+NYYNz5wUzVPyvhfk904a6fUG7hV3tOm9V8VG3vntN/hAPhXLF7VzTqklkwUFVkEaya70SCEeqOTKQo0czJJOxW9FuFDHvcH/b569e/JPrGPeqJdrQemypaGDIuLOkMA69n94Fc=";
+
+        private const string __publickey_SUN = "BgIAAACkAABSU0ExAAQAAAEAAQCppNwfjHACWUP+UEAZ59EUgJp/8YrB/99hq7avhSCvcAK8LKuY0HxyScGLbOa+ezfY8S2RwGKFmBYQVV+BF60en8+dDqS2Dm4YeuvOP7REyjdxux8sDTI+xO6aPA1HmKgLl1P/uScRvpIAb7Bu0748Usuii9P4h26vOcJviU6goQ==";
+        private const string __privatekey_SUN = "BwIAAACkAABSU0EyAAQAAAEAAQCppNwfjHACWUP+UEAZ59EUgJp/8YrB/99hq7avhSCvcAK8LKuY0HxyScGLbOa+ezfY8S2RwGKFmBYQVV+BF60en8+dDqS2Dm4YeuvOP7REyjdxux8sDTI+xO6aPA1HmKgLl1P/uScRvpIAb7Bu0748Usuii9P4h26vOcJviU6goWUnq+9Ku0+OrFRG+UZgPLdWLE1YPsS0yZAMCz2HKsUKZ1JyFFErbqsAygQPeklwIuenhrVusToICjjUe/WSjtr1nVuVhFkHW2UEyW14spUUZjEAzfO0peFTTBfbS1q+DuBAGOc3ywELgqPj946GmZgWmdiy+H7shHMiCmhK4FC9/WWL8yUA0GObd9ehdeusLKmR9C3lsOc2WZiFTHdBX441pX14GnEp9cxl922i1iDoQ4GlW1G/tRq7BqGWo16FQ1Hv34VWACpAaNMgYzcVZHU6XTvCPx0vOJbtGgYFuyXmxRSnx3F8Fzo+nVyundRdKaHYQu8a+4lyOKKtV11r6yui/yoYk6NuO60M5Kav29du+3ESOVx+jxBgDUkywZoLI7sRscjOl4jbBfPlAaZlfa+P+zGBMJk+3vn1K75gGlCkYf+M/i64ATnbsMqFTBFyliKZelbM7DEH2NDLn2nQ1Vk6h/TZe/EJWnpNzO1tgGniszrwm4HkIrQB5HpQmEujIyjuc4WTF6MxogOqAdICIGBYA4yma8t71v6L0EUTZgLAyukQ+6Naa3LFKX2/iL2Jic8T36P806m7d/NSCO4Pp40=";
+
+        private const string __publickey_IPAD3BO = "BgIAAACkAABSU0ExAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpA==";
+        private const string __privatekey_IPAD3BO = "BwIAAACkAABSU0EyAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpHfSnPHUPkGByjx7EFNw0UPEitQ+ogsc9SpvtjZQ2kbD81f8mRv9uHUpXDJznclZxSQEF0kPkkVSUgyFj8GgRuf/aDDBdhct4bD5t5x6XVv2hpVTa5G3P4cmxViTHM1O+nLf0Zy5V8Fwli/YUuHzLIb/wNj7CbQIrgfQMD1W/262qR+CvMoyoP48Hh44obZvREkf+q4sAyBrdGXp3Gn/HnePOsGwCXlkXwiCSp+CEB3zt8wAtP1sGSSMHZUjwYlKSk2FOdpBly1h/PJ1FEG7H7lwNCba7xVR6KTtETbBegLpTBogBcISWVSQyLuQqS7GxEP9oeIQXCiGiBxC7wKt4SNVBkZafu6lzkPW2S88n6TJSzjNnXziSmDj7sMOsW5CmaiMo2IqhRwzgG2Xd7jet0Lc8YR9TgsR/Ue2TW9uqk7VpYK6FC5pu1A8e1UN4zWxBdNbpahGliErECMWWJH+gfI/FJvg/bhFrd8fp7rv7KqJe0jQoaNYK9IvJs4NDHXOsLLOowu2n9UK5HAFecTQCjHEqhU7KMsDuqPp+3hK0H6Xr0IijrfrG+PO9k18y4DTx/08bIBStSrduku2Teyjg0c=";
+
+        [HttpPost]
+        public string GetVersion() {
+            return "v1";
+        }
+
+
+        #region Code for Test 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="keysize">1024</param>
+        /// <param name="plainText">1234</param>
+        /// <returns></returns>
+        //[HttpPost]
+        //public Tuple<string, string, string, string, string> CreateKey(int keysize, string plainText) {
+        //    CspParameters cspParams = new CspParameters { ProviderType = 24 };
+
+        //    RSACryptoServiceProvider rsaProvider = new RSACryptoServiceProvider(keysize, cspParams);
+
+        //    string publicKey = Convert.ToBase64String(rsaProvider.ExportCspBlob(false));
+        //    string publicKey_pem = rsaProvider.ToXmlString(false);
+
+        //    string privateKey = Convert.ToBase64String(rsaProvider.ExportCspBlob(true));
+
+        //    RSACryptoServiceProvider rsaProvider1 = new RSACryptoServiceProvider(cspParams);
+
+        //    rsaProvider1.ImportCspBlob(Convert.FromBase64String(publicKey));
+
+        //    byte[] plainBytes = Encoding.UTF8.GetBytes(plainText);
+        //    byte[] encryptedBytes = rsaProvider1.Encrypt(plainBytes, false);
+
+        //    string pw = Convert.ToBase64String(encryptedBytes);
+
+        //    byte[] encryptedBytes2 = Convert.FromBase64String(pw);
+        //    rsaProvider1.ImportCspBlob(Convert.FromBase64String(privateKey));
+
+        //    byte[] plainBytes2 = rsaProvider1.Decrypt(encryptedBytes2, false);
+
+        //    string plainText2 = Encoding.UTF8.GetString(plainBytes, 0, plainBytes.Length);
+
+
+        //    return new Tuple<string, string, string, string, string>(privateKey, publicKey, publicKey_pem, pw, plainText2);
+        //}
+
+        //[HttpPost]
+        //public string encrypt(string plainText, string plainText2) {
+
+        //    return Share.Helper.API_Cryptography.Encrypt(__publickey_IPAD3BO, plainText) + "             " + Share.Helper.API_Cryptography.Encrypt(__publickey_IPAD3BO, plainText2);
+        //}
+
+        //[HttpPost]
+        //public string decrypt([FromBody]string encryptText) {
+        //    return Share.Helper.API_Cryptography.Decrypt(__privatekey_IPAD3BO, encryptText);
+        //}
+
+
+        #endregion
+
+        /// <summary>
+        /// 1.1 Set Request ID
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetRequestID SetRequestID(string pData) {
+            {
+                SC_SetRequestID _rtn = new SC_SetRequestID();
+
+                bool _isValid = true;
+                try {
+                    SetRequest _rp = JsonConvert.DeserializeObject<SetRequest>(pData);
+
+                    //checking parameters
+                    if (_rp != null) {
+                        if (String.IsNullOrEmpty(_rp.license_key)) {
+                            _rtn.wMsgNo = 20000001;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: license_key; ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.sys_source)) {
+                            _rtn.wMsgNo = 20000002;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: sys_source ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.sys_function)) {
+                            _rtn.wMsgNo = 20000003;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: sys_function ";
+                            _isValid = false;
+                        } else if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER")
+                            && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE")
+                            && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")) {
+                            _rtn.wMsgNo = 20000004;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Parameter: sys_source and sys_function not match";
+                            _isValid = false;
+                        } else if (_rp.TG_SetExpTransfer_Data.Count == 0
+                            && _rp.SUN_SetTransferCentre_Data.Count == 0
+                            && _rp.SUN_SetIVR_Data.Count == 0) {
+                            _rtn.wMsgNo = 20000005;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "No Record to update; ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.guid)) {
+                            _rtn.wMsgNo = 20000006;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: guid ";
+                            _isValid = false;
+                        }
+                    }
+
+                    if (_isValid) {
+
+                        SC_GetAgentIVRResult _ivr = _webApiInfo.SC_GetAgentIVR(string.IsNullOrEmpty(_rp.agentcodein_auth) ? _rp.agentcodein : _rp.agentcodein_auth);
+
+
+                        //Add verify_digits
+                        if (_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE") {
+                            if (_ivr != null) {
+                                if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
+                                    _rp.verify_digits = Share.Global.Func.GetVerifyDigits(_ivr.wIVRPwd, 4, IVRType.CHECKING_PWD);
+                                } else {
+                                    _rtn.wMsgNo = 20000009;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "Agent has not ivr password";
+                                    _isValid = false;
+                                    return _rtn;
+                                }
+                            } else {
+                                _rtn.wMsgNo = 20000010;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg += "Agent not found";
+                                _isValid = false;
+                                return _rtn;
+                            }
+
+                            pData = pData.Replace("\"sys_function\":\"SETTRANSFERCENTRE\",", "\"sys_function\":\"SETTRANSFERCENTRE\", \"verify_digits\":\"" + _rp.verify_digits + "\",");
+                        }
+
+                        List<SC_SetRequestIDResult> _resultLst = _webApiInfo.SC_SetRequestID(pData, _rp.license_key, _rp.sys_source, _rp.sys_function, _rp.agentcodein, _rp.agentcodein_auth, _rp.guid, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+
+                            SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                                pTelNo = "+" + _rp.dial_code + "-" + _rp.tel,
+                                pAgentCodeIn = _rp.agentcodein,
+                                pResult = _resultLst.FirstOrDefault().wOneTimePassword,
+                                pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                pRowID = _resultLst.FirstOrDefault().wRequestID,
+                                pCompNo = 95
+                            };
+                            string _smsResultMsg = "";
+                            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+
+                            SC_SetRequestIDResult _rec = _resultLst.FirstOrDefault();
+                            _rtn.RequestID = _rec.wRequestID;
+                            _rtn.verify_digits = _rp.verify_digits;
+                            _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
+                            _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
+                            _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
+
+        /// <summary>
+        /// 1.2 Set SC  Verify All Type of Password (One Time Time and IVR password)
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetVerifyAllPass SetVerifyAllPass(string pData) {
+            SC_SetVerifyAllPass _rtn = new SC_SetVerifyAllPass();
+
+            //App IVR parameters------
+            string _systemCode = "";
+            string _actionName = "";
+            string _guid = "";
+            string _partialDigitStr = "";
+            string _appIVR = "";
+            string _appIVRNew = "";
+            int _appIVRRtnCode = -1;
+            string _appIVRRtnMessage = "";
+            //------------------------
+
+            bool _IsPARTIAL_IVR = false;
+            string _IVRPassword_PARTIAL = string.Empty;
+            string _IVRPassword = string.Empty;
+            string _IVRPasswordNew = string.Empty;
+            string _OneTimePassword = string.Empty;
+
+            bool _CheckOTP = true;
+
+
+
+            bool _isValid = true;
+            try {
+                SetVerifyAllPassLst _rp = JsonConvert.DeserializeObject<SetVerifyAllPassLst>(pData);
+
+
+                #region checking parameters
+
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.license_key)) {
+                        _rtn.wMsgNo = 20000001;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: license_key; ";
+                        _isValid = false;
+                        //} else if (string.IsNullOrEmpty(_rp.sys_source)) {
+                        //    _rtn.wMsgNo = 20000002;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "Missing parameter: sys_source ";
+                        //    _isValid = false;
+                        //} else if (string.IsNullOrEmpty(_rp.sys_function)) {
+                        //    _rtn.wMsgNo = 20000003;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "Missing parameter: sys_function ";
+                        //    _isValid = false;
+                        //} else if ((_rp.sys_source != "TG" && _rp.sys_function != "CHECKING") || (_rp.sys_source != "SUN" && _rp.sys_function != "CHECKING")) {
+                        //    _rtn.wMsgNo = 20000004;
+                        //    _rtn.wSuccess = false;
+                        //    _rtn.wMsg += "Parameter: sys_source and sys_function not match";
+                        //    _isValid = false;
+                    } else if (_rp.wRequestID <= 0) {
+                        _rtn.wMsgNo = 20000007;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: wRequestID ";
+                        _isValid = false;
+                    }
+                }
+
+                #endregion
+
+                SC_GetRequestResult _request = _webApiInfo.SC_GetRequest(_rp.wRequestID);
+
+                Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+                if (_request == null) {
+                    _rtn.wMsgNo = 20000011;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "RequestID Not Found";
+                    _isValid = false;
+                }
+
+                if (_request != null) {
+                    SetRequest _requestQueryData = JsonConvert.DeserializeObject<SetRequest>(_request.wQueryStr);
+
+                    if (_requestQueryData != null) {
+                        _actionName = _requestQueryData.sys_function;
+                        _systemCode = _requestQueryData.sys_source;
+                        _guid = _requestQueryData.guid;
+
+                        //if (_systemCode == "IPAD3BO") {
+                        //    if (!string.IsNullOrEmpty(_rp.wIVRPassword)) {
+                        //        _rp.wIVRPassword = System.Web.HttpUtility.UrlDecode(_rp.wIVRPassword);
+                        //    }
+                        //    if (!string.IsNullOrEmpty(_rp.wIVRPasswordNew)) {
+                        //        _rp.wIVRPasswordNew = System.Web.HttpUtility.UrlDecode(_rp.wIVRPasswordNew);
+                        //    }
+                        //}
+
+                        if (_systemCode == "IPAD3BO" && new string[] { "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)) {
+                            //--Special Handle IPAD3BO-IVR_CHANGE
+                            try {
+                                _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_IPAD3BO, _symCrpt.Decrypt(_request.wIVRPwd));
+                            } catch (Exception) {
+                                _rp.wIVRPassword = "";
+                            }
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
+                            _rtn.wMsgNo = 20000008;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: wOneTimePassword ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.wIVRPassword) && new string[] { "IPAD3BO", "SUN" }.Contains(_systemCode)) {
+                            _rtn.wMsgNo = 11;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: wIVRPassword ";
+                            _isValid = false;
+                        }
+
+                    }
+
+
+                }
+
+
+                #region decrypt Pw
+
+                if (_isValid) {
+                    SetRequest _requestData_CheckIVR = JsonConvert.DeserializeObject<SetRequest>(_request.wQueryStr);
+
+                    string _privatekey = string.Empty;
+
+                    switch (_systemCode) {
+                        case "SUN":
+                            _privatekey = __privatekey_SUN;
+                            break;
+                        case "TG":
+                            _privatekey = __privatekey_SC;
+                            break;
+                        case "IPAD3BO":
+                            _privatekey = __privatekey_IPAD3BO;
+                            _CheckOTP = false;
+                            break;
+                        default:
+                            break;
+                    }
+
+                    //Convert Password
+                    try {
+
+                        if (!string.IsNullOrEmpty(_requestData_CheckIVR.verify_digits)) {
+                            _partialDigitStr = _requestData_CheckIVR.verify_digits;
+                            _IsPARTIAL_IVR = true;
+                            if (string.IsNullOrEmpty(_rp.wIVRPassword)) {
+                                _IVRPassword_PARTIAL = "";
+                            } else {
+                                _IVRPassword_PARTIAL = Share.Helper.API_Cryptography.Decrypt(_privatekey, _rp.wIVRPassword);
+                            }
+
+                            _appIVR = _IVRPassword_PARTIAL;
+
+                            bool _partial_pass = true;
+                            int _partial_index = 0;
+                            foreach (string item in _requestData_CheckIVR.verify_digits.Split('-')) {
+                                if (_IVRPassword_PARTIAL.Substring(_partial_index, 1) != _symCrpt.Decrypt(_request.wIVRPwd).Substring(int.Parse(item) - 1, 1)) {
+                                    _partial_pass = false;
+                                }
+                                _partial_index = _partial_index + 1;
+                            }
+
+                            _IVRPassword_PARTIAL = _symCrpt.Encrypt(_IVRPassword_PARTIAL);
+
+                            if (_partial_pass) {
+                                _IVRPassword = _request.wIVRPwd;
+                            } else {
+                                //pass it to SC_SetVerifyAllPass and mark it to fail.
+                                _IVRPassword = _IVRPassword_PARTIAL;
+                            }
+
+                        }
+
+                        if (_CheckOTP) {
+                            _OneTimePassword = Share.Helper.API_Cryptography.Decrypt(_privatekey, _rp.wOneTimePassword);
+                        }
+
+                        if (!_IsPARTIAL_IVR) {
+                            if (string.IsNullOrEmpty(_rp.wIVRPassword)) {
+                                _IVRPassword = "";
+                            } else {
+                                _IVRPassword = _symCrpt.Encrypt(Share.Helper.API_Cryptography.Decrypt(_privatekey, _rp.wIVRPassword));
+                            }
+                        }
+
+                        if (string.IsNullOrEmpty(_rp.wIVRPasswordNew)) {
+                            _IVRPasswordNew = "";
+                        } else {
+                            _IVRPasswordNew = _symCrpt.Encrypt(Share.Helper.API_Cryptography.Decrypt(_privatekey, _rp.wIVRPasswordNew));
+                            _appIVRNew = Share.Helper.API_Cryptography.Decrypt(_privatekey, _rp.wIVRPasswordNew);
+                        }
+
+                    } catch (Exception ex) {
+
+                        __errNo = 20000013;
+                        __errMsg = "Fail to decrypt";
+
+                        _rtn.wStatus = "FAIL";
+                        _rtn.wStatusMsg = "FAIL";
+                        _rtn.wMsgNo = __errNo ?? 999;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                        _isValid = false;
+
+                    }
+                }
+
+                #endregion
+
+
+                //-------------------------------------------------------------------------------------------------------------------------------------------------
+                int? _SC_GetTelErrCode = 0;
+                string _SC_GetTelErrMsg = "";
+                int? _apiDone_ErrCode = 0;
+                string _apiDone_ErrMsg = "";
+
+                if (_isValid) {
+
+                    XElement _sXML = null;
+                    string _sXMLStr = "";
+
+                    List<SC_SetVerifyAllPassResult> _resultLst = _webApiInfo.SC_SetVerifyAllPass(pData, _rp.license_key, _systemCode, _rp.wRequestID, _OneTimePassword, _IVRPassword, ref __errNo, ref __errMsg);
+
+                    if (__errNo != 0) {
+                        SC_SetVerifyAllPassResult _rec = _resultLst.FirstOrDefault();
+                        _rtn.wStatus = "FAIL";
+                        _rtn.wStatusMsg = "FAIL";
+                        _rtn.wMsgNo = __errNo ?? 999;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += __errMsg;
+                        _isValid = false;
+
+                        switch (_rtn.wMsgNo) {
+                            case 9999:
+                            case 999:
+                                _rtn.wMsgNo = 10016004;
+                                break;
+                        }
+
+                        SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
+
+                        if (_SC_GetTelErrCode == 0) {
+                            UpdateStatusModel _model = new UpdateStatusModel() {
+                                guid = _guid
+                                , type = "CISCO"
+                                , tel_ext = _tr.wTelExt_In
+                                , datetime = DateTime.Now
+                                , status = __errNo == 9999 ? "1000" : "1200"
+
+                            };
+
+                            switch (__errNo) {
+                                case 10016009:
+                                case 10016011:
+                                    _model.status = "0006";
+                                    break;
+                                case 99999: // IVR Fail 3 Times.
+                                    _rtn.wMsgNo = 10016011;
+                                    _model.status = "1000";
+                                    break;
+                                //9999 ---- Special Handle in SP  ===== 1000 Close Guid | 1200 Keep Going
+                                case 9999:
+                                    _model.status = "1000";
+                                    break;
+                                default:
+                                    _model.status = "1200";
+                                    break;
+                            }
+
+                            _webApiInfo.SetPushData_APICall(_model, _tr, _rtn.wMsg);
+                        }
+
+
+                        return _rtn;
+                    } else {
+                        SC_SetVerifyAllPassResult _rec = _resultLst.FirstOrDefault();
+
+                        SetRequest _requestData = JsonConvert.DeserializeObject<SetRequest>(_rec.wQuery_Src);
+
+                        switch (_requestData.sys_source) {
+                            case "TG":
+                                switch (_requestData.sys_function) {
+                                    case "SETEXPTRANSFER":
+                                        #region SETEXPTRANSFER
+
+                                        SetRequest _rc = JsonConvert.DeserializeObject<SetRequest>(_rec.wQuery_Src);
+
+                                        _sXML = null;
+                                        _sXMLStr = Transform.ToXML<TG_SetExpTransfer>(_rc.TG_SetExpTransfer_Data).InnerXml;
+                                        _sXML = XElement.Parse(_sXMLStr);
+                                        List<TG_SetExpTransferResult> _rtnLst = _webApiInfo.TG_SetExpTransfer(_rec.wQuery_Src, _rp.license_key, _sXML, _rec.wRequestID, ref __errNo, ref __errMsg);
+
+                                        if (__errNo != 0) {
+                                            _rtn.wStatus = "SetExpTransfer Failed";
+                                            _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
+                                            _rtn.wMsgNo = __errNo ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += __errMsg;
+                                            _isValid = false;
+
+                                            // Wait for Send Result Status to TG service by its' API
+
+                                            return _rtn;
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Expense Transfered";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            // Wait for Send Result Status to TG service by its' API
+                                        }
+                                        #endregion
+                                        break;
+                                }
+                                break;
+                            case "SUN":
+                                switch (_requestData.sys_function) {
+                                    case "SETTRANSFERCENTRE":
+                                        #region SETTRANSFERCENTRE
+
+                                        string _SunAppsUpdateBy;
+                                        _SunAppsUpdateBy = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "SUNAPP_USER_RID" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                                        if (string.IsNullOrEmpty(_SunAppsUpdateBy)) {
+                                            _SunAppsUpdateBy = "100000001";
+                                        }
+
+                                        List<SUNAppTransferModel> _fromData = new List<SUNAppTransferModel>();
+                                        List<SUNAppTransferModel> _toData = new List<SUNAppTransferModel>();
+
+                                        foreach (var item in _requestData.SUN_SetTransferCentre_Data) {
+
+
+                                            _fromData.Add(new SUNAppTransferModel() {
+                                                wAgentCodeIn = item.wAgentCodeIn,
+                                                wAgentCodeIn_Auth = item.wAgentCodeIn_auth,
+                                                wCName = item.wCName,
+                                                wCName_Auth = string.IsNullOrEmpty(item.wCName_auth) ? item.wCName : item.wCName_auth,
+                                                wAmount = item.wAmount,
+                                                wCurrCode = item.wCurrCode,
+                                                wUpdBy = long.Parse(_SunAppsUpdateBy),
+                                                wAuthby = long.Parse(_SunAppsUpdateBy),
+                                            });
+
+                                            foreach (var Subitem in item.Sub_Data) {
+
+                                                _toData.Add(new SUNAppTransferModel() {
+                                                    wAgentCodeIn = Subitem.wAgentCodeIn,
+                                                    wCName = Subitem.wCName,
+                                                    wAmount = Subitem.wAmount,
+                                                    wCurrCode = Subitem.wCurrCode
+                                                });
+
+                                            }
+                                        }
+
+                                        List<SUN_SetTransferCentreResult> _transferCentreResultLst = new List<SUN_SetTransferCentreResult>();
+                                        List<SMSTransferCentreModel> _transferCentreModel = new List<SMSTransferCentreModel>();
+
+                                        _transferCentreResultLst = _webApiInfo.SUN_SetTransferCentre(new SUN_SetTransferCentreRt() {
+                                            pRequestID = _rp.wRequestID,
+                                            pLicense_Key = _rp.license_key,
+                                            pTransferModel_FM = _fromData,
+                                            pTransferModel_TO = _toData
+                                        }, ref __errNo, ref __errMsg);
+
+                                        _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
+
+                                        if (__errNo != 0) {
+                                            _rtn.wStatus = "SUN_SetTransferCentre Failed";
+                                            _rtn.wStatusMsg = "All Password OK But SUN_SetTransferCentre Failed";
+                                            _rtn.wMsgNo = __errNo ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += __errMsg;
+                                            _isValid = false;
+
+
+                                            return _rtn;
+                                        } else {
+                                            _smsInfo.WebSMSCentre(_transferCentreModel);
+
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "Transfer Success";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                        }
+
+                                        break;
+                                    #endregion
+
+                                    case "SETIVR":
+                                        #region SETIVR
+
+                                        SetRequest _rc = JsonConvert.DeserializeObject<SetRequest>(_rec.wQuery_Src);
+
+                                        _sXML = null;
+
+                                        foreach (var item in _rc.SUN_SetIVR_Data) {
+
+                                            string _newpw = Share.Helper.API_Cryptography.Decrypt(__privatekey_SC, item.wIVR_New);
+
+                                            item.wIVR_Old = _symCrpt.Encrypt(Share.Helper.API_Cryptography.Decrypt(__privatekey_SC, item.wIVR_Old));
+                                            item.wIVR_New = _symCrpt.Encrypt(Share.Helper.API_Cryptography.Decrypt(__privatekey_SC, item.wIVR_New));
+                                            item.wIVR_Confirm = _symCrpt.Encrypt(Share.Helper.API_Cryptography.Decrypt(__privatekey_SC, item.wIVR_Confirm));
+
+                                            if (item.wIVR_New != item.wIVR_Confirm) {
+                                                __errNo = 20000014;
+                                                __errMsg = "New password & Confirm password not match";
+                                            }
+
+                                            if (item.wIVR_New == item.wIVR_Old) {
+                                                __errNo = 20000015;
+                                                __errMsg = "New password can not same as old password";
+                                            }
+
+                                            if (!Regex.IsMatch(_newpw, "^[0-9]+$", RegexOptions.Compiled)) {
+                                                __errNo = 20000016;
+                                                __errMsg = "password only can use number";
+                                            }
+
+                                            if (_newpw.Length < 4 || _newpw.Length > 6) {
+                                                __errNo = 20000017;
+                                                __errMsg = "password length 4-6";
+                                            }
+                                        }
+
+                                        if (__errNo == 0) {
+                                            _sXMLStr = Transform.ToXML<SUN_SetIVR_Data>(_rc.SUN_SetIVR_Data).InnerXml;
+                                            _sXML = XElement.Parse(_sXMLStr);
+                                            List<SUN_SetIVRResult> _rtnLst = _webApiInfo.SUN_SetIVR(_rec.wQuery_Src, _rp.license_key, _sXML, _rec.wRequestID, ref __errNo, ref __errMsg);
+                                        }
+
+                                        if (__errNo != 0) {
+                                            _rtn.wStatus = "SUN_SetIVR Failed";
+                                            _rtn.wStatusMsg = "All Password OK But SUN_SetIVR Failed";
+                                            _rtn.wMsgNo = __errNo ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += __errMsg;
+                                            _isValid = false;
+
+                                            // Wait for Send Result Status to TG service by its' API
+
+                                            return _rtn;
+                                        } else {
+                                            _rtn.wStatus = "OK";
+                                            _rtn.wStatusMsg = "IVR Reseted";
+                                            _rtn.wMsgNo = 0;
+                                            _rtn.wSuccess = true;
+                                            _rtn.wMsg = "Success";
+
+                                            // Wait for Send Result Status to TG service by its' API
+                                        }
+                                        #endregion
+                                        break;
+
+                                }
+                                break;
+                            case "IPAD3BO":
+                                switch (_requestData.sys_function) {
+                                    case "IVR_PARTIAL_CHANGE":
+                                        #region IVR_PARTIAL_CHANGE
+
+                                        _requestData.verify_digits = "";
+                                        _requestData.sys_function = "IVR_CHANGE";
+                                        _requestData.SUN_APPIVR_Data.FirstOrDefault().action = "C";
+
+                                        string _NewRequest = JsonConvert.SerializeObject(_requestData);
+
+                                        List<SC_SetRequestIDResult> _Request_resultLst = _webApiInfo.SC_SetRequestID(_NewRequest, _requestData.license_key, _requestData.sys_source, _requestData.sys_function, _requestData.agentcodein, _requestData.agentcodein_auth, _requestData.guid, ref __errNo, ref __errMsg);
+
+                                        if (__errNo != 0) {
+                                            _rtn.wMsgNo = __errNo ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += __errMsg;
+                                            _isValid = false;
+                                            return _rtn;
+                                        } else {
+
+                                            try {
+                                                List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+
+                                                Ipad3Bo_PostAgentPasswordActionModel _postrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                                _postrt.ptoken = _Request_resultLst.FirstOrDefault().wRequestID.ToString();
+                                                _postrt.pdevice = _requestData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                                _postrt.pAction = _requestData.SUN_APPIVR_Data.FirstOrDefault().action;
+                                                _postrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                                _postrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                                _postrt.wCName = _agent.FirstOrDefault().wCName;
+                                                _postrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                                _postrt.wLanguage = _agent.FirstOrDefault().wLang1;
+
+                                                //Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                                //_postIpad3BO.Ipad3Bo_PostAgentPasswordAction(_postrt, ref __errNo, ref __errMsg);
+                                                _rtn.wRtnStr = JsonConvert.SerializeObject(_postrt);
+
+                                            } catch (Exception ex) {
+                                                __errNo = 999;
+                                                __errMsg = ex.Message;
+                                            }
+
+
+                                            if (__errNo != 0) {
+                                                _rtn.wMsgNo = __errNo ?? 999;
+                                                _rtn.wSuccess = false;
+                                                _rtn.wMsg += __errMsg;
+                                                _isValid = false;
+                                                return _rtn;
+                                            } else {
+
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "Success";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            }
+                                        }
+                                        #endregion
+                                        break;
+                                }
+                                break;
+                        }
+
+                        if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
+                            && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)
+                            && _request.wOtherRequest != null) {
+
+                            //Close another Request
+                            SC_GetRequestResult _Otherrequest = _webApiInfo.SC_GetRequest(_request.wOtherRequest ?? 0);
+
+                            SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
+
+                            switch (_OtherrequestQueryData.sys_source) {
+                                case "IPAD3BO":
+
+                                    List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+
+                                    Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                    _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
+                                    _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                    _IPAD3BOpostrt.pAction = "Q";
+                                    _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                    _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                    _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
+                                    _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                    _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
+
+                                    Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                    _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+                                    break;
+                                case "SUN":
+
+                                    string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                                    SetIVRAction _Sunpostrt = new SetIVRAction();
+
+                                    _Sunpostrt.token = _sunlicenseKey;
+                                    _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
+                                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
+                                    _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
+                                    _Sunpostrt.action = "T";
+                                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+
+                                    _IVRInfo.SetIVRAction(_Sunpostrt);
+
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                        }
+
+
+                    }
+
+                    if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
+                        && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)) {
+                        _webApiInfo.SC_SetAppIVRStatus(_actionName, _rtn.wMsgNo.ToString(), _rtn.wMsg.ToString(), _guid, (!string.IsNullOrEmpty(_partialDigitStr) && _actionName != "IVR_CHANGE") ? _IVRPassword_PARTIAL : _IVRPassword, _appIVRNew, _partialDigitStr, pData, _rp.wRequestID, _rp.license_key, ref _appIVRRtnCode, ref _appIVRRtnMessage);
+
+                        _rtn.wStatus = _appIVRRtnCode == 0 ? "OK" : "Push Fail";
+                        _rtn.wStatusMsg = _appIVRRtnMessage;
+                        _rtn.wMsgNo = _appIVRRtnCode;
+                        _rtn.wSuccess = _appIVRRtnCode == 0;
+                        _rtn.wMsg = _appIVRRtnCode == 0 ? "Success" : _appIVRRtnMessage;
+
+
+                    }
+                } else {
+                    SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
+
+                    if (_SC_GetTelErrCode == 0) {
+                        UpdateStatusModel _model = new UpdateStatusModel() {
+                            guid = _guid
+                            , type = "CISCO"
+                            , tel_ext = _tr.wTelExt_In
+                            , datetime = DateTime.Now
+                            , status = "1000"  // Close Guid 
+
+                        };
+
+                        _webApiInfo.SetPushData_APICall(_model, _tr, _rtn.wMsg);
+                        _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+
+        }
+
+
+        /// <summary>
+        /// 1.3 Set Reset Request ID' OTP
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetResetOTP SetResetOTP(string pData) {
+            {
+                SC_SetResetOTP _rtn = new SC_SetResetOTP();
+
+                bool _isValid = true;
+                try {
+                    SetResetOTP _rp = JsonConvert.DeserializeObject<SetResetOTP>(pData);
+
+                    string _test = "";
+
+                    _test = GetHash("SCtest-success-m123456-dewDJmiafqb7VeSxOKtE1L3r2tMy6FA55UVMofxl6G5rBrL8mlahUf");
+
+                    //checking parameters
+                    if (_rp != null) {
+                        if (String.IsNullOrEmpty(_rp.license_key)) {
+                            _rtn.wMsgNo = 20000001;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: license_key; ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.sys_source)) {
+                            _rtn.wMsgNo = 20000002;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: sys_source ";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rp.wRequestID.ToString())) {
+                            _rtn.wMsgNo = 20000007;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Missing parameter: wRequestID ";
+                            _isValid = false;
+                        }
+                    }
+
+                    if (_isValid) {
+
+                        List<SC_SetResetOTPResult> _resultLst = _webApiInfo.SC_SetResetOTP(_rp.license_key, _rp.sys_source, _rp.wRequestID, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+                            if (_resultLst.Count > 0) {
+                                SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
+                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                                    pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
+                                    pAgentCodeIn = _rec.wAgentCodeIn,
+                                    pResult = _resultLst.FirstOrDefault().wOneTimePassword,
+                                    pSMSType = SMSTemplateType.SMS_ONETIME_PW,
+                                    pRowID = _resultLst.FirstOrDefault().wRequestID,
+                                    pCompNo = 95
+                                };
+                                string _smsResultMsg = "";
+                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+
+                                _rtn.wMsgNo = _smsResultMsg == "OK" ? 0 : 999;
+                                _rtn.wSuccess = _smsResultMsg == "OK" ? true : false;
+                                _rtn.wMsg = _smsResultMsg == "OK" ? "Success" : _smsResultMsg;
+                            } else {
+                                _rtn.wMsgNo = 20000012;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg = "Unexpected Error: No record return";
+                            }
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
+        // 1.4 Get The Request ID  Remain Time (in Seconds)
+        [HttpPost]
+        public SC_GetRequestIDRemainTime GetRequestIDRemainTime(SC_GetRequestIDRemainTimeRt _rp) {
+            SC_GetRequestIDRemainTime _rtn = new SC_GetRequestIDRemainTime();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp != null) {
+                    if (_rp.RequestId == null) {
+                        _rtn.wMsgNo = 4;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: Request ID;";
+                        _isValid = false;
+                    }
+                } else if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    SC_GetRequestIDRemainTimeResult _resultLst = _webApiInfo.SC_GetRequestIDRemainTime(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        _rtn.RemainTime = _resultLst.wRemainTime ?? 0;
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.RemainTime = 0;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.1 Get Service Counter (CRM) 服務櫃台
+        [HttpPost]
+        public SC_GetServiceCounterRtn GetServiceCounter(SC_GetServiceCounterRt _rp) {
+            SC_GetServiceCounterRtn _rtn = new SC_GetServiceCounterRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetServiceCounterResult> _resultLst = _webApiInfo.SC_GetServiceCounter(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetServiceCounterResult rc in _resultLst) {
+                            _rtn.data.Add(new SC_GetServiceCounter_Data() {
+                                wServiceCounterRid = rc.RowID,
+                                wName = rc.wName,
+                                wSeqNo = rc.wSeqNo
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.2 Get RollsMary Department
+        [HttpPost]
+        public SC_GetDepartmentRtn GetDepartment(SC_GetDepartmentRt _rp) {
+            SC_GetDepartmentRtn _rtn = new SC_GetDepartmentRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetDepartmentResult> _resultLst = _webApiInfo.SC_GetDepartment(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetDepartmentResult rc in _resultLst) {
+                            _rtn.data.Add(new SC_GetDepartment_Data() {
+                                wCode = rc.wCode,
+                                wName = rc.wName,
+                                wSeqNo = rc.wSeqNo
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.3 Get RollsMary User List
+        [HttpPost]
+        public SC_GetUserListRtn GetUserList(SC_GetUserListRt _rp) {
+            SC_GetUserListRtn _rtn = new SC_GetUserListRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetUserListResult> _resultLst = _webApiInfo.SC_GetUserList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetUserListResult rc in _resultLst) {
+                            _rtn.data.Add(new SC_GetUserList_Data() {
+                                wUsrRid = rc.RowID,
+                                wName = rc.wName,
+                                wADAccount = rc.wADAccount,
+                                wDeptCd = rc.wDept
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.4 Get Advice and Requirement Type
+        [HttpPost]
+        public SC_GetAdviceTypeRtn GetAdviceType(SC_GetAdviceTypeRt _rp) {
+            SC_GetAdviceTypeRtn _rtn = new SC_GetAdviceTypeRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_LookUpByTypeModel> _typeLst = new List<SC_LookUpByTypeModel>();
+
+                    _typeLst.Add(new SC_LookUpByTypeModel() { wType = "ADVICE_TYPE" });
+                    _typeLst.Add(new SC_LookUpByTypeModel() { wType = "ADVICE_SUB_TYPE" });
+
+                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt() {
+                        Type_Data = _typeLst,
+                        wLangCd = _rp.wLangCd
+                    };
+
+                    List<SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.Where(q => q.wParentCode == "")) {
+                            List<SC_AdviceSubTypeList_Data> _subType = new List<SC_AdviceSubTypeList_Data>();
+                            foreach (SC_GetLookUpByTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode)) {
+                                _subType.Add(new SC_AdviceSubTypeList_Data() { wSubTypeCode = _sub.wCode, wSubTypeName = _sub.wTitle });
+                            }
+
+                            _rtn.Type_data.Add(new SC_AdviceTypeList_Data() {
+                                wTypeCode = rc.wCode,
+                                wTypeName = rc.wTitle,
+                                SubType_data = _subType
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.5 Get Task Sheet Type List (CRM)
+        [HttpPost]
+        public SC_GetTaskSheetTypeRtn GetTaskSheetType(SC_GetTaskSheetTypeRt _rp) {
+            SC_GetTaskSheetTypeRtn _rtn = new SC_GetTaskSheetTypeRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+
+                    List<SC_GetTaskSheetTypeListResult> _resultLst = _webApiInfo.SC_GetTaskSheetTypeList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetTaskSheetTypeListResult rc in _resultLst.Where(q => q.wParentCode == "")) {
+                            List<SC_TaskSheetSubTypeList_Data> _subType = new List<SC_TaskSheetSubTypeList_Data>();
+                            foreach (SC_GetTaskSheetTypeListResult _sub in _resultLst.Where(q => q.wParentCode == rc.wCode)) {
+                                _subType.Add(new SC_TaskSheetSubTypeList_Data() { wSubTypeCode = _sub.wCode, wSubTypeName = _sub.wTitle });
+                            }
+
+                            _rtn.Type_data.Add(new SC_TaskSheetTypeList_Data() {
+                                wTypeCode = rc.wCode,
+                                wTypeName = rc.wTitle,
+                                wDepartmentCode = rc.wDepartmentCode,
+                                wDepartmentName = rc.wDepartmentName,
+                                SubType_data = _subType
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.6 Get RollsMary Company List
+        [HttpPost]
+        public SC_GetCompanyListRtn GetCompanyList(SC_GetCompanyListRt _rp) {
+            SC_GetCompanyListRtn _rtn = new SC_GetCompanyListRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetCompanyListResult> _resultLst = _webApiInfo.SC_GetCompanyList(_rp, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetCompanyListResult rc in _resultLst) {
+                            _rtn.data.Add(new SC_GetCompanyList_Data() {
+                                wCompNo = rc.wCompNo,
+                                wName = rc.wName,
+                                wSortSeq = rc.wSortSeq
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.7 Get Complaint Type and Channel (CRM)
+        [HttpPost]
+        public SC_GetComplaintTypeAndChannelRtn GetComplaintTypeAndChannel(SC_GetComplaintTypeAndChannelRt _rp) {
+            SC_GetComplaintTypeAndChannelRtn _rtn = new SC_GetComplaintTypeAndChannelRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_LookUpByTypeModel> _typeLst = new List<SC_LookUpByTypeModel>();
+
+                    _typeLst.Add(new SC_LookUpByTypeModel() { wType = "COMPLAINT_FROM" });
+                    _typeLst.Add(new SC_LookUpByTypeModel() { wType = "COMPLAINT_CATEGORY" });
+
+                    SC_GetLookUpByTypeListRt _rt = new SC_GetLookUpByTypeListRt() {
+                        Type_Data = _typeLst,
+                        wLangCd = _rp.wLangCd
+                    };
+
+                    List<SC_GetLookUpByTypeListResult> _resultLst = _webApiInfo.SC_GetLookUpByTypeList(_rt, ref __errNo, ref __errMsg);
+                    if (_resultLst != null) {
+                        foreach (SC_GetLookUpByTypeListResult rc in _resultLst.OrderBy(s => s.wType).ThenBy(y => y.wCode)) {
+                            _rtn.data.Add(new SC_GetComplaintTypeAndChannel_Data() {
+                                wType = rc.wType,
+                                wCode = rc.wCode,
+                                wName = rc.wTitle
+                            });
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+
+        // 2.8 Get Group Advice And Requirement (CRM) 取集團意見及需求
+        [HttpPost]
+        public GetGrpAdviceAndReqRtn GetGrpAdviceAndReq(SC_GetAdviceAndReqRt _rp) {
+            GetGrpAdviceAndReqRtn _rtn = new GetGrpAdviceAndReqRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetAdviceAndReqResult> _hdrLst = _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg);
+                    if (_hdrLst != null) {
+                        SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
+                            RowID = hdr.RowID,
+                            wAim = hdr.wAim,
+                            wDate = hdr.wDate,
+                            wIsHighPriority = hdr.wIsHighPriority,
+                            wAgentCodeIn = hdr.wAgentCodeIn,
+                            wReceivedDeptCd = hdr.wReceivedDeptCd,
+                            wReceivedBy = hdr.wReceivedBy,
+                            wType = hdr.wType,
+                            wSubType = hdr.wSubType,
+                            wContent = hdr.wContent,
+                            wAdviceStatus = hdr.wAdviceStatus
+                        });
+
+                        List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg);
+                        if (_dtlLst != null && _dtlLst.Count > 0) {
+                            foreach (SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst) {
+                                _rtn.TaskSheet_Data.Add(new TaskSheetList_Data() {
+                                    RowID = _rc.RowID,
+                                    wCounterRid = _rc.wCounterRid,
+                                    wDeptCd = _rc.wDeptCd,
+                                    wDate = _rc.wDate,
+                                    wTaskType = _rc.wTaskType,
+                                    wSubTaskType = _rc.wSubTaskType,
+                                    wRelateAgentCodeIn = _rc.wRelateAgentCodeIn,
+                                    wIsInhouse = _rc.wIsInhouse,
+                                    wContent = _rc.wContent,
+                                    wRemark = _rc.wRemark,
+                                    wFollowUpBy = _rc.wFollowUpBy,
+                                    wUpdBy = _rc.wUpdBy,
+                                    wTaskSheetStatus = _rc.wTaskSheetStatus
+                                });
+                            }
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        // 2.9 Get Complaint And Follow (CRM) 取投訴及跟進
+        [HttpPost]
+        public GetComplaintAndFollowRtn GetComplaintAndFollow(SC_GetComplaintRt _rp) {
+            GetComplaintAndFollowRtn _rtn = new GetComplaintAndFollowRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (_rp == null) {
+                    _rtn.wMsgNo = 2;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing All parameters;";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    List<SC_GetComplaintResult> _hdrLst = _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg);
+                    if (_hdrLst != null) {
+                        SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
+                        _rtn.Complaint_Data.Add(new ComplaintList_Data() {
+                            RowID = hdr.RowID,
+                            wTranDt = hdr.wTranDt,
+                            wAgentCodeIn = hdr.wAgentCodeIn,
+                            wComplainantName = hdr.wComplainantName,
+                            wComplainantNickname = hdr.wComplainantNickname,
+                            wComplainantTitle = hdr.wComplainantTitle,
+                            wComplainantTel = hdr.wComplainantTel,
+                            wType = hdr.wType,
+                            wChannel = hdr.wChannel,
+                            wReceivedBy = hdr.wReceivedBy,
+                            wReceivedDeptCd = hdr.wReceivedDeptCd,
+                            wReceivedLocation = hdr.wReceivedLocation,
+                            wComplaintBy = hdr.wComplainBy,
+                            wComplainDeptCd = hdr.wComplainDeptCd,
+                            wComplainLocation = hdr.wComplainLocation,
+                            wComplainCompNo = hdr.wComplainCompNo,
+                            wContent = hdr.wContent,
+                            wComplaintStatus = hdr.wComplaintStatus,
+                            wCancelRemark = hdr.wCancelRemark,
+                            wUpdBy = hdr.wUpdBy
+                        });
+
+                        List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
+                        if (_dtlLst != null && _dtlLst.Count > 0) {
+                            foreach (SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst) {
+                                _rtn.Follow_Data.Add(new FollowList_Data() {
+                                    RowID = _rc.RowID,
+                                    wTranDt = _rc.wTranDt,
+                                    wFollowBy = _rc.wFollowBy,
+                                    wFollowDeptCd = _rc.wFollowDeptCd,
+                                    wContent = _rc.wContent,
+                                    wSolveContent = _rc.wSolveContent,
+                                    wPreventContent = _rc.wPreventContent,
+                                    wStatus = _rc.wStatus,
+                                    wUpdBy = _rc.wUpdBy
+                                });
+                            }
+                        }
+                        _rtn.wSuccess = true;
+                        _rtn.wMsgNo = __errNo ?? 0;
+                        _rtn.wMsg = __errMsg;
+                    } else {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 998;
+                        _rtn.wMsg += "No Record";
+                    }
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        /// <summary>
+        /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetGrpAdviceAndReqRtn SetGrpAdviceAndReq(SC_SetGrpAdviceAndReqRt _rt) {
+            {
+                SC_SetGrpAdviceAndReqRtn _rtn = new SC_SetGrpAdviceAndReqRtn();
+                string[] _status = new string[] { "CANCEL", "CLOSE", "INPROGRESS", "OPEN", "REJECT" };
+                string[] _isYesNo = new string[] { "Y", "N" };
+                string[] _tasksheetStatus = new string[] { "C", "CL", "P" };
+                bool _isValid = true;
+                try {
+                    //checking parameters
+                    if (_rt != null) {
+                        if (_rt.Advice_Req_Data != null && _rt.Advice_Req_Data.Count > 1) {
+                            _rtn.wMsgNo = 302;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Not allow more than one row for Advice_Req_Data";
+                            _isValid = false;
+                        } else if (_rt.Advice_Req_Data != null && !_isYesNo.Contains(_rt.Advice_Req_Data.FirstOrDefault().wIsHighPriority)) {
+                            _rtn.wMsgNo = 314;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Invalid Y/N" + " - wIsHighPriority";
+                            _isValid = false;
+                        } else if (_rt.Advice_Req_Data != null && !_status.Contains(_rt.Advice_Req_Data.FirstOrDefault().wAdviceStatus)) {
+                            _rtn.wMsgNo = 311;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Invalid Advice Status Code";
+                            _isValid = false;
+                        } else if (_rt.Advice_Req_Data == null) {
+                            _rtn.wMsgNo = 310;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Advice_Req_Data";
+                            _isValid = false;
+                        }
+                        if (_rt.TaskSheet_Data != null) {
+                            foreach (SC_TaskSheetModel rc in _rt.TaskSheet_Data) {
+                                if (!_tasksheetStatus.Contains(rc.wTaskSheetStatus)) {
+                                    _rtn.wMsgNo = 313;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "CRM - Invalid Task Sheet Status Code";
+                                    _isValid = false;
+                                    break;
+                                } else if (!_isYesNo.Contains(rc.wIsInhouse)) {
+                                    _rtn.wMsgNo = 314;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "Invalid Y/N" + " - wIsInhouse";
+                                    _isValid = false;
+                                }
+                            }
+                        }
+                    }
+                    if (_isValid) {
+
+                        List<SC_SetGrpAdviceAndReqResult> _resultLst = _webApiInfo.SC_SetGrpAdviceAndReq(_rt, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+                            if (_resultLst.Count > 0) {
+                                foreach (SC_SetGrpAdviceAndReqResult _rc in _resultLst) {
+                                    _rtn.data.Add(new SC_SetGrpAdviceReq_Data {
+                                        wDataSetName = _rc.wDataSetName,
+                                        wRefRowID = (long)_rc.wRefRowID,
+                                        wResponseType = _rc.wResponseType
+                                    });
+                                }
+                                _rtn.wMsgNo = 0;
+                                _rtn.wSuccess = true;
+                                _rtn.wMsg = "Success";
+                            } else {
+                                _rtn.wMsgNo = 20000012;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg = "Unexpected Error: No record return";
+                            }
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
+        /// <summary>
+        /// 3.2 Set Complaint And Follow (CRM) 投訴及跟進記錄
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetComplaintAndFollowRtn SetComplaintAndFollow(SC_SetComplaintAndFollowRt _rt) {
+            {
+                SC_SetComplaintAndFollowRtn _rtn = new SC_SetComplaintAndFollowRtn();
+                string[] _status = new string[] { "CANCEL", "RESOLVED", "PROGRESS", "UNTREATED" };
+                string[] _commonStatus = new string[] { "A", "T" };
+                bool _isValid = true;
+                try {
+                    //checking parameters
+                    if (_rt != null) {
+                        if (_rt.Complaint_Data != null && _rt.Complaint_Data.Count > 1) {
+                            _rtn.wMsgNo = 302;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Not allow more than one row for Complaint_Data";
+                            _isValid = false;
+                        } else if (_rt.Complaint_Data != null && !_status.Contains(_rt.Complaint_Data.FirstOrDefault().wComplaintStatus)) {
+                            _rtn.wMsgNo = 312;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Invalid Complaint Status Code";
+                            _isValid = false;
+                        } else if (_rt.Complaint_Data == null) {
+                            _rtn.wMsgNo = 309;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Complaint_Data";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wReceivedDeptCd) && _rt.Complaint_Data.FirstOrDefault().wReceivedBy > 0) {
+                            _rtn.wMsgNo = 323;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Received Department Code for Received Staff";
+                            _isValid = false;
+                        } else if (string.IsNullOrEmpty(_rt.Complaint_Data.FirstOrDefault().wComplainDeptCd) && _rt.Complaint_Data.FirstOrDefault().wComplainBy > 0) {
+                            _rtn.wMsgNo = 324;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "CRM - Missing Complaint Department Code for Complaint Staff";
+                            _isValid = false;
+                        } else if (_rt.Follow_Data != null) {
+                            foreach (SC_ComplaintFollowModel rc in _rt.Follow_Data) {
+                                if (!_commonStatus.Contains(rc.wStatus)) {
+                                    _rtn.wMsgNo = 315;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "Invalid A/T" + " - wStatus";
+                                    _isValid = false;
+                                    break;
+                                } else if (string.IsNullOrEmpty(rc.wFollowDeptCd) && rc.wFollowBy > 0) {
+                                    _rtn.wMsgNo = 325;
+                                    _rtn.wSuccess = false;
+                                    _rtn.wMsg += "CRM - Missing Follow up Department Code for Follow Staff";
+                                    _isValid = false;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    if (_isValid) {
+
+                        List<SC_SetComplaintAndFollowResult> _resultLst = _webApiInfo.SC_SetComplaintAndFollow(_rt, ref __errNo, ref __errMsg);
+
+                        if (__errNo != 0) {
+                            _rtn.wMsgNo = __errNo ?? 999;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += __errMsg;
+                            _isValid = false;
+                            return _rtn;
+                        } else {
+                            if (_resultLst.Count > 0) {
+                                foreach (SC_SetComplaintAndFollowResult _rc in _resultLst) {
+                                    _rtn.data.Add(new SC_SetComplaintAndFollow_Data {
+                                        wDataSetName = _rc.wDataSetName,
+                                        wRefRowID = (long)_rc.wRefRowID,
+                                        wResponseType = _rc.wResponseType
+                                    });
+                                }
+                                _rtn.wMsgNo = 0;
+                                _rtn.wSuccess = true;
+                                _rtn.wMsg = "Success";
+                            } else {
+                                _rtn.wMsgNo = 20000012;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg = "Unexpected Error: No record return";
+                            }
+                        }
+
+                    }
+                } catch (Exception ex) {
+                    _rtn.ThrowException(ex);
+                }
+                return _rtn;
+
+            }
+        }
+
+
+        //-------------------------------------------------------------------------------------------------
+        // 10.1 GetCaller Info
+        //[HttpPost]
+        //public SC_GetCallerInfoRtn GetCallerInfo(string pData) {
+        //    SC_GetCallerInfoRtn _rtn = new SC_GetCallerInfoRtn();
+        //    bool _isValid = true;
+        //    try {
+
+        //        SC_GetCallerInfoRt _rp = JsonConvert.DeserializeObject<SC_GetCallerInfoRt>(pData);
+
+        //        //checking parameters
+        //        if (_rp != null) {
+        //            if (string.IsNullOrEmpty(_rp.pDialCode)) {
+        //                _rtn.wMsgNo = 1;
+        //                _rtn.wMsg += "Missing parameter: DialCode";
+        //                _isValid = false;
+        //            }
+        //            if (string.IsNullOrEmpty(_rp.pTel)) {
+        //                _rtn.wMsgNo = 2;
+        //                _rtn.wMsg += "Missing parameter: Tel";
+        //                _isValid = false;
+        //            }
+
+        //            if (string.IsNullOrEmpty(_rp.plicense_key)) {
+        //                _rtn.wMsgNo = 3;
+        //                _rtn.wMsg += "Missing parameter: license_key";
+        //                _isValid = false;
+        //            } else if (_rp.plicense_key != "21ed2f79-d060-4620-81c6-d4d84c0a317f") {
+        //                _rtn.wMsgNo = 4;
+        //                _rtn.wMsg += "license_key not match";
+        //                _isValid = false;
+        //            }
+        //        } else if (_rp == null) {
+        //            _rtn.wMsgNo = 3;
+        //            _rtn.wMsg += "Missing All parameters;";
+        //            _isValid = false;
+        //        }
+        //        if (_isValid) {
+        //            List<SC_GetCallerInfoResult> _resultLst = _webApiInfo.SC_GetCallerInfo(_rp, ref __errNo, ref __errMsg);
+        //            if (_resultLst != null && _resultLst.Count() > 0) {
+
+        //                SC_GetCallerInfoResult _result = _resultLst.FirstOrDefault();
+        //                _rtn.wAgentCodeIn = _result.wAgentCodeIn;
+        //                _rtn.wAgentCode_Display = _result.wAgentCode_Display;
+        //                _rtn.wAgentCode = _result.wAgentCode;
+        //                _rtn.wCName = _result.wCName;
+        //                _rtn.wNickName = _result.wNickName;
+        //                _rtn.wMsgNo = __errNo ?? 0;
+        //                _rtn.wMsg = __errMsg;
+        //            } else {
+        //                _rtn.wMsgNo = 998;
+        //                _rtn.wMsg += "No Record";
+        //            }
+        //        }
+
+        //    } catch (Exception ex) {
+        //        _rtn.wMsgNo = 9999;
+        //        _rtn.wMsg += ex.Message;
+        //    }
+        //    return _rtn;
+        //}
+
+
+        private string Convert_10K(decimal? pvalue) {
+            return ((decimal)new Amount10kConvertor().Convert(pvalue ?? 0, null, null, null)).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT);
+        }
+        public static string GetHash(string input) {
+            return string.Join("", (new SHA1Managed().ComputeHash(Encoding.UTF8.GetBytes(input))).Select(x => x.ToString("X2")).ToArray()).ToLower();
+        }
+
+    }
+}

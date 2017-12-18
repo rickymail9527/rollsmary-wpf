@@ -1,0 +1,749 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.BookingShowTicketInfoDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:providers="clr-namespace:CRM.Booking.Provider"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    Width="1200"
+    MaxWidth="1200"
+    Padding="10">
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <providers:ShowSuggestionProvider x:Key="ShowSuggestionProvider" />
+                <providers:ShowTicketCollPointSuggestionProvider x:Key="TCPSuggestionProvider" />
+                <providers:ShowTicketSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
+                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+                <convert:CRMDateConverter x:Key="DateConverterKey" />
+                <convert:CRMVoucherStatusConverter x:Key="VoucherStatusConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <StackPanel Margin="0,0,10,0" DockPanel.Dock="Top">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.ShowTicketBookingDetails}" />
+            </StackPanel>
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <Style x:Key="LabelStyle" TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                        <Setter Property="Padding" Value="5" />
+                        <Setter Property="TextAlignment" Value="Right" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Width" Value="160" />
+                    </Style>
+                </DockPanel.Resources>
+                <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                    <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
+                        <!--  Row 1  -->
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding StatusName, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingRefNo}" />
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding BookingResultData.wRefNo}" />
+                                <Button
+                                    Grid.Column="1"
+                                    Margin="10,0,0.4,-0.4"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding CopyOrder}"
+                                    ToolTip="{x:Static lang:Lang.global_txtCopy}"
+                                    Visibility="{Binding IsShowCopy}">
+                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                        <Run Text="&#xf055;" />
+                                        <Run Text="{x:Static lang:Lang.global_txtCopy}" />
+                                    </TextBlock>
+                                </Button>
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Foreground="Red"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding AddionalExpInProgressMsg}"
+                                    Visibility="{Binding IsDisplayAddionalExpenseMsg}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <!--  Row 2  -->
+                        <DockPanel IsEnabled="{Binding IsucCounterEnable}">
+                            <DockPanel Margin="0,0,10,10" DockPanel.Dock="Top">
+                                <ucShare:UcDebitDateView DataContext="{Binding UCDebitDateVM}" />
+                            </DockPanel>
+                            <!--  Service counter and Account View  Starts  -->
+                            <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" DockPanel.Dock="Top" />
+                            <ucShare:UcTravelPackageView
+                                Margin="0,10,0,0"
+                                DataContext="{Binding UcTravelPackageVM}"
+                                DockPanel.Dock="Top" />
+                        </DockPanel>
+                    </StackPanel>
+
+                    <DockPanel DockPanel.Dock="Top" IsEnabled="{Binding IsBookingEnable}">
+                        <!--  Row 3 Booking Details  -->
+                        <StackPanel Margin="0,10,0,0">
+                            <StackPanel>
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wBookingDetail}" />
+                                <Border
+                                    Width="auto"
+                                    Margin="0,5,0,0"
+                                    BorderBrush="Black"
+                                    BorderThickness="1" />
+                            </StackPanel>
+                            <StackPanel Margin="0,5,0,0">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wPaymentMethod}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <ComboBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            DisplayMemberPath="Title"
+                                            IsEditable="True"
+                                            IsEnabled="{Binding IsEnablePaymentMethod}"
+                                            IsTextSearchEnabled="True"
+                                            ItemsSource="{Binding PaymentMethodLst}"
+                                            SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wReceiptNo}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="True"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wReceiptNo, Mode=TwoWay}" />
+                                        <Button
+                                            Margin="5,0,0,0"
+                                            Command="{Binding OpenRelatedCashTransferCommand}"
+                                            Content="{x:Static lang:Lang.global_btnRelatedCashTransfer}"
+                                            Style="{StaticResource ButtonStyle_Default}"
+                                            Visibility="{Binding IsVisPaymentMethod_DC}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            IsEnabled="True"
+                                            Style="{StaticResource LabelStyle}"
+                                            Visibility="{Binding IsVisPaymentMethod_GC}">
+                                            <Run Text="{x:Static lang:Lang.txtGiftReason}" />
+                                        </TextBlock>
+                                        <ComboBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Right"
+                                            DisplayMemberPath="Title"
+                                            IsEditable="True"
+                                            IsTextSearchEnabled="True"
+                                            ItemsSource="{Binding GiftReasonLst}"
+                                            SelectedValue="{Binding ActionBookingShowTicketResultData.pBookingResult.wGiftReasonCd, Mode=TwoWay}"
+                                            SelectedValuePath="Key"
+                                            Visibility="{Binding IsVisPaymentMethod_GC}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock HorizontalAlignment="Left" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wOrderNo}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="True"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wOrderNo, Mode=TwoWay}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSupplier}" />
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="True"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
+                                            Text="{Binding SupplierName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedSupplier"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtShow}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnableShow}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=ShowSuggestionProvider}"
+                                            Text="{Binding ShowTextName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedShow"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                        <StackPanel
+                                            IsEnabled="{Binding IsActive}"
+                                            Orientation="Horizontal"
+                                            Visibility="{Binding IsShowExtraName, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Style="{StaticResource LabelStyle}" TextAlignment="Right">
+                                                <Run Text="{x:Static lang:Lang.wOtherName}" />
+                                                <Run Foreground="Red" Text="*" />
+                                            </TextBlock>
+                                            <TextBox
+                                                Width="220"
+                                                Margin="5,0,0,0"
+                                                IsEnabled="{Binding IsInProgress}"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding wOtherName, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtShowDateTime}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="True"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                            Visibility="{Binding IsShowFullDay, Converter={convert:ComparisonConverter CompareType=Contains}, ConverterParameter='False'}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="True"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                                            Visibility="{Binding IsShowFullDay, Converter={convert:ComparisonConverter CompareType=Contains}, ConverterParameter='True'}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+
+                                        <!--<uc:UcDateView
+                                                x:Name="dpDate"
+                                                Width="220"
+                                                DataContext="{Binding UcShowDateVM}"
+                                                IsEnabled="{Binding IsEnableShowDateTime}" />-->
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsTicketCollectionEnable}">
+                        <DockPanel DockPanel.Dock="Left">
+                            <TextBlock
+                                Margin="0,0,10,5"
+                                DockPanel.Dock="Top"
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wTicketCollection}" />
+                            <Border
+                                VerticalAlignment="Top"
+                                BorderBrush="Black"
+                                BorderThickness="0,2,0,0">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wTicketCollectionPoint}"
+                                            TextAlignment="Right" />
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            Margin="5,0,0,0"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnableTicketCollectionPoint}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=TCPSuggestionProvider}"
+                                            Text="{Binding CollPointName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedCollPoint"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsTicketCollected}" />
+                                        <CheckBox
+                                            Margin="5,0,200,0"
+                                            IsChecked="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wIsCollected}"
+                                            IsEnabled="False" />
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wTicketCollectionDateTime}"
+                                            TextAlignment="Right" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+
+                                        <!--<DatePicker
+                                                Width="220"
+                                                Margin="5,0,0,0"
+                                                IsEnabled="{Binding IsEnableTicketCollectionDateTime}"
+                                                SelectedDate="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                                                Style="{StaticResource DatePickerStyle}" />-->
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wRemark}"
+                                            TextAlignment="Right" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            AcceptsReturn="True"
+                                            IsEnabled="{Binding IsEnableTicketCollectionRemark}"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pTicketCollectionResult.wCollRemark}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wTicketCollectionPointAddress}"
+                                            TextAlignment="Right" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="6,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            AcceptsReturn="True"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding SelectedCollPointAddress, Mode=TwoWay}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHandleBy}" />
+                                        <TextBlock
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{Binding HandleBy}"
+                                            TextAlignment="Left" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </DockPanel>
+
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsTicketDetailEnable}">
+                        <DockPanel DockPanel.Dock="Top">
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wTicketDetails}" />
+                        </DockPanel>
+                        <Border
+                            Margin="0,4,0,4"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            DockPanel.Dock="Top" />
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <StackPanel>
+                                <b:ListViewEx
+                                    x:Name="lvShowPriceDetails"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding BookingShowTicketLstTemp, Mode=TwoWay}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                    SelectionMode="Single"
+                                    Tag="ClientData">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTicketType}" Header="{x:Static lang:Lang.wTicketType}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMCost}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox
+                                                                MinWidth="30"
+                                                                IsEnabled="{Binding IsCostEnable}"
+                                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                                Text="{Binding wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                                <i:Interaction.Triggers>
+                                                                    <i:EventTrigger EventName="LostFocus">
+                                                                        <i:InvokeCommandAction Command="{Binding Path=ShowTicketPriceQtyChange}" CommandParameter="{Binding}" />
+                                                                    </i:EventTrigger>
+                                                                </i:Interaction.Triggers>
+                                                            </TextBox>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wPrice}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox
+                                                                MinWidth="30"
+                                                                IsEnabled="{Binding IsCostAndPriceEnable}"
+                                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                                Text="{Binding wAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                                <i:Interaction.Triggers>
+                                                                    <i:EventTrigger EventName="LostFocus">
+                                                                        <i:InvokeCommandAction Command="{Binding Path=ShowTicketPriceQtyChange}" CommandParameter="{Binding}" />
+                                                                    </i:EventTrigger>
+                                                                </i:Interaction.Triggers>
+                                                            </TextBox>
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="{x:Static lang:Lang.wQuantity}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBox
+                                                                MinWidth="30"
+                                                                IsEnabled="{Binding IsQuantityEnable}"
+                                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                                Text="{Binding wQuantity, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                                <i:Interaction.Triggers>
+                                                                    <i:EventTrigger EventName="LostFocus">
+                                                                        <i:InvokeCommandAction Command="{Binding Path=ShowTicketPriceQtyChange}" CommandParameter="{Binding}" />
+                                                                    </i:EventTrigger>
+                                                                </i:Interaction.Triggers>
+                                                            </TextBox>
+                                                            <!--<TextBox Style="{StaticResource TextBoxStyle_Text}" Width="30"  Text="{Binding wQuantity}" Visibility="{Binding IsVisible, Converter={StaticResource VisiblityConverter} }" />-->
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </StackPanel>
+                            <StackPanel MinWidth="150">
+                                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtTotalQuantity}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="{Binding IsEnableTotalQuantity}"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wTotalQuantity, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtTotalAmt}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wTotalAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostFocus">
+                                                    <i:InvokeCommandAction Command="{Binding Path=TotalAmtChange}" CommandParameter="{Binding}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </TextBox>
+                                        <!--<TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding TotalAmount,Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="{Binding IsEnableTotalAmount }" />-->
+                                    </StackPanel>
+                                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wExpAmount}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="{Binding IsEnableExpAmount}"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wExpenseAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            AcceptsReturn="True"
+                                            Style="{StaticResource TextBoxMultiple}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wRemark, Mode=TwoWay}"
+                                            TextWrapping="Wrap"
+                                            VerticalScrollBarVisibility="Visible" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wScalpedTicket}" />
+                                        <CheckBox
+                                            Margin="5,0,200,0"
+                                            IsChecked="{Binding IsScalpedTicket}"
+                                            IsEnabled="{Binding IsInProgress}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wHaveTicket}" />
+                                        <CheckBox
+                                            Margin="5,0,200,0"
+                                            IsChecked="{Binding wHaveTicket, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
+                                            IsEnabled="{Binding IsHaveTicketEnabled}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wGetTicketTime}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wGetTicketTime, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                                        <!--<uc:UcDateView x:Name="dpGetDate" DataContext="{Binding UcGetTicketTimeVM}" />-->
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Visibility="Hidden">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wCurrency}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <ComboBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            DisplayMemberPath="Title"
+                                            IsEditable="True"
+                                            IsEnabled="{Binding IsEnableCurrency}"
+                                            IsTextSearchEnabled="True"
+                                            ItemsSource="{Binding CurrencyLst}"
+                                            SelectedValue="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wCurrCode, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.wTotalCost}" />
+                                            <Run Foreground="Red" Text="*" />
+                                        </TextBlock>
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAdditionalFee}" />
+                                        <TextBox
+                                            Width="220"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding AdditionalFee}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCard}" />
+                                        <CheckBox
+                                            Margin="5,0,200,0"
+                                            IsChecked="{Binding ActionBookingShowTicketResultData.pBookingShowTicketResult.wUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
+                                            IsEnabled="{Binding IsEnableUseBlackCard}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!--  Cash Transfer  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}"
+                        Visibility="{Binding IsVisPaymentMethod_DC}">
+                        <ucBooking:UcCashTransferView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcCashTransferVM}" />
+                    </DockPanel>
+
+                    <!--  Voucher List  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsVoucherEnable}">
+                        <DockPanel DockPanel.Dock="Top">
+                            <Button
+                                Margin="15,0"
+                                Command="{Binding AddVoucherCmd}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource GridAddButton}"
+                                Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wVoucher}" />
+                        </DockPanel>
+                        <Border
+                            Margin="0,4,0,4"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            DockPanel.Dock="Top" />
+                        <b:ListViewEx
+                            x:Name="lvVoucher"
+                            HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding VoucherLstData}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectionMode="Single"
+                            Tag="VoucherLstData">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding VoucherGridStatusHandler.DeleteVisibility}" Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!--  IsEnabled="{Binding IsEnableVoucherRemoveBtn}"  -->
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.removeVoucher, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                        Visibility="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.wSellingCounter}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wLineGrp}" Header="{x:Static lang:Lang.wLineGrp}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherNo}">
+                                        <GridViewColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <TextBlock>
+                                                    <Run Text="{x:Static lang:Lang.wVoucher}" />
+                                                    <Run Text="{x:Static lang:Lang.txtNumber}" />
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.HeaderTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherType}" Header="{x:Static lang:Lang.wType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </DockPanel>
+
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucShare:ucAdditionalExpensesLstView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"
+                            DockPanel.Dock="Top" />
+                    </DockPanel>
+
+                    <!--  Row 5  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucShare:UcTaskSheetLstView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcTaskSheetLstViewModel}"
+                            Visibility="{Binding DataContext.IsVisAddMode, RelativeSource={RelativeSource AncestorType=local:BaseCore}}" />
+                    </DockPanel>
+
+                    <!--  Related Document  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucShare:UcDocumentLstView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcDocumentLstViewModel}"
+                            DockPanel.Dock="Top" />
+                    </DockPanel>
+
+                    <!--  Booking Related Expenses Transaction  -->
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsBookingRelatedEnable}">
+                        <ucShare:UcBookingRelatedExpTranLstView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcBookingRelatedExpTranVM}"
+                            DockPanel.Dock="Top" />
+                    </DockPanel>
+                </DockPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

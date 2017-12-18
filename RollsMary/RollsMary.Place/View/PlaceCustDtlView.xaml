@@ -1,0 +1,839 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Place.View.PlaceCustDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.InputBindings>
+        <KeyBinding
+            Key="R"
+            Command="{Binding ProgrammerModeCommand}"
+            Modifiers="Ctrl" />
+    </local:BaseCore.InputBindings>
+    <DockPanel>
+        <DockPanel.Resources>
+            <bv:UcBusyCtrl x:Key="BusyCtrl" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+            <converter:BracketsConverter x:Key="BracketsConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <Style x:Key="GridCopyButton" TargetType="Button">
+                <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_txtCopy}" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <Image
+                                Width="30"
+                                Height="30"
+                                Source="/RollsMary.Share;Component/Resources/images/clipboard_copy.png" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </DockPanel.Resources>
+        <!--  PLC Right Bar  -->
+        <WebBrowser
+            Width="210"
+            sc:WebBrowserBehavior.Source="{Binding PLC_RightBarURL}"
+            DockPanel.Dock="Right"
+            Visibility="{Binding ShowPLCRightBar, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <Border
+            Width="10"
+            Background="#d6d6d6"
+            CornerRadius="0,2,2,0"
+            Cursor="Hand"
+            DockPanel.Dock="Right"
+            Visibility="{Binding ShowPLCBar1, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Image
+                Width="4"
+                Height="7"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" />
+            <Border.InputBindings>
+                <MouseBinding Command="{Binding Path=RightBarClickCommand}" MouseAction="LeftClick" />
+            </Border.InputBindings>
+        </Border>
+        <!--  End PLC Right Bar  -->
+        <!--  PLC Top Bar  -->
+        <WebBrowser
+            Height="150"
+            sc:WebBrowserBehavior.Source="{Binding PLC_TopBarURL}"
+            DockPanel.Dock="Top"
+            Visibility="{Binding ShowPLCTopBar, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <Border
+            Height="10"
+            Background="#d6d6d6"
+            CornerRadius="0,2,2,0"
+            Cursor="Hand"
+            DockPanel.Dock="Top"
+            Visibility="{Binding ShowPLCBar2, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Image
+                Width="8"
+                Height="7"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Source="/RollsMary.Share;Component/Resources/images/grey_s_top_arr_4x7.png" />
+            <Border.InputBindings>
+                <MouseBinding Command="{Binding Path=TopBarClickCommand}" MouseAction="LeftClick" />
+            </Border.InputBindings>
+        </Border>
+        <!--  End PLC Top Bar  -->
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+            <Border
+                x:Name="brdTitle"
+                Margin="0,3"
+                Background="Gray"
+                DockPanel.Dock="Top">
+                <TextBlock
+                    x:Name="txtTitle"
+                    FontSize="18"
+                    FontStretch="ExtraExpanded"
+                    FontWeight="ExtraBold"
+                    Foreground="White"
+                    Text="{x:Static lang:Lang.global_txtDetails}"
+                    TextAlignment="Center" />
+            </Border>
+        </DockPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel MinWidth="1300">
+                <AdornerDecorator>
+                    <DockPanel sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}" sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                        <Grid Margin="0,0,0,3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="450" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="10" />
+                            </Grid.RowDefinitions>
+                            <!--<StackPanel Orientation="Horizontal">-->
+                            <StackPanel Grid.Row="0" Grid.Column="0">
+                                <StackPanel Margin="5,0,0,5" Orientation="Horizontal">
+                                    <Button
+                                        Width="80"
+                                        Height="40"
+                                        Command="{Binding FollowStaffCommand}"
+                                        Content="{x:Static lang:Lang.wFollowStaff}"
+                                        IsEnabled="{Binding IsEnableFollow}"
+                                        Style="{StaticResource ButtonStyle_Global}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <bv:UcAgentView Margin="5,0,0,0" DataContext="{Binding UcAgentVM}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentStaffName}" />
+                                    <TextBox
+                                        MinWidth="90"
+                                        MaxLength="50"
+                                        Text="{Binding Path=CustWinLossData.wAgentStaffName, Mode=TwoWay}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtBPlayRefNo2}" />
+                                    <TextBox
+                                        x:Name="tbBPlayRefNo"
+                                        MinWidth="90"
+                                        IsEnabled="False"
+                                        IsReadOnly="True"
+                                        MaxLength="50"
+                                        Text="{Binding Path=CustWinLossData.wRefNoBPlay, Mode=OneWay}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtPercentageSign}" />
+                                    <sc:TextBoxEx
+                                        x:Name="tbBPlayRatio"
+                                        MinWidth="90"
+                                        IsEnabled="False"
+                                        MinTextValue="0"
+                                        Text="{Binding BPlayRatio, TargetNullValue=''}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </sc:TextBoxEx>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapLimitAmt}" />
+                                    <sc:TextBoxEx
+                                        x:Name="tbBPlayCapLimitAmt"
+                                        Width="120"
+                                        IsEnabled="False"
+                                        MinTextValue="0"
+                                        Text="{Binding BPlayCapLimitAmt, TargetNullValue=''}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </sc:TextBoxEx>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCustName}" />
+                                    <bv:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding ShowElite, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Button
+                                            x:Name="btnElite"
+                                            Width="43"
+                                            Height="28"
+                                            Margin="5,0,0,0"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_txtElite}">
+                                            <Button.ContentTemplate>
+                                                <DataTemplate>
+                                                    <Image
+                                                        Width="30"
+                                                        Height="15"
+                                                        Source="/RollsMary.Share;Component/Resources/images/icoElite.png"
+                                                        Stretch="Fill" />
+                                                </DataTemplate>
+                                            </Button.ContentTemplate>
+                                        </Button>
+                                        <TextBlock
+                                            x:Name="txtEliteCardNum"
+                                            Margin="5,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Foreground="Blue"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{Binding wEliteCardNum, Mode=TwoWay, Converter={StaticResource BracketsConverter}}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtGambleTable}" />
+                                    <ComboBox
+                                        x:Name="cbTable"
+                                        DisplayMemberPath="wDisplayName"
+                                        ItemsSource="{Binding CompTableDataList}"
+                                        SelectedValue="{Binding Path=CustWinLossData.wTableCodeIn, Mode=TwoWay}"
+                                        SelectedValuePath="wTableCodeIn" />
+                                    <!--<ComboBox x:Name="cbTable" ItemsSource="{Binding CompTableDataList}" DisplayMemberPath="wDisplayName" SelectedValuePath="wTableCodeIn"
+                                  SelectedValue="{Binding Path=TableCodeIn,Mode=TwoWay}" />-->
+
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wGame}" />
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding GameCName}" />
+
+                                    <!--<TextBlock Text="{Binding CustWinLossData.wGameCName}" Style="{StaticResource LabelStyle}" />-->
+
+                                    <!--<ComboBox x:Name="cbGameType" ItemsSource="{x:Static opt:GameTypeLst.OptionsAll}" DisplayMemberPath="Title"
+                                          SelectedValuePath="Key" SelectedValue="{Binding Path=CustWinLossData.wGameRid,Mode=TwoWay}" IsEnabled="True"/>-->
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSeatType}" />
+                                    <sc:ListBoxEx
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{x:Static opt:SeatTypeLst.Options}"
+                                        SelectedValue="{Binding CustWinLossData.wSeatType}"
+                                        SelectedValuePath="Key" />
+                                    <sc:ListBoxEx
+                                        Margin="10,0,0,0"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{Binding SeatNumberList}"
+                                        SelectedValue="{Binding SeatID}"
+                                        SelectedValuePath="Key" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOccupiedTable}" />
+                                    <sc:ListBoxEx
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{x:Static opt:PlaceStatusLst.YesNoOptions}"
+                                        SelectedValue="{Binding CustWinLossData.wOccupiedTable}"
+                                        SelectedValuePath="Key" />
+                                </StackPanel>
+                                <StackPanel
+                                    x:Name="spOperateType"
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding ShowOperateType, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtOperateType}" />
+                                        <ComboBox
+                                            x:Name="cbOperateType"
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding Path=wIsEnableOperateType}"
+                                            ItemsSource="{x:Static opt:OperateTypeLst.Options}"
+                                            SelectedValue="{Binding Path=CustWinLossData.wOperateType}"
+                                            SelectedValuePath="Key">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="SelectionChanged">
+                                                    <i:InvokeCommandAction Command="{Binding OperateTypeChangedCommand}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Margin="90,0,0,0" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtBettingMethod}" />
+                                        <ComboBox
+                                            x:Name="cbPlayType"
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{x:Static opt:PlayTypeLst.Options}"
+                                            SelectedValue="{Binding Path=CustWinLossData.wPlayType}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <StackPanel x:Name="spChip" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtChip}" />
+                                        <ComboBox
+                                            x:Name="cbChipCode"
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding AllowChipCode}"
+                                            ItemsSource="{Binding ChipCodeList}"
+                                            SelectedValue="{Binding Path=CustWinLossData.wChipCode}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        x:Name="spCurr"
+                                        Margin="90,0,0,0"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrency}" />
+                                        <ComboBox
+                                            x:Name="cbCurrCode"
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding AllowCurrCode}"
+                                            ItemsSource="{Binding CurrCodeList}"
+                                            SelectedValue="{Binding Path=CustWinLossData.wCurrCode}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel
+                                    x:Name="spAgentType_Agent"
+                                    Margin="0,0,0,5"
+                                    Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentType}" />
+                                        <ComboBox
+                                            x:Name="cbAgentType_Agent"
+                                            DisplayMemberPath="Title"
+                                            ItemsSource="{x:Static opt:AgentTypeOptLst.PlaceOptions}"
+                                            SelectedValue="{Binding Path=CustWinLossData.wAgentType}"
+                                            SelectedValuePath="Key" />
+
+                                        <CheckBox
+                                            Margin="30,0,0,0"
+                                            VerticalAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="{x:Static lang:Lang.Place_txtShareGame}">
+                                            <CheckBox.IsChecked>
+                                                <Binding
+                                                    Converter="{StaticResource CheckBoxValConverter}"
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="CustWinLossData.wIsShareGame"
+                                                    ValidatesOnExceptions="True" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+
+                                        <CheckBox
+                                            Margin="30,0,0,0"
+                                            VerticalAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Content="{x:Static lang:Lang.Place_txtGambleTableUp}">
+                                            <CheckBox.IsChecked>
+                                                <Binding
+                                                    Converter="{StaticResource CheckBoxValConverter}"
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="CustWinLossData.wIsGambleTableUp"
+                                                    ValidatesOnExceptions="True" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+
+                                        <sc:TextBoxEx Width="117" Text="{Binding Path=CustWinLossData.wGambleTableUpAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
+                                            <i:Interaction.Behaviors>
+                                                <!--<sc:TextBoxTouchBehavior />-->
+                                            </i:Interaction.Behaviors>
+                                        </sc:TextBoxEx>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRouteUsrID}" />
+                                    <TextBox
+                                        x:Name="tbRouteUsrID"
+                                        Width="166"
+                                        Margin="0,0,3,0"
+                                        AcceptsReturn="True"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wRouteUsrID, Mode=TwoWay}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnRouteUsrID"
+                                        Style="{StaticResource ButtonStyle_Global}"
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnRouteUsrID}"
+                                        Visibility="Collapsed">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <TextBlock
+                                        Name="txtConnectedRoute"
+                                        Margin="3,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Blue"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtConnectedRoute}"
+                                        Visibility="{Binding ShowConnectedRoute, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <TextBlock
+                                        Name="txtNotConnectedRoute"
+                                        Margin="3,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtNotConnectedRoute}"
+                                        Visibility="{Binding NotConnectedRoute, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCustRemark}" />
+                                    <TextBox
+                                        x:Name="tbCustRemark"
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        IsEnabled="{Binding AllowSave}"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wCustRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtLikeRemark}" />
+                                    <TextBox
+                                        x:Name="tbLikeRemark"
+                                        Width="250"
+                                        IsEnabled="{Binding AllowSave}"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wLikeRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapitalRemark}" />
+                                    <TextBlock
+                                        x:Name="tbCapitalPrefix"
+                                        Width="auto"
+                                        MinWidth="0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{Binding Path=CapitalPrefix, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
+                                    <TextBox
+                                        x:Name="tbCapitalRemark"
+                                        Width="250"
+                                        Height="auto"
+                                        MinHeight="28"
+                                        VerticalAlignment="Center"
+                                        IsEnabled="False"
+                                        Text="{Binding Path=CapitalRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnCapitalRemark"
+                                        Margin="5,0,0,0"
+                                        Command="{Binding CapitalRemarkCommand}"
+                                        Content="{x:Static lang:Lang.global_btnUpdate}"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoEdit.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtLeaveRemark}" />
+                                    <TextBox
+                                        x:Name="tbLeaveRemark"
+                                        Width="250"
+                                        Height="28"
+                                        VerticalAlignment="Center"
+                                        IsEnabled="False"
+                                        Text="{Binding LeaveRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnLeaveRemark"
+                                        Margin="5,0,0,0"
+                                        Command="{Binding LeaveRemarkCommand}"
+                                        Content="{x:Static lang:Lang.global_btnUpdate}"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoEdit.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                </StackPanel>
+                                <!--  20171011 Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註  -->
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadCapitalRemark}" />
+                                    <TextBlock
+                                        x:Name="tbIpadCapitalPrefix"
+                                        Width="auto"
+                                        MinWidth="0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{Binding Path=CapitalPrefix, Mode=TwoWay}"
+                                        TextWrapping="Wrap" />
+                                    <TextBox
+                                        x:Name="tbIpadCapitalRemark"
+                                        Width="250"
+                                        Height="auto"
+                                        MinHeight="28"
+                                        VerticalAlignment="Center"
+                                        IsEnabled="False"
+                                        Text="{Binding Path=IpadCapitalRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnIpadCapitalRemark"
+                                        Margin="5,0,0,0"
+                                        Command="{Binding IpadCapitalRemarkCommand}"
+                                        Content="{x:Static lang:Lang.global_btnUpdate}"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoEdit.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button
+                                        Margin="10,0,0,0"
+                                        Command="{Binding IpadRemarkCopyCommand}"
+                                        CommandParameter="CAPITAL"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource GridCopyButton}" />
+                                </StackPanel>
+
+                                <!--  20171011 Task #38387 場面app修改ver3_場面管理->客人詳細 增加Ipad本金備註和Ipad離枱備註  -->
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadLeaveRemark}" />
+                                    <TextBox
+                                        x:Name="tbIpadLeaveRemark"
+                                        Width="250"
+                                        Height="28"
+                                        VerticalAlignment="Center"
+                                        IsEnabled="False"
+                                        Text="{Binding IpadLeaveRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnIpadLeaveRemark"
+                                        Margin="5,0,0,0"
+                                        Command="{Binding IpadLeaveRemarkCommand}"
+                                        Content="{x:Static lang:Lang.global_btnUpdate}"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoEdit.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button
+                                        Margin="10,0,0,0"
+                                        Command="{Binding IpadRemarkCopyCommand}"
+                                        CommandParameter="LEAVE"
+                                        IsEnabled="{Binding AllowSave}"
+                                        Style="{StaticResource GridCopyButton}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInternalRemark}" />
+                                    <TextBox
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSMSRemark}" />
+                                    <TextBox
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wSMSRemark, Mode=TwoWay}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+
+                                    <CheckBox
+                                        Margin="30,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtDisplay}"
+                                        IsChecked="True"
+                                        Visibility="Hidden">
+                                        <!--<CheckBox.IsChecked>
+                                            <Binding Mode="TwoWay" Path="CustWinLossData.wShowSMSRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                        </CheckBox.IsChecked>-->
+                                    </CheckBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtWinLoss10k}" />
+                                    <sc:TextBoxEx
+                                        Name="ctcWinLoss"
+                                        Width="117"
+                                        Text="{Binding Path=CustWinLossData.wWinLoss, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </sc:TextBoxEx>
+                                    <Button Command="{Binding GetWinLossCommand}" Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button
+                                        x:Name="btnRouteAmt"
+                                        MinWidth="130"
+                                        Margin="3,0,5,0"
+                                        Content="{x:Static lang:Lang.global_btnRouteWinLoss}"
+                                        Style="{StaticResource ButtonStyle_Global}"
+                                        Visibility="Collapsed" />
+                                    <TextBlock
+                                        Name="txtConnectedRouteWinLoss"
+                                        Margin="3,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Blue"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.global_txtObtained}"
+                                        Visibility="Collapsed" />
+                                    <TextBlock
+                                        Name="txtNotConnectedRouteWinLoss"
+                                        Margin="3,0,5,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="Red"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.global_txtNotObtained}"
+                                        Visibility="Collapsed" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />
+                                    <TextBox
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        IsEnabled="False"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wIpadWinLoss}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTableAmt_IPad}" />
+                                    <TextBox Width="100" Margin="0,0,3,0" Text="{Binding Path=CustWinLossData.wIpadTableAmount}" IsEnabled="False"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCapital10k}" />
+                                    <TextBox Width="100" Text="{Binding Path=CustWinLossData.wCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRollingAmt}" />
+                                    <TextBox
+                                        Width="100"
+                                        Margin="0,0,3,0"
+                                        Text="{Binding Path=CustWinLossData.wRollingAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue=''}">
+                                        <i:Interaction.Behaviors>
+                                            <!--<sc:TextBoxTouchBehavior />-->
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <Button
+                                        x:Name="btnGetRollTranRollingAmt"
+                                        Command="{Binding GetRollTranRollingCommand}"
+                                        Style="{StaticResource ButtonStyle_Global}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                    Width="15"
+                                                    Height="15"
+                                                    Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png"
+                                                    Stretch="Fill" />
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
+                                    <sc:ListBoxEx
+                                        x:Name="lbRollStatusOptLst"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{x:Static opt:RollStatusOptLst.Options}"
+                                        SelectedValuePath="Key">
+                                        <sc:ListBoxEx.SelectedValue>
+                                            <Binding Mode="TwoWay" Path="CustWinLossData.wStatus" />
+                                        </sc:ListBoxEx.SelectedValue>
+                                        <sc:ListBoxEx.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </sc:ListBoxEx.ItemsPanel>
+                                    </sc:ListBoxEx>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <bv:UcDateView Margin="0,0,5,0" DataContext="{Binding StartUcDateVM}" />
+                                    <!--<Button  Command="{Binding FollowStaffCommand}" Content="{x:Static lang:Lang.wFollowStaff}" Width="50"  Style="{StaticResource ButtonStyle_Global}" />-->
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <bv:UcDateView Margin="0,0,5,0" DataContext="{Binding EndUcDateVM}" />
+                                    <Button
+                                        Width="50"
+                                        Command="{Binding NowCommand}"
+                                        Content="{x:Static lang:Lang.global_btnNow}"
+                                        Style="{StaticResource ButtonStyle_Global}"
+                                        Visibility="Hidden" />
+                                </StackPanel>
+                                <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <bv:UcActionCode x:Name="ucActionCode" Margin="0,0,0,5" KeyDown="tbUpdByActionCode_KeyDown" />
+                    </StackPanel>-->
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Height="34"
+                                        MinWidth="100"
+                                        Margin="0,0,5,0"
+                                        Padding="5"
+                                        Command="{Binding CheckOutCommand}"
+                                        Content="{x:Static lang:Lang.global_btnCheckOut}"
+                                        IsEnabled="{Binding AllowCheckout}"
+                                        Style="{StaticResource ButtonStyle_Global}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1">
+                                <TextBlock
+                                    x:Name="txtRelatedIOU"
+                                    FontSize="18"
+                                    FontStretch="ExtraExpanded"
+                                    FontWeight="ExtraBold"
+                                    Text="{x:Static lang:Lang.txtRelatedIOU}"
+                                    TextAlignment="Center" />
+
+                                <sc:ListViewEx ItemsSource="{Binding IOUDataList}" SelectionMode="Multiple">
+                                    <sc:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn
+                                                Width="85"
+                                                CellTemplate="{StaticResource Template_IOURefNo}"
+                                                Header="{x:Static lang:Lang.wRefNo}" />
+                                            <GridViewColumn
+                                                Width="140"
+                                                DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                                Header="{x:Static lang:Lang.wCurDateTime}" />
+                                            <GridViewColumn
+                                                Width="75"
+                                                DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                                            <GridViewColumn
+                                                Width="75"
+                                                DisplayMemberBinding="{Binding wOutstandingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                Header="{x:Static lang:Lang.wPendingAmount}" />
+                                        </GridView>
+                                    </sc:ListViewEx.View>
+                                </sc:ListViewEx>
+                                <TextBlock
+                                    FontSize="18"
+                                    FontStretch="ExtraExpanded"
+                                    FontWeight="ExtraBold"
+                                    Text="{x:Static lang:Lang.wCustomerMemberClubID}"
+                                    TextAlignment="Center" />
+
+                                <sc:ListViewEx ItemsSource="{Binding CustomerMemberClubLst}" SelectionMode="Multiple">
+                                    <sc:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn
+                                                Width="250"
+                                                DisplayMemberBinding="{Binding wTitle}"
+                                                Header="{x:Static lang:Lang.wMemberClubName}" />
+                                            <GridViewColumn
+                                                Width="75"
+                                                DisplayMemberBinding="{Binding wMemberClubID}"
+                                                Header="{x:Static lang:Lang.wCustomerMemberClubID}" />
+                                        </GridView>
+                                    </sc:ListViewEx.View>
+                                </sc:ListViewEx>
+                            </StackPanel>
+                            <!--</StackPanel>-->
+                        </Grid>
+                    </DockPanel>
+                </AdornerDecorator>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+
+</local:BaseCore>
