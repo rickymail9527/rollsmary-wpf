@@ -7,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Marketing {
         [DataMember]
         public long pTeamRid { get; set; }
 
+        [DataMember]
+        public string pYearMth { get; set; }
+
     }
 }
