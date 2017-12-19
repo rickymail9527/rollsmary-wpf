@@ -250,7 +250,7 @@ namespace RollsMary.Marketing.ViewModel {
                         string _locationName = SysInfo.mLookup.Where(s => s.wType == "COUNTRY" && s.wCode == _location).Select(s => s.wTitle).FirstOrDefault();
                         UcChartXYStackedVerticalViewModel _ucChartXYBarTeamMembersVM = new UcChartXYStackedVerticalViewModel() {
                             ChartTitle = Lang.txtMDChartTeamMembers + "(" + _locationName + ")",
-                            ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsTeamColor,
+                            ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsColor,
                             AxisXTitle = null,
                             ChartHeight = 430,
                             ChartWidth = 1720,

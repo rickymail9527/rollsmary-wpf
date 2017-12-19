@@ -5871,6 +5871,12 @@ namespace RollsMary.Marketing.MarketingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSecondGroupNameField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wThirdGroupCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wThirdGroupNameField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -5968,6 +5974,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wSecondGroupNameField, value) != true)) {
                     this.wSecondGroupNameField = value;
                     this.RaisePropertyChanged("wSecondGroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wThirdGroupCode {
+            get {
+                return this.wThirdGroupCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wThirdGroupCodeField, value) != true)) {
+                    this.wThirdGroupCodeField = value;
+                    this.RaisePropertyChanged("wThirdGroupCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wThirdGroupName {
+            get {
+                return this.wThirdGroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wThirdGroupNameField, value) != true)) {
+                    this.wThirdGroupNameField = value;
+                    this.RaisePropertyChanged("wThirdGroupName");
                 }
             }
         }
