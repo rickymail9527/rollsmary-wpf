@@ -54,6 +54,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private string _sort = "DEFAULT";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
 
+        private Visibility __IsShowDtlColumns = Visibility.Collapsed;
+        public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
+
         #region commands
         public RelayCommand _SearchLstCommand = null;
         public RelayCommand SearchLstCommand {
@@ -193,6 +196,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void onShowDetailsCommand() {
             isShowDetails = !isShowDetails;
             HideColumns = isShowDetails ? "" : DetailCol;
+            IsShowDtlColumns = IsShowDtlColumns == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void onVisAgentLstCommand() {
