@@ -24839,5 +24839,7 @@
   <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
     <value>場面數修改明細報表</value>
   </data>
- 
+  <data name="txtTripAuthIdentity_None" xml:space="preserve">
+    <value>沒有</value>
+  </data>
 </root>

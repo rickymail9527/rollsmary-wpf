@@ -44801,6 +44801,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 沒有.
+        /// </summary>
+        public static string txtTripAuthIdentity_None {
+            get {
+                return ResourceManager.GetString("txtTripAuthIdentity_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 行程.
         /// </summary>
         public static string txtTripDtl {

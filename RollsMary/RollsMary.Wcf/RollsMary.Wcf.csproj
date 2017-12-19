@@ -996,6 +996,7 @@
     <Compile Include="ResponseModels\Others\SetTargetRollingRp.cs" />
     <Compile Include="ResponseModels\Place\CheckCustWinLossSeatRp.cs" />
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentAuthByCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTypeRatioRp.cs" />
