@@ -2944,7 +2944,7 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
                 }
-                if (_passengerDetailsByBookingIdResult.wIsWaiting != _editedPassengerData.GetPassengerDetailsResult?.wIsWaiting) {
+                if (__isPassengerInfoWT) {
                     if (string.IsNullOrEmpty(__personRidWT)) {
                         __personRidWT += _param.bRowID.ToString();
                     } else {
