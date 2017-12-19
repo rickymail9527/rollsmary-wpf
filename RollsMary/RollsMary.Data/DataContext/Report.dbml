@@ -10844,4 +10844,48 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptEasyBetRolling" Method="GetRptEasyBetRolling">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptEasyBetRollingResult">
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBPlayTranRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wBplayRaito" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
+      <Column Name="wSettleCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSettleInstantAgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptEasyBetRollingSumByCage" Method="GetRptEasyBetRollingSumByCage">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptEasyBetRollingSumByCageResult">
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMCashRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollSum" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCashRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCIOURollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMCashRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMIRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollSumBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
