@@ -1045,7 +1045,13 @@ namespace RollsMary.Base.ViewModel {
 
                 case 2:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+
+                        if (pCheckType == Action_CheckingType.AuthCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED_AUTH + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        }
+
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)
@@ -1081,7 +1087,12 @@ namespace RollsMary.Base.ViewModel {
 
                 case 5:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        if (pCheckType == Action_CheckingType.AuthCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED_AUTH + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        }
+
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)
@@ -1123,7 +1134,7 @@ namespace RollsMary.Base.ViewModel {
                     PopUp_Check(Action_CheckingType.IVR, pRt.pActionType, pCommand, pRt.pFunctionCd, _Auth);
                     break;
                 case 3000:
-                    //call auth popup
+                    //call Store Out auth popup -- 每日提款上限
                     PopUp_Check(Action_CheckingType.StoreOutAuthCode, "UPDATE", pCommand, "STOREOUTLIMIT", false, pPassedIVR);
                     break;
                 default:

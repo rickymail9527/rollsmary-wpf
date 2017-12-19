@@ -1860,6 +1860,9 @@
   <data name="global_msgUNAUTHORIZED" xml:space="preserve">
     <value>沒有權限。</value>
   </data>
+  <data name="global_msgUNAUTHORIZED_AUTH" xml:space="preserve">
+    <value>該二次授權人沒有授權人權限。</value>
+  </data>
   <data name="global_msgUpdateCountMessage" xml:space="preserve">
     <value>資訊更新</value>
   </data>

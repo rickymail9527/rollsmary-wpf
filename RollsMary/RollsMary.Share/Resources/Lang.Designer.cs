@@ -5758,6 +5758,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該二次授權人沒有授權人權限。.
+        /// </summary>
+        public static string global_msgUNAUTHORIZED_AUTH {
+            get {
+                return ResourceManager.GetString("global_msgUNAUTHORIZED_AUTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 資訊更新.
         /// </summary>
         public static string global_msgUpdateCountMessage {
