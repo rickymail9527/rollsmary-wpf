@@ -417,7 +417,9 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             if (e.PropertyName == "SelectedItem") {
-                long _teamRid = long.Parse(_spvm.UcList1VM.Key ?? "0");
+                long _teamRid = 0;
+                if (_spvm.UcList1VM != null && _spvm.UcList1VM.ItemList.Count() > 0)
+                    _teamRid = long.Parse(_spvm.UcList1VM.Key ?? "0");
                 Task.Run(async () => { await LoadTeamMemberList(_teamRid); }).Wait();
                 _spvm.UcList2VM.ItemList = MemberList;
                 _spvm.UcList2VM.SelectedValue = (LoginInfo.wUserRid ?? 0).ToString();
@@ -1951,8 +1953,6 @@ namespace RollsMary.Marketing.ViewModel {
                             _mbrList.Add(new Option { Title = _item.wCName, Key = _item.wUsrRID.ToString(), wDescr = _item.wRole });
                         }
                     }
-                } else {
-                    _mbrList.Add(new Option { Title = string.Empty, Key = "0" });
                 }
 
                 MemberList = _mbrList;
