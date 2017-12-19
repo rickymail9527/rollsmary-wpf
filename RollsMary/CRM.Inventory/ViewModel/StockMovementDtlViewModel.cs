@@ -46,6 +46,19 @@ namespace CRM.Inventory.ViewModel {
         private long _currentServiceCounter = 0;
 
         #endregion private properties
+
+        #region original data
+        private GetStockMovementResult _originalStockMovementResultData;
+        private UcUserViewModel _originalUcUserVM_Out;
+        private UcUserViewModel _originalUcUserVM_In;
+        private string _originalOuthouseName;
+        private string _originalSelectedServCounter;
+        private string _originalInhouseName;
+        private string _originalSelectedMovementStatus;
+        private string _originalSelectedStatus;
+        private ObservableCollection<GetStockMovementDtlLstResult> _originalStockMovementDtlLstData;
+        #endregion
+
         public StockMovementDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -434,8 +447,8 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
+            //Set_CommandEnable(CommandLst.SaveCommand, true); 
 
 
             IsVisEditMode = Visibility.Visible;
@@ -530,6 +543,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             IsInitState = false;
+            SetOriginalData();
             base.Preload();
         }
 
@@ -618,6 +632,19 @@ namespace CRM.Inventory.ViewModel {
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
+            }
+        }
+        #endregion
+
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
             }
         }
         #endregion
@@ -935,6 +962,8 @@ namespace CRM.Inventory.ViewModel {
                         StockMovementResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
                         CurrentRid = StockMovementResultData.RowID;
                     }
+                    //save 成功要重置原始数据
+                    SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -1156,6 +1185,75 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-    }
+        #region set/compare original data 
+        private void SetOriginalData() {
 
+            _originalStockMovementResultData = new GetStockMovementResult();
+            _originalUcUserVM_Out = new UcUserViewModel();
+            _originalUcUserVM_In = new UcUserViewModel();
+            _originalStockMovementDtlLstData = new ObservableCollection<InventoryService.GetStockMovementDtlLstResult>();
+
+            _originalStockMovementResultData = (GetStockMovementResult)RollsMary.Share.Utils.CloneObject(StockMovementResultData);
+            _originalUcUserVM_Out = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_Out);
+            _originalUcUserVM_In = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_In);
+            _originalOuthouseName = SelectedOuthouse?.Key;
+            _originalSelectedServCounter = SelectedServiceCounter?.Key;
+            _originalInhouseName = SelectedInhouse?.Key;
+            _originalSelectedMovementStatus = SelectedMovementStatus;
+            _originalSelectedStatus = SelectedStatus;
+            if (StockMovementDtlLstData != null) {
+                foreach (var item in StockMovementDtlLstData) {
+                    var p = (GetStockMovementDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
+                    _originalStockMovementDtlLstData.Add(p);
+                }
+            } else {
+                _originalStockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
+            }
+
+            if (_originalStockMovementResultData == null) {
+                _originalStockMovementResultData = new GetStockMovementResult();
+            }
+            if (_originalUcUserVM_Out == null) {
+                _originalUcUserVM_Out = new UcUserViewModel();
+            }
+            if (_originalUcUserVM_In == null) {
+                _originalUcUserVM_In = new UcUserViewModel();
+            }
+        }
+
+        private bool CompareOriginalData() {
+            if (_originalOuthouseName != SelectedOuthouse?.Key)
+                return false;
+            if (_originalSelectedServCounter != SelectedServiceCounter?.Key)
+                return false;
+            if (_originalInhouseName != SelectedInhouse?.Key)
+                return false;
+            if (_originalSelectedMovementStatus != SelectedMovementStatus)
+                return false;
+            if (_originalSelectedStatus != SelectedStatus)
+                return false;
+            if (_originalUcUserVM_Out?.wUsrRid != UcUserVM_Out?.wUsrRid)
+                return false;
+            if (_originalUcUserVM_In?.wUsrRid != UcUserVM_In?.wUsrRid)
+                return false;
+            if (_originalStockMovementResultData.wOutDt != StockMovementResultData.wOutDt)
+                return false;
+            if (_originalStockMovementResultData.wInDt != StockMovementResultData.wInDt)
+                return false;
+            if (_originalStockMovementResultData.wRemarks != StockMovementResultData.wRemarks)
+                return false;
+            if (_originalStockMovementDtlLstData.Count != (StockMovementDtlLstData?.Count ?? 0))
+                return false;
+            if (StockMovementDtlLstData != null)
+                foreach (var item in StockMovementDtlLstData) {
+                    foreach (var p in _originalStockMovementDtlLstData) {
+                        if (item.RowID == p.RowID && item.wItemQty != p.wItemQty)
+                            return false;
+                    }
+                }
+            return true;
+        }
+        #endregion
+
+    }
 }

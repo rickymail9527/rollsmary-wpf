@@ -80,6 +80,8 @@ namespace CRM.Inventory.ViewModel {
         private string __originalInputSerialNo;
         private string __originalSelectedCategory;
         private string __originalSelectedItem;
+        private string __originalUcAgentVM_RecipientCodeIn;
+        private string __origianlUcAgentVMCodeIn;
         #endregion
 
         public StockSalesDtlViewModel(IInventoryRepository pRepository) {
@@ -2273,7 +2275,7 @@ namespace CRM.Inventory.ViewModel {
             } else if (StockSalesResultData.wSalesDt == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSalesDateTime)));
                 return false;
-            } else if (string.IsNullOrEmpty(SelectedDepartment.Key)) {
+            } else if (string.IsNullOrEmpty(SelectedDepartment?.Key)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtDeptForSales)));
                 return false;
             } else if (SelectedStaff == null || SelectedStaff.RowID <= 0) {
@@ -2842,38 +2844,42 @@ namespace CRM.Inventory.ViewModel {
         #region original Data
         private void SetOriginalData() {
             __originalSelectedCancelReasonCd = SelectedCancelReasonCd;
-            __originalServiceStrCounterName = ServiceStrCounterName;
+            __originalServiceStrCounterName = SelectedServiceStrCounter?.Key;
             __originalSelectedSalesType = SelectedSalesType;
-            __originalHouseName = HouseName;
+            __originalHouseName = Selectedhouse?.Key;
             __originalSelectedPaymentMethod = SelectedPaymentMethod;
             __originalSelectedGiftReasonCd = SelectedGiftReasonCd;
-            __originalDepartmentName = DepartmentName;
-            __originalcmbStaffText = cmbStaffText;
+            __originalDepartmentName = SelectedDepartment?.Key;
+            __originalcmbStaffText = wStaffName;
             __originalSelectedCategory_Pickup = SelectedCategory_Pickup;
             __originalSelectedItem_Pickup = SelectedItem_Pickup;
             __originalInputBarcode = InputBarcode;
             __originalInputSerialNo = InputSerialNo;
             __originalSelectedCategory = SelectedCategory;
             __originalSelectedItem = SelectedItem;
+            __originalUcAgentVM_RecipientCodeIn = UcAgentVM_Recipient?.wAgentCodeIn;
+            __origianlUcAgentVMCodeIn = UcAgentVM?.wAgentCodeIn;
             __originalStockSalesResultData = (GetStockSalesResult)RollsMary.Share.Utils.CloneObject(StockSalesResultData);
+            if (__originalStockSalesResultData == null)
+                __originalStockSalesResultData = new GetStockSalesResult();
         }
 
         private bool CompareOriginalData() {
             if (__originalSelectedCancelReasonCd != SelectedCancelReasonCd)
                 return false;
-            if (__originalServiceStrCounterName != ServiceStrCounterName)
+            if (__originalServiceStrCounterName != SelectedServiceStrCounter?.Key)
                 return false;
             if (__originalSelectedSalesType != SelectedSalesType)
                 return false;
-            if (__originalHouseName != HouseName)
+            if (__originalHouseName != Selectedhouse?.Key)
                 return false;
             if (__originalSelectedPaymentMethod != SelectedPaymentMethod)
                 return false;
             if (__originalSelectedGiftReasonCd != SelectedGiftReasonCd)
                 return false;
-            if (__originalDepartmentName != DepartmentName)
+            if (__originalDepartmentName != SelectedDepartment?.Key)
                 return false;
-            if (__originalcmbStaffText != cmbStaffText)
+            if (__originalcmbStaffText != wStaffName)
                 return false;
             if (StockSalesResultData.wSalesDt != __originalStockSalesResultData.wSalesDt)
                 return false;
@@ -2903,16 +2909,20 @@ namespace CRM.Inventory.ViewModel {
                 return false;
             if (__originalSelectedItem != SelectedItem)
                 return false;
-            if (StockSalesDtlLstData?.Count != __originalStockSalesDtlLstData?.Count)
+            if (__originalUcAgentVM_RecipientCodeIn != UcAgentVM_Recipient?.wAgentCodeIn)
                 return false;
-            foreach (var item in StockSalesDtlLstData) {
-                foreach (var p in __originalStockSalesDtlLstData) {
-                    if (item.RowID == p.RowID) {
-                        if (item.wConfirmQty != p.wConfirmQty)
+            if (__origianlUcAgentVMCodeIn != UcAgentVM?.wAgentCodeIn)
+                return false;
+            if (__originalStockSalesDtlLstData.Count != (StockSalesDtlLstData?.Count ?? 0))
+                return false;
+            if (StockSalesDtlLstData != null)
+                foreach (var item in StockSalesDtlLstData) {
+                    foreach (var p in __originalStockSalesDtlLstData) {
+                        if (item.RowID == p.RowID && item.wConfirmQty != p.wConfirmQty) {
                             return false;
+                        }
                     }
                 }
-            }
             return true;
         }
 

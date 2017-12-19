@@ -3,21 +3,18 @@ using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
-using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using RollsMary.Share.Helper.Report;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Controls;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 
 namespace CRM.Inventory.ViewModel {
 
@@ -866,28 +863,28 @@ namespace CRM.Inventory.ViewModel {
                             _itemDatalst.Add(_rc);
                         }
                     }
-
-                    foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty != 0).ToList()) {
-                        GetStockAdjustmentItemLstResult _newItem = new GetStockAdjustmentItemLstResult();
-                        _newItem.RecordState = "I";
-                        _newItem.RowID = 0;
-                        _newItem.TempRowID = _newRec.RowID;
-                        _newItem.wStockAdjustmentDtlRid = _newRec.RowID;
-                        _newItem.wPurchaseRid = _rc.wPurchaseRid;
-                        _newItem.wLotNo = _rc.wLotNo;
-                        _newItem.wBatchNo = _rc.wBatchNo;
-                        _newItem.wUnitCostHKD = _rc.wUnitCostHKD ?? 0;
-                        _newItem.wConfirmQty = _rc.wConfirmQty;
-                        _newItem.wQty = _rc.wQty;
-                        _newItem.wOrgQty = _rc.wOrgQty;
-                        _newItem.wCrtDt = System.DateTime.Now;
-                        _newItem.wUpdDt = System.DateTime.Now;
-                        _newItem.wStatus = 'A';
-                        _itemDatalst.Add(_newItem);
-                    }
+                    if (StockAdjustmentItemLstData != null)
+                        foreach (GetStockAdjustmentItemLstResult _rc in StockAdjustmentItemLstData.Where(q => q.wQty != 0).ToList()) {
+                            GetStockAdjustmentItemLstResult _newItem = new GetStockAdjustmentItemLstResult();
+                            _newItem.RecordState = "I";
+                            _newItem.RowID = 0;
+                            _newItem.TempRowID = _newRec.RowID;
+                            _newItem.wStockAdjustmentDtlRid = _newRec.RowID;
+                            _newItem.wPurchaseRid = _rc.wPurchaseRid;
+                            _newItem.wLotNo = _rc.wLotNo;
+                            _newItem.wBatchNo = _rc.wBatchNo;
+                            _newItem.wUnitCostHKD = _rc.wUnitCostHKD ?? 0;
+                            _newItem.wConfirmQty = _rc.wConfirmQty;
+                            _newItem.wQty = _rc.wQty;
+                            _newItem.wOrgQty = _rc.wOrgQty;
+                            _newItem.wCrtDt = System.DateTime.Now;
+                            _newItem.wUpdDt = System.DateTime.Now;
+                            _newItem.wStatus = 'A';
+                            _itemDatalst.Add(_newItem);
+                        }
 
                     // Add New Item
-                    ActionInventoryStockAdjustmentDtlData.pItemLst = _itemDatalst.ToArray();
+                    ActionInventoryStockAdjustmentDtlData.pItemLst = _itemDatalst?.ToArray();
 
 
                     // Edit Mode
