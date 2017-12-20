@@ -46,6 +46,15 @@ namespace CRM.Inventory.ViewModel {
         private string __orgWarehouse = "";
         private bool isReadOnly = false;
         #endregion private properties
+
+        #region Original Data
+        private string _originalHouseName;
+        private long _originalUcUserVMAgentCodeIn;
+        private DateTime? _originalwAdjustDt;
+        private string _originalwRemark;
+        private ObservableCollection<GetStockAdjustmentDtlLstResult> _originalStockAdjustmentDtlLstData;
+        #endregion
+
         public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -393,6 +402,19 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
+            }
+        }
+        #endregion
+
         #region ListViewExportAllCommand
         public override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
@@ -479,6 +501,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             IsInitState = false;
+            SetOriginalData();
             base.Preload();
         }
 
@@ -725,6 +748,7 @@ namespace CRM.Inventory.ViewModel {
                         StockAdjustmentResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
                         StockAdjustmentRid = _rp.wLst.FirstOrDefault().RowID;
                     }
+                    SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -902,6 +926,45 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion
+
+        #region Set/Compare Original Data
+        private void SetOriginalData() {
+            _originalStockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
+            _originalHouseName = Selectedhouse?.Key;
+            _originalUcUserVMAgentCodeIn = UcUserVM?.wUsrRid ?? 0;
+            _originalwAdjustDt = StockAdjustmentResultData?.wAdjustDt;
+            _originalwRemark = StockAdjustmentResultData?.wRemarks;
+            if (StockAdjustmentDtlLstData != null) {
+                foreach (var item in StockAdjustmentDtlLstData) {
+                    var p = (GetStockAdjustmentDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
+                    _originalStockAdjustmentDtlLstData.Add(p);
+                }
+            } else {
+                _originalStockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
+            }
+        }
+        private bool CompareOriginalData() {
+            if (_originalHouseName != Selectedhouse?.Key)
+                return false;
+            if (_originalUcUserVMAgentCodeIn != UcUserVM?.wUsrRid)
+                return false;
+            if (_originalwAdjustDt != StockAdjustmentResultData?.wAdjustDt)
+                return false;
+            if (_originalwRemark != StockAdjustmentResultData?.wRemarks)
+                return false;
+            if (_originalStockAdjustmentDtlLstData.Count != (StockAdjustmentDtlLstData?.Count ?? 0))
+                return false;
+            if (StockAdjustmentDtlLstData != null)
+                foreach (var item in StockAdjustmentDtlLstData) {
+                    foreach (var p in _originalStockAdjustmentDtlLstData) {
+                        if (item.RowID == p.RowID && (item.wItemQty != p.wItemQty || item.wTotalCostHKD != p.wTotalCostHKD || item.wStatus != p.wStatus))
+                            return false;
+                    }
+                }
+            return true;
+        }
+        #endregion
+
     }
 
 }
