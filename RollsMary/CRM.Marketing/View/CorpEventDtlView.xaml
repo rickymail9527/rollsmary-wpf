@@ -86,7 +86,9 @@
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
                                         </TextBox>
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTo}" />
+                                        <TextBlock MinWidth="0" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.txtTo}" />
+                                        </TextBlock>
                                         <TextBox
                                             IsEnabled="{Binding IsEnable}"
                                             Style="{StaticResource TextBoxStyle}"
@@ -99,7 +101,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtType}" />
                                         <ComboBox
-                                            MinWidth="100"
+                                            MinWidth="140"
                                             DisplayMemberPath="Title"
                                             IsEnabled="{Binding IsEnable}"
                                             ItemsSource="{Binding CategoryLst}"
@@ -107,7 +109,7 @@
                                             SelectedValuePath="Key" />
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtSubType}" />
                                         <ComboBox
-                                            MinWidth="100"
+                                            MinWidth="140"
                                             DisplayMemberPath="Title"
                                             IsEnabled="{Binding IsEnable}"
                                             ItemsSource="{Binding SubCategoryLst}"
@@ -115,14 +117,19 @@
                                             SelectedValuePath="Key" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
-                                        <CheckBox
-                                            Margin="108,0,0,0"
-                                            IsChecked="{Binding IsCharged}"
-                                            IsEnabled="{Binding IsEnable}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsCharged}" />
+                                        <CheckBox IsChecked="{Binding IsCharged}" IsEnabled="{Binding IsEnable}" />
                                         <TextBlock
+                                            Margin="112,0,0,0"
                                             Style="{StaticResource LabelStyle}"
-                                            Text="{x:Static lang:Lang.wIsCharged}"
-                                            TextAlignment="Left" />
+                                            Text="{x:Static lang:Lang.wRealGuestAttend}" />
+                                        <TextBox
+                                            Width="140"
+                                            Margin="5,0,0,0"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding RealGuestAttend, Mode=TwoWay}" />
+
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
@@ -150,7 +157,7 @@
                         </StackPanel>
 
                         <!--  Row 4  -->
-                        <StackPanel Orientation="Vertical">
+                        <StackPanel Margin="0,20,0,0" Orientation="Vertical">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock
                                     Width="500"
@@ -196,10 +203,10 @@
                                                                 Command="{Binding Path=DataContext.EditAgentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                 CommandParameter="{Binding}"
                                                                 Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                            <Button
+                                                            <!--<Button
                                                                 Command="{Binding Path=DataContext.AddGuestCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                                 CommandParameter="{Binding}"
-                                                                Style="{StaticResource ButtonStyle_ListView_Add}" />
+                                                                Style="{StaticResource ButtonStyle_ListView_Add}" />-->
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -208,7 +215,8 @@
                                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wName}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wResponseType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CORP_EVENT_RESP'}" Header="{x:Static lang:Lang.wResponseType}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestAttend}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
@@ -227,7 +235,7 @@
                                     Width="500"
                                     FontWeight="Bold"
                                     Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtGuestInfo}"
+                                    Text="{x:Static lang:Lang.txtGuestAttendInfo}"
                                     TextAlignment="Left"
                                     Visibility="{Binding IsVisAddMode}" />
                                 <Button
@@ -272,7 +280,8 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestName}" Header="{x:Static lang:Lang.wGuestName}" />
                                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />

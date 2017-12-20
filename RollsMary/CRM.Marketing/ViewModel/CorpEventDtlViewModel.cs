@@ -68,7 +68,13 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-
+        private int? _realGuestAttend;
+        public int? RealGuestAttend {
+            get { return this._realGuestAttend; }
+            set {
+                Set(() => RealGuestAttend, ref _realGuestAttend, value);
+            }
+        }
 
         private ObservableCollection<Option> __subCategoryLst;
         public ObservableCollection<Option> SubCategoryLst {
@@ -501,9 +507,13 @@ namespace CRM.Marketing.ViewModel {
 
                                 GetCorpEventGuestLstResult[] _lst = _u.wLst;
                                 CorpEventGuestLstData = new ObservableCollection<GetCorpEventGuestLstResult>(_lst);
+                                RealGuestAttend = CorpEventGuestLstData.Select(c => c.wGuestAttend).Sum();
                             } else {
-                                if (CorpEventGuestLstData != null)
+                                if (CorpEventGuestLstData != null) {
                                     CorpEventGuestLstData.Clear();
+                                    RealGuestAttend = 0;
+                                }
+
                                 //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                             }
                         } else {

@@ -25867,6 +25867,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出席賓客名單.
+        /// </summary>
+        public static string txtGuestAttendInfo {
+            get {
+                return ResourceManager.GetString("txtGuestAttendInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賓客名單.
         /// </summary>
         public static string txtGuestInfo {
@@ -59938,6 +59947,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確認出席人數.
+        /// </summary>
+        public static string wConfirmGuestAttend {
+            get {
+                return ResourceManager.GetString("wConfirmGuestAttend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認派息(萬).
         /// </summary>
         public static string wConfirmInterestAmt {
@@ -67431,6 +67449,15 @@ namespace RollsMary.Share.Resources {
         public static string wReal {
             get {
                 return ResourceManager.GetString("wReal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實際出席人數.
+        /// </summary>
+        public static string wRealGuestAttend {
+            get {
+                return ResourceManager.GetString("wRealGuestAttend", resourceCulture);
             }
         }
         

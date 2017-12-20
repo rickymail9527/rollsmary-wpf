@@ -24358,4 +24358,13 @@
   <data name="yuan" xml:space="preserve">
     <value>元</value>
   </data>
+  <data name="txtGuestAttendInfo" xml:space="preserve">
+    <value>出席賓客名單</value>
+  </data>
+  <data name="wConfirmGuestAttend" xml:space="preserve">
+    <value>確認出席人數</value>
+  </data>
+  <data name="wRealGuestAttend" xml:space="preserve">
+    <value>實際出席人數</value>
+  </data>
 </root>
