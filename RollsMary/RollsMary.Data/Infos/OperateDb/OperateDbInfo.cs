@@ -2979,7 +2979,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                             _pXml = XElement.Parse(_pXmlStr);
                             //db 返回的Customer
                             using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
-                                List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml).ToList();
+                                List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml, pRt.pCustRID).ToList();
                                 if (_infoList != null && _infoList.Count() > 0) {
                                     List<WS_OP.OpTableCodeKeyModel> _agentKeyList = new List<WS_OP.OpTableCodeKeyModel>();
                                     //mAgent
@@ -2989,7 +2989,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                                                 select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
                                                 );
 
-                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName, wIsBlackList = s.wIsBlackList, wBlackListRemark = s.wBlackListRemark }));
+                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName, wIsBlackList = s.wIsBlackList, wBlackListRemark = s.wBlackListRemark, wCustMappingRowID = s.wCustMappingRowID, wIsSimilarCust = s.wIsSimilarCust }));
 
 
                                     WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt();
@@ -4103,6 +4103,128 @@ namespace RollsMary.Data.Infos.OperateDb {
 
                 }
 
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustomerMappingByCustRIDResult> GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt, ref string pMsg) {
+            List<GetCustomerMappingByCustRIDResult> _rtnList = new List<GetCustomerMappingByCustRIDResult>();
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustomerMappingByCustRID(pRt.pCustRID).ToList();
+                    if (_rtnList != null && _rtnList.Count() > 0) {
+                        List<WS_OP.OpTableCodeKeyModel> _agentKeyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mAgent
+                        _agentKeyList.AddRange(
+                                   (from o in _rtnList
+                                    group o by o.wAgentCodeIn into g
+                                    select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
+                                    );
+
+
+                        WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _agentKeyList.ToArray();
+
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        List<WS_OP.OP_GetValue_OperateTranDtlResult> _valueList = _os.OP_GetValue_OperateTranDtl(_valueRt, ref pMsg).ToList();
+                        if (pMsg == "OK") {
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCode = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueThird).FirstOrDefault());
+
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCode = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueThird).FirstOrDefault());
+                        }
+                    }
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustomerMappingLstResult> GetCustomerMappingLst(GetCustomerMappingLstRt pRt, ref string pMsg) {
+            List<GetCustomerMappingLstResult> _rtnList = new List<GetCustomerMappingLstResult>();
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCustomerMappingLst(pRt.pCustRID).ToList();
+                    if (_rtnList != null && _rtnList.Count() > 0) {
+                        List<WS_OP.OpTableCodeKeyModel> _agentKeyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mAgent
+                        _agentKeyList.AddRange(
+                                   (from o in _rtnList
+                                    group o by o.wAgentCodeIn into g
+                                    select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
+                                    );
+
+
+                        WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _agentKeyList.ToArray();
+
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        List<WS_OP.OP_GetValue_OperateTranDtlResult> _valueList = _os.OP_GetValue_OperateTranDtl(_valueRt, ref pMsg).ToList();
+                        if (pMsg == "OK") {
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wAgentCode = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueThird).FirstOrDefault());
+
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                            //mAgent
+                            _rtnList.ToList().ForEach(o => o.wMappingAgentCode = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueThird).FirstOrDefault());
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public void SetCustomerMapping(SetCustomerMappingRt pRt, ref int? pErrCode, ref string pMsg) {
+
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCustomerMappingByCustRIDResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetCustomerMapping(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg);
+                }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }

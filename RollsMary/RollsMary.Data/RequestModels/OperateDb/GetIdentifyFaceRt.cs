@@ -13,6 +13,8 @@ namespace RollsMary.Data.RequestModels.OperateDb {
         public int pImage_height { get; set; }
         [DataMember]
         public int pMax_image_size { get; set; }
+        [DataMember]
+        public long? pCustRID { get; set; } //20171219 Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單 （Phase 2）
 
     }
 }

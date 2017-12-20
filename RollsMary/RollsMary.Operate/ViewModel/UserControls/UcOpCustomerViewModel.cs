@@ -168,6 +168,7 @@ namespace RollsMary.Operate.View.UserControls {
             }
         }
 
+
         public long? wCustomerRID {
             get {
                 if (CustomerDataFullLst != null) {
@@ -189,7 +190,6 @@ namespace RollsMary.Operate.View.UserControls {
                         wCustNickName = CustomerDataFullLst.Where(q => q.RowID == value).FirstOrDefault().wNickName;
                     }
                 }
-
                 RaisePropertyChanged("wCustomerRID");
             }
         }
@@ -267,8 +267,23 @@ namespace RollsMary.Operate.View.UserControls {
         private List<GetCustomerResult> __CustomerDataLst;
         public List<GetCustomerResult> CustomerDataLst { get { return __CustomerDataLst; } set { Set(() => CustomerDataLst, ref __CustomerDataLst, value); } }
 
+        private GetCustomerMappingLstResult __BlackCustomerMappingData;
+        public GetCustomerMappingLstResult BlackCustomerMappingData { get { return __BlackCustomerMappingData; } set { Set(() => BlackCustomerMappingData, ref __BlackCustomerMappingData, value); } }
+
         private GetCustomerResult __CustomerData;
-        public GetCustomerResult CustomerData { get { return __CustomerData; } set { Set(() => CustomerData, ref __CustomerData, value); } }
+        public GetCustomerResult CustomerData {
+            get {
+
+                return __CustomerData;
+
+            }
+            set {
+                Set(() => CustomerData, ref __CustomerData, value);
+                if (__CustomerData != null) {
+                    GetCustomerMappingLst();
+                }
+            }
+        }
 
 
         private bool __isPopImage = false;
@@ -426,6 +441,16 @@ namespace RollsMary.Operate.View.UserControls {
                 }
             } else {
                 CustomerDataFullLst = null;
+            }
+        }
+
+        private async void GetCustomerMappingLst() {
+            GetCustomerMappingLstRt _rt = new GetCustomerMappingLstRt() {
+                pCustRID = CustomerData.RowID
+            };
+            GetCustomerMappingLstRp _rtn = await __repository.GetCustomerMappingLst(_rt);
+            if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
+                BlackCustomerMappingData = _rtn.wLst.Where(r => r.wMappingCustRID != wCustomerRID && r.wMappingIsBlackList == 'Y').FirstOrDefault();
             }
         }
 

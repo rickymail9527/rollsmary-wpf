@@ -1,0 +1,4 @@
+[spa].[SetCustomerMapping]
+[spq].[GetCustomerMappingByCustRID]
+[spq].[GetCustomerMappingLst]
+[spq].[GetOperateTranInfo_IdentifyFace]
