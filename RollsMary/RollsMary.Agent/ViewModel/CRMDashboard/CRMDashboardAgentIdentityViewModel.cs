@@ -74,6 +74,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         public RelayCommand ShowTelNoCommand { get; private set; }
 
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
+
         public RelayCommand ShowTelNoColumnCommand { get; private set; }
 
         public RelayCommand ShowAddressCommand { get; private set; }
@@ -94,6 +96,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             this.PropertyChanged += CRMDashboardAgentIdentityViewModel_PropertyChanged;
         }
@@ -951,6 +954,20 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private GetAgentSummaryResult __agentSummaryData_Agent = new GetAgentSummaryResult();
+
+        public GetAgentSummaryResult AgentSummaryData_Agent {
+            get {
+                if (__agentSummaryData_Agent == null)
+                    __agentSummaryData_Agent = new GetAgentSummaryResult();
+
+                return __agentSummaryData_Agent;
+            }
+            private set {
+                Set(() => AgentSummaryData_Agent, ref __agentSummaryData_Agent, value);
+            }
+        }
+
         private List<GetAgentFollowGroupDetailResult> __MainResponseStaffLst = new List<GetAgentFollowGroupDetailResult>();
         public List<GetAgentFollowGroupDetailResult> MainResponseStaffLst {
             get {
@@ -1341,6 +1358,38 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             IsAgentInfoBusy = false;
         }
 
+        public async void OnAgent_SelectionChanged() {
+
+            IsAgentInfoBusy = true;
+            //keep part of Agent Loaded Data
+            string wAgentCode_Display = AgentSummaryData_Agent.wAgentCode_Display;
+            string wUpLvAgentCode = this.AgentSummaryData_Agent.wUpLvAgentCode;
+            string wUpLvAgentCName = this.AgentSummaryData_Agent.wUpLvAgentCName;
+            bool _ShowUpLvlShareInt = this.ShowUpLvlShareInt;
+            bool _ShowUpLvlHighDeposit = this.ShowUpLvlHighDeposit;
+            bool _ShowUpLvlNew = this.ShowUpLvlNew;
+            bool _ShowUpLvlShare = this.ShowUpLvlShare;
+            this.VisTelNo = false;
+            this.VisAddress = false;
+
+            string _wAgentCodeIn = AgentSummaryData_Agent == null ? wAgentCodeIn : AgentSummaryData_Agent.wAgentCodeIn;
+
+            if (AgentSummaryData_Agent != null) {
+                this.AgentSummaryData = AgentSummaryData_Agent;
+                this.AgentSummaryData.wAgentCode_Display = wAgentCode_Display;
+                this.AgentSummaryData.wUpLvAgentCode = wUpLvAgentCode;
+                this.AgentSummaryData.wUpLvAgentCName = wUpLvAgentCName;
+                this.ShowUpLvlShareInt = _ShowUpLvlShare;
+                this.ShowUpLvlHighDeposit = _ShowUpLvlHighDeposit;
+                this.ShowUpLvlNew = _ShowUpLvlNew;
+                this.ShowUpLvlShare = _ShowUpLvlShare;
+                UcCRMPhotoVM.wRefRID = AgentSummaryData.RowID;
+
+
+            }
+            IsAgentInfoBusy = false;
+        }
+
         public async void Load_AgentSummary(GetAgentSummaryRt pGetAgentSummaryRt) {
             try {
 
@@ -1357,6 +1406,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
 
                     this.AgentSummaryData = _rtn;
+                    AgentSummaryData_Agent = _rtn;
 
                     if (_rtn != null) {
 
