@@ -861,8 +861,8 @@ namespace CRM.Inventory.ViewModel {
             } else if (StockInventoryLst == null || StockInventoryLst.Count == 0 || (StockInventoryLst != null && !(StockInventoryLst.Where(q => q.wItemRid == Func.ConvertStringToInt64(SelectedItem))).Any())) {
                 ShowMessage(DialogType.Caution, Lang.msg_ItemNotFoundInWarehouse);
                 return false;
-            } else if (StockMovementItemLstData == null || StockMovementItemLstData.Count == 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
+            } else if (SelectedSalesType.Key == "NORMAL" && (StockMovementItemLstData == null || StockMovementItemLstData.Count == 0)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtItemLotNo)));
                 return false;
             }
             if (SelectedSalesType.Key == "PICKUP" && StockMovementItemLstSummaryData != null && StockMovementItemLstSummaryData.Count() > 0) {
@@ -878,6 +878,10 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
 
+            }
+            if (StockMovementItemLstSummaryData == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtItemLotNo)));
+                return false;
             }
             return base.Before_SaveCommand();
         }

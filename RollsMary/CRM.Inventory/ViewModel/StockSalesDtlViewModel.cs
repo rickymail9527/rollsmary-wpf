@@ -909,9 +909,28 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => Selectedhouse, ref __selectedhouse, value);
                 SelectedOutWarehouse = value != null ? value.Key : string.Empty;
-                if (_isFirstLoad && (string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN") && value != null && value.Key != __originalStockSalesResultData.wOutWarehouseRid.ToString()) {
-                    for (int i = 0; i < StockSalesDtlLstData.Count; i++) {
-                        DelData(StockSalesDtlLstData[i]);
+                if (_isFirstLoad && (string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN")) {
+                    if (SelectedSalesType == "NORMAL") {
+                        for (int i = 0; i < StockSalesDtlLstData.Count; i++) {
+                            DelData(StockSalesDtlLstData[i]);
+                        }
+                    }
+                    if (SelectedSalesType == "PICKUP") {
+                        // Clean before input 
+                        if (StockSalesDtlLstData != null && StockSalesDtlLstData.Count() > 0) {
+                            foreach (GetStockSalesDtlLstResult _rec in StockSalesDtlLstData.Where(s => s.TempRowID == 0)) {
+                                _rec.RecordState = "D";
+                                StockSalesDtlDelLstData.Add(_rec);
+                            }
+                            StockSalesResultData.wSalesTotalPrice = 0;
+                            StockSalesResultData.wExpenseAmount = 0;
+                        }
+                        TempRid = 0;
+                        StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>();
+                        StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>();
+                        StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
+                        StockSalesItemLstByAgentData.Clear();
+                        // 
                     }
                 }
             }
@@ -1531,7 +1550,7 @@ namespace CRM.Inventory.ViewModel {
                 return;
             }
 
-            if (StockSalesItemLstByAgentData == null) {
+            if (StockSalesItemLstByAgentData == null || StockSalesItemLstByAgentData.Count() <= 0) {
                 GetStockSalesItemLstByAgentRp _rp = _repository.GetStockSalesItemLstByAgent(new GetStockSalesItemLstByAgentRt() {
                     pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
                     pAgentCodeIn = UcAgentVM_Recipient.wAgentCodeIn
