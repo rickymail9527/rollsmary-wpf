@@ -57,10 +57,6 @@ namespace RollsMary.Share.Models.Operate {
         [DataMember]
         public string wBlackListRemark { get; set; }
 
-        [DataMember]
-        public string wIsSimilarCust { get; set; }
-        [DataMember]
-        public long wCustMappingRowID { get; set; }
 
     }
 }

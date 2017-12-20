@@ -256,12 +256,28 @@
                             </Border>
                         </StackPanel>
                         <!--  相似客人Mapping  -->
-                        <StackPanel>
+                        <StackPanel Margin="10,0,0,0" Visibility="{Binding VisCustMapping}">
                             <Border
                                 Width="858"
                                 HorizontalAlignment="Left"
-                                Style="{StaticResource BorderStyle_Header}" />
-                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                Style="{StaticResource BorderStyle_Header}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CUSTMAPPING" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Command="{Binding ShowDtl_Command}"
+                                        CommandParameter="CUSTMAPPING"
+                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateCustPhotoDtl}" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsShowCustMapping, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <AdornerDecorator>
                                     <sc:ListViewEx
                                         x:Name="dgCustMappingInfo"

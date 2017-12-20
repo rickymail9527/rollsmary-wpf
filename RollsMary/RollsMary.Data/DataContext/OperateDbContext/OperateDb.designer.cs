@@ -742,13 +742,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranInfo_IdentifyFace")]
-		public ISingleResult<GetOperateTranInfo_IdentifyFaceResult> GetOperateTranInfo_IdentifyFace([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustRID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pCustRID);
-			return ((ISingleResult<GetOperateTranInfo_IdentifyFaceResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomerMappingByCustRID")]
 		public ISingleResult<GetCustomerMappingByCustRIDResult> GetCustomerMappingByCustRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustRID)
 		{
@@ -761,6 +754,13 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustRID);
 			return ((ISingleResult<GetCustomerMappingLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranInfo_IdentifyFace")]
+		public ISingleResult<GetOperateTranInfo_IdentifyFaceResult> GetOperateTranInfo_IdentifyFace([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pCustRID);
+			return ((ISingleResult<GetOperateTranInfo_IdentifyFaceResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -20110,212 +20110,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		}
 	}
 	
-	public partial class GetOperateTranInfo_IdentifyFaceResult
-	{
-		
-		private long _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<long> _wCustomerRID;
-		
-		private string _wCustCName;
-		
-		private string _wCustNickName;
-		
-		private char _wIsBlackList;
-		
-		private string _wBlackListRemark;
-		
-		private string _wRefNo;
-		
-		private System.Nullable<System.Guid> _wFaceGroupGuid;
-		
-		private long _wCustMappingRowID;
-		
-		private string _wIsSimilarCust;
-		
-		public GetOperateTranInfo_IdentifyFaceResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRID", DbType="BigInt")]
-		public System.Nullable<long> wCustomerRID
-		{
-			get
-			{
-				return this._wCustomerRID;
-			}
-			set
-			{
-				if ((this._wCustomerRID != value))
-				{
-					this._wCustomerRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(50)")]
-		public string wCustCName
-		{
-			get
-			{
-				return this._wCustCName;
-			}
-			set
-			{
-				if ((this._wCustCName != value))
-				{
-					this._wCustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustNickName", DbType="NVarChar(40)")]
-		public string wCustNickName
-		{
-			get
-			{
-				return this._wCustNickName;
-			}
-			set
-			{
-				if ((this._wCustNickName != value))
-				{
-					this._wCustNickName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBlackList", DbType="Char(1) NOT NULL")]
-		public char wIsBlackList
-		{
-			get
-			{
-				return this._wIsBlackList;
-			}
-			set
-			{
-				if ((this._wIsBlackList != value))
-				{
-					this._wIsBlackList = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBlackListRemark", DbType="NVarChar(400)")]
-		public string wBlackListRemark
-		{
-			get
-			{
-				return this._wBlackListRemark;
-			}
-			set
-			{
-				if ((this._wBlackListRemark != value))
-				{
-					this._wBlackListRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
-		public string wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFaceGroupGuid", DbType="UniqueIdentifier")]
-		public System.Nullable<System.Guid> wFaceGroupGuid
-		{
-			get
-			{
-				return this._wFaceGroupGuid;
-			}
-			set
-			{
-				if ((this._wFaceGroupGuid != value))
-				{
-					this._wFaceGroupGuid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustMappingRowID", DbType="BigInt NOT NULL")]
-		public long wCustMappingRowID
-		{
-			get
-			{
-				return this._wCustMappingRowID;
-			}
-			set
-			{
-				if ((this._wCustMappingRowID != value))
-				{
-					this._wCustMappingRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSimilarCust", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string wIsSimilarCust
-		{
-			get
-			{
-				return this._wIsSimilarCust;
-			}
-			set
-			{
-				if ((this._wIsSimilarCust != value))
-				{
-					this._wIsSimilarCust = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetCustomerMappingByCustRIDResult
 	{
 		
@@ -21101,6 +20895,176 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateTranInfo_IdentifyFaceResult
+	{
+		
+		private long _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<long> _wCustomerRID;
+		
+		private string _wCustCName;
+		
+		private string _wCustNickName;
+		
+		private char _wIsBlackList;
+		
+		private string _wBlackListRemark;
+		
+		private string _wRefNo;
+		
+		private System.Nullable<System.Guid> _wFaceGroupGuid;
+		
+		public GetOperateTranInfo_IdentifyFaceResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRID", DbType="BigInt")]
+		public System.Nullable<long> wCustomerRID
+		{
+			get
+			{
+				return this._wCustomerRID;
+			}
+			set
+			{
+				if ((this._wCustomerRID != value))
+				{
+					this._wCustomerRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(50)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustNickName", DbType="NVarChar(40)")]
+		public string wCustNickName
+		{
+			get
+			{
+				return this._wCustNickName;
+			}
+			set
+			{
+				if ((this._wCustNickName != value))
+				{
+					this._wCustNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBlackList", DbType="Char(1) NOT NULL")]
+		public char wIsBlackList
+		{
+			get
+			{
+				return this._wIsBlackList;
+			}
+			set
+			{
+				if ((this._wIsBlackList != value))
+				{
+					this._wIsBlackList = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBlackListRemark", DbType="NVarChar(400)")]
+		public string wBlackListRemark
+		{
+			get
+			{
+				return this._wBlackListRemark;
+			}
+			set
+			{
+				if ((this._wBlackListRemark != value))
+				{
+					this._wBlackListRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFaceGroupGuid", DbType="UniqueIdentifier")]
+		public System.Nullable<System.Guid> wFaceGroupGuid
+		{
+			get
+			{
+				return this._wFaceGroupGuid;
+			}
+			set
+			{
+				if ((this._wFaceGroupGuid != value))
+				{
+					this._wFaceGroupGuid = value;
 				}
 			}
 		}

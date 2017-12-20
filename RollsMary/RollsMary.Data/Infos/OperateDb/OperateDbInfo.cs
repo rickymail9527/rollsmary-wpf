@@ -2989,7 +2989,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                                                 select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
                                                 );
 
-                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName, wIsBlackList = s.wIsBlackList, wBlackListRemark = s.wBlackListRemark, wCustMappingRowID = s.wCustMappingRowID, wIsSimilarCust = s.wIsSimilarCust }));
+                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName, wIsBlackList = s.wIsBlackList, wBlackListRemark = s.wBlackListRemark }));
 
 
                                     WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt();

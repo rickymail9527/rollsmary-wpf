@@ -56,6 +56,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 if (OperateTranDtl.RowID > 0) {
                     VisOperateCustPhotoDtl = Visibility.Visible;
                     VisOpCustPhotoLbx = Visibility.Visible;
+                    VisCustMapping = Visibility.Visible;
                     LoadOpCustPhotoDt();
                     LoadCustomerMappingByCustRID();
                 }
@@ -112,6 +113,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
             set { Set(() => IsSCBusy, ref __IsSCBusy, value); }
         }
 
+        private bool __IsShowCustMapping = true;
+        public bool IsShowCustMapping { get { return __IsShowCustMapping; } set { Set(() => IsShowCustMapping, ref __IsShowCustMapping, value); } }
+
+
         public GetOperateTranDtlResult OperateTranDtl { get; set; }
         private ObservableCollection<OperateFaceProcessModel> _UploadPhotoLst = new ObservableCollection<OperateFaceProcessModel>();
         public ObservableCollection<OperateFaceProcessModel> UploadPhotoLst {
@@ -136,6 +141,9 @@ namespace RollsMary.Operate.ViewModel.Popup {
             get { return __VisOpCustPhotoLbx; }
             set { Set(() => VisOpCustPhotoLbx, ref __VisOpCustPhotoLbx, value); }
         }
+
+        private Visibility __VisCustMapping = Visibility.Collapsed;
+        public Visibility VisCustMapping { get { return __VisCustMapping; } set { Set(() => VisCustMapping, ref __VisCustMapping, value); } }
 
 
         private ObservableCollection<OpIdentifyFaceCustModel> _OpIdentifyFaceCustModelLst;
@@ -878,6 +886,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 case "OPERATETRANLST":
                     IsShowOperateTranLstStatus = !IsShowOperateTranLstStatus;
                     break;
+                case "CUSTMAPPING":
+                    IsShowCustMapping = !IsShowCustMapping;
+                    break;
+
             }
         }
 
@@ -911,7 +923,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                         GetCustomerMappingLst = new DataList<GetCustomerMappingByCustRIDResult>();
                     }
                     GetCustomerMappingLst.Add(new GetCustomerMappingByCustRIDResult() {
-                        RowID = _model.wCustMappingRowID,
+                        RowID = 0,
                         wCustomerRID = OperateTranDtl.wCustomerRID ?? 0,
                         wMappingCustRID = _model.wCustomerRID,
                         wMappingAgentCode = _model.wAgentCode,
