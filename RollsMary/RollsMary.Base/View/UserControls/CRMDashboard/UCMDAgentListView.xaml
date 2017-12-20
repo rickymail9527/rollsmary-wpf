@@ -187,32 +187,33 @@
                                                                                 </i:EventTrigger>
 
                                                                             </i:Interaction.Triggers>
-                                                                            <TextBlock.ToolTip>
+                                                    <TextBlock.ToolTip>
 
-                                                                        <ToolTip Style="{StaticResource  ToolTipStyle}">
-                                                                                        
-                                                                                     <Grid>
-                                                                                    <StackPanel Orientation="Horizontal">
-                                                                                        <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
-                                                                                            <Ellipse.Fill>
+                                                        <ToolTip Style="{StaticResource  ToolTipStyle}">
 
-                                                                                                <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
+                                                            <Grid>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
+                                                                        <Ellipse.Fill>
 
-                                                                                            </Ellipse.Fill>
-                                                                                        </Ellipse>
-                                                                                        <StackPanel Orientation="Vertical">
-                                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                                            </StackPanel>
-                                                                                        </StackPanel>
-                                                                                    </StackPanel>
+                                                                            <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
 
-                                                                                </Grid>
-                                                                            </ToolTip>
-                                                                        </TextBlock.ToolTip>
+                                                                        </Ellipse.Fill>
+                                                                    </Ellipse>
+                                                                    <StackPanel Orientation="Vertical">
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
+                                                                        <!--<StackPanel Orientation="Horizontal">
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                        </StackPanel>-->
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickNameDisplay}" />
+                                                                    </StackPanel>
+                                                                </StackPanel>
+
+                                                            </Grid>
+                                                        </ToolTip>
+                                                    </TextBlock.ToolTip>
                                                                         
                                                                     </TextBlock>
                                             </DataTemplate>
@@ -229,7 +230,7 @@
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="*"/>
                                                     </Grid.RowDefinitions>
-                                                    
+
                                                     <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
                                                         <Ellipse.Stroke>
                                                             <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
@@ -237,11 +238,16 @@
                                                         <Ellipse.Fill>
                                                             <ImageBrush ImageSource="{Binding wPhotoImage}" />
                                                         </Ellipse.Fill>
+                                                        <Ellipse.ToolTip>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Image Source="{Binding wPhotoImage}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                            </StackPanel>
+                                                        </Ellipse.ToolTip>
                                                     </Ellipse>
 
 
                                                     <Border VerticalAlignment="Top" Margin="40,15,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
-                                                        
+
                                                         <Border.Background>
                                                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                                 <GradientStop Offset="0.5" Color="#682626" />
@@ -343,7 +349,7 @@
                                                 </TextBlock>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                        
+
                                     </GridViewColumn>
 
                                     <GridViewColumn

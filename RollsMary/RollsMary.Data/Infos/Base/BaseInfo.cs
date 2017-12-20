@@ -82,6 +82,22 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public GetAgentFurtherInfoByAgentCode_UserControlResult GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt, ref string pMsg) {
+            GetAgentFurtherInfoByAgentCode_UserControlResult _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtn = _dc.GetAgentFurtherInfoByAgentCode_UserControl(pRt.pAgentCodeIn, pRt.bMainCompNo, pRt.pUserRid, pRt.pIncludeTerminate).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFurtherInfoByAgentCodeUC", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomer_UserControlResult> GetCustomer_UserControl(GetCustomerUCRt pRt, ref string pMsg) {
             List<GetCustomer_UserControlResult> _rtnList = null;
             try {
@@ -635,7 +651,7 @@ namespace RollsMary.Data.Infos.Base {
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, pRt.pTimeSpent.Milliseconds, pRt.pDataLength, pRt.pTimeSpent);
+                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent);
                 }
             } catch (Exception) {
 
@@ -2325,7 +2341,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pRole, pRt.pTeamRID).ToList();
+                    _rtnLst = _dc.GetMDTeamAnalysis(pRt.pUsrRid, pRt.pYearMth, pRt.pLineGrp, pRt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -2365,6 +2381,23 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMDBossPhoto_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCheckIVRResult> GetCheckIVR(GetCheckIVRRt pRt, ref string pMsg) {
+            List<GetCheckIVRResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCheckIVR(pRt.pIVRPwd, pRt.pAgentCodeIn, pRt.pCheckAgentCodeIn, pRt.pPageAgentCodeIn, pRt.pGuid).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCheckIVR", _ex);
                 throw new Exception(_ex.Message);
             }
         }

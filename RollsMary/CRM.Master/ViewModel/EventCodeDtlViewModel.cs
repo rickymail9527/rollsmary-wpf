@@ -97,6 +97,13 @@ namespace CRM.Master.ViewModel {
                 }
             }
         }
+        private string _regionName;
+        public string RegionName {
+            get { return this._regionName; }
+            set {
+                Set(() => RegionName, ref _regionName, value);
+            }
+        }
         #endregion
 
         #region Public Function
@@ -171,6 +178,22 @@ namespace CRM.Master.ViewModel {
 
         #region Save command
         public override bool Before_SaveCommand() {
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(EventCodeResultData.wEventCode) || EventCodeResultData.wEventCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wEventCode, " " + Lang.wEventCode)));
                 IsDirty = false;

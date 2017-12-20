@@ -19,7 +19,8 @@ namespace CRM.Other.Service {
         Task<GetAdviceLstRp> GetAdviceLstAsync(GetAdviceLstRt pRt);
         Task<GetAdviceRp> GetAdviceAsync(GetAdviceRt pRt);
         SetAdviceRp SetAdvice(SetAdviceRt pRt, ActionType pType);
-	#endregion
+        GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
+        #endregion
         //#region tasksheet
         //Task<GetTaskSheetRp> GetTaskSheetAsync(GetTaskSheetRt pRt);
         //GetTaskSheetRp GetTaskSheet(GetTaskSheetRt pRt);
@@ -46,7 +47,7 @@ namespace CRM.Other.Service {
         #region Complaint
         GetCompByUserRp GetCompByUser(GetCompByUserRt pRt);
         GetCompByUserRidRp GetCompByUserRid(GetCompByUserRidRt pRt);
-
+        GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt);
         #endregion
 
         #region Agent Auth List

@@ -89,6 +89,10 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wAsstBooker}" Header="{x:Static lang:Lang.txtQueryAsstBooker}" />
                             <!--  消費單號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
+                            <!--  貨幣  -->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
+                                            Header="{x:Static lang:Lang.wCurrency}" />-->
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtCurrcenyName}" />
                             <!--  總值  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalAmt}" />
                             <!--  消費類型  -->

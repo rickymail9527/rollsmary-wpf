@@ -13,5 +13,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public int pCompNo { get; set; }
+
+        [DataMember]
+        public NationModel pNationModel { get; set; }
     }
 }

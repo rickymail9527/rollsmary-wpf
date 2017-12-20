@@ -788,6 +788,12 @@ namespace RollsMary.Share.Global {
             }
         }
 
+        private static Guid __MDAgentTripLastLoadGripMsgGuid = new Guid();
+        public static Guid MDAgentTripLastLoadGripMsgGuid {
+            get { return __MDAgentTripLastLoadGripMsgGuid; }
+            set { __MDAgentTripLastLoadGripMsgGuid = value; }
+        }
+
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 
         //public static List<RollsMary.Share.Models.GlDeptModel> GlDept {

@@ -193,7 +193,20 @@ namespace CRM.Master.ViewModel {
                 RoomId = value != null ? Convert.ToInt64(value.Key) : 0;
             }
         }
-
+        private string __hotelName;
+        public string HotelName {
+            get { return __hotelName; }
+            set {
+                Set(() => HotelName, ref __hotelName, value);
+            }
+        }
+        private string __roomName;
+        public string RoomName {
+            get { return __roomName; }
+            set {
+                Set(() => RoomName, ref __roomName, value);
+            }
+        }
         public RoomAllotmentQuantityDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }
@@ -312,8 +325,40 @@ namespace CRM.Master.ViewModel {
         #region SaveCommand
 
         public override bool Before_SaveCommand() {
+            //酒店名稱
+            if (SelectedHotel == null) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
+                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                        HotelName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                        return false;
+                    } else {
+                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
+                    HotelName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                    return false;
+                }
+            }
+            //房間類型
+            if (SelectedHotelRoom == null) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
+                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                        RoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
+                        return false;
+                    } else {
+                        SelectedHotelRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
+                    RoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
+                    return false;
+                }
+            }
             if (HotelId.Equals(0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.msgHotelNameError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wHotelName)));
                 return false;
             } else if (RoomId.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.txtRoom)));

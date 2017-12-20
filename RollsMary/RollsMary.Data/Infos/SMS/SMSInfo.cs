@@ -343,6 +343,7 @@ namespace RollsMary.Data.Infos.SMS {
                         bool _displayUserIdOnly = _dc.GetSysTable_ByItemCode_SMS("SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
                         int _easyBetComp = 0;
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
+                        List<SMSAgentFollowModel> _agentFollowLst = new List<SMSAgentFollowModel>();
 
                         bool isSendBD = true;
                         List<GetSMSAgentFollowResult> AgentFollowLst = new List<GetSMSAgentFollowResult>();
@@ -353,11 +354,12 @@ namespace RollsMary.Data.Infos.SMS {
                                                 SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
                                                 SMSTemplateType.SMS_CREDIT.ToString(), SMSTemplateType.SMS_FIRST_ROLL_FOLLOW.ToString()
                                                 };
-                        string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString()
-                                                };
-                        string[] _MDStaffFollowSMSLst = { SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
+                        string[] _smsTypeToFollowTeam = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(),
+                                                SMSTemplateType.SMS_IOU.ToString(), SMSTemplateType.SMS_IOURTN.ToString(),
                                                 SMSTemplateType.SMS_IOURTN_FOREIGN.ToString(), SMSTemplateType.SMS_IOURTN_OPERATE.ToString(),
-                                                SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString(),
+                                                SMSTemplateType.SMS_IOU_FOREIGN.ToString(),SMSTemplateType.SMS_IOU_OPERATE.ToString()
+                                                };
+                        string[] _MDStaffFollowSMSLst = {
                                                 SMSTemplateType.SMS_CREDIT.ToString()};
 
                         switch (pRt.pSMSType) {
@@ -1255,6 +1257,10 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, _agent.wAgentCodeIn, "DEVELOP", "Y").ToList();
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _SMSIOUResult.wSMSAgentFollowList = _agentFollowLst;
                                 _smsEbolaKey = "iou";
                                 _smsDataObj = _SMSIOUResult;
                                 _smsEbolaTemplateType = TemplateType.SMS_IOU;
@@ -1320,6 +1326,9 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _agent = _dc.GetAgent_ByKey(_SMSIOUResult.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _SMSIOUResult.wSMSAgentFollowList = _agentFollowLst;
 
                                 _SMSIOUResult.wIsIOUV2 = "N";
                                 if (_IS_SMS_IOU_V2 == "Y") {
@@ -1739,7 +1748,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _dataHeader.wCageCName = pRt.pCageCName;
                                 _dataHeader.wCustWinLossDiffStr = pRt.pCustWinLossDiffStr;
 
-                                List<SMSAgentFollowModel> _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
                                 _dataHeader.wSMSAgentFollowList = _agentFollowLst;
                                 List<SMSAgentAuthModel> _agentAuthLst = _SMSAgentAuthBoss.Select(s => s.CastWithPropertyNames<SMSAgentAuthModel>()).ToList();
                                 _dataHeader.wSMSAgentAuthLst = _agentAuthLst;

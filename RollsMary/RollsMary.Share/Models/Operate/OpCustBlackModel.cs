@@ -15,6 +15,9 @@ namespace RollsMary.Share.Models {
         [DataMember]
         public string IsFromParam { get; set; }
 
+        [DataMember]
+        public string NickName { get; set; }
+
 
 
     }

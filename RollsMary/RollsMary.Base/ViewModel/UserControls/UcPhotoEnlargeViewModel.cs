@@ -737,25 +737,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wFileExtension = Path.GetExtension(_fileDialog.FileName);
                     wFileExtension = wFileExtension.Trim('.');
 
-                    System.Windows.Controls.Image _image = new System.Windows.Controls.Image();
-                    _image.Source = wPhotoImage;
+                    //System.Windows.Controls.Image _image = new System.Windows.Controls.Image();
+                    //_image.Source = wPhotoImage;
 
-                    if (isResize) {
-                        int _longSide = Math.Max(wPhotoImage.PixelHeight, wPhotoImage.PixelWidth);
-                        double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
-                        wPhotoImage.DecodePixelHeight = (int)(wPhotoImage.PixelHeight * _ratio);
-                        wPhotoImage.DecodePixelWidth = (int)(wPhotoImage.PixelWidth * _ratio);
-                        //wPhoto.EndInit();
+                    //if (isResize) {
+                    //    int _longSide = Math.Max(wPhotoImage.PixelHeight, wPhotoImage.PixelWidth);
+                    //    double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
+                    //    wPhotoImage.DecodePixelHeight = (int)(wPhotoImage.PixelHeight * _ratio);
+                    //    wPhotoImage.DecodePixelWidth = (int)(wPhotoImage.PixelWidth * _ratio);
+                    //    //wPhoto.EndInit();
 
-                        byte[] data;
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(wPhotoImage));
-                        using (MemoryStream ms = new MemoryStream()) {
-                            encoder.Save(ms);
-                            data = ms.ToArray();
-                            wBytePhoto = data;
-                        }
-                    }
+                    //    byte[] data;
+                    //    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                    //    encoder.Frames.Add(BitmapFrame.Create(wPhotoImage));
+                    //    using (MemoryStream ms = new MemoryStream()) {
+                    //        encoder.Save(ms);
+                    //        data = ms.ToArray();
+                    //        wBytePhoto = data;
+                    //    }
+                    //}
                     if (IsAutoSave) {
                         SaveFile();
                     }

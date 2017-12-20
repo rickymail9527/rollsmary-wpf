@@ -93,6 +93,13 @@ namespace CRM.Master.ViewModel {
                 Set(() => IsActive, ref __isActive, value);
             }
         }
+        private string __cityName;
+        public string CityName {
+            get { return __cityName; }
+            set {
+                Set(() => CityName, ref __cityName, value);
+            }
+        }
         private Option __selectedCity;
         public Option SelectedCity {
             get { return this.__selectedCity; }
@@ -185,6 +192,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //城市
+            if (SelectedCity == null) {
+                if (!string.IsNullOrWhiteSpace(CityName) && AirportCityLst != null && AirportCityLst.Count > 0) {
+                    if (AirportCityLst.Where(obj => obj.Title == CityName).ToList().Count == 0) {
+                        CityName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCity)));
+                        return false;
+                    } else {
+                        SelectedCity = AirportCityLst.Where(dl => dl.Title == CityName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CityName) && (AirportCityLst == null || AirportCityLst.Count == 0)) {
+                    CityName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCity)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(AirportResultData.wCName) || AirportResultData.wCName.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wCName)));
                 return false;

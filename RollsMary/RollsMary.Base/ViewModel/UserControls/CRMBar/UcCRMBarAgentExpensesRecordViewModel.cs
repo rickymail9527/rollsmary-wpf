@@ -52,6 +52,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -166,48 +174,56 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public async void GetAgentShoppingRecord(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn,
-                ShowLang = "zh-TW"
-            };
-            try {
-                GetAgentShoppingRecordRp _rtn = await __repository.GetAgentShoppingRecordAsync(_rt);
-                if (_rtn.wData != null) {
-                    ObservableCollection<SUNCRM_GetAgentShoppingRecordResult> __AgentShoppingRecordResultLst = new ObservableCollection<SUNCRM_GetAgentShoppingRecordResult>(_rtn.wData);
-                    ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").Select(s => new ShoppingRecordModel() {
-                        wItemName = s.wItemName,
-                        wOrderDateTime = s.wUpdDt,
-                        //wPurchaseOrderNo = s.wPurchaseOrderNo,
-                        wQty = s.wQty,
-                        wStatus = s.wStatus,
-                        wUpdByName = s.wUpdByName,
-                        wUpdDt = s.wUpdDt,
-                        wWarehouseName = s.wWarehouseName
-                    }).ToList();
-                    wActiveCount = "(" + ActiveShoppingRecordList.Count + ")";
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-                    ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").Select(s => new ShoppingRecordModel() {
-                        wItemName = s.wItemName,
-                        wOrderDateTime = s.wUpdDt,
-                        //wPurchaseOrderNo = s.wPurchaseOrderNo,
-                        wQty = s.wQty,
-                        wStatus = s.wStatus,
-                        wUpdByName = s.wUpdByName,
-                        wUpdDt = s.wUpdDt,
-                        wWarehouseName = s.wWarehouseName
-                    }).ToList();
-                    wClosedCount = "(" + ClosedShoppingRecordList.Count + ")";
+            if (IsShowTab) {
+
+                IsBusy = true;
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn,
+                    ShowLang = "zh-TW"
+                };
+                try {
+                    GetAgentShoppingRecordRp _rtn = await __repository.GetAgentShoppingRecordAsync(_rt);
+                    if (_rtn.wData != null) {
+                        ObservableCollection<SUNCRM_GetAgentShoppingRecordResult> __AgentShoppingRecordResultLst = new ObservableCollection<SUNCRM_GetAgentShoppingRecordResult>(_rtn.wData);
+                        ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").Select(s => new ShoppingRecordModel() {
+                            wItemName = s.wItemName,
+                            wOrderDateTime = s.wUpdDt,
+                            //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                            wQty = s.wQty,
+                            wStatus = s.wStatus,
+                            wUpdByName = s.wUpdByName,
+                            wUpdDt = s.wUpdDt,
+                            wWarehouseName = s.wWarehouseName
+                        }).ToList();
+                        wActiveCount = "(" + ActiveShoppingRecordList.Count + ")";
+
+                        ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").Select(s => new ShoppingRecordModel() {
+                            wItemName = s.wItemName,
+                            wOrderDateTime = s.wUpdDt,
+                            //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                            wQty = s.wQty,
+                            wStatus = s.wStatus,
+                            wUpdByName = s.wUpdByName,
+                            wUpdDt = s.wUpdDt,
+                            wWarehouseName = s.wWarehouseName
+                        }).ToList();
+                        wClosedCount = "(" + ClosedShoppingRecordList.Count + ")";
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -245,6 +261,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_EXPENSES":
                     IsShowTab = !IsShowTab;
+                    if (IsShowTab) {
+                        GetAgentShoppingRecord(wAgentCodeIn);
+                    }
                     break;
                 case "SHOWACTIVE":
                     IsShowActiveExpenses = !IsShowActiveExpenses;

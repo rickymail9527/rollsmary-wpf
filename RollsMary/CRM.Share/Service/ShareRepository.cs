@@ -653,6 +653,31 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+
+        public GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt pRt, ActionType pType) {
+            GetTaskSheetUsr_ShareRp _rtn = new GetTaskSheetUsr_ShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetTaskSheetUsr(pRt, pType);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pLstRt) {
+            GetTaskSheetUsrLstRp _rtn = new GetTaskSheetUsrLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTaskSheetUsrLst(pLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #endregion        
 
         #region Restaurant Setting
@@ -1012,9 +1037,9 @@ namespace CRM.Share.Service {
             }
         }
 
-        public GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt) {
+        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetRoomBookingDetails(pRt);
+                return _client.GetRoomBookingRefNoByRid(pRt);
             }
         }
 

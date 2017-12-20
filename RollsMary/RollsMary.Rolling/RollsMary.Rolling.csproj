@@ -336,6 +336,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentBPlayRollInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentExtByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentInfoForRollingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

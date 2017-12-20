@@ -7,8 +7,8 @@ using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
 using System.Transactions;
+using System.Xml.Linq;
 
 namespace CRM.Data.Infos.Other {
     public class OtherInfo {
@@ -333,6 +333,22 @@ namespace CRM.Data.Infos.Other {
             }
         }
 
+        public byte[] GetRptAdvice(GetRptAdviceRt pRt, out string pMsg) {
+            try {
+                using (var dc = new OtherDataContext(_CRMconnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var rltLst = dc.GetRptAdvice(pRt.pDeptCd, pRt.pFromDate, pRt.pToDate, pRt.pAdviceStatus, pRt.pLangCd).ToArray();
+                    string msg = null;
+                    var buffer = new AdviceReport().Export(rltLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptAdvice", e);
+                return null;
+            }
+        }
         #endregion
 
         #region 積分買賣管理
@@ -579,6 +595,23 @@ namespace CRM.Data.Infos.Other {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCompByUserRid", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+
+        public byte[] GetRptComplaint(GetRptComplaintRt pRt, out string pMsg) {
+            try {
+                using (var dc = new OtherDataContext(_CRMconnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var rltLst = dc.GetRptComplaint(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pFromDate, pRt.pToDate, pRt.pComplaintStatus, pRt.pStatus, pRt.pLangCd).ToArray();
+                    string msg = null;
+                    var buffer = new ComplaintReport().Export(rltLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptComplaint", e);
+                return null;
             }
         }
         #endregion

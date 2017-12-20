@@ -173,7 +173,8 @@ namespace RollsMary.Place.Service {
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
         Task<GetCustWinLossTranLogRp> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
         Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
-
-
+        Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt);
+        Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
+        Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType);
     }
 }

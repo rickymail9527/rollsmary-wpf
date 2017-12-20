@@ -1,12 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Security.Cryptography.X509Certificates;
-using System.Reflection;
 using System.IO;
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
     static class CertificateHelper
     {
         /// <summary>

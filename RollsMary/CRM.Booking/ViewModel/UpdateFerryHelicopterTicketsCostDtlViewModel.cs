@@ -372,7 +372,13 @@ namespace CRM.Booking.ViewModel {
                 RaisePropertyChanged("CreatedBy");
             }
         }
-
+        private string __ticketTypeName;
+        public string TicketTypeName {
+            get { return this.__ticketTypeName; }
+            set {
+                Set(() => TicketTypeName, ref __ticketTypeName, value);
+            }
+        }
         private bool __isActive;
         public bool IsActive {
             get { return __isActive; }
@@ -517,6 +523,22 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //船票種類
+            if (SelectedTicketType == null) {
+                if (!string.IsNullOrWhiteSpace(TicketTypeName) && TicketTypeLst != null && TicketTypeLst.Count > 0) {
+                    if (TicketTypeLst.Where(obj => obj.Title == TicketTypeName).ToList().Count == 0) {
+                        TicketTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wFerryTicketType)));
+                        return false;
+                    } else {
+                        SelectedTicketType = TicketTypeLst.Where(dl => dl.Title == TicketTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(TicketTypeName) && (TicketTypeLst == null || TicketTypeLst.Count == 0)) {
+                    TicketTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wFerryTicketType)));
+                    return false;
+                }
+            }
             if (IsFerry) {
                 if (wStartDate == null && IsStartEndDate && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wStartDate)));

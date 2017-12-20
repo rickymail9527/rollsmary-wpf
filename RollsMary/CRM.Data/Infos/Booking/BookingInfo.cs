@@ -4013,24 +4013,8 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string _pXMLStr;
 
-                    XElement _debitCounterRidXML = null;
-                    if (pRt.pDebitCounterRidXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
-                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    XElement _bookingStatusXML = null;
-                    if (pRt.pBookingStatusXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
-                        _bookingStatusXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    _rtnList = _dc.GetRoomBookingDetails(pRt.pOrderNo, pRt.pFromDt, pRt.pToDt, _debitCounterRidXML, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pReqAgentCodeIn, pRt.pReqDeptCode,
-                        pRt.pFollowUpDeptCode, pRt.pAssBookerTel, pRt.pRoomRid, pRt.pRoomNo, pRt.pGetKeyMethod, pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckOutDt, pRt.pHotelBookingRID, pRt.pRoomBookingRID,
-                        pRt.pTravelPkgRid, pRt.pRefNo, pRt.pCounterRid, pRt.pConfirmationNo, pRt.pIsExtension, pRt.pIsConsigned, pRt.pCallCustomer, pRt.pQuickCollectKey, pRt.pIsCleaning, pRt.pNoteRemark,
-                        pRt.pWarmReminderSMS, pRt.pIsConnectedRoom, pRt.pRoomSMSSent, pRt.pSameFloor, pRt.pHasStaffGetKey, _bookingStatusXML, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetRoomBookingDetails(pRt.pBookingRid, pRt.pRoomBookingRID, pRt.pCounterRid, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -4120,7 +4104,54 @@ namespace CRM.Data.Infos.Booking {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRoomBookingLstResult> GetRoomBookingLst(GetRoomBookingLstRt pRt, ref string pMsg) {
+            List<GetRoomBookingLstResult> _rtnList = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string _pXMLStr;
 
+                    XElement _debitCounterRidXML = null;
+                    if (pRt.pDebitCounterRidXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pDebitCounterRidXML).InnerXml;
+                        _debitCounterRidXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    XElement _bookingStatusXML = null;
+                    if (pRt.pBookingStatusXML != null) {
+                        _pXMLStr = Transform.ToXML(pRt.pBookingStatusXML).InnerXml;
+                        _bookingStatusXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtnList = _dc.GetRoomBookingLst(pRt.pRefNo, pRt.pFromDt, pRt.pToDt, pRt.pCheckOutDt, _debitCounterRidXML, pRt.pHotelRid, pRt.pReqAgentCodeIn, pRt.pDebitAgentCodeIn, pRt.pReqDeptCode, pRt.pFollowUpDeptCode,
+                        pRt.pAssBookerTel, pRt.pRoomRid, pRt.pOrderNo, pRt.pConfirmationNo, pRt.pRoomNo, pRt.pGetKeyPasscode, pRt.pGetKeyMethod, pRt.pHasStaffGetKey, pRt.pHasClientGetKey, pRt.pIsExtension, pRt.pIsConsigned,
+                        pRt.pCallCustomer, pRt.pQuickCollectKey, pRt.pIsCleaning, pRt.pNoteRemark, pRt.pWarmReminderSMS, pRt.pIsConnectedRoom, pRt.pRoomSMSSent, pRt.pSameFloor, _bookingStatusXML,
+                        pRt.pCounterRid, pRt.pTravelPkgRid, pRt.pRoomBookingRID, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRoomBookingLst", _ex);
+                throw;
+            }
+        }
+        public List<GetRoomBookingLstByHotelRidResult> GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt, ref string pMsg) {
+            List<GetRoomBookingLstByHotelRidResult> _rtnList = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRoomBookingLstByHotelRid(pRt.pBookingHotelRid, pRt.pBookingRid, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRoomBookingLstByHotelRid", e);
+            }
+
+            return _rtnList;
+        }
         #endregion
 
         public List<GetAllotmentHotelDtl_BookingResult> GetAllotmentHotelDtl(GetAllotmentHotelDtlRt pRt, ref string pMsg) {

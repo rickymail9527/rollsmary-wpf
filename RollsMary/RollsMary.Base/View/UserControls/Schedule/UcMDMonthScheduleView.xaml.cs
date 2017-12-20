@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel.UserControls;
 using System;
 using System.Windows.Controls;
 
@@ -29,8 +30,12 @@ namespace RollsMary.Base.View.UserControls {
                 DevExpress.Xpf.Scheduler.SchedulerControl schl = (DevExpress.Xpf.Scheduler.SchedulerControl)sender;
                 if (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval != null) {
                     DateTime _dt = (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval).Start;
-                    MDMthSchedulerSelectionChangedMessage _message = new MDMthSchedulerSelectionChangedMessage() { wStartDate = _dt };
-                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
+                    // MDMthSchedulerSelectionChangedMessage _message = new MDMthSchedulerSelectionChangedMessage() { wStartDate = _dt, pGuid =  Guid.NewGuid() };
+                    // GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
+                    var _vm = this.DataContext as UcMDMonthScheduleViewModel;
+                    if (_vm != null) {
+                        _vm.LoadSelectionChanged(_dt, Guid.NewGuid());
+                    }
                 }
             }
 
