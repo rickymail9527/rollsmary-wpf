@@ -1219,7 +1219,7 @@ namespace CRM.Inventory.ViewModel {
             } else {
                 StockSalesResultData = new GetStockSalesResult {
                     wOutWarehouseRid = 0,
-                    wPaymentMethod = string.Empty,
+                    wPaymentMethod = "GC",
                     wGiftReasonCd = string.Empty,
                     wRefNo = "",
                     wDebitAgentCodeIn = string.Empty,
@@ -1262,7 +1262,7 @@ namespace CRM.Inventory.ViewModel {
                 IsEnable_SalesDateTime = true;
                 IsEnable_DebitDate = true;
                 SelectedCancelReasonCd = string.Empty;
-
+                SelectedPaymentMethod = StockSalesResultData.wPaymentMethod;
 
 
 
