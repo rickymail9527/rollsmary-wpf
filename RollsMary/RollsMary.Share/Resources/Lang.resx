@@ -24340,4 +24340,7 @@
   <data name="global_msgInfoSimilarCustBlackList" xml:space="preserve">
     <value>該客人於戶口:{0} 客人:{1} 為黑名單</value>
   </data>
+  <data name="txtSimilarCustMappingInfo" xml:space="preserve">
+    <value>關聯相似客人</value>
+  </data>
 </root>

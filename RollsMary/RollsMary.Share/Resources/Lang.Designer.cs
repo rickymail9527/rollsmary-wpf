@@ -40360,6 +40360,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 關聯相似客人.
+        /// </summary>
+        public static string txtSimilarCustMappingInfo {
+            get {
+                return ResourceManager.GetString("txtSimilarCustMappingInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新加坡.
         /// </summary>
         public static string txtSingapore {

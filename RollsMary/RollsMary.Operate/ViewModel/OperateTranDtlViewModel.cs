@@ -2392,7 +2392,7 @@ namespace RollsMary.Operate.ViewModel {
             if (SysInfo.IsOK(_rp.msg)) {
                 SavePhotoFile(_rp.wDtlRID);
                 SaveFaceProcessData(_rp.wDtlRID);
-                SetCustomerMapping();
+                SaveCustomerMapping();
                 SaveCustPhoto(_rp.wDtlRID, _rp.wOpeateTranDtlResult.wRefNo);
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
@@ -2541,9 +2541,19 @@ namespace RollsMary.Operate.ViewModel {
 
         }
 
-        private async void SetCustomerMapping() {
-            if (__customerMappingByCustRIDLst != null && __customerMappingByCustRIDLst.Where(r => r.wCustomerRID == OperateTranDtl.wCustomerRID && (r.RecordState == "I" || r.RecordState == "D")).Count() > 0) {
-                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = __customerMappingByCustRIDLst.Where(r => r.RecordState == "I" || r.RecordState == "D").ToArray(), bMainCompNo = LoginInfo.wCompNo };
+        private async void SaveCustomerMapping() {
+            if (__customerMappingByCustRIDLst != null && __customerMappingByCustRIDLst.Where(r => r.wCustomerRID == OperateTranDtl.wCustomerRID && r.wCustomerRID != r.wMappingCustRID && (r.RecordState == "I" || r.RecordState == "D")).Count() > 0) {
+                GetCustomerMappingByCustRIDResult[] _lst = (from o in __customerMappingByCustRIDLst
+                                                            where o.wCustomerRID != o.wMappingCustRID && (o.RecordState == "I" || o.RecordState == "D")
+                                                            select new GetCustomerMappingByCustRIDResult {
+                                                                RowID = o.RowID,
+                                                                wCustomerRID = o.wCustomerRID,
+                                                                wMappingCustRID = o.wMappingCustRID,
+                                                                wUpdBy = o.wUpdBy,
+                                                                wUpdDt = o.wUpdDt,
+                                                                RecordState = o.RecordState
+                                                            }).ToArray();
+                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = _lst, bMainCompNo = LoginInfo.wCompNo };
                 OperateDbService.OnlyMsgRp _rp = await __repositoryDb.SetCustomerMapping(_rt);
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

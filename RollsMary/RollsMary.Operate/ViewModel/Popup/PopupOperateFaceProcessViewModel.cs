@@ -56,10 +56,11 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 if (OperateTranDtl.RowID > 0) {
                     VisOperateCustPhotoDtl = Visibility.Visible;
                     VisOpCustPhotoLbx = Visibility.Visible;
-                    VisCustMapping = Visibility.Visible;
                     LoadOpCustPhotoDt();
-                    LoadCustomerMappingByCustRID();
+
                 }
+                VisCustMapping = Visibility.Visible;
+                LoadCustomerMappingByCustRID();
             }
 
             base.Preload();
@@ -688,7 +689,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 } else {
                     SetOperateTranFaceRt _rt = new SetOperateTranFaceRt() { pOperateTranDtlRID = OperateTranDtl.RowID, pFaceData = UploadPhotoLst.ToList().Select(s => s._opFaceModel).ToArray() };
                     OnlyMsgRp _rp = await __repositoryDb.SetOperateTranFace(_rt);
-                    SetCustomerMapping();
+                    SaveCustomerMapping();
                     if (SysInfo.IsOK(_rp.msg)) {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         //   ParamOut = new PopuOpIdentifyFaceCustModel() { wCustCName = OpIdentifyFaceCustModelLst.Select(s => s.wCustCName).FirstOrDefault() };
@@ -704,9 +705,20 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private async void SetCustomerMapping() {
-            if (GetCustomerMappingLst != null && GetCustomerMappingLst.Where(r => r.RecordState == "I" || r.RecordState == "D").Count() > 0) {
-                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = GetCustomerMappingLst.Where(r => r.RecordState == "I" || r.RecordState == "D").ToArray(), bMainCompNo = LoginInfo.wCompNo };
+        private async void SaveCustomerMapping() {
+            if (GetCustomerMappingLst != null && GetCustomerMappingLst.Where(r => r.wCustomerRID != r.wMappingCustRID && (r.RecordState == "I" || r.RecordState == "D")).Count() > 0) {
+                GetCustomerMappingByCustRIDResult[] _lst = (from o in GetCustomerMappingLst
+                                                            where o.wCustomerRID != o.wMappingCustRID && (o.RecordState == "I" || o.RecordState == "D")
+                                                            select new GetCustomerMappingByCustRIDResult {
+                                                                RowID = o.RowID,
+                                                                wCustomerRID = o.wCustomerRID,
+                                                                wMappingCustRID = o.wMappingCustRID,
+                                                                wUpdBy = o.wUpdBy,
+                                                                wUpdDt = o.wUpdDt,
+                                                                RecordState = o.RecordState
+                                                            }).ToArray();
+
+                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = _lst, bMainCompNo = LoginInfo.wCompNo };
                 try {
                     IsSCBusy = true;
                     OperateDbService.OnlyMsgRp _rp = await __repositoryDb.SetCustomerMapping(_rt);

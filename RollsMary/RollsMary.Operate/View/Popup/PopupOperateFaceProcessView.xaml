@@ -271,7 +271,7 @@
                                         Command="{Binding ShowDtl_Command}"
                                         CommandParameter="CUSTMAPPING"
                                         Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateCustPhotoDtl}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSimilarCustMappingInfo}" />
                                 </StackPanel>
                             </Border>
                             <StackPanel

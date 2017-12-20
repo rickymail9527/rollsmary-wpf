@@ -450,7 +450,7 @@ namespace RollsMary.Operate.View.UserControls {
             };
             GetCustomerMappingLstRp _rtn = await __repository.GetCustomerMappingLst(_rt);
             if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
-                BlackCustomerMappingData = _rtn.wLst.Where(r => r.wMappingCustRID != wCustomerRID && r.wMappingIsBlackList == 'Y').FirstOrDefault();
+                BlackCustomerMappingData = _rtn.wLst.Where(r => r.wMappingCustRID != wCustomerRID && (r.wIsBlackList == 'Y' || r.wMappingIsBlackList == 'Y')).FirstOrDefault();
             }
         }
 
