@@ -308,8 +308,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 isVisbrdStoreLock = (AgentData.wStoreLock == 'Y') ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdMissingIVRPwd = string.IsNullOrEmpty(AgentData.wIVRPwd) ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdMarketLevelType = (AgentData.wMarketLevelType != "EMPTY") ? Visibility.Visible : Visibility.Collapsed;
-
-                ShowAgentRemark();
+                Console.WriteLine("Before ShowAgentRemark");
+                Task.Run(() => ShowAgentRemark());
+                Console.WriteLine("After ShowAgentRemark");
                 //if (!string.IsNullOrEmpty(__ParentFunctionCd) && AgentData != null && ((AgentData.wHighImportance ?? 0) > 0 || AgentData.wHasLabel == "Y")) {
                 //    Vis_AgentRemark = true;
 
