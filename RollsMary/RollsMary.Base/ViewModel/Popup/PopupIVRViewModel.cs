@@ -1612,6 +1612,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             try {
                 string _tel = IVRAuthPerson.wTel;
                 string _action = "";
+                bool _IsPassReset = false;
 
                 if (string.IsNullOrEmpty(_tel)) {
                     ShowMessage(DialogType.Warning, Lang.global_txtAgent + Lang.txtNo + Lang.global_txtTelNo);
@@ -1638,6 +1639,18 @@ namespace RollsMary.Base.ViewModel.Popup {
                 switch (IVRType) {
                     case IVRType.CHECKING_PWD:
                         _action = "P";
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+
+                        if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IS_MUST_CHANGE_IVR" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") &&
+                            !string.IsNullOrEmpty(IVRAuthPerson.wIVRPwd) &&
+                            (!Check_PWDFormat(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd)))) {
+                            _action = "C";
+                            _IsPassReset = true;
+                        }
+
                         break;
                     case IVRType.FIRST_SET_PWD:
                         _action = "R";
@@ -1678,7 +1691,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             if (_rt.pGuid == "") {
                                 SysInfo.CiscoAppIVR = null;
-                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID };
+                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
                             }
 
                             Messenger.Default.Send(new CiscoStatusMessage {
@@ -1706,11 +1719,24 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             try {
                 string _action = "";
+                bool _IsPassReset = false;
 
                 // Set action
                 switch (IVRType) {
                     case IVRType.CHECKING_PWD:
                         _action = "P";
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+
+                        if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IS_MUST_CHANGE_IVR" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") &&
+                            !string.IsNullOrEmpty(IVRAuthPerson.wIVRPwd) &&
+                            (!Check_PWDFormat(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd)))) {
+                            _action = "C";
+                            _IsPassReset = true;
+                        }
+
                         break;
                     case IVRType.FIRST_SET_PWD:
                         _action = "R";
@@ -1719,6 +1745,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         _action = "C";
                         break;
                 }
+
 
                 GetAgent_ByKeyRp_Base _u = __repository.GetAgent_ByKey(new GetByAgentCodeIn_Base() { pAgentCodeIn = IVRAuthPerson.wAgentCodeIn });
 
@@ -1775,7 +1802,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         if (_rt.pGuid == "") {
                             SysInfo.CiscoAppIVR = null;
-                            SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID };
+                            SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
                         }
 
                         Messenger.Default.Send(new CiscoStatusMessage {
@@ -1803,12 +1830,27 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
 
             string generatedGUID = "";
-
             string _action = "";
+            bool _IsPassReset = false;
+
+
             // Set action
             switch (IVRType) {
                 case IVRType.CHECKING_PWD:
                     _action = "P";
+
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt;
+
+
+                    if (((SysInfo.mSysTable.Where(x => x.wItemCode == "IS_MUST_CHANGE_IVR" && x.wCompNo == 0 && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y") &&
+                        !string.IsNullOrEmpty(IVRAuthPerson.wIVRPwd) &&
+                        (!Check_PWDFormat(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd)))) {
+                        _action = "C";
+                        _IsPassReset = true;
+                    }
+
+
                     break;
                 case IVRType.FIRST_SET_PWD:
                     _action = "R";
@@ -1871,7 +1913,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             if (_rt.pGuid == "") {
                                 SysInfo.CiscoAppIVR = null;
-                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID };
+                                SysInfo.CiscoAppIVR = new CiscoModel() { Guid = _rp.Guid, AgentCodeIn = _rt.pRequestAgentCodeIn, AgentCode = IVRAuthPerson.wAgentCode_Display, AgentIVR = IVRAuthPerson.wIVRPwd, TargetAgentCodeIn = __PageAgentCodeIn, TelExt = LoginInfo.TelExt, Status = "1200", RequestID = _requestLst.wRequestID, IsPassReset = _IsPassReset };
                             }
 
                             Messenger.Default.Send(new CiscoStatusMessage {
@@ -2618,7 +2660,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                         ShowMessage(DialogType.Information, pMessage.Message);
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
-                        SysInfo.CiscoAppIVR = null;
+                        if (!SysInfo.CiscoAppIVR.IsPassReset) {
+                            SysInfo.CiscoAppIVR = null;
+                        }
                         ShowMessage(DialogType.Information, pMessage.Message);
                         PopupClose(true);
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
