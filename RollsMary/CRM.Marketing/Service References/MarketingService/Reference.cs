@@ -4722,6 +4722,9 @@ namespace CRM.Marketing.MarketingService {
         private string wCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4792,6 +4795,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCategoryField, value) != true)) {
                     this.wCategoryField = value;
                     this.RaisePropertyChanged("wCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }
@@ -5052,6 +5068,9 @@ namespace CRM.Marketing.MarketingService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCorpEventRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5113,6 +5132,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }
@@ -5294,6 +5326,9 @@ namespace CRM.Marketing.MarketingService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCorpEventRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5358,6 +5393,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }
@@ -11020,6 +11068,9 @@ namespace CRM.Marketing.MarketingService {
         private string wCategoryNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11106,6 +11157,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCategoryNameField, value) != true)) {
                     this.wCategoryNameField = value;
                     this.RaisePropertyChanged("wCategoryName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }
@@ -11345,6 +11409,9 @@ namespace CRM.Marketing.MarketingService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCorpEventRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11435,6 +11502,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
                     this.wCNameField = value;
                     this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }
@@ -11629,6 +11709,9 @@ namespace CRM.Marketing.MarketingService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCfmGuestAttendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCorpEventRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11696,6 +11779,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCfmGuestAttend {
+            get {
+                return this.wCfmGuestAttendField;
+            }
+            set {
+                if ((this.wCfmGuestAttendField.Equals(value) != true)) {
+                    this.wCfmGuestAttendField = value;
+                    this.RaisePropertyChanged("wCfmGuestAttend");
                 }
             }
         }

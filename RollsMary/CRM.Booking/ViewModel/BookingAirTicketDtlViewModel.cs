@@ -1698,7 +1698,18 @@ namespace CRM.Booking.ViewModel {
                     } else {
                         _tmpRouteLst.AddRange(__passengerRouteList);
                     }
-                    //_tmpRouteLst.AddRange(__passengerRouteList);
+                }
+
+                // 如果小單（乘客）沒有航線，根據大單創建航線
+                if (PassengerInfoListData?.Count > 0) {
+                    foreach (var item in PassengerInfoListData.Where(item => _tmpRouteLst.Any(rout => rout.wTypeRid == item.wPassengerSeqNo.GetValueOrDefault(0) && rout.wType == "PASSENGER") == false)) {
+                        foreach (var rout in _tmpRouteLst.Where(rout => rout.wType == "AIRTICKET").Select(rout => RollsMary.Share.Utils.CloneObject(rout) as GetAirTicketRouteLstResult).ToList()) {
+                            rout.RowID = -1;
+                            rout.wType = "PASSENGER";
+                            rout.wTypeRid = item.wPassengerSeqNo.GetValueOrDefault(0);
+                            _tmpRouteLst.Add(rout);
+                        }
+                    }
                 }
 
                 ActionBookingAirTicketResultData.pAirTicketRoutessResult = _tmpRouteLst.ToArray();
@@ -2937,7 +2948,7 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
                 }
-                if (_passengerDetailsByBookingIdResult.wIsWaiting != _editedPassengerData.GetPassengerDetailsResult?.wIsWaiting) {
+                if (__isPassengerInfoWT) {
                     if (string.IsNullOrEmpty(__personRidWT)) {
                         __personRidWT += _param.bRowID.ToString();
                     } else {

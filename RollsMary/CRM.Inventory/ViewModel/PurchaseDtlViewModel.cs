@@ -934,7 +934,7 @@ namespace CRM.Inventory.ViewModel {
                         GetPurchaseDtlLstResult _rc = new GetPurchaseDtlLstResult();
                         _rc = Utils.CastWithPropertyNames<GetPurchaseDtlLstResult>(result);
 
-                        _rc.RowID = 0;
+                        _rc.RowID = -1;
                         _rc.wPurchaseRid = 0;
                         _rc.wConfirmQty = 0;
                         _rc.wStockInQty = 0;
@@ -944,8 +944,8 @@ namespace CRM.Inventory.ViewModel {
                         PurchaseConfirmQtyDtlLstData.Add(_rc);
                     }
 
-                    // Update the final Qty in Details
-                    PurchaseConfirmQtyDtlLstData.Where(q => q.wBal > 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
+                    // Update the final Qty in Details   
+                    PurchaseConfirmQtyDtlLstData.Where(q => q.RowID >= 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
                     if (PurchaseConfirmQtyDtlLstData != null && PurchaseConfirmQtyDtlLstData.Count > 0) {
                         decimal _totalCost = 0;
                         _totalCost = PurchaseConfirmQtyDtlLstData.Where(q => q.RecordState == "U" || q.wQty == q.wConfirmQty).Sum(u => u.wUnitCost * u.wQty * u.wCurrRate);
