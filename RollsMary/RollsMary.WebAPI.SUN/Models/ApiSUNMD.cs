@@ -122,6 +122,17 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "wMDContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
     }
+
+    public class GetAgentActivityByDateRt {
+        [JsonProperty(PropertyName = "agentList")]
+        public List<AgentModel> pAgentList { get; set; }
+
+        [JsonProperty(PropertyName = "fmDate")]
+        public SetMDContactNotesDataModel pFromDate { get; set; }
+
+        [JsonProperty(PropertyName = "toDate")]
+        public SetMDContactNotesDataModel pToDate { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -184,6 +195,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetProcessMDContactNotesRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetTripEventResultModel result { get; set; }
+    }
+
+    public class GetAgentActivityByDateRp {
+        [JsonProperty(PropertyName = "agentList")]
+        List<GetAgentActivityByDateDataModel> wAgentActivityByDateLst { get; set; }
     }
     #endregion
 
@@ -536,6 +552,78 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long? wMDFollowBy { get; set; }
         [JsonProperty(PropertyName = "wUpdBy")]
         public long wMDUpdBy { get; set; }
+    }
+
+    public class AgentModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+    }
+
+    public class GetAgentActivityByDateDataModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string wAgentCodeIn_Display { get; set; }
+
+        [JsonProperty(PropertyName = "agentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "agentMDBossCName")]
+        public string wAgentMDBossCName { get; set; }
+
+        [JsonProperty(PropertyName = "isOnfloor")]
+        public string wIsOnfloor { get; set; }
+
+        [JsonProperty(PropertyName = "taskList")]
+        public List<ActivityModel> wActivityLst { get; set; }
+    }
+
+    public class ActivityModel {
+        [JsonProperty(PropertyName = "activityRowId")]
+        public long wActivityRowId { get; set; }
+
+        [JsonProperty(PropertyName = "isFullControlBySunpeople")]
+        public string wIsFullControlBySunpeople { get; set; }
+
+        [JsonProperty(PropertyName = "reminder")]
+        public string wReminder { get; set; }
+
+        [JsonProperty(PropertyName = "categoryType")]
+        public string wCategoryType { get; set; }
+
+        [JsonProperty(PropertyName = "categoryDetailType")]
+        public string wCategoryDetailType { get; set; }
+
+        [JsonProperty(PropertyName = "date")]
+        public DateTime? wDate { get; set; }
+
+        [JsonProperty(PropertyName = "startDatetime")]
+        public DateTime? wStartDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "endDatetime")]
+        public DateTime? wEndDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "regionList")]
+        public List<RegionModel> wRegionList { get; set; }
+
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "locationName")]
+        public string wLocationName { get; set; }
+
+        [JsonProperty(PropertyName = "shortRemark")]
+        public string wShortRemark { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "tripName")]
+        public string wTripName { get; set; }
     }
     #endregion
 
