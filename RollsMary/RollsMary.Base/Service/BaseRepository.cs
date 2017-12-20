@@ -66,6 +66,19 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt) {
+            GetAgentFurtherInfoByAgentCodeUCRp _rtn = new GetAgentFurtherInfoByAgentCodeUCRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentFurtherInfoByAgentCodeUC(pGetAgentFurtherInfoByAgentCodeUCRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt) {
             GetAgentFurtherInfoByAgentCodeUCRp _rtn = new GetAgentFurtherInfoByAgentCodeUCRp();
             using (var _client = CreateClient()) {
@@ -658,7 +671,20 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryList(GetAgentRemarkHistoryRt pRt) {
+        public GetAgentRemarkHistoryRp GetAgentRemarkHistoryList(GetAgentRemarkHistoryRt pRt) {
+            GetAgentRemarkHistoryRp _rtn = new GetAgentRemarkHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentRemarkHistoryList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryListAsync(GetAgentRemarkHistoryRt pRt) {
             GetAgentRemarkHistoryRp _rtn = new GetAgentRemarkHistoryRp();
             using (var _client = CreateClient()) {
                 try {
