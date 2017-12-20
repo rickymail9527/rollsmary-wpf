@@ -325,6 +325,8 @@
     <Content Include="ExcelTemplate\RptAgentPointDtl.xlsx" />
     <DesignData Include="DBConfigForAll.config" />
     <Content Include="ExcelTemplate\RptPlaceDtlChange.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRollingShareTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
