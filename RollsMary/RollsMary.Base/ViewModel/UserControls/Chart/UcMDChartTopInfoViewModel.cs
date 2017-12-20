@@ -2,6 +2,7 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Helpers;
 using RollsMary.Base.Service;
+using RollsMary.Base.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -9,6 +10,7 @@ using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls.Chart {
@@ -282,6 +284,17 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 return _selectTeamLstCommand;
             }
         }
+        private ICommand _PopUpMDCustomerTargetCommand;
+        public ICommand PopUpMDCustomerTargetCommand {
+            get {
+                if (_PopUpMDCustomerTargetCommand == null) {
+                    _PopUpMDCustomerTargetCommand = new RelayCommand(() => OnPopUpMDCustomerTargetCommand());
+                }
+                return _PopUpMDCustomerTargetCommand;
+            }
+        }
+
+
 
         private string _goalPercent;
         public string GoalPercent {
@@ -445,5 +458,15 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 CreatePopup(typeof(RollsMary.Base.View.Popup.PopupTeamMemberListView), "TeamMemberList", _param, true, ActionType.NONE, false);
             }
         }
+
+        private void OnPopUpMDCustomerTargetCommand() {
+
+            if (this.TopAccountData != null) {
+                CreatePopupCustom(typeof(PopUpMDCustomerTargetView), this.FunctionCd,
+                     new ModelBase() { bData = this.TopAccountData },
+                     false, ActionType.NONE, false, false, false, ScrollBarVisibility.Auto, Lang.txtTarget);
+            }
+        }
+
     }
 }

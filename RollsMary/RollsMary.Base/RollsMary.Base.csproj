@@ -366,6 +366,7 @@
     <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDeviceSelectorViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupIVRStatusViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpMDCustomerTargetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMDLeaveFollowReminderViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentRelateViewModel.cs" />
@@ -520,6 +521,9 @@
     <Compile Include="View\Popup\PopupIVRViewV2.xaml.cs">
       <DependentUpon>PopupIVRViewV2.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopUpMDCustomerTargetView.xaml.cs">
+      <DependentUpon>PopUpMDCustomerTargetView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupMDLeaveFollowReminderView.xaml.cs">
       <DependentUpon>PopupMDLeaveFollowReminderView.xaml</DependentUpon>
     </Compile>
@@ -608,6 +612,10 @@
       <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
     </Compile>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

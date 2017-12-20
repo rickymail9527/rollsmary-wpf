@@ -772,7 +772,7 @@
                                 Grid.Column="11"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
-                                <Button Style="{StaticResource ButtonStyle_Info}" />
+                                <Button Style="{StaticResource ButtonStyle_Info}" Command="{Binding PopUpMDCustomerTargetCommand}"/>
                             </StackPanel>
                         </Grid>
                     </Border>
