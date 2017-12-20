@@ -628,6 +628,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTran.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptSettleTranInstantLst.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptSuggestTranStatistic.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRollTranNationLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptUserEnquiryLog.cs" />
     <Compile Include="Infos\Report\BaseActiveReport.cs" />
     <Compile Include="Infos\Report\BaseExcelReport.cs" />

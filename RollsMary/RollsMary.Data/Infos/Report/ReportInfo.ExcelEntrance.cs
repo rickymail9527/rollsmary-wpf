@@ -416,6 +416,10 @@ namespace RollsMary.Data.Infos {
                 case "RUSERENQUIRYLOGRPT":
                     _rpt = new ExRptUserEnquiryLog(__valCollect);
                     break;
+
+                case "RROLLTRANNATIONLOGRPT":
+                    _rpt = new ExRptRollTranNationLog(__valCollect);
+                    break;
                 #endregion Grp_Record_Log
 
                 #region 借貸批額報表(RPTCREDITTRANRPT)
@@ -1155,8 +1159,8 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptGamblingIOU(__valCollect);
                     break;
                 #endregion
-				
- 				#region 場面數修改明細報表(PLACEDTLCHGRPT)
+
+                #region 場面數修改明細報表(PLACEDTLCHGRPT)
                 // 場面數修改明細報表
                 case "PLACEDTLCHGRPT":
                     _rpt = new ExRptPlaceDtlChange(__valCollect);

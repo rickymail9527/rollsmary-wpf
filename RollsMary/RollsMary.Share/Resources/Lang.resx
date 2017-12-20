@@ -24842,5 +24842,10 @@
   <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
     <value>場面數修改明細報表</value>
   </data>
- 
+  <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
+    <value>帳房轉碼省/縣/市報表</value>
+  </data>
+  <data name="typeRROLLTRANNATIONLOGRPT_Report" xml:space="preserve">
+    <value>帳房轉碼省/縣/市報表</value>
+  </data>
 </root>
