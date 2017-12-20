@@ -166,6 +166,12 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Visibility _isShowUser;
+        public Visibility IsShowUser {
+            get { return _isShowUser; }
+            set { Set(() => IsShowUser, ref _isShowUser, value); }
+        }
+
         private bool __IsEnableTopSection;
         public bool IsEnableTopSection {
             get { return __IsEnableTopSection; }
@@ -306,6 +312,17 @@ namespace CRM.Inventory.ViewModel {
             get { return this._SelectedMovementStatus; }
             set {
                 Set(() => SelectedMovementStatus, ref _SelectedMovementStatus, value);
+                if (_SelectedMovementStatus == "OPEN") {
+                    IsShowUser = Visibility.Collapsed;
+                } else {
+                    IsShowUser = Visibility.Visible;
+                }
+                if (_SelectedMovementStatus == "STOCK_OUT" && StockMovementResultData?.wOutDt == null) {
+                    StockMovementResultData.wOutDt = DateTime.UtcNow.AddHours(8);
+                }
+                if (_SelectedMovementStatus == "STOCK_IN" && StockMovementResultData?.wInDt == null) {
+                    StockMovementResultData.wInDt = DateTime.UtcNow.AddHours(8);
+                }
             }
         }
 
@@ -456,6 +473,8 @@ namespace CRM.Inventory.ViewModel {
             isReadOnly = false;
             _currentDeptCd = "";
 
+            IsShowUser = Visibility.Collapsed;
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     LoadData(ParamIn.bRowID);
@@ -540,6 +559,10 @@ namespace CRM.Inventory.ViewModel {
                         SelectedOuthouse = OutWarehouseLst.Where(obj => obj.Key == SelectedOutWarehouse).FirstOrDefault();
                     }
                 }
+            }
+
+            if (SelectedMovementStatus != "OPEN") {
+                IsShowUser = Visibility.Visible;
             }
 
             IsInitState = false;
@@ -831,10 +854,10 @@ namespace CRM.Inventory.ViewModel {
             } else if (SelectedInWarehouse == SelectedOutWarehouse) {
                 ShowMessage(DialogType.Caution, string.Format("{0}/{1} - {2}", Lang.wInWarehouse, Lang.wOutWarehouse, Lang.msgNotAllowInSame));
                 return false;
-            } else if (UcUserVM_Out == null || UcUserVM_Out.UsrData == null || UcUserVM_Out.UsrData.RowID == 0) {
+            } else if (SelectedMovementStatus == "STOCK_OUT" && (UcUserVM_Out == null || UcUserVM_Out.UsrData == null || UcUserVM_Out.UsrData.RowID == 0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutUsr)));
                 return false;
-            } else if (UcUserVM_In == null || UcUserVM_In.UsrData == null || UcUserVM_In.UsrData.RowID == 0) {
+            } else if (SelectedMovementStatus == "STOCK_IN" && (UcUserVM_In == null || UcUserVM_In.UsrData == null || UcUserVM_In.UsrData.RowID == 0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInUsr)));
                 return false;
             } else if (SelectedMovementStatus == "STOCK_IN" && StockMovementResultData.wInDt == null) {
@@ -930,9 +953,9 @@ namespace CRM.Inventory.ViewModel {
                     StockMovementResultData.wInDt = null;
                 }
                 StockMovementResultData.wOutWarehouseRid = Convert.ToInt64(SelectedOutWarehouse);
-                StockMovementResultData.wOutUsrRid = UcUserVM_Out.UsrData.RowID;
+                StockMovementResultData.wOutUsrRid = UcUserVM_Out?.UsrData?.RowID ?? 0;
                 StockMovementResultData.wInWarehouseRid = Convert.ToInt64(SelectedInWarehouse);
-                StockMovementResultData.wInUsrRid = UcUserVM_In.UsrData.RowID;
+                StockMovementResultData.wInUsrRid = UcUserVM_In?.UsrData?.RowID ?? 0;
                 StockMovementResultData.wMovementStatus = SelectedMovementStatus;
                 StockMovementResultData.wStatus = Convert.ToChar(SelectedStatus);
                 if (ParamIn.bActionType == ActionType.INSERT) {
