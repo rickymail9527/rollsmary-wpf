@@ -146,6 +146,7 @@
     <Compile Include="Model\Extend\GetAgentContactMethodLstByAgentResult.cs" />
     <Compile Include="Model\Extend\GetGroupMarkerSetResult.cs" />
     <Compile Include="Model\Extend\GetRoveListResult.cs" />
+    <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\GetAgentAuthByCodeInResult.cs" />
     <Compile Include="Model\GetCustomerAgentCodeInResult.cs" />
     <Compile Include="Model\IDataService.cs" />
