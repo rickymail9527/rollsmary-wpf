@@ -9,5 +9,11 @@ namespace CRM {
                     action?.Invoke(item);
             }
         }
+
+        public static long TryStrToLong(this string t) {
+            long _long;
+            long.TryParse(t, out _long);
+            return _long;
+        }
     }
 }
