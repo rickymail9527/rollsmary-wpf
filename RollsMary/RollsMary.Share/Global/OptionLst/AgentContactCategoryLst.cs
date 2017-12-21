@@ -22,7 +22,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstWithContactTran.AddRange(__lst);
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count() > 0) {
-                SysInfo.mCRMDBLookup.Where(s => s.wType == "CONTACT_CATEGORY" && s.wLangCd == "zh-tw").ToList().ForEach(s => {
+                SysInfo.mCRMDBLookup.Where(s => s.wType == "CONTACT_CATEGORY").ToList().ForEach(s => {
                     __lstWithContactTran.Add(new Option { Key = s.wCode, Title = s.wTitle });
                 });
             }
