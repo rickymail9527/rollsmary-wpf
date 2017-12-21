@@ -1421,13 +1421,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<GetUsrSMSGroupSet_WebApiResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_ByUser_WebApi")]
-		public ISingleResult<GetUsrSMSTel_ByUser_WebApiResult> GetUsrSMSTel_ByUser_WebApi([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCustomerRid);
-			return ((ISingleResult<GetUsrSMSTel_ByUser_WebApiResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgent_ByKey")]
 		public ISingleResult<GetAgent_ByKeyResult> GetAgent_ByKey([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3897,6 +3890,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNCRM_GetAgentScheduleByDateResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_ByUser_WebApi")]
+		public ISingleResult<GetUsrSMSTel_ByUser_WebApiResult> GetUsrSMSTel_ByUser_WebApi([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCustomerRid);
+			return ((ISingleResult<GetUsrSMSTel_ByUser_WebApiResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -65709,176 +65709,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wSeq != value))
 				{
 					this._wSeq = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetUsrSMSTel_ByUser_WebApiResult
-	{
-		
-		private long _RowID;
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<long> _wCustomerRid;
-		
-		private string _wType;
-		
-		private string _wUserLineGrp;
-		
-		private string _wDialCode;
-		
-		private string _wTel;
-		
-		private string _wSMSGrp;
-		
-		private string _wManageLvlAgentCodeIn;
-		
-		public GetUsrSMSTel_ByUser_WebApiResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRid", DbType="BigInt")]
-		public System.Nullable<long> wCustomerRid
-		{
-			get
-			{
-				return this._wCustomerRid;
-			}
-			set
-			{
-				if ((this._wCustomerRid != value))
-				{
-					this._wCustomerRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserLineGrp", DbType="NVarChar(10)")]
-		public string wUserLineGrp
-		{
-			get
-			{
-				return this._wUserLineGrp;
-			}
-			set
-			{
-				if ((this._wUserLineGrp != value))
-				{
-					this._wUserLineGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(5)")]
-		public string wDialCode
-		{
-			get
-			{
-				return this._wDialCode;
-			}
-			set
-			{
-				if ((this._wDialCode != value))
-				{
-					this._wDialCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wTel
-		{
-			get
-			{
-				return this._wTel;
-			}
-			set
-			{
-				if ((this._wTel != value))
-				{
-					this._wTel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wSMSGrp
-		{
-			get
-			{
-				return this._wSMSGrp;
-			}
-			set
-			{
-				if ((this._wSMSGrp != value))
-				{
-					this._wSMSGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wManageLvlAgentCodeIn", DbType="VarChar(14)")]
-		public string wManageLvlAgentCodeIn
-		{
-			get
-			{
-				return this._wManageLvlAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wManageLvlAgentCodeIn != value))
-				{
-					this._wManageLvlAgentCodeIn = value;
 				}
 			}
 		}
@@ -148383,6 +148213,212 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wTripTitle != value))
 				{
 					this._wTripTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUsrSMSTel_ByUser_WebApiResult
+	{
+		
+		private long _RowID;
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<long> _wCustomerRid;
+		
+		private string _wType;
+		
+		private string _wUserLineGrp;
+		
+		private string _wDialCode;
+		
+		private string _wTel;
+		
+		private string _wSMSGrp;
+		
+		private string _wManageLvlAgentCodeIn;
+		
+		private int _wSeq;
+		
+		private string _wCountryCode;
+		
+		public GetUsrSMSTel_ByUser_WebApiResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerRid", DbType="BigInt")]
+		public System.Nullable<long> wCustomerRid
+		{
+			get
+			{
+				return this._wCustomerRid;
+			}
+			set
+			{
+				if ((this._wCustomerRid != value))
+				{
+					this._wCustomerRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserLineGrp", DbType="NVarChar(10)")]
+		public string wUserLineGrp
+		{
+			get
+			{
+				return this._wUserLineGrp;
+			}
+			set
+			{
+				if ((this._wUserLineGrp != value))
+				{
+					this._wUserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(5)")]
+		public string wDialCode
+		{
+			get
+			{
+				return this._wDialCode;
+			}
+			set
+			{
+				if ((this._wDialCode != value))
+				{
+					this._wDialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wSMSGrp
+		{
+			get
+			{
+				return this._wSMSGrp;
+			}
+			set
+			{
+				if ((this._wSMSGrp != value))
+				{
+					this._wSMSGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wManageLvlAgentCodeIn", DbType="VarChar(14)")]
+		public string wManageLvlAgentCodeIn
+		{
+			get
+			{
+				return this._wManageLvlAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wManageLvlAgentCodeIn != value))
+				{
+					this._wManageLvlAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
+		public int wSeq
+		{
+			get
+			{
+				return this._wSeq;
+			}
+			set
+			{
+				if ((this._wSeq != value))
+				{
+					this._wSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountryCode", DbType="Char(3)")]
+		public string wCountryCode
+		{
+			get
+			{
+				return this._wCountryCode;
+			}
+			set
+			{
+				if ((this._wCountryCode != value))
+				{
+					this._wCountryCode = value;
 				}
 			}
 		}

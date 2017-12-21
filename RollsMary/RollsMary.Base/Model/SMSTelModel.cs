@@ -7,6 +7,21 @@ namespace RollsMary.Base.Model {
         public string wDialCode { get; set; }
         public string wTel { get; set; }
         public int wSeq { get; set; }
+        public string wCountryCode { get; set; }
+        public string wCountryCodeAndDialCode {
+            get {
+                return string.Format("{0},{1}", wCountryCode, wDialCode);
+            }
+            set {
+                if (value != null) {
+                    string[] _strLst = value.Split(',');
+                    if (_strLst.Length == 2) {
+                        wCountryCode = _strLst[0];
+                        wDialCode = _strLst[1];
+                    }
+                }
+            }
+        }
 
         private char _SMS_GRP_ACCOUNT = 'T';
         private char _SMS_GRP_COMMISSION = 'T';

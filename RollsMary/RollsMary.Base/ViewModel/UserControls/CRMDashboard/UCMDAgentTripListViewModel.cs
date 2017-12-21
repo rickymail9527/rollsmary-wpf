@@ -2,7 +2,6 @@
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
-using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -273,6 +272,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             get { return __teamRID; }
             set { Set(() => TeamRID, ref __teamRID, value); }
         }
+
+
+
+        private string __SelectFilterDataStr = "";
+        public string SelectFilterDataStr { get { return __SelectFilterDataStr; } set { Set(() => SelectFilterDataStr, ref __SelectFilterDataStr, value); } }
+
+
         #endregion
         private void onSearchTripListCommand() {
             if (UcMDMonthScheduleVM != null) {
@@ -374,18 +380,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             try {
                 DateTime _dateBegin = new DateTime();
                 DateTime _dateEnd = new DateTime();
+                //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
+                _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
                 if (IsFrmCalendar) {
-                    Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
-                    //改為Load當月的,因為與右邊的Data不一致會引起誤會 2017.12.13
-                    _dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
-                    _dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
+                    // Utils.GetCalendarDate(SelectedDate, ref _dateBegin, ref _dateEnd);
+                    SysInfo.UcMDMthSchdleCurrMth = SelectedDate;
                     UcMDMonthScheduleVM.IsFrmCalendar = true;
                     UcMDMonthScheduleVM.StartTime = _dateBegin;
-                } else {
-                    _dateBegin = UcMDMonthScheduleVM.StartTime;
-                    _dateEnd = _dateBegin.AddDays(34);
                 }
-
+                //else {
+                //    //_dateBegin = UcMDMonthScheduleVM.StartTime;
+                //    //_dateEnd = _dateBegin.AddDays(34);
+                //    //_dateBegin = new DateTime(SelectedDate.Year, SelectedDate.Month, 1);
+                //    //_dateEnd = _dateBegin.AddMonths(1).AddDays(-1);
+                //}
 
                 GetMDAgentTripList_MonthSchedule_MDDRt _rt = new GetMDAgentTripList_MonthSchedule_MDDRt() {
                     //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
@@ -411,6 +420,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                      wTitle = o.wAgentCnt == null ? string.Empty : string.Format("{0}{1}", o.wAgentCnt.ToString(), Lang.txtPerson),
                                                      wStatus = o.wReason
                                                  }).ToList();
+
                     UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -459,6 +469,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
             //if (!IsSingleDateSelected) {
             //    _yearMth = (SelectedDate == null ? string.Empty : SelectedDate.ToString("yyyyMM"));
             //}
+
+            // RollsMary.Share.Global.Func.AddPLogStr("LoadAgentTripList Start " + SelectFilterDataStr);
+
             GetMDAgentTripList_Month_MDDRt _rt = new GetMDAgentTripList_Month_MDDRt() {
                 //pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
                 //pTripType = TripTypeKey,
@@ -698,21 +711,39 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
                     if (_isLoad) {
                         MDAgentTripDataList = _tripDataLst;
+                        if (currDate != null) {
+                            SelectFilterDataStr = currDate.Value.ToString(ConstantString.STR_DATE);
+                        } else {
+                            SelectFilterDataStr = FormatYearMth(yearMth);
+                        }
                     }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     if (MDAgentTripDataList != null) {
                         MDAgentTripDataList.Clear();
-
                     }
-
+                    if (currDate != null) {
+                        SelectFilterDataStr = currDate.Value.ToString(ConstantString.STR_DATE);
+                    } else {
+                        SelectFilterDataStr = FormatYearMth(yearMth);
+                    }
                 }
+
+
 
             } finally {
                 IsAgBusy = false;
             }
 
+        }
+
+        private string FormatYearMth(string pYearMth) {
+            string _format = pYearMth;
+            if (pYearMth.Length == 6) {
+                _format = pYearMth.Substring(0, 4) + "-" + pYearMth.Substring(4, 2);
+            }
+            return _format;
         }
 
         public void OnShowSubAgentTrip(object pData) {

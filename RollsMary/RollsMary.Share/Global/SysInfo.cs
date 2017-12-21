@@ -345,68 +345,47 @@ namespace RollsMary.Share.Global {
                     _key = _st.wItemCode + ((_st.wCompNo != 0) ? _st.wCompNo.ToString() : "");
                     if (_st.wItemCode == "COMPANY_GROUP") {
                         LoginInfo.wCompGroup = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "COMPANY_GROUP_ENG") {
+                    } else if (_st.wItemCode == "COMPANY_GROUP_ENG") {
                         LoginInfo.wCompGroupEng = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "COMPANY_GROUP_ID") {
+                    } else if (_st.wItemCode == "COMPANY_GROUP_ID") {
                         LoginInfo.wCompGroupID = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_LICENSE") {
+                    } else if (_st.wItemCode == "IS_ENABLE_LICENSE") {
                         LoginInfo.wIsEnableLicense = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "SUPER_ROLE") {
+                    } else if (_st.wItemCode == "SUPER_ROLE") {
                         LoginInfo.wSuperRole = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "EXTERNAL_IP_SITE_1") {
+                    } else if (_st.wItemCode == "EXTERNAL_IP_SITE_1") {
                         LoginInfo.wExternalIPSite1 = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "EXTERNAL_IP_SITE_2") {
+                    } else if (_st.wItemCode == "EXTERNAL_IP_SITE_2") {
                         LoginInfo.wExternalIPSite2 = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "PASS_EXPIRY_DAYS") {
+                    } else if (_st.wItemCode == "PASS_EXPIRY_DAYS") {
                         LoginInfo.wPwdExpiryDays = Convert.ToInt32(_st.wValue);
-                    }
-                    else if (_st.wItemCode == "ACTIONCODE_EXPIRY_DAYS") {
+                    } else if (_st.wItemCode == "ACTIONCODE_EXPIRY_DAYS") {
                         LoginInfo.wACExpiryDays = Convert.ToInt32(_st.wValue);
-                    }
-                    else if (_st.wItemCode == "IS_CARD_READER_SOUND_ON") {
+                    } else if (_st.wItemCode == "IS_CARD_READER_SOUND_ON") {
                         LoginInfo.wIsCardReaderSoundOn = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_ELITE") {
+                    } else if (_st.wItemCode == "IS_ENABLE_ELITE") {
                         LoginInfo.wIsEnabledElite = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "OPERATE_COMPCOMMRATE") {
+                    } else if (_st.wItemCode == "OPERATE_COMPCOMMRATE") {
                         LoginInfo.wOperateCompCommRate = Convert.ToDecimal(_st.wValue);
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_CASHROLLSMS") {
+                    } else if (_st.wItemCode == "IS_ENABLE_CASHROLLSMS") {
                         LoginInfo.wIsEnableCashRollSMS = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "IS_REPORT_BY_WCF") {
+                    } else if (_st.wItemCode == "IS_REPORT_BY_WCF") {
                         LoginInfo.wIsReportByWCF = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "MANILA_COMP") {
+                    } else if (_st.wItemCode == "MANILA_COMP") {
                         LoginInfo.wManilaCompNo = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "MANILA_LOCGRP") {
+                    } else if (_st.wItemCode == "MANILA_LOCGRP") {
                         LoginInfo.wManilaLocationGrp = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "ALLSELECT_ROLLMODE_COMP") {
+                    } else if (_st.wItemCode == "ALLSELECT_ROLLMODE_COMP") {
                         LoginInfo.wAllSelectRollModeCompNo = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "SUPERPWD") {
+                    } else if (_st.wItemCode == "SUPERPWD") {
                         SysInfo.SUPERPWD = _st.wValue;
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_BTM_API") {
+                    } else if (_st.wItemCode == "IS_ENABLE_BTM_API") {
                         LoginInfo.wIsBTM_Api = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "IS_OPERATE_NEW_DB_FLOW") {
+                    } else if (_st.wItemCode == "IS_OPERATE_NEW_DB_FLOW") {
                         LoginInfo.wIsOperateNewDbFlow = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_CRM_AGENT_CONTACT_METHOD") {
+                    } else if (_st.wItemCode == "IS_ENABLE_CRM_AGENT_CONTACT_METHOD") {
                         LoginInfo.wIsCRM_AgentContactMethod = _st.wValue == "Y";
-                    }
-                    else if (_st.wItemCode == "IS_ENABLE_PLACENOTIFYTRAN_MD") {
+                    } else if (_st.wItemCode == "IS_ENABLE_PLACENOTIFYTRAN_MD") {
                         LoginInfo.wIsPlaceNotifyTranMD = _st.wValue == "Y";
                     }
 
@@ -704,8 +683,7 @@ namespace RollsMary.Share.Global {
             set {
                 if (value < 500) {
                     __RollsMaryLocationWidth = 500;
-                }
-                else {
+                } else {
                     __RollsMaryLocationWidth = value;
                 }
             }
@@ -718,8 +696,7 @@ namespace RollsMary.Share.Global {
             set {
                 if (value < 300) {
                     __RollsMaryLocationHeight = 300;
-                }
-                else {
+                } else {
                     __RollsMaryLocationHeight = value;
                 }
             }
@@ -793,6 +770,8 @@ namespace RollsMary.Share.Global {
             get { return __MDAgentTripLastLoadGripMsgGuid; }
             set { __MDAgentTripLastLoadGripMsgGuid = value; }
         }
+
+        public static DateTime? UcMDMthSchdleCurrMth { get; set; }
 
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 

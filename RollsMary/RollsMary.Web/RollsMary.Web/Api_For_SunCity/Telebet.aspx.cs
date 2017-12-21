@@ -2028,7 +2028,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                         _newSMSTelByUser.wDialCode = _telList[0];
                         _newSMSTelByUser.wTel = _telList[1];
                         _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                        /************************
+                         R#41019, OP#14874 Bug 戶口電話區號更改 
+                         這個參數要重新傳入 2017-12-20
+                        **********************************/
+                        _newSMSTelByUser.wCountryCode = "";//要傳的參數
                         _newSMSTelByUserLst.Add(_newSMSTelByUser);
                     }
 
@@ -2160,7 +2164,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                             _newSMSTelByUser.wDialCode = _telList[0];
                             _newSMSTelByUser.wTel = _telList[1];
                             _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                            /************************
+                             R#41019, OP#14874 Bug 戶口電話區號更改 
+                            這個參數要重新傳入 2017-12-20
+                            **********************************/
+                            _newSMSTelByUser.wCountryCode = "";//要傳的參數
                             _SMSTelByUserLst.Add(_newSMSTelByUser);
                         }
                         //Delete Old record.
