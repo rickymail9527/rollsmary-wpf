@@ -385,8 +385,8 @@ namespace RollsMary.Place.ViewModel {
                                 CustWinLossData.wOperateType = "ALLOP";
 
                             } else {
-
-                                CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+                                if (__OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any())
+                                    CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
 
                             }
                         }
@@ -1055,8 +1055,8 @@ namespace RollsMary.Place.ViewModel {
                     CustWinLossData.wOperateType = "ALLOP";
 
                 } else {
-
-                    CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+                    if (__OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any())
+                        CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
 
                 }
 
@@ -1335,6 +1335,11 @@ namespace RollsMary.Place.ViewModel {
 
             if (!Check_AgentNickname(UcAgentVM.wAgentNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo)) {
+                ShowMessage(DialogType.Error, Lang.msgIsCertification);
                 return false;
             }
 

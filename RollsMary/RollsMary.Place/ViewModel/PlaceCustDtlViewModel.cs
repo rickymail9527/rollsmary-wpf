@@ -935,6 +935,10 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo)) {
+                ShowMessage(DialogType.Error, Lang.msgIsCertification);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 

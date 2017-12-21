@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -12013,6 +12013,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼.
+        /// </summary>
+        public static string msgIsCertification {
+            get {
+                return ResourceManager.GetString("msgIsCertification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 退票條款輸入不正確，請重新填寫.
         /// </summary>
         public static string msgIsRefundError {
@@ -22754,6 +22763,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客人ID.
+        /// </summary>
+        public static string txtCustomerIDNo {
+            get {
+                return ResourceManager.GetString("txtCustomerIDNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人管理.
         /// </summary>
         public static string txtCustomerLst {
@@ -26859,6 +26877,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ID號碼.
+        /// </summary>
+        public static string txtIDNo {
+            get {
+                return ResourceManager.GetString("txtIDNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 圖像管理.
         /// </summary>
         public static string txtImageManage {
@@ -27809,6 +27836,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsCashCheckNotice {
             get {
                 return ResourceManager.GetString("txtIsCashCheckNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實名登記.
+        /// </summary>
+        public static string txtIsCertification {
+            get {
+                return ResourceManager.GetString("txtIsCertification", resourceCulture);
             }
         }
         
@@ -45184,6 +45220,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTravelType {
             get {
                 return ResourceManager.GetString("txtTravelType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有.
+        /// </summary>
+        public static string txtTripAuthIdentity_None {
+            get {
+                return ResourceManager.GetString("txtTripAuthIdentity_None", resourceCulture);
             }
         }
         

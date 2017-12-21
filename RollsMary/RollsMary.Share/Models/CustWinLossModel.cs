@@ -18,7 +18,8 @@ namespace RollsMary.Share.Models {
         public System.DateTime wDate { get; set; }
 
         public string wCustName { get; set; }
-
+        public string wIDNo { get; set; }
+        public char wIsCertification { get; set; }
         public System.Nullable<decimal> wCapitalAmt { get; set; }
 
         public string wCapitalRemark { get; set; }

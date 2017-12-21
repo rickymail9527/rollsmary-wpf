@@ -1487,7 +1487,7 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
-		public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+        public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
             GetAgentTypeRatioRp _rtn = new GetAgentTypeRatioRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1528,6 +1528,19 @@ namespace RollsMary.Place.Service {
                 }
             }
 
+            return _rtn;
+        }
+
+        public async Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(GetAgentAuthByCodeInRt pRt) {
+            GetAgentAuthByCodeInRp _rtn = new GetAgentAuthByCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentAuthByCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
             return _rtn;
         }
 
