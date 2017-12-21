@@ -110,7 +110,7 @@
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="310"/>
                             <ColumnDefinition Width="250"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="250"/>
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
@@ -342,13 +342,38 @@
                         <!--Row 3-->
                         <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtCustomerIDNo}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                
+                                <TextBlock Text="{x:Static lang:Lang.txtIsCertification}" Style="{StaticResource TextStyle_Label_V2}" Margin="15,0,0,0"/>
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                <CheckBox        Style="{StaticResource CheckBoxStyle_CRM}"
+                                                Margin="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                VerticalContentAlignment="Center">
+
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                                        Converter="{StaticResource CheckBoxValConverter}"
+                                                        Mode="TwoWay"
+                                                        NotifyOnValidationError="True"
+                                                        Path="CustWinLossData.wIsCertification"
+                                                        ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                            </StackPanel>
+                            <TextBox Text="{Binding Path=CustWinLossData.wIDNo, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="3">
+                            <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
                             <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="3">
+                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.txtCapital_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
@@ -360,7 +385,7 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
+                        <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.txtLeaveTable_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>

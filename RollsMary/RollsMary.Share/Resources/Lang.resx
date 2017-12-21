@@ -24842,4 +24842,25 @@
   <data name="txtTripAuthIdentity_None" xml:space="preserve">
     <value>沒有</value>
   </data>
+  <data name="txtNumberCount" xml:space="preserve">
+<value>數</value>
+</data>
+  <data name="txtTelbetRolling" xml:space="preserve">
+<value>電投轉碼</value>
+</data>
+  <data name="txteTelbetRolling" xml:space="preserve">
+<value>好e投轉碼</value>
+</data>
+  <data name="txtIsCertification" xml:space="preserve">
+  <value>實名登記</value>
+</data>
+  <data name="txtIDNo" xml:space="preserve">
+  <value>ID號碼</value>
+</data>
+  <data name="msgIsCertification" xml:space="preserve">
+  <value>如實名登記, 必須填入ID號碼</value>
+</data>
+  <data name="txtCustomerIDNo" xml:space="preserve">
+  <value>客人ID</value>
+</data>
 </root>
