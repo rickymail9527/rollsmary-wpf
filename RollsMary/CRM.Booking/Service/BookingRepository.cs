@@ -3294,6 +3294,29 @@ namespace CRM.Booking.Service {
                 return _rtn;
             }
         }
+
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferCageDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetCashTransferCageDtlRp> GetCashTransferCageDtlAsync(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferCageDtlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
         #endregion Cash Transfer
 
         #region TravelPackageType

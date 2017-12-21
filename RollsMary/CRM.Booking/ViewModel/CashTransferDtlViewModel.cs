@@ -130,6 +130,8 @@ namespace CRM.Booking.ViewModel {
                 Set(() => IsAutoAdjust, ref __IsAutoAdjust, value);
                 if (value) {
                     wHasRight = false;
+                    foreach (var item in AgentChipsByCage_Data)
+                        item.wWithdrawAmt = 0;
                 } else {
                     wHasRight = true;
                 }
@@ -146,6 +148,11 @@ namespace CRM.Booking.ViewModel {
         private bool __wHasRight = false;
         public bool wHasRight { get { return __wHasRight; } set { Set(() => wHasRight, ref __wHasRight, value); } }
 
+        private bool __isEnable;
+        public bool IsEnable {
+            get { return __isEnable; }
+            set { Set(() => IsEnable, ref __isEnable, value); }
+        }
         private DataList<GetBookingByCashTransferResult> __bookingRefNoLstData;
         public DataList<GetBookingByCashTransferResult> BookingRefNoLstData {
             get { return __bookingRefNoLstData; }
@@ -336,7 +343,7 @@ namespace CRM.Booking.ViewModel {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsShowStore = false, IsShowYuan = true, IsShowAllCurrAva = true };
+                    __UcAmountVM = new UcAmountViewModel() { IsShowWin = true, IsShowStore = false, IsShowDollar = true, IsShowAllCurrAva = true };
                     __UcAmountVM.wTxtAmount_Win = Lang.txtTransferOut + Lang.global_txtAmount;
                     __UcAmountVM.PropertyChanged += __UcAmountVM_PropertyChanged;
                 }
@@ -388,7 +395,7 @@ namespace CRM.Booking.ViewModel {
         public UcAmountViewModel UcAmountVM_To {
             get {
                 if (__UcAmountVM_To == null) {
-                    __UcAmountVM_To = new UcAmountViewModel() { VisCompNo = false, IsShowStore = false, IsShowWin = true, IsShowYuan = true, VisLocationGrp = false };
+                    __UcAmountVM_To = new UcAmountViewModel() { VisCompNo = false, IsShowStore = false, IsShowWin = true, IsShowDollar = true, VisLocationGrp = false };
                     __UcAmountVM_To.wTxtAmount_Win = Lang.txtTransferIn + Lang.global_txtAmount;
                     __UcAmountVM_To.wLocationGrp = LoginInfo.wCompLocationGrp;
                     __UcAmountVM_To.wCageCodeIn = LoginInfo.wCageCodeIn;
@@ -609,7 +616,7 @@ namespace CRM.Booking.ViewModel {
             //    return false;
             //}
             //Check 存卡提款額
-            if (wTotalWithDraw > 0 && wTotalWithDraw != Math.Round(UcAmountVM.wAmount) + Math.Round(UcAmountVM.wAmount_Win)) {
+            if ((ParamIn.bActionType.Equals(ActionType.INSERT)) && wTotalWithDraw > 0 && wTotalWithDraw != Math.Round(UcAmountVM.wAmount) + Math.Round(UcAmountVM.wAmount_Win)) {
                 ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.ChipTranTypeB));
                 return false;
             }
@@ -638,7 +645,9 @@ namespace CRM.Booking.ViewModel {
                 LoadCashTransfer(_rowID);
                 LoadCashTransferDtl(_rowID);
                 IsShowCashTransfer = true;
+                IsEnable = false;
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                IsEnable = true;
                 UcAmountVM.wCurrCode = "";
                 GenTransferGuid();
                 if (ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
@@ -664,7 +673,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_SaveCommand() {
             SetCashTransferResultData();
-            if (ParamIn.bActionType.Equals(ActionType.INSERT) && !ConfirmTransfer()) {
+            if (!ConfirmTransfer()) {
                 return;
             }
 
@@ -822,6 +831,21 @@ namespace CRM.Booking.ViewModel {
                     IsActive = (CashTransferResultData.wCashTransferStatus != "DL");
                     IsCashTransferEnabled = (CashTransferResultData.wCashTransferStatus != "DL" && CashTransferResultData.wCashTransferStatus != "C");
                     __oldCashTransferResultData = CashTransferResultData;
+
+                    if (!IsAutoAdjust) {
+                        GetCashTransferCageDtlRt _getcageRt = new GetCashTransferCageDtlRt() {
+                            pCashTranID = CashTransferResultData.RowID
+                        };
+                        GetCashTransferCageDtlRp _getcageRp = await __repository.GetCashTransferCageDtlAsync(_getcageRt);
+                        if (_getcageRp.msg == "OK" && _getcageRp.wLst.Count() > 0) {
+                            foreach (var item in _getcageRp.wLst) {
+                                AgentChipsByCage_Full_Data.Where(c => c.wCageCodeIn == item.wCageCodeIn).FirstOrDefault().wWithdrawAmt = item.wAmount;
+                            }
+                            AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCage_CRMResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0 || q.wWithdrawAmt != 0).ToList());
+                        }
+
+                    }
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
@@ -900,10 +924,12 @@ namespace CRM.Booking.ViewModel {
                             LoadBookingByCashTransfer();
 
                             ParamIn.bActionType = ActionType.UPDATE;
+                            IsEnable = false;
                             ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                         }
                     }
                 }
+
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer Details", ParamIn.bActionType.ToString(), _ex.Message));
             } finally {
@@ -1070,17 +1096,22 @@ namespace CRM.Booking.ViewModel {
 
             pTCM.pTM = pTM;
             __tcm = pTM;
-            _isConfirmTransfer = Set_Transfer(ref pTCM, true);
-            AuthBy = pTCM.pTM.wAuthBy;
-            if (_isConfirmTransfer) {
-                __CustomerRID = pTCM.TransferCentreResult.FirstOrDefault().wCustomerRID.ToString();
-            }
-            if (_isConfirmTransfer && UcPhotoVM.NewPhoto) {
-                //Save Image
-                Save_Image();
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                _isConfirmTransfer = Set_Transfer(ref pTCM, true);
+                AuthBy = pTCM.pTM.wAuthBy;
+                if (_isConfirmTransfer) {
+                    __CustomerRID = pTCM.TransferCentreResult.FirstOrDefault().wCustomerRID.ToString();
+                }
+                if (_isConfirmTransfer && UcPhotoVM.NewPhoto) {
+                    //Save Image
+                    Save_Image();
+                }
+
+                return _isConfirmTransfer;
+            } else {
+                return true;
             }
 
-            return _isConfirmTransfer;
         }
 
         private string Convert_10K(decimal? pvalue) {
@@ -1346,6 +1377,7 @@ namespace CRM.Booking.ViewModel {
 
                         //Hide 不要選擇全部
                         AgentChipsByCage_Data = new ObservableCollection<GetAgentChipsByCage_CRMResult>(AgentChipsByCage_Full_Data.Where(q => q.wBAmount != 0).ToList());
+
                     } else {
                         if (AgentChipsByCage_Full_Data != null) {
                             AgentChipsByCage_Full_Data.CollectionChanged -= AgentChipsByCage_Full_Data_CollectionChanged;
@@ -1413,13 +1445,13 @@ namespace CRM.Booking.ViewModel {
             if (e.PropertyName == "wWithdrawAmt") {
                 RaisePropertyChanged("wTotalWithDraw");
 
-                if (!IsStoreCard && !IsStoreNegative) {
+                if (ParamIn.bActionType.Equals(ActionType.INSERT) && !IsStoreCard && !IsStoreNegative) {
                     if (_data.wWithdrawAmt > _data.wBAmount) {
                         _data.wWithdrawAmt = _data.wBAmount;
                     }
                 }
             }
-            if (e.PropertyName == "wWithdrawAmt_Store" || e.PropertyName == "wWithdrawAmt_Win") {
+            if ((ParamIn.bActionType.Equals(ActionType.INSERT)) && (e.PropertyName == "wWithdrawAmt_Store" || e.PropertyName == "wWithdrawAmt_Win")) {
 
                 if (!IsStoreCard) {
                     if (_data.wWithdrawAmt_Store > _data.wBAmount_Store) {

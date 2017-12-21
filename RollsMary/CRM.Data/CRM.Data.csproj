@@ -251,6 +251,7 @@
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetCashTransferCageDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferDtlLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferDtlRt.cs" />
@@ -274,6 +275,7 @@
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Master\GetRptTaskSheetRt.cs" />

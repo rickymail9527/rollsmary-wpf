@@ -24856,4 +24856,10 @@
   <data name="wRealGuestAttend" xml:space="preserve">
     <value>實際出席人數</value>
   </data>
+  <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
+    <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
+  </data>
+  <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
+    <value>戶口下已存在客戶姓名，是否繼續匯入</value>
+  </data>
 </root>

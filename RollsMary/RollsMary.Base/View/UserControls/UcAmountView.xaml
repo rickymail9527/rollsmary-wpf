@@ -183,16 +183,25 @@
                         <TextBlock
                             Foreground="Red"
                             Style="{StaticResource FooterStyle}"
-                            Text="{Binding wAmount_Ttl, Converter={StaticResource AmountConvertor}, ConverterParameter=K0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            Text="{Binding wAmount_Ttl, Converter={StaticResource AmountConvertor}, ConverterParameter=K0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                            Visibility="{Binding IsShowTenk, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <TextBlock
                             Margin="5,0,0,0"
                             Foreground="Red"
                             Style="{StaticResource FooterStyle}"
-                            Text="{x:Static lang:Lang.global_txtTenk}" />
+                            Text="{x:Static lang:Lang.global_txtTenk}"
+                            Visibility="{Binding IsShowTenk, Converter={StaticResource BoolToVisibilityConverter}}" />
                         <TextBlock
+                            Foreground="Red"
                             Style="{StaticResource FooterStyle}"
-                            Text="{Binding wAmount_Ttl_Yuan}"
-                            Visibility="{Binding IsShowYuan, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            Text="{Binding wAmount_Ttl, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                            Visibility="{Binding IsShowDollar, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        <TextBlock
+                            Margin="5,0,0,0"
+                            Foreground="Red"
+                            Style="{StaticResource FooterStyle}"
+                            Text="{x:Static lang:Lang.dollar}"
+                            Visibility="{Binding IsShowDollar, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </StackPanel>
 
                     <!--  Real Amount  -->

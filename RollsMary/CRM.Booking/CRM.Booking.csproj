@@ -1058,6 +1058,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferByBookingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferCageDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
