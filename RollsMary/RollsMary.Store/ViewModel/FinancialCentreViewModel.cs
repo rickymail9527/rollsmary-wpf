@@ -5510,7 +5510,7 @@ namespace RollsMary.Store.ViewModel {
                 _rtn = TransferAgent_Data.Sum(q => q.wAmount);
             }
 
-            if (AreaType == "L") {
+            if (AreaType != "O") {
                 UcAmountVM.wAmount = _rtn;
             } else {
                 UcAmountVM_To.wAmount_Win = _rtn;
