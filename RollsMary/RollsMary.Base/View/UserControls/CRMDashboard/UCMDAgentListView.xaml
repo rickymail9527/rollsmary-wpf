@@ -17,7 +17,9 @@
     d:DesignHeight="600"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding }" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
         <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}" x:Key="ToolTipStyle">
             <Setter Property="BorderBrush" Value="#682626" />
             <Setter Property="Background" Value="#e1d3d3" />
@@ -59,8 +61,6 @@
 
 
     </local:BaseCore.Resources>
-
-
 
     <StackPanel>
         <DockPanel>
@@ -145,7 +145,8 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    --><!--<GridViewColumn Header="">
+                                    -->
+                        <!--<GridViewColumn Header="">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
 
@@ -156,7 +157,8 @@
 
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>--><!--
+                                        </GridViewColumn>-->
+                        <!--
 
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
@@ -640,7 +642,7 @@
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>-->
-
+                        <ContentControl Visibility="Collapsed" Content="{StaticResource ProxyElement}"/>
                         <DataGrid
                               Height="500"
                               HorizontalAlignment="Left"
@@ -1013,9 +1015,16 @@
                                 <DataGridTextColumn Header="{x:Static lang:Lang.wAgentType}" Binding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"  />
                                 <DataGridTextColumn Header="{x:Static lang:Lang.txtPlace}" Binding="{Binding wPlace}" />
                                 <DataGridTextColumn Header="{x:Static lang:Lang.global_txtLanguage}"
-                                                      Visibility="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                      Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}"
                                                       Binding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}" 
                                                       />
+
+
+
+                                <DataGridTextColumn Header="test" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}"/>
+
+
+
                                 <DataGridTextColumn Header="{x:Static lang:Lang.wBirthDate}" Binding="{Binding wBirthDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
                                 <DataGridTextColumn Header="{x:Static lang:Lang.wSex}" Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Visibility="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
                                 <DataGridTextColumn Header="{x:Static lang:Lang.txtAge}" Binding="{Binding wAge}" Visibility="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"/>
@@ -1061,11 +1070,6 @@
 
 
                             </DataGrid.Columns>
-
-
-
-
-
 
 
                         </DataGrid>
