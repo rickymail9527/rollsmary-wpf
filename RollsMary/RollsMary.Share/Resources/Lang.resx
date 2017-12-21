@@ -24724,4 +24724,121 @@
   <data name="txtLocalAreaNetwork" xml:space="preserve">
     <value>區域連線</value>
   </data>
+  <data name="txtTeamTargetType_AandBAgentCnt" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Australia" xml:space="preserve">
+    <value>澳洲</value>
+  </data>
+  <data name="txtTeamTargetType_CNYAgentCnt" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Korea" xml:space="preserve">
+    <value>韓國</value>
+  </data>
+  <data name="txtTeamTargetType_Macau" xml:space="preserve">
+    <value>澳門</value>
+  </data>
+  <data name="txtTeamTargetType_OperateAgentCnt" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Philippines" xml:space="preserve">
+    <value>菲律賓</value>
+  </data>
+  <data name="txtTeamTargetType_TotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtTeamTargetType_Vietnam" xml:space="preserve">
+    <value>越南</value>
+  </data>
+  <data name="txtTotalMarkerAgentCnt" xml:space="preserve">
+    <value>總批M戶口</value>
+  </data>
+  <data name="txtGroupTotalRollingAgentCnt" xml:space="preserve">
+    <value>集團總轉碼戶口</value>
+  </data>
+  <data name="txtTotalRollingTel" xml:space="preserve">
+    <value>電投轉碼</value>
+  </data>
+  <data name="txtTotalRollingTelAgentCnt" xml:space="preserve">
+    <value>電投戶口</value>
+  </data>
+  <data name="txtTotalRollingTelebet" xml:space="preserve">
+    <value>好e投轉碼</value>
+  </data>
+  <data name="txtTotalRollingTelebetAgentCnt" xml:space="preserve">
+    <value>好e投戶口</value>
+  </data>
+  <data name="txtGroupTotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtTotalRollingAAndB_AgentCnt" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txtTotalRollingCNY_AgentCnt" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtTotalRollingOperate_AgentCnt" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtProductAccount" xml:space="preserve">
+    <value>產品使用戶口</value>
+  </data>
+  <data name="txtCompTotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtCompTotalRollingAccount" xml:space="preserve">
+    <value>集團總轉碼數戶口</value>
+  </data>
+  <data name="txtCompTotalMarkerAccount" xml:space="preserve">
+    <value>總批M戶口</value>
+  </data>
+  <data name="txtCompNewMarkerAccount" xml:space="preserve">
+    <value>新批M戶口</value>
+  </data>
+  <data name="txtOperateAccount" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtCNYAccount" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtABAccount" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txteTelbetAccount" xml:space="preserve">
+    <value>好e投戶口</value>
+  </data>
+  <data name="txtBookingRatio_WorkAC" xml:space="preserve">
+    <value>預約比例(開工戶口)</value>
+  </data>
+  <data name="txtRollingSubject" xml:space="preserve">
+    <value>轉碼項目</value>
+  </data>
+  <data name="txtCompTotalTolling_B" xml:space="preserve">
+    <value>集團總轉碼 (億)</value>
+  </data>
+  <data name="txtReturnMarkerRolling_B" xml:space="preserve">
+    <value>已回M總轉碼 (億)</value>
+  </data>
+  <data name="txtTelbetRolling_10M" xml:space="preserve">
+  <value>電投轉碼 (億)</value>
+</data>
+  <data name="txtForeginRolling_10M" xml:space="preserve">
+  <value>海外廳轉碼 (億)</value>
+</data>
+  <data name="txteTelbetRolling_10M" xml:space="preserve">
+  <value>好e投轉碼 (億)</value>
+</data>
+  <data name="txtRegionAccount" xml:space="preserve">
+  <value>地區使用戶口</value>
+</data>
+  <data name="txtNumberCount" xml:space="preserve">
+  <value>數</value>
+</data>
+  <data name="txtTelbetRolling" xml:space="preserve">
+  <value>電投轉碼</value>
+</data>
+  <data name="txteTelbetRolling" xml:space="preserve">
+  <value>好e投轉碼</value>
+    </data>
 </root>

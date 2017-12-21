@@ -249,13 +249,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			return ((ISingleResult<GetMD_AgentLocationDataAnalysisResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentLocationDataAnalysisDtl")]
-		public ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult> GetMD_AgentLocationDataAnalysisDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
-			return ((ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamListByUsrId")]
 		public ISingleResult<GetTeamListByUsrIdResult> GetTeamListByUsrId([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrId)
 		{
@@ -268,6 +261,13 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTeamRid, pYearMth);
 			return ((ISingleResult<GetTeamMemberList_MarketingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentLocationDataAnalysisDtl")]
+		public ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult> GetMD_AgentLocationDataAnalysisDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
+			return ((ISingleResult<GetMD_AgentLocationDataAnalysisDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5029,140 +5029,6 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		}
 	}
 	
-	public partial class GetMD_AgentLocationDataAnalysisDtlResult
-	{
-		
-		private string _wGroupType;
-		
-		private string _wFirstGroupCode;
-		
-		private string _wFirstGroupName;
-		
-		private string _wSecondGroupCode;
-		
-		private string _wSecondGroupName;
-		
-		private System.Nullable<int> _wGroupAgentCnt;
-		
-		private System.Nullable<int> _wGroupOtherCnt;
-		
-		public GetMD_AgentLocationDataAnalysisDtlResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupType", DbType="VarChar(30)")]
-		public string wGroupType
-		{
-			get
-			{
-				return this._wGroupType;
-			}
-			set
-			{
-				if ((this._wGroupType != value))
-				{
-					this._wGroupType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupCode", DbType="VarChar(50)")]
-		public string wFirstGroupCode
-		{
-			get
-			{
-				return this._wFirstGroupCode;
-			}
-			set
-			{
-				if ((this._wFirstGroupCode != value))
-				{
-					this._wFirstGroupCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupName", DbType="NVarChar(30)")]
-		public string wFirstGroupName
-		{
-			get
-			{
-				return this._wFirstGroupName;
-			}
-			set
-			{
-				if ((this._wFirstGroupName != value))
-				{
-					this._wFirstGroupName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupCode", DbType="VarChar(50)")]
-		public string wSecondGroupCode
-		{
-			get
-			{
-				return this._wSecondGroupCode;
-			}
-			set
-			{
-				if ((this._wSecondGroupCode != value))
-				{
-					this._wSecondGroupCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupName", DbType="NVarChar(30)")]
-		public string wSecondGroupName
-		{
-			get
-			{
-				return this._wSecondGroupName;
-			}
-			set
-			{
-				if ((this._wSecondGroupName != value))
-				{
-					this._wSecondGroupName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupAgentCnt", DbType="Int")]
-		public System.Nullable<int> wGroupAgentCnt
-		{
-			get
-			{
-				return this._wGroupAgentCnt;
-			}
-			set
-			{
-				if ((this._wGroupAgentCnt != value))
-				{
-					this._wGroupAgentCnt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupOtherCnt", DbType="Int")]
-		public System.Nullable<int> wGroupOtherCnt
-		{
-			get
-			{
-				return this._wGroupOtherCnt;
-			}
-			set
-			{
-				if ((this._wGroupOtherCnt != value))
-				{
-					this._wGroupOtherCnt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTeamListByUsrIdResult
 	{
 		
@@ -5426,6 +5292,176 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wTeamRID != value))
 				{
 					this._wTeamRID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMD_AgentLocationDataAnalysisDtlResult
+	{
+		
+		private string _wGroupType;
+		
+		private string _wFirstGroupCode;
+		
+		private string _wFirstGroupName;
+		
+		private string _wSecondGroupCode;
+		
+		private string _wSecondGroupName;
+		
+		private string _wThirdGroupCode;
+		
+		private string _wThirdGroupName;
+		
+		private System.Nullable<int> _wGroupAgentCnt;
+		
+		private System.Nullable<int> _wGroupOtherCnt;
+		
+		public GetMD_AgentLocationDataAnalysisDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupType", DbType="VarChar(30)")]
+		public string wGroupType
+		{
+			get
+			{
+				return this._wGroupType;
+			}
+			set
+			{
+				if ((this._wGroupType != value))
+				{
+					this._wGroupType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupCode", DbType="VarChar(50)")]
+		public string wFirstGroupCode
+		{
+			get
+			{
+				return this._wFirstGroupCode;
+			}
+			set
+			{
+				if ((this._wFirstGroupCode != value))
+				{
+					this._wFirstGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstGroupName", DbType="NVarChar(30)")]
+		public string wFirstGroupName
+		{
+			get
+			{
+				return this._wFirstGroupName;
+			}
+			set
+			{
+				if ((this._wFirstGroupName != value))
+				{
+					this._wFirstGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupCode", DbType="VarChar(50)")]
+		public string wSecondGroupCode
+		{
+			get
+			{
+				return this._wSecondGroupCode;
+			}
+			set
+			{
+				if ((this._wSecondGroupCode != value))
+				{
+					this._wSecondGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSecondGroupName", DbType="NVarChar(30)")]
+		public string wSecondGroupName
+		{
+			get
+			{
+				return this._wSecondGroupName;
+			}
+			set
+			{
+				if ((this._wSecondGroupName != value))
+				{
+					this._wSecondGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThirdGroupCode", DbType="VarChar(50)")]
+		public string wThirdGroupCode
+		{
+			get
+			{
+				return this._wThirdGroupCode;
+			}
+			set
+			{
+				if ((this._wThirdGroupCode != value))
+				{
+					this._wThirdGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThirdGroupName", DbType="VarChar(50)")]
+		public string wThirdGroupName
+		{
+			get
+			{
+				return this._wThirdGroupName;
+			}
+			set
+			{
+				if ((this._wThirdGroupName != value))
+				{
+					this._wThirdGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupAgentCnt", DbType="Int")]
+		public System.Nullable<int> wGroupAgentCnt
+		{
+			get
+			{
+				return this._wGroupAgentCnt;
+			}
+			set
+			{
+				if ((this._wGroupAgentCnt != value))
+				{
+					this._wGroupAgentCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupOtherCnt", DbType="Int")]
+		public System.Nullable<int> wGroupOtherCnt
+		{
+			get
+			{
+				return this._wGroupOtherCnt;
+			}
+			set
+			{
+				if ((this._wGroupOtherCnt != value))
+				{
+					this._wGroupOtherCnt = value;
 				}
 			}
 		}

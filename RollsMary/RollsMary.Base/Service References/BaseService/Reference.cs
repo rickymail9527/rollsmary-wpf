@@ -27138,7 +27138,28 @@ namespace RollsMary.Base.BaseService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAandBAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAreaAustraliaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAreaKoreaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAreaMacauField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAreaPhilippinesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAreaVietnamField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBookingAgentRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCNYAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCurrentMonthNewAgentCntField;
@@ -27153,7 +27174,28 @@ namespace RollsMary.Base.BaseService {
         private string wDialCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAandBAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAreaAustraliaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAreaKoreaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAreaMacauField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAreaPhilippinesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetAreaVietnamField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetBookingAgentRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetCNYAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetCurrentMonthNewAgentCntField;
@@ -27165,13 +27207,25 @@ namespace RollsMary.Base.BaseService {
         private bool wIsMeetCurrentMonthNewMarkerAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetMarkerAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetOperateAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetRetentionRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetRollingAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetTotalForeignTourCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetTotalOverSeaRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetTotalRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsMeetTotalRollingCNYField;
@@ -27192,13 +27246,55 @@ namespace RollsMary.Base.BaseService {
         private bool wIsMeetTotalRollingReturnMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetTotalRollingTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetTotalRollingTelAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetTotalRollingTelebetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsMeetTotalTelebetAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMarkerAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOperateAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRetentionRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRollingAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAandBAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAreaAustraliaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAreaKoreaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAreaMacauField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAreaPhilippinesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetAreaVietnamField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetBookingAgentRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetCNYAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetCurrentMonthNewAgentCntField;
@@ -27210,16 +27306,28 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wTargetCurrentMonthNewMarkerAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetMarkerAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTargetMeetField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetOperateAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetRetentionRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetRollingAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetTotalForeignTourCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetTotalOverSeaRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetTotalRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTargetTotalRollingCNYField;
@@ -27240,6 +27348,18 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wTargetTotalRollingReturnMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetTotalRollingTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetTotalRollingTelAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetTotalRollingTelebetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetTotalTelebetAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27247,6 +27367,12 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotalOverSeaRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wTotalPositiveRollingMarkerCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotalRollingCNYField;
@@ -27267,6 +27393,18 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wTotalRollingReturnMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalRollingTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalRollingTelAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalRollingTelebetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotalTelebetAgentCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUsrCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27283,6 +27421,84 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAandBAgentCnt {
+            get {
+                return this.wAandBAgentCntField;
+            }
+            set {
+                if ((this.wAandBAgentCntField.Equals(value) != true)) {
+                    this.wAandBAgentCntField = value;
+                    this.RaisePropertyChanged("wAandBAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAreaAustralia {
+            get {
+                return this.wAreaAustraliaField;
+            }
+            set {
+                if ((this.wAreaAustraliaField.Equals(value) != true)) {
+                    this.wAreaAustraliaField = value;
+                    this.RaisePropertyChanged("wAreaAustralia");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAreaKorea {
+            get {
+                return this.wAreaKoreaField;
+            }
+            set {
+                if ((this.wAreaKoreaField.Equals(value) != true)) {
+                    this.wAreaKoreaField = value;
+                    this.RaisePropertyChanged("wAreaKorea");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAreaMacau {
+            get {
+                return this.wAreaMacauField;
+            }
+            set {
+                if ((this.wAreaMacauField.Equals(value) != true)) {
+                    this.wAreaMacauField = value;
+                    this.RaisePropertyChanged("wAreaMacau");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAreaPhilippines {
+            get {
+                return this.wAreaPhilippinesField;
+            }
+            set {
+                if ((this.wAreaPhilippinesField.Equals(value) != true)) {
+                    this.wAreaPhilippinesField = value;
+                    this.RaisePropertyChanged("wAreaPhilippines");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAreaVietnam {
+            get {
+                return this.wAreaVietnamField;
+            }
+            set {
+                if ((this.wAreaVietnamField.Equals(value) != true)) {
+                    this.wAreaVietnamField = value;
+                    this.RaisePropertyChanged("wAreaVietnam");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBookingAgentRatio {
             get {
                 return this.wBookingAgentRatioField;
@@ -27291,6 +27507,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wBookingAgentRatioField.Equals(value) != true)) {
                     this.wBookingAgentRatioField = value;
                     this.RaisePropertyChanged("wBookingAgentRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCNYAgentCnt {
+            get {
+                return this.wCNYAgentCntField;
+            }
+            set {
+                if ((this.wCNYAgentCntField.Equals(value) != true)) {
+                    this.wCNYAgentCntField = value;
+                    this.RaisePropertyChanged("wCNYAgentCnt");
                 }
             }
         }
@@ -27348,6 +27577,84 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAandBAgentCnt {
+            get {
+                return this.wIsMeetAandBAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetAandBAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetAandBAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetAandBAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAreaAustralia {
+            get {
+                return this.wIsMeetAreaAustraliaField;
+            }
+            set {
+                if ((this.wIsMeetAreaAustraliaField.Equals(value) != true)) {
+                    this.wIsMeetAreaAustraliaField = value;
+                    this.RaisePropertyChanged("wIsMeetAreaAustralia");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAreaKorea {
+            get {
+                return this.wIsMeetAreaKoreaField;
+            }
+            set {
+                if ((this.wIsMeetAreaKoreaField.Equals(value) != true)) {
+                    this.wIsMeetAreaKoreaField = value;
+                    this.RaisePropertyChanged("wIsMeetAreaKorea");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAreaMacau {
+            get {
+                return this.wIsMeetAreaMacauField;
+            }
+            set {
+                if ((this.wIsMeetAreaMacauField.Equals(value) != true)) {
+                    this.wIsMeetAreaMacauField = value;
+                    this.RaisePropertyChanged("wIsMeetAreaMacau");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAreaPhilippines {
+            get {
+                return this.wIsMeetAreaPhilippinesField;
+            }
+            set {
+                if ((this.wIsMeetAreaPhilippinesField.Equals(value) != true)) {
+                    this.wIsMeetAreaPhilippinesField = value;
+                    this.RaisePropertyChanged("wIsMeetAreaPhilippines");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetAreaVietnam {
+            get {
+                return this.wIsMeetAreaVietnamField;
+            }
+            set {
+                if ((this.wIsMeetAreaVietnamField.Equals(value) != true)) {
+                    this.wIsMeetAreaVietnamField = value;
+                    this.RaisePropertyChanged("wIsMeetAreaVietnam");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool wIsMeetBookingAgentRatio {
             get {
                 return this.wIsMeetBookingAgentRatioField;
@@ -27356,6 +27663,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIsMeetBookingAgentRatioField.Equals(value) != true)) {
                     this.wIsMeetBookingAgentRatioField = value;
                     this.RaisePropertyChanged("wIsMeetBookingAgentRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetCNYAgentCnt {
+            get {
+                return this.wIsMeetCNYAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetCNYAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetCNYAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetCNYAgentCnt");
                 }
             }
         }
@@ -27400,6 +27720,32 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetMarkerAgentCnt {
+            get {
+                return this.wIsMeetMarkerAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetMarkerAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetMarkerAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetMarkerAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetOperateAgentCnt {
+            get {
+                return this.wIsMeetOperateAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetOperateAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetOperateAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetOperateAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool wIsMeetRetentionRatio {
             get {
                 return this.wIsMeetRetentionRatioField;
@@ -27408,6 +27754,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIsMeetRetentionRatioField.Equals(value) != true)) {
                     this.wIsMeetRetentionRatioField = value;
                     this.RaisePropertyChanged("wIsMeetRetentionRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetRollingAgentCnt {
+            get {
+                return this.wIsMeetRollingAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetRollingAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetRollingAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetRollingAgentCnt");
                 }
             }
         }
@@ -27434,6 +27793,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIsMeetTotalOverSeaRollingField.Equals(value) != true)) {
                     this.wIsMeetTotalOverSeaRollingField = value;
                     this.RaisePropertyChanged("wIsMeetTotalOverSeaRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetTotalRolling {
+            get {
+                return this.wIsMeetTotalRollingField;
+            }
+            set {
+                if ((this.wIsMeetTotalRollingField.Equals(value) != true)) {
+                    this.wIsMeetTotalRollingField = value;
+                    this.RaisePropertyChanged("wIsMeetTotalRolling");
                 }
             }
         }
@@ -27517,6 +27889,84 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetTotalRollingTel {
+            get {
+                return this.wIsMeetTotalRollingTelField;
+            }
+            set {
+                if ((this.wIsMeetTotalRollingTelField.Equals(value) != true)) {
+                    this.wIsMeetTotalRollingTelField = value;
+                    this.RaisePropertyChanged("wIsMeetTotalRollingTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetTotalRollingTelAgentCnt {
+            get {
+                return this.wIsMeetTotalRollingTelAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetTotalRollingTelAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetTotalRollingTelAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetTotalRollingTelAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetTotalRollingTelebet {
+            get {
+                return this.wIsMeetTotalRollingTelebetField;
+            }
+            set {
+                if ((this.wIsMeetTotalRollingTelebetField.Equals(value) != true)) {
+                    this.wIsMeetTotalRollingTelebetField = value;
+                    this.RaisePropertyChanged("wIsMeetTotalRollingTelebet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsMeetTotalTelebetAgentCnt {
+            get {
+                return this.wIsMeetTotalTelebetAgentCntField;
+            }
+            set {
+                if ((this.wIsMeetTotalTelebetAgentCntField.Equals(value) != true)) {
+                    this.wIsMeetTotalTelebetAgentCntField = value;
+                    this.RaisePropertyChanged("wIsMeetTotalTelebetAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMarkerAgentCnt {
+            get {
+                return this.wMarkerAgentCntField;
+            }
+            set {
+                if ((this.wMarkerAgentCntField.Equals(value) != true)) {
+                    this.wMarkerAgentCntField = value;
+                    this.RaisePropertyChanged("wMarkerAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOperateAgentCnt {
+            get {
+                return this.wOperateAgentCntField;
+            }
+            set {
+                if ((this.wOperateAgentCntField.Equals(value) != true)) {
+                    this.wOperateAgentCntField = value;
+                    this.RaisePropertyChanged("wOperateAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wRetentionRatio {
             get {
                 return this.wRetentionRatioField;
@@ -27543,6 +27993,97 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRollingAgentCnt {
+            get {
+                return this.wRollingAgentCntField;
+            }
+            set {
+                if ((this.wRollingAgentCntField.Equals(value) != true)) {
+                    this.wRollingAgentCntField = value;
+                    this.RaisePropertyChanged("wRollingAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAandBAgentCnt {
+            get {
+                return this.wTargetAandBAgentCntField;
+            }
+            set {
+                if ((this.wTargetAandBAgentCntField.Equals(value) != true)) {
+                    this.wTargetAandBAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetAandBAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAreaAustralia {
+            get {
+                return this.wTargetAreaAustraliaField;
+            }
+            set {
+                if ((this.wTargetAreaAustraliaField.Equals(value) != true)) {
+                    this.wTargetAreaAustraliaField = value;
+                    this.RaisePropertyChanged("wTargetAreaAustralia");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAreaKorea {
+            get {
+                return this.wTargetAreaKoreaField;
+            }
+            set {
+                if ((this.wTargetAreaKoreaField.Equals(value) != true)) {
+                    this.wTargetAreaKoreaField = value;
+                    this.RaisePropertyChanged("wTargetAreaKorea");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAreaMacau {
+            get {
+                return this.wTargetAreaMacauField;
+            }
+            set {
+                if ((this.wTargetAreaMacauField.Equals(value) != true)) {
+                    this.wTargetAreaMacauField = value;
+                    this.RaisePropertyChanged("wTargetAreaMacau");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAreaPhilippines {
+            get {
+                return this.wTargetAreaPhilippinesField;
+            }
+            set {
+                if ((this.wTargetAreaPhilippinesField.Equals(value) != true)) {
+                    this.wTargetAreaPhilippinesField = value;
+                    this.RaisePropertyChanged("wTargetAreaPhilippines");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetAreaVietnam {
+            get {
+                return this.wTargetAreaVietnamField;
+            }
+            set {
+                if ((this.wTargetAreaVietnamField.Equals(value) != true)) {
+                    this.wTargetAreaVietnamField = value;
+                    this.RaisePropertyChanged("wTargetAreaVietnam");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wTargetBookingAgentRatio {
             get {
                 return this.wTargetBookingAgentRatioField;
@@ -27551,6 +28092,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTargetBookingAgentRatioField.Equals(value) != true)) {
                     this.wTargetBookingAgentRatioField = value;
                     this.RaisePropertyChanged("wTargetBookingAgentRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetCNYAgentCnt {
+            get {
+                return this.wTargetCNYAgentCntField;
+            }
+            set {
+                if ((this.wTargetCNYAgentCntField.Equals(value) != true)) {
+                    this.wTargetCNYAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetCNYAgentCnt");
                 }
             }
         }
@@ -27595,6 +28149,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetMarkerAgentCnt {
+            get {
+                return this.wTargetMarkerAgentCntField;
+            }
+            set {
+                if ((this.wTargetMarkerAgentCntField.Equals(value) != true)) {
+                    this.wTargetMarkerAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetMarkerAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wTargetMeet {
             get {
                 return this.wTargetMeetField;
@@ -27608,6 +28175,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetOperateAgentCnt {
+            get {
+                return this.wTargetOperateAgentCntField;
+            }
+            set {
+                if ((this.wTargetOperateAgentCntField.Equals(value) != true)) {
+                    this.wTargetOperateAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetOperateAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wTargetRetentionRatio {
             get {
                 return this.wTargetRetentionRatioField;
@@ -27616,6 +28196,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTargetRetentionRatioField.Equals(value) != true)) {
                     this.wTargetRetentionRatioField = value;
                     this.RaisePropertyChanged("wTargetRetentionRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetRollingAgentCnt {
+            get {
+                return this.wTargetRollingAgentCntField;
+            }
+            set {
+                if ((this.wTargetRollingAgentCntField.Equals(value) != true)) {
+                    this.wTargetRollingAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetRollingAgentCnt");
                 }
             }
         }
@@ -27642,6 +28235,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTargetTotalOverSeaRollingField.Equals(value) != true)) {
                     this.wTargetTotalOverSeaRollingField = value;
                     this.RaisePropertyChanged("wTargetTotalOverSeaRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetTotalRolling {
+            get {
+                return this.wTargetTotalRollingField;
+            }
+            set {
+                if ((this.wTargetTotalRollingField.Equals(value) != true)) {
+                    this.wTargetTotalRollingField = value;
+                    this.RaisePropertyChanged("wTargetTotalRolling");
                 }
             }
         }
@@ -27725,6 +28331,58 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetTotalRollingTel {
+            get {
+                return this.wTargetTotalRollingTelField;
+            }
+            set {
+                if ((this.wTargetTotalRollingTelField.Equals(value) != true)) {
+                    this.wTargetTotalRollingTelField = value;
+                    this.RaisePropertyChanged("wTargetTotalRollingTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetTotalRollingTelAgentCnt {
+            get {
+                return this.wTargetTotalRollingTelAgentCntField;
+            }
+            set {
+                if ((this.wTargetTotalRollingTelAgentCntField.Equals(value) != true)) {
+                    this.wTargetTotalRollingTelAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetTotalRollingTelAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetTotalRollingTelebet {
+            get {
+                return this.wTargetTotalRollingTelebetField;
+            }
+            set {
+                if ((this.wTargetTotalRollingTelebetField.Equals(value) != true)) {
+                    this.wTargetTotalRollingTelebetField = value;
+                    this.RaisePropertyChanged("wTargetTotalRollingTelebet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTargetTotalTelebetAgentCnt {
+            get {
+                return this.wTargetTotalTelebetAgentCntField;
+            }
+            set {
+                if ((this.wTargetTotalTelebetAgentCntField.Equals(value) != true)) {
+                    this.wTargetTotalTelebetAgentCntField = value;
+                    this.RaisePropertyChanged("wTargetTotalTelebetAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wTel {
             get {
                 return this.wTelField;
@@ -27759,6 +28417,32 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTotalOverSeaRollingField.Equals(value) != true)) {
                     this.wTotalOverSeaRollingField = value;
                     this.RaisePropertyChanged("wTotalOverSeaRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wTotalPositiveRollingMarkerCnt {
+            get {
+                return this.wTotalPositiveRollingMarkerCntField;
+            }
+            set {
+                if ((this.wTotalPositiveRollingMarkerCntField.Equals(value) != true)) {
+                    this.wTotalPositiveRollingMarkerCntField = value;
+                    this.RaisePropertyChanged("wTotalPositiveRollingMarkerCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalRolling {
+            get {
+                return this.wTotalRollingField;
+            }
+            set {
+                if ((this.wTotalRollingField.Equals(value) != true)) {
+                    this.wTotalRollingField = value;
+                    this.RaisePropertyChanged("wTotalRolling");
                 }
             }
         }
@@ -27837,6 +28521,58 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTotalRollingReturnMField.Equals(value) != true)) {
                     this.wTotalRollingReturnMField = value;
                     this.RaisePropertyChanged("wTotalRollingReturnM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalRollingTel {
+            get {
+                return this.wTotalRollingTelField;
+            }
+            set {
+                if ((this.wTotalRollingTelField.Equals(value) != true)) {
+                    this.wTotalRollingTelField = value;
+                    this.RaisePropertyChanged("wTotalRollingTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalRollingTelAgentCnt {
+            get {
+                return this.wTotalRollingTelAgentCntField;
+            }
+            set {
+                if ((this.wTotalRollingTelAgentCntField.Equals(value) != true)) {
+                    this.wTotalRollingTelAgentCntField = value;
+                    this.RaisePropertyChanged("wTotalRollingTelAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalRollingTelebet {
+            get {
+                return this.wTotalRollingTelebetField;
+            }
+            set {
+                if ((this.wTotalRollingTelebetField.Equals(value) != true)) {
+                    this.wTotalRollingTelebetField = value;
+                    this.RaisePropertyChanged("wTotalRollingTelebet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotalTelebetAgentCnt {
+            get {
+                return this.wTotalTelebetAgentCntField;
+            }
+            set {
+                if ((this.wTotalTelebetAgentCntField.Equals(value) != true)) {
+                    this.wTotalTelebetAgentCntField = value;
+                    this.RaisePropertyChanged("wTotalTelebetAgentCnt");
                 }
             }
         }

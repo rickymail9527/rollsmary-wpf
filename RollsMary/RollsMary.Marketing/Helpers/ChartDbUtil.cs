@@ -358,27 +358,16 @@ namespace RollsMary.Marketing.Helpers {
                     decimal _allRatio;
                     string _argumentDesc = _item.wFirstGroupName + " - " + _item.wSecondGroupName;
 
-                    _sumOfAgent = (int)(_item.wGroupAgentCnt + _item.wGroupOtherCnt);
+                    _sumOfAgent = (int)_tmpDataList.Where(s => s.wFirstGroupCode == _item.wFirstGroupCode && s.wSecondGroupCode == _item.wSecondGroupCode).Sum(s => s.wGroupAgentCnt);
                     _allRatio = _totalAgentCnt == 0 ? 0 : (decimal)_sumOfAgent / _totalAgentCnt;
 
-                    //Count
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_item.wGroupAgentCnt / _sumOfAgent;
                     _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
                         _argumentDesc, _item.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent,
                         Lang.txtMDChartTeamAgentRatio, _allRatio);
-                    _barDataList.Add(GetNewChartXYBar(_item.wGroupAgentCnt ?? 0, _barDesc, _argumentDesc, Lang.txtMDChartTeamCountAgent));
-
-
-                    //NotCount
-                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_item.wGroupOtherCnt / _sumOfAgent;
-                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
-                        _argumentDesc, _item.wGroupOtherCnt ?? 0,
-                        Lang.txtMDChartTeamIndividualRatio, _ratio,
-                        Lang.txtMDChartTeamAgent, _sumOfAgent,
-                        Lang.txtMDChartTeamAgentRatio, _allRatio);
-                    _barDataList.Add(GetNewChartXYBar(_item.wGroupOtherCnt ?? 0, _barDesc, _argumentDesc, Lang.txtMDChartTeamNotCountAgent));
+                    _barDataList.Add(GetNewChartXYBar(_item.wGroupAgentCnt ?? 0, _barDesc, _argumentDesc, _item.wThirdGroupName));
                 }
             }
 

@@ -10,6 +10,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         7266BA 淺紫
         17B498 淺藍綠
         2CA4DE 淺藍
+        F56023 紅橘
          */
     /// <summary>
     /// MD  Chart Color 組別比較 Team
@@ -25,6 +26,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColor.Add(new Option() { Key = "3", Title = "#7266BA", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#7266BA")), wDescr = "7266BA 淺紫" });
             __lstColor.Add(new Option() { Key = "4", Title = "#17B498", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#17B498")), wDescr = "17B498 淺藍綠" });
             __lstColor.Add(new Option() { Key = "5", Title = "#2CA4DE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#2CA4DE")), wDescr = "2CA4DE 淺藍" });
+            __lstColor.Add(new Option() { Key = "6", Title = "#F56023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#F56023")), wDescr = "F56023 紅橘" });
 
             __lstTeamColor = __lstColor.GetRange(0, 2);
 
