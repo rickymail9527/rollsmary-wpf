@@ -208,5 +208,20 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             return _rtnList;
         }
 
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public  OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            OPAPI_GetInvoiceInfoResult _return = _webApiInfo.OPDB_GetInvoiceInfoResult(pRt, ref pMsg);
+            return _return;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public bool OPAPI_SetCustImage(OPAPI_SetCustImageRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            return _webApiInfo.OPAPI_SetCustImage(pRt, ref pMsg);
+        }
+
     }
 }
