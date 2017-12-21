@@ -1055,8 +1055,8 @@ namespace RollsMary.Place.ViewModel {
                     CustWinLossData.wOperateType = "ALLOP";
 
                 } else {
-
-                    CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+                    if (__OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any())
+                        CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
 
                 }
 
