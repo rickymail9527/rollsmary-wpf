@@ -97,6 +97,8 @@
     <Compile Include="ResponseModels\Booking\ActionBookingShowTicketRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionBookingTourRp.cs" />
     <Compile Include="ResponseModels\Booking\ActionCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentHoldAmount_ByCurrCode_CRMRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentChipsByCage_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAssignedRoomTaskSheetLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />

@@ -60,7 +60,30 @@ namespace CRM.Inventory.ViewModel {
         private bool _isUpdateGrid = false;
         private bool _isReloadGrid = false;
         private bool isReadOnly = false;
-        #endregion private properties
+        private bool _isFirstLoad;
+        #endregion original private properties
+
+        #region original data
+        private GetStockSalesResult __originalStockSalesResultData;
+        private ObservableCollection<GetStockSalesDtlLstResult> __originalStockSalesDtlLstData;
+        private string __originalSelectedCancelReasonCd;
+        private string __originalServiceStrCounterName;
+        private string __originalSelectedSalesType;
+        private string __originalHouseName;
+        private string __originalSelectedPaymentMethod;
+        private string __originalSelectedGiftReasonCd;
+        private string __originalDepartmentName;
+        private string __originalcmbStaffText;
+        private string __originalSelectedCategory_Pickup;
+        private string __originalSelectedItem_Pickup;
+        private string __originalInputBarcode;
+        private string __originalInputSerialNo;
+        private string __originalSelectedCategory;
+        private string __originalSelectedItem;
+        private string __originalUcAgentVM_RecipientCodeIn;
+        private string __origianlUcAgentVMCodeIn;
+        #endregion
+
         public StockSalesDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -886,6 +909,30 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => Selectedhouse, ref __selectedhouse, value);
                 SelectedOutWarehouse = value != null ? value.Key : string.Empty;
+                if (_isFirstLoad && (string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN")) {
+                    if (SelectedSalesType == "NORMAL") {
+                        for (int i = 0; i < StockSalesDtlLstData.Count; i++) {
+                            DelData(StockSalesDtlLstData[i]);
+                        }
+                    }
+                    if (SelectedSalesType == "PICKUP") {
+                        // Clean before input 
+                        if (StockSalesDtlLstData != null && StockSalesDtlLstData.Count() > 0) {
+                            foreach (GetStockSalesDtlLstResult _rec in StockSalesDtlLstData.Where(s => s.TempRowID == 0)) {
+                                _rec.RecordState = "D";
+                                StockSalesDtlDelLstData.Add(_rec);
+                            }
+                            StockSalesResultData.wSalesTotalPrice = 0;
+                            StockSalesResultData.wExpenseAmount = 0;
+                        }
+                        TempRid = 0;
+                        StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>();
+                        StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>();
+                        StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
+                        StockSalesItemLstByAgentData.Clear();
+                        // 
+                    }
+                }
             }
         }
 
@@ -1146,6 +1193,7 @@ namespace CRM.Inventory.ViewModel {
 
             IsVisEditMode = Visibility.Collapsed;
             IsEnableTopSection = true;
+            _isFirstLoad = false;
 
             IsEnable_DeptReq = true;
             UcAgentVM.wIsEnabled = true;
@@ -1165,7 +1213,7 @@ namespace CRM.Inventory.ViewModel {
             StockSalesDtlDelLstData = new DataList<GetStockSalesDtlLstResult>();
             StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>();
             StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
-
+            __originalStockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>();
             LoadDepartment();
             LoadCategory_Pickup();
             LoadCategory();
@@ -1190,7 +1238,7 @@ namespace CRM.Inventory.ViewModel {
             } else {
                 StockSalesResultData = new GetStockSalesResult {
                     wOutWarehouseRid = 0,
-                    wPaymentMethod = string.Empty,
+                    wPaymentMethod = "GC",
                     wGiftReasonCd = string.Empty,
                     wRefNo = "",
                     wDebitAgentCodeIn = string.Empty,
@@ -1218,7 +1266,7 @@ namespace CRM.Inventory.ViewModel {
                         _strCounterList.Add(new Option { Title = _rec.wCode + " - " + _rec.wName, Key = _rec.RowID.ToString() });
                         SelectedServiceStrCounter = _strCounterList.FirstOrDefault();
                     }
-                    SelectedDebitCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault().wRollexCompNo;
+                    SelectedDebitCompNo = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).FirstOrDefault()?.wRollexCompNo ?? 0;
                 }
 
                 SelectedOutWarehouse = string.Empty;
@@ -1233,7 +1281,7 @@ namespace CRM.Inventory.ViewModel {
                 IsEnable_SalesDateTime = true;
                 IsEnable_DebitDate = true;
                 SelectedCancelReasonCd = string.Empty;
-
+                SelectedPaymentMethod = StockSalesResultData.wPaymentMethod;
 
 
 
@@ -1300,6 +1348,8 @@ namespace CRM.Inventory.ViewModel {
                 }
             }
 
+            _isFirstLoad = true;
+            SetOriginalData();
             IsInitState = false;
             base.Preload();
         }
@@ -1500,7 +1550,7 @@ namespace CRM.Inventory.ViewModel {
                 return;
             }
 
-            if (StockSalesItemLstByAgentData == null) {
+            if (StockSalesItemLstByAgentData == null || StockSalesItemLstByAgentData.Count() <= 0) {
                 GetStockSalesItemLstByAgentRp _rp = _repository.GetStockSalesItemLstByAgent(new GetStockSalesItemLstByAgentRt() {
                     pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
                     pAgentCodeIn = UcAgentVM_Recipient.wAgentCodeIn
@@ -1598,7 +1648,7 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
 
-                IsEnable_Warehouse = false;
+                IsEnable_Warehouse = string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN" ? true : false;
                 UcAgentVM_Recipient.wIsEnabled = false;
 
                 /*
@@ -1744,7 +1794,7 @@ namespace CRM.Inventory.ViewModel {
             StockSalesResultData.wExpenseAmount = StockSalesResultData.wSalesTotalPrice;
 
             if (StockSalesDtlLstData.Count > 0) {
-                IsEnable_Warehouse = false;
+                IsEnable_Warehouse = string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN" ? true : false;
                 // IsEnable_SalesType = false;
 
                 StockSalesDtlLstResult = StockSalesDtlLstData.FirstOrDefault();
@@ -1760,7 +1810,7 @@ namespace CRM.Inventory.ViewModel {
 
             // Lock Warehouse Control that Items (For Insert Mode)
             if (StockSalesItemLstTmpData != null && StockSalesItemLstTmpData.Count() > 0) {
-                IsEnable_Warehouse = false;
+                IsEnable_Warehouse = string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN" ? true : false;
             }
         }
 
@@ -1882,6 +1932,17 @@ namespace CRM.Inventory.ViewModel {
                 return __SearchSerialNoCmd;
             }
         }
+
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
+            }
+        }
         #endregion
 
         #region ProcessAction
@@ -1935,7 +1996,7 @@ namespace CRM.Inventory.ViewModel {
                         SelectedDepartment = DepartmentLst.Where(q => q.Key == StockSalesResultData.wSalesDeptCd).FirstOrDefault();
                         SelectedStaff = StaffLst.Where(q => q.RowID == StockSalesResultData.wSalesmanRid).FirstOrDefault();
                         _lastWarehouse = SelectedOutWarehouse;
-                        IsEnable_Warehouse = false;
+                        IsEnable_Warehouse = string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN" ? true : false;
                         IsEnable_SalesType = false;
                         // IsEnable_Pickup = false;
                         IsEnable_SalesDateTime = false;
@@ -2091,6 +2152,8 @@ namespace CRM.Inventory.ViewModel {
                             }
 
                             StockSalesDtlLstData.Add(_rc);
+                            if (!_isFirstLoad)//第一次加载 都要重设原始数据，用于check click Esc button 詢問是否跳出,
+                                __originalStockSalesDtlLstData.Add(_rc);
                         }
 
                     } else {
@@ -2231,7 +2294,7 @@ namespace CRM.Inventory.ViewModel {
             } else if (StockSalesResultData.wSalesDt == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSalesDateTime)));
                 return false;
-            } else if (string.IsNullOrEmpty(SelectedDepartment.Key)) {
+            } else if (string.IsNullOrEmpty(SelectedDepartment?.Key)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtDeptForSales)));
                 return false;
             } else if (SelectedStaff == null || SelectedStaff.RowID <= 0) {
@@ -2387,7 +2450,6 @@ namespace CRM.Inventory.ViewModel {
                     } else {
                         Run_CloseCommand();
                     }
-
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -2798,8 +2860,92 @@ namespace CRM.Inventory.ViewModel {
             StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
             IsEnable_Warehouse = true;
         }
+        #region original Data
+        private void SetOriginalData() {
+            __originalSelectedCancelReasonCd = SelectedCancelReasonCd;
+            __originalServiceStrCounterName = SelectedServiceStrCounter?.Key;
+            __originalSelectedSalesType = SelectedSalesType;
+            __originalHouseName = Selectedhouse?.Key;
+            __originalSelectedPaymentMethod = SelectedPaymentMethod;
+            __originalSelectedGiftReasonCd = SelectedGiftReasonCd;
+            __originalDepartmentName = SelectedDepartment?.Key;
+            __originalcmbStaffText = wStaffName;
+            __originalSelectedCategory_Pickup = SelectedCategory_Pickup;
+            __originalSelectedItem_Pickup = SelectedItem_Pickup;
+            __originalInputBarcode = InputBarcode;
+            __originalInputSerialNo = InputSerialNo;
+            __originalSelectedCategory = SelectedCategory;
+            __originalSelectedItem = SelectedItem;
+            __originalUcAgentVM_RecipientCodeIn = UcAgentVM_Recipient?.wAgentCodeIn;
+            __origianlUcAgentVMCodeIn = UcAgentVM?.wAgentCodeIn;
+            __originalStockSalesResultData = (GetStockSalesResult)RollsMary.Share.Utils.CloneObject(StockSalesResultData);
+            if (__originalStockSalesResultData == null)
+                __originalStockSalesResultData = new GetStockSalesResult();
+        }
 
+        private bool CompareOriginalData() {
+            if (__originalSelectedCancelReasonCd != SelectedCancelReasonCd)
+                return false;
+            if (__originalServiceStrCounterName != SelectedServiceStrCounter?.Key)
+                return false;
+            if (__originalSelectedSalesType != SelectedSalesType)
+                return false;
+            if (__originalHouseName != Selectedhouse?.Key)
+                return false;
+            if (__originalSelectedPaymentMethod != SelectedPaymentMethod)
+                return false;
+            if (__originalSelectedGiftReasonCd != SelectedGiftReasonCd)
+                return false;
+            if (__originalDepartmentName != SelectedDepartment?.Key)
+                return false;
+            if (__originalcmbStaffText != wStaffName)
+                return false;
+            if (StockSalesResultData.wSalesDt != __originalStockSalesResultData.wSalesDt)
+                return false;
+            if (StockSalesResultData.wCancelDt != __originalStockSalesResultData.wCancelDt)
+                return false;
+            if (StockSalesResultData.wDebitDt != __originalStockSalesResultData.wDebitDt)
+                return false;
+            if (StockSalesResultData.wCancelDebitDt != __originalStockSalesResultData.wCancelDebitDt)
+                return false;
+            if (StockSalesResultData.wCancelOtherReason != __originalStockSalesResultData.wCancelOtherReason)
+                return false;
+            if (StockSalesResultData.wCurrCode != __originalStockSalesResultData.wCurrCode)
+                return false;
+            if (StockSalesResultData.wSalesTotalPrice != __originalStockSalesResultData.wSalesTotalPrice)
+                return false;
+            if (StockSalesResultData.wExpenseAmount != __originalStockSalesResultData.wExpenseAmount)
+                return false;
+            if (__originalSelectedCategory_Pickup != SelectedCategory_Pickup)
+                return false;
+            if (__originalSelectedItem_Pickup != SelectedItem_Pickup)
+                return false;
+            if (__originalInputBarcode != InputBarcode)
+                return false;
+            if (__originalInputSerialNo != InputSerialNo)
+                return false;
+            if (__originalSelectedCategory != SelectedCategory)
+                return false;
+            if (__originalSelectedItem != SelectedItem)
+                return false;
+            if (__originalUcAgentVM_RecipientCodeIn != UcAgentVM_Recipient?.wAgentCodeIn)
+                return false;
+            if (__origianlUcAgentVMCodeIn != UcAgentVM?.wAgentCodeIn)
+                return false;
+            if (__originalStockSalesDtlLstData.Count != (StockSalesDtlLstData?.Count ?? 0))
+                return false;
+            if (StockSalesDtlLstData != null)
+                foreach (var item in StockSalesDtlLstData) {
+                    foreach (var p in __originalStockSalesDtlLstData) {
+                        if (item.RowID == p.RowID && item.wConfirmQty != p.wConfirmQty) {
+                            return false;
+                        }
+                    }
+                }
+            return true;
+        }
 
+        #endregion
         /*
         private void ProcessGenItemLotNo() {
             try {

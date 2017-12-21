@@ -2249,7 +2249,11 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM != null &&
                 !UcStrCounterAndAccountVM.CheckChange() &&
                 BookingResultData != null && BookingResultData.RowID > 0) {
-                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
+                    RowID = BookingResultData.RowID,
+                    wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
+                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryStrToLong()
+                };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;

@@ -26220,6 +26220,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出席賓客名單.
+        /// </summary>
+        public static string txtGuestAttendInfo {
+            get {
+                return ResourceManager.GetString("txtGuestAttendInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賓客名單.
         /// </summary>
         public static string txtGuestInfo {
@@ -44657,6 +44666,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉出.
+        /// </summary>
+        public static string txtTransferOut {
+            get {
+                return ResourceManager.GetString("txtTransferOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 兌換金額(萬).
         /// </summary>
         public static string txtTransferredAmt10k {
@@ -60985,6 +61003,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確認出席人數.
+        /// </summary>
+        public static string wConfirmGuestAttend {
+            get {
+                return ResourceManager.GetString("wConfirmGuestAttend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認派息(萬).
         /// </summary>
         public static string wConfirmInterestAmt {
@@ -68482,6 +68509,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 實際出席人數.
+        /// </summary>
+        public static string wRealGuestAttend {
+            get {
+                return ResourceManager.GetString("wRealGuestAttend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 實出利息(萬).
         /// </summary>
         public static string wRealInterestAmt {
@@ -73707,6 +73743,15 @@ namespace RollsMary.Share.Resources {
         public static string year {
             get {
                 return ResourceManager.GetString("year", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 元.
+        /// </summary>
+        public static string yuan {
+            get {
+                return ResourceManager.GetString("yuan", resourceCulture);
             }
         }
         

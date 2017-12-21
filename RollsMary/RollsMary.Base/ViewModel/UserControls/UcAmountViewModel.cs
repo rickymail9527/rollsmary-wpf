@@ -91,6 +91,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => wAmount, ref _wAmount, value);
                 RaisePropertyChanged("wAmountHKD");
                 RaisePropertyChanged("wAmount_Ttl");
+                RaisePropertyChanged("wAmount_Ttl_Yuan");
             }
         }
 
@@ -147,6 +148,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
         public bool IsChgCompNoToChgCurrCode { get { return _IsChgCompNoToChgCurrCode; } set { Set(() => IsChgCompNoToChgCurrCode, ref _IsChgCompNoToChgCurrCode, value); } }
 
+        private bool _IsShowYuan = false;
+        public bool IsShowYuan { get { return _IsShowYuan; } set { Set(() => IsShowYuan, ref _IsShowYuan, value); } }
         public List<CurrencyModel> CurrCodeResult {
             get {
                 List<CurrencyModel> _rtn;
@@ -202,6 +205,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => wAmount_Win, ref _wAmount_Win, value);
                 RaisePropertyChanged("wAmountHKD_Win");
                 RaisePropertyChanged("wAmount_Ttl");
+                RaisePropertyChanged("wAmount_Ttl_Yuan");
             }
         }
 
@@ -286,7 +290,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return wAmount + wAmount_Win; }
         }
 
-
+        public string wAmount_Ttl_Yuan {
+            get { return '(' + ((wAmount + wAmount_Win) > 0 ? ((wAmount + wAmount_Win).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT)) : " ") + Lang.yuan + ')'; }
+        }
         #endregion
 
         public ShortSearchPanelItemModel ToShortItem() {

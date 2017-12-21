@@ -261,6 +261,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -311,6 +312,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAddressCommand { get; private set; }
 
         public RelayCommand ShowIVRStatusCommand { get; private set; }
+
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
         private ICommand __RemarkHisListCommand;
 
         public ICommand RemarkHisListCommand {
@@ -424,6 +427,16 @@ namespace RollsMary.Agent.ViewModel {
                     __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
                 }
                 return __dialCommand;
+            }
+        }
+
+        private ICommand __AgentAuth_SelectionChangedCommand;
+        public ICommand AgentAuth_SelectionChangedCommand {
+            get {
+                if (__AgentAuth_SelectionChangedCommand == null) {
+                    __AgentAuth_SelectionChangedCommand = new RelayCommand<GetAgentSummary_AgentAuthResult>((param) => AgentAuth_SelectionChanged(param));
+                }
+                return __AgentAuth_SelectionChangedCommand;
             }
         }
         #endregion commands
@@ -3421,6 +3434,29 @@ namespace RollsMary.Agent.ViewModel {
                 if (rtnResult)
                     base.Run_CloseCommand(PopupResultType.Success);
             }
+        }
+
+        public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = obj.RowID;
+            UcAgentIDVM.wRefRID = obj.RowID;
+            UcAgentPassportVM.wRefRID = obj.RowID;
+            UcAgentApplicationVM.wRefRID = obj.RowID;
+            UcAgentSignatureVM.wRefRID = obj.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
+        public async void OnAgent_SelectionChanged() {
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentIDVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentPassportVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentApplicationVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentSignatureVM.wRefRID = AgentSummaryData.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
         }
 
         private void EditAuthData(object pRecord) {

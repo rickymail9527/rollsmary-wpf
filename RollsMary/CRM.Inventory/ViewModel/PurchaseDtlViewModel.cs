@@ -53,6 +53,19 @@ namespace CRM.Inventory.ViewModel {
         private string OrgPurchaseStatus = "";
         private bool isReadOnly = false;
         #endregion private properties
+
+        #region Original Data
+        private string _originalInputLotNo;
+        private string _originalVendorName;
+        private bool _originalIsCustomerOrder;
+        private string _originalUcAgentVMCodeIn;
+        private string _originalSelectedhouse;
+        private string _originalUcAmountVMCurrCode;
+        private decimal _originalUcAmountVMAmount;
+        private string _originalSelectedPurchaseType;
+        private string _originalRemarks;
+        private ObservableCollection<GetPurchaseDtlLstResult> _originalPurchaseDtlLstData;
+        #endregion
         public PurchaseDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -543,6 +556,8 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
             }
+            //设置初始数据 check click Esc button 要改成詢問是否跳出
+            SetOriginalData();
             base.Preload();
         }
 
@@ -611,6 +626,19 @@ namespace CRM.Inventory.ViewModel {
             //DelItem(pRecord);
             //LoadData(CurrentRid);
             //LoadDtlLstData(CurrentRid);
+        }
+        #endregion
+
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
+            }
         }
         #endregion
 
@@ -906,7 +934,7 @@ namespace CRM.Inventory.ViewModel {
                         GetPurchaseDtlLstResult _rc = new GetPurchaseDtlLstResult();
                         _rc = Utils.CastWithPropertyNames<GetPurchaseDtlLstResult>(result);
 
-                        _rc.RowID = 0;
+                        _rc.RowID = -1;
                         _rc.wPurchaseRid = 0;
                         _rc.wConfirmQty = 0;
                         _rc.wStockInQty = 0;
@@ -916,8 +944,8 @@ namespace CRM.Inventory.ViewModel {
                         PurchaseConfirmQtyDtlLstData.Add(_rc);
                     }
 
-                    // Update the final Qty in Details
-                    PurchaseConfirmQtyDtlLstData.Where(q => q.wBal > 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
+                    // Update the final Qty in Details   
+                    PurchaseConfirmQtyDtlLstData.Where(q => q.RowID >= 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
                     if (PurchaseConfirmQtyDtlLstData != null && PurchaseConfirmQtyDtlLstData.Count > 0) {
                         decimal _totalCost = 0;
                         _totalCost = PurchaseConfirmQtyDtlLstData.Where(q => q.RecordState == "U" || q.wQty == q.wConfirmQty).Sum(u => u.wUnitCost * u.wQty * u.wCurrRate);
@@ -1057,6 +1085,8 @@ namespace CRM.Inventory.ViewModel {
                         OrgCurrCode = PurchaseResultData.wCurrCode;
                         OrgFxRate = PurchaseResultData.wCurrRate;
                     }
+                    //设置初始数据 check click Esc button 要改成詢問是否跳出
+                    SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -1351,6 +1381,62 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion
+
+        #region Set/Compare Original Data
+        private void SetOriginalData() {
+            _originalPurchaseDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>();
+            _originalInputLotNo = InputLotNo;
+            _originalVendorName = SelectedVendorName?.Key ?? "";
+            _originalIsCustomerOrder = IsCustomerOrder;
+            _originalUcAgentVMCodeIn = UcAgentVM?.wAgentCodeIn ?? "";
+            _originalSelectedhouse = Selectedhouse?.Key ?? "";
+            _originalUcAmountVMCurrCode = UcAmountVM?.wCurrCode ?? "";
+            _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
+            _originalSelectedPurchaseType = SelectedPurchaseType;
+            _originalRemarks = PurchaseResultData?.wRemarks ?? "";
+            if (PurchaseDtlLstData != null) {
+                foreach (var item in PurchaseDtlLstData) {
+                    var p = (GetPurchaseDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
+                    _originalPurchaseDtlLstData.Add(p);
+                }
+            } else {
+                _originalPurchaseDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>();
+            }
+        }
+
+        private bool CompareOriginalData() {
+            if (_originalInputLotNo != InputLotNo)
+                return false;
+            if (_originalVendorName != (SelectedVendorName?.Key ?? ""))
+                return false;
+            if (_originalIsCustomerOrder != IsCustomerOrder)
+                return false;
+            if (_originalUcAgentVMCodeIn != (UcAgentVM?.wAgentCodeIn ?? ""))
+                return false;
+            if (_originalSelectedhouse != (Selectedhouse?.Key ?? ""))
+                return false;
+            if (_originalUcAmountVMCurrCode != (UcAmountVM?.wCurrCode ?? ""))
+                return false;
+            if (_originalUcAmountVMAmount != (UcAmountVM?.wAmount ?? 0))
+                return false;
+            if (_originalSelectedPurchaseType != SelectedPurchaseType)
+                return false;
+            if (_originalRemarks != (PurchaseResultData?.wRemarks ?? ""))
+                return false;
+            if (_originalPurchaseDtlLstData.Count != (PurchaseDtlLstData?.Count() ?? 0))
+                return false;
+            if (PurchaseDtlLstData != null)
+                foreach (var item in PurchaseDtlLstData) {
+                    foreach (var p in _originalPurchaseDtlLstData) {
+                        if (item.RowID == p.RowID && (item.wCurrCode != p.wCurrCode || item.wQty != p.wQty || item.wStatus != p.wStatus || item.wUnitCost != p.wUnitCost || item.wConfirmQty != p.wConfirmQty))
+                            return false;
+                    }
+                }
+            return true;
+        }
+
+        #endregion
+
     }
 
 }

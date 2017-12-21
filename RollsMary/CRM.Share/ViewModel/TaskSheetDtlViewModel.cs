@@ -529,10 +529,8 @@ namespace CRM.Share.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                bool isNoError = SaveResults();
-                if (isNoError) {
-                    Run_CloseCommand(true);
-                }
+                SaveResults();
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Corp Event Agent Detail", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -753,6 +751,7 @@ namespace CRM.Share.ViewModel {
                         ParamIn.bType = "0";
                         return false;
                     } else {
+                        LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
 
@@ -784,8 +783,9 @@ namespace CRM.Share.ViewModel {
                         if (_rp != null && _rp.wLst.Count() > 0) {
                             TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
 
-                            if (ParamIn.bActionType == ActionType.INSERT)
-                                LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+                            //if (ParamIn.bActionType == ActionType.INSERT) 
+                            LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+
                         }
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }

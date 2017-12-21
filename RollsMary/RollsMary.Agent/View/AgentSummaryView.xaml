@@ -1197,7 +1197,11 @@
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding Agent_SelectionChangedCommand}"/>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
                                     </StackPanel>
                                 </Border>
                             </Border>
@@ -1844,6 +1848,11 @@
                                 b:GridViewSort.DataSort="True"
                                 ItemsSource="{Binding AgentAuthByCodeInDataList}"
                                 Tag="GetAgentAuthByCodeInResult">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding AgentAuth_SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvAgentSummaryAgentAuth}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn Header="">

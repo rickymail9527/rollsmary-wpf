@@ -118,7 +118,7 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnableCtrl}">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnableCtrl}" Visibility="{Binding IsShowUser}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
                                         </StackPanel>
@@ -183,7 +183,7 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal"  Visibility="{Binding IsShowUser}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_In}" />
                                         </StackPanel>

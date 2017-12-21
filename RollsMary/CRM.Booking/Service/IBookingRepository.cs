@@ -717,6 +717,9 @@ namespace CRM.Booking.Service {
 
         ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
 
+        GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt);
+
+        GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt);
         Task<GetCashTransferRp> GetCashTransferAsync(GetCashTransferRt pRt);
 
         Task<GetCashTransferLstRp> GetCashTransferLstAsync(GetCashTransferLstRt pRt);

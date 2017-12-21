@@ -4945,6 +4945,7 @@ namespace CRM.Data.Infos.Booking {
             } else
                 return null;
         }
+
         #endregion GetXmlFor
 
         #endregion
@@ -5307,7 +5308,7 @@ namespace CRM.Data.Infos.Booking {
                     string _xmlStr = Transform.ToXML<SetCashTransferResult>(pRt.pLst).InnerXml;
                     _xml = XElement.Parse(_xmlStr);
 
-                    _rtnLst = _dc.SetCashTransfer(_xml, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAuthBy, pRt.pType, pRt.pRemark,
+                    _rtnLst = _dc.SetCashTransfer(_xml, null, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAuthBy, pRt.pType, pRt.pRemark,
                                                   0, pRt.bNonceToken, 'Y', ref _cashTransferRid, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5402,7 +5403,7 @@ namespace CRM.Data.Infos.Booking {
 
                     XElement pXMLCashTransfer = null;
                     XElement pXMLCashTransferDtl = null;
-
+                    XElement pXMLTransferCentre = null;
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
@@ -5419,7 +5420,9 @@ namespace CRM.Data.Infos.Booking {
                         }
                     }
 
-                    result = _dc.ActionCashTransfer(pXMLCashTransfer, pXMLCashTransferDtl, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAuthBy, pRt.pType, pRt.pRemark,
+                    string _pXMLStr = AcsUtils.TransferCentre_ToXML(pRt.pTransferModel).InnerXml;
+                    pXMLTransferCentre = XElement.Parse(_pXMLStr);
+                    result = _dc.ActionCashTransfer(pXMLCashTransfer, pXMLCashTransferDtl, pXMLTransferCentre, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAuthBy, pRt.pType, pRt.pRemark,
                                                     pRt.bNonceToken, ref pCashTransferRid, ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5429,6 +5432,44 @@ namespace CRM.Data.Infos.Booking {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("ActionCashTransfer", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAgentChipsByCage_CRMResult> GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentChipsByCage_CRMResult> result = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    result = _dc.GetAgentChipsByCage_CRM(pRt.pAgentCodeIn, pRt.pLocationGrp, pRt.pCurrCode, pRt.puserRid.ToString(), ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return result;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentChipsByCage_CRM", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAgentHoldAmount_ByCurrCode_CRMResult> GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetAgentHoldAmount_ByCurrCode_CRMResult> result = null;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    result = _dc.GetAgentHoldAmount_ByCurrCode_CRM(pRt.pAgentCodeIn, pRt.pCurrCode, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return result;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentHoldAmount_ByCurrCode_CRM", _ex);
                 throw new Exception(_ex.Message);
             }
         }
