@@ -261,6 +261,24 @@
     <None Include="Service References\PlaceService\PlaceService131.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService1310.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1311.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1312.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1313.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1314.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1315.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService132.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -277,6 +295,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService137.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService138.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService139.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService2.xsd">
@@ -310,6 +334,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripDtlByTranRp.datasource">
