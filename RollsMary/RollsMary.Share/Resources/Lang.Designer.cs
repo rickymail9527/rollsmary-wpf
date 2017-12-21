@@ -56168,6 +56168,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 帳房轉碼省/縣/市報表.
+        /// </summary>
+        public static string typeRROLLTRANNATIONLOGRPT_Core {
+            get {
+                return ResourceManager.GetString("typeRROLLTRANNATIONLOGRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 帳房轉碼省/縣/市報表.
+        /// </summary>
+        public static string typeRROLLTRANNATIONLOGRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRROLLTRANNATIONLOGRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 巨額報表.
         /// </summary>
         public static string typeRROVETRANRPT_Report {

@@ -1242,5 +1242,22 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptRollingNationLogResult> GetRptRollingNationLog(string pCompNo, string pCageCodeIn, DateTime pFDate, DateTime pTDate, string pUsrID) {
+            List<GetRptRollingNationLogResult> _rtnList = new List<GetRptRollingNationLogResult>();
+            try {
+
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptRollingNationLog(_XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pUsrID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptRollingNationLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
