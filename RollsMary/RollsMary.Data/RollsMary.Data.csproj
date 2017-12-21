@@ -1143,6 +1143,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BFExpDtl.Designer.cs">
       <DependentUpon>AtRptSalaryStatement_BFExpDtl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -4040,6 +4046,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BFExpDtl.resx">
       <DependentUpon>AtRptSalaryStatement_BFExpDtl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
+      <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.resx">
       <DependentUpon>AtRptSalaryStatement_CommAll.cs</DependentUpon>
