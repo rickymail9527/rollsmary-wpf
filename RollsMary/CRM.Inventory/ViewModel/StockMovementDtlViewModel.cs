@@ -565,6 +565,11 @@ namespace CRM.Inventory.ViewModel {
                 IsShowUser = Visibility.Visible;
             }
 
+            if (SelectedMovementStatus == "STOCK_IN" || SelectedMovementStatus == "STOCK_OUT") {
+                Set_CommandEnable(CommandLst.DelCommand, false);
+                MovementStatusLst.Remove(MovementStatusLst.Where(x => x.Key == "CANCEL").FirstOrDefault());
+            }
+
             IsInitState = false;
             SetOriginalData();
             base.Preload();

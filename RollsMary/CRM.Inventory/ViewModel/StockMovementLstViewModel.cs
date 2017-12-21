@@ -14,11 +14,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class StockMovementLstViewModel : ViewModelBase {
@@ -304,7 +304,8 @@ namespace CRM.Inventory.ViewModel {
             var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 StockMovementLstData = new ObservableCollection<GetStockMovementLstResult>(list);
-                StockMovementLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wOutWarehouseRid).Any()) ? false : true));
+                //出貨和入貨狀態 都不能刪除record
+                StockMovementLstData.Foreach(fe => fe.wIsAllowDel = (fe.wMovementStatus == "STOCK_IN" || fe.wMovementStatus == "STOCK_OUT") ? false : ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wOutWarehouseRid).Any()) ? false : true));
 
                 __UcPagerVM.RecordCount = StockMovementLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {

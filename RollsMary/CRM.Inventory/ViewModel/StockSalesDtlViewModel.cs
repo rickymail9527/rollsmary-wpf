@@ -929,7 +929,7 @@ namespace CRM.Inventory.ViewModel {
                         StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>();
                         StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>();
                         StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
-                        StockSalesItemLstByAgentData.Clear();
+                        StockSalesItemLstByAgentData?.Clear();
                         // 
                     }
                 }
