@@ -375,6 +375,10 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
 
             if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
                 ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
@@ -389,14 +393,6 @@ namespace RollsMary.Agent.ViewModel {
             base.Run_SaveCommand();
         }
         #endregion
-
-        public override bool Before_SaveCommand() {
-            if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
-                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
-                return false;
-            }
-            return base.Before_SaveCommand();
-        }
 
         #region private functions
         private async void SaveData() {
