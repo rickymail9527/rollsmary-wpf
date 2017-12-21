@@ -1,6 +1,6 @@
 ﻿CREATE PROCEDURE [spq].[GetCashTransferCageDtl] 
     (
-      @pRowID BIGINT
+      @pCashTranID BIGINT
     )
 AS
     BEGIN
@@ -10,12 +10,7 @@ AS
                 ctf.wAmount ,
                 ctf.wCageCodeIn ,
                 ctf.wCashTranID ,
-                ctf.wCurrCd ,
-                ctf.wCurrRate ,
-                ctf.wCrtDt ,
-                ctf.wCrtBy ,
-                ctf.wUpdDt ,
-                ctf.wUpdBy
+                ctf.wCurrCd  
         FROM    dbo.eCashTransferCageDtl ctf
-        WHERE   ctf.RowID = @pRowID;
+        WHERE   ctf.wCashTranID = @pCashTranID;
     END;

@@ -284,12 +284,11 @@ BEGIN
 
 		-- 包机客户
 		SELECT
-            --rpd.wBookingRid
-			heli.wBookingRid,
+			rpd.wBookingRid,
 			wCustomer = STUFF(
 				(SELECT CONCAT(CHAR(10), CASE WHEN @pLangCd = 'en-GB' THEN p.wEName ELSE p.wCName END, CASE WHEN NULLIF(ptd.wEnglishPinyin, '') IS NULL THEN NULL ELSE ' (' + ptd.wEnglishPinyin + ')' END)
 				FROM dbo.ePassengerDetails AS spd
-				INNER JOIN dbo.mPerson AS p ON p.RowID = spd.wPersonRid AND spd.wBookingRid = heli.wBookingRid AND spd.wStatus = 'A'
+				INNER JOIN dbo.mPerson AS p ON p.RowID = spd.wPersonRid AND spd.wBookingRid = rpd.wBookingRid AND spd.wStatus = 'A'
 				LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON spd.RowID = ptdd.wPassengerDetailsRid
 				LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptdd.wPersonTravelDocRid = ptd.RowID
 				WHERE ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = spd.RowID)
@@ -297,13 +296,13 @@ BEGIN
 		INTO #tCFYHeliPassenger
 		FROM dbo.eBookingHeli AS heli
 		INNER JOIN dbo.eBooking AS eb ON eb.wBookingType = 'HELI' AND heli.wStatus = 'A' AND heli.wIsCharteredFlight = 'Y' AND eb.RowID = heli.wBookingRid
-		--INNER JOIN dbo.ePassengerDetails AS rpd ON rpd.wBookingRid > 0 AND rpd.wStatus = 'A' AND rpd.wBookingRid = heli.wBookingRid
+		INNER JOIN dbo.ePassengerDetails AS rpd ON rpd.wBookingRid > 0 AND rpd.wStatus = 'A' AND rpd.wBookingRid = heli.wBookingRid
 		LEFT JOIN @tmpFilterCounter AS fil ON eb.wDebitCounterRid = fil.wCounterRid
 		WHERE (@pAgentCodeIn IS NULL OR eb.wDebitAgentCodeIn = @pAgentCodeIn)
 			AND (@pDebitCounter IS NULL OR fil.wCounterRid IS NOT NULL)
 			AND ((heli.wBookingStatus IN ('C', 'RF') AND ((eb.wDebitDt BETWEEN @pFromDt AND @pToDt) OR (ISNULL(eb.wCancelDebitDt, @sStartDateTime) BETWEEN @pFromDt AND @pToDt)))
 				OR (eb.wHasDeposit = 'Y' AND eb.wUpdDt > @pFromDt AND eb.wCrtDt < @pToDt))
-		--GROUP BY rpd.wBookingRid
+		GROUP BY rpd.wBookingRid
 		
 		-- 非包机客户（小單扣數日期保存在小單）
 		SELECT

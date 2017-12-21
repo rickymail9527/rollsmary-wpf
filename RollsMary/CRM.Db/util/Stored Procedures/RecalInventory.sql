@@ -1,6 +1,4 @@
-﻿-- Stored Procedure
-
-CREATE PROCEDURE [util].[RecalInventory]
+﻿CREATE PROCEDURE [util].[RecalInventory]
     (
       @pXML XML ,
       @pMainCompNo INT ,
@@ -9,18 +7,18 @@ CREATE PROCEDURE [util].[RecalInventory]
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
     )
-	/*
-	declare @pErrCode int, @pErrMsg NVARCHAR(200) 
+    /*
+    declare @pErrCode int, @pErrMsg NVARCHAR(200) 
 
-		EXEC [test].[RecalInventory]
-		@pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="10000000001007" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
-		--@pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="0" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
-		@pMainCompNo = 10,
-		@pTestMode = 1,
-		@pNonceToken = NULL,
-		@pErrCode = @pErrCode OUTPUT,
-		@pErrMsg = @pErrMsg OUTPUT
-	*/
+        EXEC [test].[RecalInventory]
+        @pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="10000000001007" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
+        --@pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="0" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
+        @pMainCompNo = 10,
+        @pTestMode = 1,
+        @pNonceToken = NULL,
+        @pErrCode = @pErrCode OUTPUT,
+        @pErrMsg = @pErrMsg OUTPUT
+    */
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -42,9 +40,9 @@ AS
         SELECT  *
         INTO    #sDataSet_RecalInventory
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH ( wItemRid BIGINT, wInWarehouseRid BIGINT, wOutWarehouseRid BIGINT, wPurchaseRid BIGINT);        
+    WITH ( wItemRid BIGINT, wInWarehouseRid BIGINT, wOutWarehouseRid BIGINT, wPurchaseRid BIGINT);        
         BEGIN TRY	                           
-			-----------------Debug--------------------
+            -----------------Debug--------------------
             --SELECT  *
             --FROM    #sDataSet_RecalInventory;
 
@@ -165,7 +163,7 @@ AS
             --             )
             --    SELECT  *
             --    FROM    cteSalesTest;
-			-----------------EndDebug--------------------
+            -----------------EndDebug--------------------
 
             WITH    ctePurchase
                       AS ( SELECT   'PURCHASE' AS wType ,
@@ -196,13 +194,10 @@ AS
                                     INNER JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
-                                                                              AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                    OR ds.wInWarehouseRid = 0
-                                                                                  )
-                                                                              AND ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
-                                                                                    OR ( ds.wInWarehouseRid = 0
-                                                                                         AND ds.wOutWarehouseRid = sm.wInWarehouseRid
-                                                                                       )
+                                                                              AND (ds.wOutWarehouseRid = sm.wInWarehouseRid
+                                                                                  OR ( ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                                       AND  ds.wOutWarehouseRid = sm.wOutWarehouseRid                                                                                    
+                                                                                      )
                                                                                   )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
@@ -229,8 +224,7 @@ AS
                                                                                             OR ds.wInWarehouseRid = 0
                                                                                           )
                                                                                     )
-                                                                                    OR ( ds.wOutWarehouseRid = 0
-                                                                                         AND ds.wInWarehouseRid = sm.wOutWarehouseRid
+                                                                                    OR ( ds.wInWarehouseRid = sm.wOutWarehouseRid
                                                                                        )
                                                                                   )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
