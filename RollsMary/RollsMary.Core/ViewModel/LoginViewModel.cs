@@ -608,6 +608,9 @@ namespace RollsMary.Core.ViewModel {
             DomainID = Environment.UserName;
 
             LoginInfo.wMachineName = Environment.MachineName;
+            try {
+                LoginInfo.wCurrentIp = Utils.GetLocalIPAddress();
+            } catch { }
             if (!string.IsNullOrEmpty(DomainName) && !string.IsNullOrEmpty(DomainID)) {
                 wUserID = DomainID;
                 isVisUserIDTips = Visibility.Collapsed;
