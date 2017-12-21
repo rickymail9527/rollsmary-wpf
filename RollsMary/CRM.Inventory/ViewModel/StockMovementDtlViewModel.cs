@@ -1129,10 +1129,22 @@ namespace CRM.Inventory.ViewModel {
                 if (!string.IsNullOrEmpty(_currentDeptCd) && _currentServiceCounter > 0) {
                     GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
                     if (_rp != null && _rp.wLst.Count() > 0) {
-                        foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))).ToList()) {
-                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                        }
+                        if (LoginInfo.wDept == "CENTRALPURCHASE") {
+                            //if (SelectedServiceCounter == null || SelectedServiceCounter.Key == "") {
+                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A').ToList()) {
+                                _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                            }
+                            //} else {
+                            //    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' && q.wCounterRid == _currentServiceCounter).ToList()) {
+                            //        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                            //    }
+                            //}
+                        } else {
+                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))).ToList()) {
+                                _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                            }
 
+                        }
                         // Load Special Option for Central Purchase Dept's Service Counters
                         List<GetWarehouseLstResult> _list = AllWarehouseLstResultData.Where(q => q.wDepartmentCode == "CENTRALPURCHASE" && q.wCounterRid == _currentServiceCounter && !_lst.Where(x => x.Key == q.RowID.ToString()).Any()).ToList();
                         foreach (GetWarehouseLstResult _rc in _list) {
