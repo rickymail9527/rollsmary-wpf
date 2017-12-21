@@ -868,7 +868,7 @@ namespace CRM.Inventory.ViewModel {
             if (SelectedSalesType.Key == "PICKUP" && StockMovementItemLstSummaryData != null && StockMovementItemLstSummaryData.Count() > 0) {
                 bool _IsInvalid = false;
                 foreach (GetStockMovementItemLstResult _rc in StockMovementItemLstSummaryData.ToList()) {
-                    if (_rc.wUnSettledQty < _rc.wConfirmQty) {
+                    if (_rc.wUnSettledQty < 0) {
                         _IsInvalid = true;
                         break;
                     }
