@@ -1,6 +1,8 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.Share.Global.OptionLst;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.Models {
     #region Request Models 
@@ -133,6 +135,131 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "toDate")]
         public SetMDContactNotesDataModel pToDate { get; set; }
     }
+
+    public class GetAgentContactByRowIDRt {
+        [JsonProperty(PropertyName = "rowid")]
+        public long pRowID { get; set; }
+    }
+
+    public class GetAgentDatingByRowIDRt {
+        [JsonProperty(PropertyName = "rowid")]
+        public long pRowID { get; set; }
+    }
+
+    public class SetAgentContactRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "contactMethod")]
+        public string wContactMethod { get; set; }
+
+        [JsonProperty(PropertyName = "contactCategory")]
+        public string wContactCategory { get; set; }
+
+        [JsonProperty(PropertyName = "contactPersonRid")]
+        public long wContactPersonRid { get; set; }
+
+        [JsonProperty(PropertyName = "contactNumber")]
+        public string wContactNumber { get; set; }
+
+        [JsonProperty(PropertyName = "contactLocation")]
+        public string wContactLocation { get; set; }
+
+        [JsonProperty(PropertyName = "contactDateTime")]
+        public DateTime? wContactDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "contactContent")]
+        public string wContactContent { get; set; }
+
+        [JsonProperty(PropertyName = "currCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "expenseAmt")]
+        public decimal wExpenseAmt { get; set; }
+
+        [JsonProperty(PropertyName = "teamShare")]
+        public string wTeamShare { get; set; }
+
+        [JsonProperty(PropertyName = "deptShare")]
+        public string wDeptShare { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "updBy")]
+        public long wUpdBy { get; set; }
+    }
+
+    public class SetAgentDatingRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "contactType")]
+        public string wContactType { get; set; }
+
+        [JsonProperty(PropertyName = "contactTypeName")]
+        public string wContactTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "refNo")]
+        public string wRefNo { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "categoryCd")]
+        public string wCategoryCd { get; set; }
+
+        [JsonProperty(PropertyName = "deptCd")]
+        public string wDeptCd { get; set; }
+
+        [JsonProperty(PropertyName = "expAmount")]
+        public decimal wExpAmount { get; set; }
+
+        [JsonProperty(PropertyName = "expAmountCurrCode")]
+        public string wExpAmountCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "dateFrom")]
+        public DateTime? wDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "dateTo")]
+        public DateTime? wDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "isFullDay")]
+        public string wIsFullDay { get; set; }
+
+        [JsonProperty(PropertyName = "content")]
+        public string wContent { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatus")]
+        public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatusCName")]
+        public string wContactStatusName { get; set; }
+
+        [JsonProperty(PropertyName = "cancelRemark")]
+        public string wCancelRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "crtBy")]
+        public long wCrtBy { get; set; }
+
+        [JsonProperty(PropertyName = "crtDt")]
+        public DateTime? wCrtDt { get; set; }
+
+        [JsonProperty(PropertyName = "updBy")]
+        public long wUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "updDt")]
+        public DateTime? wUpdDt { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -200,6 +327,26 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class GetAgentActivityByDateRp {
         [JsonProperty(PropertyName = "agentList")]
         List<GetAgentActivityByDateDataModel> wAgentActivityByDateLst { get; set; }
+    }
+
+    public class GetAgentContactByRowIDRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public AgentContactModel wResult { get; set; }
+    }
+
+    public class GetAgentDatingByRowIDRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public AgentDatingModel wResult { get; set; }
+    }
+
+    public class SetAgentContactRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetAgentContactResultModel wResult { get; set; }
+    }
+
+    public class SetAgentDatingRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetAgentDatingResultModel wResult { get; set; }
     }
     #endregion
 
@@ -624,6 +771,209 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "tripName")]
         public string wTripName { get; set; }
+    }
+
+    public class AgentContactModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agentCode_Display")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "curDateTime")]
+        public DateTime? wCurDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "deptRid")]
+        public long wDeptRid { get; set; }
+
+        [JsonProperty(PropertyName = "departmentCName")]
+        public string wDepartmentCName { get; set; }
+
+        [JsonProperty(PropertyName = "departmentEName")]
+        public string wDepartmentEName { get; set; }
+
+        [JsonProperty(PropertyName = "teamRid")]
+        public long wTeamRid { get; set; }
+
+        [JsonProperty(PropertyName = "teamName")]
+        public string wTeamName { get; set; }
+
+        [JsonProperty(PropertyName = "contactMethod")]
+        public string wContactMethod { get; set; }
+
+        [JsonProperty(PropertyName = "contactCategory")]
+        public string wContactCategory { get; set; }
+
+        [JsonProperty(PropertyName = "contactPersonRid")]
+        public long wContactPersonRid { get; set; }
+
+        [JsonProperty(PropertyName = "contactPersonCName")]
+        public string wContactPersonCName { get; set; }
+
+        [JsonProperty(PropertyName = "contactNumber")]
+        public string wContactNumber { get; set; }
+
+        [JsonProperty(PropertyName = "contactLocation")]
+        public string wContactLocation { get; set; }
+
+        [JsonProperty(PropertyName = "contactDateTime")]
+        public DateTime? wContactDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "contactContent")]
+        public string wContactContent { get; set; }
+
+        [JsonProperty(PropertyName = "currCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "currCodeCName")]
+        public string wCurrCName { get; set; }
+
+        [JsonProperty(PropertyName = "expenseAmt")]
+        public decimal wExpenseAmt { get; set; }
+
+        [JsonProperty(PropertyName = "teamShare")]
+        public string wTeamShare { get; set; }
+
+        [JsonProperty(PropertyName = "deptShare")]
+        public string wDeptShare { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "updBy")]
+        public long wUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "updByCName")]
+        public string wUpdByCName { get; set; }
+
+        [JsonProperty(PropertyName = "updDt")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "contactMethodCName")]
+        public string wContactMethodCName {
+            get {
+                if (!string.IsNullOrEmpty(wContactMethod) && AgentContactMethodLst.Options.Any(o => o.Key == wContactMethod)) {
+                    return AgentContactMethodLst.Options.Where(o => o.Key == wContactMethod).FirstOrDefault().Title;
+                } else return "";
+            }
+        }
+
+        [JsonProperty(PropertyName = "contactCategoryCName")]
+        public string wContactCategoryCName {
+            get {
+                if (!string.IsNullOrEmpty(wContactCategory) && AgentContactCategoryLst.Options.Any(o => o.Key == wContactCategory)) {
+                    return AgentContactCategoryLst.Options.Where(o => o.Key == wContactCategory).FirstOrDefault().Title;
+                } else return "";
+            }
+        }
+    }
+
+    public class AgentDatingModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compCName")]
+        public string wCompName { get; set; }
+
+        [JsonProperty(PropertyName = "contactType")]
+        public string wContactType { get; set; }
+
+        [JsonProperty(PropertyName = "contactTypeName")]
+        public string wContactTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "refNo")]
+        public string wRefNo { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "categoryCd")]
+        public string wCategoryCd { get; set; }
+
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "deptCd")]
+        public string wDeptCd { get; set; }
+
+        [JsonProperty(PropertyName = "deptCName")]
+        public string wDeptName { get; set; }
+
+        [JsonProperty(PropertyName = "expAmount")]
+        public decimal wExpAmount { get; set; }
+
+        [JsonProperty(PropertyName = "expAmountCurrCode")]
+        public string wExpAmountCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "expAmountCurrCodeCName")]
+        public string wExpAmountCurrCodeName { get; set; }
+
+        [JsonProperty(PropertyName = "dateFrom")]
+        public DateTime? wDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "dateTo")]
+        public DateTime? wDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "isFullDay")]
+        public char wIsFullDay { get; set; }
+
+        [JsonProperty(PropertyName = "content")]
+        public string wContent { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatus")]
+        public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatusCName")]
+        public string wContactStatusName { get; set; }
+
+        [JsonProperty(PropertyName = "cancelRemark")]
+        public string wCancelRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public char wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "crtBy")]
+        public long wCrtBy { get; set; }
+
+        [JsonProperty(PropertyName = "crtByCName")]
+        public long wCrtByCName { get; set; }
+
+        [JsonProperty(PropertyName = "crtDt")]
+        public DateTime? wCrtDt { get; set; }
+
+        [JsonProperty(PropertyName = "updBy")]
+        public long wUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "updByCName")]
+        public long wUpdByCName { get; set; }
+
+        [JsonProperty(PropertyName = "updDt")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "statusCName")]
+        public string wStatusCName {
+            get {
+                if (wStatus != '\0') {
+                    return CRMStatusOptionLst.Options.Where(o => o.Key == wStatus.ToString()).FirstOrDefault().Title;
+                } else return "";
+            }
+        }
+    }
+
+    public class SetAgentDatingResultModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
+    }
+
+    public class SetAgentContactResultModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long RowID { get; set; }
     }
     #endregion
 
