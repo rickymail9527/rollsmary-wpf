@@ -1266,5 +1266,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetBPlayCommissionSummaryResult> GetBPlayCommissionSummary(string pYearMth, string pAgentCodeIn, string pTryRun) {
+            try {
+                List<GetBPlayCommissionSummaryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetBPlayCommissionSummary(pYearMth, pAgentCodeIn, pTryRun).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
