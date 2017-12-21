@@ -806,6 +806,18 @@ namespace CRM.Booking.ViewModel {
                     LoadServiceCounter(CashTransferResultData.wInCounterRid);
                     UcInAgentVM.wAgentCodeIn = CashTransferResultData.wInAgentCodeIn;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn;
+
+                    UcAmountVM_To.wCurrCode = CashTransferResultData.wInCurrCd;
+                    UcAmountVM_To.wFxRate = CashTransferResultData.wInCurrRate;
+                    UcAmountVM_To.wAmount_Win = CashTransferResultData.wInAmount;
+                    UcAmountVM.wCurrCode = CashTransferResultData.wOutCurrCd;
+                    UcAmountVM.wFxRate = CashTransferResultData.wOutCurrRate;
+                    UcAmountVM.wAmount_Win = CashTransferResultData.wOutAmount;
+                    IsAutoAdjust = CashTransferResultData.wIsAutoAdjust == 'Y' ? true : false;
+                    UcDateVM.wDate = CashTransferResultData.wTranDt;
+                    UcCompanyVM.wCompNo = CashTransferResultData.wRollexCompNo;
+                    UcCustomerVM.wCustCName = CashTransferResultData.wDepositor;
+
                     UcOutAgentVM.wIsEnabled = (CashTransferResultData.wCashTransferStatus != "DL" && CashTransferResultData.wCashTransferStatus != "C");
                     IsActive = (CashTransferResultData.wCashTransferStatus != "DL");
                     IsCashTransferEnabled = (CashTransferResultData.wCashTransferStatus != "DL" && CashTransferResultData.wCashTransferStatus != "C");
