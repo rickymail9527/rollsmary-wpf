@@ -212,6 +212,7 @@ namespace CRM.Marketing.ViewModel {
         private void NewGuestDtl() {
             ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             _param.bPageActionType = "CorpEventAgentDetail";
+            _param.bType = CorpEventAgentResultData.wResponseType;
             _param.bData = CorpEventAgentResultData;
             _param.bRowID = CorpEventRid;
             _param.bAgentCodeIn = CorpEventAgentResultData.wAgentCodeIn;
@@ -223,6 +224,7 @@ namespace CRM.Marketing.ViewModel {
             ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             _param.bRowID = ((GetCorpEventGuestLstResult)pRecord).RowID;
             _param.bPageActionType = "EditGuestDetail";
+            _param.bType = CorpEventAgentResultData.wResponseType;
             _param.bData = (GetCorpEventGuestLstResult)pRecord;
             _param.bRefNo = CorpEventName;
             CreatePopup(typeof(CorpEventGuestDtlView), "", _param, true, ActionType.UPDATE);
