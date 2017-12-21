@@ -1,19 +1,12 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
-using System.ServiceModel;
-using System.ServiceModel.Description;
 using System.Security.Cryptography.X509Certificates;
-using System.ServiceModel.Configuration;
-using System.Configuration;
+using System.ServiceModel;
 
-namespace Acs.Gz.ServiceModel
-{
+namespace Acs.Gz.ServiceModel {
     /// <summary>
     /// Client Proxy configurator
     /// </summary>
-    public static class Proxy<T> where T : class
-    {
+    public static class Proxy<T> where T : class {
         /// <summary>
         /// Configure the specified client proxy using the certificate file specified in the configuration file
         /// </summary>
@@ -27,13 +20,13 @@ namespace Acs.Gz.ServiceModel
             client.Endpoint.Address = endpointAddress;
             client.ClientCredentials.ServiceCertificate.Authentication.CertificateValidationMode = System.ServiceModel.Security.X509CertificateValidationMode.None;
             //Check if there is a valid configuration for this service
-            Configuration.EndPointElement element = new Configuration.EndPointElement();            
+            Configuration.EndPointElement element = new Configuration.EndPointElement();
             X509Certificate2 certificate = element.GetClientCertificate();
 
             if (certificate != null)
                 client.ClientCredentials.ClientCertificate.Certificate = certificate;
         }
-        
+
         private static EndpointIdentity GetIdentity() {
             X509Certificate2Collection supportingCertificates = new X509Certificate2Collection();
             supportingCertificates.Import(Convert.FromBase64String(CertEncode.CertEncodeValue));

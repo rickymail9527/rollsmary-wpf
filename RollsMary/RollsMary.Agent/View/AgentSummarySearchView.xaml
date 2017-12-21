@@ -28,6 +28,6 @@
         </TextBox>
         <Button Command="{Binding SearchAgentCodeCommand}" Style="{StaticResource ButtonStyle_TextBoxSearch}" CommandParameter="{Binding ElementName=wtbAgentCode, Path=Text}"/>
         <!--<buc:UcCardReadView DataContext="{Binding UcCardReadVM_AGENT}" Margin="5,0,0,0"/>-->
-        <Button Content="{x:Static lang:Lang.global_txtRemoteMachineInput}" Command="{Binding RemoteMachineInputCommand}" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_Global}" Padding="0" MinWidth="100" />
+        <!--<Button Content="{x:Static lang:Lang.global_txtRemoteMachineInput}" Command="{Binding RemoteMachineInputCommand}" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_Global}" Padding="0" MinWidth="100" />-->
     </StackPanel>
 </base:BaseCore>

@@ -42,7 +42,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
-
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
 
         private string __wTitle;
         public string wTitle {
@@ -94,9 +100,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -134,7 +139,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_MEETUP":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentMeetUp(wAgentCodeIn);
+                    }
                     break;
 
                 case "SHOWDTL":
@@ -152,41 +159,49 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public async void GetAgentMeetUp(string pAgentCodeIn) {
-            List<MeetUpItem> rst = new List<MeetUpItem>();
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-            try {
+            if (IsShowTab) {
+                IsBusy = true;
+                List<MeetUpItem> rst = new List<MeetUpItem>();
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
 
-                var _Task_MeetUp = __repository.GetAgentMeetUpAsync(_rt);
-                var _Task_MeetUpDtl = __repository.GetAgentMeetUpDtlAsync(_rt);
+                try {
 
-                await Task.WhenAll(_Task_MeetUp, _Task_MeetUpDtl);
+                    var _Task_MeetUp = __repository.GetAgentMeetUpAsync(_rt);
+                    var _Task_MeetUpDtl = __repository.GetAgentMeetUpDtlAsync(_rt);
 
-                GetAgentMeetUpRp _rtn = await _Task_MeetUp;
-                GetAgentMeetUpDtlRp _rtn2 = await _Task_MeetUpDtl;
+                    await Task.WhenAll(_Task_MeetUp, _Task_MeetUpDtl);
+
+                    GetAgentMeetUpRp _rtn = await _Task_MeetUp;
+                    GetAgentMeetUpDtlRp _rtn2 = await _Task_MeetUpDtl;
 
 
-                foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData) {
-                    rst.Add(new MeetUpItem() {
-                        RowID = item.RowID,
-                        wCategory = item.wCategory,
-                        wCrtDt = item.wCrtDt,
-                        wStatus = item.wCategory == "COMP" ? "(" +
-                            AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title + ")" : "",
-                        wSubject = item.wSubject,
-                        wSubjectImagePath = GetSubjectImage(item.wCategory),
-                        wUpdByName = item.wUpdByName,
-                        wUpdDt = item.wUpdDt,
-                        MeetUpDtlItemList = GetMeetUpDtlItemList(_rtn2.wData.Where(x => x.RowID.Equals(item.RowID)).ToList())
-                    });
+                    foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData) {
+                        rst.Add(new MeetUpItem() {
+                            RowID = item.RowID,
+                            wCategory = item.wCategory,
+                            wCrtDt = item.wCrtDt,
+                            wStatus = item.wCategory == "COMP" ? "(" +
+                                AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title + ")" : "",
+                            wSubject = item.wSubject,
+                            wSubjectImagePath = GetSubjectImage(item.wCategory),
+                            wUpdByName = item.wUpdByName,
+                            wUpdDt = item.wUpdDt,
+                            MeetUpDtlItemList = GetMeetUpDtlItemList(_rtn2.wData.Where(x => x.RowID.Equals(item.RowID)).ToList())
+                        });
+                    }
+
+                    MeetUpItemList = rst;
+                    MeetUpItemListTmp = rst;
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-
-                MeetUpItemList = rst;
-                MeetUpItemListTmp = rst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 

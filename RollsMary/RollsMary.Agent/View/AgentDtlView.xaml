@@ -2026,12 +2026,12 @@
                                                     </TextBox.Text>
                                                 </TextBox>
                                             </StackPanel>
-                                            <StackPanel Margin="0" Orientation="Horizontal">
+                                            <!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
-                                            </StackPanel>
+                                            </StackPanel>-->
                                         </StackPanel>
                                     </Grid>
                                 </Border>

@@ -82,6 +82,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => VisDetail, ref __VisDetail, value); }
         }
 
+        private bool __IsEnableNation = true;
+        public bool IsEnableNation {
+            get { return __IsEnableNation; }
+            set { Set(() => IsEnableNation, ref __IsEnableNation, value); }
+        }
+
         private string _wArrowLabel = ">";
         public string wArrowLabel {
             get { return _wArrowLabel; }

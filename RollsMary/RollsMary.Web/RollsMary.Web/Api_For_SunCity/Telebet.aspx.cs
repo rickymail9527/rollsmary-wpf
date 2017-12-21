@@ -634,6 +634,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 51) ? "E" :
                                                 (p.wCompNo == 41) ? "G" :
                                                 (p.wCompNo == 39) ? "H" :
+                                                (p.wCompNo == 43) ? "I" :
                                                 "")
                                             )
                                             )
@@ -1727,6 +1728,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             new XElement("agentCName", _agent.wCName),
                                             new XElement("agentCodeIn", _agent.wAgentCodeIn),
                                             new XElement("agentCode", _agent.wAgentCode),
+                                            new XElement("nationality", _agent.wNationality),
                                             new XElement("telebetCurrCode", _agent.wTelebetCurrCode ?? "CNY"),
                                             new XElement("isGameOp", _isGameOp),
                                             new XElement("isSysTelbPw", _agent.wIsSysTelbPw ?? 'N'),
@@ -2830,6 +2832,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (_result.wCompNo == 51) ? "E" :
                                                 (_result.wCompNo == 41) ? "G" :
                                                 (_result.wCompNo == 39) ? "H" :
+                                                (_result.wCompNo == 43) ? "I" :
                                                 ""),
                                     new XElement("reserveRollingRowId", _result.RowID),
                                     new XElement("wAgentCodeIn", _result.wAgentCodeIn),
@@ -2886,6 +2889,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                         (p.wCompNo == 51) ? "E" :
                                                         (p.wCompNo == 41) ? "G" :
                                                         (p.wCompNo == 39) ? "H" :
+                                                        (p.wCompNo == 43) ? "I" :
                                                         ""),
                                                     new XElement("reserveRollingRowId", p.RowID),
                                                     new XElement("wAgentCodeIn", p.wAgentCodeIn),

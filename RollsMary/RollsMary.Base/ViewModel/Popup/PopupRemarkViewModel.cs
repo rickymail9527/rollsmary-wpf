@@ -1,5 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Model.Messages;
+
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -51,12 +53,14 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Preload() {
             base.Preload();
-            GetAgentRemarkHisForAgentSummayResult[] arr = ParamIn.bData as GetAgentRemarkHisForAgentSummayResult[];
-            if (arr != null) {
-                AgentRemarkHisLst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(arr);
+            AgentRemarkPopupMessage _agentRemarkData = ParamIn.bData as AgentRemarkPopupMessage;
+            if (_agentRemarkData != null) {
+                AgentRemarkHisLst = new ObservableCollection<GetAgentRemarkHisForAgentSummayResult>(_agentRemarkData.AgentRemarkHisLst);
             }
 
-            if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+            if (_agentRemarkData.AgentLabelList != null) {
+                UcAgentLabelVM.AgentLabelList = new ObservableCollection<GetAgentLabelResult>(_agentRemarkData.AgentLabelList);
+            } else if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
                 UcAgentLabelVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
             }
         }

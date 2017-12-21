@@ -478,7 +478,7 @@ namespace RollsMary.Data.Infos.Expense {
             using (ExpenseDataContext _dc = new ExpenseDataContext(connectionString_rpt)) {
                 _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
-                return _dc.GetSysTable_ByItemCode_Expense("UOAPP_URL").Select(s => s.wValue).FirstOrDefault() ?? "";
+                return _dc.GetSysTable_ByItemCode_Expense("UOAPP_URL").Select(s => s.wValue).FirstOrDefault().Trim() ?? "";
             }
 
         }
@@ -528,6 +528,7 @@ namespace RollsMary.Data.Infos.Expense {
                     int? __errorCode = 0;
                     string __errMsg = "";
                     //_dc.WriteApiLog(mainCompNo, "updateMemberCard", "", "", "O", "RollsMary", "", 0, _rtn.RowID, "O", null, "", ref __errorCode, ref __errMsg); -- Cancel CRM2011 Old API 20160323
+
 
                     if (_rtn.wType == "3") {
                         if (UOAppAddress() != "") {

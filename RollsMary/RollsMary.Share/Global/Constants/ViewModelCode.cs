@@ -917,6 +917,9 @@
         public const string MD_ACCOUNTDATAANALYSIS = "MD_ACCOUNTDATAANALYSIS";
         public const string MD_ACCOUNTDATATRACKING = "MD_ACCOUNTDATATRACKING";
 
+        //客戶組別分析
+        public const string TEAMANALYSIS = "TEAMANALYSIS";
+
         // Show Ticket Booking
         public const string BOOKINGSHOWTICKETLST = "BOOKINGSHOWTICKETLST";
         public const string BOOKINGSHOWTICKETDTL = "BOOKINGSHOWTICKETDTL";

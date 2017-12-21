@@ -125,5 +125,7 @@ namespace RollsMary.Rolling.Service {
         Task<SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(SetAgentFollowForMDClientRt pRt);
         Task<SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(SetQuickTranRequestWithLoginUsrRt pRt);
 
+        GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
+        Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
     }
 }

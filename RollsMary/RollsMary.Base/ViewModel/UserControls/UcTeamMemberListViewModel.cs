@@ -91,6 +91,31 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private string __HideColumns = AgentCol;
+
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
+        private static string AgentCol = "2,7,9";
+        private static string PlayerCol = "3,6,8,14";
+
+
+
+        private string __teamGroupID;
+
+        public string TeamGroupID {
+            get { return __teamGroupID; }
+            set {
+                Set(() => TeamGroupID, ref __teamGroupID, value);
+
+                if (TeamGroupID == "AGENT") {
+                    HideColumns = AgentCol;
+                } else {
+                    HideColumns = PlayerCol;
+                }
+
+            }
+        }
+
 
         private async void Loadata(GetMDTeamAnalysisRt pRt) {
 

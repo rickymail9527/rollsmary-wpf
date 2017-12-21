@@ -801,13 +801,16 @@
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentServiceCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomBookingDetailsRp.datasource">
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomBookingRefNoByRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRptTaskSheetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterContactRp.datasource">

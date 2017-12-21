@@ -23,6 +23,8 @@ namespace RollsMary.Agent.Service {
 
         GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt);
         Task<GetAgentSummaryRp> GetAgentSummary(GetAgentSummaryRt pRt);
+
+        Task<GetAgentSummary_RollingLvRp> GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt);
         Task<GetAgentFollowGroupDetailRp> GetAgentFollowGroupDetail(string pAgentCodeIn);
         Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeRt pRt);
         Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt);

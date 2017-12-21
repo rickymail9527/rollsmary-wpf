@@ -8345,15 +8345,30 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-
         public int LIMO_SetProcessLimoOrder(LIMO_SetProcessLimoOrderRt pRt, ref string pMsg) {
             int? _errCode = -1;
             int _rtn = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
                     _dc.CommandTimeout = 180;
-
-                    List<LIMO_SetProcessLimoOrderModel> _lst = new List<LIMO_SetProcessLimoOrderModel>();
+                    int? _mainCompNo;
+                    List<LIMO_SetProcessLimoOrderBaseModel> _lst = new List<LIMO_SetProcessLimoOrderBaseModel>();
+                    List<LIMO_SetProcessLimoOrderDtlModel> _dtlList = new List<LIMO_SetProcessLimoOrderDtlModel>();
+                    if (pRt.wLimoOrderLst == null || pRt.wLimoOrderLst.Count() == 0) {
+                        _rtn = 1001;
+                        pMsg = "wLimoOrderLst 的參數為NULL";
+                        return _rtn;
+                    }
+                    _lst = pRt.wLimoOrderLst.Cast<LIMO_SetProcessLimoOrderBaseModel>().ToList();
+                    foreach (var item in pRt.wLimoOrderLst) {
+                        if (item.wLimoOrderDtlLst != null && item.wLimoOrderDtlLst.Count() > 0) {
+                            item.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = item.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = item.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            item.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = item.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
+                            _dtlList.AddRange(item.wLimoOrderDtlLst);
+                        }
+                    }
+                    /*
                     _lst.Add(new LIMO_SetProcessLimoOrderModel() {
                         RowID = pRt.RowID,
                         wOrderID = pRt.wOrderID,
@@ -8371,20 +8386,24 @@ namespace RollsMary.Data.Infos.WebApi {
                         wUpdBy = pRt.wUpdBy,
                         wRecordState = pRt.wRecordState
                     });
+                    */
 
                     XElement _pXml;
                     XElement _pXmlLimoOrderDtl;
-                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessLimoOrderModel>(_lst).InnerXml;
+                    string _pXmlStr = Transform.ToXML<LIMO_SetProcessLimoOrderBaseModel>(_lst).InnerXml;
+                    /*
                     if (pRt.wLimoOrderDtlLst == null) {
                         pRt.wLimoOrderDtlLst = new List<LIMO_SetProcessLimoOrderDtlModel>();
                     }
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wCreateDateTime = pRt.wCreateDateTime);//LIMO那邊暫時沒有這個，所以直接用訂單的
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdDt = pRt.wUpdDt);//LIMO那邊暫時沒有這個，所以直接用訂單的
                     pRt.wLimoOrderDtlLst.ForEach(s => s.wUpdBy = pRt.wUpdBy);//LIMO那邊暫時沒有這個，所以直接用訂單的
-                    string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(pRt.wLimoOrderDtlLst).InnerXml;
+                    */
+                    string _pXmlLimoOrderDtlStr = Transform.ToXML<LIMO_SetProcessLimoOrderDtlModel>(_dtlList).InnerXml;
                     _pXml = XElement.Parse(_pXmlStr);
                     _pXmlLimoOrderDtl = XElement.Parse(_pXmlLimoOrderDtlStr);
-                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl, 0, pRt.wMainCompNo, "", ref _errCode, ref pMsg);
+                    _mainCompNo = _lst.Select(s => s.wMainCompNo).FirstOrDefault();
+                    _rtn = _dc.LIMO_SetProcessLimoOrder(_pXml, _pXmlLimoOrderDtl, 0, _mainCompNo, "", ref _errCode, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg)) {
                         pMsg = "OK";
                     }
@@ -8398,6 +8417,20 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public DateTime? LIMO_GetLimoOrderMaxUpdDt(ref string pMsg) {
+            DateTime? _rtn = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.LIMO_GetLimoOrderMaxUpdDt(ref _rtn);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("LIMO_GetLimoOrderMaxUpdDt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
         public int OP_SetExt_EOPTranDtlSection(OP_SetExt_EOPTranDtlSectionRt pRt, ref string pMsg) {
             var _rtn = 0;

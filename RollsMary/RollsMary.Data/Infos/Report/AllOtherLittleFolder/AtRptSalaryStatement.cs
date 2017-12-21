@@ -483,7 +483,7 @@ namespace RollsMary.Data.Infos.Report {
             if (pIsIncludeFoodDrinkBF == "Y") {
                 #region 第六部份 - 消費及積分表
                 List<GetSettleTranDtlSumPointExpDtl_ReportResult> _foodDrinkBalLst = __info.GetSettleTranDtlSumPointExpDtl_Report(pYearMth, pAgentCodeIns, pTryRunMode);
-                List<GetSettleTranDtlSumDeduct_ReportResult> _deductLst = __info.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIns, pTryRunMode);
+                List<GetSettleTranDtlSumDeduct_ReportResult> _deductLst = __info.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIns, pTryRunMode, __langCode);
 
                 AtRptSalaryStatement_PointExpDtl rptSalaryStatement_PointExpDtl = new AtRptSalaryStatement_PointExpDtl();
 

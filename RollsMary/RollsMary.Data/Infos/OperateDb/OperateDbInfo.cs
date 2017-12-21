@@ -1891,7 +1891,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                         _isSpecial = "N";
                     }
                     _rtnList = _dc.GetSMS(_sRowID, _seqNo, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pType, pRt.pTel,
-                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.pRefNo, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
 

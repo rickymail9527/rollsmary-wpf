@@ -261,6 +261,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -311,6 +312,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAddressCommand { get; private set; }
 
         public RelayCommand ShowIVRStatusCommand { get; private set; }
+
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
         private ICommand __RemarkHisListCommand;
 
         public ICommand RemarkHisListCommand {
@@ -424,6 +427,16 @@ namespace RollsMary.Agent.ViewModel {
                     __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
                 }
                 return __dialCommand;
+            }
+        }
+
+        private ICommand __AgentAuth_SelectionChangedCommand;
+        public ICommand AgentAuth_SelectionChangedCommand {
+            get {
+                if (__AgentAuth_SelectionChangedCommand == null) {
+                    __AgentAuth_SelectionChangedCommand = new RelayCommand<GetAgentSummary_AgentAuthResult>((param) => AgentAuth_SelectionChanged(param));
+                }
+                return __AgentAuth_SelectionChangedCommand;
             }
         }
         #endregion commands
@@ -2133,7 +2146,17 @@ namespace RollsMary.Agent.ViewModel {
 
                 this.IsBusy = true;
                 //Get agent general info
-                GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(GetAgentSummaryRt);
+
+                var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
+                var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
+                    pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
+                    pType = ""
+                });
+
+                await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
+
+                GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
+                GetAgentAuthByCodeInRp _agentAuthRp = await _Task_agentAuthRp;
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
@@ -2159,10 +2182,7 @@ namespace RollsMary.Agent.ViewModel {
                         Load_LookUp();
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
-                        GetAgentAuthByCodeInRp _agentAuthRp = await __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
-                            pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
-                            pType = ""
-                        });
+
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //Update IVR User
@@ -3416,6 +3436,29 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = obj.RowID;
+            UcAgentIDVM.wRefRID = obj.RowID;
+            UcAgentPassportVM.wRefRID = obj.RowID;
+            UcAgentApplicationVM.wRefRID = obj.RowID;
+            UcAgentSignatureVM.wRefRID = obj.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
+        public async void OnAgent_SelectionChanged() {
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentIDVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentPassportVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentApplicationVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentSignatureVM.wRefRID = AgentSummaryData.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
         private void EditAuthData(object pRecord) {
             var obj = (GetAgentSummary_AgentAuthResult)pRecord;
             string _helpKey = "EditAgent";
@@ -3625,7 +3668,7 @@ namespace RollsMary.Agent.ViewModel {
                         MemoryStream _ms = new MemoryStream();
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
-                        if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
+                        if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
                             BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
 
                             _ms = new MemoryStream();
@@ -3641,10 +3684,12 @@ namespace RollsMary.Agent.ViewModel {
                             var writer = new BinaryWriter(stream);
                             writer.Write(_ms.ToArray());
                         }
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                     } catch (Exception ex) {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
                     }
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 }
             }
         }
