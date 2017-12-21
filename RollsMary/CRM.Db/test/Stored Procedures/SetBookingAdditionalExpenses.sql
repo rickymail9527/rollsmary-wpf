@@ -199,7 +199,7 @@ AS
 				)
 				
 				IF @vXMLInsertExp != '' BEGIN
-					EXEC RollsMary.spa.SetExpTran 
+					EXEC spa.SetCrmExpTran 
 						@pXML = @vXMLInsertExp, -- xml
 						@pActionType = 'I', -- char(1)
 					    @pMainCompNo = @pMainCompNo, -- int

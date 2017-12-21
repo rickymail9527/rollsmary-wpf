@@ -3354,6 +3354,22 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rp = new GetCashTransferCageDtlRp();
+            string _msg = string.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferCageDtl(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst

@@ -71,6 +71,7 @@
                                             Text="{Binding CorpEventGuestResultData.wGuestInvited, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConfirmGuestAttend}" />
                                         <TextBox
+                                            IsEnabled="{Binding IsCfmGuestAttendEnable}"
                                             PreviewTextInput="PositiveIntValidationTextBox"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding CorpEventGuestResultData.wCfmGuestAttend, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />

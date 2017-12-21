@@ -9,6 +9,8 @@ AS
 	
         SELECT  smd_t.RowID ,
                 smd_t.wStockMovementRid ,
+                smd_t.wSalesType ,
+                smd_t.wAgentCodeIn ,
                 smd_t.wTotalCostHKD ,
                 smd_t.wItemRid ,
                 smd_t.wItemQty ,

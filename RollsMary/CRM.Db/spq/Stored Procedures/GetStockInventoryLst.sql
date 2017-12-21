@@ -32,6 +32,7 @@ AS
                                 END AS wCategoryName ,
                                 RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
                                 ISNULL(p.wBatchNo, '') AS wBatchNo ,
+                                ISNULL(p.wAgentCodeIn, '') AS wAgentCodeIn ,
                                 si_t.wQty ,
                                 si_t.wOnHoldQty ,
                                 si_t.wOriQty ,

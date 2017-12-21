@@ -42,3 +42,11 @@
 
 
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingFerry_01]
+    ON [dbo].[eBookingFerry]([wBookingRid] ASC, [wDepartDt] ASC)
+    INCLUDE([RowID], [wBookingStatus], [wClassCd], [wCost], [wCrtBy], [wCrtDt], [wCurrCode], [wExpAmt], [wOrderNo], [wPaymentMethod], [wQuantity], [wReceiptNo], [wRemark], [wRouteRid], [wSeqNo], [wStatus], [wTicketId], [wTicketType], [wTotalAmt], [wTravelAgencyRid], [wUnitAmt], [wUnqualifiedRid], [wUpdBy], [wUpdDt], [wUseBlackCard], [wWaived]);
+

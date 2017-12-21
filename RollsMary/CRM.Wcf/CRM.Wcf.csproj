@@ -123,6 +123,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingAirTicketLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingRestaurantLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingVisaLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferCageDtlRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferByBookingRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferDtlRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferDtlLstRp.cs" />
@@ -328,6 +329,7 @@
     <Compile Include="ResponseModels\Marketing\GetGiftRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentLstByAngentCodeLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetRoomBookingDetailslRp.cs" />

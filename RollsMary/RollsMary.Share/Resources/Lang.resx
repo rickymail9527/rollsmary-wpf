@@ -24967,10 +24967,16 @@
   <data name="txtTelbetRolling" xml:space="preserve">
   <value>電投轉碼</value>
 </data>
-<data name="txteTelbetRolling" xml:space="preserve">
+  <data name="txteTelbetRolling" xml:space="preserve">
   <value>好e投轉碼</value>
 </data>
   <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
     <value>帳房轉碼省/縣/市報表</value>
+ </data>
+  <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
+    <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
+  </data>
+  <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
+    <value>戶口下已存在客戶姓名，是否繼續匯入</value>
   </data>
 </root>

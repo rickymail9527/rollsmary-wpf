@@ -658,7 +658,22 @@ namespace CRM.Data.Infos.Marketing {
             }
         }
 
+        public List<GetAgentLstByAngentCodeLstResult> GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt, ref string pMsg) {
+            List<GetAgentLstByAngentCodeLstResult> list = null;
 
+            try {
+                using (var sc = new MarketingDataContext(connectionString)) {
+                    sc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = sc.GetAgentLstByAngentCodeLst(pRt.pAgentCode, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAgentLstByAngentCodeLst", e);
+            }
+
+            return list;
+        }
 
         #endregion
 

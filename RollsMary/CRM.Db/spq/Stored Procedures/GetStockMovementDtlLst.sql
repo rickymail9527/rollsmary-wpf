@@ -17,6 +17,12 @@ AS
         WITH    cteData
                   AS ( SELECT   smd_t.RowID ,
                                 smd_t.wStockMovementRid ,
+                                smd_t.wSalesType ,
+								smd_t.wAgentCodeIn , 
+								a.wAgentCode_Display,
+                                CASE WHEN @pLang = 'en-gb' THEN a.wEName
+                                     ELSE a.wCName
+                                END AS wAgentName ,
                                 smd_t.wTotalCostHKD ,
                                 smd_t.wItemRid ,
                                 smd_t.wItemQty ,
@@ -35,6 +41,7 @@ AS
                        FROM     dbo.eStockMovementDtl smd_t
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = smd_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = smd_t.wUpdBy
+								LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = smd_t.wAgentCodeIn
                        WHERE    smd_t.wStockMovementRid = @pStockMovementRid
                                 AND ( @pStatus = ' '
                                       OR smd_t.wStatus = @pStatus

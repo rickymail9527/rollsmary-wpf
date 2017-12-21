@@ -10789,6 +10789,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入.
+        /// </summary>
+        public static string Msg_ImportExistsAgentForWaiting {
+            get {
+                return ResourceManager.GetString("Msg_ImportExistsAgentForWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口下已存在客戶姓名，是否繼續匯入.
+        /// </summary>
+        public static string Msg_ImportExistsCustomeForWaiting {
+            get {
+                return ResourceManager.GetString("Msg_ImportExistsCustomeForWaiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還沒保存,是否確認修改?.
         /// </summary>
         public static string msg_IsSaveAndChange {
@@ -56173,15 +56191,6 @@ namespace RollsMary.Share.Resources {
         public static string typeRROLLTRANNATIONLOGRPT_Core {
             get {
                 return ResourceManager.GetString("typeRROLLTRANNATIONLOGRPT_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 帳房轉碼省/縣/市報表.
-        /// </summary>
-        public static string typeRROLLTRANNATIONLOGRPT_Report {
-            get {
-                return ResourceManager.GetString("typeRROLLTRANNATIONLOGRPT_Report", resourceCulture);
             }
         }
         

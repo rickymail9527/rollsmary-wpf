@@ -929,7 +929,7 @@ namespace CRM.Inventory.ViewModel {
                         StockSalesDtlLstData = new ObservableCollection<GetStockSalesDtlLstResult>();
                         StockSalesItemLstData = new DataList<GetStockSalesItemLstResult>();
                         StockSalesItemLstTmpData = new DataList<GetStockSalesItemLstResult>();
-                        StockSalesItemLstByAgentData.Clear();
+                        StockSalesItemLstByAgentData?.Clear();
                         // 
                     }
                 }
@@ -2623,7 +2623,8 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> sList = new ObservableCollection<Option>();
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                     foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                        if (result.wCode == "GC" || result.wCode == "BTM")
+                            sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 PaymentMethodLst = sList;
             } catch (Exception ex) {

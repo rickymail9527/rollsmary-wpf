@@ -40,13 +40,17 @@ AS
         INTO    #sDataSet_SetStockMovementDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wStockMovementRid BIGINT, wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wStockMovementRid BIGINT, wSalesType VARCHAR(30), wAgentCodeIn VARCHAR(14), wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	             
             IF NOT EXISTS ( SELECT  1
                             FROM    dbo.eStockInventory si
                                     INNER JOIN #sDataSet_SetStockMovementDtl ds ON ds.wItemRid = si.wItemRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.wOutWarehouseRid = si.wWarehouseRid
-                                                              AND sm.RowID = ds.wStockMovementRid )
+                                                                        AND sm.RowID = ds.wStockMovementRid )
+                AND EXISTS ( SELECT 1
+                             FROM   #sDataSet_SetStockMovementDtl ds
+                                    INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.wStockMovementRid
+                             WHERE  sm.wMovementStatus IN ( 'STOCK_IN', 'STOCK_OUT' ) )
                 BEGIN
 			  ;
                     THROW 50001, 'No inventory of this item in this Warehouse', 1;
@@ -75,8 +79,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockMovementDtl
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -87,6 +90,8 @@ AS
                     INSERT  INTO [dbo].[eStockMovementDtl]
                             ( RowID ,
                               wStockMovementRid ,
+                              wSalesType ,
+                              wAgentCodeIn ,
                               wTotalCostHKD ,
                               wItemRid ,
                               wItemQty ,
@@ -98,6 +103,8 @@ AS
                             )
                             SELECT  RowID ,
                                     wStockMovementRid ,
+                                    wSalesType ,
+                                    wAgentCodeIn ,
                                     wTotalCostHKD ,
                                     wItemRid ,
                                     wItemQty ,
@@ -116,6 +123,8 @@ AS
                 BEGIN
                     UPDATE  smd_t
                     SET     wStockMovementRid = tmp.wStockMovementRid ,
+                            wSalesType = tmp.wSalesType ,
+                            wAgentCodeIn = tmp.wAgentCodeIn ,
                             wTotalCostHKD = tmp.wTotalCostHKD ,
                             wItemRid = tmp.wItemRid ,
                             wItemQty = tmp.wItemQty ,
@@ -179,9 +188,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			
