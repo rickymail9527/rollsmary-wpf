@@ -1,5 +1,7 @@
 ﻿using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.WebApi.OpAPIPage.Model;
 using RollsMary.WebAPI.OpAPI.Models;
 using System;
@@ -21,6 +23,17 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
         private byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
             return RollsMary.WebApi.OpAPIPage.Helper.OpApiPageUtil.GetCustImage(pCustName, pCustList, pCustBetTranList, pCustPhoto);
+        }
+
+        [HttpPost]
+         public byte[] GetOpsDemoImage()        {
+            byte[] _photo = null;
+            System.Drawing.Image _image = System.Drawing.Image.FromFile(@"C:\\Temp\1.jpg");
+
+            System.Drawing.Image _newImage = Utils.ScaleImage(_image, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE);
+
+            _photo = Utils.ImageToByteArray(_newImage);
+            return _photo;
         }
 
         [HttpPost]
@@ -185,6 +198,13 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         _rtn.RefNo = _dbResult.wRefNo;
                         _rtn.CustName = _dbResult.wCustCName;
                         _rtn.CustNo = _dbResult.wCustomerRID;
+                    }
+                    else
+                    {
+                        _rtn.RefNo = pRt.RefNo;
+                        if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
+                            _msg = "Not Record";
+                        }
                     }
                     _rtn.wMsg = _msg;
                     if (string.IsNullOrEmpty(_msg) || _msg == "OK") {

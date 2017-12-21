@@ -636,7 +636,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                     return true;
                 }
             } else {
-                pMsg = "圖片識別不出";
+                pMsg = "圖片識別不出"+ pMsg;
             }
 
             return false;

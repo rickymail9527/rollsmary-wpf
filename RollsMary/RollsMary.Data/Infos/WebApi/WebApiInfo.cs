@@ -8643,7 +8643,7 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
 
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("OPAPI_GetOpsCustBlackList_BetTran", _ex);
+                AcsUtils.WriteEvtLog("OPAPI_GetInvoiceInfo", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
