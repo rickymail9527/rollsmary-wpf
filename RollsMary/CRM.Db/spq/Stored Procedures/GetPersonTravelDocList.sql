@@ -60,7 +60,7 @@ AS
         FROM [dbo].mPersonTravelDoc mpt
 		INNER JOIN dbo.mPerson mp ON mp.RowID = mpt.wPersonRID
 		LEFT JOIN cteIsSelected s ON s.wPersonTravelDocRid = mpt.RowID
-		LEFT JOIN [CRM_Doc].[dbo].eDocument edoc ON edoc.RowID = mpt.wRefRID
+		LEFT JOIN [CRM_Doc].[dbo].eDocument edoc ON edoc.wRefRID = mpt.RowID AND edoc.wStatus='A'
 		LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mpt.wUpdBy
 		LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mpt.wCrtBy
         WHERE (ISNULL(@pStatus, '') = '' OR @pStatus = mpt.wStatus) AND (ISNULL(@pPersonRid, '') = '' OR @pPersonRid = mp.RowID)

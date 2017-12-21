@@ -9,13 +9,18 @@ CREATE PROCEDURE [util].[RecalInventory]
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
     )
-	--EXEC [util].[RecalInventory]
-	--	@pXML = '<DataSet><Record wItemRid="10000000010009" wInWarehouseRid="10000000010005" wOutWarehouseRid="0" wPurchaseRid="10000000010036"/></DataSet>',
-	--	@pMainCompNo = 10,
-	--	@pTestMode = 0,
-	--	@pNonceToken = NULL,
-	--	@pErrCode = @pErrCode OUTPUT,
-	--	@pErrMsg = @pErrMsg OUTPUT
+	/*
+	declare @pErrCode int, @pErrMsg NVARCHAR(200) 
+
+		EXEC [test].[RecalInventory]
+		@pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="10000000001007" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
+		--@pXML = '<DataSet><Record wItemRid="10000000001006" wInWarehouseRid="0" wOutWarehouseRid="0" wPurchaseRid="10000000001196"/></DataSet>',
+		@pMainCompNo = 10,
+		@pTestMode = 1,
+		@pNonceToken = NULL,
+		@pErrCode = @pErrCode OUTPUT,
+		@pErrMsg = @pErrMsg OUTPUT
+	*/
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -191,8 +196,14 @@ AS
                                     INNER JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
-                                                                              AND ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                              AND ds.wOutWarehouseRid = sm.wOutWarehouseRid
+                                                                              AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                                    OR ds.wInWarehouseRid = 0
+                                                                                  )
+                                                                              AND ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
+                                                                                    OR ( ds.wInWarehouseRid = 0
+                                                                                         AND ds.wOutWarehouseRid = sm.wInWarehouseRid
+                                                                                       )
+                                                                                  )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
                                     AND sm.wStatus = 'A'
@@ -202,6 +213,9 @@ AS
                     cteOutMovement
                       AS ( SELECT   'OUT_MOVEMENT' AS wType ,
                                     smi.wQty AS wItemQty ,
+                                    CASE WHEN sm.wMovementStatus = 'STOCK_IN' THEN smi.wQty
+                                         ELSE 0
+                                    END AS wReleaseHoldQty ,				--狀態變為「入倉」後，停用數目要歸0  (Reset)
                                     smd.wItemRid ,
                                     --ds.wInWarehouseRid ,
                                     sm.wOutWarehouseRid AS wWarehouseRid ,
@@ -210,8 +224,15 @@ AS
                                     INNER JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
-                                                                              AND ds.wOutWarehouseRid = sm.wOutWarehouseRid
-                                                                              AND ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                              AND ( ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
+                                                                                      AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                                            OR ds.wInWarehouseRid = 0
+                                                                                          )
+                                                                                    )
+                                                                                    OR ( ds.wOutWarehouseRid = 0
+                                                                                         AND ds.wInWarehouseRid = sm.wOutWarehouseRid
+                                                                                       )
+                                                                                  )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
                                     AND sm.wStatus = 'A'
@@ -245,7 +266,8 @@ AS
                                     ssi.wQty AS wItemQty ,
                                     ds.wItemRid ,
                                     --ds.wInWarehouseRid ,
-                                    ds.wOutWarehouseRid AS wWarehouseRid ,
+                                    --ds.wOutWarehouseRid AS wWarehouseRid ,
+                                    ss.wOutWarehouseRid AS wWarehouseRid ,
                                     ssi.wPurchaseRid
                            FROM     dbo.eStockSalesItem ssi
                                     INNER JOIN dbo.eStockSalesDtl ssd ON ssd.RowID = ssi.wStockSalesDtlRid
@@ -272,6 +294,7 @@ AS
                       --              p.wItemQty AS wOriQty
                            SELECT   wType ,
                                     ISNULL(wItemQty, 0) AS wQty ,
+                                    0 AS wReleaseHoldQty ,
                                     wItemRid ,
                                     wWarehouseRid ,
                                     wPurchaseRid
@@ -279,6 +302,7 @@ AS
                            UNION ALL
                            SELECT   wType ,
                                     ISNULL(wItemQty, 0) AS wQty ,
+                                    0 AS wReleaseHoldQty ,
                                     wItemRid ,
                                     wWarehouseRid ,
                                     wPurchaseRid
@@ -286,6 +310,7 @@ AS
                            UNION ALL
                            SELECT   wType ,
                                     ISNULL(wItemQty, 0) AS wQty ,
+                                    wReleaseHoldQty ,
                                     wItemRid ,
                                     wWarehouseRid ,
                                     wPurchaseRid
@@ -293,6 +318,7 @@ AS
                            UNION ALL
                            SELECT   wType ,
                                     ISNULL(wItemQty, 0) AS wQty ,
+                                    0 AS wReleaseHoldQty ,
                                     wItemRid ,
                                     wWarehouseRid ,
                                     wPurchaseRid
@@ -300,6 +326,7 @@ AS
                            UNION ALL
                            SELECT   wType ,
                                     ISNULL(wItemQty, 0) AS wQty ,
+                                    0 AS wReleaseHoldQty ,
                                     wItemRid ,
                                     wWarehouseRid ,
                                     wPurchaseRid
@@ -314,7 +341,7 @@ AS
                                                            OR r.wType = 'SALES' THEN -1
                                                       ELSE 1
                                                  END) AS wQty ,
-                                    SUM(CASE WHEN r.wType = 'OUT_MOVEMENT' THEN r.wQty
+                                    SUM(CASE WHEN r.wType = 'OUT_MOVEMENT' THEN r.wQty - r.wReleaseHoldQty
                                              ELSE 0
                                         END) AS wOnHoldQty ,
                                     SUM(CASE WHEN r.wType = 'PURCHASE' THEN r.wQty
@@ -346,7 +373,8 @@ AS
             UPDATE  ri_result
             SET     RowID = ISNULL(si.RowID, 0) ,
                     RecordState = CASE WHEN si.RowID IS NULL THEN 'I'
-                                       WHEN si.wQty <> ri_result.wQty THEN 'U'
+                                       WHEN si.wQty <> ri_result.wQty
+                                            OR si.wOnHoldQty <> ri_result.wOnHoldQty THEN 'U'
                                        ELSE 'N'
                                   END
             FROM    #sDataSet_RecalInventory_Result ri_result
@@ -356,7 +384,7 @@ AS
 
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_RecalInventory_Result ri_result
-                                WHERE ri_result.wQty < 0 )
+                        WHERE   ri_result.wQty < 0 )
                 BEGIN			 
                     ;
                     THROW 50001, N'倉庫沒有足夠貨品數量', 1;

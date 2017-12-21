@@ -84,8 +84,8 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = p_t.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
-                       WHERE    p_t.wInWarehouseRid = @pWarehouseRid
-                                --AND p_t.RowID = @pPurchaseRid
+                       WHERE    --p_t.wInWarehouseRid = @pWarehouseRid
+                                p_t.RowID = @pPurchaseRid
                                 AND pd_t.wItemRid = @pItemRid
                      ),
                 cteCount

@@ -26,14 +26,14 @@ AS
         SET @pLangCd = LOWER(@pLangCd);  
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pChangeActionXML;
 		
-        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
-        INTO    #sDataSet_ChangeActionList
-        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (
-				RowID BIGINT ,
-				wChangeActionType VARCHAR(30)
-			);
+  --      SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+  --              *
+  --      INTO    #sDataSet_ChangeActionList
+  --      FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
+		--WITH (
+		--		RowID BIGINT ,
+		--		wChangeActionType VARCHAR(30)
+		--	);
 
 		--Handling fee RowID in eExpenseSubtype
         DECLARE @sChangeTicketFeeRid AS BIGINT;
@@ -96,6 +96,13 @@ AS
                                 b.wDebitCustomerRid ,
                                 b.wReqDepartment ,
                                 b.wReqUserRid ,
+                                CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                                 ELSE u_req.wCName
+                                                                            END
+                                     ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                               ELSE u_crt.wCName
+                                          END
+                                END AS wReqByName ,
                                 b.wAsstBooker ,
                                 b.wAssBookerTel ,
                                 b.wDebitDt ,
@@ -137,15 +144,20 @@ AS
                                 pd.wRouteRid ,
                                 ae_cancel.wExpAmt AS wCancelHandlingFee ,
                                 ae_change.wExpAmt AS wChangeHandlingFee ,
-                                scc.wTel AS wServiceCounterTel ,
+                                --scc.wTel AS wServiceCounterTel ,
+                                ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                                   ELSE ''
+                                                                              END
+                                       ELSE scc.wTel
+                                  END ) AS wServiceCounterTel ,
                                 sc_debit.wSMSName AS wServiceCounterName ,
-                                chg.wChangeActionType
+                                --chg.wChangeActionType
 								-- dbml
-								--CAST('CO' AS VARCHAR(30)) AS wChangeActionType
+								CAST('CO' AS VARCHAR(30)) AS wChangeActionType
                        FROM     dbo.eBookingHeli bh
                                 INNER JOIN CRM.dbo.eBooking b ON bh.wBookingRid = b.RowID
                                 INNER JOIN CRM.dbo.ePassengerDetails pd ON pd.wBookingRid = b.RowID
-                                INNER JOIN #sDataSet_ChangeActionList chg ON chg.RowID = pd.RowID
+                                --INNER JOIN #sDataSet_ChangeActionList chg ON chg.RowID = pd.RowID
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
@@ -162,6 +174,7 @@ AS
                                 LEFT JOIN cteAdditionExpensesData ae_change ON ae_change.wExpenseSubtype = @sChangeTicketFeeRid
                                                                                AND ae_change.wBookingRid = @pBookingRid
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
+                                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
                      ),
                 cteCheckCommonRoute
                   AS ( SELECT   e.wBookingRid ,

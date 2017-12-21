@@ -83,6 +83,10 @@ BEGIN
 								'5'
 							);
 		END
+		ELSE
+		BEGIN
+			PRINT('[fnIsMDAgent]=false')
+		END
 
 		IF @sBeginTranCount = 0  AND @@trancount > 0
         BEGIN
