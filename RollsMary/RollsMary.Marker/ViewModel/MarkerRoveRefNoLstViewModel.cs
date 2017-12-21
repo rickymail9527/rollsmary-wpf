@@ -28,6 +28,8 @@ namespace RollsMary.Marker.ViewModel {
 
         private GetIOUTranForRoveRefNoResult __IOUTranSetDef;
 
+        private List<IOUTranRoveRefNoEx> __oldRecordLst = new List<IOUTranRoveRefNoEx>();
+
         private Regex __reg = new Regex("^[0-9]+$");
 
         List<IOUTranRoveRefNoEx> __tempSaveRecord = new List<IOUTranRoveRefNoEx>();
@@ -70,12 +72,13 @@ namespace RollsMary.Marker.ViewModel {
         public override bool Before_SaveCommand() {
             //Check Any Edit Exist
             if (IOUTranForRoveRefNoLst != null && IOUTranForRoveRefNoLst.Count > 0) {
-                foreach (var item in IOUTranForRoveRefNoLst.Where(e => e.wIsModify == "Y")) {
+
+                foreach (var item in IOUTranForRoveRefNoLst) {
                     if (__tempSaveRecord.Where(e => e.RowID == item.RowID).Any()) {
                         var old = __tempSaveRecord.Where(e => e.RowID == item.RowID).FirstOrDefault();
                         __tempSaveRecord.Remove(old);
-                        __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
-                    } else {
+                    }
+                    if (item.wIsModify == "Y") {
                         __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
                     }
                 }
@@ -177,12 +180,13 @@ namespace RollsMary.Marker.ViewModel {
                 IsBusy = true;
                 //Check Any Edit Exist
                 if (IOUTranForRoveRefNoLst != null && IOUTranForRoveRefNoLst.Count > 0) {
-                    foreach (var item in IOUTranForRoveRefNoLst.Where(e => e.wIsModify == "Y")) {
+
+                    foreach (var item in IOUTranForRoveRefNoLst) {
                         if (__tempSaveRecord.Where(e => e.RowID == item.RowID).Any()) {
                             var old = __tempSaveRecord.Where(e => e.RowID == item.RowID).FirstOrDefault();
                             __tempSaveRecord.Remove(old);
-                            __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
-                        } else {
+                        }
+                        if (item.wIsModify == "Y") {
                             __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
                         }
                     }
@@ -203,11 +207,20 @@ namespace RollsMary.Marker.ViewModel {
                 GetIOUTranForRoveRefNoRp _c = await _repository.GetIOUTranForRoveRefNo(_rt);
                 if (_c.msg == "OK") {
                     if (_c.wRecordCount > 0) {
+
+                        __oldRecordLst.Clear();
+                        __oldRecordLst = _c.wLst.Select(o =>
+                                            new IOUTranRoveRefNoEx {
+                                                RowID = o.RowID,
+                                                wRoveRefNo = o.wRoveRefNo
+                                            }).ToList();
+
                         foreach (GetIOUTranForRoveRefNoResult d in _c.wLst) {
                             if (__tempSaveRecord != null && __tempSaveRecord.Any(t => t.RowID == d.RowID)) {
                                 string _savedRoveRefNo = __tempSaveRecord.Where(t => t.RowID == d.RowID).Select(t => t.wRoveRefNo).FirstOrDefault();
 
                                 d.wRoveRefNo_ManualNo = _savedRoveRefNo.Contains("-") ? _savedRoveRefNo.Split('-')[1] : _savedRoveRefNo;
+                                d.wIsModify = "Y";
                             } else if (!string.IsNullOrEmpty(d.wRoveRefNo))
                                 d.wRoveRefNo_ManualNo = d.wRoveRefNo.Contains("-") ? d.wRoveRefNo.Split('-')[1] : d.wRoveRefNo;
                         }
@@ -239,7 +252,7 @@ namespace RollsMary.Marker.ViewModel {
             __IOUTranSetDef = pData as GetIOUTranForRoveRefNoResult;
             if (__IOUTranSetDef != null) {
                 __IOUTranSetDef.wRoveRefNo = __IOUTranSetDef.wRoveRefNo_Prefix + __IOUTranSetDef.wRoveRefNo_ManualNo;
-                __IOUTranSetDef.wIsModify = "Y";
+                __IOUTranSetDef.wIsModify = __oldRecordLst.Where(o => o.RowID == __IOUTranSetDef.RowID).FirstOrDefault().wRoveRefNo == __IOUTranSetDef.wRoveRefNo ? "N" : "Y";
             }
         }
 
@@ -249,12 +262,12 @@ namespace RollsMary.Marker.ViewModel {
                 IsBusy = true;
 
                 if (IOUTranForRoveRefNoLst != null && IOUTranForRoveRefNoLst.Count > 0) {
-                    foreach (var item in IOUTranForRoveRefNoLst.Where(e => e.wIsModify == "Y")) {
+                    foreach (var item in IOUTranForRoveRefNoLst) {
                         if (__tempSaveRecord.Where(e => e.RowID == item.RowID).Any()) {
                             var old = __tempSaveRecord.Where(e => e.RowID == item.RowID).FirstOrDefault();
                             __tempSaveRecord.Remove(old);
-                            __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
-                        } else {
+                        }
+                        if (item.wIsModify == "Y") {
                             __tempSaveRecord.Add(item.CastWithPropertyNames<IOUTranRoveRefNoEx>());
                         }
                     }
@@ -269,6 +282,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     SetIOUTranRoveRefNoRp _rtn = await _repository.SetIOUTranRoveRefNo(_rt);
                     if (_rtn.msg == "OK") {
+                        _saveSuccess = true;
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         LoadData();
                     } else {
