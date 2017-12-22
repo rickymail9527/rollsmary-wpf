@@ -1136,7 +1136,7 @@ namespace CRM.Inventory.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         if (LoginInfo.wDept == "CENTRALPURCHASE") {
                             //if (SelectedServiceCounter == null || SelectedServiceCounter.Key == "") {
-                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => q.wStatus == 'A').ToList()) {
+                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wCounterRid == _currentServiceCounter))).ToList()) {
                                 _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                             }
                             //} else {
