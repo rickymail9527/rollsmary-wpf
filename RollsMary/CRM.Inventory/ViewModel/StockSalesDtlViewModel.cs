@@ -2638,9 +2638,8 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> sList = new ObservableCollection<Option>();
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE").ToList())
-                        if (result.wCode == "GC" || result.wCode == "BTM")
-                            sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE_INVENTORY").ToList())
+                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 PaymentMethodLst = sList;
             } catch (Exception ex) {
