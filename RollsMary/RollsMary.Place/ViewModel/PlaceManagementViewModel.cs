@@ -59,6 +59,7 @@ namespace RollsMary.Place.ViewModel {
         private bool __crmBarV2_OnOff = true;
         private Service.IPlaceRepository __repository;
         private DispatcherTimer __notifyTimer;
+        private string __selectedAgentCodeIn = "";
 
         public RelayCommand ShowFilterCommand { get; private set; }
         public RelayCommand SearchCommand { get; private set; }
@@ -1077,7 +1078,7 @@ namespace RollsMary.Place.ViewModel {
                         SetCustomerList(_u_Cage);
                         //RefreshColor();
 
-                        LoadCRMBAR(this.CustomerLst.FirstOrDefault().CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wAgentCodeIn);
+                        //LoadCRMBAR(this.CustomerLst.FirstOrDefault().CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wAgentCodeIn);
 
                     }
                 }
@@ -2035,13 +2036,12 @@ namespace RollsMary.Place.ViewModel {
 
             ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wIsSelected = true;
 
-            string _AgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
-            UcCRMRightBarVM.UpdateAuthorized(Authorized);
-            LoadCRMBAR(_AgentCodeIn);
+            __selectedAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
 
-
-
-
+            if (ShowCRMRightBar == true) {
+                UcCRMRightBarVM.UpdateAuthorized(Authorized);
+                LoadCRMBAR(__selectedAgentCodeIn);
+            }
         }
 
         private void UpdateCRMBarAuthorized() {
@@ -2066,6 +2066,10 @@ namespace RollsMary.Place.ViewModel {
         private void OnRightBarClickCommand() {
             ShowCRMRightBar = !ShowCRMRightBar;
             wMaxWidth = ShowCRMRightBar ? 1550 : 2000;
+
+            if (ShowCRMRightBar == true && !string.IsNullOrEmpty(__selectedAgentCodeIn)) {
+                LoadCRMBAR(__selectedAgentCodeIn);
+            }
         }
 
 
