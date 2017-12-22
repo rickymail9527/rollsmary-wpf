@@ -24450,19 +24450,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
-            get {
-                return this.wMDBossPhotoImageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
-                    this.wMDBossPhotoImageField = value;
-                    this.RaisePropertyChanged("wMDBossPhotoImage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wMasterCasinoCreditAmt {
             get {
                 return this.wMasterCasinoCreditAmtField;
@@ -25468,19 +25455,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
-            get {
-                return this.wMDBossPhotoImageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
-                    this.wMDBossPhotoImageField = value;
-                    this.RaisePropertyChanged("wMDBossPhotoImage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wMasterCasinoCreditAmt {
             get {
                 return this.wMasterCasinoCreditAmtField;
@@ -26468,19 +26442,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossNickNameDisplayField, value) != true)) {
                     this.wMDBossNickNameDisplayField = value;
                     this.RaisePropertyChanged("wMDBossNickNameDisplay");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Windows.Media.Imaging.BitmapImage wMDBossPhotoImage {
-            get {
-                return this.wMDBossPhotoImageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wMDBossPhotoImageField, value) != true)) {
-                    this.wMDBossPhotoImageField = value;
-                    this.RaisePropertyChanged("wMDBossPhotoImage");
                 }
             }
         }
