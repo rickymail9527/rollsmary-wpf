@@ -1332,7 +1332,7 @@ namespace CRM.Inventory.ViewModel {
 
                         foreach (var _rc in _grpList) {
                             GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
-                                pWarehouseRid = StockInventoryLst.Select(s => s.wWarehouseRid).FirstOrDefault(),
+                                pWarehouseRid = 0,
                                 pPurchaseRid = _rc.wPurchaseRid,
                                 pItemRid = Func.ConvertStringToInt64(SelectedItem),
                                 pLang = "zh-TW",
@@ -1391,7 +1391,7 @@ namespace CRM.Inventory.ViewModel {
                         foreach (GetStockSalesItemLstByItemResult _rc in _StockSalesItemLstByItemRp.wLst.ToList()) {
                             decimal _unitCost = 0;
                             GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
-                                pWarehouseRid = StockInventoryLst.Select(s => s.wWarehouseRid).FirstOrDefault(),
+                                pWarehouseRid = 0,
                                 pPurchaseRid = _rc.wPurchaseRid,
                                 pItemRid = Func.ConvertStringToInt64(SelectedItem),
                                 pLang = "zh-TW",
