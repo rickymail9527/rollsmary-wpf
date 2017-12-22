@@ -1728,10 +1728,10 @@ namespace CRM.Inventory.ViewModel {
                 pQty = wQty
             });
 
-            if (_rp == null || _rp.wLst.Count() == 0 || _rp.wLst.Sum(s => s.wRunningTotalQty) < wQty) {
+            if (_rp == null || _rp.wLst.Count() == 0 || _rp.wLst.Max(s => s.wRunningTotalQty) < wQty) {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
                 return;
-            } else if (_rp.wLst.Sum(s => s.wRunningTotalQty) < (wQty + StockSalesDtlLstData.Where(x => x.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Sum(s => s.wQty))) {
+            } else if (_rp.wLst.Max(s => s.wRunningTotalQty) < (wQty + StockSalesDtlLstData.Where(x => x.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Sum(s => s.wQty))) {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
                 return;
             }
