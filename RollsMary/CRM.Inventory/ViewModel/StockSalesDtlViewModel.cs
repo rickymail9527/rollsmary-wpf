@@ -1548,6 +1548,9 @@ namespace CRM.Inventory.ViewModel {
             } else if (string.IsNullOrEmpty(UcAgentVM_Recipient.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtPickupAccount)));
                 return;
+            } else if (StockSalesResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
+                return;
             }
 
             if (StockSalesItemLstByAgentData == null || StockSalesItemLstByAgentData.Count() <= 0) {
@@ -1717,6 +1720,9 @@ namespace CRM.Inventory.ViewModel {
                 return;
             } else if (wQty <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wQuantity)));
+                return;
+            } else if (StockSalesResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
                 return;
             }
 
