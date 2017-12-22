@@ -925,6 +925,11 @@ namespace CRM.Inventory.ViewModel {
 
                     //}
 
+                    if (SelectedMovementStatus == "STOCK_IN" || SelectedMovementStatus == "STOCK_OUT") {
+                        Set_CommandEnable(CommandLst.DelCommand, false);
+                        MovementStatusLst.Remove(MovementStatusLst.Where(x => x.Key == "CANCEL").FirstOrDefault());
+                    }
+
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
