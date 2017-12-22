@@ -54,4 +54,113 @@
         <Setter Property="MinHeight" Value="32" />
         <Setter Property="Padding" Value="0" />
     </Style>
+
+
+    <Style x:Key="DataGridColumnHeader_MD" TargetType="{x:Type DataGridColumnHeader}" >
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Border
+                                                  Background="#EFF9FF"
+                                                  BorderBrush="#EFF9FF"
+                                                  BorderThickness="0,0,0,0">
+                        <TextBlock
+                                                      x:Name="ContentHeader"
+                                                      Width="{TemplateBinding Width}"
+                                                      Padding="5,5,5,0"
+                                                      VerticalAlignment="Bottom"
+                                                      Style="{DynamicResource FontAwesome}"
+                                                      Text="{TemplateBinding Content}"
+                                                      TextAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Foreground" Value="#272c2d" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Height" Value="50" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+
+
+    </Style>
+    <Style  x:Key="DataGridRow_MD" TargetType="{x:Type DataGridRow}">
+
+        <Style.Triggers>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                <Setter Property="Background" Value="#b4bac4" />
+            </Trigger>
+
+        </Style.Triggers>
+
+    </Style>
+
+    <Style  x:Key="DataGridCell_MD" TargetType="{x:Type DataGridCell}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridCell}">
+                    <Grid Background="{TemplateBinding Background}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="Foreground" Value="#525a66" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="BorderThickness" Value="0,1,0,1" />
+        <Setter Property="BorderBrush" Value="#e3ebf7" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="MinHeight" Value="50" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
+        <Setter Property="VerticalAlignment" Value="Center" />
+
+        <Style.Triggers>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" />
+            </Trigger>
+
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#D4EEFE" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush">
+                    <Setter.Value>
+                        <DrawingBrush
+                                                                  TileMode="Tile"
+                                                                  Viewport="0,0,8,8"
+                                                                  ViewportUnits="Absolute">
+                            <DrawingBrush.Drawing>
+                                <DrawingGroup>
+                                    <GeometryDrawing Brush="#D4EEFE">
+                                        <GeometryDrawing.Geometry>
+                                            <GeometryGroup>
+                                                <!--<RectangleGeometry Rect="0,0,50,50" />-->
+                                                <RectangleGeometry Rect="50,25,50,25" />
+                                            </GeometryGroup>
+                                        </GeometryDrawing.Geometry>
+                                    </GeometryDrawing>
+                                </DrawingGroup>
+                            </DrawingBrush.Drawing>
+                        </DrawingBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="False">
+                <Setter Property="BorderThickness" Value="0,1" />
+                <Setter Property="Margin" Value="1,0" />
+            </Trigger>
+        </Style.Triggers>
+
+    </Style>
 </ResourceDictionary>

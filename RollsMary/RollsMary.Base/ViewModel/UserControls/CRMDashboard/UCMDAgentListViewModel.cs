@@ -135,6 +135,20 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 return __ShowMDBossCommand;
             }
         }
+
+        private RelayCommand<object> __SetSortingCommand;
+
+        public RelayCommand<object> SetSortingCommand {
+            get {
+                if (__SetSortingCommand == null) {
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                }
+                return __SetSortingCommand;
+            }
+        }
+
+
+
         #endregion commands
 
         private GridView __DisplayView_Detail;
@@ -177,7 +191,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.UseNewStyle = true;
-                    _UcPagerVM.PageSize = 40;
+                    //_UcPagerVM.PageSize = 40;
+                    _UcPagerVM.PageSize = 10;
                     _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;
@@ -314,6 +329,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     ((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
                 }
             }
+        }
+
+        private void OnSetSortingCommand(object pData) {
+
+            this.Sort = pData.ToString();
+            LoadAgentLst();
         }
 
         private void OnDialCommand(object pRecord) {

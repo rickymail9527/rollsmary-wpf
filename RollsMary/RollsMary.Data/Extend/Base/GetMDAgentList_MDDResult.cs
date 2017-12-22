@@ -8,11 +8,23 @@ namespace RollsMary.Data.DataContext.BaseContext {
         [DataMember]
         public BitmapImage wPhotoImage {
             get {
-              
+
                 return _wPhotoImage;
             }
             set {
                 _wPhotoImage = value;
+            }
+        }
+
+        [DataMember]
+        private BitmapImage _wMDBossPhotoImage;
+        public BitmapImage wMDBossPhotoImage {
+            get {
+
+                return _wMDBossPhotoImage;
+            }
+            set {
+                _wMDBossPhotoImage = value;
             }
         }
 
