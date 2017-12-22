@@ -130,10 +130,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<AgentModel> pAgentList { get; set; }
 
         [JsonProperty(PropertyName = "fmDate")]
-        public SetMDContactNotesDataModel pFromDate { get; set; }
+        public DateTime? pFromDate { get; set; }
 
         [JsonProperty(PropertyName = "toDate")]
-        public SetMDContactNotesDataModel pToDate { get; set; }
+        public DateTime? pToDate { get; set; }
     }
 
     public class GetAgentContactByRowIDRt {
@@ -326,7 +326,7 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class GetAgentActivityByDateRp {
         [JsonProperty(PropertyName = "agentList")]
-        List<GetAgentActivityByDateDataModel> wAgentActivityByDateLst { get; set; }
+        public List<GetAgentActivityByDateDataModel> wAgentActivityByDateLst { get; set; }
     }
 
     public class GetAgentContactByRowIDRp : SUNMDApiResponseBase {
@@ -706,12 +706,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentCodeIn { get; set; }
     }
 
+    public class TripRidModel {
+        public long? wTripRid { get; set; }
+    }
+
     public class GetAgentActivityByDateDataModel {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "agentCodeDisplay")]
-        public string wAgentCodeIn_Display { get; set; }
+        public string wAgentCode_Display { get; set; }
 
         [JsonProperty(PropertyName = "agentCName")]
         public string wAgentCName { get; set; }
@@ -722,19 +726,49 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "isOnfloor")]
         public string wIsOnfloor { get; set; }
 
+        [JsonProperty(PropertyName = "tripList")]
+        public List<TripModel> wTripList { get; set; }
+
         [JsonProperty(PropertyName = "taskList")]
         public List<ActivityModel> wActivityLst { get; set; }
     }
 
+    public class TripModel {
+        [JsonProperty(PropertyName = "rowid")]
+        public long RowID { get; set; }
+
+        [JsonProperty(PropertyName = "startDatetime")]
+        public DateTime? wStartDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "endDatetime")]
+        public DateTime? wEndDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "title")]
+        public string wTripTitle { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wTripType { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "createdBy")]
+        public string wCreateByCName { get; set; }
+
+    }
+
     public class ActivityModel {
         [JsonProperty(PropertyName = "activityRowId")]
-        public long wActivityRowId { get; set; }
+        public long? wActivityRowId { get; set; }
 
         [JsonProperty(PropertyName = "isFullControlBySunpeople")]
         public string wIsFullControlBySunpeople { get; set; }
 
         [JsonProperty(PropertyName = "reminder")]
         public string wReminder { get; set; }
+
+        [JsonProperty(PropertyName = "reminderDatetime")]
+        public DateTime? wReminderDt { get; set; }
 
         [JsonProperty(PropertyName = "categoryType")]
         public string wCategoryType { get; set; }
@@ -750,6 +784,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "endDatetime")]
         public DateTime? wEndDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "wholeDay")]
+        public string wWholeDay { get; set; }
 
         [JsonProperty(PropertyName = "regionList")]
         public List<RegionModel> wRegionList { get; set; }
@@ -768,6 +805,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "tripRowId")]
+        public long? wTripRowID { get; set; }
 
         [JsonProperty(PropertyName = "tripName")]
         public string wTripName { get; set; }
