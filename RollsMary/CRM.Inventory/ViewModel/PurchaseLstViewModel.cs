@@ -14,10 +14,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Input;
-using System.Windows.Controls;
 using System.ComponentModel;
+using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class PurchaseLstViewModel : ViewModelBase {
@@ -32,7 +32,7 @@ namespace CRM.Inventory.ViewModel {
                 __spvm.UcList6VM.PropertyChanged -= UcList6VM_PropertyChanged;
                 __spvm.Cleanup();
             }
-            
+
             base.Cleanup();
 
             /***************** 一定要加 ************************************/
@@ -468,6 +468,7 @@ namespace CRM.Inventory.ViewModel {
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 } else {
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
                 }
                 WarehouseLst = _warehouseLst;
             } catch (Exception ex) {
