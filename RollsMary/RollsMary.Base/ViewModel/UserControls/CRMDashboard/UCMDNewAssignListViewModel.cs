@@ -55,6 +55,28 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
 
         #region commands
+
+        private RelayCommand<string> __Base_PopPageCommand;
+        public RelayCommand<string> Base_PopPageCommand {
+            get {
+                if (__Base_PopPageCommand == null) {
+                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                }
+                return __Base_PopPageCommand;
+            }
+        }
+
+        private RelayCommand<object> __SetSortingCommand;
+
+        public RelayCommand<object> SetSortingCommand {
+            get {
+                if (__SetSortingCommand == null) {
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                }
+                return __SetSortingCommand;
+            }
+        }
+
         private RelayCommand<object> __ShowMDBossCommand;
 
         public RelayCommand<object> ShowMDBossCommand {
@@ -133,6 +155,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 Set(() => DataSet_Detail, ref __DataSet_Detail, value);
             }
         }
+        private Visibility __IsShowDtlColumns = Visibility.Collapsed;
+        public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
 
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
@@ -193,6 +217,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void onShowDetailsCommand() {
             isShowDetails = !isShowDetails;
             HideColumns = isShowDetails ? "" : DetailCol;
+            IsShowDtlColumns = IsShowDtlColumns == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void onVisAgentLstCommand() {
@@ -320,6 +345,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     ((GetMDAgentNewAssignList_MDDResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
                 }
             }
+        }
+
+        private void OnSetSortingCommand(object pData) {
+
+            this.Sort = pData.ToString();
+            LoadAgentLst();
         }
     }
 }
