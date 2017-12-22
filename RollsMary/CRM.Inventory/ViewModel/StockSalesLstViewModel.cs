@@ -14,11 +14,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class StockSalesLstViewModel : ViewModelBase {
@@ -365,6 +365,7 @@ namespace CRM.Inventory.ViewModel {
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 } else {
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
                 }
                 WarehouseLst = _warehouseLst;
             } catch (Exception ex) {
@@ -419,7 +420,7 @@ namespace CRM.Inventory.ViewModel {
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-               // __warehouseKey = __spvm.UcList1VM.Key;
+                // __warehouseKey = __spvm.UcList1VM.Key;
                 __refnoKey = __spvm.wText1;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
                 __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
