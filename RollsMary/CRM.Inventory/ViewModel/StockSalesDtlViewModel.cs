@@ -61,6 +61,7 @@ namespace CRM.Inventory.ViewModel {
         private bool _isReloadGrid = false;
         private bool isReadOnly = false;
         private bool _isFirstLoad;
+        private bool _isClickComplete;
         #endregion original private properties
 
         #region original data
@@ -1194,6 +1195,7 @@ namespace CRM.Inventory.ViewModel {
             IsVisEditMode = Visibility.Collapsed;
             IsEnableTopSection = true;
             _isFirstLoad = false;
+            _isClickComplete = false;
 
             IsEnable_DeptReq = true;
             UcAgentVM.wIsEnabled = true;
@@ -2405,6 +2407,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
                 case "COMPLETE":
+                    _isClickComplete = true;
                     SelectedSalesStatus = "COMPLETE";
                     Set_CommandEnable(CommandLst.Ext1Command, false);
                     Set_CommandEnable(CommandLst.Ext2Command, false);
@@ -2456,11 +2459,18 @@ namespace CRM.Inventory.ViewModel {
                     } else {
                         Run_CloseCommand();
                     }
+                } else {
+                    if (_isClickComplete) {
+                        SelectedSalesStatus = "OPEN";
+                        Set_CommandEnable(CommandLst.Ext1Command, true);
+                        Set_CommandEnable(CommandLst.Ext2Command, true);
+                    }
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Detail", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
+                _isClickComplete = false;
             }
             base.Run_SaveCommand();
         }
