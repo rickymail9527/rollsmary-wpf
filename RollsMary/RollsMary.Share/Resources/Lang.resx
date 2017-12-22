@@ -7081,7 +7081,7 @@
     <value>消費記錄</value>
   </data>
   <data name="txtExpensesRecord" xml:space="preserve">
-    <value>消費紀錄</value>
+    <value>購物紀錄</value>
   </data>
   <data name="txtExpenseTerminated" xml:space="preserve">
     <value>停止消費</value>

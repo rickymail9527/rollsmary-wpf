@@ -2066,15 +2066,12 @@ namespace RollsMary.Place.ViewModel {
         private void OnRightBarClickCommand() {
             ShowCRMRightBar = !ShowCRMRightBar;
             wMaxWidth = ShowCRMRightBar ? 1550 : 2000;
+            //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
 
-            if (ShowCRMRightBar == true && !string.IsNullOrEmpty(__selectedAgentCodeIn)) {
+            if (ShowCRMRightBar == true) {
                 LoadCRMBAR(__selectedAgentCodeIn);
             }
         }
-
-
-
-
     }
 
 
