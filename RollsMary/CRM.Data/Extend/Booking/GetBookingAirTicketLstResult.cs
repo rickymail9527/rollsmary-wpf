@@ -2,19 +2,9 @@
 
 namespace CRM.Data.DataContext.BookingDataContext {
     public partial class GetBookingAirTicketLstResult {
-        private string _wFirstDepartureAirportAndCity;
-        private string _wSecondArrivalAirportAndCity;
-
         [DataMember]
-        public string wFirstDepartureAirportAndCity {
-            get { return _wFirstDepartureAirportAndCity; }
-            set { _wFirstDepartureAirportAndCity = value; }
-        }
-
+        public string wFirstDepartureAirportAndCity { get; set; }
         [DataMember]
-        public string wSecondArrivalAirportAndCity {
-            get { return _wSecondArrivalAirportAndCity; }
-            set { _wSecondArrivalAirportAndCity = value; }
-        }
+        public string wSecondArrivalAirportAndCity { get; set; }
     }
 }

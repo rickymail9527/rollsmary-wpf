@@ -1,6 +1,9 @@
 -- select c.wLocationGrp, * from mCompany c order by c.wlocationgrp, wSortSeq
 -- select * from mCompanyLineGrp c Where wExpireYearMth=''
 
+/***********************************************************************************/
+/* Create Company */
+/***********************************************************************************/
 -- 43, OKADA, Prefix, J, locationCode: E
 --- Create OKADA
 Declare @sRtnCode int, @sErrMessage nvarchar(2000)
@@ -43,8 +46,13 @@ Set @sInfoXML = (Select
 						,'N' as wIsCreateTypeI_eSettleItemSet
 					----- OtherLineGrp Setting
 					----- eUsrSMSTel Setting
+						/*UAT*/
 						,'=bw5Il' as wSunPeopleID_eUsrSMSTel
 						,'=bw5Il' as wSunPeopleID_Potential_eUsrSMSTel								
+						/*Live
+						,'=bw5Ij' as wSunPeopleID_eUsrSMSTel
+						,'=bw5Ik' as wSunPeopleID_Potential_eUsrSMSTel
+						*/
 					FOR XML RAW)
 -----------------------------------
 DECLARE	@return_value int,
@@ -67,172 +75,257 @@ SELECT	@pRtnCode as N'@pRtnCode',
 SELECT	'Return Value' = @return_value
 GO
 
-
-
-
-	/***********************************************************************************/
-	/*  Check Result */
-	/***********************************************************************************/
+/***********************************************************************************/
+/* Add Default Settingt */
+/***********************************************************************************/
+-- Credit Day
+SELECT * FROM mCreditDaySet WHERE wLocation='manila'
 	/*
-		IF (@pCreateLineGrp ='') BEGIN
-			/***** Master (need Config) ****************************************************/
-			/***** mSeqNo ****/
-				Select * from mSeqNo Where wCompNo In (41,43) order by wCompNo,wTableCode
-				Select * from mSeqNo Where wCompNo In (43) and wTableCode='IOUREFNO' order by wCompNo,wTableCode			
+		INSERT INTO dbo.mCreditDaySet 
+				( wLocation, wAgentType, wCurrCode, wRollSource, wCreditDay, wIsDefault )
+			SELECT 
+				 wLocation, wAgentType, 'TWD' AS wCurrCode, wRollSource, wCreditDay, wIsDefault 
+			FROM dbo.mCreditDaySet
+			WHERE wLocation='manila' AND wCurrCode='PHP' 
+	*/
+
+-- Commission Default Setting
+SELECT * FROM dbo.mChip ORDER BY wchipcode
+SELECT s.wCurrCode, s.wChipCode, s.* 
+	FROM eSettleItemSet s 
+	WHERE s.wCompNo = 43 AND s.wType = 'D' AND s.wExpireYearMth = ''
+    ORDER BY s.wCurrCode, s.wChipCode;
+
+
+SELECT s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode, s.* 
+	FROM eSettleItemSet s 
+	WHERE s.wCompNo = 41 AND s.wType = 'D' AND s.wExpireYearMth = '' 
+    ORDER BY s.wCurrCode, s.wChipCode, s.wPlayType, s.wRollTypeCode
+
+	/* Add TWDA Chip Default Setting
+
+		DECLARE @sSourceCompNo INT = 41
+		DECLARE @sCreateCompNo INT = 43
+		Declare @sRecCount int, @sRID bigint, @sStartRID bigint
+		Select @sRecCount = count(*)+1 From eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHP'
+		EXEC spa.GetRowID_Mut @sCreateCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+		SET @sStartRID = @sRID - (@sRecCount)
+
+		-- SELECT isnull((Select wFxRate from dbo.fnGetCurrList('TWD', 'HKD', '201712', '', '')),1)
+		-- 0.240000
+
+		Insert into dbo.eSettleItemSet 
+				(RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+					wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+					wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+					wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10,  
+					wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+					wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+					wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt, wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth, 
+					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+   					wAgentLevel08, wAgentLevel09, wAgentLevel10,
+					wCurrCode, wFxRate, wSettleCurrCode, wPlayType)
+			Select (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), (@sStartRID + (ROW_NUMBER() OVER (ORDER BY RowID))), 
+					@sCreateCompNo, convert(varchar(10), @sCreateCompNo)+substring(wPeriodCodeIn,3,10), 'TWDA', wSettleType, wType, wAgentCodeIn, wCompCodeIn, wAgentCodeIn01, wAgentCodeIn02, 
+					wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06, wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, 
+					wIntroducerCodeIn01, wIntroducerCodeIn02, wRollTypeCode, 
+					wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06, wCommRate07, wCommRate08, wCommRate09, wCommRate10, 
+					wIntroCommRate01, wIntroCommRate02, wCompDrinkRate, 
+					wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07, wDrinkRate08, wDrinkRate09, wDrinkRate10, 
+					wIntroDrinkRate01, wIntroDrinkRate02, wStatus, 1000000001, getdate(), wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, 1000000001, getdate(), wEffectYearMth, wExpireYearMth, 
+					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05, wAgentLevel06, wAgentLevel07,
+					wAgentLevel08, wAgentLevel09, wAgentLevel10,
+					'TWD',  0.240000, 'HKD', wPlayType
+				From eSettleItemSet Where wType = 'D' And wLineGrp=N'' And wExpireYearMth='' And wCompNo=@sSourceCompNo And isnull(wCurrCode,'')='PHP' And isnull(wChipCode,'')='PHPA'
+	*/
+
+-- Set rolling RollCombo Drop Down
+SELECT * 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+	/*	
+		update mst SET mst.wValue = '33,34,36,37,38,39,30,51,41,43'
+			FROM dbo.mSysTable mst
+			WHERE mst.wItemCode = 'ALLSELECT_ROLLMODE_COMP'
+	*/
+
+-- For BPlaySettle ?
+SELECT * 
+	FROM mSysTable s 
+	WHERE wItemCode='MANILA_COMP' 
+	/*
+		update s SET mst.wValue = '33,34,36,37,38,39,41,30,43'
+			FROM mSysTable s 
+			WHERE wItemCode='MANILA_COMP' 
+	*/
+
+SELECT * 
+	FROM mSysTable s 
+	WHERE wItemCode='MANILA_LOCGRP' 
+
+/***********************************************************************************/
+/*  Check Result */
+/***********************************************************************************/
+/*
+	IF (@pCreateLineGrp ='') BEGIN
+		/***** Master (need Config) ****************************************************/
+		/***** mSeqNo ****/
+			Select * from mSeqNo Where wCompNo In (41,43) order by wCompNo,wTableCode
+			Select * from mSeqNo Where wCompNo In (43) and wTableCode='IOUREFNO' order by wCompNo,wTableCode			
 	
-			/***** mCompany (remember to add wSMSStaff, wRoomId, wTel) ****/
-				Select * from mCompany Where wCompNo In (41,43) order by wSortSeq
-				Select * from mCompany order by wSortSeq	
+		/***** mCompany (remember to add wSMSStaff, wRoomId, wTel) ****/
+			Select * from mCompany Where wCompNo In (41,43) order by wSortSeq
+			Select * from mCompany order by wSortSeq	
 
-			/***** mCage ****/		
-				Select * from mCage Where wCompNo In (41,43)	
+		/***** mCage ****/		
+			Select * from mCage Where wCompNo In (41,43)	
 			
-			/***** mCompanyLineGrp ****/
-				Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp='' order by wLineGrp, wCompNo
-				Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp!='' order by wLineGrp, wCompNo
-				--- Update SettleSetCopyTo	
-				/* SunCity */
-					Select * from mCompanyLineGrp --Where wExpireYearMth='' And wLineGrp='' And wCompNo=50
-							Where wExpireYearMth='' And wLineGrp='' And wSettleSetCopyTo <> '' And (wSettlesetCopyto like'%41%')								
-				/* 外線 */
-					Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp!='' And (wSettlesetCopyto like'%41%')			
+		/***** mCompanyLineGrp ****/
+			Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp='' order by wLineGrp, wCompNo
+			Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp!='' order by wLineGrp, wCompNo
+			--- Update SettleSetCopyTo	
+			/* SunCity */
+				Select * from mCompanyLineGrp --Where wExpireYearMth='' And wLineGrp='' And wCompNo=50
+						Where wExpireYearMth='' And wLineGrp='' And wSettleSetCopyTo <> '' And (wSettlesetCopyto like'%41%')								
+			/* 外線 */
+				Select * from mCompanyLineGrp Where wExpireYearMth='' And wLineGrp!='' And (wSettlesetCopyto like'%41%')			
 
-			/***** mBank ****/
-				Select * from mBank Where wCompNo In (41,43) order by RowID		
+		/***** mBank ****/
+			Select * from mBank Where wCompNo In (41,43) order by RowID		
 
-			/***** mChip ****/
-				Select * from mChip Where wCompNo In (41,43) order by RowID
+		/***** mChip ****/
+			Select * from mChip Where wCompNo In (41,43) order by RowID
 
-			/***** mChipCurrencyPeriod ****/
-				Select * from mChipCurrencyPeriod order by RowID
-			/***** mCurrency (all company share one config) ****/
-				-- Select * from mCurrency Where wCurrCode='HKD' And wCompNo In (10,43) order by RowID
-			/***** mCurrencyPeriod (all company share one config) ****/
-				-- Select * from mCurrencyPeriod Where wCurrCode='HKD' And wCompNo In (10,43) order by RowID
+		/***** mChipCurrencyPeriod ****/
+			Select * from mChipCurrencyPeriod order by RowID
+		/***** mCurrency (all company share one config) ****/
+			-- Select * from mCurrency Where wCurrCode='HKD' And wCompNo In (10,43) order by RowID
+		/***** mCurrencyPeriod (all company share one config) ****/
+			-- Select * from mCurrencyPeriod Where wCurrCode='HKD' And wCompNo In (10,43) order by RowID
 
-			/***** mSeqNoRollTran ****/
-				Select * from mSeqNoRollTran Where wCompNo In (41,43) 
+		/***** mSeqNoRollTran ****/
+			Select * from mSeqNoRollTran Where wCompNo In (41,43) 
 
-			/***** mSettlePeriod ****/
-				Select * from mSettlePeriod Where wCompNo In (41,43) Order by wCompNo, wYear, wMonth
+		/***** mSettlePeriod ****/
+			Select * from mSettlePeriod Where wCompNo In (41,43) Order by wCompNo, wYear, wMonth
 
-			/***** mRollType ****/
-				Select * from mRollType Where wCompNo In (41,43) Order by wCompNo, RowID
+		/***** mRollType ****/
+			Select * from mRollType Where wCompNo In (41,43) Order by wCompNo, RowID
 
-			/***** mAgent (add company 過數卡) ****/
-				Select * from mAgent Where wType In ('STOREC') And wCompNo In (41,43) order by wCompNo	
+		/***** mAgent (add company 過數卡) ****/
+			Select * from mAgent Where wType In ('STOREC') And wCompNo In (41,43) order by wCompNo	
 
-			/***** mSysTable ****/
-				Select * from mSysTable Where wCompNo In (41,43)
+		/***** mSysTable ****/
+			Select * from mSysTable Where wCompNo In (41,43)
 
-			/***** mTable ****/
-				Select * from mTable Where wCompNo In (41,43)
+		/***** mTable ****/
+			Select * from mTable Where wCompNo In (41,43)
 
-			/***** mRole ****/
-				Select * from mRole Where wLineGrp ='' Order by wCompNo, rowid
+		/***** mRole ****/
+			Select * from mRole Where wLineGrp ='' Order by wCompNo, rowid
 
-			/***** mRoleProg ****/
-				Select rg.* from mRoleProg rg inner join mRole r on r.RowID=rg.wRoleRid 
-					Where r.wLineGrp='' And r.wRoleCd='Administrator' Order by rg.wCompNo
+		/***** mRoleProg ****/
+			Select rg.* from mRoleProg rg inner join mRole r on r.RowID=rg.wRoleRid 
+				Where r.wLineGrp='' And r.wRoleCd='Administrator' Order by rg.wCompNo
 
-			/***** mUsr ****/
-				Select * from mUsr Where wLineGrp =''
+		/***** mUsr ****/
+			Select * from mUsr Where wLineGrp =''
 
-			/***** mExpense	(use CompNo 90 for copy because other Company may duplicate the Rowid after change first two digit of rowid) ****/
-				Select * from mExpense Where wCompNo In (41,43) and wType In ('TARGET','TYPE') Order by wLevel, wCompNo, RowID
-				---
-				select * from mExpense Where wCompNo=41 and wType In ('EXPITEM') And wExpParentCode In
-					(select wExpCode from mExpense Where wCompNo=41 and wType In ('TARGET','TYPE')) order by wLevel, wtype
-				select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode In
-						(select wExpCode from mExpense Where wCompNo=43 and wType In ('TARGET','TYPE')) order by wLevel, wtype	
-				---
-				select * from mExpense Where wCompNo=41 and wType In ('EXPITEM') And wExpParentCode Not In
-					(select wExpCode from mExpense Where wCompNo=41 and wType In ('TARGET','TYPE')) order by wLevel, wtype
-				select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode Not In
-					(select wExpCode from mExpense Where wCompNo=43 and wType In ('TARGET','TYPE')) order by wLevel, wtype
-				---
-				select * from mExpense Where wCompNo=41 and wType In ('EXP')
-				---
-				Select MAX(rowid) from mExpense Where wCompNo=43
-				select * from mSeqNo Where wCompNo =43 And wTableCode ='mExpense'
+		/***** mExpense	(use CompNo 90 for copy because other Company may duplicate the Rowid after change first two digit of rowid) ****/
+			Select * from mExpense Where wCompNo In (41,43) and wType In ('TARGET','TYPE') Order by wLevel, wCompNo, RowID
+			---
+			select * from mExpense Where wCompNo=41 and wType In ('EXPITEM') And wExpParentCode In
+				(select wExpCode from mExpense Where wCompNo=41 and wType In ('TARGET','TYPE')) order by wLevel, wtype
+			select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode In
+					(select wExpCode from mExpense Where wCompNo=43 and wType In ('TARGET','TYPE')) order by wLevel, wtype	
+			---
+			select * from mExpense Where wCompNo=41 and wType In ('EXPITEM') And wExpParentCode Not In
+				(select wExpCode from mExpense Where wCompNo=41 and wType In ('TARGET','TYPE')) order by wLevel, wtype
+			select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode Not In
+				(select wExpCode from mExpense Where wCompNo=43 and wType In ('TARGET','TYPE')) order by wLevel, wtype
+			---
+			select * from mExpense Where wCompNo=41 and wType In ('EXP')
+			---
+			Select MAX(rowid) from mExpense Where wCompNo=43
+			select * from mSeqNo Where wCompNo =43 And wTableCode ='mExpense'
 
-				/*
-					Select * From mExpense Where wCompNo=43 and wType In ('TARGET','TYPE') And wLevel=0 And wExpTypeCode='HOTEL' Order by wLevel, RowID
-					Select * From mExpense Where wCompNo=43 and wType In ('TARGET','TYPE') And wLevel=1 And wExpParentCode='HOTEL' Order by wLevel, RowID
-					Select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode='1000000010'
-					Select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wlevel=3 And wExpTypeCode='HOTEL' And wExpTargetCode = '1000000010' And wExpParentCode = '1000001436'
-					Select * from mExpense Where wCompNo In (43) and wType In ('EXP') And wExpTypeCode='HOTEL' And wExpTargetCode='1000000010' And wExpCode='1000001436' And wExpSubCode1='1000008007' Order by wCompNo, wType
-				*/
-
-			/***** Transaction ****************************************************/
-			/***** eCompShift (系統日期) ****/
-				Select top 1 * From eCompShift Where wCompNo In (41) order by wDate desc
-				Select top 1 * From eCompShift Where wCompNo In (43) order by wDate desc
-
-			/***** ePlaceShift (開場日期) ****/
-				Select top 1 * From ePlaceShift Where wCompNo In (41) order by wDate desc
-				Select top 1 * From ePlaceShift Where wCompNo In (43) order by wDate desc		
-
-			/***** eSettleItemSet ****/
-				Select wplaytype, * from eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (41)
-				Select wplaytype, * from eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (43)
-				---
-				Select wLineGrp as wLine, * from eSettleItemSet s Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo In (41) order by wLineGrp, wCompno
-				Select wLineGrp as wLine, * from eSettleItemSet s Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo In (43) order by wLineGrp, wCompno
-				---
-				Select COUNT(*) from eSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo In (41)
-				Select COUNT(*) from eSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo In (43)
-
-			/***** eUsrSMSTel ****/
-				SELECT * FROM mUsrSMSGroup WHERE wcompno =43
-				SELECT * FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%43'
-				SELECT * FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%43'
-
-			--------------------------------------------------------------------------------------------------
-			-- Delete if have problem
-			Select * from mSeqNo Where wCompNo In (43) 
-			Select * from mCompany Where wCompNo In (43) order by wSortSeq
-			Select * from mCage Where wCompNo In (43)	
-			Select * from mCompanyLineGrp Where wcompno in (43)
-			Select * from mBank Where wCompNo In (43) order by RowID		
-			Select * from mChip Where wCompNo In (43) order by RowID
-			Select * from mSeqNoRollTran Where wCompNo In (43) 
-			Select * from mSettlePeriod Where wCompNo In (43) Order by wCompNo, wYear, wMonth
-			Select * from mRollType Where wCompNo In (43) Order by wCompNo, RowID
-			Select * from mAgent Where wType In ('STOREC') And wCompNo In (43) order by wCompNo	
-			Select * from mSysTable Where wCompNo In (43)
-			Select * from mTable Where wCompNo In (43)
-			Select * from mExpense Where wCompNo In (43)
-			Select * From eCompShift Where wCompNo In (43) order by wDate desc		
-			Select * From ePlaceShift Where wCompNo In (43) order by wDate desc		
-			Select * from eSettleItemSet Where wType='D' And wCompNo In (43)
-			Select * from eSettleItemSet Where wType='I' And wCompNo In (43)
-			SELECT * FROM mUsrSMSGroup WHERE wcompno =43
-			SELECT * FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%_43'
-			SELECT * FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%_43'
 			/*
-				Declare @sCompNo int = 43
-				Delete from mSeqNo Where wCompNo In (@sCompNo);
-				DISABLE TRIGGER trmCompanyDelete ON dbo.mCompany;
-				Delete from mCompany Where wCompNo In (@sCompNo);
-				ENABLE TRIGGER trmCompanyDelete ON dbo.mCompany;
-				Delete from mCage Where wCompNo In (@sCompNo)
-				Delete from mCompanyLineGrp Where wCompNo In (@sCompNo)
-				Delete from mBank Where wCompNo In (@sCompNo)
-				Delete from mChip Where wCompNo In (@sCompNo)
-				Delete from mSeqNoRollTran Where wCompNo In (@sCompNo) 
-				Delete from mSettlePeriod Where wCompNo In (@sCompNo)
-				Delete from mRollType Where wCompNo In (@sCompNo)
-				Delete from mAgent Where wType In ('STOREC') And wCompNo In (@sCompNo) 
-				Delete from mSysTable Where wCompNo In (@sCompNo)
-				Delete from mTable Where wCompNo In (@sCompNo)
-				Delete from mExpense Where wCompNo In (@sCompNo) 
-				Delete from eCompShift Where wCompNo In (@sCompNo)
-				Delete From ePlaceShift Where wCompNo In (@sCompNo)
-				Delete from eSettleItemSet Where wCompNo In (@sCompNo)
-				Delete FROM mUsrSMSGroup WHERE wcompno In (@sCompNo)
-				Delete FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%_'+CAST(43 AS VARCHAR(10))
-				Delete FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%_'+CAST(43 AS VARCHAR(10))
+				Select * From mExpense Where wCompNo=43 and wType In ('TARGET','TYPE') And wLevel=0 And wExpTypeCode='HOTEL' Order by wLevel, RowID
+				Select * From mExpense Where wCompNo=43 and wType In ('TARGET','TYPE') And wLevel=1 And wExpParentCode='HOTEL' Order by wLevel, RowID
+				Select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wExpParentCode='1000000010'
+				Select * from mExpense Where wCompNo=43 and wType In ('EXPITEM') And wlevel=3 And wExpTypeCode='HOTEL' And wExpTargetCode = '1000000010' And wExpParentCode = '1000001436'
+				Select * from mExpense Where wCompNo In (43) and wType In ('EXP') And wExpTypeCode='HOTEL' And wExpTargetCode='1000000010' And wExpCode='1000001436' And wExpSubCode1='1000008007' Order by wCompNo, wType
 			*/
-		END
+
+		/***** Transaction ****************************************************/
+		/***** eCompShift (系統日期) ****/
+			Select top 1 * From eCompShift Where wCompNo In (41) order by wDate desc
+			Select top 1 * From eCompShift Where wCompNo In (43) order by wDate desc
+
+		/***** ePlaceShift (開場日期) ****/
+			Select top 1 * From ePlaceShift Where wCompNo In (41) order by wDate desc
+			Select top 1 * From ePlaceShift Where wCompNo In (43) order by wDate desc		
+
+		/***** eSettleItemSet ****/
+			Select wplaytype, * from eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (41)
+			Select wplaytype, * from eSettleItemSet Where wType = 'D' And wLineGrp='' And wExpireYearMth='' And wCompNo In (43)
+			---
+			Select wLineGrp as wLine, * from eSettleItemSet s Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo In (41) order by wLineGrp, wCompno
+			Select wLineGrp as wLine, * from eSettleItemSet s Where wType = 'D' And wLineGrp!='' And wExpireYearMth='' And wCompNo In (43) order by wLineGrp, wCompno
+			---
+			Select COUNT(*) from eSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo In (41)
+			Select COUNT(*) from eSettleItemSet Where wType = 'I' And wLineGrp='' And wExpireYearMth='' And wCompNo In (43)
+
+		/***** eUsrSMSTel ****/
+			SELECT * FROM mUsrSMSGroup WHERE wcompno =43
+			SELECT * FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%43'
+			SELECT * FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%43'
+
+		--------------------------------------------------------------------------------------------------
+		-- Delete if have problem
+		Select * from mSeqNo Where wCompNo In (43) 
+		Select * from mCompany Where wCompNo In (43) order by wSortSeq
+		Select * from mCage Where wCompNo In (43)	
+		Select * from mCompanyLineGrp Where wcompno in (43)
+		Select * from mBank Where wCompNo In (43) order by RowID		
+		Select * from mChip Where wCompNo In (43) order by RowID
+		Select * from mSeqNoRollTran Where wCompNo In (43) 
+		Select * from mSettlePeriod Where wCompNo In (43) Order by wCompNo, wYear, wMonth
+		Select * from mRollType Where wCompNo In (43) Order by wCompNo, RowID
+		Select * from mAgent Where wType In ('STOREC') And wCompNo In (43) order by wCompNo	
+		Select * from mSysTable Where wCompNo In (43)
+		Select * from mTable Where wCompNo In (43)
+		Select * from mExpense Where wCompNo In (43)
+		Select * From eCompShift Where wCompNo In (43) order by wDate desc		
+		Select * From ePlaceShift Where wCompNo In (43) order by wDate desc		
+		Select * from eSettleItemSet Where wType='D' And wCompNo In (43)
+		Select * from eSettleItemSet Where wType='I' And wCompNo In (43)
+		SELECT * FROM mUsrSMSGroup WHERE wcompno =43
+		SELECT * FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%_43'
+		SELECT * FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%_43'
+		/*
+			Declare @sCompNo int = 43
+			Delete from mSeqNo Where wCompNo In (@sCompNo);
+			DISABLE TRIGGER trmCompanyDelete ON dbo.mCompany;
+			Delete from mCompany Where wCompNo In (@sCompNo);
+			ENABLE TRIGGER trmCompanyDelete ON dbo.mCompany;
+			Delete from mCage Where wCompNo In (@sCompNo)
+			Delete from mCompanyLineGrp Where wCompNo In (@sCompNo)
+			Delete from mBank Where wCompNo In (@sCompNo)
+			Delete from mChip Where wCompNo In (@sCompNo)
+			Delete from mSeqNoRollTran Where wCompNo In (@sCompNo) 
+			Delete from mSettlePeriod Where wCompNo In (@sCompNo)
+			Delete from mRollType Where wCompNo In (@sCompNo)
+			Delete from mAgent Where wType In ('STOREC') And wCompNo In (@sCompNo) 
+			Delete from mSysTable Where wCompNo In (@sCompNo)
+			Delete from mTable Where wCompNo In (@sCompNo)
+			Delete from mExpense Where wCompNo In (@sCompNo) 
+			Delete from eCompShift Where wCompNo In (@sCompNo)
+			Delete From ePlaceShift Where wCompNo In (@sCompNo)
+			Delete from eSettleItemSet Where wCompNo In (@sCompNo)
+			Delete FROM mUsrSMSGroup WHERE wcompno In (@sCompNo)
+			Delete FROM eUsrSMSGroupSet WHERE wSMSGrp LIKE '%_'+CAST(43 AS VARCHAR(10))
+			Delete FROM eUsrSMSTel WHERE wType='MANAGE' AND wSMSGrp LIKE '%_'+CAST(43 AS VARCHAR(10))
+		*/
+	END
 */		

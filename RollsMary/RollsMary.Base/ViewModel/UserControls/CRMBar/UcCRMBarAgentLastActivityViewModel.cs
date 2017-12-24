@@ -41,6 +41,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -250,9 +258,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -293,7 +300,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     IsShowAccountData = !IsShowAccountData;
                     if (IsShowAccountData) {
 
-                        //GetAgentType(this.AgentCodeIn);
+                        GetAgentType(wAgentCodeIn);
                         UnHidenVis = Visibility.Visible;
                         HidenVis = Visibility.Collapsed;
                         ReturnPanelHeight = "150";
@@ -309,8 +316,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                         CheckInPanelHeight = "100";
                         ReturnPanelHeight = ReturnPanelHeight + CheckInPanelHeight;
 
-                    }
-                    else {
+                    } else {
 
                         UnHidenVis = Visibility.Visible;
                         HidenVis = Visibility.Collapsed;
@@ -326,36 +332,44 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
         public async void GetAgentType(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
-            try {
-                GetAgentLastActivityRp _rtn = await __repository.GetAgentLastActivityAsync(_rt);
-                if (_rtn.wData != null) {
-                    wCheckinTimesLastYear = _rtn.wData.FirstOrDefault().wCheckinTimesLastYear ?? 0;
-                    wCRMCompAmtHKD = _rtn.wData.FirstOrDefault().wCRMCompAmtHKD ?? 0;
-                    wCRMCompTimes = _rtn.wData.FirstOrDefault().wCRMCompTimes ?? 0;
-                    wDWTimesLastYear = _rtn.wData.FirstOrDefault().wDWTimesLastYear ?? 0;
-                    wLastCheckinAmtHKD = _rtn.wData.FirstOrDefault().wLastCheckinAmtHKD ?? 0;
-                    wLastCheckinDays = _rtn.wData.FirstOrDefault().wLastCheckinDays ?? 0;
-                    wLastCheckinDt = _rtn.wData.FirstOrDefault().wLastCheckinDt;
-                    UcSubHeaderLastCheckinVM.wSubTitle2 = wLastCheckinDt == null ? "" : ((DateTime)wLastCheckinDt).ToString(ConstantString.STR_DATEMINUTE);
-                    wLastCheckinWinLossHKD = _rtn.wData.FirstOrDefault().wLastCheckinWinLossHKD ?? 0;
-                    wLastTranAction_BGColor = _rtn.wData.FirstOrDefault().wLastTranAction_BGColor;
-                    wLastTranAction_TextColor = _rtn.wData.FirstOrDefault().wLastTranAction_TextColor;
-                    wLastTranAction_Title = _rtn.wData.FirstOrDefault().wLastTranAction_Title;
-                    wLastTranDt = _rtn.wData.FirstOrDefault().wLastTranDt;
-                    wRollingHKDAll = _rtn.wData.FirstOrDefault().wRollingHKDAll ?? 0;
-                    wRollingHKDLastYear = _rtn.wData.FirstOrDefault().wRollingHKDLastYear ?? 0;
-                    wCheckinTimesAll = _rtn.wData.FirstOrDefault().wCheckinTimesAll ?? 0;
-                    wWinLossHKDAll = _rtn.wData.FirstOrDefault().wWinLossHKDAll ?? 0;
-                    wWinLossHKDLastYear = _rtn.wData.FirstOrDefault().wWinLossHKDLastYear ?? 0;
-                    wLastCheckinRolling = _rtn.wData.FirstOrDefault().wRollingHKDLastYear ?? 0 / _rtn.wData.FirstOrDefault().wRollingHKDAll ?? 0;
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
+            if (IsShowAccountData) {
+                IsBusy = true;
+
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
+                try {
+                    GetAgentLastActivityRp _rtn = await __repository.GetAgentLastActivityAsync(_rt);
+                    if (_rtn.wData != null) {
+                        wCheckinTimesLastYear = _rtn.wData.FirstOrDefault().wCheckinTimesLastYear ?? 0;
+                        wCRMCompAmtHKD = _rtn.wData.FirstOrDefault().wCRMCompAmtHKD ?? 0;
+                        wCRMCompTimes = _rtn.wData.FirstOrDefault().wCRMCompTimes ?? 0;
+                        wDWTimesLastYear = _rtn.wData.FirstOrDefault().wDWTimesLastYear ?? 0;
+                        wLastCheckinAmtHKD = _rtn.wData.FirstOrDefault().wLastCheckinAmtHKD ?? 0;
+                        wLastCheckinDays = _rtn.wData.FirstOrDefault().wLastCheckinDays ?? 0;
+                        wLastCheckinDt = _rtn.wData.FirstOrDefault().wLastCheckinDt;
+                        UcSubHeaderLastCheckinVM.wSubTitle2 = wLastCheckinDt == null ? "" : ((DateTime)wLastCheckinDt).ToString(ConstantString.STR_DATEMINUTE);
+                        wLastCheckinWinLossHKD = _rtn.wData.FirstOrDefault().wLastCheckinWinLossHKD ?? 0;
+                        wLastTranAction_BGColor = _rtn.wData.FirstOrDefault().wLastTranAction_BGColor;
+                        wLastTranAction_TextColor = _rtn.wData.FirstOrDefault().wLastTranAction_TextColor;
+                        wLastTranAction_Title = _rtn.wData.FirstOrDefault().wLastTranAction_Title;
+                        wLastTranDt = _rtn.wData.FirstOrDefault().wLastTranDt;
+                        wRollingHKDAll = _rtn.wData.FirstOrDefault().wRollingHKDAll ?? 0;
+                        wRollingHKDLastYear = _rtn.wData.FirstOrDefault().wRollingHKDLastYear ?? 0;
+                        wCheckinTimesAll = _rtn.wData.FirstOrDefault().wCheckinTimesAll ?? 0;
+                        wWinLossHKDAll = _rtn.wData.FirstOrDefault().wWinLossHKDAll ?? 0;
+                        wWinLossHKDLastYear = _rtn.wData.FirstOrDefault().wWinLossHKDLastYear ?? 0;
+                        wLastCheckinRolling = _rtn.wData.FirstOrDefault().wRollingHKDLastYear ?? 0 / _rtn.wData.FirstOrDefault().wRollingHKDAll ?? 0;
+
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            }
-            catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
         void __UcSubHeaderLastCheckinVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {

@@ -181,6 +181,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string STR_RATE_FORMAT = "#,##0.######";
         public const string STR_NUM_FORMAT = "{0:#,###.####}";
         public const string STR_AMT_FORMAT = "#,##0.####";
+        public const string STR_AMT_FORMAT_SMSBillion = "#,##0.########";
         public const string STR_AMT_FORMAT_SMS = "{0:#,##0.####}";
         public const string STR_AMT_FORMAT_SHORT = "#,##0.##";//short
         public const string STR_AMT_FORMAT_TWO = "#,##0.00";//two digit
@@ -224,7 +225,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_PRECENT_FORMAT = "N2";
 
-        public const double IMAGERESOLUTION = 700.0;
+        public const double IMAGERESOLUTION = 2000.0;
         public const double IMAGERESOLUTION_ACCOUNTING = 1200.0;
         /// <summary>
         /// 傳過去DetectFace的原圖大小(未取得DetectFace前的圖), 因為Wcf圖片過大會有Error

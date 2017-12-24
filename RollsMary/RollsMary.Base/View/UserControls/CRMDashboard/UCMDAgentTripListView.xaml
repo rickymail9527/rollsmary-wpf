@@ -314,7 +314,7 @@
                             </StackPanel>
                             <uc:UcMDMonthScheduleView
                                 Width="800"
-                                Height="500"
+                                Height="560"
                                 Margin="0,-10,0,0"
                                 DataContext="{Binding UcMDMonthScheduleVM}" />
                         </StackPanel>
@@ -322,7 +322,7 @@
                         <DockPanel x:Name="spHorizontalScroll">
                             <ScrollViewer
                                 x:Name="spVerticalScroll"
-                                Height="500"
+                                Height="560"
                                 b:AdornerBehaviour.Control="{StaticResource UcAgBusy}"
                                 b:AdornerBehaviour.ShowAdorner="{Binding IsAgBusy}"
                                 HorizontalScrollBarVisibility="Auto"
@@ -357,19 +357,20 @@
                                                 <TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="0"
+                                                    Grid.ColumnSpan="3"
                                                     Margin="5,0,0,0"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
-                                                <TextBlock
+                                                    Text="{Binding SelectFilterDataStr}" />
+                                                <!--<TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="1"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
-                                                <TextBlock
+                                                    Text="" />-->
+                                                <!--<TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="2"
                                                     Style="{StaticResource TextStyle_Path_CRM}"
-                                                    Text="" />
+                                                    Text="" />-->
                                                 <TextBlock
                                                     Grid.Row="0"
                                                     Grid.Column="3"
@@ -419,7 +420,7 @@
                                         </Border>
                                     </StackPanel>
                                     <!--  右邊List Content  -->
-                                    <ScrollViewer Height="460" ScrollViewer.CanContentScroll="True">
+                                    <ScrollViewer Height="520" ScrollViewer.CanContentScroll="True">
                                         <ItemsControl ItemsSource="{Binding MDAgentTripDataList}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
@@ -515,14 +516,23 @@
                                                                                         <ImageBrush ImageSource="{Binding wMDBossPhotoImage}" />
 
                                                                                     </Ellipse.Fill>
+                                                                                    <Ellipse.ToolTip>
+                                                                                        <StackPanel Orientation="Horizontal">
+                                                                                            <Image
+                                                                                                MaxWidth="1300"
+                                                                                                HorizontalAlignment="Center"
+                                                                                                VerticalAlignment="Center"
+                                                                                                Source="{Binding wMDBossPhotoImage}" />
+                                                                                        </StackPanel>
+                                                                                    </Ellipse.ToolTip>
                                                                                 </Ellipse>
                                                                                 <StackPanel Orientation="Vertical">
                                                                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossCName}" />
-                                                                                    <StackPanel Orientation="Horizontal">
-                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                                    <!--<StackPanel Orientation="Horizontal">-->
+                                                                                        <!--<TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />-->
                                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossNickName}" />
-                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                                    </StackPanel>
+                                                                                        <!--<TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />-->
+                                                                                    <!--</StackPanel>-->
                                                                                 </StackPanel>
                                                                             </StackPanel>
 
@@ -571,6 +581,11 @@
                                                                         <Ellipse.Fill>
                                                                             <ImageBrush ImageSource="{Binding wPhoto}" />
                                                                         </Ellipse.Fill>
+                                                                        <Ellipse.ToolTip>
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <Image Source="{Binding wPhoto}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                                            </StackPanel>
+                                                                        </Ellipse.ToolTip>
                                                                     </Ellipse>
 
 

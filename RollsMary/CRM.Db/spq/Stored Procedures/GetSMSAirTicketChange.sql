@@ -145,6 +145,7 @@ AS
                                 CASE WHEN atrd_pax.RowID IS NULL THEN atrd.wArrivalDt
                                      ELSE atrd_pax.wArrivalDt
                                 END AS wArrivalDateTime ,
+                                atrd_pax.wIsWaiting ,
                                 b.wBookingType ,
                                 b.wRefNo ,
                                 b.GUID ,
@@ -154,6 +155,9 @@ AS
                                 b.wDebitCustomerRid ,
                                 b.wReqDepartment ,
                                 b.wReqUserRid ,
+                                CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                     ELSE u_req.wCName
+                                END AS wReqByName ,
                                 b.wAsstBooker ,
                                 b.wAssBookerTel ,
                                 b.wDebitDt ,
@@ -195,14 +199,17 @@ AS
                                 END AS wPassengerName ,
                                 pd.RowID AS wPassengerBookingRid ,
                                 pd.wClientTicketNo AS wPassengerTicketNo ,
-								pd.wAmount ,								
+                                pd.wAmount ,
                                 ae_cancel.wCurrcode wCancelHandlingFeeCurrCode ,
                                 ae_cancel.wExpAmt AS wCancelHandlingFee ,
                                 ae_change.wCurrcode wChangeHandlingFeeCurrCode ,
                                 ae_change.wExpAmt AS wChangeHandlingFee ,
                                 ae_wait.wCurrcode wWaitHandlingFeeCurrCode ,
                                 ae_wait.wExpAmt AS wWaitHandlingFee ,
-                                scc.wTel AS wServiceCounterTel ,
+                                --scc.wTel AS wServiceCounterTel ,
+                                ( CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                       ELSE scc.wTel
+                                  END ) AS wServiceCounterTel ,
                                 sc.wSMSName AS wServiceCounterName ,
                                 chg.wChangeActionType
 								-- dbmtl
@@ -225,6 +232,7 @@ AS
                                 LEFT JOIN CRM.dbo.mTicketCollectionPoint tcp ON tcp.wCode = tc.wTicCollPoint
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
+                                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
                                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
@@ -249,7 +257,8 @@ AS
                                 e.wClassCd ,
                                 e.wDepartFlightNo ,
                                 e.wDepartureTerminal ,
-                                e.wExpiryDate
+                                e.wExpiryDate,
+								e.wIsWaiting
                        FROM     cteRtnList e
                        GROUP BY e.wBookingRid ,
                                 e.wLine ,
@@ -259,7 +268,8 @@ AS
                                 e.wClassCd ,
                                 e.wDepartFlightNo ,
                                 e.wDepartureTerminal ,
-                                e.wExpiryDate
+                                e.wExpiryDate,
+								e.wIsWaiting
                      ),
                 cteIsCommonRoute
                   AS ( SELECT   e.wBookingRid ,

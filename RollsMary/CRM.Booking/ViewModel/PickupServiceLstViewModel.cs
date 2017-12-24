@@ -73,7 +73,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingResultData; }
             set {
                 Set(() => ActionBookingResultData, ref __actionBookingResultData, value);
-                RaisePropertyChanged("ActionBookingResultData ");
             }
         }
 
@@ -82,7 +81,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionPickUpBookingResultData; }
             set {
                 Set(() => ActionPickUpBookingResultData, ref __actionPickUpBookingResultData, value);
-                RaisePropertyChanged("ActionPickUpBookingResultData ");
             }
         }
 
@@ -147,7 +145,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -440,7 +437,6 @@ namespace CRM.Booking.ViewModel {
             get { return __visibleCustomQueryColumn; }
             set {
                 Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
-                RaisePropertyChanged("VisibleCustomColumn");
             }
         }
 

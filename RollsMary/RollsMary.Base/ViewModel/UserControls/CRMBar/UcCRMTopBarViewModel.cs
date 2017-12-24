@@ -238,7 +238,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             try {
                 GetAgentProfileRp _rtn = await __repository.GetAgentProfileAsync(_rt);
 
-                if (_rtn != null) {
+                if (_rtn.wData != null) {
                     long RefRID = Convert.ToInt64(pAgentCodeIn);
                     __AgentType = _rtn.wData.wAgentTypeAP;
                     //AgentInfo
@@ -416,7 +416,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 };
                 GetAgentPerformance_RollingRp _rtn2 = await __repository.GetAgentPerformance_RollingAsync(_rt);
 
-                if (_rtn2 != null) {
+                if (_rtn2.wData != null) {
                     _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
                     _HighestRolling = _rtn2.wData.Select(x => x.wRollingHKD).Max() ?? 0;
 

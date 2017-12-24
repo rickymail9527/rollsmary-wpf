@@ -634,6 +634,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 51) ? "E" :
                                                 (p.wCompNo == 41) ? "G" :
                                                 (p.wCompNo == 39) ? "H" :
+                                                (p.wCompNo == 43) ? "I" :
                                                 "")
                                             )
                                             )
@@ -1727,6 +1728,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             new XElement("agentCName", _agent.wCName),
                                             new XElement("agentCodeIn", _agent.wAgentCodeIn),
                                             new XElement("agentCode", _agent.wAgentCode),
+                                            new XElement("nationality", _agent.wNationality),
                                             new XElement("telebetCurrCode", _agent.wTelebetCurrCode ?? "CNY"),
                                             new XElement("isGameOp", _isGameOp),
                                             new XElement("isSysTelbPw", _agent.wIsSysTelbPw ?? 'N'),
@@ -2026,7 +2028,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                         _newSMSTelByUser.wDialCode = _telList[0];
                         _newSMSTelByUser.wTel = _telList[1];
                         _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                        /************************
+                         R#41019, OP#14874 Bug 戶口電話區號更改 
+                         這個參數要重新傳入 2017-12-20
+                        **********************************/
+                        _newSMSTelByUser.wCountryCode = "";//要傳的參數
                         _newSMSTelByUserLst.Add(_newSMSTelByUser);
                     }
 
@@ -2158,7 +2164,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                             _newSMSTelByUser.wDialCode = _telList[0];
                             _newSMSTelByUser.wTel = _telList[1];
                             _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                            /************************
+                             R#41019, OP#14874 Bug 戶口電話區號更改 
+                            這個參數要重新傳入 2017-12-20
+                            **********************************/
+                            _newSMSTelByUser.wCountryCode = "";//要傳的參數
                             _SMSTelByUserLst.Add(_newSMSTelByUser);
                         }
                         //Delete Old record.
@@ -2830,6 +2840,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (_result.wCompNo == 51) ? "E" :
                                                 (_result.wCompNo == 41) ? "G" :
                                                 (_result.wCompNo == 39) ? "H" :
+                                                (_result.wCompNo == 43) ? "I" :
                                                 ""),
                                     new XElement("reserveRollingRowId", _result.RowID),
                                     new XElement("wAgentCodeIn", _result.wAgentCodeIn),
@@ -2886,6 +2897,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                         (p.wCompNo == 51) ? "E" :
                                                         (p.wCompNo == 41) ? "G" :
                                                         (p.wCompNo == 39) ? "H" :
+                                                        (p.wCompNo == 43) ? "I" :
                                                         ""),
                                                     new XElement("reserveRollingRowId", p.RowID),
                                                     new XElement("wAgentCodeIn", p.wAgentCodeIn),

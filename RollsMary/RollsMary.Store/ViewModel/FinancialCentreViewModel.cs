@@ -277,7 +277,7 @@ namespace RollsMary.Store.ViewModel {
 
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
-                            wRemark = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
+                            wRemark = "";
                             wBPlayRefNo = ((FinancialCentreModel)ParamIn).wBPlayRefNo;
                             _BPlayRefRowID = ((FinancialCentreModel)ParamIn).wBPlayRowID;
 
@@ -4197,6 +4197,17 @@ namespace RollsMary.Store.ViewModel {
             } else {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             }
+
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+                var _radioText = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
+
+                wSysRemark = string.Concat(
+                                               _radioText,
+                                               !string.IsNullOrEmpty(_radioText) && !string.IsNullOrEmpty(wSysRemark) ? Environment.NewLine : String.Empty,
+                                                wSysRemark
+                                          );
+            }
+
             wSysRemark_Org = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
         }
 
@@ -5499,7 +5510,7 @@ namespace RollsMary.Store.ViewModel {
                 _rtn = TransferAgent_Data.Sum(q => q.wAmount);
             }
 
-            if (AreaType == "L") {
+            if (AreaType != "O") {
                 UcAmountVM.wAmount = _rtn;
             } else {
                 UcAmountVM_To.wAmount_Win = _rtn;

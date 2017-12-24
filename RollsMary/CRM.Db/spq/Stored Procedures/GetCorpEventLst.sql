@@ -33,6 +33,7 @@ EXEC spq.GetCorpEventLst ' ', NULL, NULL, ' ', ' ', 'en-GB', 20, 1
                         ce.wEndDt,
                         ce.wGuestInvited,
                         ce.wGuestAttend,
+						ce.wCfmGuestAttend,
 						ce.wRemark,
                         ce.wStatus,
                         ce.wCrtDt,

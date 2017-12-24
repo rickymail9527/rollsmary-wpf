@@ -204,6 +204,16 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetType")]
         ResponseModels.Share.GetTaskSheetType_ShareRp GetTaskSheetType(Data.RequestModels.Share.GetTaskSheetType_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTaskSheetUsr")]
+        ResponseModels.Share.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(Data.RequestModels.Share.SetTaskSheetUsr_ShareRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTaskSheetUsrLst")]
+        ResponseModels.Share.GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt pRt);
         #endregion
 
         #region Restaurant Setting
@@ -355,8 +365,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingDetails")]
-        GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoByRid")]
+        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

@@ -209,6 +209,39 @@
                                             Foreground="Blue"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{Binding wEliteCardNum, Mode=TwoWay, Converter={StaticResource BracketsConverter}}" />
+
+
+                                            
+
+
+                                    </StackPanel>
+
+                                    <CheckBox
+                                                Margin="30,0,0,0"
+                                                VerticalAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                                                Content="{x:Static lang:Lang.txtIsCertification}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                        Converter="{StaticResource CheckBoxValConverter}"
+                                                        Mode="TwoWay"
+                                                        NotifyOnValidationError="True"
+                                                        Path="CustWinLossData.wIsCertification"
+                                                        ValidatesOnExceptions="True" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+
+                                    <StackPanel Margin="30,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIDNo}" />
+                                        <TextBox
+                                            IsEnabled="{Binding CustWinLossData.wIsCertification}"
+                                            Width="166"
+                                            Margin="0,0,3,0"
+                                            AcceptsReturn="True"
+                                            MaxLength="200"
+                                            Text="{Binding Path=CustWinLossData.wIDNo, Mode=TwoWay}"/>
+
+
                                     </StackPanel>
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -682,7 +715,7 @@
                                         Visibility="Collapsed" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />
+                                    <!--<TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />-->
                                     <TextBox
                                         Width="250"
                                         Height="40"

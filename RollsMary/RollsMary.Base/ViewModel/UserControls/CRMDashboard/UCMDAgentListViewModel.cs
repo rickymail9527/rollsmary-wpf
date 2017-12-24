@@ -54,7 +54,21 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private string _sort = "DEFAULT";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
 
+        private Visibility __IsShowDtlColumns = Visibility.Collapsed;
+        public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
+
         #region commands
+
+        private RelayCommand<string> __Base_PopPageCommand;
+        public RelayCommand<string> Base_PopPageCommand {
+            get {
+                if (__Base_PopPageCommand == null) {
+                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                }
+                return __Base_PopPageCommand;
+            }
+        }
+
         public RelayCommand _SearchLstCommand = null;
         public RelayCommand SearchLstCommand {
             get {
@@ -121,6 +135,20 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 return __ShowMDBossCommand;
             }
         }
+
+        private RelayCommand<object> __SetSortingCommand;
+
+        public RelayCommand<object> SetSortingCommand {
+            get {
+                if (__SetSortingCommand == null) {
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                }
+                return __SetSortingCommand;
+            }
+        }
+
+
+
         #endregion commands
 
         private GridView __DisplayView_Detail;
@@ -163,7 +191,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.UseNewStyle = true;
-                    _UcPagerVM.PageSize = 40;
+                    //_UcPagerVM.PageSize = 40;
+                    _UcPagerVM.PageSize = 10;
                     _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;
@@ -193,6 +222,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void onShowDetailsCommand() {
             isShowDetails = !isShowDetails;
             HideColumns = isShowDetails ? "" : DetailCol;
+            IsShowDtlColumns = IsShowDtlColumns == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void onVisAgentLstCommand() {
@@ -299,6 +329,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     ((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
                 }
             }
+        }
+
+        private void OnSetSortingCommand(object pData) {
+
+            this.Sort = pData.ToString();
+            LoadAgentLst();
         }
 
         private void OnDialCommand(object pRecord) {

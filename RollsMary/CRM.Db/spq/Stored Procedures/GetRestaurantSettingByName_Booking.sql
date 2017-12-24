@@ -31,6 +31,7 @@ AS
                 rs.[wUpdBy] ,
                 rs.[wCrtBy] ,
                 rs.wAwards ,
+				rs.wDressRequire,
                 CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                      ELSE usr.wCName
                 END AS wUpdByName ,

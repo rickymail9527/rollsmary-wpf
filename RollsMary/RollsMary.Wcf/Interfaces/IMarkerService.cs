@@ -381,5 +381,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetTranDtl")]
         SetTelebetTranDtlRp SetTelebetTranDtl(SetTelebetTranDtlRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIOUTranRoveRefNo")]
+        SetIOUTranRoveRefNoRp SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUTranForRoveRefNo")]
+        GetIOUTranForRoveRefNoRp GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt);
+
     }
 }

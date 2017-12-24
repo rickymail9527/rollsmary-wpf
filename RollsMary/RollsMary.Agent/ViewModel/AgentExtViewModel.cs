@@ -35,6 +35,8 @@ namespace RollsMary.Agent.ViewModel {
         #region properties
         private IAgentRepository __repository;
         private char _actionType = 'U';
+        private string _oldNickName = "";
+        private string _oldAgentType = "";
 
         public AgentExtViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
@@ -238,6 +240,8 @@ namespace RollsMary.Agent.ViewModel {
                 //Data Binding
                 AgentMarketLevelLst = Func.Get_ValueSource("MarketLevelType", false).ToList();
                 AgentSummaryData = (GetAgentSummaryResult)ParamIn.bData;
+                _oldNickName = AgentSummaryData.wNickName;
+                _oldAgentType = AgentSummaryData.wAgentType;
 
                 //Load mAgentExt
                 GetAgentExtByAgentCodeInRt _rt = new GetAgentExtByAgentCodeInRt() {
@@ -371,6 +375,10 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
 
             if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
                 ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
@@ -510,8 +518,14 @@ namespace RollsMary.Agent.ViewModel {
                             BaseSetSMS(smsModelList);
                         }
 
+                        base.Run_CloseCommand(PopupResultType.Success);
+                    } else {
+                        AgentSummaryData.wNickName = _oldNickName;
+                        AgentSummaryData.wAgentType = _oldAgentType;
+
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
                     }
-                    base.Run_CloseCommand(PopupResultType.Success);
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
                 }

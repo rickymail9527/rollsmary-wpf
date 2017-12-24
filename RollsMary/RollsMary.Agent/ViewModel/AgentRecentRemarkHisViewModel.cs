@@ -13,8 +13,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace RollsMary.Agent.ViewModel {
     /// <summary>
@@ -76,6 +76,9 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Preload() {
+            if (LoginInfo.wUserId == "admin10") {
+                VisResizeBtn = Visibility.Visible;
+            }
 
             Run_Base_Command(CommandLst.SearchCommand);
 
@@ -151,6 +154,15 @@ namespace RollsMary.Agent.ViewModel {
         #endregion
 
         #region Resize Images
+        private Visibility __VisResizeBtn = Visibility.Collapsed;
+
+        public Visibility VisResizeBtn {
+            get {
+                return __VisResizeBtn;
+            }
+            set { Set(() => VisResizeBtn, ref __VisResizeBtn, value); }
+        }
+
         private string __mydocpath = Environment.CurrentDirectory + "\\logs";
 
         private RelayCommand __ResizeImageCommand;
@@ -204,30 +216,30 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private byte[] ResizeImage(byte[] imageByte) {
+        //private byte[] ResizeImage(byte[] imageByte) {
 
-            var _image = new BitmapImage();
-            using (var _ms = new MemoryStream(imageByte)) {
-                _image.BeginInit();
-                _image.CacheOption = BitmapCacheOption.OnLoad; // here
-                _image.StreamSource = _ms;
-                _image.EndInit();
-            }
-            imageByte = null;
+        //    var _image = new BitmapImage();
+        //    using (var _ms = new MemoryStream(imageByte)) {
+        //        _image.BeginInit();
+        //        _image.CacheOption = BitmapCacheOption.OnLoad; // here
+        //        _image.StreamSource = _ms;
+        //        _image.EndInit();
+        //    }
+        //    imageByte = null;
 
-            int _longSide = Math.Max(_image.PixelHeight, _image.PixelWidth);
-            double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
-            _image.DecodePixelHeight = (int)(_image.PixelHeight * _ratio);
-            _image.DecodePixelWidth = (int)(_image.PixelWidth * _ratio);
-            //wPhoto.EndInit();
+        //    int _longSide = Math.Max(_image.PixelHeight, _image.PixelWidth);
+        //    double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
+        //    _image.DecodePixelHeight = (int)(_image.PixelHeight * _ratio);
+        //    _image.DecodePixelWidth = (int)(_image.PixelWidth * _ratio);
+        //    //wPhoto.EndInit();
 
-            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-            encoder.Frames.Add(BitmapFrame.Create(_image));
-            using (MemoryStream ms = new MemoryStream()) {
-                encoder.Save(ms);
-                return ms.ToArray();
-            }
-        }
+        //    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+        //    encoder.Frames.Add(BitmapFrame.Create(_image));
+        //    using (MemoryStream ms = new MemoryStream()) {
+        //        encoder.Save(ms);
+        //        return ms.ToArray();
+        //    }
+        //}
 
         private async void SaveFile(GetLargeSizeImagesResult toResize, byte[] imgToResize) {
             List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
@@ -252,7 +264,7 @@ namespace RollsMary.Agent.ViewModel {
                 //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
                 bActionType = 'I',
                 pDocumentModel = photoLst.ToArray(),
-                pByteFile = ResizeImage(imgToResize),
+                pByteFile = imgToResize,
                 bMainCompNo = LoginInfo.wCompMainNo
             };
             /* Add to list before start async task to make sure the ID can write to file */

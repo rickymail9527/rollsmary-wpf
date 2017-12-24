@@ -34,7 +34,7 @@ AS
 		SET @sCageCodeIn = ( SELECT TOP 1
 									c.wCageCodeIn
 							 FROM   dbo.eBooking b
-									INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
+									INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
 									INNER JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo
 																		AND c.wCageCode = '001'
 																		AND c.wStatus = 'A'
@@ -216,7 +216,7 @@ AS
 																   ELSE 1
 																 END * tmp.wTotalAmt ,
 														wRoomExpAmt = 0 ,
-														wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC' ) THEN 1
+														wAmount = CASE WHEN tmp.wPaymentMethod IN ( 'DA', 'GC', 'ST-CASH', 'ST-AP', 'ST-BT', 'ST-CC' ) THEN 1
 																	   ELSE 0
 																  END * CASE tmp.wBookingStatus
 																		  WHEN 'RF' THEN -1
@@ -317,74 +317,57 @@ AS
 			-- Add eGift record
 			---------------------------------------------------------------------------------------------
 			IF EXISTS ( SELECT  1
-						FROM    #sDataSet_SetAdditionalExpense tmp
-								INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid
-						WHERE   ( ( tmp.wBookingStatus = 'C'
-									AND ISNULL(ae.wBookingStatus, 'P') != 'C'
-								  )
-								  OR ( tmp.wBookingStatus = 'RF'
-									   AND ISNULL(ae.wBookingStatus, 'P') != 'RF'
-									 )
-								)
-								AND tmp.wPaymentMethod = 'GC' )
-				BEGIN                    
-					SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
-												tmp.wBookingRefRid AS wRefBookingRid ,
-												'eBooking' AS wRefTableName ,
-												tmp.wBookingRefRid AS wRefTableRid ,
-												tmp.wBookingStatus AS wOriActionType ,
-												--b.wReqCounterRid AS wReqCounterRid ,
-												b.wDebitCounterRid AS wReqCounterRid ,
-												sc.wRollexCompNo AS wCompNo ,
-												@sCageCodeIn AS wCageCodeIn ,
-												b.wReqDepartment AS wReqDeptCd ,
-												b.wReqUserRid AS wReqStaffRid ,
-												b.wReqAgentCodeIn AS wReqAgentCodeIn ,
-												GETDATE() AS wDate ,
-												a.wCName AS wRecipient ,
-												'HKD' AS wCurrCode ,
-												CASE tmp.wBookingStatus
-												  WHEN 'RF' THEN -1
-												  ELSE 1
-												END * tmp.wTotalAmt AS wAmount ,
-												'02' AS wType , --送禮
-												'0208' AS wSubType , --其他禮物
-												tmp.wRemark AS wRemark ,
-												b.wEventCodeRid AS wEventCodeRid ,
-												'A' AS wStatus ,
-												@vNow AS wCrtDt , -- set sp should not update this field when update
-												tmp.wUpdBy AS wCrtBy , -- in set sp should not update this field when update
-												@vNow AS wUpdDt ,
-												tmp.wUpdBy ,
-												CASE WHEN ( ( tmp.wBookingStatus = 'C'
-															  AND ISNULL(ae.wBookingStatus, 'P') != 'C'
-															)
-															OR ( tmp.wBookingStatus = 'RF'
-																 AND ISNULL(ae.wBookingStatus, 'P') != 'RF'
-															   )
-														  )
-														  --AND ISNULL(g.wRefTableRid, 0) <= 0 
-														  THEN 'I'
-													 ELSE 'U'
-												END AS RecordState ,
-												b.wGiftReasonCd AS wReasonCd ,
-												CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
-													 ELSE 'N'
-												END AS wIsReceived
-									   FROM     #sDataSet_SetAdditionalExpense tmp
-												INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid
-																						AND ae.wStatus = 'A'
-																						AND tmp.wPaymentMethod = 'GC'
-												INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRefRid
-												INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
-												LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRefRid
-																	 AND g.wStatus = 'A'
-												INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = b.wApprovalAgentCodeIn
-																					 AND a.wStatus = 'A'
-									 FOR
-									   XML RAW('Record') ,
-										   ROOT('DataSet')
-									 );
+                        FROM #sDataSet_SetAdditionalExpense tmp
+                        INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid
+                        WHERE ((tmp.wBookingStatus = 'C' AND ISNULL(ae.wBookingStatus, 'P') != 'C')
+                               OR (tmp.wBookingStatus = 'RF' AND ISNULL(ae.wBookingStatus, 'P') != 'RF')
+                               OR (tmp.wBookingStatus = 'C' AND ae.wBookingStatus = 'C')
+                               OR (tmp.wBookingStatus = 'RF' AND ae.wBookingStatus = 'RF'))
+                           AND tmp.wPaymentMethod = 'GC' )
+				BEGIN
+                    SET @sXMLeGift = ( SELECT g.RowID AS RowID ,
+                                              tmp.wBookingRefRid AS wRefBookingRid ,
+                                              'eBooking' AS wRefTableName ,
+                                              tmp.wBookingRefRid AS wRefTableRid ,
+                                              tmp.wBookingStatus AS wOriActionType ,
+                                              b.wDebitCounterRid AS wDebitCounterRid, -- 扣數櫃台
+                                              b.wReqCounterRid AS wReqCounterRid , -- 要求櫃台
+                                              sc.wRollexCompNo AS wCompNo ,
+                                              @sCageCodeIn AS wCageCodeIn ,
+                                              b.wReqDepartment AS wReqDeptCd ,
+                                              b.wReqUserRid AS wReqStaffRid ,
+                                              b.wReqAgentCodeIn AS wReqAgentCodeIn ,
+                                              wDate = CASE WHEN g.RowID IS NULL THEN GETDATE() ELSE g.wDate END,
+                                              a.wCName AS wRecipient ,
+                                              'HKD' AS wCurrCode ,
+                                              wAmount = CASE WHEN g.RowID IS NULL THEN (CASE tmp.wBookingStatus WHEN 'RF' THEN -1 ELSE 1 END) * tmp.wTotalAmt ELSE g.wAmount END,
+                                              '02' AS wType , --送禮
+                                              '0208' AS wSubType , --其他禮物
+                                              wRemark = CASE WHEN (g.RowID IS NULL OR tmp.wRemark != ae.wRemark OR tmp.wExpenseType != ae.wExpenseType OR tmp.wExpenseSubtype != ae.wExpenseSubtype) THEN CONCAT(et.wName, CASE WHEN est.wName IS NULL THEN NULL ELSE (' - ' + est.wName) END, CHAR(10), tmp.wRemark) ELSE g.wRemark END,
+                                              b.wEventCodeRid AS wEventCodeRid ,
+                                              wStatus = CASE WHEN g.RowID IS NULL THEN 'A' ELSE g.wStatus END,
+                                              wCrtDt = CASE WHEN g.RowID IS NULL THEN @vNow ELSE g.wCrtDt END, -- set sp should not update this field when update
+                                              wCrtBy = CASE WHEN g.RowID IS NULL THEN tmp.wUpdBy ELSE g.wCrtBy END, -- in set sp should not update this field when update
+                                              @vNow AS wUpdDt ,
+                                              tmp.wUpdBy ,
+                                              CASE WHEN ((tmp.wBookingStatus = 'C' AND ISNULL(ae.wBookingStatus, 'P') != 'C' )
+                                                         OR (tmp.wBookingStatus = 'RF' AND ISNULL(ae.wBookingStatus, 'P') != 'RF'))
+                                                         --AND ISNULL(g.wRefTableRid, 0) <= 0 
+                                              THEN 'I'
+                                              ELSE 'U'
+                                              END AS RecordState ,
+                                              b.wGiftReasonCd AS wReasonCd ,
+                                              wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                     FROM  #sDataSet_SetAdditionalExpense tmp
+                                     INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid AND ae.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
+                                     INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRefRid
+                                     INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wReqCounterRid
+                                     LEFT JOIN eGift g ON g.wRefTableRid = tmp.wBookingRefRid AND g.wStatus = 'A' AND ((tmp.wBookingStatus = 'C' AND ae.wBookingStatus = 'C') OR (tmp.wBookingStatus = 'RF' AND ae.wBookingStatus = 'RF')) -- 只有Update才能Join到舊數據
+                                     INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = b.wApprovalAgentCodeIn AND a.wStatus = 'A'
+                                     -- 消費類型
+                                     LEFT JOIN dbo.mExpenseType AS et ON et.RowID = tmp.wExpenseType
+                                     LEFT JOIN dbo.mExpenseSubtype AS est ON est.RowID = tmp.wExpenseSubtype AND est.wExpenseTypeId = et.RowID
+									 FOR XML RAW('Record'), ROOT('DataSet'));
 									 			                     
 					EXEC spa.SetGift @sXMLeGift, -- xml
 						@pMainCompNo, -- int
@@ -392,7 +375,7 @@ AS
 						@pNonceToken = '', -- varchar(64)
 						@pReturnResultSet = 'N', -- char(1)
 						@pErrCode = 0, -- int
-						@pErrMsg = N''; -- nvarchar(200)     
+						@pErrMsg = N''; -- nvarchar(200)
 				END;               
 				---------------------------------------------------------------------------------------------
 				-- End Add eGift record

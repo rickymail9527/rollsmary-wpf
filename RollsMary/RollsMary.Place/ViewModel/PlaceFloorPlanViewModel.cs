@@ -701,7 +701,8 @@ namespace RollsMary.Place.ViewModel {
                         foreach (CustItemModel _c in _fm.wCustList) {
                             if ((_c.wSeatID ?? 0) == 0 && _c.wDisplayID == 0) {
                                 int _seatID = 1;
-                                while (_seatID <= 8) {
+                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+                                while (_seatID <= 9) {
                                     if (!_seatList.Contains(_seatID)) {
                                         _c.wSeatID = _seatID;
                                         _seatList.Add(_seatID);
@@ -734,7 +735,8 @@ namespace RollsMary.Place.ViewModel {
                         foreach (CustItemModel _c in _fm.wCustList) {
                             if ((_c.wDisplayID) == 0) {
                                 int _tableSeatID = 1;
-                                while (_tableSeatID <= 8) {
+                                //20171212 Task #41018 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
+                                while (_tableSeatID <= 9) {
                                     if (!_seatList.Contains(_tableSeatID)) {
                                         _c.wDisplayID = _tableSeatID;
                                         _seatList.Add(_tableSeatID);

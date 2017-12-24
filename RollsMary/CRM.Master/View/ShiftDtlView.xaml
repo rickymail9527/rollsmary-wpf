@@ -61,7 +61,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                                Text=""
+                                Text="{Binding DepartmentName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding

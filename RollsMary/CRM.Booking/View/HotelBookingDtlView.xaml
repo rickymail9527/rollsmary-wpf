@@ -150,7 +150,7 @@
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=RegionSuggestionProvider}"
                                         Tag="{Binding IsUpdatingRegion, Mode=TwoWay}"
-                                        Text=""
+                                        Text="{Binding RegionName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding

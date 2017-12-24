@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.DataContext.PlaceContext {
 
@@ -25,5 +26,31 @@ namespace RollsMary.Data.DataContext.PlaceContext {
 
             set { __wAgentCardCode = value; }
         }
+
+        private BitmapImage _wMDBossPhotoImage;
+
+        [DataMember]
+        public BitmapImage wMDBossPhotoImage {
+            get {
+
+                return _wMDBossPhotoImage;
+            }
+            set {
+                _wMDBossPhotoImage = value;
+            }
+        }
+
+        private string _wMDBossNickNameDisplay;
+        [DataMember]
+        public string wMDBossNickNameDisplay {
+            get {
+                if (!string.IsNullOrEmpty(wMDBossNickName))
+                    _wMDBossNickNameDisplay = "(" + wMDBossNickName + ")";
+
+                return _wMDBossNickNameDisplay;
+            }
+            set { _wMDBossNickNameDisplay = value; }
+        }
+
     }
 }

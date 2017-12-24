@@ -43,6 +43,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_name")]
         public string wCName { get; set; }
 
+        [JsonProperty(PropertyName = "agent_hidden_boss")]
+        public string wMDBOSS_CName { get; set; }
     }
 
     #region GetAgentProfile
@@ -204,6 +206,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "is_main_in_charge")]
         public char wIsMainInCharge { get; set; }
 
+        [JsonProperty(PropertyName = "is_md_tran_follow")]
+        public string wIsMDTranFollow { get; set; }
+
     }
 
 
@@ -305,6 +310,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "credit_tags")]
         public List<credit_tags> wcredit_tags { get; set; }
+
+        [JsonProperty(PropertyName = "preset_credit_amount_HKD")]
+        public decimal preset_credit_amount_HKD { get; set; }
 
         public AgentCreditModel() {
             Code = "";
@@ -436,6 +444,77 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
     #endregion GetAgentGamingProducts
+
+    #region GetAgentCreditHistory
+    public class GetAgentCreditHistoryModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "DataSet_CreditPreset")]
+        public List<credit_preset_dataset> wDataSet_CreditPreset { get; set; }
+
+        [JsonProperty(PropertyName = "DataSet_CreditV2")]
+        public List<credit_dataset> wDataSet_CreditV2 { get; set; }
+    }
+
+    public class credit_preset_dataset {
+        [JsonProperty(PropertyName = "RowNum")]
+        public int RowNum { get; set; }
+
+        [JsonProperty(PropertyName = "wCurrCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditStartDate")]
+        public DateTime? wCreditStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditEndDate")]
+        public DateTime? wCreditEndDate { get; set; }
+
+        [JsonProperty(PropertyName = "wRemark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditCapitalAmt")]
+        public decimal wCreditCapitalAmt { get; set; }
+    }
+
+    public class credit_dataset {
+        [JsonProperty(PropertyName = "wCreditAmt")]
+        public decimal wCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCashLoanAmt")]
+        public decimal wCashLoanAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCapitalAmt")]
+        public decimal wCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditCapitalAmt")]
+        public decimal wCreditCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wMthInterestAmt")]
+        public decimal wMthInterestAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wUpdDt")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "wMasterCasinoCreditAmt")]
+        public decimal wMasterCasinoCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wRemark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "wURemark")]
+        public string wURemark { get; set; }
+
+        [JsonProperty(PropertyName = "wForeignCapitalAmt")]
+        public decimal wForeignCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCurrCode")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "wSetAmtDate")]
+        public DateTime? wSetAmtDate { get; set; }
+    }
+    #endregion GetAgentCreditHistory
 
     public class AgentExpensesModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "agent_codein")]
@@ -1070,7 +1149,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
-
     public class AgentScheduleByDateModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
@@ -1082,6 +1160,38 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<AgentScheduleByDatedatasetModel> wdataset { get; set; }
 
         public AgentScheduleByDateModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+
+    public class AgentActivityDateModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "lastGamingStartDate")]
+        public DateTime? wLastGamingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastContactStartDate")]
+        public DateTime? wLastContactStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastBookingStartDate")]
+        public DateTime? wLastBookingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "lastComplainStartDate")]
+        public DateTime? wLastComplainStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextGamingStartDate")]
+        public DateTime? wNextGamingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextContactStartDate")]
+        public DateTime? wNextContactStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextBookingStartDate")]
+        public DateTime? wNextBookingStartDate { get; set; }
+
+        [JsonProperty(PropertyName = "nextComplainStartDate")]
+        public DateTime? wNextComplainStartDate { get; set; }
+
+        public AgentActivityDateModel() {
             Code = "";
             Message = "";
         }
@@ -1103,6 +1213,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "end_datetime")]
         public DateTime? wEndDateTime { get; set; }
 
+        [JsonProperty(PropertyName = "region_list")]
+        public List<RegionModel> wRegionList { get; set; }
+
         [JsonProperty(PropertyName = "category_name")]
         public string wCategoryName { get; set; }
 
@@ -1114,6 +1227,14 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "trip_name")]
+        public string wTripTitle { get; set; }
+    }
+
+    public class RegionModel {
+        [JsonProperty(PropertyName = "region")]
+        public string wRegion { get; set; }
     }
 
     public class IsAgentFollowModel : SUNApiResponseBase {

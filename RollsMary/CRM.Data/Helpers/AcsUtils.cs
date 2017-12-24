@@ -35,8 +35,7 @@ namespace CRM.Data.Helpers {
             try {
                 int _deplayTime = (pRt != null) ? pRt.bDelayTime : -1;
                 return GetTimeoutTime(_deplayTime);
-            }
-            catch (Exception) {
+            } catch (Exception) {
             }
             return DefaultTimeOut;
         }
@@ -54,8 +53,7 @@ namespace CRM.Data.Helpers {
                 }
 
                 return _timeOut;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 WriteEvtLog("", _ex);
             }
             return _defaultTimeout;
@@ -115,13 +113,11 @@ namespace CRM.Data.Helpers {
             try {
                 WriteEvtLog(pType, pSrc, ex, "");
                 // _Log.Fatal(ex);
-            }
-            catch (Exception _ex) {// can not wirte data to database
+            } catch (Exception _ex) {// can not wirte data to database
                 try {
 
                     _Log.Fatal(_ex);
-                }
-                catch { }
+                } catch { }
             }
         }
 
@@ -137,14 +133,12 @@ namespace CRM.Data.Helpers {
                 using (StaticSysDataContext _db = new StaticSysDataContext()) {
                     _db.WriteErrorLog(bMainCompNo ?? -1, pCompNo ?? -1, pSrc ?? string.Empty, _info, ref _return, ref _msg);
                 }
-            }
-            catch (Exception) {// can not wirte data to database
+            } catch (Exception) {// can not wirte data to database
             }
 
             try {
                 _Log.Fatal(ex);
-            }
-            catch (Exception) {
+            } catch (Exception) {
             }
         }
 
@@ -154,8 +148,7 @@ namespace CRM.Data.Helpers {
                     return pStr;
                 }
                 return pStr.Trim().Substring(0, pSize);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _Log.Fatal(_ex);
             }
             return string.Empty;
@@ -168,8 +161,7 @@ namespace CRM.Data.Helpers {
                 using (StaticSysDataContext _db = new StaticSysDataContext()) {
                     _db.WriteErrorLog(bMainCompNo, pCompNo, pSrc, pType + "\r\n" + pLogInfo + "\r\n" + pParam, ref _return, ref _msg);
                 }
-            }
-            catch (Exception _ex) {// can not wirte data to database
+            } catch (Exception _ex) {// can not wirte data to database
                 _Log.Fatal(_ex);
             }
         }
@@ -182,8 +174,7 @@ namespace CRM.Data.Helpers {
                 //    _dvnSpDbCtx.spzLogAudit(bIp, pAction, pMsg, pBy, pRowCnt, null, null, null, null);
                 //}
                 _Log.Trace(string.Format("bIp:{0} ... pAction:{1} ... pMsg:{2} ... pBy:{3} ... pRowCnt:{4}", bIp, pAction, pMsg, pBy, pRowCnt));
-            }
-            catch (Exception _ex) {// can not wirte data to database
+            } catch (Exception _ex) {// can not wirte data to database
                 _Log.Fatal(_ex);
             }
         }
@@ -270,13 +261,12 @@ namespace CRM.Data.Helpers {
             try {
                 if (!string.IsNullOrEmpty(datetime))
                     _datetime = Convert.ToDateTime(datetime);
-            }
-            catch (Exception) { _datetime = null; }
+            } catch (Exception) { _datetime = null; }
             return _datetime;
         }
 
         public static string AddPreZero(string pString, int num) {
-            for (int i = 0; i < num - pString.Length; ) {
+            for (int i = 0; i < num - pString.Length;) {
                 pString = "0" + pString;
             }
             return pString;
@@ -322,8 +312,7 @@ namespace CRM.Data.Helpers {
                         string[] TmpUrl = pUrl.Split('?');
                         _pPostStr = TmpUrl[TmpUrl.Length - 1];
                         _pCreateUrl = TmpUrl[0];
-                    }
-                    else {
+                    } else {
                         // Convert the date to JSON format.
                         // long ticks = (creationDate.ToUniversalTime().Ticks - (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Ticks) / 10000;
 
@@ -350,8 +339,7 @@ namespace CRM.Data.Helpers {
                             StrHttp = sr.ReadToEnd();
                         }
                     }
-                }
-                else {
+                } else {
                     HttpWebRequest httpReq = (HttpWebRequest)WebRequest.Create(pUrl);
                     httpReq.ContentType = pContentType;
                     httpReq.Timeout = 10000;
@@ -363,8 +351,7 @@ namespace CRM.Data.Helpers {
                     httpResq.Close();
                     httpResq = null;
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 StrHttp = "";
                 throw new Exception("过程GetHttp出错. URL: " + pUrl + " 错误描述:" + ex.Message);
             }
@@ -473,8 +460,7 @@ namespace CRM.Data.Helpers {
                     Count = Expression.Length;
                 }
                 text1 = Join(Split(Expression, Find, Count + 1, Compare), Replacement);
-            }
-            catch (Exception exception1) {
+            } catch (Exception exception1) {
                 throw exception1;
             }
             return text1;
@@ -490,8 +476,7 @@ namespace CRM.Data.Helpers {
                     throw new ArgumentException("Rank not 1");
                 }
                 text1 = string.Join(Delimiter, SourceArray);
-            }
-            catch (Exception exception1) {
+            } catch (Exception exception1) {
                 throw exception1;
             }
             return text1;
@@ -516,16 +501,14 @@ namespace CRM.Data.Helpers {
                 }
                 if (Delimiter == null) {
                     num2 = 0;
-                }
-                else {
+                } else {
                     num2 = Delimiter.Length;
                 }
                 if (num2 == 0) {
                     return new string[1] { Expression };
                 }
                 textArray1 = SplitHelper(Expression, Delimiter, Limit, (int)Compare);
-            }
-            catch (Exception exception1) {
+            } catch (Exception exception1) {
                 throw exception1;
             }
             return textArray1;
@@ -540,14 +523,12 @@ namespace CRM.Data.Helpers {
             int num6 = 0;
             if (sFind == null) {
                 num3 = 0;
-            }
-            else {
+            } else {
                 num3 = sFind.Length;
             }
             if (sSrc == null) {
                 num6 = 0;
-            }
-            else {
+            } else {
                 num6 = sSrc.Length;
             }
             if (num3 == 0) {
@@ -564,8 +545,7 @@ namespace CRM.Data.Helpers {
             if (Compare == 0) {
                 options1 = CompareOptions.Ordinal;
                 info1 = m_InvariantCompareInfo;
-            }
-            else {
+            } else {
                 info1 = Thread.CurrentThread.CurrentCulture.CompareInfo;
                 options1 = CompareOptions.IgnoreWidth | (CompareOptions.IgnoreKanaType | CompareOptions.IgnoreCase);
             }
@@ -654,8 +634,7 @@ namespace CRM.Data.Helpers {
                 _list.Add(pValue);
                 XmlDocument _xdoc = ToXML<T>(_list);
                 return XElement.Parse(_xdoc.InnerXml);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
         }
@@ -690,8 +669,7 @@ namespace CRM.Data.Helpers {
                 }
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
         }
@@ -715,8 +693,7 @@ namespace CRM.Data.Helpers {
                             object _value = CopyFrom.GetType().GetProperty(_prop.Name).GetValue(CopyFrom, null);
                             object _safeValue = (_value == null) ? null : Convert.ChangeType(_value, _t);
                             _prop.SetValue(CopyTo, _safeValue, null);
-                        }
-                        catch {
+                        } catch {
                         };
                     }
                 }
@@ -776,8 +753,7 @@ namespace CRM.Data.Helpers {
                         }
                     }
                 }
-            }
-            catch (Exception subEx) {
+            } catch (Exception subEx) {
                 _errMsg = subEx.Message;
             }
             return _errMsg;
@@ -813,13 +789,93 @@ namespace CRM.Data.Helpers {
             if (pErrCode == null || pErrCode == 0) {
                 if (string.IsNullOrEmpty(pMsg)) {
                     return true;
-                }
-                else if (pMsg.ToUpper() == "OK") {
+                } else if (pMsg.ToUpper() == "OK") {
                     return true;
                 }
             }
 
             return false;
         }
+
+        #region Converter For SetTransferCentre
+
+        public static XmlDocument TransferCentre_ToXML(TransferModel pTransferModel) {
+            XmlDocument _xdoc = new XmlDocument();
+            XmlNode _rootNode = _xdoc.CreateElement("DataSet");
+            _xdoc.AppendChild(_rootNode);
+            try {
+                Set_SubAttribute<TransferModel>(new List<TransferModel>() { pTransferModel }, "TransferModel", _xdoc, _rootNode);
+
+                System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
+                return _xdoc;
+            } catch (Exception ex) {
+                throw ex;
+            }
+        }
+
+        private static void Set_SubAttribute<T>(List<T> pList, string pElementName, XmlDocument _xdoc, XmlNode _rootNode) where T : class {
+            T _t = (T)Activator.CreateInstance(typeof(T));
+            var _tp = from ps in _t.GetType().GetProperties()
+                      where ps.CanWrite
+                      select ps;
+
+            foreach (var _rec in pList) {
+                XmlNode _recNode = _xdoc.CreateElement(pElementName);
+
+                foreach (var _fld in _tp) {
+                    if (_fld.GetValue(_rec, null) != null) {
+                        if (_fld.GetValue(_rec, null) is List<TransferModelDtl>) {
+                            Set_SubAttribute((List<TransferModelDtl>)_fld.GetValue(_rec, null), "TransferModelDtl", _xdoc, _rootNode);
+                        }
+
+                        // Model in TransferModel
+                        else if (_fld.GetValue(_rec, null) is ChipTranDtl) {
+                            Set_SubAttribute((ChipTranDtl)_fld.GetValue(_rec, null), "ChipTranDtl", _xdoc, _rootNode);
+                        } else if (_fld.GetValue(_rec, null) is IOUTranDtl) {
+                            Set_SubAttribute((IOUTranDtl)_fld.GetValue(_rec, null), "IOUTranDtl", _xdoc, _rootNode);
+                        } else if (_fld.GetValue(_rec, null) is CapitalTranDtl) {
+                            Set_SubAttribute((CapitalTranDtl)_fld.GetValue(_rec, null), "CapitalTranDtl", _xdoc, _rootNode);
+                        } else if (_fld.GetValue(_rec, null) is List<IOUTranSourceDtl>) {
+                            Set_SubAttribute((List<IOUTranSourceDtl>)_fld.GetValue(_rec, null), "IOUTranSourceDtl", _xdoc, _rootNode);
+                        } else if (_fld.GetValue(_rec, null) is List<ChipTranMappingDtl>) {
+                            Set_SubAttribute((List<ChipTranMappingDtl>)_fld.GetValue(_rec, null), "ChipTranMapping", _xdoc, _rootNode);
+                        } else
+                            _recNode.Attributes.Append(Get_Attribute(_xdoc, _rec, _fld));
+                    }
+                }
+                _rootNode.AppendChild(_recNode);
+            }
+        }
+
+        private static void Set_SubAttribute<T>(T _rec, string pElementName, XmlDocument _xdoc, XmlNode _rootNode) where T : class {
+            T _t = (T)Activator.CreateInstance(typeof(T));
+            var _tp = from ps in _t.GetType().GetProperties()
+                      where ps.CanWrite
+                      select ps;
+
+            XmlNode _recNode = _xdoc.CreateElement(pElementName);
+
+            foreach (var _fld in _tp) {
+                if (_fld.GetValue(_rec, null) != null) {
+                    _recNode.Attributes.Append(Get_Attribute(_xdoc, _rec, _fld));
+                }
+            }
+            _rootNode.AppendChild(_recNode);
+        }
+
+        private static XmlAttribute Get_Attribute(XmlDocument _xdoc, object _rec, System.Reflection.PropertyInfo _fld) {
+            XmlAttribute _attribute = _xdoc.CreateAttribute(_fld.Name);
+
+            if (_fld.GetValue(_rec, null) is DateTime)
+                _attribute.Value = ((DateTime)_fld.GetValue(_rec, null)).ToString(ConstantString.STR_DATETIME_LONG);
+            else if (_fld.GetValue(_rec, null) is Byte[])
+                _attribute.Value = (_fld.GetValue(_rec, null) as Byte[] == null) ? null : Convert.ToBase64String(_fld.GetValue(_rec, null) as Byte[]);
+            else
+                _attribute.Value = _fld.GetValue(_rec, null).ToString();
+
+            return _attribute;
+        }
+
+        #endregion Converter For SetTransferCentre
     }
 }

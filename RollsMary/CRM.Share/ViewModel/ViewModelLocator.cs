@@ -30,6 +30,7 @@ namespace CRM.Share.ViewModel {
                 SimpleIoc.Default.Register<PopupCRMSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<UnqualifiedLstViewModel>();
                 SimpleIoc.Default.Register<UnqualifiedDtlViewModel>();
+                SimpleIoc.Default.Register<TaskSheetFollowDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
                 SimpleIoc.Default.Register<eVoucherLstViewModel>();
@@ -40,6 +41,7 @@ namespace CRM.Share.ViewModel {
                 SimpleIoc.Default.Register<PopupCRMSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<UnqualifiedLstViewModel>();
                 SimpleIoc.Default.Register<UnqualifiedDtlViewModel>();
+                SimpleIoc.Default.Register<TaskSheetFollowDtlViewModel>();
             }
         }
 
@@ -66,6 +68,13 @@ namespace CRM.Share.ViewModel {
         internal static TaskSheetDtlViewModel TaskSheetDtlViewMain(string pKey) {
             string _key = Func.Get_RealKey<TaskSheetDtlViewModel>(pKey);
             TaskSheetDtlViewModel _vm = ServiceLocator.Current.GetInstance<TaskSheetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        internal static TaskSheetFollowDtlViewModel TaskSheetFollowDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<TaskSheetFollowDtlViewModel>(pKey);
+            TaskSheetFollowDtlViewModel _vm = ServiceLocator.Current.GetInstance<TaskSheetFollowDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -127,6 +136,7 @@ namespace CRM.Share.ViewModel {
             SimpleIoc.Default.Unregister<PopupTaskSheetViewModel>();
             SimpleIoc.Default.Unregister<PopupCRMSMSPreviewViewModel>();
             SimpleIoc.Default.Unregister<UnqualifiedLstViewModel>();
+            SimpleIoc.Default.Unregister<TaskSheetFollowDtlViewModel>();
         }
     }
 }
