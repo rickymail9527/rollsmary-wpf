@@ -197,6 +197,7 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
     <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
     <Compile Include="Model\Extend\GetCalendarInfoListResult.cs" />

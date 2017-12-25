@@ -1,0 +1,27 @@
+[spq].[GetAgentIdentityLst]
+[spa].[SetAgentIdentity]
+[apiGet].[SUNCRM_GetAgentType_tags]
+
+
+BEGIN TRAN
+	ALTER TABLE dbo.mAgentIdentity ADD wRemark NVARCHAR(2000) NOT NULL
+ROLLBACK
+
+
+BEGIN TRAN 
+	DECLARE @sSeqNo INT ;
+	SELECT @sSeqNo = MAX(wSeqNo) FROM mAgentLabel WHERE wDepartmentCD='DEVELOP'
+
+	INSERT INTO dbo.mAgentLabel
+			(wLang,wDepartmentCD,wLineGrp,wLabelCode,wSeqNo,wLabelTitle,wBackGroundColorA,wBackGroundColorB,wForeGroundColor)
+	VALUES  ( 'zh-TW' , -- wLang - varchar(10)
+			  'DEVELOP' , -- wDepartmentCD - varchar(30)
+			  N'' , -- wLineGrp - nvarchar(10)
+			  'EXP_BOSS_SPECIAL' , -- wLabelCode - varchar(30)
+			  @sSeqNo + 1 , -- wSeqNo - int
+			  N'消費特批' , -- wLabelTitle - nvarchar(50)
+			  '#E5BBEF' , -- wBackGroundColorA - varchar(20)
+			  '#E5BBEF' , -- wBackGroundColorB - varchar(20)
+			  '#000000'  -- wForeGroundColor - varchar(20)
+			)
+ROLLBACK
