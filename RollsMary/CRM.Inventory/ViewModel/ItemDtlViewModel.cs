@@ -269,7 +269,7 @@ namespace CRM.Inventory.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
             SelectedCategory = "";
-            SelectedCurrency = "";
+            SelectedCurrency = "HKD";
             IsVisEditMode = Visibility.Collapsed;
             ItemResultData = new GetItemResult {
                 wCName = "",

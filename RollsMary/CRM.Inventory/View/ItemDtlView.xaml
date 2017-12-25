@@ -110,7 +110,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
                                         <ComboBox
                                             DisplayMemberPath="Title"
-                                            IsEnabled="{Binding IsEnable}"
+                                            IsEnabled="False"
                                             ItemsSource="{Binding CurrencyLst}"
                                             SelectedValue="{Binding SelectedCurrency, Mode=TwoWay}"
                                             SelectedValuePath="Key" />

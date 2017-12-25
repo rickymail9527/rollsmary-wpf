@@ -34,6 +34,18 @@ namespace CRM.Inventory.ViewModel {
         private long CurrentRid;
         private long PurchaseRid;
         #endregion private properties
+
+        #region Original Data
+        private string _originalSelectedCategory;
+        private string _originalSelectedItem;
+        private string _originalUcAmountVMCurrCode;
+        private decimal _originalUcAmountVMFxRate;
+        private decimal _originalUcAmountVMAmount;
+        private int _originalwQty;
+        private string _originalSelectedStatus;
+        private ObservableCollection<GetItemSerialLstByItemResult> _originalPurchaseItemSerialLstByItemData;
+        #endregion
+
         public PurchaseItemDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -274,6 +286,19 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
+            }
+        }
+        #endregion
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.PURCHASEITEMDTL;
@@ -332,7 +357,7 @@ namespace CRM.Inventory.ViewModel {
                 IsAddMode = true;
             }
 
-            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN") {
+            if (((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N") {
                 IsEnable = true;
             } else {
                 IsEnable = false;
@@ -340,6 +365,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             LoadStatus();
+            SetOriginalData();
             base.Preload();
         }
 
@@ -454,7 +480,7 @@ namespace CRM.Inventory.ViewModel {
             }
             base.Run_SaveCommand();
         }
-     
+
 
         private bool SaveResults() {
             try {
@@ -488,6 +514,7 @@ namespace CRM.Inventory.ViewModel {
                         PurchaseDtlResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
                         CurrentRid = PurchaseDtlResultData.RowID;
                     }
+                    SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -641,6 +668,56 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion
+
+        #region Set/Compare Original Data
+        private void SetOriginalData() {
+            _originalSelectedCategory = SelectedCategory ?? "";
+            _originalSelectedItem = SelectedItem ?? "";
+            _originalUcAmountVMCurrCode = UcAmountVM?.wCurrCode ?? "";
+            _originalUcAmountVMFxRate = UcAmountVM?.wFxRate ?? 0;
+            _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
+            _originalwQty = PurchaseDtlResultData?.wQty ?? 0;
+            _originalSelectedStatus = SelectedStatus ?? "";
+            if (PurchaseItemSerialLstByItemData != null) {
+                foreach (var item in PurchaseItemSerialLstByItemData) {
+                    var p = (GetItemSerialLstByItemResult)RollsMary.Share.Utils.CloneObject(item);
+                    _originalPurchaseItemSerialLstByItemData.Add(p);
+                }
+            } else {
+                _originalPurchaseItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>();
+            }
+        }
+
+        private bool CompareOriginalData() {
+            if (_originalSelectedCategory != (SelectedCategory ?? ""))
+                return false;
+            if (_originalSelectedItem != (SelectedItem ?? ""))
+                return false;
+            if (_originalUcAmountVMCurrCode != (UcAmountVM?.wCurrCode ?? ""))
+                return false;
+            if (_originalUcAmountVMFxRate != (UcAmountVM?.wFxRate ?? 0))
+                return false;
+            if (_originalUcAmountVMAmount != (UcAmountVM?.wAmount ?? 0))
+                return false;
+            if (_originalwQty != (PurchaseDtlResultData?.wQty ?? 0))
+                return false;
+            if (_originalSelectedStatus != (SelectedStatus ?? ""))
+                return false;
+            if (_originalPurchaseItemSerialLstByItemData.Count() != (PurchaseItemSerialLstByItemData?.Count() ?? 0))
+                return false;
+            if (PurchaseItemSerialLstByItemData != null) {
+                foreach (var item in PurchaseItemSerialLstByItemData) {
+                    foreach (var p in _originalPurchaseItemSerialLstByItemData) {
+                        if (item.RowID == p.RowID && (item.wSerialNo != p.wSerialNo || item.wStatus != p.wStatus))
+                            return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        #endregion
+
     }
 
 }

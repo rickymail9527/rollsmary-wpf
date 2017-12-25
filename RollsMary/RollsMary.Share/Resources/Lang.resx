@@ -24316,4 +24316,19 @@
   <data name="txtRoveRefNo" xml:space="preserve">
     <value>巨額編號</value>
   </data>
+  <data name="txtDefaultWarehouse" xml:space="preserve">
+    <value>預設倉庫</value>
+  </data>
+  <data name="global_msgInfoFieldInputError" xml:space="preserve">
+    <value>{0}輸入不正確，請重新填寫</value>
+  </data>
+  <data name="txtStockInDepartment" xml:space="preserve">
+    <value>入貨部門</value>
+  </data>
+  <data name="txtStockOutDepartment" xml:space="preserve">
+    <value>出貨部門</value>
+  </data>
+  <data name="txtServiceCounter" xml:space="preserve">
+    <value>服務櫃台</value>
+  </data>
 </root>

@@ -99,6 +99,7 @@
     <Compile Include="Global\Constants\CRMEnum.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
+    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
