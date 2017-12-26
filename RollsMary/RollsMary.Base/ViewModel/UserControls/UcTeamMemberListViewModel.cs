@@ -223,7 +223,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
             _columnToBeDeleted = TeamGroupID == "AGENT" ? AgentCol : PlayerCol;
 
-            if (GetMDTeamAnalysisLst != null || GetMDTeamAnalysisLst.Count() > 0) {
+            if (GetMDTeamAnalysisLst != null && GetMDTeamAnalysisLst.Count() > 0) {
                 GetMDTeamAnalysisResult _targetItem = GetMDTeamAnalysisLst.Where(s => s.wUsrRID == 0).FirstOrDefault(); // Get Target
                 foreach (var _item in _colDict) {
                     decimal _targetValue = Convert.ToDecimal(_targetItem.GetType().GetProperty(_item.Key).GetValue(_targetItem, null));
