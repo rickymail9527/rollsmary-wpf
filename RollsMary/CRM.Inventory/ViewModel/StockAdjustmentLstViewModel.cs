@@ -14,11 +14,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class StockAdjustmentLstViewModel : ViewModelBase {
@@ -322,7 +322,7 @@ namespace CRM.Inventory.ViewModel {
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-               // __warehouseKey = __spvm.UcList1VM.Key;
+                // __warehouseKey = __spvm.UcList1VM.Key;
                 __statusKey = __spvm.UcList3VM.Key;
                 __adjustmentStatusKey = __spvm.UcList2VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
@@ -341,6 +341,7 @@ namespace CRM.Inventory.ViewModel {
                     }
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 } else {
+                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
                 }
                 WarehouseLst = _warehouseLst;
@@ -348,7 +349,7 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
-            }           
+            }
         }
         /*private void LoadWarehouse() {
             IsBusy = true;

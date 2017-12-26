@@ -90,6 +90,7 @@ namespace RollsMary.Share.Models.SMS {
 
                 return _rtn;
             }
+            set { wAgentTotCustCurTableBal = value; }
         }
     }
 }

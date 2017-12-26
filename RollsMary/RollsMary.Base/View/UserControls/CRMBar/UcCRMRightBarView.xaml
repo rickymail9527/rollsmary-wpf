@@ -27,6 +27,11 @@
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">
+                <!-- 購物記錄 CRMBarAgentExpensesRecord-->
+                <uc:UcCRMBarAgentExpensesRecordView DataContext="{Binding UcCRMBarAgentExpensesRecordViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
                 <!--客戶接觸 CRMBarAgentMeetUp-->
                 <uc:UcCRMBarAgentMeetUpView DataContext="{Binding UcCRMBarAgentMeetUpViewModel}"  />
             </StackPanel>
@@ -51,12 +56,6 @@
             <StackPanel Margin="0,0,0,2">
                 <!--戶口數據 CRMBarAgentLastActivity-->
                 <uc:UcCRMBarAgentLastActivityView DataContext="{Binding UcCRMBarAgentLastActivityViewModel}"  />
-            </StackPanel>
-
-
-            <StackPanel Margin="0,0,0,2">
-                <!-- 消費記錄 CRMBarAgentExpensesRecord-->
-                <uc:UcCRMBarAgentExpensesRecordView DataContext="{Binding UcCRMBarAgentExpensesRecordViewModel}"  />
             </StackPanel>
 
             <StackPanel Margin="0,0,0,2">

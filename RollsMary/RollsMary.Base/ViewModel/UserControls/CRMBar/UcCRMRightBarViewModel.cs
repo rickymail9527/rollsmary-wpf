@@ -24,6 +24,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private string __AgentType = "";
 
+        private AuthorizedModel __pAuthorized = null;
+
         private Service.BaseRepository __repository = new Service.BaseRepository();
         #endregion private properties
 
@@ -185,6 +187,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             if (_crmBarV2_On == "N")
                 return;
+            if (__pAuthorized == null && pAgentCodeIn != "") {
+                string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+                Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, null);
+
+                UpdateAuthorized(Authorized);
+            }
+            if (Authorized == null)
+                pAgentCodeIn = "";
 
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn); });
@@ -213,12 +223,25 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentPreferenceAndInterestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
             UcCRMBarAgentMeetUpViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
             UcCRMRightBarAgentPerformanceViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
-            UcCRMBarAgentCommentRequestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCreditCommisionViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
             UcCRMBarAgentScheduleV2ViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
 
         }
 
         public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            UcCRMBarAgentLastActivityViewModel.UcSubHeaderLastCheckinVM.IsShowSub = false;
+            UcCRMBarAgentCheckinActivitiesViewModel.IsShowSub = false;
+            UcCRMBarAgentFavoriteVIPHotelViewModel.IsShowTab = false;
+            UcCRMBarAgentScheduleViewModel.IsShowTab = false;
+            UcCRMBarAgentCommentRequestViewModel.IsShowTab = false;
+            UcCRMBarAgentExpensesRecordViewModel.IsShowTab = pAuthorized == null ? false : true;
+            UcCRMBarAgentCommentComplainViewModel.IsShowTab = pAuthorized == null ? false : true;
+            UcCRMBarAgentPreferenceAndInterestViewModel.IsShowTab = false;
+            UcCRMBarAgentMeetUpViewModel.IsShowTab = false;
+            UcCRMRightBarAgentPerformanceViewModel.IsShowTab = false;
+            UcCRMBarAgentCreditCommisionViewModel.IsShowTab = false;
+            UcCRMBarAgentScheduleV2ViewModel.IsShowTab = pAuthorized == null ? false : true;
+
             UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pAuthorized);
@@ -229,8 +252,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentPreferenceAndInterestViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentMeetUpViewModel.UpdateAuthorized(pAuthorized);
             UcCRMRightBarAgentPerformanceViewModel.UpdateAuthorized(pAuthorized);
-            UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCreditCommisionViewModel.UpdateAuthorized(pAuthorized);
             UcCRMBarAgentScheduleV2ViewModel.UpdateAuthorized(pAuthorized);
+
+            __pAuthorized = pAuthorized;
         }
         #endregion
 

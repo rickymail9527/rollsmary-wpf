@@ -61,6 +61,7 @@ namespace CRM.Inventory.ViewModel {
         private bool _isReloadGrid = false;
         private bool isReadOnly = false;
         private bool _isFirstLoad;
+        private bool _isClickComplete;
         #endregion original private properties
 
         #region original data
@@ -1194,6 +1195,7 @@ namespace CRM.Inventory.ViewModel {
             IsVisEditMode = Visibility.Collapsed;
             IsEnableTopSection = true;
             _isFirstLoad = false;
+            _isClickComplete = false;
 
             IsEnable_DeptReq = true;
             UcAgentVM.wIsEnabled = true;
@@ -1548,6 +1550,9 @@ namespace CRM.Inventory.ViewModel {
             } else if (string.IsNullOrEmpty(UcAgentVM_Recipient.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtPickupAccount)));
                 return;
+            } else if (StockSalesResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
+                return;
             }
 
             if (StockSalesItemLstByAgentData == null || StockSalesItemLstByAgentData.Count() <= 0) {
@@ -1718,6 +1723,9 @@ namespace CRM.Inventory.ViewModel {
             } else if (wQty <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wQuantity)));
                 return;
+            } else if (StockSalesResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
+                return;
             }
 
             // Check Stock Balance by items
@@ -1728,10 +1736,10 @@ namespace CRM.Inventory.ViewModel {
                 pQty = wQty
             });
 
-            if (_rp == null || _rp.wLst.Count() == 0 || _rp.wLst.Sum(s => s.wRunningTotalQty) < wQty) {
+            if (_rp == null || _rp.wLst.Count() == 0 || _rp.wLst.Max(s => s.wRunningTotalQty) < wQty) {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
                 return;
-            } else if (_rp.wLst.Sum(s => s.wRunningTotalQty) < (wQty + StockSalesDtlLstData.Where(x => x.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Sum(s => s.wQty))) {
+            } else if (_rp.wLst.Max(s => s.wRunningTotalQty) < (wQty + StockSalesDtlLstData.Where(x => x.wItemRid == Func.ConvertStringToInt64(SelectedItem)).Sum(s => s.wQty))) {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
                 return;
             }
@@ -2399,6 +2407,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
                 case "COMPLETE":
+                    _isClickComplete = true;
                     SelectedSalesStatus = "COMPLETE";
                     Set_CommandEnable(CommandLst.Ext1Command, false);
                     Set_CommandEnable(CommandLst.Ext2Command, false);
@@ -2450,11 +2459,18 @@ namespace CRM.Inventory.ViewModel {
                     } else {
                         Run_CloseCommand();
                     }
+                } else {
+                    if (_isClickComplete) {
+                        SelectedSalesStatus = "OPEN";
+                        Set_CommandEnable(CommandLst.Ext1Command, true);
+                        Set_CommandEnable(CommandLst.Ext2Command, true);
+                    }
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Sales Detail", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
+                _isClickComplete = false;
             }
             base.Run_SaveCommand();
         }
@@ -2622,9 +2638,8 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> sList = new ObservableCollection<Option>();
                 if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE").ToList())
-                        if (result.wCode == "GC" || result.wCode == "BTM")
-                            sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PAYMENT_TYPE_INVENTORY").ToList())
+                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
                 }
                 PaymentMethodLst = sList;
             } catch (Exception ex) {
