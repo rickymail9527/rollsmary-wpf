@@ -1,5 +1,6 @@
 [spq].[GetAgentIdentityLst]
 [spa].[SetAgentIdentity]
+[spq].[GetAgentLabel_MD]
 [apiGet].[SUNCRM_GetAgentType_tags]
 
 
