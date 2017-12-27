@@ -10834,6 +10834,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 找不到戶口授權人 : 幕佬-MD提供.
+        /// </summary>
+        public static string Msg_NoMDBoss {
+            get {
+                return ResourceManager.GetString("Msg_NoMDBoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先存儲客戶旅遊證件記錄內容.
         /// </summary>
         public static string msg_PersonTravelDoclistFisrtSave {

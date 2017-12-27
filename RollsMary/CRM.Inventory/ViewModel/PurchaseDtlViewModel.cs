@@ -656,7 +656,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetPurchaseRp _u = _repository.GetPurchase(new GetPurchaseRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -761,7 +762,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 9999,
-                    pLang = LoginInfo.wUsrSysLang
+                    pLang = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPurchaseDtlLstRp _u = _repository.GetPurchaseDtlLst(_rt);
                 if (_u.msg == "OK") {
@@ -1065,6 +1067,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1110,6 +1113,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = Utils.CastWithPropertyNames<GetPurchaseDtlResult>(_result);
                 _setRt.pLst = _lst;
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _setRt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseDtlRp _setRp = _repository.SetPurchaseDtl(_setRt);
 
@@ -1161,6 +1165,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1242,7 +1247,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetVendorLstRp _rp = _repository.GetVendorLst(new GetVendorLstRt() { pName = "", pTel = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetVendorLstRp _rp = _repository.GetVendorLst(new GetVendorLstRt() { pName = "", pTel = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetVendorLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedVendor) ? "0" : SelectedVendor)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
@@ -1262,7 +1267,7 @@ namespace CRM.Inventory.ViewModel {
 
                 WarehouseLstResultData = new List<GetWarehouseLstResult>();
 
-                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid))).ToList()) {
                         WarehouseLstResultData.Add(result);
@@ -1285,7 +1290,7 @@ namespace CRM.Inventory.ViewModel {
                 string _processType = "INVENTORY_PURCHASE";
 
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedPurchaseStatus), Key = SelectedPurchaseStatus });

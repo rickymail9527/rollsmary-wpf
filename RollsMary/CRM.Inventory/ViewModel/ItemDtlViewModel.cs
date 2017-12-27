@@ -308,7 +308,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadItem(long pRowID) {
             try {
                 GetItemRt _rt = new GetItemRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemRp _u = _repository.GetItem(_rt);
                 if (_u.msg == "OK") {
@@ -392,6 +393,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = ItemResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetItemRp _rp = _repository.SetItem(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -448,7 +450,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999 });
+                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999 , bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategory) ? "0" : SelectedCategory)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
@@ -495,7 +497,8 @@ namespace CRM.Inventory.ViewModel {
                     pPurchaseRid = 0,
                     pStatus = 'A',
                     pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemSerialLstByItemRp _u = await _repository.GetItemSerialLstByItemAsync(_rt);
                 if (_u.msg == "OK") {
@@ -524,6 +527,7 @@ namespace CRM.Inventory.ViewModel {
                     GetItemSerialRt _rt = new GetItemSerialRt();
                     _rt.pRowID = result.RowID;
                     _rt.pLang = LoginInfo.wUsrSysLang;
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     GetItemSerialRp _u = _repository.GetItemSerial(_rt);
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
@@ -536,6 +540,7 @@ namespace CRM.Inventory.ViewModel {
                             _dtlLst[0] = ItemSerialResultData;
                             _setRt.pLst = _dtlLst;
                             _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                            _setRt.bIp = LoginInfo.wCurrentIp;
                             SetItemSerialRp _setRp = _repository.SetItemSerial(_setRt);
                             if (!_setRp.msg.Equals("OK")) {
                                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Serail Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
