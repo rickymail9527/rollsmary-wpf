@@ -2073,7 +2073,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
                 });
 
-                _rtnStr = string.Join(",", _followUser);
+                _rtnStr = "," + string.Join(",", _followUser);
             }
 
 
