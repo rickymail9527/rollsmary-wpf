@@ -33,7 +33,7 @@ namespace RollsMary.Data.Infos.Report {
                 DateTime _pTDateTime = __localDateTimeNow;
 
                 if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
-                if (__valCollect["pCageCodeIn"] is string) pCageCodeIn = __valCollect["pCageCodeIn"].ToString();
+                if (__valCollect["pCages"] is string) pCageCodeIn = __valCollect["pCages"].ToString();
                 if (__valCollect["pFDate"] is string) DateTime.TryParse(__valCollect["pFDate"].ToString(), out _pFDateTime);
                 if (__valCollect["pTDate"] is string) DateTime.TryParse(__valCollect["pTDate"].ToString(), out _pTDateTime);
                 if (__valCollect["pUsrID"] is string) _pUsrID = __valCollect["pUsrID"].ToString();
