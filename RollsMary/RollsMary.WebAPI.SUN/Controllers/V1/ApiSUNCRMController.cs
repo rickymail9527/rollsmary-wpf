@@ -1952,7 +1952,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.23 GetAgetnListForSMS
 
         [HttpPost] //1.23 GetAgetnListForSMS
-        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string agent_query_key) {
+        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword) {
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
 
             _rtn.Code = SuccessCode;
@@ -1962,7 +1962,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 //checking parameters
-                if (String.IsNullOrEmpty(agent_query_key)) {
+                if (String.IsNullOrEmpty(searchKeyword)) {
                     _rtn.Code = ErrorCode;
                     _rtn.Message = "Missing parameter: agent_query_key; ";
                     _isValid = false;
@@ -1970,9 +1970,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(agent_query_key, ref __errMsg));
-                    var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(agent_query_key, ref __errMsg));
-                    var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(agent_query_key, ref __errMsg));
+                    var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, ref __errMsg));
+                    var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, ref __errMsg));
+                    var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, ref __errMsg));
 
                     task_SUNCRM_GetAgentListForSMS.Start();
                     task_SUNCRM_GetAgentListForSMS_Follow.Start();
@@ -1984,7 +1984,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    _rtn = GetAgentListForSMSModel(agent_query_key, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
+                    _rtn = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
 
                 }
             } catch (Exception _ex) {
@@ -1994,7 +1994,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNLISTFORSMS", "VIEW",
                 string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_query_key: {4}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
-                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_query_key) ? "--" : agent_query_key));
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(searchKeyword) ? "--" : searchKeyword));
             return _rtn;
         }
 
