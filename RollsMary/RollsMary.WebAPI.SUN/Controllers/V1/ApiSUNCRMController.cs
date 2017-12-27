@@ -2007,16 +2007,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             pListSUNCRM_GetAgentListForSMS.ForEach(s => {
                 AgentListForSMSCommentModel _commentObj = new AgentListForSMSCommentModel() {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
-                    wCName = string.Format(_fmt2, s.wCName, s.wNickName),
-                    wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
+                    wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
+                    wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
                     wAccountType = AgentAccountTypeLst.Options.Where(q => q.Key == s.wAccountType).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentIdentity = AgentIdentityDtlV2Lst.Options.Where(q => q.Key == s.wAgentIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentLabel = GetAgentListForSMSLabel(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Label),
                     wSex = SexOptLst.Options.Where(q => q.Key == s.wSex.ToString()).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wLang = LangOpLst.Options.Where(q => q.Key == s.wLang1).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wLvlAgentCodeIn_Display = string.Format(_fmt1, s.wLvlAgentCode_Display, s.wLvlAgentCodeIn),
-                    wLvlCName = string.Format(_fmt2, s.wLvlCName, s.wLvlNickName),
-                    wLvlMDBOSS_CName = string.IsNullOrEmpty(s.wLvlMDBOSS_CName) ? null : string.Format(_fmt2, s.wLvlMDBOSS_CName, s.wLvlMDBOSS_NickName),
+                    wLvlCName = string.IsNullOrEmpty(s.wLvlNickName) ? s.wLvlCName : string.Format(_fmt2, s.wLvlCName, s.wLvlNickName),
+                    wLvlMDBOSS_CName = string.IsNullOrEmpty(s.wLvlMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wLvlMDBOSS_NickName) ? s.wLvlMDBOSS_CName : string.Format(_fmt2, s.wLvlMDBOSS_CName, s.wLvlMDBOSS_NickName),
                     wFollowUsr = GetAgentListForSMSFollowUser(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Follow)
                 };
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
@@ -2073,7 +2073,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
                 });
 
-                _rtnStr = string.Join(Environment.NewLine, _followUser);
+                _rtnStr = string.Join(",", _followUser);
             }
 
 
