@@ -192,9 +192,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, null);
 
                 UpdateAuthorized(Authorized);
+                if (Authorized == null)
+                    pAgentCodeIn = "";
             }
-            if (Authorized == null)
-                pAgentCodeIn = "";
+
 
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn); });
