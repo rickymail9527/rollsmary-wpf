@@ -41966,6 +41966,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wIDNo;
 		
+		private string _wIDType;
+		
 		private System.Nullable<char> _wIsCertification;
 		
 		private System.Nullable<decimal> _wCapitalAmt;
@@ -42280,6 +42282,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wIDNo != value))
 				{
 					this._wIDNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(50)")]
+		public string wIDType
+		{
+			get
+			{
+				return this._wIDType;
+			}
+			set
+			{
+				if ((this._wIDType != value))
+				{
+					this._wIDType = value;
 				}
 			}
 		}

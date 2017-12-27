@@ -3334,7 +3334,8 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCustName_Display" Type="System.String" DbType="NVarChar(62)" CanBeNull="true" />
-      <Column Name="wIDNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wIsCertification" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wCustEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wIsTelbet" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />

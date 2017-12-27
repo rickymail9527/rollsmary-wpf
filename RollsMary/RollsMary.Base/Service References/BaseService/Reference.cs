@@ -31270,6 +31270,9 @@ namespace RollsMary.Base.BaseService {
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIDTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsCertificationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31365,6 +31368,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wIDNoField, value) != true)) {
                     this.wIDNoField = value;
                     this.RaisePropertyChanged("wIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIDType {
+            get {
+                return this.wIDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIDTypeField, value) != true)) {
+                    this.wIDTypeField = value;
+                    this.RaisePropertyChanged("wIDType");
                 }
             }
         }

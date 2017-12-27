@@ -1675,18 +1675,18 @@ namespace RollsMary.Data.DataContext.AgentContext
 			return ((ISingleResult<GetUsrSMSTel_ByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomer_UserControl")]
-		public ISingleResult<GetCustomer_UserControlResult> GetCustomer_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRollTranNo)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pGroup, pRollTranNo);
-			return ((ISingleResult<GetCustomer_UserControlResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomer_ByRowID")]
 		public ISingleResult<GetCustomer_ByRowIDResult> GetCustomer_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetCustomer_ByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCustomer_UserControl")]
+		public ISingleResult<GetCustomer_UserControlResult> GetCustomer_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pGroup, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRollTranNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pGroup, pRollTranNo);
+			return ((ISingleResult<GetCustomer_UserControlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -81452,194 +81452,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		}
 	}
 	
-	public partial class GetCustomer_UserControlResult
-	{
-		
-		private long _RowID;
-		
-		private string _wCustCName;
-		
-		private string _wCustName_Display;
-		
-		private string _wIDNo;
-		
-		private char _wIsCertification;
-		
-		private string _wCustEName;
-		
-		private char _wIsTelbet;
-		
-		private string _wHasPhoto;
-		
-		private string _wRemark;
-		
-		private string _wNickName;
-		
-		public GetCustomer_UserControlResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
-		public string wCustCName
-		{
-			get
-			{
-				return this._wCustCName;
-			}
-			set
-			{
-				if ((this._wCustCName != value))
-				{
-					this._wCustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustName_Display", DbType="NVarChar(62)")]
-		public string wCustName_Display
-		{
-			get
-			{
-				return this._wCustName_Display;
-			}
-			set
-			{
-				if ((this._wCustName_Display != value))
-				{
-					this._wCustName_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(30)")]
-		public string wIDNo
-		{
-			get
-			{
-				return this._wIDNo;
-			}
-			set
-			{
-				if ((this._wIDNo != value))
-				{
-					this._wIDNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCertification", DbType="Char(1) NOT NULL")]
-		public char wIsCertification
-		{
-			get
-			{
-				return this._wIsCertification;
-			}
-			set
-			{
-				if ((this._wIsCertification != value))
-				{
-					this._wIsCertification = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustEName", DbType="NVarChar(40)")]
-		public string wCustEName
-		{
-			get
-			{
-				return this._wCustEName;
-			}
-			set
-			{
-				if ((this._wCustEName != value))
-				{
-					this._wCustEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTelbet", DbType="Char(1) NOT NULL")]
-		public char wIsTelbet
-		{
-			get
-			{
-				return this._wIsTelbet;
-			}
-			set
-			{
-				if ((this._wIsTelbet != value))
-				{
-					this._wIsTelbet = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasPhoto", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string wHasPhoto
-		{
-			get
-			{
-				return this._wHasPhoto;
-			}
-			set
-			{
-				if ((this._wHasPhoto != value))
-				{
-					this._wHasPhoto = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
-		public string wNickName
-		{
-			get
-			{
-				return this._wNickName;
-			}
-			set
-			{
-				if ((this._wNickName != value))
-				{
-					this._wNickName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetCustomer_ByRowIDResult
 	{
 		
@@ -82489,6 +82301,212 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wPlatform != value))
 				{
 					this._wPlatform = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCustomer_UserControlResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCustCName;
+		
+		private string _wCustName_Display;
+		
+		private string _wIDNo;
+		
+		private string _wIDType;
+		
+		private char _wIsCertification;
+		
+		private string _wCustEName;
+		
+		private char _wIsTelbet;
+		
+		private string _wHasPhoto;
+		
+		private string _wRemark;
+		
+		private string _wNickName;
+		
+		public GetCustomer_UserControlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustName_Display", DbType="NVarChar(62)")]
+		public string wCustName_Display
+		{
+			get
+			{
+				return this._wCustName_Display;
+			}
+			set
+			{
+				if ((this._wCustName_Display != value))
+				{
+					this._wCustName_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wIDNo
+		{
+			get
+			{
+				return this._wIDNo;
+			}
+			set
+			{
+				if ((this._wIDNo != value))
+				{
+					this._wIDNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(10)")]
+		public string wIDType
+		{
+			get
+			{
+				return this._wIDType;
+			}
+			set
+			{
+				if ((this._wIDType != value))
+				{
+					this._wIDType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCertification", DbType="Char(1) NOT NULL")]
+		public char wIsCertification
+		{
+			get
+			{
+				return this._wIsCertification;
+			}
+			set
+			{
+				if ((this._wIsCertification != value))
+				{
+					this._wIsCertification = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustEName", DbType="NVarChar(40)")]
+		public string wCustEName
+		{
+			get
+			{
+				return this._wCustEName;
+			}
+			set
+			{
+				if ((this._wCustEName != value))
+				{
+					this._wCustEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTelbet", DbType="Char(1) NOT NULL")]
+		public char wIsTelbet
+		{
+			get
+			{
+				return this._wIsTelbet;
+			}
+			set
+			{
+				if ((this._wIsTelbet != value))
+				{
+					this._wIsTelbet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasPhoto", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wHasPhoto
+		{
+			get
+			{
+				return this._wHasPhoto;
+			}
+			set
+			{
+				if ((this._wHasPhoto != value))
+				{
+					this._wHasPhoto = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
 				}
 			}
 		}

@@ -162,7 +162,7 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (CustomerResult.wIsCertification == 'Y' && string.IsNullOrEmpty(CustomerResult.wIDNo)) {
+            if (CustomerResult.wIsCertification == 'Y' && string.IsNullOrEmpty(CustomerResult.wIDNo) && string.IsNullOrEmpty(CustomerResult.wIDType)) {
                 ShowMessage(DialogType.Error, Lang.msgIsCertification);
                 return false;
             }

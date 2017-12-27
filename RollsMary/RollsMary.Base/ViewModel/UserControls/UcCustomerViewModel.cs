@@ -216,6 +216,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        public string wIDType {
+            get {
+                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Any()) {
+                    return CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).FirstOrDefault().wIDType;
+                } else {
+                    return "";
+                }
+            }
+        }
+
         public char? wIsCertification {
             get {
                 if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Any()) {

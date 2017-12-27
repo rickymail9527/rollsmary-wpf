@@ -19,6 +19,7 @@ namespace RollsMary.Share.Models {
 
         public string wCustName { get; set; }
         public string wIDNo { get; set; }
+        public string wIDType { get; set; }
         public char wIsCertification { get; set; }
         public System.Nullable<decimal> wCapitalAmt { get; set; }
 
