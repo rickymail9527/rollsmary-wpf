@@ -3,6 +3,7 @@ using RollsMary.Share.Global.OptionLst;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Models {
     #region Request Models 
@@ -355,6 +356,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "followupBy")]
         public long wFollowUpBy { get; set; }
+
+        [JsonProperty(PropertyName = "taskSheetUsrLst")]
+        public List<SetAgentDatingTaskSheetUsrRt> wTaskSheetUsrLst { get; set; }
+
+        public XElement wTaskSheetUsrLstXML { get; set; }
     }
 
     public class SetAgentDatingTaskSheetUsrRt {
@@ -381,7 +387,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
     public class SetCustomEventRt {
-        [JsonProperty(PropertyName = "eventRowid")]
+        [JsonProperty(PropertyName = "activityRowid")]
         public long RowID { get; set; }
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
@@ -409,6 +415,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wExpCategory { get; set; }
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+    }
+
+    public class SetAgentDatingProcessRt {
+        [JsonProperty(PropertyName = "datingHeader")]
+        public SetAgentDatingRt wDatingHeader { get; set; }
+        [JsonProperty(PropertyName = "datingUsrLst")]
+        public List<SetAgentDatingUsrRt> wDatingUsrLst { get; set; }
+        [JsonProperty(PropertyName = "datingParticipantLst")]
+        public List<SetAgentDatingParticipantRt> wDatingParticipantLst { get; set; }
+        [JsonProperty(PropertyName = "datingTaskSheetLst")]
+        public List<SetAgentDatingTaskSheetRt> wDatingTaskSheetLst { get; set; }
+
     }
     #endregion
 
@@ -530,6 +548,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "dating")]
         public List<AgentContactDatingOptionModel> wDlst { get; set; }
+    }
+
+    public class SetAgentDatingProcessRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetAgentDatingProcessResultModel wResult { get; set; }
     }
     #endregion
 
@@ -1211,6 +1234,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetAgentContactResultModel {
         [JsonProperty(PropertyName = "rowID")]
         public long RowID { get; set; }
+    }
+
+    public class SetAgentDatingProcessResultModel {
+        [JsonProperty(PropertyName = "rowID")]
+        public long? RowID { get; set; }
     }
 
     public class AgentDatingParticipantModel {
