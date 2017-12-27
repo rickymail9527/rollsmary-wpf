@@ -635,6 +635,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDate);
 			return ((ISingleResult<GetEasyBetAgentDailySMSInfoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentFollow_TripSMS")]
+		public ISingleResult<GetMDAgentFollow_TripSMSResult> GetMDAgentFollow_TripSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetMDAgentFollow_TripSMSResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -41586,6 +41593,68 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wEasyBetTotAmt != value))
 				{
 					this._wEasyBetTotAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDAgentFollow_TripSMSResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private long _RowID;
+		
+		private string _wADAccount;
+		
+		public GetMDAgentFollow_TripSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wADAccount", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
+		public string wADAccount
+		{
+			get
+			{
+				return this._wADAccount;
+			}
+			set
+			{
+				if ((this._wADAccount != value))
+				{
+					this._wADAccount = value;
 				}
 			}
 		}

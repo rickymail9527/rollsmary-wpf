@@ -125,13 +125,6 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 			return ((ISingleResult<SUNCRM_GetAgentImageResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentType_tags")]
-		public ISingleResult<SUNCRM_GetAgentType_tagsResult> SUNCRM_GetAgentType_tags([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<SUNCRM_GetAgentType_tagsResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentTreeView")]
 		public ISingleResult<SUNCRM_GetAgentTreeViewResult> SUNCRM_GetAgentTreeView([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn)
 		{
@@ -267,6 +260,13 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentType_tags")]
+		public ISingleResult<SUNCRM_GetAgentType_tagsResult> SUNCRM_GetAgentType_tags([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentType_tagsResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1219,68 +1219,6 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wFileData != value))
 				{
 					this._wFileData = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetAgentType_tagsResult
-	{
-		
-		private string _wTitle;
-		
-		private string _wTextColor;
-		
-		private string _wBGColor;
-		
-		public SUNCRM_GetAgentType_tagsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(100)")]
-		public string wTitle
-		{
-			get
-			{
-				return this._wTitle;
-			}
-			set
-			{
-				if ((this._wTitle != value))
-				{
-					this._wTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTextColor", DbType="VarChar(20)")]
-		public string wTextColor
-		{
-			get
-			{
-				return this._wTextColor;
-			}
-			set
-			{
-				if ((this._wTextColor != value))
-				{
-					this._wTextColor = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBGColor", DbType="VarChar(20)")]
-		public string wBGColor
-		{
-			get
-			{
-				return this._wBGColor;
-			}
-			set
-			{
-				if ((this._wBGColor != value))
-				{
-					this._wBGColor = value;
 				}
 			}
 		}
@@ -5087,6 +5025,86 @@ namespace RollsMary.Data.DataContext.CRMBarContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentType_tagsResult
+	{
+		
+		private string _wTitle;
+		
+		private string _wTextColor;
+		
+		private string _wBGColor;
+		
+		private string _wRemark;
+		
+		public SUNCRM_GetAgentType_tagsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(100)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTextColor", DbType="VarChar(20)")]
+		public string wTextColor
+		{
+			get
+			{
+				return this._wTextColor;
+			}
+			set
+			{
+				if ((this._wTextColor != value))
+				{
+					this._wTextColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBGColor", DbType="VarChar(20)")]
+		public string wBGColor
+		{
+			get
+			{
+				return this._wBGColor;
+			}
+			set
+			{
+				if ((this._wBGColor != value))
+				{
+					this._wBGColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(2000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
 				}
 			}
 		}
