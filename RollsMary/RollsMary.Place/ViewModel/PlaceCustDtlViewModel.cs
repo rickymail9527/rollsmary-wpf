@@ -937,7 +937,7 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo)) {
+            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo) && string.IsNullOrEmpty(CustWinLossData.wIDType)) {
                 ShowMessage(DialogType.Error, Lang.msgIsCertification);
                 return false;
             }
@@ -1216,6 +1216,7 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustomerRid = UcCustomerVM.wCustomerRID;
                 CustWinLossData.wCustRemark = "";
                 CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIDType = UcCustomerVM.wIDType;
                 CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer("", CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);

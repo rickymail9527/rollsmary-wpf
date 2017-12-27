@@ -997,7 +997,8 @@ namespace RollsMary.Place.ViewModel {
 
                     }
 
-
+                    if (CustWinLossData.wSeatID != null)
+                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
@@ -1112,8 +1113,7 @@ namespace RollsMary.Place.ViewModel {
                     UcDateVM_In.wTime = CustWinLossData.wStartTime;
                     UcDateVM_Out.wDate = CustWinLossData.wEndTime;
                     UcDateVM_Out.wTime = CustWinLossData.wEndTime;
-                    if (CustWinLossData.wSeatID != null)
-                        SeatID = CustWinLossData.wSeatID.ToString();
+
 
                     if (!string.IsNullOrEmpty(CustWinLossData.wAgentCodeIn)) {
                         UcAgentVM.wAgentCodeIn = CustWinLossData.wAgentCodeIn;
@@ -1338,7 +1338,7 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo)) {
+            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo) && string.IsNullOrEmpty(CustWinLossData.wIDType)) {
                 ShowMessage(DialogType.Error, Lang.msgIsCertification);
                 return false;
             }
@@ -2056,6 +2056,7 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustRemark = "";
                 CustWinLossData.wLikeRemark = "";
                 CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIDType = UcCustomerVM.wIDType;
                 CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer(UcAgentVM.wAgentCodeIn, CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);

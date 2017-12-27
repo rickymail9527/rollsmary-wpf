@@ -43582,6 +43582,8 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private string _wIDNo;
 		
+		private string _wIDType;
+		
 		private char _wIsCertification;
 		
 		private string _wCustEName;
@@ -43646,7 +43648,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wIDNo
 		{
 			get
@@ -43658,6 +43660,22 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wIDNo != value))
 				{
 					this._wIDNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(10)")]
+		public string wIDType
+		{
+			get
+			{
+				return this._wIDType;
+			}
+			set
+			{
+				if ((this._wIDType != value))
+				{
+					this._wIDType = value;
 				}
 			}
 		}

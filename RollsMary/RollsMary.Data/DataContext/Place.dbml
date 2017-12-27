@@ -3273,6 +3273,7 @@
       <Column Name="wDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="wCustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wIsCertification" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
