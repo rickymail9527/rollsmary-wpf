@@ -1072,10 +1072,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     new List<GetUsrSMSGroupSetResult>(),
                     'U');
 
-            if (_rtn.msg == "OK") {
-                SaveMDContact();
-            } else {
-
+            if (_rtn.msg != "OK") {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
         }
@@ -1161,11 +1158,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
-                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y" && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
+                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y"
+                    && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
 
                     ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
 
-                } else if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
+                } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
 
                 } else {
