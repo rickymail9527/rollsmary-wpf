@@ -24982,4 +24982,7 @@
   <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
     <value>戶口下已存在客戶姓名，是否繼續匯入</value>
   </data>
+  <data name="Msg_NoMDBoss" xml:space="preserve">
+    <value>找不到戶口授權人 : 幕佬-MD提供</value>
+  </data>
 </root>

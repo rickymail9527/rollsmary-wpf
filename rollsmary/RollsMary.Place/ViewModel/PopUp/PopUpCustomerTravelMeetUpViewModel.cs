@@ -874,7 +874,11 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     _OrgNickName = AgentDtlResult.wNickName;
                 } else {
                     AgentDtlResult = new GetAgent_ByKeyResult();
-                    ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    if (AuthIdentityKey == "MDBOSS") {
+                        ShowMessage(DialogType.Error, Lang.Msg_NoMDBoss);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    }
                 }
             }
         }
