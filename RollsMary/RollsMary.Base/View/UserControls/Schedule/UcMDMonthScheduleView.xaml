@@ -405,6 +405,7 @@
             IsEnabled="True"
             LimitInterval="{Binding LimitInterval}"
             MouseLeftButtonDown="schedulerControl1_MouseLeftButtonDown"
+            MouseLeftButtonUp="schedulerControl1_MouseLeftButtonUp"
             PopupMenuShowing="scheduler_PopupMenuShowing"
             ShowBorder="False"
             Start="{Binding StartTime}">

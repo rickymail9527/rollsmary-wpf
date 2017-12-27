@@ -11,9 +11,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public override void Cleanup() {
 
             base.Cleanup();
-
-            // GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
-
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDMonthScheduleViewModel>(TypeKey);
         }
 
@@ -22,8 +19,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public override void Preload() {
-            // GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
-            // GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
             base.Preload();
         }
 
@@ -55,6 +50,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsFrmCalendar, ref _IsFrmCalendar, value); }
         }
 
+        private bool _IsDateDicClear = true;
+        public bool IsDateDicClear {
+            get { return _IsDateDicClear; }
+            set { Set(() => IsDateDicClear, ref _IsDateDicClear, value); }
+        }
+
         private Dictionary<DateTime, int> _DateDic;
 
         public Dictionary<DateTime, int> DateDic {
@@ -81,9 +82,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => SelectionColor, ref _SelectionColor, value);
                 if (_SelectionColor == "#FFFFFF") {
                     SelectionOpacity = 0;
-                    if (_DateDic != null) {
+                    if (_DateDic != null && IsDateDicClear) {
                         _DateDic.Clear();
                     }
+                    IsDateDicClear = true;
                 } else {
                     SelectionOpacity = 0.7;
                 }
@@ -116,6 +118,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         }
 
+        /// <summary>
+        /// XAML測試用
+        /// </summary>
+        /// <param name="param"></param>
         private void OnTextFocusCommand(object param) {
             if (param != null) {
                 DateTime _dateSelected = new DateTime();
@@ -166,16 +172,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         }
 
-        private void OnSelectionChangedMessage(MDMthSchedulerSelectionChangedMessage _message) {
-            if (_message != null) {
-                OnSelectionChanged(_message.wStartDate, _message.pGuid);
-            }
 
-
+        public void LoadSelectionChanged(DateTime _start, Guid pGuid) {
+            OnSelectionChanged(_start, pGuid);
         }
 
-        public void LoadSelectionChanged(DateTime _dt, Guid pGuid) {
-            OnSelectionChanged(_dt, pGuid);
+        public void CancleMultiSelected() {
+            if (DateDic != null) {
+                DateDic.Clear();
+            }
+            SelectionColor = "#FFFFFF";
         }
 
 
