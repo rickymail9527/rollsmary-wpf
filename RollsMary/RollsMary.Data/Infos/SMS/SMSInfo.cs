@@ -203,28 +203,28 @@ namespace RollsMary.Data.Infos.SMS {
                     string[] _smsTypeToBD = { SMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), SMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString() };
 
                     // Send BD Copy
-                    try {
-                        foreach (var _item in pRt.pDataSMS) {
-                            if (_smsTypeToBD.Contains(_item.wType)) {
-                                _bdRt.pSmsType = _item.wType;
-                                _bdRt.pReferRid = _item.wReferRid ?? 0;
-                                string _bdTel = string.Empty;
-                                GetSMSAgentAssistanceResult _bdResult = GetSMSAgentAssistance(_bdRt);
+                    //try {
+                    //    foreach (var _item in pRt.pDataSMS) {
+                    //        if (_smsTypeToBD.Contains(_item.wType)) {
+                    //            _bdRt.pSmsType = _item.wType;
+                    //            _bdRt.pReferRid = _item.wReferRid ?? 0;
+                    //            string _bdTel = string.Empty;
+                    //            GetSMSAgentAssistanceResult _bdResult = GetSMSAgentAssistance(_bdRt);
 
-                                if (_bdResult != null) {
-                                    _bdTel = _bdResult.wPriResponseTel ?? "";
-                                    if (!string.IsNullOrEmpty(_bdResult.wPriResponseTel) && !string.IsNullOrEmpty(_bdResult.wSecResponseTel)) {
-                                        _bdTel += ",";
-                                    }
-                                    _bdTel += _bdResult.wSecResponseTel ?? "";
-                                }
+                    //            if (_bdResult != null) {
+                    //                _bdTel = _bdResult.wPriResponseTel ?? "";
+                    //                if (!string.IsNullOrEmpty(_bdResult.wPriResponseTel) && !string.IsNullOrEmpty(_bdResult.wSecResponseTel)) {
+                    //                    _bdTel += ",";
+                    //                }
+                    //                _bdTel += _bdResult.wSecResponseTel ?? "";
+                    //            }
 
-                                _item.wCRMTel = _bdTel;
-                            }
-                        }
-                    } catch (Exception _ex) {
-                        AcsUtils.WriteEvtLog("CRM", _ex);
-                    }
+                    //            _item.wCRMTel = _bdTel;
+                    //        }
+                    //    }
+                    //} catch (Exception _ex) {
+                    //    AcsUtils.WriteEvtLog("CRM", _ex);
+                    //}
 
                     string _pXMLSMS = Transform.ToXML<Share.Models.SMS.eSMSExten>(pRt.pDataSMS).InnerXml;
                     string _pXMLSMSMsg = Transform.ToXML<Share.Models.SMS.eSMSMessage>(pRt.pDataSMSMsg).InnerXml;
