@@ -258,6 +258,14 @@
                                 </DataGridTemplateColumn>
 
                                 <DataGridTemplateColumn Header="{x:Static lang:Lang.txtLastContactDate}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="ContactDate"/>
+                                        </Style>
+
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
 
@@ -319,7 +327,7 @@
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="AgentCode"/>
+                                            <Setter Property="CommandParameter" Value="AgentCode_Display"/>
                                         </Style>
 
                                     </DataGridTemplateColumn.HeaderStyle>
@@ -421,7 +429,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Lang"/>
+                                            <Setter Property="CommandParameter" Value="Lang1"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
