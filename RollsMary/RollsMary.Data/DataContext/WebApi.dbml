@@ -11607,15 +11607,6 @@
       <Column Name="wIsMDTranFollow" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNCRM_GetAgentCodeIn" Method="SUNCRM_GetAgentCodeIn">
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="SUNCRM_GetAgentCodeInResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDBOSS_CName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMAgentByAgentCode" Method="GetMAgentByAgentCode">
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <ElementType Name="GetMAgentByAgentCodeResult">
@@ -11675,6 +11666,15 @@
       <Column Name="wManageLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCodeIn" Method="SUNCRM_GetAgentCodeIn">
+    <Parameter Name="pSearchParam" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="SUNCRM_GetAgentCodeInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBOSS_CName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

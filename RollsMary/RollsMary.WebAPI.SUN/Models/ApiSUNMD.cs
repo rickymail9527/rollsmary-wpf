@@ -260,6 +260,37 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updDt")]
         public DateTime? wUpdDt { get; set; }
     }
+
+    public class SetCustomEventRt {
+        [JsonProperty(PropertyName = "eventRowid")]
+        public long RowID { get; set; }
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "wholeDay")]
+        public string wWholeDay { get; set; }
+        [JsonProperty(PropertyName = "startDatetime")]
+        public DateTime wStartDateTime { get; set; }
+        [JsonProperty(PropertyName = "endDatetime")]
+        public DateTime wEndDateTime { get; set; }
+        [JsonProperty(PropertyName = "title")]
+        public string wActivityTitle { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+        [JsonProperty(PropertyName = "location")]
+        public string wActivityLocation { get; set; }
+        [JsonProperty(PropertyName = "reminder")]
+        public string wReminder { get; set; }
+        [JsonProperty(PropertyName = "reminderDatetime")]
+        public DateTime? wReminderDt { get; set; }
+        [JsonProperty(PropertyName = "tripRowid")]
+        public long wTripRid { get; set; }
+        [JsonProperty(PropertyName = "requestUserId")]
+        public string wUsrId { get; set; }
+        [JsonProperty(PropertyName = "category")]
+        public string wExpCategory { get; set; }
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -347,6 +378,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetAgentDatingRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetAgentDatingResultModel wResult { get; set; }
+    }
+
+    public class SetCustomEventRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetCustomEventResultModel result { get; set; }
     }
     #endregion
 
@@ -512,6 +548,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetTripEventResultModel {
         [JsonProperty(PropertyName = "eventRowid")]
         public long RowID { get; set; }
+    }
+
+    public class SetCustomEventResultModel {
+        [JsonProperty(PropertyName = "activityRowid")]
+        public long? wActivityRowID { get; set; }
     }
 
     public class RptRollingSumModel {
