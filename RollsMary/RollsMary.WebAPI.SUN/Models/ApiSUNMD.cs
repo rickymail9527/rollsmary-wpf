@@ -381,7 +381,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
     public class SetCustomEventRt {
-        [JsonProperty(PropertyName = "eventRowid")]
+        [JsonProperty(PropertyName = "activityRowid")]
         public long RowID { get; set; }
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
