@@ -213,6 +213,18 @@ namespace RollsMary.WebAPI.SUN.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentListXML);
 			return ((ISingleResult<SUNMD_GetAgentActivityInfoByAgentResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNMD_SetCustomEvent")]
+		public ISingleResult<SUNMD_SetCustomEventResult> SUNMD_SetCustomEvent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnActivitiesRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnTripRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pRtnTripDtlRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pRtnActivitiesRid, pRtnTripRid, pRtnTripDtlRid, pErrCode, pErrMsg);
+			pRtnActivitiesRid = ((System.Nullable<long>)(result.GetParameterValue(1)));
+			pRtnTripRid = ((System.Nullable<long>)(result.GetParameterValue(2)));
+			pRtnTripDtlRid = ((System.Nullable<long>)(result.GetParameterValue(3)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SUNMD_SetCustomEventResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNMD_GetAgentFollowListResult
@@ -3754,6 +3766,32 @@ namespace RollsMary.WebAPI.SUN.DataContext
 				if ((this._wIsOnFloor != value))
 				{
 					this._wIsOnFloor = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNMD_SetCustomEventResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUNMD_SetCustomEventResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

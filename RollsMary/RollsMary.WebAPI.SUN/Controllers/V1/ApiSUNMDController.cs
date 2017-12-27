@@ -396,6 +396,52 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 1.9
+        [HttpPost]
+        public JsonResult<SetCustomEventRp> SetCustomEvent([FromBody] SetCustomEventRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            long? _rtnActivitiesRid = null;
+            long? _rtnTripRid = null;
+            long? _rtnTripDtlRid = null;
+
+            SetCustomEventRp _rp = new SetCustomEventRp();
+            _rp.result = new SetCustomEventResultModel();
+
+            SUNMD_SetCustomEventResult _rtn = new SUNMD_SetCustomEventResult();
+
+            List<SetCustomEventRt> _wLst = new List<SetCustomEventRt>();
+            _wLst.Add(pRt);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetCustomEventRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetCustomEvent(pXML, ref _rtnActivitiesRid, ref _rtnTripRid, ref _rtnTripDtlRid, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.result.wActivityRowID = _rtnActivitiesRid;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
         //2.1
         [HttpPost]
         public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran(GetCurActiveRollTranRt pRt) {
