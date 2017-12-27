@@ -349,7 +349,16 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void OnSetSortingCommand(object pData) {
 
-            this.Sort = pData.ToString();
+            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
+                if (this.Sort.Contains("_Desc"))
+                    this.Sort = pData.ToString();
+                else
+                    this.Sort = pData.ToString() + "_Desc";
+
+            } else {
+                this.Sort = pData.ToString();
+            }
+
             LoadAgentLst();
         }
     }

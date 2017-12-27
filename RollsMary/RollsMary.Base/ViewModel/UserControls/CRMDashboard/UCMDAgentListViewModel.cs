@@ -250,7 +250,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.pUsrID = UsrID;
                 _rt.pSearchXML = SearchPanelVM.GetSearchXML();
                 _rt.pYearMth = YearMth;
-                _rt.bSort = Sort;
+                _rt.bSort = "|w" + Sort + "|";
                 _rt.bPageNum = UcPagerVM.PageNum;
                 _rt.bPageSize = UcPagerVM.PageSize;
                 _rt.pRole = Role;
@@ -333,7 +333,19 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void OnSetSortingCommand(object pData) {
 
-            this.Sort = pData.ToString();
+            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
+                if (this.Sort.Contains("_Desc"))
+                    this.Sort = pData.ToString();
+                else
+                    this.Sort = pData.ToString() + "_Desc";
+
+            } else {
+                this.Sort = pData.ToString();
+            }
+
+
+
+
             LoadAgentLst();
         }
 
