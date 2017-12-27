@@ -53171,7 +53171,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新代理跟進管理.
+        ///   Looks up a localized string similar to MD戶口批量管理.
         /// </summary>
         public static string typeMDAGENTFOLLOWMOVEMENT_Core {
             get {
