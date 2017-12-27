@@ -27,8 +27,9 @@ namespace RollsMary.Base.View.UserControls {
         private void schedulerControl1_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e) {
             var _vm = this.DataContext as UcMDMonthScheduleViewModel;
             if (_vm != null) {
-                _vm.SelectionColor = "#FFFFFF";
                 _vm.IsDateDicClear = false;
+                _vm.SelectionColor = "#FFFFFF";
+
             }
         }
 

@@ -178,7 +178,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public void CancleMultiSelected() {
-            DateDic.Clear();
+            if (DateDic != null) {
+                DateDic.Clear();
+            }
             SelectionColor = "#FFFFFF";
         }
 
