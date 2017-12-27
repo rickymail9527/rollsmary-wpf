@@ -35,6 +35,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string __wAgentCodeIn = "";
         private long? __wCustomerRID = null;
 
+
         private Service.BaseRepository __repository = new Service.BaseRepository();
         #endregion private properties
 
@@ -211,6 +212,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     return CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).FirstOrDefault().wIDNo;
                 } else {
                     return "";
+                }
+            }
+        }
+
+        public char? wIsCertification {
+            get {
+                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Any()) {
+                    return CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).FirstOrDefault().wIsCertification;
+                } else {
+                    return 'N';
                 }
             }
         }

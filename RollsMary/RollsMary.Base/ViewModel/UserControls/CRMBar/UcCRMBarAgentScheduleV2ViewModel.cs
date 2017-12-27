@@ -857,34 +857,49 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     ((CRMBarScheduleTableLst)pRecord).wBackColor = "#daebeb";
 
 
-                    _LocLst.Add(new ScheduleLocationLst {
-                        wLocationName = Lang.wLocation
-                    });
+                    //_LocLst.Add(new ScheduleLocationLst {
+                    //    wLocationName = Lang.wLocation
+                    //});
 
-                    foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
-
-
-
-                        string[] _region = Locateitem.wRegionLstStr.Split(',');
-                        foreach (var item in _region) {
-
-                            if (!_LocLst.Where(x => x.wLocationName == item).Any())
-                                _LocLst.Add(new ScheduleLocationLst {
-                                    wLocationName = item
-                                });
-
-                        }
+                    //foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
+                    //    .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
 
 
+                    //    string[] _region = Locateitem.wRegionLstStr.Split(',');
+                    //    foreach (var item in _region) {
+
+                    //        if (!_LocLst.Where(x => x.wLocationName == item).Any())
+                    //            _LocLst.Add(new ScheduleLocationLst {
+                    //                wLocationName = item
+                    //            });
+
+                    //    }
+
+
+
+
+                    //}
+
+                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr)));
+
+                    foreach (var item in Share.Global.OptionLst.ScheduleLocationOptLst.OptionsAll) {
+                        if (item.Key == "" || (item.Key == "Other" && AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr)).Any())
+                            || AgentScheduleByDateLst.Where(x => x.wRegionLstStr.Contains(item.Title)).Any())
+                            _LocLst.Add(new ScheduleLocationLst {
+                                wLocationName = item.Title
+                            });
 
                     }
 
-                    foreach (var item in this.SUNCRM_GetAgentScheduleByDateLst
-                    .Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation)
-                        && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr))
-                        && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
+                    if (wLocationName == Lang.txtOther)
+                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr));
+                    else
+                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation || this.wLocationName == Lang.txtAll));
+
+
+
+                    foreach (var item in AgentScheduleByDateLst) {
 
                         string _MentionTime = "";
                         if (DateTime.Now.Date == item.wStartDateTime.Value.Date && DateTime.Now < item.wStartDateTime) {
@@ -975,7 +990,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private void OnCategoryFilterCommand(object pFilter) {
 
-            this.wCategoryFilterStr = pFilter.ToString();
+            if (this.wCategoryFilterStr == pFilter.ToString())
+                this.wCategoryFilterStr = "";
+            else
+                this.wCategoryFilterStr = pFilter.ToString();
+
         }
 
 
@@ -1258,6 +1277,24 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private bool IsOther(string pRegionStr) {
+
+            bool _isOther = false;
+
+            if (string.IsNullOrEmpty(pRegionStr)) return true;
+
+            string[] _str = pRegionStr.Split(',');
+
+            foreach (var item in _str) {
+                if (Share.Global.OptionLst.ScheduleLocationOptLst.Options.Where(x => x.Title == item).Any())
+                    _isOther = true;
+
+            }
+
+
+
+            return _isOther;
+        }
 
 
         #endregion private functions

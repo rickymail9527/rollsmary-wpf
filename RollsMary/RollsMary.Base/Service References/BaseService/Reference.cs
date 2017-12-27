@@ -31270,7 +31270,13 @@ namespace RollsMary.Base.BaseService {
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTelbetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -31364,6 +31370,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsTelbet {
             get {
                 return this.wIsTelbetField;
@@ -31372,6 +31391,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wIsTelbetField.Equals(value) != true)) {
                     this.wIsTelbetField = value;
                     this.RaisePropertyChanged("wIsTelbet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNickName {
+            get {
+                return this.wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
+                    this.wNickNameField = value;
+                    this.RaisePropertyChanged("wNickName");
                 }
             }
         }
