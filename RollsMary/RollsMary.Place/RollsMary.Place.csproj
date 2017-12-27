@@ -255,6 +255,33 @@
     <None Include="Service References\PlaceService\PlaceService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService123.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService124.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService125.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService126.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService127.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService128.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService129.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService13.xsd">
       <SubType>Designer</SubType>
     </None>
