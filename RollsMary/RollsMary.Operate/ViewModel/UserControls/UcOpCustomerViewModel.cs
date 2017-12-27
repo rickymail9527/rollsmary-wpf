@@ -130,7 +130,10 @@ namespace RollsMary.Operate.View.UserControls {
                 wCustCName = "";
                 wCustNickName = "";
                 __wCustomerRID = null;
-                GetCustomerLst();
+                if (!string.IsNullOrEmpty(__wAgentCodeIn)) {
+                    GetCustomerLst();
+                }
+
             }
         }
 
@@ -151,12 +154,20 @@ namespace RollsMary.Operate.View.UserControls {
         public string wCustCName {
             get { return __wCustCName; }
             set {
+
                 Set(() => wCustCName, ref __wCustCName, value);
                 if ((wCustomerRID ?? 0) == 0 && wIsEnabled)
                     wIsEnabledNickName = true;
                 else
                     wIsEnabledNickName = false;
 
+                wCustNickName = string.Empty;
+                if (CustomerDataFullLst != null) {
+                    //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
+                    if (CustomerDataFullLst.Where(q => q.wCustCName == value).Any()) {
+                        wCustNickName = CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().wNickName;
+                    }
+                }
                 TextChanged(value);
             }
         }
@@ -282,6 +293,7 @@ namespace RollsMary.Operate.View.UserControls {
                 if (__CustomerData != null) {
                     GetCustomerMappingLst();
                 }
+
             }
         }
 
@@ -445,12 +457,16 @@ namespace RollsMary.Operate.View.UserControls {
         }
 
         private async void GetCustomerMappingLst() {
+
+            BlackCustomerMappingData = new GetCustomerMappingLstResult();
+
             GetCustomerMappingLstRt _rt = new GetCustomerMappingLstRt() {
                 pCustRID = CustomerData.RowID
             };
             GetCustomerMappingLstRp _rtn = await __repository.GetCustomerMappingLst(_rt);
             if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
-                BlackCustomerMappingData = _rtn.wLst.Where(r => r.wMappingCustRID != wCustomerRID && (r.wIsBlackList == 'Y' || r.wMappingIsBlackList == 'Y')).FirstOrDefault();
+                BlackCustomerMappingData = _rtn.wLst.Where(r => (r.wMappingCustRID != wCustomerRID && (r.wIsBlackList == 'Y' || r.wMappingIsBlackList == 'Y'))).FirstOrDefault();
+
             }
         }
 

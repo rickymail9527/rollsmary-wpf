@@ -34,6 +34,32 @@ namespace RollsMary.Operate.ViewModel {
     /// </summary>
     public class OperateTranDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
+
+            if (_UcAgentVM != null) {
+                _UcAgentVM.Cleanup();
+                _UcAgentVM = null;
+            }
+
+            if (_UcAgentIntroducerVM != null) {
+                _UcAgentIntroducerVM.Cleanup();
+                _UcAgentIntroducerVM = null;
+            }
+            if (_UcCustomerVM != null) {
+                _UcCustomerVM.Cleanup();
+                _UcCustomerVM = null;
+            }
+
+            if (_UcGameSiteVM != null) {
+                _UcGameSiteVM.Cleanup();
+                _UcGameSiteVM = null;
+            }
+
+
+            if (_UcOpPhotoVM != null) {
+                _UcOpPhotoVM.Cleanup();
+                _UcOpPhotoVM = null;
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<OperateTranDtlViewModel>(TypeKey);
@@ -157,7 +183,17 @@ namespace RollsMary.Operate.ViewModel {
 
             //Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單 （Phase 2） 關聯的Mapping客人,如果有黑名單,則提醒
             if (OperateTranDtl.RowID == 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
-                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName, UcCustomerVM.BlackCustomerMappingData.wMappingCustCName));
+                string _agentInfo = string.Empty;
+                string _custInfo = string.Empty;
+                if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
+                    _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
+                    _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
+                } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                    _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
+                    _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
+                }
+
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
                 return false;
             }
 
@@ -3582,7 +3618,16 @@ namespace RollsMary.Operate.ViewModel {
                     } else {
                         VischkBlackList = Visibility.Collapsed;
                         if (OperateTranDtl.RowID <= 0 && UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
-                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName, UcCustomerVM.BlackCustomerMappingData.wMappingCustCName));
+                            string _agentInfo = string.Empty;
+                            string _custInfo = string.Empty;
+                            if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
+                                _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
+                                _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
+                            } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                                _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
+                                _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
+                            }
+                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
                         }
 
 
