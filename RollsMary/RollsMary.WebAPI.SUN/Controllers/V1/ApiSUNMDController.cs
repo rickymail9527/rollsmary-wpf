@@ -726,7 +726,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wDlst.Add(e.CastWithPropertyNames<AgentContactDatingOptionModel>()));
 
-                    _lst.Where(o => o.wCode == "CURR_CODE").ToList().ForEach((e => _rp.wClst.Add(e.CastWithPropertyNames<AgentContactDatingOptionModel>())));
+                    _lst.Where(o => o.wType == "CURR_CODE").ToList().ForEach((e => _rp.wClst.Add(e.CastWithPropertyNames<AgentContactDatingOptionModel>())));
                 }
             } catch (Exception _ex) {
                 _rp.wCode = 999;
