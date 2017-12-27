@@ -929,7 +929,7 @@ namespace CRM.Inventory.ViewModel {
                         PurchaseConfirmQtyDtlLstData.Add(_rc);
                     }
 
-                    PurchaseConfirmQtyDtlLstData.Where(q => q.wConfirmQty == 0).ToList().ForEach(fe => { fe.wStockInQty = 0; });
+                    PurchaseConfirmQtyDtlLstData.Where(q => q.wConfirmQty == 0).ToList().ForEach(fe => { fe.RecordState = "D"; fe.wStockInQty = 0; });
 
                     // Generate New PO Details
                     foreach (GetPurchaseDtlLstResult result in PurchaseConfirmQtyDtlLstData.Where(q => q.wBal > 0).ToList()) {
