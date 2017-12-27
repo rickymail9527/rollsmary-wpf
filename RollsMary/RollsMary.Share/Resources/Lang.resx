@@ -24973,6 +24973,9 @@
   <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
     <value>帳房轉碼省/縣/市報表</value>
  </data>
+  <data name="typeRROLLTRANNATIONLOGRPT_Report" xml:space="preserve">
+    <value>帳房轉碼省/縣/市報表</value>
+ </data>
   <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
     <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
   </data>
