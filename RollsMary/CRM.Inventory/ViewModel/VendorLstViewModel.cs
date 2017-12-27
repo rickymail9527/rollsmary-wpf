@@ -203,7 +203,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetVendorLstRp _u = await __repository.GetVendorLstAsync(_rt);
                 if (_u.msg == "OK") {

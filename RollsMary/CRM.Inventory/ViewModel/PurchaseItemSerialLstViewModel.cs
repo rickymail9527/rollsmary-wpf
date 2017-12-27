@@ -201,7 +201,8 @@ namespace CRM.Inventory.ViewModel {
                     pPurchaseRid = (long)pPurchaseRid,
                     pStatus = 'A',
                     pPageNum = 1,
-                    pPageSize = 9999
+                    pPageSize = 9999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemSerialLstByItemRp _u = _repository.GetItemSerialLstByItem(_rt);
                 if (_u.msg == "OK") {
@@ -246,6 +247,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = Utils.CastWithPropertyNames<GetItemSerialResult>(_result);
                 _setRt.pLst = _lst;
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _setRt.bIp = LoginInfo.wCurrentIp;
 
                 SetItemSerialRp _setRp = _repository.SetItemSerial(_setRt);
 

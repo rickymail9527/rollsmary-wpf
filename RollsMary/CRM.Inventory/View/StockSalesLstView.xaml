@@ -84,7 +84,7 @@
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wOutWarehouse}" DisplayMemberBinding="{Binding wOutWarehouseName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE' }"  />
+                            <GridViewColumn Header="{x:Static lang:Lang.wPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE_INVENTORY' }"  />
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesDateTime}" DisplayMemberBinding="{Binding wSalesDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesman}" DisplayMemberBinding="{Binding wSalesmanName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}"/>

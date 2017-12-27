@@ -293,7 +293,8 @@ namespace CRM.Inventory.ViewModel {
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockSalesLstRp _u = await __repository.GetStockSalesLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -337,7 +338,7 @@ namespace CRM.Inventory.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "INVENTORY_SALES";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType , bIp = LoginInfo.wCurrentIp });
 
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
                 if (_rp != null && _rp.wLst.Count() > 0) {
@@ -358,7 +359,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 DataList<Option> _warehouseLst = new DataList<Option>();
                 if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue });
+                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                     foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                     }
@@ -571,6 +572,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockSalesRp _setRp = __repository.SetStockSales(_rt);
 
