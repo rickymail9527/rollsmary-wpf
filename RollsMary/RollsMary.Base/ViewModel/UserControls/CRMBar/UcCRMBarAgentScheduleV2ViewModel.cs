@@ -1156,18 +1156,45 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private string GetStatusColor(string pStatus) {
             string _rtn = "";
 
+            /*
+
+            離場 = 綠
+            在場 = 紅
+            待處理 = 紅
+            處理中 = 黃
+            已確認 = 綠
+            未確認 = 紅
+            未開始 = 紅
+            未領取 = 紅
+            已領取 = 綠
+            已完成 = 綠
+
+            紅 : E49394, 綠 : 8ABF78. 黃 : E4B75D  , 3隻色, 
+            如果status 的文字mapping 唔到的, 就統一用紅色
+
+            */
+
             switch (pStatus) {
                 case "離場":
                 case "已領取":
                 case "已處理":
                 case "已確認":
-                    _rtn = "#89bf75";
+                case "已完成":
+                    _rtn = "#8ABF78";
                     break;
                 case "在場":
                 case "未領取":
                 case "未完成":
                 case "未確認":
-                    _rtn = "#e59393";
+                case "待處理":
+                case "未開始":
+                    _rtn = "#E49394";
+                    break;
+                case "處理中":
+                    _rtn = "#E4B75D";
+                    break;
+                default:
+                    _rtn = "#E49394";
                     break;
 
             }
