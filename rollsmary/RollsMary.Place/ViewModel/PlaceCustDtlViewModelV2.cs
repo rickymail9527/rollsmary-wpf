@@ -1387,6 +1387,7 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+                if (CustWinLossData.wIsCertification == '\0') CustWinLossData.wIsCertification = 'N';
 
             } else if (pParam.bActionType.HasFlag(ActionType.UPDATE)) {
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
@@ -2054,6 +2055,8 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustomerRid = UcCustomerVM.wCustomerRID;
                 CustWinLossData.wCustRemark = "";
                 CustWinLossData.wLikeRemark = "";
+                CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer(UcAgentVM.wAgentCodeIn, CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);
             }

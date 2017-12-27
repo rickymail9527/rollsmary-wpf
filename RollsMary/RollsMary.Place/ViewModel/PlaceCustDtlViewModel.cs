@@ -276,6 +276,8 @@ namespace RollsMary.Place.ViewModel {
                     __ucCustomerVM = new UcCustomerViewModel();
                     __ucCustomerVM.ShowUpload = false;
                     __ucCustomerVM.PropertyChanged += __ucCustomerVM_PropertyChanged;
+
+
                 }
 
                 return __ucCustomerVM;
@@ -1213,6 +1215,8 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustName = UcCustomerVM.wCustCName;
                 CustWinLossData.wCustomerRid = UcCustomerVM.wCustomerRID;
                 CustWinLossData.wCustRemark = "";
+                CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer("", CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);
             }
