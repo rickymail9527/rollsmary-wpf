@@ -680,5 +680,62 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
+
+        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMSResult> _rtnList = new List<SUNCRM_GetAgentListForSMSResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMS_FollowResult> SUNCRM_GetAgentListForSMS_Follow(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMS_FollowResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_FollowResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Follow", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_LabelResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Label", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
