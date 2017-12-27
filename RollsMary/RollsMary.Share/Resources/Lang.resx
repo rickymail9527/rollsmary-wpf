@@ -12253,7 +12253,7 @@
     <value>殺數</value>
   </data>
   <data name="txtWinLossRatio" xml:space="preserve">
-    <value>累積殺數率</value>
+    <value>殺數率</value>
   </data>
   <data name="txtWinLossRatioLastMthTitle" xml:space="preserve">
     <value>殺數率 – 上月 / 開戶</value>
@@ -24409,7 +24409,7 @@
   <data name="txtExpired_NoExipired" xml:space="preserve">
     <value>過期/未過期</value>
   </data>
-<data name="txtCreditCommision" xml:space="preserve">
+  <data name="txtCreditCommision" xml:space="preserve">
     <value>批額/佣金條件</value>
   </data>
   <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
@@ -24423,9 +24423,6 @@
   </data>
   <data name="txtMthAvgRolling" xml:space="preserve">
     <value>平均轉碼數(每月)</value>
-  </data>
-  <data name="txtWinLossRatio" xml:space="preserve">
-    <value>殺數率</value>
   </data>
   <data name="txtCreateAccount" xml:space="preserve">
     <value>開戶</value>
@@ -24498,33 +24495,6 @@
   </data>
   <data name="wBookingAgentRatio" xml:space="preserve">
     <value>預約戶比例</value>
-  </data>
-  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
-    <value>[市場部系統]新代理跟進</value>
-  </data>
-  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
-    <value>Ipad輸贏數(萬)</value>
-  </data>
-  <data name="txtxFailedTofind" xml:space="preserve">
-    <value>查詢不到</value>
-  </data>
-  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
-    <value>停用或完成的狀態下不能保存</value>
-  </data>
-  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
-    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
-  </data>
-  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
-    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
-  </data>
-  <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
-    <value>黑名單客人不能開營運數</value>
-  </data>
-  <data name="global_msgInfoCustBlackList" xml:space="preserve">
-    <value>黑名單: {0} , 黑名單備註: {1}</value>
-  </data>
-  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
-    <value>新增客戶旅程</value>
   </data>
   <data name="txtAccountMainStructure_Summary" xml:space="preserve">
     <value>戶口主結構(總結)</value>
@@ -24682,8 +24652,8 @@
   <data name="txtOwnerNotInPlace" xml:space="preserve">
     <value>戶主不在場</value>
   </data>
-    <data name="action_SKIP_type" xml:space="preserve">
-      <value>跳過</value>
+  <data name="action_SKIP_type" xml:space="preserve">
+    <value>跳過</value>
   </data>
   <data name="SMS_SHAREROLLING_COMPANYGROUP" xml:space="preserve">
     <value>轉碼日結(集團股東)</value>
@@ -24693,17 +24663,16 @@
   </data>
   <data name="txtTeamPLAYER" xml:space="preserve">
     <value>玩家組</value>
-</data>
+  </data>
   <data name="typeCRM_TASKSHEETFOLLOW_Core" xml:space="preserve">
     <value>相關員工</value>
   </data>
   <data name="wRelatedStaff" xml:space="preserve">
     <value>相關員工</value>
   </data>
- <data name="txtCurrcenyName" xml:space="preserve">
+  <data name="txtCurrcenyName" xml:space="preserve">
     <value>幣值</value>
   </data>
-  
   <data name="typePLACERPT_ReportGrp" xml:space="preserve">
     <value>場面報表</value>
   </data>
@@ -24737,110 +24706,4 @@
   <data name="action_CONTACT_type" xml:space="preserve">
     <value>聯絡資料</value>
   </data>
-  <data name="txtInvalidQuantity" xml:space="preserve">
-    <value>數量錯誤</value>
-  </data>
-  <data name="txtPresetSMSTelNo" xml:space="preserve">
-    <value>預設短訊號碼</value>
-  </data>
-  <data name="txtMustFillNickName" xml:space="preserve">
-    <value>需要填寫暱稱</value>
-  </data>
-  <data name="txtInOutPlace" xml:space="preserve">
-    <value>入/離場</value>
-  </data>
-  <data name="txtJanuary" xml:space="preserve">
-    <value>一月</value>
-  </data>
-  <data name="txtFebruary" xml:space="preserve">
-    <value>二月</value>
-  </data>
-  <data name="txtMarch" xml:space="preserve">
-    <value>三月</value>
-  </data>
-  <data name="txtApril" xml:space="preserve">
-    <value>四月</value>
-  </data>
-  <data name="txtMay" xml:space="preserve">
-    <value>五月</value>
-  </data>
-  <data name="txtJune" xml:space="preserve">
-    <value>六月</value>
-  </data>
-  <data name="txtJuly" xml:space="preserve">
-    <value>七月</value>
-  </data>
-  <data name="txtAugust" xml:space="preserve">
-    <value>八月</value>
-  </data>
-  <data name="txtSeptember" xml:space="preserve">
-    <value>九月</value>
-  </data>
-  <data name="txtOctober" xml:space="preserve">
-    <value>十月</value>
-  </data>
-  <data name="txtNovember" xml:space="preserve">
-    <value>十一月</value>
-  </data>
-  <data name="txtDecember" xml:space="preserve">
-    <value>十二月</value>
-  </data>
-  <data name="txtWithInHour" xml:space="preserve">
-    <value>小時內</value>
-  </data>
-  <data name="txtAfterHour" xml:space="preserve">
-    <value>小時後</value>
-  </data>
-  <data name="txtAfterDay" xml:space="preserve">
-    <value>日後</value>
-  </data>
-  <data name="txtCreditAmount" xml:space="preserve">
-    <value>批額金額</value>
-  </data>
-  <data name="txtExpired_NoExipired" xml:space="preserve">
-    <value>過期/未過期</value>
-  </data>
-  <data name="txtCreditCommision" xml:space="preserve">
-    <value>批額/佣金條件</value>
-  </data>
-  <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
-    <value>批額/佣金條件</value>
-  </data>
-  <data name="typeCRMBAR_RIGHT_PERFORMANCE_Core" xml:space="preserve">
-    <value>業績</value>
-  </data>
-  <data name="txtSixMthHighestRoll" xml:space="preserve">
-    <value>近6個月最高轉碼</value>
-  </data>
-  <data name="txtMthAvgRolling" xml:space="preserve">
-    <value>平均轉碼數(每月)</value>
-  </data>
-  <data name="txtWinLossRatio" xml:space="preserve">
-    <value>殺數率</value>
-  </data>
-  <data name="txtCreateAccount" xml:space="preserve">
-    <value>開戶</value>
-  </data>
-  <data name="txtCustomerCRMStatus" xml:space="preserve">
-    <value>慨況</value>
-  </data>
-  <data name="txtPlaceSMSStatus" xml:space="preserve">
-    <value>訊息狀態</value>
-  </data>
-  <data name="global_txtOperateTypeV2" xml:space="preserve">
-    <value>營運種類:</value>
-  </data>
-  <data name="global_txtOperateAll" xml:space="preserve">
-    <value>營運+私營</value>
-  </data>
-  <data name="txtCurrcenyName" xml:space="preserve">
-    <value>幣值</value>
-  </data>
-  <data name="typePLACERPT_ReportGrp" xml:space="preserve">
-    <value>場面報表</value>
-  </data>
-  <data name="typePLACEDTLCHGRPT_Report" xml:space="preserve">
-    <value>場面數修改明細報表</value>
-  </data>
- 
 </root>

@@ -1,7 +1,9 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
+﻿using Newtonsoft.Json;
+using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
@@ -10,9 +12,6 @@ using System.Data.Linq;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
-
-
-
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNCRMController : ApiController {
@@ -1949,6 +1948,140 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         #endregion 1.22 GetAgentActivityDate
+
+        #region 1.23 GetAgetnListForSMS
+
+        [HttpPost] //1.23 GetAgetnListForSMS
+        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string agent_query_key) {
+            AgentListForSMSModel _rtn = new AgentListForSMSModel();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_query_key)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_query_key; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+
+                    var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(agent_query_key, ref __errMsg));
+                    var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(agent_query_key, ref __errMsg));
+                    var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(agent_query_key, ref __errMsg));
+
+                    task_SUNCRM_GetAgentListForSMS.Start();
+                    task_SUNCRM_GetAgentListForSMS_Follow.Start();
+                    task_SUNCRM_GetAgentListForSMS_Label.Start();
+                    Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task_SUNCRM_GetAgentListForSMS_Follow, task_SUNCRM_GetAgentListForSMS_Label);
+
+                    if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn = GetAgentListForSMSModel(agent_query_key, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
+
+                }
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNLISTFORSMS", "VIEW",
+                string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_query_key: {4}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_query_key) ? "--" : agent_query_key));
+            return _rtn;
+        }
+
+        public AgentListForSMSModel GetAgentListForSMSModel(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
+            const string _fmt1 = "[{0}](rollsmary://{1})";
+            const string _fmt2 = "{0}({1})";
+            AgentListForSMSOutputModel _output = new AgentListForSMSOutputModel();
+            _output.wProfile = new List<AgentListForSMSProfileModel>();
+
+            pListSUNCRM_GetAgentListForSMS.ForEach(s => {
+                AgentListForSMSCommentModel _commentObj = new AgentListForSMSCommentModel() {
+                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
+                    wCName = string.Format(_fmt2, s.wCName, s.wNickName),
+                    wAccountType = AgentAccountTypeLst.Options.Where(q => q.Key == s.wAccountType).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
+                    wAgentIdentity = AgentIdentityDtlV2Lst.Options.Where(q => q.Key == s.wAgentIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
+                    wAgentLabel = GetAgentListForSMSLabel(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Label),
+                    wSex = SexOptLst.Options.Where(q => q.Key == s.wSex.ToString()).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
+                    wLang = LangOpLst.Options.Where(q => q.Key == s.wLang1).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
+                    wLvlAgentCodeIn_Display = string.Format(_fmt1, s.wLvlAgentCode_Display, s.wLvlAgentCodeIn),
+                    wLvlCName = string.Format(_fmt2, s.wLvlCName, s.wLvlNickName),
+                    wLvlMDBOSS_CName = string.Format(_fmt2, s.wLvlMDBOSS_CName, s.wLvlMDBOSS_NickName),
+                    wFollowUsr = GetAgentListForSMSFollowUser(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Follow)
+                };
+                string _comment = JsonConvert.SerializeObject(_commentObj);
+                _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
+
+                _output.wProfile.Add(new AgentListForSMSProfileModel() {
+                    wAgentCodeIn = s.wAgentCodeIn,
+                    wComment = _comment
+                });
+            });
+
+            return new AgentListForSMSModel() {
+                wInput = new AgentListForSMSInputModel() { searchKeyword = pSearchKeyWord },
+                wOutput = _output
+            };
+        }
+
+        public string GetAgentListForSMSLabel(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
+            string _labelStr = string.Empty;
+
+            if (pListSUNCRM_GetAgentListForSMS_Label != null && pListSUNCRM_GetAgentListForSMS_Label.Count > 0) {
+                pListSUNCRM_GetAgentListForSMS_Label.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
+                    _labelStr += "[";
+                    switch (s.wLabel) {
+                        case "ISDIRECTCREDITACC":
+                            _labelStr += Lang.txtIsDirectCreditAcc;
+                            break;
+                        case "HIGHDEPOSIT":
+                            _labelStr += Lang.global_txtAgentTypeHighDeposit;
+                            break;
+                        case "NEWACCOUNT":
+                            _labelStr += Lang.global_txtAgentTypeNew;
+                            break;
+                        default:
+                            _labelStr += AgentCagegoryOptLst.Options.Where(q => q.Key == s.wLabel).Select(q => q.Title).FirstOrDefault();
+                            break;
+                    };
+                    _labelStr += "]";
+                });
+            }
+
+            return _labelStr;
+        }
+
+        public string GetAgentListForSMSFollowUser(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow) {
+            const string _fmt1 = "{0} - {1}";
+            const string _fmt2 = "- {0} ({1})";
+            List<string> _followUser = new List<string>();
+            string _rtnStr = string.Empty;
+
+            if (pListSUNCRM_GetAgentListForSMS_Follow != null && pListSUNCRM_GetAgentListForSMS_Follow.Count > 0) {
+                pListSUNCRM_GetAgentListForSMS_Follow.Where(s => s.wAgentCodeIn == pAgentCodeIn).Select(s => new { s.wDeptRID, s.wDeptCName, s.wTeamRID, s.wTeamCName }).Distinct().ToList().ForEach(s => {
+                    _followUser.Add(string.Format(_fmt1, s.wDeptCName, s.wTeamCName));
+                    pListSUNCRM_GetAgentListForSMS_Follow.Where(q => q.wAgentCodeIn == pAgentCodeIn && q.wDeptRID == s.wDeptRID && q.wTeamRID == s.wTeamRID).ToList().ForEach(q => {
+                        if (q.wUsrRID != null)
+                            _followUser.Add(string.Format(_fmt2, q.wUsrCName, Lang.txtMain));
+                    });
+                });
+
+                _rtnStr = string.Join(Environment.NewLine, _followUser);
+            }
+
+
+            return _rtnStr;
+        }
+        #endregion
 
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
