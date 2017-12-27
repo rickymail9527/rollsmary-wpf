@@ -2001,13 +2001,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentListForSMSModel GetAgentListForSMSModel(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
-            AgentListForSMSOutputModel _output = new AgentListForSMSOutputModel();
-            _output.wProfile = new List<AgentListForSMSProfileModel>();
+            AgentListForSMSModel _rtn = new AgentListForSMSModel();
+            _rtn.wProfile = new List<AgentListForSMSProfileModel>();
 
             pListSUNCRM_GetAgentListForSMS.ForEach(s => {
                 AgentListForSMSCommentModel _commentObj = new AgentListForSMSCommentModel() {
                     wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.Format(_fmt2, s.wCName, s.wNickName),
+                    wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
                     wAccountType = AgentAccountTypeLst.Options.Where(q => q.Key == s.wAccountType).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentIdentity = AgentIdentityDtlV2Lst.Options.Where(q => q.Key == s.wAgentIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wAgentLabel = GetAgentListForSMSLabel(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Label),
@@ -2015,22 +2016,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wLang = LangOpLst.Options.Where(q => q.Key == s.wLang1).Select(q => q.Title).FirstOrDefault() ?? string.Empty,
                     wLvlAgentCodeIn_Display = string.Format(_fmt1, s.wLvlAgentCode_Display, s.wLvlAgentCodeIn),
                     wLvlCName = string.Format(_fmt2, s.wLvlCName, s.wLvlNickName),
-                    wLvlMDBOSS_CName = string.Format(_fmt2, s.wLvlMDBOSS_CName, s.wLvlMDBOSS_NickName),
+                    wLvlMDBOSS_CName = string.IsNullOrEmpty(s.wLvlMDBOSS_CName) ? null : string.Format(_fmt2, s.wLvlMDBOSS_CName, s.wLvlMDBOSS_NickName),
                     wFollowUsr = GetAgentListForSMSFollowUser(s.wAgentCodeIn, pListSUNCRM_GetAgentListForSMS_Follow)
                 };
-                string _comment = JsonConvert.SerializeObject(_commentObj);
+                string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
 
-                _output.wProfile.Add(new AgentListForSMSProfileModel() {
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
                     wAgentCodeIn = s.wAgentCodeIn,
                     wComment = _comment
                 });
             });
 
-            return new AgentListForSMSModel() {
-                wInput = new AgentListForSMSInputModel() { searchKeyword = pSearchKeyWord },
-                wOutput = _output
-            };
+            return _rtn;
         }
 
         public string GetAgentListForSMSLabel(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {

@@ -1267,26 +1267,13 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
     public class AgentListForSMSModel : SUNApiResponseBase {
-        [JsonProperty(PropertyName = "input")]
-        public AgentListForSMSInputModel wInput { get; set; }
-
-        [JsonProperty(PropertyName = "output")]
-        public AgentListForSMSOutputModel wOutput { get; set; }
+        [JsonProperty(PropertyName = "agentListProfile")]
+        public List<AgentListForSMSProfileModel> wProfile { get; set; }
 
         public AgentListForSMSModel() {
             Code = "";
             Message = "";
         }
-    }
-
-    public class AgentListForSMSInputModel {
-        [JsonProperty(PropertyName = "searchKeyword")]
-        public string searchKeyword { get; set; }
-    }
-
-    public class AgentListForSMSOutputModel {
-        [JsonProperty(PropertyName = "agentListProfile")]
-        public List<AgentListForSMSProfileModel> wProfile { get; set; }
     }
 
     public class AgentListForSMSProfileModel {
@@ -1303,6 +1290,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "戶口姓名")]
         public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
 
         [JsonProperty(PropertyName = "級別")]
         public string wAccountType { get; set; }
