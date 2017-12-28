@@ -130,8 +130,40 @@
                         </StackPanel>
                     </DockPanel>
 
+                    <DockPanel LastChildFill="False" Width="300" Height="40">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                            <TextBlock Text="{x:Static lang:Lang.wIOUContractNo}" Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
+                        </StackPanel>
 
-                    
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Right" Margin="0,0,5,0">
+                            <TextBlock Text="{Binding wIOUContractNo}" Style="{StaticResource ScTable_DtlTextBlockStyle}" />
+
+                            <!--<StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{x:Static lang:Lang.txt10K}" Style="{StaticResource ScTable_DtlTextBlockStyle}" FontSize="10"/>
+                                <TextBlock Text="HKD" Style="{StaticResource ScTable_DtlTextBlockStyle}"  FontSize="10"/>
+                            </StackPanel>-->
+
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DockPanel LastChildFill="False" Width="300" Height="40">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                            <TextBlock Text="{x:Static lang:Lang.txtCreditPresetAmt}" Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
+                        </StackPanel>
+
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Right" Margin="0,0,5,0">
+                            <TextBlock Text="{Binding AgentCreditList.wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource ScTable_DtlTextBlockStyle}" />
+
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{x:Static lang:Lang.txt10K}" Style="{StaticResource ScTable_DtlTextBlockStyle}" FontSize="10"/>
+                                <TextBlock Text="HKD" Style="{StaticResource ScTable_DtlTextBlockStyle}"  FontSize="10"/>
+                            </StackPanel>
+
+                        </StackPanel>
+                    </DockPanel>
+
 
                 </StackPanel>
             </StackPanel>

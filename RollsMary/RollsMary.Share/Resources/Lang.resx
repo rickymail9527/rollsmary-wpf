@@ -24985,4 +24985,7 @@
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
   </data>
+  <data name="txtCreditPresetAmt" xml:space="preserve">
+    <value>臨時批額</value>
+  </data>
 </root>

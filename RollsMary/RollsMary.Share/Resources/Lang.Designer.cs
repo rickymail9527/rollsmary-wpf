@@ -21286,6 +21286,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 臨時批額.
+        /// </summary>
+        public static string txtCreditPresetAmt {
+            get {
+                return ResourceManager.GetString("txtCreditPresetAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貸款.
         /// </summary>
         public static string txtCreditRecord {

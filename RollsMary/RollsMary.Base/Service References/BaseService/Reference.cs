@@ -14679,6 +14679,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<int> wCreateDateDiffField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIOUContractNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsDirectCreditAccField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14895,6 +14898,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCreateDateDiffField.Equals(value) != true)) {
                     this.wCreateDateDiffField = value;
                     this.RaisePropertyChanged("wCreateDateDiff");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIOUContractNo {
+            get {
+                return this.wIOUContractNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIOUContractNoField, value) != true)) {
+                    this.wIOUContractNoField = value;
+                    this.RaisePropertyChanged("wIOUContractNo");
                 }
             }
         }
@@ -15639,7 +15655,10 @@ namespace RollsMary.Base.BaseService {
         private string wCommConditionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wIsHighDepositField;
+        private System.Nullable<decimal> wCreditCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHighDepositField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTtlRealOutStandingField;
@@ -15687,12 +15706,25 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wIsHighDeposit {
+        public System.Nullable<decimal> wCreditCapitalAmt {
+            get {
+                return this.wCreditCapitalAmtField;
+            }
+            set {
+                if ((this.wCreditCapitalAmtField.Equals(value) != true)) {
+                    this.wCreditCapitalAmtField = value;
+                    this.RaisePropertyChanged("wCreditCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHighDeposit {
             get {
                 return this.wIsHighDepositField;
             }
             set {
-                if ((object.ReferenceEquals(this.wIsHighDepositField, value) != true)) {
+                if ((this.wIsHighDepositField.Equals(value) != true)) {
                     this.wIsHighDepositField = value;
                     this.RaisePropertyChanged("wIsHighDeposit");
                 }
