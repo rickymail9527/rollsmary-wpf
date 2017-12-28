@@ -190,7 +190,7 @@
                                             Margin="10,0,0,0"
                                             HorizontalAlignment="Right"
                                             Command="{Binding SwitchFilter_Command}"
-                                            CommandParameter="MD_REP"
+                                            CommandParameter="MD_CONTACT"
                                             Style="{StaticResource ButtonStyle_MD_REP}" />
                                         <Button
                                             Width="20"
@@ -230,12 +230,12 @@
                                         <DataTemplate>
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Left" Orientation="Vertical">
-                                                    <StackPanel Margin="2,0,0,0" Orientation="Horizontal">
+                                                    <StackPanel Margin="2,10,0,0" Orientation="Horizontal">
 
                                                         <TextBlock
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarLargeSubject}"
-                                                            Text="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                                            Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
 
                                                     </StackPanel>
                                                     <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
@@ -249,11 +249,11 @@
                                                             Margin="2,0,0,0"
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarLargeSubject}"
-                                                            Text="{Binding wType}" />
+                                                            Text="{Binding wTypeName}" />
 
                                                     </StackPanel>
 
-                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowOther,Converter={StaticResource BoolToVisibilityConverter}}">
 
                                                         <TextBlock
                                                             HorizontalAlignment="Left"
@@ -270,10 +270,11 @@
 
                                                     </StackPanel>
 
+                                                    <!--其他-->
                                                     <StackPanel
                                                         Width="300"
                                                         Margin="5,0,0,0"
-                                                        Orientation="Horizontal">
+                                                        Orientation="Horizontal" Visibility="{Binding wShowOther,Converter={StaticResource BoolToVisibilityConverter}}">
 
                                                         <TextBlock
                                                             HorizontalAlignment="Left"
@@ -292,7 +293,7 @@
 
                                                     </StackPanel>
 
-                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal">
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowOther,Converter={StaticResource BoolToVisibilityConverter}}">
 
                                                         <TextBlock
                                                             HorizontalAlignment="Left"
@@ -308,6 +309,121 @@
                                                             Text="{Binding wUpdByName}" />
 
                                                     </StackPanel>
+
+                                                    <!--註場接觸跟進 txtMD_FLOOR-->
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowOnSite,Converter={StaticResource BoolToVisibilityConverter}}">
+                                      
+                                                        <TextBlock
+                                                            Margin="2,0,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarLargeSubject}"
+                                                            Text="{x:Static lang:Lang.txtStayContact}" />
+
+                                                    </StackPanel>
+
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowOnSite,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{x:Static lang:Lang.txtOwner}" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text=":" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{Binding wUpdByName}" />
+
+                                                    </StackPanel>
+                                                    
+                                                    <StackPanel
+                                                        Width="300"
+                                                        Margin="5,0,0,0"
+                                                        Orientation="Horizontal" Visibility="{Binding wShowOnSite,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{x:Static lang:Lang.txtMeetUpSimpleReport}" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text=":" />
+                                                        <TextBlock
+                                                            Width="250"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{Binding wOnSiteRemark}"
+                                                            TextWrapping="Wrap" />
+                                                    </StackPanel>
+
+                                                    <!--原跟進 txtMD_REP-->
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            Margin="2,0,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarLargeSubject}"
+                                                            Text="{x:Static lang:Lang.txtFollowContact}" />
+
+                                                    </StackPanel>
+                                                    
+                                                    <StackPanel Margin="5,0,0,0" Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{x:Static lang:Lang.txtOwner}" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text=":" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{Binding wFollowByName}" />
+
+                                                    </StackPanel>
+
+                                                    <StackPanel
+                                                        Width="300"
+                                                        Margin="5,0,0,0"
+                                                        Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{x:Static lang:Lang.txtMeetUpSimpleReport}" />
+                                                        <TextBlock
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text=":" />
+                                                        <TextBlock
+                                                            Width="250"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{Binding wFollowRemark}"
+                                                            TextWrapping="Wrap" />
+
+                                                    </StackPanel>
+
+                                                    <StackPanel
+                                                        Width="300"
+                                                        Margin="5,0,0,0"
+                                                        Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                        <TextBlock
+                                                            Width="250"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TextStyle_CRMBarGrayText}"
+                                                            Text="{Binding wFollowOption}"
+                                                            TextWrapping="Wrap" />
+
+                                                    </StackPanel>
+
+
 
 
                                                 </StackPanel>
