@@ -265,7 +265,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             string _str = "";
 
             foreach (var item in rst) {
-                _str += (_str != "" ? " | " : "") + item.wItemName;
+                _str += (_str != "" ? " | " : "") + item.wItemName + " X " + item.wQty;
 
             }
 

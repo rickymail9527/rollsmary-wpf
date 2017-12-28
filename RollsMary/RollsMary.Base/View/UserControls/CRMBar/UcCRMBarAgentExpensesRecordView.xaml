@@ -47,9 +47,9 @@
                                 <DataTemplate>
                                     <StackPanel Margin="5,0,0,5" Orientation="Vertical">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize3Bold}" TextWrapping="Wrap" Width="300"/>
-                                            <TextBlock Text=" X "  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
-                                            <TextBlock Text="{Binding wQty}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+                                            <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize3Bold}" TextWrapping="Wrap" Width="280"/>
+                                            <!--<TextBlock Text=" X "  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+                                            <TextBlock Text="{Binding wQty}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>-->
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{x:Static lang:Lang.txtCRMPlace}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize1}"/>
@@ -80,9 +80,9 @@
                                 <DataTemplate>
                                     <StackPanel Margin="5,0,0,5" Orientation="Vertical">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize3Gray}" TextWrapping="Wrap" Width="300"/>
-                                            <TextBlock Text=" X "  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2Gray}"/>
-                                            <TextBlock Text="{Binding wQty}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2Gray}"/>
+                                            <TextBlock Text="{Binding wItemName}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize3Gray}" TextWrapping="Wrap" Width="280"/>
+                                            <!--<TextBlock Text=" X "  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2Gray}"/>
+                                            <TextBlock Text="{Binding wQty}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize2Gray}"/>-->
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{x:Static lang:Lang.txtCRMPlace}"  HorizontalAlignment="Left" Style="{StaticResource TextStyle_CRMBarDataSize1Gray}"/>
