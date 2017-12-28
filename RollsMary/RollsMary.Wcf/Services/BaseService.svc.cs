@@ -2012,6 +2012,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentMeetUpV2Rp GetAgentMeetUpV2(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentMeetUpV2Rp _rp = new GetAgentMeetUpV2Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentMeetUpV2(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentPreferenceAndInterestRp GetAgentPreferenceAndInterest(GetAgentCRMBarByKeyRt pRt) {
             GetAgentPreferenceAndInterestRp _rp = new GetAgentPreferenceAndInterestRp();
 

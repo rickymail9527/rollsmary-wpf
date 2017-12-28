@@ -8,7 +8,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentMeetUpViewModel : ViewModelBase {
@@ -171,32 +170,27 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                 try {
 
-                    var _Task_MeetUp = __repository.GetAgentMeetUpAsync(_rt);
-                    var _Task_MeetUpDtl = __repository.GetAgentMeetUpDtlAsync(_rt);
+                    var _Task_MeetUp = __repository.GetAgentMeetUpV2Async(_rt);
 
-                    await Task.WhenAll(_Task_MeetUp, _Task_MeetUpDtl);
-
-                    GetAgentMeetUpRp _rtn = await _Task_MeetUp;
-                    GetAgentMeetUpDtlRp _rtn2 = await _Task_MeetUpDtl;
+                    GetAgentMeetUpV2Rp _rtn = await _Task_MeetUp;
 
 
-                    foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData.OrderByDescending(x => x.wCrtDt)) {
+                    foreach (SUNCRM_GetAgentMeetUpV2Result item in _rtn.wData) {
                         rst.Add(new MeetUpItem() {
                             RowID = item.RowID,
                             wCategory = item.wCategory,
-                            wCrtDt = item.wCrtDt,
-                            wStatus = item.wCategory == "COMP" ? "(" +
-                                AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title + ")" : "",
-                            wSubject = item.wSubject,
-                            wSubjectImagePath = GetSubjectImage(item.wCategory),
+                            wType = AgentMeetUpTypeLst.Options.Where(x => x.Key.Equals(item.wType)).Select(x => x.Title).FirstOrDefault() ?? "",
+                            wStatus = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.Title).FirstOrDefault() : "",
+                            wStatusColor = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.wDescr).FirstOrDefault() : "",
+                            wSubjectImagePath = GetSubjectImage(item.wType),
                             wUpdByName = item.wUpdByName,
                             wUpdDt = item.wUpdDt,
-                            MeetUpDtlItemList = GetMeetUpDtlItemList(_rtn2.wData.Where(x => x.RowID.Equals(item.RowID)).ToList())
+                            wRemark = item.wRemark,
+                            wSubCategory = item.wSubCategory
                         });
                     }
 
                     MeetUpItemList = rst;
-                    MeetUpItemListTmp = rst;
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
                 } finally {
@@ -225,21 +219,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             return imagePath + image;
         }
-        public List<MeetUpDtlItem> GetMeetUpDtlItemList(List<SUNCRM_GetAgentMeetUpDtlResult> pLst) {
-
-            List<MeetUpDtlItem> rst = new List<MeetUpDtlItem>();
-            foreach (SUNCRM_GetAgentMeetUpDtlResult item in pLst) {
-                rst.Add(new MeetUpDtlItem() {
-                    RowID = item.RowID,
-                    wSubject = item.wSubject,
-                    wCategory = item.wCategory,
-                    wComment = item.wComment
-                });
-            }
-            return rst;
-
-
-        }
     }
 
 
@@ -249,23 +228,20 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 }
 public class MeetUpItem {
     public long? RowID { get; set; }
-    public DateTime? wCrtDt { get; set; }
     public DateTime? wUpdDt { get; set; }
+    public string wType { get; set; }
     public string wSubjectImagePath { get; set; }
-    public string wSubject { get; set; }
     public string wCategory { get; set; }
+    public string wSubCategory { get; set; }
     public string wStatus { get; set; }
+    public string wStatusColor { get; set; }
     public string wUpdByName { get; set; }
-    public List<MeetUpDtlItem> MeetUpDtlItemList { get; set; }
-
-}
-
-public class MeetUpDtlItem {
-    public long? RowID { get; set; }
-    public string wCategory { get; set; }
-    public string wSubject { get; set; }
-    public string wComment { get; set; }
-
+    public string wRemark { get; set; }
+    public string wCategoryName {
+        get {
+            return string.IsNullOrEmpty(wSubCategory) ? wCategory : wCategory + " - " + wSubCategory;
+        }
+    }
 }
 
 
