@@ -30,7 +30,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public UcCRMBarAgentLastActivityViewModel() {
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
 
-            wTitle = Lang.txtAccountData;
+            wTitle = Lang.txtAccountAnalysis;
             wTitleImage = "/RollsMary.Share;Component/Resources/images/CRMBarImage/agent-data.png";
 
         }
