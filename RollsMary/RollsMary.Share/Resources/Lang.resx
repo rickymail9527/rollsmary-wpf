@@ -24143,7 +24143,7 @@
     <value>記錄</value>
   </data>
   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
-    <value>新代理跟進編輯</value>
+    <value>MD戶口批量編輯</value>
   </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
     <value>MD戶口批量管理</value>
