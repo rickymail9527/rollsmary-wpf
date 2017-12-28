@@ -2060,7 +2060,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public string GetAgentListForSMSFollowUser(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_FollowResult> pListSUNCRM_GetAgentListForSMS_Follow) {
             const string _fmt1 = "{0} - {1}";
-            const string _fmt2 = "- {0} ({1})";
+            const string _fmt2 = "- {0} ({1}):{2}";
             List<string> _followUser = new List<string>();
             string _rtnStr = string.Empty;
 
@@ -2069,7 +2069,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _followUser.Add(string.Format(_fmt1, s.wDeptCName, s.wTeamCName));
                     pListSUNCRM_GetAgentListForSMS_Follow.Where(q => q.wAgentCodeIn == pAgentCodeIn && q.wDeptRID == s.wDeptRID && q.wTeamRID == s.wTeamRID).ToList().ForEach(q => {
                         if (q.wUsrRID != null)
-                            _followUser.Add(string.Format(_fmt2, q.wUsrCName, Lang.txtMain));
+                            _followUser.Add(string.Format(_fmt2, q.wUsrCName, Lang.txtMain, q.wTel));
                     });
                 });
 
