@@ -15064,6 +15064,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 近12個月活躍月份.
+        /// </summary>
+        public static string txt12MthActive {
+            get {
+                return ResourceManager.GetString("txt12MthActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 近12個月最高轉碼數 :.
         /// </summary>
         public static string txt12TopChips {
@@ -26585,6 +26594,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHidden {
             get {
                 return ResourceManager.GetString("txtHidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (綠色=最高月份).
+        /// </summary>
+        public static string txtHighestMth_Green {
+            get {
+                return ResourceManager.GetString("txtHighestMth_Green", resourceCulture);
             }
         }
         

@@ -24988,4 +24988,11 @@
   <data name="txtCreditPresetAmt" xml:space="preserve">
     <value>臨時批額</value>
   </data>
+  <data name="txt12MthActive" xml:space="preserve">
+    <value>近12個月活躍月份</value>
+  </data>
+  <data name="txtHighestMth_Green" xml:space="preserve">
+    <value>(綠色=最高月份)</value>
+  </data>
+  
 </root>
