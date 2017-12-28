@@ -42,5 +42,7 @@ namespace RollsMary.Marketing.Service {
         Task<GetMD_AgentLocationDataAnalysisRp> GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt);
 
         Task<GetMD_AgentLocationDataAnalysisDtlRp> GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt);
+
+        Task<GetMD_AgentSpecialIdentityDataAnalysisRp> GetMD_AgentSpecialIdentityDataAnalysisAsync();
     }
 }

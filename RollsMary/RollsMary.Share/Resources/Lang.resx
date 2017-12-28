@@ -24784,4 +24784,7 @@
   <data name="txteTelbetRolling" xml:space="preserve">
   <value>好e投轉碼</value>
     </data>
+  <data name="txtMDChartSpecialIdentity" xml:space="preserve">
+  <value>特殊性質比例圖</value>
+</data>
 </root>

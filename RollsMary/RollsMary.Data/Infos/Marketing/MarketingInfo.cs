@@ -516,5 +516,21 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetMD_AgentSpecialIdentityDataAnalysisResult> GetMD_AgentSpecialIdentityDataAnalysis(ref string pMsg) {
+            List<GetMD_AgentSpecialIdentityDataAnalysisResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentSpecialIdentityDataAnalysis().ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentSpecialIdentityDataAnalysis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -29613,6 +29613,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特殊性質比例圖.
+        /// </summary>
+        public static string txtMDChartSpecialIdentity {
+            get {
+                return ResourceManager.GetString("txtMDChartSpecialIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 組別比較.
         /// </summary>
         public static string txtMDChartTeam {
