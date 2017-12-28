@@ -5056,7 +5056,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 該客人於戶口:{0} 客人:{1} 為黑名單.
+        ///   Looks up a localized string similar to 該客人: {0} 於戶口: {1} 客人: {2} 為黑名單.
         /// </summary>
         public static string global_msgInfoSimilarCustBlackList {
             get {

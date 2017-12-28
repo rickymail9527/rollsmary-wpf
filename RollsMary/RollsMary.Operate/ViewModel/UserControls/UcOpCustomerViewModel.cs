@@ -154,7 +154,6 @@ namespace RollsMary.Operate.View.UserControls {
         public string wCustCName {
             get { return __wCustCName; }
             set {
-
                 Set(() => wCustCName, ref __wCustCName, value);
                 if ((wCustomerRID ?? 0) == 0 && wIsEnabled)
                     wIsEnabledNickName = true;
@@ -166,6 +165,9 @@ namespace RollsMary.Operate.View.UserControls {
                     //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
                     if (CustomerDataFullLst.Where(q => q.wCustCName == value).Any()) {
                         wCustNickName = CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().wNickName;
+                        if (CustomerDataFullLst.Where(q => q.wCustCName == value).Select(s => s.wIsBlackList).FirstOrDefault() != 'Y') {
+                            GetCustomerMappingLst(CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().RowID);
+                        }
                     }
                 }
                 TextChanged(value);
@@ -284,15 +286,11 @@ namespace RollsMary.Operate.View.UserControls {
         private GetCustomerResult __CustomerData;
         public GetCustomerResult CustomerData {
             get {
-
                 return __CustomerData;
 
             }
             set {
                 Set(() => CustomerData, ref __CustomerData, value);
-                if (__CustomerData != null) {
-                    GetCustomerMappingLst();
-                }
 
             }
         }
@@ -307,6 +305,8 @@ namespace RollsMary.Operate.View.UserControls {
         private int __customerDataIndex = 0;
         public int CustomerDataIndex { get { return __customerDataIndex; } set { Set(() => CustomerDataIndex, ref __customerDataIndex, value); } }
 
+        private bool __IsShowBlackCustMessage = false;
+        public bool IsShowBlackCustMessage { get { return __IsShowBlackCustMessage; } set { Set(() => IsShowBlackCustMessage, ref __IsShowBlackCustMessage, value); } }
 
         private UcPhotoViewModel __ucPhotoVM_Popup;
         public UcPhotoViewModel UcPhotoVM_Popup {
@@ -456,16 +456,29 @@ namespace RollsMary.Operate.View.UserControls {
             }
         }
 
-        private async void GetCustomerMappingLst() {
+        private async void GetCustomerMappingLst(long custRID) {
 
             BlackCustomerMappingData = new GetCustomerMappingLstResult();
 
             GetCustomerMappingLstRt _rt = new GetCustomerMappingLstRt() {
-                pCustRID = CustomerData.RowID
+                pCustRID = custRID//CustomerData.RowID
             };
             GetCustomerMappingLstRp _rtn = await __repository.GetCustomerMappingLst(_rt);
             if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
                 BlackCustomerMappingData = _rtn.wLst.Where(r => (r.wMappingCustRID != wCustomerRID && (r.wIsBlackList == 'Y' || r.wMappingIsBlackList == 'Y'))).FirstOrDefault();
+                string _orgCust = _rtn.wLst.Where(r => r.wLevel == 0).Select(s => s.wCustCName).FirstOrDefault();
+                if (IsShowBlackCustMessage && wCustomerRID > 0 && _orgCust == wCustCName && BlackCustomerMappingData != null && BlackCustomerMappingData.RowID > 0) {
+                    string _agentInfo = string.Empty;
+                    string _custInfo = string.Empty;
+                    if (BlackCustomerMappingData.wIsBlackList == 'Y') {
+                        _agentInfo = BlackCustomerMappingData.wAgentCode_Display + " " + BlackCustomerMappingData.wAgentCName;
+                        _custInfo = BlackCustomerMappingData.wCustCName;
+                    } else if (BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                        _agentInfo = BlackCustomerMappingData.wMappingAgentCode_Display + " " + BlackCustomerMappingData.wMappingAgentCName;
+                        _custInfo = BlackCustomerMappingData.wMappingCustCName;
+                    }
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _orgCust, _agentInfo, _custInfo));
+                }
 
             }
         }

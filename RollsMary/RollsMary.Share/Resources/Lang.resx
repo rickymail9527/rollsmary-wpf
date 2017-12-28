@@ -24338,7 +24338,7 @@
     <value>預設倉庫</value>
   </data>
   <data name="global_msgInfoSimilarCustBlackList" xml:space="preserve">
-    <value>該客人於戶口:{0} 客人:{1} 為黑名單</value>
+    <value>該客人: {0} 於戶口: {1} 客人: {2} 為黑名單</value>
   </data>
   <data name="txtSimilarCustMappingInfo" xml:space="preserve">
     <value>關聯相似客人</value>

@@ -176,7 +176,7 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
             //Task #37422 黑名單客人不能開新營運數(營運單)
-            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerDataFullLst != null && UcCustomerVM.CustomerDataFullLst.Where(r => r.RowID == UcCustomerVM.wCustomerRID).Select(s => s.wIsBlackList).FirstOrDefault() == 'Y') {
                 ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
                 return false;
             }
@@ -193,7 +193,7 @@ namespace RollsMary.Operate.ViewModel {
                     _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
                 }
 
-                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, UcCustomerVM.wCustCName, _agentInfo, _custInfo));
                 return false;
             }
 
@@ -1957,6 +1957,9 @@ namespace RollsMary.Operate.ViewModel {
                     } else {
                         UcGameSiteVM.wTitleField = OperateTranDtl.wGameSiteName;
                     }
+                    if (OperateTranDtl.RowID <= 0) {
+                        UcCustomerVM.IsShowBlackCustMessage = true;
+                    }
 
                     //因為TranComp要跟局數，而局數要從OperateTranDtl取得，所以修改到此
                     LoadOpTranComp();
@@ -3609,26 +3612,31 @@ namespace RollsMary.Operate.ViewModel {
             switch (e.PropertyName) {
                 case "wCustCName":
                     LoadOpCustPhotoDtl();
-                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                    GetCustomerResult _selectedData = new GetCustomerResult();
+                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerDataFullLst != null) {
+                        _selectedData = UcCustomerVM.CustomerDataFullLst.Where(r => r.RowID == UcCustomerVM.wCustomerRID).FirstOrDefault();
+                    }
+                    if (_selectedData != null && _selectedData.wIsBlackList == 'Y') {
                         VischkBlackList = Visibility.Visible;
                         if (OperateTranDtl.RowID <= 0) {
-                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, UcCustomerVM.CustomerData.wCustCName, UcCustomerVM.CustomerData.wBlackListRemark));
+                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, _selectedData.wCustCName, _selectedData.wBlackListRemark));
                         }
 
                     } else {
                         VischkBlackList = Visibility.Collapsed;
-                        if (OperateTranDtl.RowID <= 0 && UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
-                            string _agentInfo = string.Empty;
-                            string _custInfo = string.Empty;
-                            if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
-                                _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
-                                _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
-                            } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
-                                _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
-                                _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
-                            }
-                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
-                        }
+                        //轉移到UcOpCustomerViewModel.GetCustomerMappingLst裡面
+                        //if (OperateTranDtl.RowID <= 0 && UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
+                        //    string _agentInfo = string.Empty;
+                        //    string _custInfo = string.Empty;
+                        //    if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
+                        //        _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
+                        //        _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
+                        //    } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                        //        _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
+                        //        _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
+                        //    }
+                        //    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
+                        //}
 
 
                     }
