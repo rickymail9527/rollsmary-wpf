@@ -180,7 +180,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     GetAgentMeetUpDtlRp _rtn2 = await _Task_MeetUpDtl;
 
 
-                    foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData) {
+                    foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData.OrderByDescending(x => x.wCrtDt)) {
                         rst.Add(new MeetUpItem() {
                             RowID = item.RowID,
                             wCategory = item.wCategory,
