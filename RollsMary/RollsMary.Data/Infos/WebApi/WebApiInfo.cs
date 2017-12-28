@@ -6849,6 +6849,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        // 1.16  Get CHIPI Detail (存單明細)
+        public List<SUN_GetChipiDtlResult> SUN_GetChipiDtl(SUN_GetCHIPIDetailRt pRt, ref string pMsg) {
+            List<SUN_GetChipiDtlResult> _rtnList = new List<SUN_GetChipiDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+
+                    _dc.CommandTimeout = 180;
+
+                    _rtnList = _dc.SUN_GetChipiDtl(pRt.agent_codein, pRt.currency_code, pRt.yearmth).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUN_GetChipiDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         public List<SUN_GetShareRollingRankResult> SUN_GetShareRollingRank(SUN_ShareRollingRankRt pRt, ref string pMsg) {
             List<SUN_GetShareRollingRankResult> _rtnList = new List<SUN_GetShareRollingRankResult>();
