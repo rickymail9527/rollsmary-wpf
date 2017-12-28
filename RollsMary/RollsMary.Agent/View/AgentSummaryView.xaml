@@ -1061,7 +1061,7 @@
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
+                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" Width="100"/>
                                 </Border>
                             </Border>
 
