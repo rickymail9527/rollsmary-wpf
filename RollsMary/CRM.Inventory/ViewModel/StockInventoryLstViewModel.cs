@@ -538,7 +538,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockInventorySummaryLstRp _u = __repository.GetStockInventorySummaryLst(_rt);
                 if (_u.msg == "OK") {
@@ -581,7 +582,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 9999 });
+                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 9999 , bIp = LoginInfo.wCurrentIp });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.ToList())
@@ -599,7 +600,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 , bIp = LoginInfo.wCurrentIp });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
@@ -617,7 +618,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetItemLstRp _rp = __repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
+                GetItemLstRp _rp = __repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemLstResult result in _rp.wLst.ToList())
@@ -813,7 +814,8 @@ namespace CRM.Inventory.ViewModel {
                     pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 /*GetPurchaseDtlLstByItemRt _rt = new GetPurchaseDtlLstByItemRt() {
                     pWarehouseRid = StockInventoryLstResult.wWarehouseRid,
@@ -867,7 +869,8 @@ namespace CRM.Inventory.ViewModel {
                     pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockAdjustmentDtlLstByItemRp _u = __repository.GetStockAdjustmentDtlLstByItem(_rt);
                 if (_u.msg == "OK") {
@@ -908,7 +911,8 @@ namespace CRM.Inventory.ViewModel {
                     pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockMovementDtlLstByItemRp _u = __repository.GetStockMovementDtlLstByItem(_rt);
                 if (_u.msg == "OK") {
@@ -950,7 +954,8 @@ namespace CRM.Inventory.ViewModel {
                     pItemRid = StockInventorySummaryLstResult.wItemRid,
                     pLang = LoginInfo.wUsrSysLang,
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockSalesDtlLstByItemRp _u = __repository.GetStockSalesDtlLstByItem(_rt);
                 if (_u.msg == "OK") {

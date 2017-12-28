@@ -223,7 +223,8 @@ namespace CRM.Inventory.ViewModel {
                     pName = "",
                     pStatus = ' ',
                     pPageNum = 1,
-                    pPageSize = int.MaxValue
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemCategoryLstRp _r = __repository.GetItemCategoryLst(_categoryRt);
                 if (_r != null && _r.wRecordCount > 0) {
@@ -239,7 +240,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemLstRp _u = __repository.GetItemLst(_rt);
                 if (_u.msg == "OK") {
@@ -290,7 +292,7 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
 
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999 });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });

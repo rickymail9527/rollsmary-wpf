@@ -399,7 +399,7 @@ namespace CRM.Inventory.ViewModel {
         public ActionInventoryStockMovementRt ActionInventoryStockMovementData {
             get {
                 if (__ActionInventoryStockMovementData == null) {
-                    __ActionInventoryStockMovementData = new ActionInventoryStockMovementRt();
+                    __ActionInventoryStockMovementData = new ActionInventoryStockMovementRt() { bIp = LoginInfo.wCurrentIp };
                 }
                 return __ActionInventoryStockMovementData;
             }
@@ -650,6 +650,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockMovementResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockMovementRp _rp = _repository.SetStockMovement(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -692,7 +693,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetStockMovementRp _u = _repository.GetStockMovement(new GetStockMovementRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -755,7 +757,7 @@ namespace CRM.Inventory.ViewModel {
                     List<GetStockMovementItemLstResult> _itemlst = new List<GetStockMovementItemLstResult>();
 
                     foreach (GetStockMovementDtlLstResult _rc in StockMovementDtlLstData.ToList()) {
-                        GetStockMovementItemLstRp _rp = _repository.GetStockMovementItemLst(new GetStockMovementItemLstRt { pStockMovementDtlRid = _rc.RowID, pLang = LoginInfo.wUsrSysLang, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+                        GetStockMovementItemLstRp _rp = _repository.GetStockMovementItemLst(new GetStockMovementItemLstRt { pStockMovementDtlRid = _rc.RowID, pLang = LoginInfo.wUsrSysLang, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                         _itemlst = new List<GetStockMovementItemLstResult>();
                         if (_rp != null && _rp.wLst.Count() > 0) {
                             foreach (GetStockMovementItemLstResult _itemRec in _rp.wLst.ToList()) {
@@ -788,13 +790,14 @@ namespace CRM.Inventory.ViewModel {
         private GetStockMovementDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             try {
 
-                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
+                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
                 GetStockMovementDtlLstRt _rt = new GetStockMovementDtlLstRt() {
                     pStockMovementRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockMovementDtlLstRp _u = _repository.GetStockMovementDtlLst(_rt);
                 if (_u.msg == "OK") {
@@ -981,7 +984,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockMovementResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
-
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pDtlLst = ActionInventoryStockMovementData.pDtlLst;
                 _rt.pItemLst = ActionInventoryStockMovementData.pItemLst;
 
@@ -1105,7 +1108,7 @@ namespace CRM.Inventory.ViewModel {
                 string _processType = "INVENTORY_MOVEMENT";
 
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedMovementStatus), Key = SelectedMovementStatus });
@@ -1132,7 +1135,7 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
 
                 if (!string.IsNullOrEmpty(_currentDeptCd) && _currentServiceCounter > 0) {
-                    GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                    GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         if (LoginInfo.wDept == "CENTRALPURCHASE") {
                             //if (SelectedServiceCounter == null || SelectedServiceCounter.Key == "") {
@@ -1195,7 +1198,7 @@ namespace CRM.Inventory.ViewModel {
 
                 AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
 
-                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid))).ToList()) {
                         WarehouseLstResultData.Add(result);

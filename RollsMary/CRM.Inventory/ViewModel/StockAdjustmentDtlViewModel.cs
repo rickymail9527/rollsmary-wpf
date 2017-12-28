@@ -176,7 +176,7 @@ namespace CRM.Inventory.ViewModel {
         public ActionInventoryStockAdjustmentRt ActionInventoryStockAdjustmentData {
             get {
                 if (__ActionInventoryStockAdjustmentData == null) {
-                    __ActionInventoryStockAdjustmentData = new ActionInventoryStockAdjustmentRt();
+                    __ActionInventoryStockAdjustmentData = new ActionInventoryStockAdjustmentRt() { bIp = LoginInfo.wCurrentIp };
                 }
                 return __ActionInventoryStockAdjustmentData;
             }
@@ -388,6 +388,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockAdjustmentResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockAdjustmentRp _rp = _repository.SetStockAdjustment(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -477,7 +478,7 @@ namespace CRM.Inventory.ViewModel {
                 Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
             }
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-                (string.Equals(StockAdjustmentResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
+                (string.Equals(StockAdjustmentResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)) && StockAdjustmentResultData.wAdjustmentStatus != "COMPLETE");
 
             // If Not Current Department Login (Read Only)
             if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
@@ -509,7 +510,8 @@ namespace CRM.Inventory.ViewModel {
             try {
                 if (IsInitState) {
                     GetStockAdjustmentRt _rt = new GetStockAdjustmentRt() {
-                        pRowID = pRowID
+                        pRowID = pRowID,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     GetStockAdjustmentRp _u = _repository.GetStockAdjustment(_rt);
                     if (_u.msg == "OK") {
@@ -581,7 +583,7 @@ namespace CRM.Inventory.ViewModel {
                     List<GetStockAdjustmentItemLstResult> _itemlst = new List<GetStockAdjustmentItemLstResult>();
 
                     foreach (GetStockAdjustmentDtlLstResult _rc in StockAdjustmentDtlLstData.ToList()) {
-                        GetStockAdjustmentItemLstRp _rp = _repository.GetStockAdjustmentItemLst(new GetStockAdjustmentItemLstRt { pStockAdjustmentDtlRid = _rc.RowID, pLang = LoginInfo.wUsrSysLang, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+                        GetStockAdjustmentItemLstRp _rp = _repository.GetStockAdjustmentItemLst(new GetStockAdjustmentItemLstRt { pStockAdjustmentDtlRid = _rc.RowID, pLang = LoginInfo.wUsrSysLang, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                         if (_rp != null && _rp.wLst.Count() > 0) {
                             foreach (GetStockAdjustmentItemLstResult _itemRec in _rp.wLst.ToList()) {
                                 _itemlst.Add(_itemRec);
@@ -614,13 +616,14 @@ namespace CRM.Inventory.ViewModel {
 
         private GetStockAdjustmentDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
             try {
-                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999 });
+                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
                 GetStockAdjustmentDtlLstRt _rt = new GetStockAdjustmentDtlLstRt() {
                     pStockAdjustmentRid = pRowID,
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockAdjustmentDtlLstRp _u = _repository.GetStockAdjustmentDtlLst(_rt);
                 if (_u.msg == "OK") {
@@ -737,7 +740,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.pDtlLst = ActionInventoryStockAdjustmentData.pDtlLst;
                 _rt.pItemLst = ActionInventoryStockAdjustmentData.pItemLst;
-
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionInventoryStockAdjustmentRp _rp = _repository.ActionInventoryStockAdjustment(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -813,7 +816,7 @@ namespace CRM.Inventory.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "INVENTORY_ADJUSTMENT";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedAdjustmentStatus), Key = SelectedAdjustmentStatus });
                 _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(SelectedAdjustmentStatus)).FirstOrDefault().wTitle, Key = SelectedAdjustmentStatus });
@@ -853,7 +856,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 999,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
                 if (_u.msg == "OK") {

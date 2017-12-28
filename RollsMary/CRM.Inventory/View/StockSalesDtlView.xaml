@@ -731,7 +731,7 @@
                                                                             MinWidth="30"
                                                                             IsEnabled="{Binding wIsEnableConfirmQty}"
                                                                             Style="{StaticResource TextBoxStyle_Text}"
-                                                                            Text="{Binding wConfirmQty, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                                            Text="{Binding wConfirmQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                                                     </StackPanel>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
