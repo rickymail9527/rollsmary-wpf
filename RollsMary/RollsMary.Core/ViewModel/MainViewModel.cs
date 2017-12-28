@@ -1860,6 +1860,7 @@ namespace RollsMary.Core.ViewModel {
                         //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶  
 
                         if (SysInfo.CiscoAppIVR.IsPassReset) {
+                            SysInfo.IVR = new IVRModel();
                             SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                             SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                             SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
@@ -1871,6 +1872,7 @@ namespace RollsMary.Core.ViewModel {
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶
+                        SysInfo.IVR = new IVRModel();
                         SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                         SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                         SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;

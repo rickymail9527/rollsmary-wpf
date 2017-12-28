@@ -1178,6 +1178,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         ((Model.ActionByModel)ParamIn).pIVRpw = _symCrpt.Encrypt(_ivrPwd);
 
                         //Update IVR
+                        SysInfo.IVR = new IVRModel();
                         SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                         SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
                         SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
@@ -1262,6 +1263,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
 
                                     //Update IVR
+                                    SysInfo.IVR = new IVRModel();
                                     SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                                     SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
                                     SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
@@ -1375,6 +1377,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     ((Model.ActionByModel)ParamIn).pIVRpw = _rp.wLst.FirstOrDefault().pwd;
 
                                     //Update IVR
+                                    SysInfo.IVR = new IVRModel();
                                     SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                                     SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
                                     SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
@@ -2720,6 +2723,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ((Model.ActionByModel)ParamIn).pAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
                 ((Model.ActionByModel)ParamIn).pIVRpw = _decryptedPIN;
 
+                SysInfo.IVR = new IVRModel();
                 SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                 SysInfo.IVR.wAgentCodeIn = __PageAgentCodeIn;
                 SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
