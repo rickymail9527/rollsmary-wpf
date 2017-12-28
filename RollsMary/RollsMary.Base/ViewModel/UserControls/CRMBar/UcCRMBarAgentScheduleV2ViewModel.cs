@@ -881,7 +881,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                     //}
 
-                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr)));
+                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr) || (x.wCategoryType == "REQUEST" && wCategoryFilterStr == "COMPLAIN")));
 
                     foreach (var item in Share.Global.OptionLst.ScheduleLocationOptLst.OptionsAll) {
                         if (item.Key == "" || (item.Key == "Other" && AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr)).Any())
@@ -1176,6 +1176,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             */
 
             switch (pStatus) {
+                case null:
+                    _rtn = "Transparent";
+                    break;
                 case "離場":
                 case "已領取":
                 case "已處理":
