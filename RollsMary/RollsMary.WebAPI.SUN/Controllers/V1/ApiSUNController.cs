@@ -845,7 +845,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.currency_code = "";
 
                     if (string.IsNullOrEmpty(_rp.yearmth))
-                        _rp.currency_code = "";
+                        _rp.yearmth = "";
                 }
                 if (_isValid) {
                     List<SUN_GetChipiDtlResult> _resultLst = _webApiInfo.SUN_GetChipiDtl(_rp, ref __errMsg);
