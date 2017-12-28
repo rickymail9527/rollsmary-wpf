@@ -3088,6 +3088,9 @@ namespace RollsMary.Agent.AgentService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3186,6 +3189,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }

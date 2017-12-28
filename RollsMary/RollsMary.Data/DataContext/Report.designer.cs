@@ -2610,18 +2610,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptEasyBetRollingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptEasyBetRollingSumByCage")]
-		public ISingleResult<GetRptEasyBetRollingSumByCageResult> GetRptEasyBetRollingSumByCage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
-			return ((ISingleResult<GetRptEasyBetRollingSumByCageResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayCommissionSummary")]
 		public ISingleResult<GetBPlayCommissionSummaryResult> GetBPlayCommissionSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTryRun)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pTryRun);
 			return ((ISingleResult<GetBPlayCommissionSummaryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptEasyBetRollingSumByCage")]
+		public ISingleResult<GetRptEasyBetRollingSumByCageResult> GetRptEasyBetRollingSumByCage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<GetRptEasyBetRollingSumByCageResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -146251,284 +146251,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptEasyBetRollingSumByCageResult
-	{
-		
-		private string _wCageCName;
-		
-		private System.Nullable<decimal> _wCashRoll;
-		
-		private System.Nullable<decimal> _wCIOURoll;
-		
-		private System.Nullable<decimal> _wIOURoll;
-		
-		private System.Nullable<decimal> _wMCashRoll;
-		
-		private System.Nullable<decimal> _wCapitalRoll;
-		
-		private System.Nullable<decimal> _wMIRoll;
-		
-		private System.Nullable<decimal> _wRollSum;
-		
-		private System.Nullable<decimal> _wCashRollBE;
-		
-		private System.Nullable<decimal> _wCIOURollBE;
-		
-		private System.Nullable<decimal> _wIOURollBE;
-		
-		private System.Nullable<decimal> _wMCashRollBE;
-		
-		private System.Nullable<decimal> _wCapitalRollBE;
-		
-		private System.Nullable<decimal> _wMIRollBE;
-		
-		private System.Nullable<decimal> _wRollSumBE;
-		
-		public GetRptEasyBetRollingSumByCageResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
-		public string wCageCName
-		{
-			get
-			{
-				return this._wCageCName;
-			}
-			set
-			{
-				if ((this._wCageCName != value))
-				{
-					this._wCageCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCashRoll
-		{
-			get
-			{
-				return this._wCashRoll;
-			}
-			set
-			{
-				if ((this._wCashRoll != value))
-				{
-					this._wCashRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCIOURoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCIOURoll
-		{
-			get
-			{
-				return this._wCIOURoll;
-			}
-			set
-			{
-				if ((this._wCIOURoll != value))
-				{
-					this._wCIOURoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wIOURoll
-		{
-			get
-			{
-				return this._wIOURoll;
-			}
-			set
-			{
-				if ((this._wIOURoll != value))
-				{
-					this._wIOURoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMCashRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMCashRoll
-		{
-			get
-			{
-				return this._wMCashRoll;
-			}
-			set
-			{
-				if ((this._wMCashRoll != value))
-				{
-					this._wMCashRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCapitalRoll
-		{
-			get
-			{
-				return this._wCapitalRoll;
-			}
-			set
-			{
-				if ((this._wCapitalRoll != value))
-				{
-					this._wCapitalRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMIRoll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMIRoll
-		{
-			get
-			{
-				return this._wMIRoll;
-			}
-			set
-			{
-				if ((this._wMIRoll != value))
-				{
-					this._wMIRoll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSum", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRollSum
-		{
-			get
-			{
-				return this._wRollSum;
-			}
-			set
-			{
-				if ((this._wRollSum != value))
-				{
-					this._wRollSum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCashRollBE
-		{
-			get
-			{
-				return this._wCashRollBE;
-			}
-			set
-			{
-				if ((this._wCashRollBE != value))
-				{
-					this._wCashRollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCIOURollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCIOURollBE
-		{
-			get
-			{
-				return this._wCIOURollBE;
-			}
-			set
-			{
-				if ((this._wCIOURollBE != value))
-				{
-					this._wCIOURollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wIOURollBE
-		{
-			get
-			{
-				return this._wIOURollBE;
-			}
-			set
-			{
-				if ((this._wIOURollBE != value))
-				{
-					this._wIOURollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMCashRollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMCashRollBE
-		{
-			get
-			{
-				return this._wMCashRollBE;
-			}
-			set
-			{
-				if ((this._wMCashRollBE != value))
-				{
-					this._wMCashRollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalRollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCapitalRollBE
-		{
-			get
-			{
-				return this._wCapitalRollBE;
-			}
-			set
-			{
-				if ((this._wCapitalRollBE != value))
-				{
-					this._wCapitalRollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMIRollBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMIRollBE
-		{
-			get
-			{
-				return this._wMIRollBE;
-			}
-			set
-			{
-				if ((this._wMIRollBE != value))
-				{
-					this._wMIRollBE = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSumBE", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRollSumBE
-		{
-			get
-			{
-				return this._wRollSumBE;
-			}
-			set
-			{
-				if ((this._wRollSumBE != value))
-				{
-					this._wRollSumBE = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetBPlayCommissionSummaryResult
 	{
 		
@@ -146892,6 +146614,302 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wSettleCommission != value))
 				{
 					this._wSettleCommission = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptEasyBetRollingSumByCageResult
+	{
+		
+		private string _wCageCName;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wCashRoll;
+		
+		private System.Nullable<decimal> _wCIOURoll;
+		
+		private System.Nullable<decimal> _wIOURoll;
+		
+		private System.Nullable<decimal> _wMCashRoll;
+		
+		private System.Nullable<decimal> _wCapitalRoll;
+		
+		private System.Nullable<decimal> _wMIRoll;
+		
+		private System.Nullable<decimal> _wRollSum;
+		
+		private System.Nullable<decimal> _wCashRollBE;
+		
+		private System.Nullable<decimal> _wCIOURollBE;
+		
+		private System.Nullable<decimal> _wIOURollBE;
+		
+		private System.Nullable<decimal> _wMCashRollBE;
+		
+		private System.Nullable<decimal> _wCapitalRollBE;
+		
+		private System.Nullable<decimal> _wMIRollBE;
+		
+		private System.Nullable<decimal> _wRollSumBE;
+		
+		public GetRptEasyBetRollingSumByCageResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCashRoll
+		{
+			get
+			{
+				return this._wCashRoll;
+			}
+			set
+			{
+				if ((this._wCashRoll != value))
+				{
+					this._wCashRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCIOURoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCIOURoll
+		{
+			get
+			{
+				return this._wCIOURoll;
+			}
+			set
+			{
+				if ((this._wCIOURoll != value))
+				{
+					this._wCIOURoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wIOURoll
+		{
+			get
+			{
+				return this._wIOURoll;
+			}
+			set
+			{
+				if ((this._wIOURoll != value))
+				{
+					this._wIOURoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMCashRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMCashRoll
+		{
+			get
+			{
+				return this._wMCashRoll;
+			}
+			set
+			{
+				if ((this._wMCashRoll != value))
+				{
+					this._wMCashRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCapitalRoll
+		{
+			get
+			{
+				return this._wCapitalRoll;
+			}
+			set
+			{
+				if ((this._wCapitalRoll != value))
+				{
+					this._wCapitalRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMIRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMIRoll
+		{
+			get
+			{
+				return this._wMIRoll;
+			}
+			set
+			{
+				if ((this._wMIRoll != value))
+				{
+					this._wMIRoll = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSum", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollSum
+		{
+			get
+			{
+				return this._wRollSum;
+			}
+			set
+			{
+				if ((this._wRollSum != value))
+				{
+					this._wRollSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashRollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCashRollBE
+		{
+			get
+			{
+				return this._wCashRollBE;
+			}
+			set
+			{
+				if ((this._wCashRollBE != value))
+				{
+					this._wCashRollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCIOURollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCIOURollBE
+		{
+			get
+			{
+				return this._wCIOURollBE;
+			}
+			set
+			{
+				if ((this._wCIOURollBE != value))
+				{
+					this._wCIOURollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOURollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wIOURollBE
+		{
+			get
+			{
+				return this._wIOURollBE;
+			}
+			set
+			{
+				if ((this._wIOURollBE != value))
+				{
+					this._wIOURollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMCashRollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMCashRollBE
+		{
+			get
+			{
+				return this._wMCashRollBE;
+			}
+			set
+			{
+				if ((this._wMCashRollBE != value))
+				{
+					this._wMCashRollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalRollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCapitalRollBE
+		{
+			get
+			{
+				return this._wCapitalRollBE;
+			}
+			set
+			{
+				if ((this._wCapitalRollBE != value))
+				{
+					this._wCapitalRollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMIRollBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMIRollBE
+		{
+			get
+			{
+				return this._wMIRollBE;
+			}
+			set
+			{
+				if ((this._wMIRollBE != value))
+				{
+					this._wMIRollBE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSumBE", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollSumBE
+		{
+			get
+			{
+				return this._wRollSumBE;
+			}
+			set
+			{
+				if ((this._wRollSumBE != value))
+				{
+					this._wRollSumBE = value;
 				}
 			}
 		}
