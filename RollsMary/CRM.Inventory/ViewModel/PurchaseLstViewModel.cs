@@ -629,7 +629,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wTime,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                          new SearchPanelModel {
