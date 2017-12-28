@@ -18737,6 +18737,12 @@ namespace RollsMary.Base.BaseService {
         private string wItemNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wPurchaseDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPurchaseLotNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wPurchaseRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18773,6 +18779,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wItemNameField, value) != true)) {
                     this.wItemNameField = value;
                     this.RaisePropertyChanged("wItemName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wPurchaseDateTime {
+            get {
+                return this.wPurchaseDateTimeField;
+            }
+            set {
+                if ((this.wPurchaseDateTimeField.Equals(value) != true)) {
+                    this.wPurchaseDateTimeField = value;
+                    this.RaisePropertyChanged("wPurchaseDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPurchaseLotNo {
+            get {
+                return this.wPurchaseLotNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPurchaseLotNoField, value) != true)) {
+                    this.wPurchaseLotNoField = value;
+                    this.RaisePropertyChanged("wPurchaseLotNo");
                 }
             }
         }
