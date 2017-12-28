@@ -64972,6 +64972,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 凍結柴本金(萬).
+        /// </summary>
+        public static string wHoldIOUAmount_10K_V2 {
+            get {
+                return ResourceManager.GetString("wHoldIOUAmount_10K_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍柴本金(萬).
         /// </summary>
         public static string wHoldIOUAmount_10K1 {
@@ -64990,11 +64999,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 凍結柴(萬).
+        /// </summary>
+        public static string wHoldIOUAmountDiff_10K_V2 {
+            get {
+                return ResourceManager.GetString("wHoldIOUAmountDiff_10K_V2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍柴倘欠(萬).
         /// </summary>
         public static string wHoldIOUOutstanding_10K {
             get {
                 return ResourceManager.GetString("wHoldIOUOutstanding_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結柴本金倘欠(萬).
+        /// </summary>
+        public static string wHoldIOUOutstanding_10K_V2 {
+            get {
+                return ResourceManager.GetString("wHoldIOUOutstanding_10K_V2", resourceCulture);
             }
         }
         
@@ -65013,6 +65040,15 @@ namespace RollsMary.Share.Resources {
         public static string wHoldIOUOutstandingDiff_10K {
             get {
                 return ResourceManager.GetString("wHoldIOUOutstandingDiff_10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍結柴倘欠(萬).
+        /// </summary>
+        public static string wHoldIOUOutstandingDiff_10K_V2 {
+            get {
+                return ResourceManager.GetString("wHoldIOUOutstandingDiff_10K_V2", resourceCulture);
             }
         }
         

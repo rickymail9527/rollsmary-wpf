@@ -24988,4 +24988,16 @@
   <data name="txtRealName" xml:space="preserve">
   <value>實名</value>
 </data>
+ <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
+    <value>凍結柴本金(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstanding_10K_V2" xml:space="preserve">
+    <value>凍結柴本金倘欠(萬)</value>
+  </data>
+  <data name="wHoldIOUAmountDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstandingDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴倘欠(萬)</value>
+  </data>
 </root>

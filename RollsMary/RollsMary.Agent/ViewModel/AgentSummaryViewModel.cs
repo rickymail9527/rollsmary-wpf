@@ -4666,11 +4666,11 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wOutstanding_V2_NS = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_NSettle") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding_V2_Store = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //Type
             GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
