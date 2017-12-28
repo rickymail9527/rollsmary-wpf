@@ -24998,7 +24998,7 @@
     <value>(綠色=最高月份)</value>
   </data>
   <data name="txtMD_VISFATOR" xml:space="preserve">
-    <value>到訪因素</value>
+    <value>到訪因素/途徑</value>
   </data>
   <data name="txtMD_TRANFOLLOW" xml:space="preserve">
     <value>轉介原跟進</value>
@@ -25010,7 +25010,7 @@
     <value>本場接觸戶口身份</value>
   </data>
   <data name="txtMD_SWITCHEDCOMM" xml:space="preserve">
-    <value>已交換通訊</value>
+    <value>交換通訊</value>
   </data>
 
 </root>

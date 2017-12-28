@@ -272,7 +272,7 @@
 
                                                     <!--其他-->
                                                     <StackPanel
-                                                        Width="300"
+                                                        Width="250"
                                                         Margin="5,0,0,0"
                                                         Orientation="Horizontal" Visibility="{Binding wShowOther,Converter={StaticResource BoolToVisibilityConverter}}">
 
@@ -285,7 +285,7 @@
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text=":" />
                                                         <TextBlock
-                                                            Width="250"
+                                                            Width="200"
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text="{Binding wRemark}"
@@ -339,7 +339,7 @@
                                                     </StackPanel>
                                                     
                                                     <StackPanel
-                                                        Width="300"
+                                                        Width="250"
                                                         Margin="5,0,0,0"
                                                         Orientation="Horizontal" Visibility="{Binding wShowOnSite,Converter={StaticResource BoolToVisibilityConverter}}">
 
@@ -352,7 +352,7 @@
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text=":" />
                                                         <TextBlock
-                                                            Width="250"
+                                                            Width="200"
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text="{Binding wOnSiteRemark}"
@@ -388,7 +388,7 @@
                                                     </StackPanel>
 
                                                     <StackPanel
-                                                        Width="300"
+                                                        Width="250"
                                                         Margin="5,0,0,0"
                                                         Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
 
@@ -401,7 +401,7 @@
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text=":" />
                                                         <TextBlock
-                                                            Width="250"
+                                                            Width="200"
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text="{Binding wFollowRemark}"
@@ -410,12 +410,12 @@
                                                     </StackPanel>
 
                                                     <StackPanel
-                                                        Width="300"
+                                                        Width="250"
                                                         Margin="5,0,0,0"
                                                         Orientation="Horizontal" Visibility="{Binding wShowFollow,Converter={StaticResource BoolToVisibilityConverter}}">
 
                                                         <TextBlock
-                                                            Width="250"
+                                                            Width="200"
                                                             HorizontalAlignment="Left"
                                                             Style="{StaticResource TextStyle_CRMBarGrayText}"
                                                             Text="{Binding wFollowOption}"
