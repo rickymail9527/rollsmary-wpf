@@ -2117,8 +2117,10 @@ namespace RollsMary.Web.Api_For_SunCity {
                 }
 
                 if (_checkSuccess) {
-                    if (_cust.wTelbSMS != __custTelSms) {
-                        _telSMSHasUpdate = true;
+                    if (!string.IsNullOrEmpty(__custTelSms)) {
+                        if (_cust.wTelbSMS != __custTelSms) {
+                            _telSMSHasUpdate = true;
+                        }
                     }
 
                     _cust.wTelbSMS = string.IsNullOrEmpty(__custTelSms) ? _cust.wTelbSMS : __custTelSms;
