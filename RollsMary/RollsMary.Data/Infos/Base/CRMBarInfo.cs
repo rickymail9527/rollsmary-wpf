@@ -313,6 +313,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<SUNCRM_GetAgentMeetUpV2Result> GetAgentMeetUpV2(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentMeetUpV2Result> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                    _rtn = _dc.SUNCRM_GetAgentMeetUpV2(pRt.AgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentMeetUpV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SUNCRM_GetAgentCommentResult> GetAgentComment(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
             List<SUNCRM_GetAgentCommentResult> _rtn = null;
 

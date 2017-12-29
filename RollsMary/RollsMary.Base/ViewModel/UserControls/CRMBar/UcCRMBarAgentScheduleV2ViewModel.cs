@@ -498,12 +498,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    //__Authorized = Authorized;
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -650,8 +650,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                                  && (x.wCategoryDetailType == "OTHERS" || x.wCategoryDetailType == "FERRY")
                                                  && x.wCategoryType == "BOOKING").Any(),
                         wIsComplain = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "COMPLAIN"
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && (x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST")
+                                                 && (x.wCategoryDetailType == "COMPLAIN" || x.wCategoryDetailType == "REQUEST")).Any(),
                         IsShowLeft = (i == 0),
                         IsShowRight = (i == 6)
 
@@ -881,7 +881,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
                     //}
 
-                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr)));
+                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr) || (x.wCategoryType == "REQUEST" && wCategoryFilterStr == "COMPLAIN")));
 
                     foreach (var item in Share.Global.OptionLst.ScheduleLocationOptLst.OptionsAll) {
                         if (item.Key == "" || (item.Key == "Other" && AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr)).Any())
@@ -945,7 +945,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     this.wCheckInCount = Lang.txtInOutPlace + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "GAMING").Count() + ")";
                     this.wContactCount = Lang.txtContect + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "CONTACT").Count() + ")";
                     this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "BOOKING").Count() + ")";
-                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN").Count() + ")";
+                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST").Count() + ")";
 
 
 
@@ -1144,6 +1144,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     _rtn = ImgPath + "Calendar_OtherV2.png";
                     break;
                 case "COMPLAIN_COMPLAIN":
+                case "REQUEST_REQUEST":
                     _rtn = ImgPath + "Calendar_Complaints.png";
                     break;
             }
@@ -1175,6 +1176,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             */
 
             switch (pStatus) {
+                case null:
+                    _rtn = "Transparent";
+                    break;
                 case "離場":
                 case "已領取":
                 case "已處理":

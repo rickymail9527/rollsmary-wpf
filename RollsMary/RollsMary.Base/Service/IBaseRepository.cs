@@ -240,6 +240,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentMeetUpDtlRp> GetAgentMeetUpDtlAsync(GetAgentCRMBarByKeyRt pRt);
 
+        Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt);
+
         Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt);
 
         Task<GetAgentShoppingRecordRp> GetAgentShoppingRecordAsync(GetAgentCRMBarByKeyRt pRt);

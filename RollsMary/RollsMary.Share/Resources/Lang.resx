@@ -4804,7 +4804,7 @@
     <value>戶口經理版</value>
   </data>
   <data name="txtAgentMeetUp" xml:space="preserve">
-    <value>客戶接觸</value>
+    <value>MD接觸</value>
   </data>
   <data name="txtAgentMeetUpCOMP" xml:space="preserve">
     <value>客戶接觸/禮遇</value>
@@ -8504,6 +8504,9 @@
   </data>
   <data name="txtMeetUpSimpleRpt" xml:space="preserve">
     <value>接觸簡報 (50字)</value>
+  </data>
+  <data name="txtMeetUpSimpleReport" xml:space="preserve">
+    <value>接觸簡報</value>
   </data>
   <data name="txtMelbourne" xml:space="preserve">
     <value>墨爾本</value>
@@ -24985,4 +24988,29 @@
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
   </data>
+  <data name="txtCreditPresetAmt" xml:space="preserve">
+    <value>臨時批額</value>
+  </data>
+  <data name="txt12MthActive" xml:space="preserve">
+    <value>近12個月活躍月份</value>
+  </data>
+  <data name="txtHighestMth_Green" xml:space="preserve">
+    <value>(綠色=最高月份)</value>
+  </data>
+  <data name="txtMD_VISFATOR" xml:space="preserve">
+    <value>到訪因素/途徑</value>
+  </data>
+  <data name="txtMD_TRANFOLLOW" xml:space="preserve">
+    <value>轉介原跟進</value>
+  </data>
+  <data name="txtMD_SERCOUNTER" xml:space="preserve">
+    <value>服務接觸</value>
+  </data>
+  <data name="txtMD_IDENTITY" xml:space="preserve">
+    <value>本場接觸戶口身份</value>
+  </data>
+  <data name="txtMD_SWITCHEDCOMM" xml:space="preserve">
+    <value>交換通訊</value>
+  </data>
+
 </root>

@@ -165,11 +165,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -251,9 +252,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
                     if (_rtn.wData != null) {
 
-                        RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("PENDING")).ToList());
+                        RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("UNTREATED") || x.wStatus.Equals("OPEN") || x.wStatus.Equals("INPROGRESS") || x.wStatus.Equals("PROGRESS")).ToList());
                         wRecentCount = "(" + RecentList.Count().ToString() + ")";
-                        PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("SETTLED") || x.wStatus.Equals("CANCELED")).ToList());
+                        PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("RESOLVED") || x.wStatus.Equals("CANCEL") || x.wStatus.Equals("CLOSE")).ToList());
                         wPastCount = "(" + PastList.Count().ToString() + ")";
                     }
                 } catch (Exception ex) {
@@ -271,8 +272,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     wSubject = item.wSubject != string.Empty ? item.wSubject + " | " : string.Empty,
                     wContent = item.wContent,
                     wUpdDt = Lang.txtLastUpdate + " : " + item.wUpdDt.ToString(ConstantString.STR_DATEMINUTE),
-                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title,
-                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().wDescr,
+                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault(),
+                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault(),
                     wUpdCName = Lang.global_txtActionCode + " : " + item.wUpdCName
                 });
             }
