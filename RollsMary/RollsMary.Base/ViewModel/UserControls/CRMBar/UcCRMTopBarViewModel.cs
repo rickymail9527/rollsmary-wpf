@@ -397,7 +397,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(_rt);
 
                 if (_rtn.wData != null) {
-                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault();
+                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault() ?? "AGENT";
                     UcCRMBarAgentPerformanceViewModel.HighDepositCreditVis =
                         _rtn.wData.Select(x => x.wIsHighDepositCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
                     UcCRMBarAgentPerformanceViewModel.SeniorAcVis =
