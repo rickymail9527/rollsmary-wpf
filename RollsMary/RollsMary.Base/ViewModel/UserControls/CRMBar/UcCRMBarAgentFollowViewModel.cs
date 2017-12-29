@@ -66,6 +66,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private bool __wIsMDTranFollow;
+        public bool wIsMDTranFollow {
+            get { return __wIsMDTranFollow; }
+            set {
+                Set(() => wIsMDTranFollow, ref __wIsMDTranFollow, value);
+            }
+        }
+
         private int __AgentIndex;
         public int AgentIndex {
             get { return __AgentIndex; }
@@ -95,6 +103,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wTeamName = AgentFollowLst[AgentIndex].wTeamName;
                 wUsrCName = AgentFollowLst[AgentIndex].wDeptName + " | " + AgentFollowLst[AgentIndex].wUsrCName;
                 wPhone = AgentFollowLst[AgentIndex].wPhone;
+                wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
             }
         }
         #endregion public functions

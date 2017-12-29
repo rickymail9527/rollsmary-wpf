@@ -25012,5 +25012,8 @@
   <data name="txtMD_SWITCHEDCOMM" xml:space="preserve">
     <value>交換通訊</value>
   </data>
-
+  <data name="txtMDTransfer" xml:space="preserve">
+    <value>MD轉介</value>
+  </data>
+  
 </root>

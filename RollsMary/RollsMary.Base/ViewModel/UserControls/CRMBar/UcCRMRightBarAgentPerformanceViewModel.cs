@@ -270,8 +270,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
                     _HighestRolling = _rtn2.wData.Select(x => x.wRollingHKD).Max() ?? 0;
 
-                    decimal _CircleHeight = 20;
-                    decimal _CircleWidth = 20;
+                    decimal _CircleHeight = 25;
+                    decimal _CircleWidth = 25;
                     decimal _CircleFontSize = 12;
                     string _CircleBackGroundColor = "White";
                     int TotalMonthCount = _AgentTypeAp == "GAMBLERS" ? 12 : 6;

@@ -97,7 +97,7 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Rectangle Width="40" Height="{Binding BarHeight}" HorizontalAlignment="Center" Margin="5,0,0,0" Fill="{Binding BarColor}">
+                                            <Rectangle Width="40" Height="{Binding BarHeight}" HorizontalAlignment="Center" Margin="5,0,0,0" Fill="{Binding BarColor}" VerticalAlignment="Bottom">
                                         </Rectangle>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -106,7 +106,7 @@
                         </Grid>
 
                             <DockPanel LastChildFill="False"  Visibility="{Binding CircleLstVis}">
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" DockPanel.Dock="Left" VerticalAlignment="Center">
                                     <TextBlock Text="{x:Static lang:Lang.txt12MthActive}" Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
                                     <TextBlock Text="{x:Static lang:Lang.txtHighestMth_Green}" Style="{StaticResource ScTable_LeftTextBlockStyle}"/>
 
