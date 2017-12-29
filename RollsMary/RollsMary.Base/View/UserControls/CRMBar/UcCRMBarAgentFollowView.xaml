@@ -36,6 +36,9 @@
                 </Border.Background>
                 <TextBlock Text="{x:Static lang:Lang.txtMDTransfer}" FontSize="12" Foreground="White"/>
             </Border>
+
+
+            
         </StackPanel>
 
         <Grid>
@@ -56,8 +59,14 @@
 
                 <TextBlock Text="{Binding wUsrCName}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
 
-
-                <TextBlock Text="{Binding wPhone}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding wPhone}" Style="{StaticResource TextStyle_CRMBarDataSize2}"/>
+                    <StackPanel Visibility="{Binding wIsMainInCharge, Converter={StaticResource BoolToVisibilityConverter}}"  Orientation="Horizontal" HorizontalAlignment="Left">
+                        <TextBlock Text="(" Style="{StaticResource TextStyle_CRMBarDataSize2}" Foreground="#dea067" />
+                        <TextBlock Text="{x:Static lang:Lang.txtMain}" Style="{StaticResource TextStyle_CRMBarDataSize2}" Foreground="#dea067" />
+                        <TextBlock Text=")" Style="{StaticResource TextStyle_CRMBarDataSize2}" Foreground="#dea067" />
+                    </StackPanel>
+                </StackPanel>
             </StackPanel>
 
             <Button Style="{StaticResource ButtonStyle_Photo_Next}" VerticalAlignment="Center" HorizontalAlignment="Right"

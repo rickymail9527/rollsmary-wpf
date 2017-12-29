@@ -74,6 +74,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private bool __wIsMainInCharge;
+        public bool wIsMainInCharge {
+            get { return __wIsMainInCharge; }
+            set {
+                Set(() => wIsMainInCharge, ref __wIsMainInCharge, value);
+            }
+        }
+
+
+
         private int __AgentIndex;
         public int AgentIndex {
             get { return __AgentIndex; }
@@ -104,6 +114,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wUsrCName = AgentFollowLst[AgentIndex].wDeptName + " | " + AgentFollowLst[AgentIndex].wUsrCName;
                 wPhone = AgentFollowLst[AgentIndex].wPhone;
                 wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
+                wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
             }
         }
         #endregion public functions
