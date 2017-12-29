@@ -350,7 +350,8 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
-        public bool Check_AgentNickname(string value) {
+        public bool Check_AgentNickname(string nickname) {
+            string value = string.IsNullOrEmpty(nickname) ? "" : nickname;
             string _regexString = "";
             foreach (var item in _NicknameViolateLst) {
                 if (_regexString.Length != 0)
