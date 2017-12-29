@@ -914,6 +914,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                             _MentionTime = (item.wStartDateTime.Value - DateTime.Now).TotalDays.ToString() + Lang.txtAfterDay;
                         }
 
+                        _MentionTime = "1" + Lang.txtWithInHour;
+
                         _lst.Add(new CRMBarScheduleLst {
                             wStartDate = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_MONTHDAY),
                             wStartTime = item.wStartDateTime == null ? "" : item.wStartDateTime.Value.ToString(ConstantString.STR_DATE_HOURMIN),
