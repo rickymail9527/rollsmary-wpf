@@ -511,9 +511,12 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 if (_rp.wRecordCount > 0) {
                     OpIdentifyFaceCustModelLst = new ObservableCollection<OpIdentifyFaceCustModel>(_rp.wLst.ToList());
                     OpIdentifyFaceCustModelLst.ToList().ForEach(r => r.wIsSelected = true);
-                    foreach (var item in GetCustomerMappingLst) {
-                        OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == item.wMappingCustRID && item.IsShowBtnDelSimilarCust).ToList().ForEach(s => s.wIsSelected = false);
+                    if (GetCustomerMappingLst != null) {
+                        foreach (var item in GetCustomerMappingLst) {
+                            OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == item.wMappingCustRID && item.IsShowBtnDelSimilarCust).ToList().ForEach(s => s.wIsSelected = false);
+                        }
                     }
+
 
                     //取得相似客人的圖
                     // GetSimilarPhoto(OpIdentifyFaceCustModelLst.FirstOrDefault());
@@ -972,7 +975,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     _model.RecordState = "D";
                     _model.IsShowBtnDelSimilarCust = false;
                 } else {
-                    GetCustomerMappingLst.Remove(_model);
+                    if (GetCustomerMappingLst != null) {
+                        GetCustomerMappingLst.Remove(_model);
+                    }
+
                 }
                 if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
                     OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wMappingCustRID).ToList().ForEach(r => r.wIsSelected = true);
