@@ -145930,8 +145930,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wProvince;
 		
-		private string _wBirthProvince;
-		
 		private string _wAgentType;
 		
 		private string _wAgentIdentity;
@@ -146118,22 +146116,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wProvince != value))
 				{
 					this._wProvince = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthProvince", DbType="NVarChar(50)")]
-		public string wBirthProvince
-		{
-			get
-			{
-				return this._wBirthProvince;
-			}
-			set
-			{
-				if ((this._wBirthProvince != value))
-				{
-					this._wBirthProvince = value;
 				}
 			}
 		}
