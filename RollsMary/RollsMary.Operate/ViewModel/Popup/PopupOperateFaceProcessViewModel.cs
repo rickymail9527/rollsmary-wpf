@@ -510,6 +510,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
             if (_rp.msg == "OK") {
                 if (_rp.wRecordCount > 0) {
                     OpIdentifyFaceCustModelLst = new ObservableCollection<OpIdentifyFaceCustModel>(_rp.wLst.ToList());
+                    OpIdentifyFaceCustModelLst.ToList().ForEach(r => r.wIsSelected = true);
+                    foreach (var item in GetCustomerMappingLst) {
+                        OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == item.wMappingCustRID && item.IsShowBtnDelSimilarCust).ToList().ForEach(s => s.wIsSelected = false);
+                    }
 
                     //取得相似客人的圖
                     // GetSimilarPhoto(OpIdentifyFaceCustModelLst.FirstOrDefault());
@@ -952,6 +956,12 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
 
                 }
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wCustomerRID).ToList().ForEach(r => r.wIsSelected = false);
+                }
+
+
+
             }
         }
 
@@ -964,6 +974,11 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 } else {
                     GetCustomerMappingLst.Remove(_model);
                 }
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wMappingCustRID).ToList().ForEach(r => r.wIsSelected = true);
+                }
+
+
 
             }
         }
@@ -973,6 +988,11 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 GetCustomerMappingByCustRIDResult _model = (GetCustomerMappingByCustRIDResult)o;
                 _model.RecordState = _model.RowID == 0 ? "I" : "U";
                 _model.IsShowBtnDelSimilarCust = true;
+
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wMappingCustRID).ToList().ForEach(r => r.wIsSelected = false);
+                }
+
             }
         }
 

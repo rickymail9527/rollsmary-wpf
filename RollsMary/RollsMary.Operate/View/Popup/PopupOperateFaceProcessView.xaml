@@ -47,21 +47,142 @@
             </Setter>
         </Style>
     </local:BaseCore.Resources>
-    <AdornerDecorator>
-        <DockPanel
-            Margin="0,0,0,30"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Top"
-            sc:AdornerBehaviour.Control="{StaticResource UcSaveBusy}"
-            sc:AdornerBehaviour.ShowAdorner="{Binding IsSaveBusy}">
-            <StackPanel Orientation="Vertical">
-                <StackPanel Orientation="Horizontal">
-                    <!--  人臉偵測  -->
+    <!--<AdornerDecorator>-->
+    <DockPanel
+        Margin="0,0,0,30"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        sc:AdornerBehaviour.Control="{StaticResource UcSaveBusy}"
+        sc:AdornerBehaviour.ShowAdorner="{Binding IsSaveBusy}">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Orientation="Horizontal">
+                <!--  人臉偵測  -->
+                <StackPanel
+                    x:Name="spOperateTranDtlPhoto"
+                    HorizontalAlignment="Left"
+                    DockPanel.Dock="Top"
+                    Orientation="Vertical">
+                    <Border
+                        Margin="0,0,0,0"
+                        Padding="10,10,10,0"
+                        Background="#FFFFFF"
+                        BorderBrush="#FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="5">
+                        <StackPanel>
+                            <Border
+                                Width="580"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource BorderStyle_Header}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding ShowFaceDetectDtl_Command}" CommandParameter="FACEDETECT" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Command="{Binding ShowFaceDetectDtl_Command}"
+                                        CommandParameter="FACEDETECT"
+                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtFaceDetect}" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel sc:AdornerBehaviour.Control="{StaticResource UcUploadBusy}" sc:AdornerBehaviour.ShowAdorner="{Binding IsUploadBusy}">
+                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                    <Button
+                                        Margin="0,0,0,0"
+                                        Command="{Binding ItemAddCommand}"
+                                        Content="{x:Static lang:Lang.global_btnUpload}"
+                                        IsEnabled="{Binding IsEnableItemAdd}"
+                                        Style="{StaticResource ButtonStyle_InHeader}" />
+                                </StackPanel>
+                                <Border
+                                    Margin="0,0,0,5"
+                                    Padding="10"
+                                    BorderBrush="LightGray"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Visibility="{Binding IsShowFaceDetectStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <StackPanel Margin="0,0,0,5">
+                                        <StackPanel.Resources>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="Height" Value="auto" />
+                                            </Style>
+                                        </StackPanel.Resources>
+                                        <sc:ListBoxEx
+                                            Width="560"
+                                            Height="auto"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Stretch"
+                                            BorderBrush="#FFFFFF"
+                                            BorderThickness="1"
+                                            Foreground="#FFFFFF"
+                                            ItemsSource="{Binding UploadPhotoLst}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                            <sc:ListBoxEx.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel
+                                                        Height="160"
+                                                        MinWidth="125"
+                                                        Margin="3"
+                                                        Orientation="Horizontal">
+
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <ucOp:UcOpPhotoView DataContext="{Binding UcOpPhotoViewModel}" />
+                                                            </StackPanel>
+                                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                                <!--<StackPanel Orientation="Horizontal" Margin="0,5,0,0" HorizontalAlignment="Center">
+                                                        <CheckBox x:Name="chkNeedSave" VerticalAlignment="Center" HorizontalAlignment="Stretch" >
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Mode="TwoWay"  Path="wNeedSave" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                    </StackPanel>-->
+                                                                <StackPanel
+                                                                    Margin="0,5,0,0"
+                                                                    HorizontalAlignment="Center"
+                                                                    Orientation="Horizontal">
+                                                                    <Button
+                                                                        Margin="0,0,0,0"
+                                                                        Command="{Binding Path=DataContext.ItemDetectCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Content="{x:Static lang:Lang.global_btnDetect}"
+                                                                        IsEnabled="{Binding IsEnableItemDetect}"
+                                                                        Style="{StaticResource ButtonStyle_InHeader}" />
+                                                                </StackPanel>
+                                                                <StackPanel
+                                                                    Margin="0,5,0,0"
+                                                                    HorizontalAlignment="Center"
+                                                                    Orientation="Horizontal">
+                                                                    <Button
+                                                                        Command="{Binding Path=DataContext.ItemRemoveCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </sc:ListBoxEx.ItemTemplate>
+                                        </sc:ListBoxEx>
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel Margin="0,5" Orientation="Horizontal" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel>
+                    <!--  客人本單圖片記錄  -->
                     <StackPanel
-                        x:Name="spOperateTranDtlPhoto"
+                        x:Name="spOperateCustPhotoDtl"
                         HorizontalAlignment="Left"
                         DockPanel.Dock="Top"
-                        Orientation="Vertical">
+                        Orientation="Vertical"
+                        Visibility="{Binding VisOperateCustPhotoDtl}">
                         <Border
                             Margin="0,0,0,0"
                             Padding="10,10,10,0"
@@ -71,363 +192,258 @@
                             CornerRadius="5">
                             <StackPanel>
                                 <Border
-                                    Width="610"
+                                    Width="640"
                                     HorizontalAlignment="Left"
                                     Style="{StaticResource BorderStyle_Header}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="MouseLeftButtonDown">
-                                            <i:InvokeCommandAction Command="{Binding ShowFaceDetectDtl_Command}" CommandParameter="FACEDETECT" />
+                                            <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="OPCUSTPHOTO" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                     <StackPanel Orientation="Horizontal">
                                         <Button
-                                            Command="{Binding ShowFaceDetectDtl_Command}"
-                                            CommandParameter="FACEDETECT"
+                                            Command="{Binding ShowDtl_Command}"
+                                            CommandParameter="OPCUSTPHOTO"
                                             Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtFaceDetect}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateCustPhotoDtl}" />
                                     </StackPanel>
                                 </Border>
-                                <StackPanel sc:AdornerBehaviour.Control="{StaticResource UcUploadBusy}" sc:AdornerBehaviour.ShowAdorner="{Binding IsUploadBusy}">
-                                    <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
-                                        <Button
-                                            Margin="0,0,0,0"
-                                            Command="{Binding ItemAddCommand}"
-                                            Content="{x:Static lang:Lang.global_btnUpload}"
-                                            IsEnabled="{Binding IsEnableItemAdd}"
-                                            Style="{StaticResource ButtonStyle_InHeader}" />
-                                    </StackPanel>
-                                    <Border
-                                        Margin="0,0,0,5"
-                                        Padding="10"
-                                        BorderBrush="LightGray"
-                                        BorderThickness="1"
-                                        CornerRadius="5"
-                                        Visibility="{Binding IsShowFaceDetectStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <StackPanel Margin="0,0,0,5">
-                                            <StackPanel.Resources>
-                                                <Style TargetType="{x:Type ListBoxItem}">
-                                                    <Setter Property="Height" Value="auto" />
-                                                </Style>
-                                            </StackPanel.Resources>
-                                            <sc:ListBoxEx
-                                                Width="610"
-                                                Height="auto"
-                                                HorizontalAlignment="Left"
-                                                VerticalAlignment="Stretch"
-                                                BorderBrush="#FFFFFF"
-                                                BorderThickness="1"
-                                                Foreground="#FFFFFF"
-                                                ItemsSource="{Binding UploadPhotoLst}"
-                                                ScrollViewer.HorizontalScrollBarVisibility="Auto">
-                                                <sc:ListBoxEx.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel
-                                                            Height="160"
-                                                            MinWidth="125"
-                                                            Margin="3"
-                                                            Orientation="Horizontal">
-
-                                                            <StackPanel Orientation="Vertical">
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <ucOp:UcOpPhotoView DataContext="{Binding UcOpPhotoViewModel}" />
-                                                                </StackPanel>
-                                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                                                    <!--<StackPanel Orientation="Horizontal" Margin="0,5,0,0" HorizontalAlignment="Center">
-                                                        <CheckBox x:Name="chkNeedSave" VerticalAlignment="Center" HorizontalAlignment="Stretch" >
-                                                            <CheckBox.IsChecked>
-                                                                <Binding Mode="TwoWay"  Path="wNeedSave" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
-                                                            </CheckBox.IsChecked>
-                                                        </CheckBox>
-                                                    </StackPanel>-->
-                                                                    <StackPanel
-                                                                        Margin="0,5,0,0"
-                                                                        HorizontalAlignment="Center"
-                                                                        Orientation="Horizontal">
-                                                                        <Button
-                                                                            Margin="0,0,0,0"
-                                                                            Command="{Binding Path=DataContext.ItemDetectCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                                            CommandParameter="{Binding}"
-                                                                            Content="{x:Static lang:Lang.global_btnDetect}"
-                                                                            IsEnabled="{Binding IsEnableItemDetect}"
-                                                                            Style="{StaticResource ButtonStyle_InHeader}" />
-                                                                    </StackPanel>
-                                                                    <StackPanel
-                                                                        Margin="0,5,0,0"
-                                                                        HorizontalAlignment="Center"
-                                                                        Orientation="Horizontal">
-                                                                        <Button
-                                                                            Command="{Binding Path=DataContext.ItemRemoveCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                                            CommandParameter="{Binding}"
-                                                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                                                    </StackPanel>
-                                                                </StackPanel>
-
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </sc:ListBoxEx.ItemTemplate>
-                                            </sc:ListBoxEx>
-                                        </StackPanel>
-                                    </Border>
-                                    <StackPanel Margin="0,5" Orientation="Horizontal" />
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-
-                    <StackPanel>
-                        <!--  客人本單圖片記錄  -->
-                        <StackPanel
-                            x:Name="spOperateCustPhotoDtl"
-                            HorizontalAlignment="Left"
-                            DockPanel.Dock="Top"
-                            Orientation="Vertical"
-                            Visibility="{Binding VisOperateCustPhotoDtl}">
-                            <Border
-                                Margin="0,0,0,0"
-                                Padding="10,10,10,0"
-                                Background="#FFFFFF"
-                                BorderBrush="#FFFFFF"
-                                BorderThickness="1"
-                                CornerRadius="5">
-                                <StackPanel>
-                                    <Border
-                                        Width="610"
-                                        HorizontalAlignment="Left"
-                                        Style="{StaticResource BorderStyle_Header}">
-                                        <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="OPCUSTPHOTO" />
-                                            </i:EventTrigger>
-                                        </i:Interaction.Triggers>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding ShowDtl_Command}"
-                                                CommandParameter="OPCUSTPHOTO"
-                                                Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateCustPhotoDtl}" />
-                                        </StackPanel>
-                                    </Border>
-                                    <Border
-                                        Margin="0,0,0,5"
-                                        Padding="10"
-                                        BorderBrush="LightGray"
-                                        BorderThickness="1"
-                                        CornerRadius="5"
-                                        Visibility="{Binding IsShowOpCustPhotoStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <StackPanel Margin="0,0,0,5">
-                                            <StackPanel.Resources>
-                                                <Style TargetType="{x:Type ListBoxItem}">
-                                                    <Setter Property="Height" Value="auto" />
-                                                </Style>
-                                            </StackPanel.Resources>
-                                            <sc:ListBoxEx
-                                                Width="610"
-                                                Height="auto"
-                                                HorizontalAlignment="Left"
-                                                VerticalAlignment="Stretch"
-                                                BorderBrush="#FFFFFF"
-                                                BorderThickness="1"
-                                                Foreground="#FFFFFF"
-                                                ItemsSource="{Binding OperateCustPhotoDtlLst}"
-                                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                Visibility="{Binding VisOpCustPhotoLbx}">
-                                                <sc:ListBoxEx.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel
-                                                            Width="125"
-                                                            Height="120"
-                                                            Margin="3"
-                                                            Orientation="Horizontal">
-
-                                                            <StackPanel Orientation="Vertical">
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <ucOp:UcOpPhotoView DataContext="{Binding UcPhotoViewModel}" />
-                                                                </StackPanel>
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </sc:ListBoxEx.ItemTemplate>
-                                            </sc:ListBoxEx>
-                                        </StackPanel>
-                                    </Border>
-                                    <StackPanel Margin="0,5" Orientation="Horizontal" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                        <!--  相似客人Mapping  -->
-                        <StackPanel Margin="10,0,0,0" Visibility="{Binding VisCustMapping}">
-                            <Border
-                                Width="858"
-                                HorizontalAlignment="Left"
-                                Style="{StaticResource BorderStyle_Header}">
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="MouseLeftButtonDown">
-                                        <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CUSTMAPPING" />
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
-                                <StackPanel Orientation="Horizontal">
-                                    <Button
-                                        Command="{Binding ShowDtl_Command}"
-                                        CommandParameter="CUSTMAPPING"
-                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSimilarCustMappingInfo}" />
-                                </StackPanel>
-                            </Border>
-                            <StackPanel
-                                HorizontalAlignment="Left"
-                                Orientation="Horizontal"
-                                Visibility="{Binding IsShowCustMapping, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <AdornerDecorator>
-                                    <sc:ListViewEx
-                                        x:Name="dgCustMappingInfo"
-                                        Width="auto"
-                                        Height="auto"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Stretch"
-                                        sc:AdornerBehaviour.Control="{StaticResource UcSCBusy}"
-                                        sc:AdornerBehaviour.ShowAdorner="{Binding IsSCBusy}"
-                                        ItemsSource="{Binding GetCustomerMappingLst}"
-                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                        SelectionMode="Single"
-                                        Tag="GetCustomerMappingByCustRIDResult">
-                                        <sc:ListViewEx.View>
-                                            <GridView>
-                                                <GridView.Columns>
-                                                    <GridViewColumn Header="">
-                                                        <GridViewColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <Button
-                                                                        MinWidth="70"
-                                                                        HorizontalAlignment="Center"
-                                                                        Command="{Binding Path=DataContext.DelSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                                        CommandParameter="{Binding}"
-                                                                        Content="{x:Static lang:Lang.global_btnDelete}"
-                                                                        Visibility="{Binding IsShowBtnDelSimilarCust, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                    <Button
-                                                                        MinWidth="70"
-                                                                        HorizontalAlignment="Center"
-                                                                        Command="{Binding Path=DataContext.ResetSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                                        CommandParameter="{Binding}"
-                                                                        Content="{x:Static lang:Lang.global_btnReset}"
-                                                                        Visibility="{Binding IsShowBtnResetSimilarCust, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
-
-                                                    <GridViewColumn Header="{x:Static lang:Lang.txtSimilarCustInfo}">
-                                                        <GridViewColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <CheckBox IsChecked="{Binding IsShowBtnDelSimilarCust}" IsEnabled="False" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
-                                                    <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wMappingAgentCode}"
-                                                        Header="{x:Static lang:Lang.wAgentCode}" />
-                                                    <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wMappingCustCName}"
-                                                        Header="{x:Static lang:Lang.global_txtCustName}" />
-                                                    <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wMappingNickName}"
-                                                        Header="{x:Static lang:Lang.wNickName}" />
-                                                    <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wMappingIsBlackList, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateCompYesNoOptionLst.Options}}"
-                                                        Header="{x:Static lang:Lang.tBlackList}" />
-                                                    <GridViewColumn
-                                                        Width="150"
-                                                        DisplayMemberBinding="{Binding wMappingBlackListRemark}"
-                                                        Header="{x:Static lang:Lang.txtBlackListRemark}" />
-                                                </GridView.Columns>
-                                            </GridView>
-                                        </sc:ListViewEx.View>
-                                    </sc:ListViewEx>
-                                </AdornerDecorator>
-                            </StackPanel>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-
-                <!--  相似客人  -->
-                <StackPanel
-                    x:Name="spSimilarCustInfo"
-                    HorizontalAlignment="Left"
-                    DockPanel.Dock="Top"
-                    Orientation="Vertical">
-                    <Border
-                        Margin="0,0,0,0"
-                        Padding="10,5,10,5"
-                        Background="#FFFFFF"
-                        BorderBrush="#FFFFFF"
-                        BorderThickness="1"
-                        CornerRadius="5">
-                        <StackPanel>
-                            <Border
-                                Width="1230"
-                                HorizontalAlignment="Left"
-                                Style="{StaticResource BorderStyle_Header}">
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="MouseLeftButtonDown">
-                                        <i:InvokeCommandAction Command="{Binding ShowSimilarCustDtl_Command}" CommandParameter="SIMILARCUST" />
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
-                                <StackPanel Orientation="Horizontal">
-                                    <Button
-                                        Command="{Binding ShowSimilarCustDtl_Command}"
-                                        CommandParameter="SIMILARCUST"
-                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSimilarCustInfo}" />
-                                </StackPanel>
-                            </Border>
-                            <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowSimilarCustStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <!--  相似客人  -->
-                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                                    <StackPanel.Resources>
-                                        <Style TargetType="{x:Type ListBoxItem}">
-                                            <Setter Property="Height" Value="auto" />
-                                        </Style>
-                                    </StackPanel.Resources>
-                                    <AdornerDecorator>
-                                        <sc:ListViewEx
-                                            x:Name="dgSimilarCustInfo"
-                                            Width="auto"
+                                <Border
+                                    Margin="0,0,0,5"
+                                    Padding="10"
+                                    BorderBrush="LightGray"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Visibility="{Binding IsShowOpCustPhotoStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <StackPanel Margin="0,0,0,5">
+                                        <StackPanel.Resources>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="Height" Value="auto" />
+                                            </Style>
+                                        </StackPanel.Resources>
+                                        <sc:ListBoxEx
+                                            Width="560"
                                             Height="auto"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Stretch"
-                                            sc:AdornerBehaviour.Control="{StaticResource UcBusy}"
-                                            sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                                            ItemsSource="{Binding OpIdentifyFaceCustModelLst}"
+                                            BorderBrush="#FFFFFF"
+                                            BorderThickness="1"
+                                            Foreground="#FFFFFF"
+                                            ItemsSource="{Binding OperateCustPhotoDtlLst}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            Visibility="{Binding VisOpCustPhotoLbx}">
+                                            <sc:ListBoxEx.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel
+                                                        Width="125"
+                                                        Height="120"
+                                                        Margin="3"
+                                                        Orientation="Horizontal">
+
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <ucOp:UcOpPhotoView DataContext="{Binding UcPhotoViewModel}" />
+                                                            </StackPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </sc:ListBoxEx.ItemTemplate>
+                                        </sc:ListBoxEx>
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel Margin="0,5" Orientation="Horizontal" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <!--  相似客人Mapping  -->
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        DockPanel.Dock="Top"
+                        Orientation="Vertical"
+                        Visibility="{Binding VisCustMapping}">
+                        <Border
+                            Margin="0,0,0,0"
+                            Padding="10,10,10,0"
+                            Background="#FFFFFF"
+                            BorderBrush="#FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <StackPanel>
+                                <Border
+                                    Width="640"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource BorderStyle_Header}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                                            <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CUSTMAPPING" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Command="{Binding ShowDtl_Command}"
+                                            CommandParameter="CUSTMAPPING"
+                                            Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSimilarCustMappingInfo}" />
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel
+                                    HorizontalAlignment="Left"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding IsShowCustMapping, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <AdornerDecorator>
+                                        <sc:ListViewEx
+                                            x:Name="dgCustMappingInfo"
+                                            Width="640"
+                                            Height="auto"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Stretch"
+                                            sc:AdornerBehaviour.Control="{StaticResource UcSCBusy}"
+                                            sc:AdornerBehaviour.ShowAdorner="{Binding IsSCBusy}"
+                                            ItemsSource="{Binding GetCustomerMappingLst}"
                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                             ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                            SelectedItem="{Binding SelectIdentifyFaceCust}"
                                             SelectionMode="Single"
-                                            Tag="GetOperateTranDtlResult">
+                                            Tag="GetCustomerMappingByCustRIDResult">
                                             <sc:ListViewEx.View>
                                                 <GridView>
                                                     <GridView.Columns>
-                                                        <GridViewColumn Header="{x:Static lang:Lang.txtSimilarCustInfo}">
+                                                        <GridViewColumn Header="">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <Button
-                                                                        MinWidth="70"
-                                                                        HorizontalAlignment="Center"
-                                                                        Command="{Binding Path=DataContext.SelectSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
-                                                                        CommandParameter="{Binding}"
-                                                                        Content="{x:Static lang:Lang.global_btnSet}" />
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <Button
+                                                                            MinWidth="60"
+                                                                            HorizontalAlignment="Center"
+                                                                            Command="{Binding Path=DataContext.DelSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            Content="{x:Static lang:Lang.global_btnDelete}"
+                                                                            Visibility="{Binding IsShowBtnDelSimilarCust, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                        <Button
+                                                                            MinWidth="60"
+                                                                            HorizontalAlignment="Center"
+                                                                            Command="{Binding Path=DataContext.ResetSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            Content="{x:Static lang:Lang.global_btnReset}"
+                                                                            Visibility="{Binding IsShowBtnResetSimilarCust, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                    </StackPanel>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <!--  2017-2-7 先整個選擇客人COLUMN HIDDEN... 遲下他們會想新功能 再應用下去...  -->
-                                                        <!--<GridViewColumn   Header="{x:Static lang:Lang.global_btnSet}">
+
+                                                        <GridViewColumn Header="{x:Static lang:Lang.txtSimilarCustInfo}">
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <CheckBox IsChecked="{Binding IsShowBtnDelSimilarCust}" IsEnabled="False" />
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn
+                                                            Width="150"
+                                                            DisplayMemberBinding="{Binding wMappingAgentCode}"
+                                                            Header="{x:Static lang:Lang.wAgentCode}" />
+                                                        <GridViewColumn
+                                                            Width="150"
+                                                            DisplayMemberBinding="{Binding wMappingCustCName}"
+                                                            Header="{x:Static lang:Lang.global_txtCustName}" />
+                                                        <GridViewColumn
+                                                            Width="100"
+                                                            DisplayMemberBinding="{Binding wMappingNickName}"
+                                                            Header="{x:Static lang:Lang.wNickName}" />
+                                                        <GridViewColumn
+                                                            Width="65"
+                                                            DisplayMemberBinding="{Binding wMappingIsBlackList, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateCompYesNoOptionLst.Options}}"
+                                                            Header="{x:Static lang:Lang.tBlackList}" />
+                                                        <GridViewColumn
+                                                            Width="150"
+                                                            DisplayMemberBinding="{Binding wMappingBlackListRemark}"
+                                                            Header="{x:Static lang:Lang.txtBlackListRemark}" />
+                                                    </GridView.Columns>
+                                                </GridView>
+                                            </sc:ListViewEx.View>
+                                        </sc:ListViewEx>
+                                    </AdornerDecorator>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <!--  相似客人  -->
+            <StackPanel
+                x:Name="spSimilarCustInfo"
+                HorizontalAlignment="Left"
+                DockPanel.Dock="Top"
+                Orientation="Vertical">
+                <Border
+                    Margin="0,0,0,0"
+                    Padding="10,5,10,5"
+                    Background="#FFFFFF"
+                    BorderBrush="#FFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="5">
+                    <StackPanel>
+                        <Border
+                            Width="1245"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource BorderStyle_Header}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ShowSimilarCustDtl_Command}" CommandParameter="SIMILARCUST" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <StackPanel Orientation="Horizontal">
+                                <Button
+                                    Command="{Binding ShowSimilarCustDtl_Command}"
+                                    CommandParameter="SIMILARCUST"
+                                    Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSimilarCustInfo}" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowSimilarCustStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <!--  相似客人  -->
+                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                <StackPanel.Resources>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="Height" Value="auto" />
+                                    </Style>
+                                </StackPanel.Resources>
+                                <AdornerDecorator>
+                                    <sc:ListViewEx
+                                        x:Name="dgSimilarCustInfo"
+                                        Width="895"
+                                        Height="auto"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Stretch"
+                                        sc:AdornerBehaviour.Control="{StaticResource UcBusy}"
+                                        sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                        ItemsSource="{Binding OpIdentifyFaceCustModelLst}"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                        SelectedItem="{Binding SelectIdentifyFaceCust}"
+                                        SelectionMode="Single"
+                                        Tag="GetOperateTranDtlResult">
+                                        <sc:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtSimilarCustInfo}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button
+                                                                    MinWidth="70"
+                                                                    HorizontalAlignment="Center"
+                                                                    Command="{Binding Path=DataContext.SelectSimilarCustCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="{x:Static lang:Lang.global_btnSet}"
+                                                                    IsEnabled="{Binding wIsSelected, Mode=TwoWay}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <!--  2017-2-7 先整個選擇客人COLUMN HIDDEN... 遲下他們會想新功能 再應用下去...  -->
+                                                    <!--<GridViewColumn   Header="{x:Static lang:Lang.global_btnSet}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <Button Content="{x:Static lang:Lang.global_btnSet}"
@@ -437,222 +453,222 @@
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>-->
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            CellTemplate="{StaticResource Template_AgentCode}"
-                                                            Header="{x:Static lang:Lang.wAgentCode}" />
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            DisplayMemberBinding="{Binding wCustCName}"
-                                                            Header="{x:Static lang:Lang.global_txtCustName}" />
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            DisplayMemberBinding="{Binding wCustNickName}"
-                                                            Header="{x:Static lang:Lang.wNickName}" />
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            DisplayMemberBinding="{Binding wRefNo}"
-                                                            Header="{x:Static lang:Lang.wRefNo}" />
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            DisplayMemberBinding="{Binding wIsBlackList, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateCompYesNoOptionLst.Options}}"
-                                                            Header="{x:Static lang:Lang.tBlackList}" />
-                                                        <GridViewColumn
-                                                            Width="150"
-                                                            DisplayMemberBinding="{Binding wBlackListRemark}"
-                                                            Header="{x:Static lang:Lang.txtBlackListRemark}" />
-                                                    </GridView.Columns>
-                                                </GridView>
-                                            </sc:ListViewEx.View>
-                                        </sc:ListViewEx>
-                                    </AdornerDecorator>
-                                </StackPanel>
-                                <!--  相似客人圖片  -->
-                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                                    <StackPanel.Resources>
-                                        <Style TargetType="{x:Type ListBoxItem}">
-                                            <Setter Property="Height" Value="auto" />
-                                        </Style>
-                                    </StackPanel.Resources>
-                                    <sc:ListBoxEx
-                                        Width="750"
-                                        Height="auto"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Stretch"
-                                        sc:AdornerBehaviour.Control="{StaticResource UcPhotoBusy}"
-                                        sc:AdornerBehaviour.ShowAdorner="{Binding IsPhotoBusy}"
-                                        BorderBrush="#FFFFFF"
-                                        BorderThickness="1"
-                                        Foreground="#FFFFFF"
-                                        ItemsSource="{Binding SimilarCustPhotoLst}"
-                                        ScrollViewer.HorizontalScrollBarVisibility="Auto">
-                                        <sc:ListBoxEx.ItemTemplate>
-                                            <DataTemplate>
-                                                <StackPanel
-                                                    Width="125"
-                                                    Height="120"
-                                                    Margin="3"
-                                                    Orientation="Horizontal">
-                                                    <StackPanel Orientation="Vertical">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <ucOp:UcOpPhotoView DataContext="{Binding UcPhotoViewModel}" />
-                                                        </StackPanel>
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        CellTemplate="{StaticResource Template_AgentCode}"
+                                                        Header="{x:Static lang:Lang.wAgentCode}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wCustCName}"
+                                                        Header="{x:Static lang:Lang.global_txtCustName}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wCustNickName}"
+                                                        Header="{x:Static lang:Lang.wNickName}" />
+                                                    <GridViewColumn
+                                                        Width="130"
+                                                        DisplayMemberBinding="{Binding wRefNo}"
+                                                        Header="{x:Static lang:Lang.wRefNo}" />
+                                                    <GridViewColumn
+                                                        Width="65"
+                                                        DisplayMemberBinding="{Binding wIsBlackList, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateCompYesNoOptionLst.Options}}"
+                                                        Header="{x:Static lang:Lang.tBlackList}" />
+                                                    <GridViewColumn
+                                                        Width="150"
+                                                        DisplayMemberBinding="{Binding wBlackListRemark}"
+                                                        Header="{x:Static lang:Lang.txtBlackListRemark}" />
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </sc:ListViewEx.View>
+                                    </sc:ListViewEx>
+                                </AdornerDecorator>
+                            </StackPanel>
+                            <!--  相似客人圖片  -->
+                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                <StackPanel.Resources>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="Height" Value="auto" />
+                                    </Style>
+                                </StackPanel.Resources>
+                                <sc:ListBoxEx
+                                    Width="485"
+                                    Height="auto"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Stretch"
+                                    sc:AdornerBehaviour.Control="{StaticResource UcPhotoBusy}"
+                                    sc:AdornerBehaviour.ShowAdorner="{Binding IsPhotoBusy}"
+                                    BorderBrush="#FFFFFF"
+                                    BorderThickness="1"
+                                    Foreground="#FFFFFF"
+                                    ItemsSource="{Binding SimilarCustPhotoLst}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                    <sc:ListBoxEx.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel
+                                                Width="125"
+                                                Height="120"
+                                                Margin="3"
+                                                Orientation="Horizontal">
+                                                <StackPanel Orientation="Vertical">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <ucOp:UcOpPhotoView DataContext="{Binding UcPhotoViewModel}" />
                                                     </StackPanel>
                                                 </StackPanel>
-                                            </DataTemplate>
-                                        </sc:ListBoxEx.ItemTemplate>
-                                    </sc:ListBoxEx>
-                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </sc:ListBoxEx.ItemTemplate>
+                                </sc:ListBoxEx>
                             </StackPanel>
-
                         </StackPanel>
-                    </Border>
-                </StackPanel>
 
-
-                <!--  營運記錄  -->
-                <StackPanel
-                    x:Name="spSimilarCustDtl"
-                    HorizontalAlignment="Left"
-                    DockPanel.Dock="Top"
-                    Orientation="Vertical">
-                    <Border
-                        Margin="0,0,0,0"
-                        Padding="10,5,10,0"
-                        Background="#FFFFFF"
-                        BorderBrush="#FFFFFF"
-                        BorderThickness="1"
-                        CornerRadius="5">
-                        <StackPanel>
-                            <Border
-                                Width="1230"
-                                HorizontalAlignment="Left"
-                                Style="{StaticResource BorderStyle_Header}">
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="MouseLeftButtonDown">
-                                        <i:InvokeCommandAction Command="{Binding ShowOperateTranLstDtl_Command}" CommandParameter="OPERATETRANLST" />
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
-                                <StackPanel Orientation="Horizontal">
-                                    <Button
-                                        Command="{Binding ShowOperateTranLstDtl_Command}"
-                                        CommandParameter="OPERATETRANLST"
-                                        Style="{StaticResource ButtonStyle_ShowDetail}" />
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateSimilarCustDtl}" />
-                                </StackPanel>
-                            </Border>
-                            <AdornerDecorator>
-                                <sc:ListViewEx
-                                    x:Name="dgOperateTran"
-                                    Width="1215"
-                                    VerticalAlignment="Stretch"
-                                    sc:AdornerBehaviour.Control="{StaticResource UcOpBusy}"
-                                    sc:AdornerBehaviour.ShowAdorner="{Binding IsOpBusy}"
-                                    sc:GridViewSort.DataDetails="OPERATETRANLST|GetOperateTranDtl"
-                                    sc:GridViewSort.DataSort="True"
-                                    sc:GridViewSort.PagerObj="{Binding ElementName=pgOperateTran}"
-                                    ItemsSource="{Binding OperateTranLst}"
-                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                    SelectedItem="{Binding OperateTranSltItem}"
-                                    Tag="GetOperateTranDtlResult"
-                                    Visibility="{Binding IsShowOperateTranLstStatus, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <sc:ListViewEx.View>
-                                        <GridView>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wDeptCode"
-                                                DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
-                                                Header="{x:Static lang:DbLang.wCrtDt}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wDeptCode"
-                                                DisplayMemberBinding="{Binding wGameSiteName}"
-                                                Header="{x:Static lang:Lang.txtSite}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wDeptCode"
-                                                DisplayMemberBinding="{Binding wSeqNo}"
-                                                Header="{x:Static lang:Lang.txtGameSeq}" />
-                                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.mAgent}" />
-                                            <GridViewColumn CellTemplate="{StaticResource Template_IntroducerAgentCode}" Header="{x:Static lang:Lang.wIntroducer}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wIntroducerAgentCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCustNickName}" Header="{x:Static lang:Lang.wNickName}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Margin="3"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            Foreground="{Binding wRefNoOutside, Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={StaticResource BlackColorBrush}, FalseValue={StaticResource RedColorBrush}}}"
-                                                            Text="{Binding wRefNo}" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn sc:GridViewSort.PropertyName="wRefNoOutside" Header="{x:Static lang:Lang.txtOutsideOperate}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <CheckBox IsChecked="{Binding wRefNoOutside, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wMutiplyPercentage"
-                                                DisplayMemberBinding="{Binding wMutiplyPercentage, StringFormat='#,##0.'}"
-                                                Header="{x:Static lang:Lang.wMutiplyPercentage}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wOccupiedPercentage"
-                                                DisplayMemberBinding="{Binding wOccupiedPercentage, StringFormat='#,##0.'}"
-                                                Header="{x:Static lang:Lang.wOccupiedPercentage}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wCapital"
-                                                DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
-                                                Header="{x:Static lang:Lang.wCapital}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wRolling"
-                                                DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
-                                                Header="{x:Static lang:Lang.wRollingAmt}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wWinLoss"
-                                                DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
-                                                Header="{x:Static lang:Lang.txtGrpPlace_10k}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wStatusOperate"
-                                                DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}"
-                                                Header="{x:Static lang:Lang.wStatusOperate}" />
-                                            <GridViewColumn
-                                                sc:GridViewSort.PropertyName="wStatusPlace"
-                                                DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}"
-                                                Header="{x:Static lang:Lang.wStatusPlace}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Margin="3"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            Foreground="{Binding wGameStatus, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='1'}"
-                                                            Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                        </GridView>
-                                    </sc:ListViewEx.View>
-                                </sc:ListViewEx>
-
-                            </AdornerDecorator>
-                            <uc:UcPagerView
-                                x:Name="pgOperateTran"
-                                HorizontalAlignment="Right"
-                                DataContext="{Binding UcPagerVM}"
-                                DockPanel.Dock="Bottom"
-                                Visibility="Collapsed" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                    </StackPanel>
+                </Border>
             </StackPanel>
-        </DockPanel>
-    </AdornerDecorator>
+
+
+            <!--  營運記錄  -->
+            <StackPanel
+                x:Name="spSimilarCustDtl"
+                HorizontalAlignment="Left"
+                DockPanel.Dock="Top"
+                Orientation="Vertical">
+                <Border
+                    Margin="0,0,0,0"
+                    Padding="10,5,10,0"
+                    Background="#FFFFFF"
+                    BorderBrush="#FFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="5">
+                    <StackPanel>
+                        <Border
+                            Width="1245"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource BorderStyle_Header}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ShowOperateTranLstDtl_Command}" CommandParameter="OPERATETRANLST" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <StackPanel Orientation="Horizontal">
+                                <Button
+                                    Command="{Binding ShowOperateTranLstDtl_Command}"
+                                    CommandParameter="OPERATETRANLST"
+                                    Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtOperateSimilarCustDtl}" />
+                            </StackPanel>
+                        </Border>
+                        <AdornerDecorator>
+                            <sc:ListViewEx
+                                x:Name="dgOperateTran"
+                                Width="1245"
+                                VerticalAlignment="Stretch"
+                                sc:AdornerBehaviour.Control="{StaticResource UcOpBusy}"
+                                sc:AdornerBehaviour.ShowAdorner="{Binding IsOpBusy}"
+                                sc:GridViewSort.DataDetails="OPERATETRANLST|GetOperateTranDtl"
+                                sc:GridViewSort.DataSort="True"
+                                sc:GridViewSort.PagerObj="{Binding ElementName=pgOperateTran}"
+                                ItemsSource="{Binding OperateTranLst}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                SelectedItem="{Binding OperateTranSltItem}"
+                                Tag="GetOperateTranDtlResult"
+                                Visibility="{Binding IsShowOperateTranLstStatus, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <sc:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wDeptCode"
+                                            DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
+                                            Header="{x:Static lang:DbLang.wCrtDt}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wDeptCode"
+                                            DisplayMemberBinding="{Binding wGameSiteName}"
+                                            Header="{x:Static lang:Lang.txtSite}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wDeptCode"
+                                            DisplayMemberBinding="{Binding wSeqNo}"
+                                            Header="{x:Static lang:Lang.txtGameSeq}" />
+                                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.mAgent}" />
+                                        <GridViewColumn CellTemplate="{StaticResource Template_IntroducerAgentCode}" Header="{x:Static lang:Lang.wIntroducer}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIntroducerAgentCName}" Header="{x:Static lang:Lang.global_txtCustName}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCustNickName}" Header="{x:Static lang:Lang.wNickName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wTranNo}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="3"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{Binding wRefNoOutside, Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={StaticResource BlackColorBrush}, FalseValue={StaticResource RedColorBrush}}}"
+                                                        Text="{Binding wRefNo}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn sc:GridViewSort.PropertyName="wRefNoOutside" Header="{x:Static lang:Lang.txtOutsideOperate}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding wRefNoOutside, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wMutiplyPercentage"
+                                            DisplayMemberBinding="{Binding wMutiplyPercentage, StringFormat='#,##0.'}"
+                                            Header="{x:Static lang:Lang.wMutiplyPercentage}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wOccupiedPercentage"
+                                            DisplayMemberBinding="{Binding wOccupiedPercentage, StringFormat='#,##0.'}"
+                                            Header="{x:Static lang:Lang.wOccupiedPercentage}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wCapital"
+                                            DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
+                                            Header="{x:Static lang:Lang.wCapital}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wRolling"
+                                            DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
+                                            Header="{x:Static lang:Lang.wRollingAmt}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wWinLoss"
+                                            DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}"
+                                            Header="{x:Static lang:Lang.txtGrpPlace_10k}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wStatusOperate"
+                                            DisplayMemberBinding="{Binding wStatusOperate, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateStatusLst.OptionsAll}}"
+                                            Header="{x:Static lang:Lang.wStatusOperate}" />
+                                        <GridViewColumn
+                                            sc:GridViewSort.PropertyName="wStatusPlace"
+                                            DisplayMemberBinding="{Binding wStatusPlace, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlaceStatusLst.OptionsAll}}"
+                                            Header="{x:Static lang:Lang.wStatusPlace}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Margin="3"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        Foreground="{Binding wGameStatus, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={StaticResource GreenColorBrush}, FalseValue={StaticResource RedColorBrush}}, ConverterParameter='1'}"
+                                                        Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateGameStatusLst.Options}}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </sc:ListViewEx.View>
+                            </sc:ListViewEx>
+
+                        </AdornerDecorator>
+                        <uc:UcPagerView
+                            x:Name="pgOperateTran"
+                            HorizontalAlignment="Right"
+                            DataContext="{Binding UcPagerVM}"
+                            DockPanel.Dock="Bottom"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+    <!--</AdornerDecorator>-->
 
 
 </local:BaseCore>
