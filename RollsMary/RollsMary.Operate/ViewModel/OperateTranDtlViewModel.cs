@@ -3610,6 +3610,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private void _UcCustomerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
+                case "wCustomerRID": //fix相同名字的客人不能觸發PropertyChanged的問題 20171229
                 case "wCustCName":
                     LoadOpCustPhotoDtl();
                     GetCustomerResult _selectedData = new GetCustomerResult();

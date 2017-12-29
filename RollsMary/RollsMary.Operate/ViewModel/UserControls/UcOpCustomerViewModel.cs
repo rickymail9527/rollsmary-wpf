@@ -165,9 +165,10 @@ namespace RollsMary.Operate.View.UserControls {
                     //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
                     if (CustomerDataFullLst.Where(q => q.wCustCName == value).Any()) {
                         wCustNickName = CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().wNickName;
-                        if (CustomerDataFullLst.Where(q => q.wCustCName == value).Select(s => s.wIsBlackList).FirstOrDefault() != 'Y') {
-                            GetCustomerMappingLst(CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().RowID);
+                        if (IsShowBlackCustMessage && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Select(s => s.wIsBlackList).FirstOrDefault() != 'Y') {
+                            GetCustomerMappingLst(wCustomerRID ?? 0);
                         }
+
                     }
                 }
                 TextChanged(value);
@@ -185,11 +186,10 @@ namespace RollsMary.Operate.View.UserControls {
         public long? wCustomerRID {
             get {
                 if (CustomerDataFullLst != null) {
-                    //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
-                    if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Any()) {
+                    if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Count() == 1) {
                         return CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).FirstOrDefault().RowID;
-                    } else {
-                        return null;
+                    } else if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Count() > 1) {   //fix相同名字的客人不能正確獲取wCustomerRID的問題 20171229
+                        return __wCustomerRID;
                     }
                 }
                 return null;
@@ -393,6 +393,7 @@ namespace RollsMary.Operate.View.UserControls {
                         break;
                     case "Enter":
                         if (CustomerData != null) {
+                            wCustomerRID = CustomerData.RowID;
                             wCustCName = CustomerData.wCustCName;
                             wCustNickName = CustomerData.wNickName;
                         }
