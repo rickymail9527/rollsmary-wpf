@@ -65,7 +65,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 else
                     return AgentRemarkList.Length;
             }
-            set { Set(() => AgentRemarkCnt, ref _AgentRemarkCnt, value); }
+            set {
+                Set(() => AgentRemarkCnt, ref _AgentRemarkCnt, value);
+                Vis_AgentRemark = value > 0;
+            }
         }
 
         private GetAgentRemarkHisForAgentSummayResult[] _AgentRemarkList;
@@ -78,7 +81,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (AgentData == null) {
                     _AgentRemarkList = null;
                 }
-                RaisePropertyChanged("AgentRemarkCnt");
+
+                if (AgentRemarkList == null) {
+                    AgentRemarkCnt = 0;
+                } else {
+                    AgentRemarkCnt = AgentRemarkList.Where(q => q.wImportance >= 5).Count();
+                }
             }
         }
 
@@ -271,6 +279,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wCardCode =
                 null;
 
+                AgentRemarkCnt = 0;
+                AgentRemarkList = new GetAgentRemarkHisForAgentSummayResult[] { };
+
                 isVisbrdAccountType =
                 isVisbrdAgentType =
                 isVisbrdHighDeposit =
@@ -309,6 +320,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 isVisbrdMissingIVRPwd = string.IsNullOrEmpty(AgentData.wIVRPwd) ? Visibility.Visible : Visibility.Collapsed;
                 isVisbrdMarketLevelType = (AgentData.wMarketLevelType != "EMPTY") ? Visibility.Visible : Visibility.Collapsed;
                 Console.WriteLine("Before ShowAgentRemark");
+                Task.Run(() => LoadAgentFurtherInfo());
                 Task.Run(() => ShowAgentRemark());
                 Console.WriteLine("After ShowAgentRemark");
                 //if (!string.IsNullOrEmpty(__ParentFunctionCd) && AgentData != null && ((AgentData.wHighImportance ?? 0) > 0 || AgentData.wHasLabel == "Y")) {
@@ -332,7 +344,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private void ShowAgentRemark() {
             var _taskLst = new List<Task>();
-            _taskLst.Add(Task.Factory.StartNew(() => LoadAgentFurtherInfo()));
+            //_taskLst.Add(Task.Factory.StartNew(() => LoadAgentFurtherInfo()));
             _taskLst.Add(Task.Factory.StartNew(() => LoadAgentRemark()));
             _taskLst.Add(Task.Factory.StartNew(() => LoadAgentLabel()));
             Console.WriteLine("Start Task");
