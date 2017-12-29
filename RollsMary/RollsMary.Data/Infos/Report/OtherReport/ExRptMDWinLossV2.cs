@@ -173,7 +173,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["A15"].Value = Lang.txtAgentCategories;
 
             _ws.Cells["B2"].Value = LstMDInfo[0].wAgentCode_Old.ToString();
-            _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString() + LstMDInfo[0].wBirthProvince;
+            _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString();
             _ws.Cells["B4"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             _ws.Cells["B5"].Value = LstMDInfo[0].wAge.ToString();
             _ws.Cells["B6"].Value = LstMDInfo[0].wPlaceOfIssue.ToString();

@@ -10887,7 +10887,6 @@
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wProvince" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wBirthProvince" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wTeamFollow" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
