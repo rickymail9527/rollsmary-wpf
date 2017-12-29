@@ -25324,7 +25324,10 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<long> wCustomerRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wIsBlackListField;
+        private char wIsBlackListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wLevelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMappingAgentCNameField;
@@ -25348,7 +25351,7 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<long> wMappingCustRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wMappingIsBlackListField;
+        private char wMappingIsBlackListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMappingNickNameField;
@@ -25477,7 +25480,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wIsBlackList {
+        public char wIsBlackList {
             get {
                 return this.wIsBlackListField;
             }
@@ -25485,6 +25488,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wIsBlackListField.Equals(value) != true)) {
                     this.wIsBlackListField = value;
                     this.RaisePropertyChanged("wIsBlackList");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wLevel {
+            get {
+                return this.wLevelField;
+            }
+            set {
+                if ((this.wLevelField.Equals(value) != true)) {
+                    this.wLevelField = value;
+                    this.RaisePropertyChanged("wLevel");
                 }
             }
         }
@@ -25581,7 +25597,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wMappingIsBlackList {
+        public char wMappingIsBlackList {
             get {
                 return this.wMappingIsBlackListField;
             }
