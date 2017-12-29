@@ -15123,6 +15123,9 @@ namespace RollsMary.Base.BaseService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsMDTranFollowField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15169,6 +15172,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsMDTranFollow {
+            get {
+                return this.wIsMDTranFollowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsMDTranFollowField, value) != true)) {
+                    this.wIsMDTranFollowField = value;
+                    this.RaisePropertyChanged("wIsMDTranFollow");
                 }
             }
         }

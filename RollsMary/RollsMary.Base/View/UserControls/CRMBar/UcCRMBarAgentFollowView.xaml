@@ -17,12 +17,25 @@
         xmlns:ignore="http://www.ignore.com"
         xmlns:design="clr-namespace:RollsMary.Base.Design"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         mc:Ignorable="d ignore"
         d:DesignHeight="70" d:DesignWidth="150">
 
     <DockPanel>
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Top"  >
             <TextBlock Text="{x:Static lang:Lang.global_txtFollowGroup}" Style="{StaticResource TextStyle_CRMBarNormalLabel}"/>
+
+
+
+            <Border Visibility="{Binding wIsMDTranFollow, Converter={StaticResource BoolToVisibilityConverter}}"  Margin="20,0,0,0" CornerRadius="4">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#f44253" Offset="0" />
+                        <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                    </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="{x:Static lang:Lang.txtMDTransfer}" FontSize="12" Foreground="White"/>
+            </Border>
         </StackPanel>
 
         <Grid>
