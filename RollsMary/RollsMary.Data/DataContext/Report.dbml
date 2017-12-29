@@ -10287,67 +10287,6 @@
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMDWinLossInfoV2" Method="GetRptMDWinLossInfoV2">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptMDWinLossInfoV2Result">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wTeamFollow" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wAge" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlaceOfIssue" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wBAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCredit_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_M" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_F" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_Y" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_SUM_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_M_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_SUM_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_M_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_M" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_F" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_Y" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_SUM_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_M_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_SUM_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_M_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wULOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wBackDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wSolution" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wUplvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUplvlAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUplvlAgentNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUplvlAgentIdentity" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wMDBossName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wMDBossNickName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wMDBossBirthDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wMDBossAge" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMDBossProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wUplvlMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUplvlMDBossNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentPointExp" Method="GetAgentPointExp">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -10937,6 +10876,71 @@
       <Column Name="wCapitalRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wMIRollBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRollSumBE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDWinLossInfoV2" Method="GetRptMDWinLossInfoV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptMDWinLossInfoV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBirthProvince" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamFollow" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAge" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlaceOfIssue" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wBAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCredit_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMthInterestAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_M" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_F" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_Y" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_SUM_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_M_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_SUM_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_M_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_SUM" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_M" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_F" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_Y" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_SUM_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_M_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_F_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_Y_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_SUM_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_M_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_F_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wULOutstanding_Y_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBackDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSolution" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="wUplvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUplvlAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUplvlAgentNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUplvlAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUplvlAgentIdentity" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMDBossName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wMDBossBirthDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wMDBossAge" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMDBossProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUplvlMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUplvlMDBossNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

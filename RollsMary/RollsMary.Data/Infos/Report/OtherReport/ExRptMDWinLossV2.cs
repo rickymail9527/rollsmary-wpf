@@ -173,7 +173,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["A15"].Value = Lang.txtAgentCategories;
 
             _ws.Cells["B2"].Value = LstMDInfo[0].wAgentCode_Old.ToString();
-            _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString();
+            _ws.Cells["B3"].Value = LstMDInfo[0].wProvince.ToString() + LstMDInfo[0].wBirthProvince;
             _ws.Cells["B4"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             _ws.Cells["B5"].Value = LstMDInfo[0].wAge.ToString();
             _ws.Cells["B6"].Value = LstMDInfo[0].wPlaceOfIssue.ToString();
@@ -300,7 +300,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             foreach (var item in LstAgentRelation) {
                 _ws.Cells["A" + RelativeCurrRow].Value = item.wAgentCode_Display;
-                _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).FirstOrDefault().Title;
+                _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).Select(x => x.Title).FirstOrDefault() ?? "";
                 _ws.Cells["C" + RelativeCurrRow].Value = item.wCName;
                 _ws.Cells["D" + RelativeCurrRow].Value = !string.IsNullOrEmpty(item.wMDBossCName) ? item.wMDBossCName + " - (" + item.wMDBossNickName + ")" : "";
                 FormatRelatedAgentDtl(_ws, CurrRow);
