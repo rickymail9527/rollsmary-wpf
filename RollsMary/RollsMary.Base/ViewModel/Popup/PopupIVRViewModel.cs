@@ -55,7 +55,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __startedPINUpdate = false;
         private bool __startedPINReset = false;
 
-        private bool __NeedForceUpdateIVRPwd_Check = true;
+        private bool __NeedForceUpdateIVRPwd_Check = false; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
 
         /// <summary>
@@ -2580,11 +2580,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶           
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
-                        if (SysInfo.CiscoIn.IsPassReset == false) {
+                        if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
+                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+                        } else {
                             SysInfo.CiscoIn.Status = "1200";    //已接通客戶                        
                             PopupClose(true);
-                        } else {
-                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         }
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
                         AlertWrongPWDMsg(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd));
@@ -2638,11 +2638,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoOut.Status = "1200";   //已接通客戶           
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
-                        if (SysInfo.CiscoOut.IsPassReset == false) {
+                        if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
+                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
+                        } else {
                             SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
                             PopupClose(true);
-                        } else {
-                            pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         }
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
                         AlertWrongPWDMsg(_symCrpt.Decrypt(IVRAuthPerson.wIVRPwd));
