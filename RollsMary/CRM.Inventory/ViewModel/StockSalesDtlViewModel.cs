@@ -1737,7 +1737,7 @@ namespace CRM.Inventory.ViewModel {
                 pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
                 pItemRid = Func.ConvertStringToInt64(SelectedItem),
                 pAgentCodeIn = "",       // UcAgentVM_Booking.wAgentCodeIn,
-                pQty = wQty + _preQty,
+                pQty = wQty,
                 bIp = LoginInfo.wCurrentIp
             });
 
@@ -1781,20 +1781,22 @@ namespace CRM.Inventory.ViewModel {
                 if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
                     decimal _ttCostHKD = 0;
                     foreach (GetStockSalesItemLstByItemResult _item in _rp.wLst.ToList()) {
-                        GetStockSalesItemLstResult _record = new GetStockSalesItemLstResult() {
-                            RecordState = "I",
-                            RowID = 0,
-                            wStockSalesDtlRid = TempRid,
-                            wPurchaseRid = _item.wPurchaseRid,
-                            wLotNo = _item.wLotNo.Substring(7),
-                            wBatchNo = _item.wBatchNo,
-                            wQty = _item.wQty,
-                            wUnitCostHKD = _item.wCost * _item.wCurrRate,
-                            wStatus = 'A'
-                        };
-                        _ttCostHKD += _record.wUnitCostHKD * _record.wQty;
-                        StockSalesItemLstData.Add(_record);
-                        StockSalesItemLstTmpData.Add(_record);
+                        if (_item.wQty > 0) {
+                            GetStockSalesItemLstResult _record = new GetStockSalesItemLstResult() {
+                                RecordState = "I",
+                                RowID = 0,
+                                wStockSalesDtlRid = TempRid,
+                                wPurchaseRid = _item.wPurchaseRid,
+                                wLotNo = _item.wLotNo.Substring(7),
+                                wBatchNo = _item.wBatchNo,
+                                wQty = _item.wQty,
+                                wUnitCostHKD = _item.wCost * _item.wCurrRate,
+                                wStatus = 'A'
+                            };
+                            _ttCostHKD += _record.wUnitCostHKD * _record.wQty;
+                            StockSalesItemLstData.Add(_record);
+                            StockSalesItemLstTmpData.Add(_record);
+                        }
                     }
 
                     StockSalesDtlLstData.Where(x => x.TempRowID == TempRid).ToList().ForEach(fe => fe.wTotalCostHKD = _ttCostHKD);
