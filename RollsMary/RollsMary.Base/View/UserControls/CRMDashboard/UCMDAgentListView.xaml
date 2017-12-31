@@ -112,6 +112,13 @@
                     <StackPanel>
 
                         <ContentControl Visibility="Collapsed" Content="{StaticResource ProxyElement}"/>
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                                    <TextBlock Text=" : "/>
+                                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                        </StackPanel>
                         <DataGrid
                               Height="500"
                               HorizontalAlignment="Left"
@@ -119,6 +126,7 @@
                               Width="1880"
                               ItemsSource="{Binding DataSet_AgentLst}"
                               FrozenColumnCount="18"
+                              CanUserSortColumns="False"
                               CanUserAddRows="False"
                               CanUserDeleteRows="False"
                               CanUserResizeRows="False"

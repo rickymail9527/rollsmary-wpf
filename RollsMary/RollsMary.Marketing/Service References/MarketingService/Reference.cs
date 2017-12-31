@@ -45,6 +45,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
@@ -94,11 +95,16 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetBaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.BaseRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.ModelBase))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeam_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamTarget_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRt))]
@@ -124,6 +130,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.ActionType))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetExcelExportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetActiveRptRp))]
     public partial class GetAgent_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -821,6 +829,26 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDAgentFollowMovementDtl_ImportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetMDAgentFollowMovementDtl_ImportRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -6016,6 +6044,404 @@ namespace RollsMary.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDAgentFollowMovementDtl_ImportResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarketingConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetMDAgentFollowMovementDtl_ImportResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wAgentFollowDtlRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wAgentFollowMovementRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCheckingRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCheckingStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFromTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wIndexField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsMainInChargeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsMainInCharge_orgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTeamName_orgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTeamRid_orgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrCName_orgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUsrRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUsrRid_orgField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wAction {
+            get {
+                return this.wActionField;
+            }
+            set {
+                if ((this.wActionField.Equals(value) != true)) {
+                    this.wActionField = value;
+                    this.RaisePropertyChanged("wAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCName {
+            get {
+                return this.wAgentCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCNameField, value) != true)) {
+                    this.wAgentCNameField = value;
+                    this.RaisePropertyChanged("wAgentCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wAgentFollowDtlRid {
+            get {
+                return this.wAgentFollowDtlRidField;
+            }
+            set {
+                if ((this.wAgentFollowDtlRidField.Equals(value) != true)) {
+                    this.wAgentFollowDtlRidField = value;
+                    this.RaisePropertyChanged("wAgentFollowDtlRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wAgentFollowMovementRid {
+            get {
+                return this.wAgentFollowMovementRidField;
+            }
+            set {
+                if ((this.wAgentFollowMovementRidField.Equals(value) != true)) {
+                    this.wAgentFollowMovementRidField = value;
+                    this.RaisePropertyChanged("wAgentFollowMovementRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCheckingRemark {
+            get {
+                return this.wCheckingRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCheckingRemarkField, value) != true)) {
+                    this.wCheckingRemarkField = value;
+                    this.RaisePropertyChanged("wCheckingRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCheckingStatus {
+            get {
+                return this.wCheckingStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCheckingStatusField, value) != true)) {
+                    this.wCheckingStatusField = value;
+                    this.RaisePropertyChanged("wCheckingStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFromTable {
+            get {
+                return this.wFromTableField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFromTableField, value) != true)) {
+                    this.wFromTableField = value;
+                    this.RaisePropertyChanged("wFromTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wIndex {
+            get {
+                return this.wIndexField;
+            }
+            set {
+                if ((this.wIndexField.Equals(value) != true)) {
+                    this.wIndexField = value;
+                    this.RaisePropertyChanged("wIndex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsMainInCharge {
+            get {
+                return this.wIsMainInChargeField;
+            }
+            set {
+                if ((this.wIsMainInChargeField.Equals(value) != true)) {
+                    this.wIsMainInChargeField = value;
+                    this.RaisePropertyChanged("wIsMainInCharge");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsMainInCharge_org {
+            get {
+                return this.wIsMainInCharge_orgField;
+            }
+            set {
+                if ((this.wIsMainInCharge_orgField.Equals(value) != true)) {
+                    this.wIsMainInCharge_orgField = value;
+                    this.RaisePropertyChanged("wIsMainInCharge_org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTeamName {
+            get {
+                return this.wTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTeamNameField, value) != true)) {
+                    this.wTeamNameField = value;
+                    this.RaisePropertyChanged("wTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTeamName_org {
+            get {
+                return this.wTeamName_orgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTeamName_orgField, value) != true)) {
+                    this.wTeamName_orgField = value;
+                    this.RaisePropertyChanged("wTeamName_org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTeamRid {
+            get {
+                return this.wTeamRidField;
+            }
+            set {
+                if ((this.wTeamRidField.Equals(value) != true)) {
+                    this.wTeamRidField = value;
+                    this.RaisePropertyChanged("wTeamRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTeamRid_org {
+            get {
+                return this.wTeamRid_orgField;
+            }
+            set {
+                if ((this.wTeamRid_orgField.Equals(value) != true)) {
+                    this.wTeamRid_orgField = value;
+                    this.RaisePropertyChanged("wTeamRid_org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrCName {
+            get {
+                return this.wUsrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrCNameField, value) != true)) {
+                    this.wUsrCNameField = value;
+                    this.RaisePropertyChanged("wUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrCName_org {
+            get {
+                return this.wUsrCName_orgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrCName_orgField, value) != true)) {
+                    this.wUsrCName_orgField = value;
+                    this.RaisePropertyChanged("wUsrCName_org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUsrRid {
+            get {
+                return this.wUsrRidField;
+            }
+            set {
+                if ((this.wUsrRidField.Equals(value) != true)) {
+                    this.wUsrRidField = value;
+                    this.RaisePropertyChanged("wUsrRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUsrRid_org {
+            get {
+                return this.wUsrRid_orgField;
+            }
+            set {
+                if ((this.wUsrRid_orgField.Equals(value) != true)) {
+                    this.wUsrRid_orgField = value;
+                    this.RaisePropertyChanged("wUsrRid_org");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
@@ -6144,6 +6570,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
@@ -6193,11 +6620,16 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetBaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.BaseRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.ModelBase))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeam_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRt))]
@@ -6223,6 +6655,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.ActionType))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetExcelExportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetActiveRptRp))]
     public partial class GetTeamTarget_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -6314,6 +6748,7 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(object[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
@@ -6363,11 +6798,16 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetBaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.BaseRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.AgentFollowImportModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.ModelBase))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeam_MDMonthlyReportRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamTarget_MDMonthlyReportRt))]
@@ -6393,6 +6833,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.ActionType))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetExcelExportRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetActiveRptRp))]
     public partial class GetTeamRolling_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7577,6 +8019,52 @@ namespace RollsMary.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDAgentFollowMovementDtl_ImportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetMDAgentFollowMovementDtl_ImportRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.AgentFollowImportModel[] pLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUsrRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLineGrp {
+            get {
+                return this.pLineGrpField;
+            }
+            set {
+                this.pLineGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.AgentFollowImportModel[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                this.pLstField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUsrRid {
+            get {
+                return this.pUsrRidField;
+            }
+            set {
+                this.pUsrRidField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
     [System.SerializableAttribute()]
     public partial class GetExcelExportRp : RollsMary.Base.BaseService.BaseRp {
@@ -7810,6 +8298,12 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetMD_AgentLocationDataAnalysisDtl", ReplyAction="http://tempuri.org/IMarketingService/GetMD_AgentLocationDataAnalysisDtlResponse")]
         System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp> GetMD_AgentLocationDataAnalysisDtlAsync(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetMDAgentFollowMovementDtl_Import", ReplyAction="http://tempuri.org/IMarketingService/GetMDAgentFollowMovementDtl_ImportResponse")]
+        RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp GetMDAgentFollowMovementDtl_Import(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetMDAgentFollowMovementDtl_Import", ReplyAction="http://tempuri.org/IMarketingService/GetMDAgentFollowMovementDtl_ImportResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp> GetMDAgentFollowMovementDtl_ImportAsync(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -8093,6 +8587,14 @@ namespace RollsMary.Marketing.MarketingService {
         
         public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp> GetMD_AgentLocationDataAnalysisDtlAsync(RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRt pRt) {
             return base.Channel.GetMD_AgentLocationDataAnalysisDtlAsync(pRt);
+        }
+        
+        public RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp GetMDAgentFollowMovementDtl_Import(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt pRt) {
+            return base.Channel.GetMDAgentFollowMovementDtl_Import(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp> GetMDAgentFollowMovementDtl_ImportAsync(RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRt pRt) {
+            return base.Channel.GetMDAgentFollowMovementDtl_ImportAsync(pRt);
         }
     }
 }

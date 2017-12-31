@@ -839,6 +839,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovement_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />

@@ -6996,6 +6996,9 @@
   <data name="txtErrImportData" xml:space="preserve">
     <value>匯入資料錯誤:{0}</value>
   </data>
+  <data name="txtImportData" xml:space="preserve">
+    <value>匯入資料</value>
+  </data>
   <data name="txtError" xml:space="preserve">
     <value>錯誤</value>
   </data>

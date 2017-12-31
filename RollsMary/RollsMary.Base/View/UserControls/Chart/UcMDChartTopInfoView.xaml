@@ -150,6 +150,13 @@
         <AdornerDecorator>
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                    <TextBlock Text=" : "/>
+                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                </StackPanel>
+                <StackPanel
                     Margin="0,20,0,0"
                     HorizontalAlignment="Left"
                     Orientation="Horizontal">

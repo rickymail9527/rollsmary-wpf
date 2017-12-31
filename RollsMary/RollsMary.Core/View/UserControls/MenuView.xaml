@@ -11,7 +11,7 @@
         <converter:LangKeyToCultureStrConverter x:Key="LangKeyToCultureStrConverter" />
     </base:BaseCore.Resources>
     <StackPanel Width="auto">
-        <Menu  FontSize="8" Margin="0"  Background="White" VerticalAlignment="Center" VerticalContentAlignment="Center"
+        <Menu  FontSize="18" Margin="0"  Background="White" VerticalAlignment="Center" VerticalContentAlignment="Center"
           Visibility="{Binding Path=IsActive, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" Width="auto">
             <Menu.Style>
                 <Style TargetType="Menu">

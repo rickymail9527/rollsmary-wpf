@@ -26949,6 +26949,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 匯入資料.
+        /// </summary>
+        public static string txtImportData {
+            get {
+                return ResourceManager.GetString("txtImportData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 導入戶口.
         /// </summary>
         public static string txtImportFromExcel {

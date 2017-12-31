@@ -56,6 +56,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             base.Preload();
         }
 
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
+        }
+
         private string _Title = Lang.txtMDTransferList;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
@@ -278,6 +284,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+                LoadDateTime = DateTime.UtcNow.AddHours(8);
 
             } finally {
                 this.IsBusy = false;
