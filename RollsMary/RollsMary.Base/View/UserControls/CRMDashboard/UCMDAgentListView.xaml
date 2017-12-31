@@ -262,7 +262,7 @@
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="ContactDate"/>
+                                            <Setter Property="CommandParameter" Value="wContactDate"/>
                                         </Style>
 
                                     </DataGridTemplateColumn.HeaderStyle>
@@ -327,7 +327,7 @@
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="AgentCode_Display"/>
+                                            <Setter Property="CommandParameter" Value="wAgentCode_Display"/>
                                         </Style>
                                         
                                     </DataGridTemplateColumn.HeaderStyle>
@@ -351,7 +351,7 @@
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CName"/>
+                                            <Setter Property="CommandParameter" Value="wCName"/>
                                         </Style>
 
                                     </DataGridTemplateColumn.HeaderStyle>
@@ -407,7 +407,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="AgentType"/>
+                                            <Setter Property="CommandParameter" Value="wAgentType"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -416,7 +416,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Place"/>
+                                            <Setter Property="CommandParameter" Value="wPlace"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -429,7 +429,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Lang1"/>
+                                            <Setter Property="CommandParameter" Value="wLang1"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -461,7 +461,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Sex"/>
+                                            <Setter Property="CommandParameter" Value="wSex"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -470,7 +470,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Age"/>
+                                            <Setter Property="CommandParameter" Value="wAge"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -479,7 +479,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="InOutPeriod"/>
+                                            <Setter Property="CommandParameter" Value="wInOutPeriod"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -497,7 +497,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CreditAmt"/>
+                                            <Setter Property="CommandParameter" Value="wCreditAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -506,7 +506,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CapitalAmt"/>
+                                            <Setter Property="CommandParameter" Value="wCapitalAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -515,7 +515,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="ForeignCapitalAmt"/>
+                                            <Setter Property="CommandParameter" Value="wForeignCapitalAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -524,7 +524,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="StoreCashChip"/>
+                                            <Setter Property="CommandParameter" Value="wStoreCashChip"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -533,7 +533,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="MthInterestAmt"/>
+                                            <Setter Property="CommandParameter" Value="wMthInterestAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -542,7 +542,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="MasterCasinoCreditAmt"/>
+                                            <Setter Property="CommandParameter" Value="wMasterCasinoCreditAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -565,7 +565,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CreditRollingRatio"/>
+                                            <Setter Property="CommandParameter" Value="wCreditRollingRatio"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -575,7 +575,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="IOUPenalty"/>
+                                            <Setter Property="CommandParameter" Value="wIOUPenalty"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -585,7 +585,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="HoldChipAmt"/>
+                                            <Setter Property="CommandParameter" Value="wHoldChipAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -594,7 +594,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -603,7 +603,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_M"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_M"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -613,7 +613,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_F"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_F"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -633,7 +633,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="PaidAmt"/>
+                                            <Setter Property="CommandParameter" Value="wPaidAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -643,7 +643,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_OD"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_OD"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -652,7 +652,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_MD"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_MD"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -661,7 +661,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_F_OD"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_F_OD"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -670,7 +670,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLOutstanding_Y_OD"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_Y_OD"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -679,7 +679,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TTLFreezeAmt"/>
+                                            <Setter Property="CommandParameter" Value="wTTLFreezeAmt"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -689,7 +689,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Rolling"/>
+                                            <Setter Property="CommandParameter" Value="wRolling"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -698,7 +698,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Rolling_last"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -707,7 +707,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Rolling_last2"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last2"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -716,7 +716,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Rolling_last3"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last3"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -725,7 +725,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlWinLoss"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlWinLoss"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -734,7 +734,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TtlWinLoss_last"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -743,7 +743,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TtlWinLoss_last2"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last2"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -752,7 +752,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="TtlWinLoss_last3"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last3"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -761,7 +761,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlRolling_C"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_C"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -770,7 +770,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlRolling_M"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_M"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -779,7 +779,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlRolling_CNY"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_CNY"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -788,7 +788,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="Rolling_OP"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_OP"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -797,7 +797,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlRolling_NonMac"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_NonMac"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -806,7 +806,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrForeign"/>
+                                            <Setter Property="CommandParameter" Value="wCurrForeign"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
@@ -815,7 +815,7 @@
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
-                                            <Setter Property="CommandParameter" Value="CurrTtlRollingTel"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRollingTel"/>
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>

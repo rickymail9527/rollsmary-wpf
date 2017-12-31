@@ -161,6 +161,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
 
+        private ObservableCollection<GetMDAgentNewAssignList_MDDResult> __DataSet_AgentLst_FULL;
+        public ObservableCollection<GetMDAgentNewAssignList_MDDResult> DataSet_AgentLst_FULL { get { return __DataSet_AgentLst_FULL; } set { Set(() => DataSet_AgentLst_FULL, ref __DataSet_AgentLst_FULL, value); } }
+
         private ObservableCollection<GetMDAgentNewAssignList_MDDResult> __DataSet_AgentLst;
         public ObservableCollection<GetMDAgentNewAssignList_MDDResult> DataSet_AgentLst { get { return __DataSet_AgentLst; } set { Set(() => DataSet_AgentLst, ref __DataSet_AgentLst, value); } }
 
@@ -211,6 +214,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         }
 
         private void onSearchAgentLstCommand() {
+            UcPagerVM.PageNum = 1;
             LoadAgentLst();
         }
 
@@ -232,7 +236,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAgentLst();
+                    DataSetFilter();
+                    //LoadAgentLst();
                     break;
             }
         }
@@ -254,14 +259,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 GetMDAgentNewAssignList_MDDRp _rp = await __repository.GetMDAgentNewAssignList_MDD(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(_rp.wLst);
+                        DataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(_rp.wLst);
 
-                        (from p in DataSet_AgentLst select p).ToList()
+                        (from p in DataSet_AgentLst_FULL select p).ToList()
                                                                 .ForEach(x => x.wPhotoImage = LoadImage(x.wPhoto));
 
-                        UcPagerVM.RecordCount = DataSet_AgentLst.FirstOrDefault().wCnt ?? 0;
+                        UcPagerVM.RecordCount = DataSet_AgentLst_FULL.FirstOrDefault().wCnt ?? 0;
+
+                        DataSetFilter();
                     } else {
-                        if (DataSet_AgentLst != null) {
+                        if (DataSet_AgentLst_FULL != null) {
+                            DataSet_AgentLst_FULL.Clear();
                             DataSet_AgentLst.Clear();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -358,7 +366,28 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             } else {
                 this.Sort = pData.ToString();
             }
-            LoadAgentLst();
+            //LoadAgentLst();
+            DataSetFilter();
+        }
+
+
+
+        private void DataSetFilter() {
+            if (DataSet_AgentLst_FULL != null) {
+
+                var sortkey = typeof(GetMDAgentNewAssignList_MDDResult).GetProperty(Sort.Replace("_Desc", ""));
+
+                if (sortkey == null) {
+                    sortkey = typeof(GetMDAgentNewAssignList_MDDResult).GetProperty("wAgentCode_Display");
+                }
+
+                if (Sort.Contains("_Desc")) {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(DataSet_AgentLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize).OrderByDescending(o => sortkey.GetValue(o, null)));
+                } else {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(DataSet_AgentLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize).OrderBy(o => sortkey.GetValue(o, null)));
+
+                }
+            }
         }
     }
 }
