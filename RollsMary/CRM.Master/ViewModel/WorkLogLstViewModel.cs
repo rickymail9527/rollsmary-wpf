@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -277,6 +278,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Set_ViewModel() {
             this.FunctionCd = ViewModelCode.WORK_LOGBOOK;
+            ModuleTitle = "WORK_LOGBOOK";
             this.TitleName = Lang.typeCRM_UCTASKSHEETLST_Core;
 
             base.Set_ViewModel();
@@ -311,6 +313,37 @@ namespace CRM.Master.ViewModel {
 
             pageBarDataContext.PageNum = 1;
             //LoadWorkLog(); This command is run inside PageBarDataContext Property Changed.
+        }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+                GetFilterResult(false);
+
+                var _rt = new GetRptTaskSheetRt {
+                    pDeptCd = __deptCdKey,
+                    pCounterRid = string.Join(",", __counterRidXMLKeys.Select(item => item.SelectionItem)),
+                    pAgentCodeIn = __relatedAgentCodeInKey,
+                    pFromDate = __fromDateKey,
+                    pToDate = __toDateKey,
+                    pTaskSheetStatus = string.Join(",", __taskSheetStatusXMLKeys.Select(item => item.SelectionItem)),
+                    pLangCd = LoginInfo.wUsrSysLang,
+                };
+                var _rp = await Task.Factory.StartNew(() => this.repository.GetRptTaskSheet(_rt));
+
+                if (_rp.msg == "OK") {
+                    if (_rp.pData == null || _rp.pData.Length == 0) {
+                        throw new CustomException(Lang.global_msgNoRecord);
+                    }
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
 
         public async void EditWorkLog(GetTaskSheetLstResult log) {

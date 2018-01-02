@@ -100,7 +100,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wUpdDt
+            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wVoucherRefNo
                      END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 		  FETCH NEXT @pPageSize ROWS ONLY

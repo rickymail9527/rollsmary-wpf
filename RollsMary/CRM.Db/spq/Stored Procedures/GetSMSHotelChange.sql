@@ -54,6 +54,13 @@ AS
                     b.wReqAgentCodeIn ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u.wName
+                                   ELSE u.wCName
+                              END
+                    END AS wReqByName ,
                     wReqAgentName = CASE WHEN @pLangCd = 'zh-TW' THEN a_r.wCName
                                          ELSE a_r.wEName
                                     END ,
@@ -139,11 +146,17 @@ AS
                     wUpdByName = CASE WHEN @pLangCd = 'zh-TW' THEN u.wCName
                                       ELSE u.wName
                                  END ,
-                    wServiceCounterTel = scc.wTel ,
+                   -- wServiceCounterTel = scc.wTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     wServiceCounterName = sc.wSMSName ,
                     br.wRoomNo ,
                     h.wSmsRemark ,
-                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount
+                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount,
+					hc.wGetKeyMethod
             FROM    eHotelChange hc
                     INNER JOIN eBookingRoom br ON hc.wRoomBookingRid = br.RowID
                                                   AND br.wStatus = 'A'
@@ -161,6 +174,7 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
                     LEFT JOIN cteAdditionExpensesData cg ON cg.wHotelChangeRid = hc.RowID
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
             WHERE   hc.RowID = @pHotelChangeRowId;
     
     END;

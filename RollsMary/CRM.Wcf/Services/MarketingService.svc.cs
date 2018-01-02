@@ -588,6 +588,23 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt) {
+            var _rp = new GetAgentLstByAngentCodeLstRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new MarketingInfo();
+                _rp.wLst = _info.GetAgentLstByAngentCodeLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception ex) {
+                _rp.msg = (ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion
 
         #region "送禮/特批"

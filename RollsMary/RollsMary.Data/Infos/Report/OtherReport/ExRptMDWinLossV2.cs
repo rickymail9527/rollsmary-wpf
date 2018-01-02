@@ -300,7 +300,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             foreach (var item in LstAgentRelation) {
                 _ws.Cells["A" + RelativeCurrRow].Value = item.wAgentCode_Display;
-                _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).FirstOrDefault().Title;
+                _ws.Cells["B" + RelativeCurrRow].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).Select(x => x.Title).FirstOrDefault() ?? "";
                 _ws.Cells["C" + RelativeCurrRow].Value = item.wCName;
                 _ws.Cells["D" + RelativeCurrRow].Value = !string.IsNullOrEmpty(item.wMDBossCName) ? item.wMDBossCName + " - (" + item.wMDBossNickName + ")" : "";
                 FormatRelatedAgentDtl(_ws, CurrRow);

@@ -1698,7 +1698,18 @@ namespace CRM.Booking.ViewModel {
                     } else {
                         _tmpRouteLst.AddRange(__passengerRouteList);
                     }
-                    //_tmpRouteLst.AddRange(__passengerRouteList);
+                }
+
+                // 如果小單（乘客）沒有航線，根據大單創建航線
+                if (PassengerInfoListData?.Count > 0) {
+                    foreach (var item in PassengerInfoListData.Where(item => _tmpRouteLst.Any(rout => rout.wTypeRid == item.wPassengerSeqNo.GetValueOrDefault(0) && rout.wType == "PASSENGER") == false)) {
+                        foreach (var rout in _tmpRouteLst.Where(rout => rout.wType == "AIRTICKET").Select(rout => RollsMary.Share.Utils.CloneObject(rout) as GetAirTicketRouteLstResult).ToList()) {
+                            rout.RowID = -1;
+                            rout.wType = "PASSENGER";
+                            rout.wTypeRid = item.wPassengerSeqNo.GetValueOrDefault(0);
+                            _tmpRouteLst.Add(rout);
+                        }
+                    }
                 }
 
                 ActionBookingAirTicketResultData.pAirTicketRoutessResult = _tmpRouteLst.ToArray();
@@ -2181,7 +2192,11 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM != null &&
                 !UcStrCounterAndAccountVM.CheckChange() &&
                 ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
-                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = ActionBookingAirTicketResultData.pBookingResult.RowID, wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn };
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
+                    RowID = ActionBookingAirTicketResultData.pBookingResult.RowID,
+                    wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn,
+                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryStrToLong()
+                };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = ActionBookingAirTicketResultData.pBookingResult.RowID;
@@ -2933,7 +2948,7 @@ namespace CRM.Booking.ViewModel {
                         }
                     }
                 }
-                if (_passengerDetailsByBookingIdResult.wIsWaiting != _editedPassengerData.GetPassengerDetailsResult?.wIsWaiting) {
+                if (__isPassengerInfoWT) {
                     if (string.IsNullOrEmpty(__personRidWT)) {
                         __personRidWT += _param.bRowID.ToString();
                     } else {

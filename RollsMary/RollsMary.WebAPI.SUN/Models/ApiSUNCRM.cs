@@ -43,6 +43,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_name")]
         public string wCName { get; set; }
 
+        [JsonProperty(PropertyName = "agent_hidden_boss")]
+        public string wMDBOSS_CName { get; set; }
     }
 
     #region GetAgentProfile
@@ -1211,6 +1213,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "end_datetime")]
         public DateTime? wEndDateTime { get; set; }
 
+        [JsonProperty(PropertyName = "region_list")]
+        public List<RegionModel> wRegionList { get; set; }
+
         [JsonProperty(PropertyName = "category_name")]
         public string wCategoryName { get; set; }
 
@@ -1222,6 +1227,14 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+
+        [JsonProperty(PropertyName = "trip_name")]
+        public string wTripTitle { get; set; }
+    }
+
+    public class RegionModel {
+        [JsonProperty(PropertyName = "region")]
+        public string wRegion { get; set; }
     }
 
     public class IsAgentFollowModel : SUNApiResponseBase {
@@ -1251,6 +1264,62 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wIsMainIncharge")]
         public char wIsMainIncharge { get; set; }
+    }
+
+    public class AgentListForSMSModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agentListProfile")]
+        public List<AgentListForSMSProfileModel> wProfile { get; set; }
+
+        public AgentListForSMSModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentListForSMSProfileModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "comment")]
+        public string wComment { get; set; }
+    }
+
+    public class AgentListForSMSCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "級別")]
+        public string wAccountType { get; set; }
+
+        [JsonProperty(PropertyName = "身份")]
+        public string wAgentIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "類型")]
+        public string wAgentLabel { get; set; }
+
+        [JsonProperty(PropertyName = "性別")]
+        public string wSex { get; set; }
+
+        [JsonProperty(PropertyName = "語言")]
+        public string wLang { get; set; }
+
+        [JsonProperty(PropertyName = "上線編號")]
+        public string wLvlAgentCodeIn_Display { get; set; }
+
+        [JsonProperty(PropertyName = "上線姓名")]
+        public string wLvlCName { get; set; }
+
+        [JsonProperty(PropertyName = "上線幕後老闆")]
+        public string wLvlMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "跟進人員/組別")]
+        public string wFollowUsr { get; set; }
     }
 }
 

@@ -58,7 +58,36 @@ AS
         INTO    #sDataSet_SetGift
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-         RowID BIGINT, wRefBookingRid BIGINT, wRefTableName VARCHAR(50), wRefTableRid BIGINT,  wOriActionType VARCHAR(50), wReqCounterRid BIGINT, wCompNo INT, wCageCodeIn VARCHAR(14), wReqDeptCd VARCHAR(30), wReqStaffRid BIGINT, wReqAgentCodeIn VARCHAR(14), wDate DATE, wRecipient NVARCHAR(50), wCurrCode VARCHAR(6), wAmount NUMERIC(18, 4), wType VARCHAR(30), wSubType VARCHAR(30), wReasonCd VARCHAR(30), wIsReceived CHAR(1), wRemark NVARCHAR(500), wEventCodeRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+                RowID BIGINT,
+                wRefBookingRid BIGINT,
+                wRefTableName VARCHAR(50),
+                wRefTableRid BIGINT,
+                wOriActionType VARCHAR(50),
+                wDebitCounterRid BIGINT, -- 扣數櫃台
+                wReqCounterRid BIGINT,   -- 要求櫃台
+                wCompNo INT,
+                wCageCodeIn VARCHAR(14),
+                wReqDeptCd VARCHAR(30),
+                wReqStaffRid BIGINT,
+                wReqAgentCodeIn VARCHAR(14),
+                wDate DATE,
+                wRecipient NVARCHAR(50),
+                wCurrCode VARCHAR(6),
+                wAmount NUMERIC(18, 4),
+                wType VARCHAR(30),
+                wSubType VARCHAR(30),
+                wReasonCd VARCHAR(30),
+                wIsReceived CHAR(1),
+                wRemark NVARCHAR(500),
+                wEventCodeRid BIGINT,
+                wStatus CHAR(1),
+                wCrtDt DATETIME2,
+                wCrtBy BIGINT,
+                wUpdDt DATETIME2,
+                wUpdBy BIGINT,
+                RecordState VARCHAR(1)
+         );
+		        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
@@ -127,6 +156,7 @@ AS
                               wRefTableName ,
                               wRefTableRid ,
                               wOriActionType ,
+                              wDebitCounterRid,
                               wReqCounterRid ,
                               wCompNo ,
                               wCageCodeIn ,
@@ -139,7 +169,7 @@ AS
                               wAmount ,
                               wType ,
                               wSubType ,
-							  wReasonCd ,
+                              wReasonCd ,
                               wIsReceived ,
                               wRemark ,
                               wEventCodeRid ,
@@ -154,6 +184,7 @@ AS
                                     wRefTableName ,
                                     wRefTableRid ,
                                     wOriActionType ,
+                                    wDebitCounterRid,
                                     wReqCounterRid ,
                                     wCompNo ,
                                     wCageCodeIn ,
@@ -166,7 +197,7 @@ AS
                                     wAmount ,
                                     wType ,
                                     wSubType ,
-									wReasonCd ,
+                                    wReasonCd ,
                                     wIsReceived ,
                                     wRemark ,
                                     wEventCodeRid ,
@@ -189,6 +220,7 @@ AS
                             wRefTableName = tmp.wRefTableName ,
                             wRefTableRid = tmp.wRefTableRid ,
                             wOriActionType = tmp.wOriActionType ,
+                            wDebitCounterRid = tmp.wDebitCounterRid,
                             wReqCounterRid = tmp.wReqCounterRid ,
                             wCompNo = tmp.wCompNo ,
                             wCageCodeIn = tmp.wCageCodeIn ,
@@ -201,7 +233,7 @@ AS
                             wAmount = tmp.wAmount ,
                             wType = tmp.wType ,
                             wSubType = tmp.wSubType ,
-							wReasonCd = ISNULL(tmp.wReasonCd, '') ,
+                            wReasonCd = ISNULL(tmp.wReasonCd, '') ,
                             wIsReceived = ISNULL(tmp.wIsReceived, 'N') ,
                             wRemark = tmp.wRemark ,
                             wEventCodeRid = tmp.wEventCodeRid ,

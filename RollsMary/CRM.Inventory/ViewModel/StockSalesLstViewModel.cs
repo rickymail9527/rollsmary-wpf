@@ -14,11 +14,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class StockSalesLstViewModel : ViewModelBase {
@@ -293,7 +293,8 @@ namespace CRM.Inventory.ViewModel {
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockSalesLstRp _u = await __repository.GetStockSalesLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -337,7 +338,7 @@ namespace CRM.Inventory.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "INVENTORY_SALES";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType , bIp = LoginInfo.wCurrentIp });
 
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
                 if (_rp != null && _rp.wLst.Count() > 0) {
@@ -358,13 +359,14 @@ namespace CRM.Inventory.ViewModel {
             try {
                 DataList<Option> _warehouseLst = new DataList<Option>();
                 if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue });
+                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                     foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                     }
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 } else {
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
                 }
                 WarehouseLst = _warehouseLst;
             } catch (Exception ex) {
@@ -419,7 +421,7 @@ namespace CRM.Inventory.ViewModel {
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-               // __warehouseKey = __spvm.UcList1VM.Key;
+                // __warehouseKey = __spvm.UcList1VM.Key;
                 __refnoKey = __spvm.wText1;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
                 __fromDate = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
@@ -570,6 +572,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.pCompNo = LoginInfo.wCompNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockSalesRp _setRp = __repository.SetStockSales(_rt);
 

@@ -166,9 +166,9 @@
       <DependentUpon>CRMBar.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\CRMBar.designer.cs">
-      <DependentUpon>CRMBar.dbml</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
+      <DependentUpon>CRMBar.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\CRMSMS.designer.cs">
       <AutoGen>True</AutoGen>
@@ -373,6 +373,7 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtlRollResult.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtlV2Result.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
+    <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
@@ -628,6 +629,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRoveTran.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptSettleTranInstantLst.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptSuggestTranStatistic.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRollTranNationLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptUserEnquiryLog.cs" />
     <Compile Include="Infos\Report\BaseActiveReport.cs" />
     <Compile Include="Infos\Report\BaseExcelReport.cs" />
@@ -750,6 +752,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
+    <Compile Include="Infos\Report\PlaceReport\ExRptPlaceDtlChange.cs" />
     <Compile Include="Infos\Report\ReportAccountInfo.cs" />
     <Compile Include="Infos\Report\ReportInfo.ActiveReportEntrance.cs" />
     <Compile Include="Infos\Report\ReportInfo.cs" />
@@ -1140,6 +1143,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BFExpDtl.Designer.cs">
       <DependentUpon>AtRptSalaryStatement_BFExpDtl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.cs">
       <SubType>Component</SubType>
@@ -1709,6 +1718,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
+    <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentActivityDateRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrChipCapitalBalRt.cs" />
     <Compile Include="RequestModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRt.cs" />
@@ -1864,6 +1874,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
@@ -1943,6 +1954,7 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
@@ -1950,6 +1962,7 @@
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
@@ -2465,6 +2478,7 @@
     <Compile Include="RequestModels\UpdateClient\CheckUpdateAppFileRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
@@ -2498,6 +2512,8 @@
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
@@ -3301,10 +3317,19 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetRptOperateWinLossCustResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OpCustBlackListModel.datasource">
@@ -4023,6 +4048,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BFExpDtl.resx">
       <DependentUpon>AtRptSalaryStatement_BFExpDtl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
+      <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.resx">
       <DependentUpon>AtRptSalaryStatement_CommAll.cs</DependentUpon>

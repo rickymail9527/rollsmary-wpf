@@ -362,7 +362,7 @@ namespace RollsMary.Data.Infos.Report {
             string _CheckBoxIMG = isGrey ? "Image\\RptRove_CheckBox_Grey.png" : "Image\\RptRove_CheckBox.png";
             string _CheckBoxCheckedIMG = isGrey ? "Image\\RptRove_CheckBox_Checked_Grey.png" : "Image\\RptRove_CheckBox_Checked.png";
 
-            pWS.Pictures.Add(Path.Combine(__currDirectory, isChecked ? _CheckBoxCheckedIMG : _CheckBoxIMG), PositioningMode.Move, new AnchorCell(pWS.Columns[col], pWS.Rows[row], 50000, 30000));
+            pWS.Pictures.Add(Path.Combine(__currDirectory, isChecked ? _CheckBoxCheckedIMG : _CheckBoxIMG), PositioningMode.Move, new AnchorCell(pWS.Columns[col], pWS.Rows[row], 50000, 30000), 10, 10);
         }
 
 

@@ -403,7 +403,7 @@ BEGIN
 		SELECT @sOldBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE RowID = @pRoomBookingDetailRid;
 		SELECT	@sBookingStatus = wBookingStatus, @sUseAgencyAlloment = wUseAgencyAllotment, @sUseExtraAllotment = wUseExtraAllotment FROM @tbl WHERE RowID = @pRoomBookingDetailRid;
 		-- P状态下不Check房额
-		IF @sBookingStatus != 'P'
+		IF @sBookingStatus != 'P' AND @sBookingStatus != 'RF' AND @sBookingStatus != 'CL' AND @sBookingStatus != 'UQ'
 		BEGIN
 			SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
 				INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid

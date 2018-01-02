@@ -42,6 +42,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
 
         private string __wTitle;
         public string wTitle {
@@ -166,43 +173,52 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
 
 
         public async void LoadAgentCheckInActivities(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-            try {
+            if (IsShowSub) {
+                IsBusy = true;
 
-                var _Task_Activities = __repository.GetAgentCheckinActivitiesAsync(_rt);
-                var _Task_ActivitiesDtl = __repository.GetAgentCheckinActivitiesDtlAsync(_rt);
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
 
-                await Task.WhenAll(_Task_Activities, _Task_ActivitiesDtl);
+                try {
 
-                GetAgentCheckinActivitiesRp _rtn = await _Task_Activities;
-                if (_rtn.wData != null) {
-                    CheckinList = _rtn.wData.ToList();
+                    var _Task_Activities = __repository.GetAgentCheckinActivitiesAsync(_rt);
+                    var _Task_ActivitiesDtl = __repository.GetAgentCheckinActivitiesDtlAsync(_rt);
+
+                    await Task.WhenAll(_Task_Activities, _Task_ActivitiesDtl);
+
+                    GetAgentCheckinActivitiesRp _rtn = await _Task_Activities;
+                    if (_rtn.wData != null) {
+                        CheckinList = _rtn.wData.ToList();
+                    }
+
+                    GetAgentCheckinActivitiesDtlRp _rtn2 = await _Task_ActivitiesDtl;
+                    if (_rtn2.wData != null) {
+                        CheckinDtlList = _rtn2.wData.ToList();
+                    }
+                    //Get In
+
+                    InDetailList = GetDetailList("IN");
+                    OutDetailList = GetDetailList("OUT");
+
+                    wOnSiteCount = "(" + InDetailList.Count + ")";
+                    wOutSiteCount = "(" + OutDetailList.Count + ")";
+
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
 
-                GetAgentCheckinActivitiesDtlRp _rtn2 = await _Task_ActivitiesDtl;
-                if (_rtn2.wData != null) {
-                    CheckinDtlList = _rtn2.wData.ToList();
-                }
-                //Get In
-
-                InDetailList = GetDetailList("IN");
-                OutDetailList = GetDetailList("OUT");
-
-                wOnSiteCount = "(" + InDetailList.Count + ")";
-                wOutSiteCount = "(" + OutDetailList.Count + ")";
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
-
         }
 
         public List<DetailList> GetDetailList(string Type) {
@@ -330,6 +346,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                         new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -361,6 +378,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWSUB":
                 case "CRMBAR_CHECKIN":
                     IsShowSub = !IsShowSub;
+                    if (IsShowSub) {
+                        LoadAgentCheckInActivities(wAgentCodeIn);
+                    }
                     break;
                 case "SHOWIN":
                     IsShowIn = !IsShowIn;

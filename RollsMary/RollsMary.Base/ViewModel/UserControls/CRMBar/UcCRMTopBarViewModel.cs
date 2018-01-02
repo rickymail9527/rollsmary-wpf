@@ -238,7 +238,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             try {
                 GetAgentProfileRp _rtn = await __repository.GetAgentProfileAsync(_rt);
 
-                if (_rtn != null) {
+                if (_rtn.wData != null) {
                     long RefRID = Convert.ToInt64(pAgentCodeIn);
                     __AgentType = _rtn.wData.wAgentTypeAP;
                     //AgentInfo
@@ -397,7 +397,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(_rt);
 
                 if (_rtn.wData != null) {
-                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault();
+                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault() ?? "AGENT";
                     UcCRMBarAgentPerformanceViewModel.HighDepositCreditVis =
                         _rtn.wData.Select(x => x.wIsHighDepositCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
                     UcCRMBarAgentPerformanceViewModel.SeniorAcVis =
@@ -416,7 +416,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 };
                 GetAgentPerformance_RollingRp _rtn2 = await __repository.GetAgentPerformance_RollingAsync(_rt);
 
-                if (_rtn2 != null) {
+                if (_rtn2.wData != null) {
                     _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
                     _HighestRolling = _rtn2.wData.Select(x => x.wRollingHKD).Max() ?? 0;
 
@@ -424,10 +424,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     decimal _CircleWidth = 20;
                     decimal _CircleFontSize = 12;
                     string _CircleBackGroundColor = "White";
-                    int StartMonth = DateTime.Now.Month;
-                    int StartYear = DateTime.Now.Year;
-                    int CurMonth = StartMonth;
-                    int CurYear = StartYear;
+                    //int StartMonth = DateTime.Now.Month;
+                    //int StartYear = DateTime.Now.Year;
+                    //int CurMonth = StartMonth;
+                    //int CurYear = StartYear;
                     int TotalMonthCount = _AgentTypeAp == "GAMBLERS" ? 12 : 6;
                     NearRollingMthNum = TotalMonthCount.ToString();
                     UcCRMBarAgentPerformanceViewModel.NearRollingtxt = Lang.txtNear + NearRollingMthNum + Lang.txtMthHighestRolling;
@@ -436,38 +436,35 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     List<CircleItem> CircleList = new List<CircleItem>();
                     List<BarCharItem> BarCharItemList = new List<CRMBar.BarCharItem>();
 
-                    for (int i = 0; i < TotalMonthCount; i++) {
-                        if (CurMonth == 0) {
-                            CurMonth = 12;
-                            CurYear = CurYear - 1;
-                        }
-                        string curYearMth = CurYear.ToString() + GetMthStr(CurMonth);
-                        long Rank = 0;
-                        decimal curRollingAmt = 0;
-                        var _item = _rtn2.wData.Where(x => x.wYearMth.Equals(curYearMth));
-                        if (_item.Count() > 0) {
-                            Rank = _item.FirstOrDefault().wRank ?? 0;
-                            curRollingAmt = _item.FirstOrDefault().wRollingHKD ?? 0;
-                        }
+                    if (_AgentTypeAp != "GAMBLERS") {
+                        _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
 
-                        if (_AgentTypeAp != "GAMBLERS") {
-                            string _BarColor = "#a0b6cc";
-                            if (Rank == 1) {
-                                _BarColor = "#55b85d";
-                            }
+
+                        foreach (var item in _rtn2.wData.OrderBy(x => x.wYearMth)) {
+                            decimal curRollingAmt = 0;
+
+                            curRollingAmt = item.wRollingHKD ?? 0;
+
+                            string _BarColor = item.wRank == 1 ? "#55b85d" : "#a0b6cc";
+
                             BarCharItemList.Add(new BarCharItem() {
                                 BarColor = _BarColor,
                                 BarHeight = GetBarChartHeight(curRollingAmt, _TotalRolling)
 
                             });
+                        }
 
-                        } else {
+                        UcCRMBarAgentPerformanceViewModel.BarCharItemList = BarCharItemList;
+                    } else {
+                        foreach (var item in _rtn2.wData.OrderByDescending(x => x.wYearMth)) {
+
+
                             string _CircleColor = string.Empty;
                             string _CircleTextColor = string.Empty;
-                            if (Rank == 1) {
+                            if (item.wRank == 1) {
                                 _CircleColor = "#55b85d";
                                 _CircleTextColor = "#002b58";
-                            } else if (Rank == 2 || Rank == 3) {
+                            } else if (item.wRank == 2 || item.wRank == 3) {
                                 _CircleColor = "#a0b6cc";
                                 _CircleTextColor = "#002b58";
                             } else {
@@ -475,6 +472,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                 _CircleTextColor = "#c9c9c9";
                             }
 
+                            string MthText = item.wYearMth.Substring(4, 2);
 
                             CircleList.Add(new CircleItem() {
                                 CircleHeight = _CircleHeight,
@@ -482,16 +480,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                 CircleFontSize = _CircleFontSize,
                                 CircleBackGroundColor = _CircleBackGroundColor,
                                 CircleColor = _CircleColor,
-                                CircleText = CurMonth.ToString(),
+                                CircleText = MthText.Substring(0, 1) == "0" ? MthText.Substring(1, 1) : MthText,
                                 CircleTextColor = _CircleTextColor
 
                             });
                         }
 
-                        CurMonth--;
+                        UcCRMBarAgentPerformanceViewModel.CircleItemList = CircleList;
                     }
-                    UcCRMBarAgentPerformanceViewModel.BarCharItemList = BarCharItemList;
-                    UcCRMBarAgentPerformanceViewModel.CircleItemList = CircleList;
+
+
                 }
                 //}
             } catch (Exception ex) {

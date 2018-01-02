@@ -1913,7 +1913,11 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM != null &&
                 !UcStrCounterAndAccountVM.CheckChange() &&
                 BookingResultData.RowID > 0) {
-                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() { RowID = BookingResultData.RowID, wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn };
+                GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
+                    RowID = BookingResultData.RowID,
+                    wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
+                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryStrToLong()
+                };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
                 UcCashTransferVM.BookingRid = BookingResultData.RowID;
@@ -1997,7 +2001,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool BeforeSaveBookingPickUpResult() {
             string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
-            if (tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
+            if (tempStatus != "" && tempStatus != "P" && tempStatus != "CL" && tempStatus != "UQ" && tempStatus != "RF") {
                 if (string.IsNullOrWhiteSpace(PaymentMethod)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                     return false;
@@ -2058,7 +2062,7 @@ namespace CRM.Booking.ViewModel {
                 return false;
             }
             string tempStatus = BookingPickUpResultData?.wBookingStatus ?? "P";
-            if (tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
+            if (tempStatus != "" && tempStatus != "P" && tempStatus != "UQ" && tempStatus != "CL" && tempStatus != "RF") {
                 if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDepReqForBooking)));
                     return false;

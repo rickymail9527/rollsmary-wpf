@@ -8,6 +8,10 @@ CREATE PROCEDURE [spq].[GetStockMovementLst]
     @pInToDt DATETIME2 ,
     @pMovementStatus VARCHAR(30) ,
     @pAgentCodeIn VARCHAR(14) ,
+    @pOutDepartmentCode VARCHAR(30) ,
+    @pOutWarehouseRidXML XML ,
+    @pInDepartmentCode VARCHAR(30) ,
+    @pInWarehouseRidXML XML ,
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pPageNum INT = 1 ,
@@ -18,15 +22,57 @@ AS
 				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;      
-		
+                
+        DECLARE @IsSkip VARCHAR(1)= 'N';
+        IF ( @pInFromDt IS NULL
+             AND @pInToDt IS NULL
+           )
+            BEGIN
+                SET @IsSkip = 'Y';
+            END;
+        
         SET @pOutFromDt = ISNULL(@pOutFromDt, '1900-01-01');
         SET @pOutToDt = ISNULL(@pOutToDt, '2099-12-31'); 
-        SET @pInFromDt = ISNULL(@pInFromDt, '1900-01-01');
+        SET @pInFromDt = ISNULL(@pInFromDt, '0001-01-01');
         SET @pInToDt = ISNULL(@pInToDt, '2099-12-31');    
         SET @pMovementStatus = ISNULL(@pMovementStatus, '');
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
+        SET @pOutDepartmentCode = ISNULL(@pOutDepartmentCode, '');
+        SET @pInDepartmentCode = ISNULL(@pInDepartmentCode, '');
 		
+
+        DECLARE @vOutWarehouseRidCount INT;
+        DECLARE @vOutData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
+        DECLARE @vInWarehouseRidCount INT;
+        DECLARE @vInData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
+	
+        IF CAST(@pOutWarehouseRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vOutData_WarehouseRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pOutWarehouseRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vOutWarehouseRidCount = ( SELECT   COUNT(1)
+                                       FROM     @vOutData_WarehouseRid
+                                     );
+
+        IF CAST(@pInWarehouseRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vInData_WarehouseRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pInWarehouseRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vInWarehouseRidCount = ( SELECT    COUNT(1)
+                                      FROM      @vInData_WarehouseRid
+                                    );
+
         WITH    ctePurchase
                   AS ( SELECT   RowID ,
                                 wAgentCodeIn ,
@@ -52,8 +98,10 @@ AS
                                 AND ( @pOutFromDt <= sm.wOutDt
                                       AND @pOutToDt >= sm.wOutDt
                                     )
-                                AND ( @pInFromDt <= sm.wInDt
-                                      AND @pInToDt >= sm.wInDt
+                                AND ( @IsSkip = 'Y'
+                                      OR ( @pInFromDt <= sm.wInDt
+                                           AND @pInToDt >= sm.wInDt
+                                         )
                                     )
                                 AND ( @pMovementStatus = ''
                                       OR sm.wMovementStatus = @pMovementStatus
@@ -63,7 +111,7 @@ AS
                                     )
                                 AND ( @pAgentCodeIn = ''
                                       OR p.wAgentCodeIn = @pAgentCodeIn
-                                    )                              
+                                    )
                      ),
                 cteData
                   AS ( SELECT   sm_t.RowID ,
@@ -107,6 +155,8 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_o ON u_o.RowID = sm_t.wOutUsrRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = sm_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = sm_t.wUpdBy
+                                LEFT JOIN @vOutData_WarehouseRid v_o ON v_o.SelectionItem = sm_t.wOutWarehouseRid
+                                LEFT JOIN @vInData_WarehouseRid v_i ON v_i.SelectionItem = sm_t.wInWarehouseRid
                        WHERE    ( @pWarehouseOutRid = 0
                                   OR sm_t.wOutWarehouseRid = @pWarehouseOutRid
                                 )
@@ -116,14 +166,28 @@ AS
                                 AND ( @pOutFromDt <= sm_t.wOutDt
                                       AND @pOutToDt >= sm_t.wOutDt
                                     )
-                                AND ( @pInFromDt <= sm_t.wInDt
-                                      AND @pInToDt >= sm_t.wInDt
+                                AND ( @IsSkip = 'Y'
+                                      OR ( @pInFromDt <= sm_t.wInDt
+                                           AND @pInToDt >= sm_t.wInDt
+                                         )
                                     )
                                 AND ( @pMovementStatus = ''
                                       OR sm_t.wMovementStatus = @pMovementStatus
                                     )
                                 AND ( @pStatus = ' '
                                       OR sm_t.wStatus = @pStatus
+                                    )
+                                AND ( @pOutDepartmentCode = ''
+                                      OR w_o.wDepartmentCode = @pOutDepartmentCode
+                                    )
+                                AND ( @vOutWarehouseRidCount <= 0
+                                      OR v_o.SelectionItem IS NOT NULL
+                                    )
+                                AND ( @pInDepartmentCode = ''
+                                      OR w_i.wDepartmentCode = @pInDepartmentCode
+                                    )
+                                AND ( @vInWarehouseRidCount <= 0
+                                      OR v_i.SelectionItem IS NOT NULL
                                     )
                      ),
                 cteCount

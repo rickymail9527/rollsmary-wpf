@@ -121,7 +121,11 @@
 
 
                                     <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtAgent_Label}"/>
-                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" />
+                                    <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}" >
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding Agent_SelectionChangedCommand}"/>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
 
                                     <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.global_txtName_Label}" />
                                     <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal">

@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetBookingByCashTransfer]
+﻿CREATE PROCEDURE [spq].[GetBookingByCashTransfer]
     (
       @pCrtDt DATETIME2 ,
       @pDebitAgentCodeIn VARCHAR(14) ,
@@ -9,8 +8,8 @@ CREATE PROCEDURE [spq].[GetBookingByCashTransfer]
     )
 AS
     BEGIN
-	-- SET NOCOUNT ON added to prevent extra result sets from
-	-- interfering with SELECT statements.
+    -- SET NOCOUNT ON added to prevent extra result sets from
+    -- interfering with SELECT statements.
         SET NOCOUNT ON;
 
         IF @@trancount = 0
@@ -19,7 +18,7 @@ AS
         DECLARE @vFromDt AS DATETIME2 = '0001-01-01' ,
             @vToDt AS DATETIME2 = '9999-12-31';
 
-        IF @pCrtDt IS NOT NULL
+        IF @pCrtDt IS NOT NULL AND @pCrtDt NOT IN ('0001-01-01', '9999-12-31')
             BEGIN	
                 SET @vFromDt = DATEADD(mm, -1, @pCrtDt);
                 SET @vToDt = DATEADD(mm, 1, @pCrtDt);
@@ -151,6 +150,7 @@ AS
                   AS ( SELECT   eb.RowID ,
                                 eb.wRefNo ,
                                 eb.wDebitAgentCodeIn ,
+                                eb.wDebitCounterRid,
                                 eb.wDebitDt ,
                                 agent.wAgentCode_Display ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN agent.wEName
@@ -182,5 +182,5 @@ AS
                     tCount
             ORDER BY tResult.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-	FETCH NEXT @pPageSize ROWS ONLY;
+    FETCH NEXT @pPageSize ROWS ONLY;
     END;

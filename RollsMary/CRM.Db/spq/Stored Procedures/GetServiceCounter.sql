@@ -30,19 +30,16 @@ AS
                                 msv.wRemark ,
                                 msv.wStatus ,
                                 msv.wSeqNo ,
-						  msv.wStoreAgentCodeIn ,
-						  stAgent.wAgentCode_Display AS wStoreAgentCodeIn_Display ,
-						  msv.wHandlingFee ,
+                                msv.wStoreAgentCodeIn ,
+                                stAgent.wAgentCode_Display AS wStoreAgentCodeIn_Display ,
+                                msv.wHandlingFee ,
                                 msv.wCrtDt ,
                                 msv.wCrtBy ,
                                 msv.wUpdDt ,
                                 msv.wUpdBy ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                                     ELSE usr.wCName
-                                END AS wUpdByCName ,
-                                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                                     ELSE crusr.wCName
-                                END AS wCreatedByCName
+                                wUpdByCName = CASE WHEN @pLangCd = 'en-gb' THEN usr.wName ELSE usr.wCName END,
+                                wCreatedByCName = CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName ELSE crusr.wCName END,
+                                msv.wAddress 
                        FROM     [CRM].[dbo].mServiceCounter msv
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = msv.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = msv.wCrtBy

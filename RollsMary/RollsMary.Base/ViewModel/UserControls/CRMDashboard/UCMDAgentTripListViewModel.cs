@@ -144,6 +144,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         #endregion commands
 
         #region "getter and setter"
+
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
+        }
+
         private UcMDMonthScheduleViewModel __UcMDMonthScheduleVM;
         public UcMDMonthScheduleViewModel UcMDMonthScheduleVM {
             get {
@@ -422,6 +429,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                  }).ToList();
 
                     UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
+
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -509,7 +518,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                                                          wReasonStr = o.wReasonStr,
                                                                                          wTripDateStrForDtl = o.wTripDateStrForDtl,
                                                                                          wMDBossCName = o.wMDBossCName,
-                                                                                         wMDBossNickName = o.wMDBossNickName,
+                                                                                         wMDBossNickName = !string.IsNullOrEmpty(o.wMDBossNickName) ? "(" + o.wMDBossNickName + ")" : "",
                                                                                          wHasMDBoss = !string.IsNullOrEmpty(o.wMDBossCName) ? "Y" : "N",
                                                                                          //wHasMDBoss = "Y",
                                                                                          wPhotoStrokeColor = !string.IsNullOrEmpty(o.wMDBossCName) ? "#682626" : "Transparent",

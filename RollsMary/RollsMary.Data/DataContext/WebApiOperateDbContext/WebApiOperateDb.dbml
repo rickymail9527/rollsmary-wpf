@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Operate" Class="WebApiOperateDbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">  
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary_Operate" Class="WebApiOperateDbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Function Name="apiGet.OPDB_GetOperateTranDtlRowID_GetCardCode" Method="OPDB_GetOperateTranDtlRowID_GetCardCode">
     <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pOperateTranDtlRowID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
@@ -417,5 +417,42 @@
       <Column Name="wHavephoto" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="apiGet.OPAPI_GetOperateTranInfo_ByRefNo" Method="OPAPI_GetOperateTranInfo_ByRefNo">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="OPAPI_GetOperateTranInfo_ByRefNoResult">
+      <Column Name="wOperateTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFaceGroupGuid" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.OPAPI_GetInvoiceInfo" Method="OPAPI_GetInvoiceInfo">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="OPAPI_GetInvoiceInfoResult">
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.OPDB_SetOperateTranFaceGroupGuid" Method="OPDB_SetOperateTranFaceGroupGuid">
+    <Parameter Name="pOperateTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFaceGroupGuid" Type="System.Guid" DbType="UniqueIdentifier" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.OPDB_SetDocument" Method="OPDB_SetDocument">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pFile" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" />
+    <Parameter Name="pFromRollex" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

@@ -48,6 +48,9 @@ namespace RollsMary.Share.Models {
         /// eApiAuthTran RowID
         /// </summary>
         public long RequestID { get; set; }
+
+        private bool __IsPassReset = false;
+        public bool IsPassReset { get { return __IsPassReset; } set { __IsPassReset = value; } }
     };
 
     public class TelAgentModel {

@@ -84,6 +84,15 @@ namespace RollsMary.WebAPI.OpAPI.Models {
 
     }
 
+    /// <summary>
+    /// 1.2 GetInvoiceInfo
+    /// </summary>
+    public class OPAPI_GetInvoiceInfo : WsMsg {
+        public string RefNo { get; set; }
+        public string CustName { get; set; }
+        public long? CustNo { get; set; }
+
+    }
 
     [DataContract]
     public class ListRt //: BaseRt 
@@ -93,5 +102,6 @@ namespace RollsMary.WebAPI.OpAPI.Models {
         [DataMember]
         public string CustName { get; set; }
     }
+
 
 }

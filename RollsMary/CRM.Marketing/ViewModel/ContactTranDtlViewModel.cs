@@ -760,6 +760,8 @@ namespace CRM.Marketing.ViewModel {
                 if (DepartmentLst != null && DepartmentLst.Count > 0 && ContactTranResultData.wDeptCd != null) {
                     SelectedDeparture = DepartmentLst.Where(obj => obj.Key == ContactTranResultData.wDeptCd).FirstOrDefault();
                 }
+                if (ContactTranResultData != null && ContactTranResultData.wDateTo != null && ContactTranResultData.wDateFrom != null && (ContactTranResultData.wDateTo > ContactTranResultData.wDateFrom))
+                    UsageTime = (ContactTranResultData.wDateTo - ContactTranResultData.wDateFrom).TotalHours;
                 //UcUserVM.SetUsrData(__contactTranResultData.wUsrRid);
 
                 if (ContactTranResultData.wStatus == 'T') {

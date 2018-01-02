@@ -59,6 +59,7 @@ namespace RollsMary.Place.ViewModel {
         private bool __crmBarV2_OnOff = true;
         private Service.IPlaceRepository __repository;
         private DispatcherTimer __notifyTimer;
+        private string __selectedAgentCodeIn = "";
 
         public RelayCommand ShowFilterCommand { get; private set; }
         public RelayCommand SearchCommand { get; private set; }
@@ -1077,7 +1078,7 @@ namespace RollsMary.Place.ViewModel {
                         SetCustomerList(_u_Cage);
                         //RefreshColor();
 
-                        LoadCRMBAR(this.CustomerLst.FirstOrDefault().CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wAgentCodeIn);
+                        //LoadCRMBAR(this.CustomerLst.FirstOrDefault().CustomerDataLst.FirstOrDefault().GetRollTranInForPlaceByCageV2Data.wAgentCodeIn);
 
                     }
                 }
@@ -1235,6 +1236,7 @@ namespace RollsMary.Place.ViewModel {
             (from p in pLst select p).ToList().ForEach(
                                                         x => {
                                                             x.wIsCustomerExist = GetCustWinLossTranByCompV2Lst.Where(w => w.wRollTranNo == x.wTranNo).Any();
+                                                            x.wPlaceCount = GetCustWinLossTranByCompV2Lst.Where(w => w.wRollTranNo == x.wTranNo).Count();
                                                         });
 
             foreach (var item in pLst.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0)) {
@@ -1367,7 +1369,11 @@ namespace RollsMary.Place.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
+            if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
+                UpdateCRMBarAuthorized();
+
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pParam.bAgentCodeIn); }).Start();
+            } else if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
 
                 Run_SearchCommand();
 
@@ -2034,19 +2040,30 @@ namespace RollsMary.Place.ViewModel {
 
             ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wIsSelected = true;
 
-            string _AgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
-            LoadCRMBAR(_AgentCodeIn);
+            __selectedAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
 
+            if (ShowCRMRightBar == true) {
+                UcCRMRightBarVM.UpdateAuthorized(null);
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                LoadCRMBAR(__selectedAgentCodeIn);
+            }
+        }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
 
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
 
         }
 
         private void LoadCRMBAR(string pAgentCodeIn) {
+
             if (__crmBarV2_OnOff) {
-
-
-                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn); }).Start();
+                __PageAgentCodeIn = __selectedAgentCodeIn;
+                string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+                Check_ActionCodeProcess("VIEW", new ModelBase() { bAgentCodeIn = pAgentCodeIn }, _crmBarFunctionCd, null);
 
             }
 
@@ -2055,10 +2072,14 @@ namespace RollsMary.Place.ViewModel {
         private void OnRightBarClickCommand() {
             ShowCRMRightBar = !ShowCRMRightBar;
             wMaxWidth = ShowCRMRightBar ? 1550 : 2000;
+            //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
+
+            if (ShowCRMRightBar == true) {
+                UcCRMRightBarVM.UpdateAuthorized(null);
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                LoadCRMBAR(__selectedAgentCodeIn);
+            }
         }
-
-
-
 
     }
 

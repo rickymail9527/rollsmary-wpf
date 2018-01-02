@@ -9,8 +9,8 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
 
         static MDChartAccountStructureSelectTypeLst() {
-            __lst.Add(new Option() { Key = MDChartAccountStructureCount.AGENT.ToString(), Title = Lang.global_txtCountAgent });
             __lst.Add(new Option() { Key = MDChartAccountStructureCount.ROLLTRAN.ToString(), Title = Lang.global_txtCountRollTran });
+            __lst.Add(new Option() { Key = MDChartAccountStructureCount.AGENT.ToString(), Title = Lang.global_txtCountAgent });
         }
 
         public static List<Option> Options { get { return __lst; } }

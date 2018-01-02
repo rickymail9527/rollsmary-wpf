@@ -33,7 +33,8 @@ AS
             @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sXMLeGift NVARCHAR(MAX) = '' ,
             @sNow DATETIME2 = dbo.fnUTC8Now() ,
-            @sCageCodeIn VARCHAR(14);
+            @sCageCodeIn VARCHAR(14),
+			@sNewLine CHAR(2) = CHAR(13) + CHAR(10);
         
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
@@ -107,9 +108,10 @@ AS
                                                                      AND ( tmp.RecordState = 'U'
                                                                            OR tmp.RecordState = 'D'
                                                                          )
-                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
-                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
-                                                                         ) )
+                                                                     AND ( tmp.wDebitAgentCodeIn <> ''
+                                                                           OR tmp.wDebitAgentCodeIn <> ss.wDebitAgentCodeIn
+                                                                         ) 
+																	 AND ss.wPaymentMethod='GC')
                 BEGIN
                     --SELECT  '#sDataSet_SetStockSales' ,
                     --        tmp.*
@@ -150,8 +152,8 @@ AS
                                                                                      AND ( tmp.RecordState = 'U'
                                                                                            OR tmp.RecordState = 'D'
                                                                                          )
-                                                                                     AND ( tmp.wRecipientAgentCodeIn <> ''
-                                                                                           OR tmp.wRecipientAgentCodeIn <> ss.wRecipientAgentCodeIn
+                                                                                     AND ( tmp.wDebitAgentCodeIn <> ''
+                                                                                           OR tmp.wDebitAgentCodeIn <> ss.wDebitAgentCodeIn
                                                                                          )
                                                 INNER JOIN dbo.mItem i ON i.RowID = ssd.wItemRid
                                                 LEFT JOIN eGift g ON g.wRefTableRid = tmp.RowID
@@ -169,7 +171,7 @@ AS
 						   FROM cteDtl d
 						   GROUP BY d.RowID
 				                  
-                    UPDATE s SET wRemark =REPLACE(wRemark, ',', CHAR(10)+CHAR(13)) 
+                    UPDATE s SET wRemark =REPLACE(wRemark, ',', @sNewLine) 
 					FROM #sSalesDtlList s
 
 					SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
@@ -177,8 +179,8 @@ AS
                                                 @sThisTableName AS wRefTableName ,
                                                 tmp.RowID AS wRefTableRid ,
                                                 tmp.wSalesStatus AS wOriActionType ,
-                                                --0 AS wReqCounterRid ,
-												tmp.wDebitCounterRid AS wReqCounterRid ,
+                                                tmp.wDebitCounterRid AS wDebitCounterRid ,
+                                                0 AS wReqCounterRid ,
                                                 @pCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 tmp.wSalesDeptCd AS wReqDeptCd ,
@@ -209,7 +211,7 @@ AS
              --                                               OR tmp.RecordState = 'D'
              --                                             )
              --                                             AND ISNULL(g.wRefTableRid, '') <> '' THEN 'D'
-                                                     WHEN ( ( tmp.wRecipientAgentCodeIn <> ''
+                                                     WHEN ( ( tmp.wDebitAgentCodeIn <> ''
                                                               AND tmp.wSalesStatus = 'COMPLETE'
                                                               AND ss.wSalesStatus = 'OPEN'
                                                               AND tmp.RecordState = 'U' -- no need to handle RecordState = 'I'
@@ -219,10 +221,8 @@ AS
                                                           OR tmp.RecordState = 'D' THEN 'I'
                                                      ELSE 'U'
                                                 END AS RecordState ,
-                                                tmp.wGiftReasonCd AS wReasonCd ,
-                                                CASE WHEN ( g.RowID IS NOT NULL ) THEN g.wIsReceived
-                                                     ELSE 'N'
-                                                END AS wIsReceived
+                                                ISNULL(ss.wGiftReasonCd,'') AS wReasonCd ,
+                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END
                                        FROM     #sDataSet_SetStockSales tmp
                                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID
                                                 INNER JOIN #sSalesDtlList ssd ON ssd.RowID = tmp.RowID
@@ -239,7 +239,7 @@ AS
 												LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = g.wReqDeptCd
                                                                                          AND d.wActive = 'A'
                                                 
-                                                INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss.wRecipientAgentCodeIn
+                                                INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss.wDebitAgentCodeIn
                                      FOR
                                        XML RAW('Record') ,
                                            ROOT('DataSet')

@@ -13,11 +13,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
-using System.Windows.Input;
 using System.Threading.Tasks;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class WarehouseLstViewModel : ViewModelBase {
@@ -86,7 +86,7 @@ namespace CRM.Inventory.ViewModel {
             __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
             __spvm.UcList1VM.SelectedValue = LoginInfo.wDept;
 
-            __departmentKey= LoginInfo.wDept;
+            __departmentKey = LoginInfo.wDept;
             LoadData();
 
             base.Preload();
@@ -231,11 +231,12 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
                     pCounterRid = 0,
                     pIsDefault = ' ',
-                    pWarehouseRidXML = __warehouseRidXMLKeys ==null ? null : __warehouseRidXMLKeys.ToArray(),
+                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseLstRp _u = await __repository.GetWarehouseLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -292,7 +293,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 DataList<Option> _warehouseLst = new DataList<Option>();
                 if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue });
+                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                     foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                     }

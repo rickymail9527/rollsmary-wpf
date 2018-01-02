@@ -501,6 +501,8 @@ namespace CRM.Booking.ViewModel {
                                 list = list.OrderByDescending(s => s.wBookingStatus).ToArray();
                             } else if (_sort.IndexOf("|wBookingStatus|") == 0) {
                                 list = list.OrderBy(s => s.wBookingStatus).ToArray();
+                            } else if (_sort.IndexOf("|wCurrcode_DESC|") == 0) {
+                                list = list.OrderByDescending(s => s.wCurrcode).ToArray();
                             }
                         }
 

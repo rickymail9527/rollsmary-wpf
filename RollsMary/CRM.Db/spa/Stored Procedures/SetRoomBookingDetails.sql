@@ -407,14 +407,12 @@ AS
                                     INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
                             WHERE   ehr.RowID = tmp.RowID;
                         END
-                    
-					DECLARE @pHotelChangeRid BIGINT = -1;
-					EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pHotelChangeRid OUT,  @pErrCode OUTPUT, @pErrMsg OUTPUT;
-					--當C、RF狀態下， 【房間入住記錄】 關聯到 【更改入住日期】
-					IF @pHotelChangeRid > 0 BEGIN
-						UPDATE dbo.eHotelCheckIn SET wHotelChangeRid = @pHotelChangeRid WHERE   wRoomBookingRid = @roomBookingRowId AND wStatus = 'A';
-					END
-
+                  	DECLARE @pHotelChangeRid BIGINT = -1;
+										EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pHotelChangeRid OUT,  @pErrCode OUTPUT, @pErrMsg OUTPUT;
+										--當C、RF狀態下， 【房間入住記錄】 關聯到 【更改入住日期】
+										IF @pHotelChangeRid > 0 BEGIN
+													UPDATE dbo.eHotelCheckIn SET wHotelChangeRid = @pHotelChangeRid WHERE   wRoomBookingRid = @roomBookingRowId AND wStatus = 'A';
+										END
                     UPDATE  ehr
                     SET     ehr.wHotelRid = tmp.wHotelRid ,
                             ehr.wHotelRoomRid = tmp.wHotelRoomRid ,
@@ -501,7 +499,7 @@ AS
                             ehr.wAllotmentGroupRid = tmp.wAllotmentGroupRid
                     FROM    dbo.eBookingRoom AS ehr
                             INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
-                    WHERE   ehr.RowID = tmp.RowID;
+                    WHERE   ehr.RowID = tmp.RowID;										
                     EXEC spa.SetBookingStatus @pwRequestIRId, @updateBy, @sHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;	
                 END;
 
@@ -563,12 +561,14 @@ AS
 
 				IF @vXMLUpdExp != ''
 				BEGIN
-					EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
-						@pActionType = 'U', -- char(1)
-						@pMainCompNo = @pMainCompNo, -- int
-						@pNonceToken = @pNonceToken, -- varchar(64)
-						@pErrCode = @vErrCode OUTPUT, -- int
-						@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+					DECLARE @vDummy TABLE ( RowID BIGINT );
+					INSERT  INTO @vDummy( RowID )
+						EXEC RollsMary.spa.SetExpTran @pXML = @vXMLUpdExp, -- xml
+							@pActionType = 'U', -- char(1)
+							@pMainCompNo = @pMainCompNo, -- int
+							@pNonceToken = @pNonceToken, -- varchar(64)
+							@pErrCode = @vErrCode OUTPUT, -- int
+							@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
 					IF @vErrCode != 0
 						BEGIN
 							SET @pErrMsg = @vErrMsg;

@@ -1379,6 +1379,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wType = hdr.wType,
                             wChannel = hdr.wChannel,
                             wReceivedBy = hdr.wReceivedBy,
+                            wRefNo = hdr.wRefNo,
                             wReceivedDeptCd = hdr.wReceivedDeptCd,
                             wReceivedLocation = hdr.wReceivedLocation,
                             wComplaintBy = hdr.wComplainBy,
@@ -1388,7 +1389,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy                            
                         });
 
                         List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);

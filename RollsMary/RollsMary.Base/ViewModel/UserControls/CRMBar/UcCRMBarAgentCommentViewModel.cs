@@ -40,7 +40,21 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
 
+        private string __wCommentType;
+        public string wCommentType {
+            get { return __wCommentType; }
+            set {
+                Set(() => wCommentType, ref __wCommentType, value);
+            }
+        }
 
         private string __wRecentCount;
         public string wRecentCount {
@@ -151,11 +165,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -196,7 +211,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "CRMBAR_COMMENTREQUEST":
                 case "CRMBAR_COMMENTCOMPLAIN":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentComment(wAgentCodeIn, wCommentType);
+                    }
                     break;
 
                 case "SHOWRECENT":
@@ -221,21 +238,30 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             wRecentTitle = Lang.txtRecent + wTitle;
             wPastTitle = Lang.txtPast + wTitle;
 
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn,
-                CommentType = pCommentType
-            };
-            try {
-                GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
-                if (_rtn.wData != null) {
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
+            if (wCommentType != pCommentType)
+                wCommentType = pCommentType;
+            if (IsShowTab) {
+                IsBusy = true;
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn,
+                    CommentType = pCommentType
+                };
+                try {
+                    GetAgentCommentRp _rtn = await __repository.GetAgentCommentAsync(_rt);
+                    if (_rtn.wData != null) {
 
-                    RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("PENDING")).ToList());
-                    wRecentCount = "(" + RecentList.Count().ToString() + ")";
-                    PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("SETTLED") || x.wStatus.Equals("CANCELED")).ToList());
-                    wPastCount = "(" + PastList.Count().ToString() + ")";
+                        RecentList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("UNTREATED") || x.wStatus.Equals("OPEN") || x.wStatus.Equals("INPROGRESS") || x.wStatus.Equals("PROGRESS")).ToList());
+                        wRecentCount = "(" + RecentList.Count().ToString() + ")";
+                        PastList = GetCommentItems(_rtn.wData.Where(x => x.wStatus.Equals("RESOLVED") || x.wStatus.Equals("CANCEL") || x.wStatus.Equals("CLOSE")).ToList());
+                        wPastCount = "(" + PastList.Count().ToString() + ")";
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 
@@ -246,8 +272,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     wSubject = item.wSubject != string.Empty ? item.wSubject + " | " : string.Empty,
                     wContent = item.wContent,
                     wUpdDt = Lang.txtLastUpdate + " : " + item.wUpdDt.ToString(ConstantString.STR_DATEMINUTE),
-                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title,
-                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().wDescr,
+                    wComplaintStatus = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.Title).FirstOrDefault(),
+                    wStatusColor = CommentStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).Select(x => x.wDescr).FirstOrDefault(),
                     wUpdCName = Lang.global_txtActionCode + " : " + item.wUpdCName
                 });
             }

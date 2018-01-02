@@ -45,6 +45,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             base.Preload();
         }
 
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
+        }
+
         private string _Title = Lang.txtMDNewAssignList;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
@@ -55,6 +61,28 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
 
         #region commands
+
+        private RelayCommand<string> __Base_PopPageCommand;
+        public RelayCommand<string> Base_PopPageCommand {
+            get {
+                if (__Base_PopPageCommand == null) {
+                    __Base_PopPageCommand = new RelayCommand<string>((param) => CreatePopup_AgentSummary(param));
+                }
+                return __Base_PopPageCommand;
+            }
+        }
+
+        private RelayCommand<object> __SetSortingCommand;
+
+        public RelayCommand<object> SetSortingCommand {
+            get {
+                if (__SetSortingCommand == null) {
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                }
+                return __SetSortingCommand;
+            }
+        }
+
         private RelayCommand<object> __ShowMDBossCommand;
 
         public RelayCommand<object> ShowMDBossCommand {
@@ -133,9 +161,14 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 Set(() => DataSet_Detail, ref __DataSet_Detail, value);
             }
         }
+        private Visibility __IsShowDtlColumns = Visibility.Collapsed;
+        public Visibility IsShowDtlColumns { get { return __IsShowDtlColumns; } set { Set(() => IsShowDtlColumns, ref __IsShowDtlColumns, value); } }
 
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
+
+        private ObservableCollection<GetMDAgentNewAssignList_MDDResult> __DataSet_AgentLst_FULL;
+        public ObservableCollection<GetMDAgentNewAssignList_MDDResult> DataSet_AgentLst_FULL { get { return __DataSet_AgentLst_FULL; } set { Set(() => DataSet_AgentLst_FULL, ref __DataSet_AgentLst_FULL, value); } }
 
         private ObservableCollection<GetMDAgentNewAssignList_MDDResult> __DataSet_AgentLst;
         public ObservableCollection<GetMDAgentNewAssignList_MDDResult> DataSet_AgentLst { get { return __DataSet_AgentLst; } set { Set(() => DataSet_AgentLst, ref __DataSet_AgentLst, value); } }
@@ -187,12 +220,14 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         }
 
         private void onSearchAgentLstCommand() {
+            UcPagerVM.PageNum = 1;
             LoadAgentLst();
         }
 
         private void onShowDetailsCommand() {
             isShowDetails = !isShowDetails;
             HideColumns = isShowDetails ? "" : DetailCol;
+            IsShowDtlColumns = IsShowDtlColumns == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void onVisAgentLstCommand() {
@@ -207,7 +242,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAgentLst();
+                    DataSetFilter();
+                    //LoadAgentLst();
                     break;
             }
         }
@@ -229,19 +265,23 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 GetMDAgentNewAssignList_MDDRp _rp = await __repository.GetMDAgentNewAssignList_MDD(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(_rp.wLst);
+                        DataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(_rp.wLst);
 
-                        (from p in DataSet_AgentLst select p).ToList()
+                        (from p in DataSet_AgentLst_FULL select p).ToList()
                                                                 .ForEach(x => x.wPhotoImage = LoadImage(x.wPhoto));
 
-                        UcPagerVM.RecordCount = DataSet_AgentLst.FirstOrDefault().wCnt ?? 0;
+                        UcPagerVM.RecordCount = DataSet_AgentLst_FULL.FirstOrDefault().wCnt ?? 0;
+
+                        DataSetFilter();
                     } else {
-                        if (DataSet_AgentLst != null) {
+                        if (DataSet_AgentLst_FULL != null) {
+                            DataSet_AgentLst_FULL.Clear();
                             DataSet_AgentLst.Clear();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         UcPagerVM.RecordCount = 0;
                     }
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -318,6 +358,41 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 } else {
 
                     ((GetMDAgentNewAssignList_MDDResult)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;
+                }
+            }
+        }
+
+        private void OnSetSortingCommand(object pData) {
+
+            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
+                if (this.Sort.Contains("_Desc"))
+                    this.Sort = pData.ToString();
+                else
+                    this.Sort = pData.ToString() + "_Desc";
+
+            } else {
+                this.Sort = pData.ToString();
+            }
+            //LoadAgentLst();
+            DataSetFilter();
+        }
+
+
+
+        private void DataSetFilter() {
+            if (DataSet_AgentLst_FULL != null) {
+
+                var sortkey = typeof(GetMDAgentNewAssignList_MDDResult).GetProperty(Sort.Replace("_Desc", ""));
+
+                if (sortkey == null) {
+                    sortkey = typeof(GetMDAgentNewAssignList_MDDResult).GetProperty("wAgentCode_Display");
+                }
+
+                if (Sort.Contains("_Desc")) {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(DataSet_AgentLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize).OrderByDescending(o => sortkey.GetValue(o, null)));
+                } else {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentNewAssignList_MDDResult>(DataSet_AgentLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize).OrderBy(o => sortkey.GetValue(o, null)));
+
                 }
             }
         }

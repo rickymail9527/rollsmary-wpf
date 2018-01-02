@@ -28,6 +28,7 @@ AS
                      ),
                 cteData
                   AS ( SELECT   sai.RowID ,
+                                sad.wStockAdjustmentRid ,
                                 sai.wStockAdjustmentDtlRid ,
                                 sai.wPurchaseRid ,
                                 p.wLotNo ,
@@ -78,6 +79,7 @@ AS
                        WHERE    sa.wWarehouseRid = @pWarehouseRid
                                 --AND sai.wPurchaseRid = @pPurchaseRid
                                 AND sad.wItemRid = @pItemRid
+								AND sai.wStatus='A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)

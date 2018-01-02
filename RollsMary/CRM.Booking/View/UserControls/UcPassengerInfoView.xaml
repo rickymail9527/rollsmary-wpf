@@ -441,7 +441,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{Binding ClientProvider}"
-                                    Text="{Binding ClientText}"
+                                    Text="{Binding ClientText, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

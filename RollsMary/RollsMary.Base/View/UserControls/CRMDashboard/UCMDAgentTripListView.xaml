@@ -200,6 +200,13 @@
                     Height="1"
                     Margin="5,5,5,5"
                     Background="#0C6ED3" />
+                <StackPanel
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                    <TextBlock Text=" : "/>
+                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                </StackPanel>
                 <AdornerDecorator>
                     <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                         <StackPanel
@@ -528,11 +535,11 @@
                                                                                 </Ellipse>
                                                                                 <StackPanel Orientation="Vertical">
                                                                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossCName}" />
-                                                                                    <StackPanel Orientation="Horizontal">
-                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                                    <!--<StackPanel Orientation="Horizontal">-->
+                                                                                        <!--<TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />-->
                                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wMDBossNickName}" />
-                                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                                    </StackPanel>
+                                                                                        <!--<TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />-->
+                                                                                    <!--</StackPanel>-->
                                                                                 </StackPanel>
                                                                             </StackPanel>
 
@@ -581,6 +588,11 @@
                                                                         <Ellipse.Fill>
                                                                             <ImageBrush ImageSource="{Binding wPhoto}" />
                                                                         </Ellipse.Fill>
+                                                                        <Ellipse.ToolTip>
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <Image Source="{Binding wPhoto}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                                            </StackPanel>
+                                                                        </Ellipse.ToolTip>
                                                                     </Ellipse>
 
 

@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetCashTransferByBooking]
+﻿CREATE PROCEDURE [spq].[GetCashTransferByBooking]
     (
       @pOutAgentCodeIn VARCHAR(14) ,
       @pCrtDt DATETIME2 ,
@@ -9,8 +8,8 @@ CREATE PROCEDURE [spq].[GetCashTransferByBooking]
     )
 AS
     BEGIN
-	-- SET NOCOUNT ON added to prevent extra result sets from
-	-- interfering with SELECT statements.
+    -- SET NOCOUNT ON added to prevent extra result sets from
+    -- interfering with SELECT statements.
         SET NOCOUNT ON;
 
         IF @@trancount = 0
@@ -44,11 +43,12 @@ AS
                                      THEN inAgent.wEName
                                      ELSE inAgent.wCName
                                 END AS wInAgentCodeByName ,
-                                ct.wCurrCd ,
+                                ct.wInCurrCd AS wCurrCd ,
+                                ct.wInAmount AS wAmount ,
                                 ct.wCashTransferStatus ,
                                 ct.wRelatedBookingRefNo ,
                                 ct.wCrtDt ,
-						  CAST('N' AS CHAR(1)) AS wIsSelected -- Pseudo Column
+                          CAST('N' AS CHAR(1)) AS wIsSelected -- Pseudo Column
                        FROM     dbo.eCashTransfer ct
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] inAgent ON ct.wInAgentCodeIn = inAgent.wAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] outAgent ON ct.wOutAgentCodeIn = outAgent.wAgentCodeIn
@@ -69,6 +69,6 @@ AS
                     tCount
             ORDER BY tResult.wCrtDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-	FETCH NEXT @pPageSize ROWS ONLY;
+    FETCH NEXT @pPageSize ROWS ONLY;
 
     END;

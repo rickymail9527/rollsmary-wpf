@@ -14,6 +14,17 @@ namespace RollsMary.Base.Model {
         }
 
 
+
+        private bool _wIsToday;
+        public bool wIsToday {
+            get { return _wIsToday; }
+            set {
+                _wIsToday = value;
+                OnPropertyChanged("wIsToday");
+            }
+        }
+
+
         private string _wWeekDay;
         public string wWeekDay {
             get { return _wWeekDay; }

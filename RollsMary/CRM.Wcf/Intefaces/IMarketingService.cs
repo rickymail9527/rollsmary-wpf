@@ -199,6 +199,10 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetCorpEventGuest")]
         SetCorpEventGuestRp SetCorpEventGuest(SetCorpEventGuestRt pRt, ActionType type);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLstByAngentCodeLst")]
+        GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt);
         #endregion
 
         #region "送禮/特批"

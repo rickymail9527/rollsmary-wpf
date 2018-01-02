@@ -56,7 +56,6 @@ namespace RollsMary.Rolling.ViewModel {
 
         private RollingRepository __repository = new RollingRepository();
         private long? __UpdateAuthRid;
-        private long? __UpdateUsrRid;
         private bool __skipCheckAddCapital = false;
         private GetCounterRollingRollTranResult __pRecord = null;
         private bool __isSaveRolling = false;
@@ -102,7 +101,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
-            int __curCompNo;
+            //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
                 IsFlow = false;
@@ -355,7 +354,7 @@ namespace RollsMary.Rolling.ViewModel {
                         __UcWriteTempCardVM.wCardCode = selectedRollTran.wCardCode;
                         __UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                         __UcWriteTempCardVM.wCName = selectedRollTran.wCName;
-                        if (UcAgentVM.AgentData != null)
+                        if (UcAgentVM.AgentFurtherData != null)
                             __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
                     }
                     wOperateRefNo = selectedRollTran.wOperateRefNo;
@@ -473,8 +472,6 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
-
                 }
 
                 _ProvinceCode_Org = "";
@@ -517,6 +514,10 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log Agent : ", UcAgentVM.wAgentCode, " ", UcAgentVM.wCardCode) +
                     "\r\n"
                     );
+            }
+
+            if (e.PropertyName == "AgentFurtherData") {
+                __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
             }
 
             if (e.PropertyName == "wIsEnabled") {
@@ -1985,7 +1986,7 @@ namespace RollsMary.Rolling.ViewModel {
                     UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
                     wOperateRefNo == "" && // 唔係營運數
                     wForeignRefNo == "" && // 唔係海外數
-                    wSessionID != -1 && // 唔係電投數
+                    wSessionID == -1 && // 唔係電投數
                     wIsSkipNation == "N"
                     ) {
                     ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
@@ -3297,6 +3298,7 @@ namespace RollsMary.Rolling.ViewModel {
                 ProvinceCode = string.Empty
             };
             UcNationVM.VisDetail = Visibility.Collapsed;
+            wIsSkipNation = "N";
 
             if (RollingTranDtlData != null) {
                 RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();

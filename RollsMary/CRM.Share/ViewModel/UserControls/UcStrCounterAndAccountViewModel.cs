@@ -1781,7 +1781,7 @@ namespace CRM.Share.ViewModel.UserControls {
             wOwnerAuthTelephone = pOwnerAuthTelephone;
             wAssistantBookerPhn = pAssBookerTel;
             wDepositAmt = pDepositAmt;
-            wDepositDebitDate = pDepositDebitDt;
+            wDepositDebitDate = pDepositDebitDt ?? DateTime.Today;
 
             _oldStrValues.pDebitCounterRid = pDebitCounterRid;
             _oldStrValues.pReqCounterRid = pReqCounterRid;
@@ -1963,10 +1963,13 @@ namespace CRM.Share.ViewModel.UserControls {
                 GetDeptFollowUserResult _result = _rp.wLst[0];
                 FollowUpDeptCd = DepartmentLst.Where(dl => dl.Key == _result.wDeptCode).FirstOrDefault();
                 wStaffFollwedRid = _result.wUsrRid;
+                if (__AllstaffFollLst?.Count > 0 && wStaffFollwedRid > 0)
+                    SelectStaffFoll = __AllstaffFollLst.Select(item => new Option { Key = item.wCName, Title = item.wCName + item.Ename, KeyID = item.RowID }).FirstOrDefault(item => item.KeyID == wStaffFollwedRid);
 
             } else {
                 FollowUpDeptCd = null;
                 wStaffFollwedRid = 0;
+                SelectStaffFoll = null;
                 wStaffTelephone = string.Empty;
                 //wAsstBookerEmail = string.Empty;
             }

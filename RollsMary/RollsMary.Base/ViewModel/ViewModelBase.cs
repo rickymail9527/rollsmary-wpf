@@ -350,7 +350,8 @@ namespace RollsMary.Base.ViewModel {
 
         }
 
-        public bool Check_AgentNickname(string value) {
+        public bool Check_AgentNickname(string nickname) {
+            string value = string.IsNullOrEmpty(nickname) ? "" : nickname;
             string _regexString = "";
             foreach (var item in _NicknameViolateLst) {
                 if (_regexString.Length != 0)
@@ -497,12 +498,6 @@ namespace RollsMary.Base.ViewModel {
                     string _pUserDefActionCode = "";
                     string _pCardActionCode = "";
 
-                    //加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy
-                    bool _isFromCRM = false;
-                    _isFromCRM = (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
-                    if (_isFromCRM && pCheckType == Action_CheckingType.ActionCode)
-                        __authorized = null;
-                    ////加了去除 二次授權碼的功能後，因為 __authorized 已經有值而導致不會彈出 actioncode 的輸入框，再此僅僅 fix crm 過來的 case  -- 2017-12-08 ligy ---- end
                     //Authorized from popup 
                     if (__authorized != null) {
                         if (pCheckType == Action_CheckingType.ActionCode) {
@@ -983,12 +978,7 @@ namespace RollsMary.Base.ViewModel {
                         // 如果DB 有設定同時CODE 有處理
                         if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
                             _IVR = Check_FunctionEvent(_u, "IVR", _IVR);
-                            // CASHTRANSFERDTL -- 來自 CRM 扣存卡操作，CRM 要求不需要 popup 二次授權  -- ligy 2017-12-08
-                            bool _isFromCRM = false;
-                            _isFromCRM = _IVR && (dtFunctionEvent != null && dtFunctionEvent.Rows.Count > 0 && dtFunctionEvent.Rows[0]["wFuncCd"] != null && dtFunctionEvent.Rows[0]["wFuncCd"].ToString() == ViewModelCode.CASHTRANSFERDTL);
-                            if (!_IVR || _isFromCRM) {
-                                _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
-                            }
+                            _Auth = Check_FunctionEvent(_u, "AUTH", _Auth);
                         }
                     } else {
                         // Case Checking AuthCode mean last checking
@@ -1056,7 +1046,13 @@ namespace RollsMary.Base.ViewModel {
 
                 case 2:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+
+                        if (pCheckType == Action_CheckingType.AuthCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED_AUTH + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        }
+
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)
@@ -1092,7 +1088,12 @@ namespace RollsMary.Base.ViewModel {
 
                 case 5:
                     if (__authorized == null) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        if (pCheckType == Action_CheckingType.AuthCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED_AUTH + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        } else {
+                            ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED + "\r\n" + Share.Utils.GetLangByKey("type" + pRt.pFunctionCd + "_Core") + " " + Share.Utils.GetLangByKey("action_" + pRt.pActionType + "_type"));
+                        }
+
                     }
                     __authorized = null;
                     if (pCheckType == Action_CheckingType.AuthCode)
@@ -1134,7 +1135,7 @@ namespace RollsMary.Base.ViewModel {
                     PopUp_Check(Action_CheckingType.IVR, pRt.pActionType, pCommand, pRt.pFunctionCd, _Auth);
                     break;
                 case 3000:
-                    //call auth popup
+                    //call Store Out auth popup -- 每日提款上限
                     PopUp_Check(Action_CheckingType.StoreOutAuthCode, "UPDATE", pCommand, "STOREOUTLIMIT", false, pPassedIVR);
                     break;
                 default:

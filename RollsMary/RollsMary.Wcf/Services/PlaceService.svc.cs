@@ -1468,8 +1468,8 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-		
-		public GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+
+        public GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
             GetAgentTypeRatioRp _rp = new GetAgentTypeRatioRp();
             string _msg = string.Empty;
             try {
@@ -1521,7 +1521,7 @@ namespace RollsMary.Wcf.Services {
         }
 
 
-        
+
         public GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt) {
             GetFollowTeamMember_ByAgentCodeInRp _rp = new GetFollowTeamMember_ByAgentCodeInRp();
             string _msg = string.Empty;
@@ -1552,7 +1552,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-
+        public GetAgentAuthByCodeInRp GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt) {
+            GetAgentAuthByCodeInRp _rp = new GetAgentAuthByCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentAuthByCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 
 

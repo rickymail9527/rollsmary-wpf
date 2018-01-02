@@ -1,5 +1,7 @@
 ﻿using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.WebApi.OpAPIPage.Model;
 using RollsMary.WebAPI.OpAPI.Models;
 using System;
@@ -19,8 +21,19 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         public string GetVersion() {
             return "v1";
         }
-        public byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
+        private byte[] LoadOpsCustPhoto(string pCustName, List<OpApiCustListModel> pCustList, List<OpApiCustBetTranModel> pCustBetTranList, Byte[] pCustPhoto) {
             return RollsMary.WebApi.OpAPIPage.Helper.OpApiPageUtil.GetCustImage(pCustName, pCustList, pCustBetTranList, pCustPhoto);
+        }
+
+        [HttpPost]
+         public byte[] GetOpsDemoImage()        {
+            byte[] _photo = null;
+            System.Drawing.Image _image = System.Drawing.Image.FromFile(@"C:\\Temp\1.jpg");
+
+            System.Drawing.Image _newImage = Utils.ScaleImage(_image, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE, (int)ConstantString.IMAGERESOLUTION_FOR_DETECTFACE);
+
+            _photo = Utils.ImageToByteArray(_newImage);
+            return _photo;
         }
 
         [HttpPost]
@@ -160,6 +173,82 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
+            return _rtn;
+        }
+
+
+        [HttpPost]
+        public OPAPI_GetInvoiceInfo GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt) {
+            OPAPI_GetInvoiceInfo _rtn = new OPAPI_GetInvoiceInfo();
+            bool _isValid = true;
+            string _msg = string.Empty;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.RefNo)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: RefNo; ";
+                        _isValid = false;
+                    }
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_GetInvoiceInfoRt _rt = new Data.WS_OPDB.OPAPI_GetInvoiceInfoRt() { RefNo = pRt.RefNo };
+                    Data.WS_OPDB.OPAPI_GetInvoiceInfoResult _dbResult = _webApiInfo.OPAPI_GetInvoiceInfo(_rt, ref _msg);
+                    if (_dbResult != null) {
+                        _rtn.RefNo = _dbResult.wRefNo;
+                        _rtn.CustName = _dbResult.wCustCName;
+                        _rtn.CustNo = _dbResult.wCustomerRID;
+                    }
+                    else
+                    {
+                        _rtn.RefNo = pRt.RefNo;
+                        if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
+                            _msg = "Not Record";
+                        }
+                    }
+                    _rtn.wMsg = _msg;
+                    if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public Share.Helper.WsMsg SetCustImage(OPAPI_SetCustImageRt pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.RefNo)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: RefNo; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.ImageBytes == null || pRt.ImageBytes.Count() == 0) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: ImageBytes; ";
+                        _isValid = false;
+                    }
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_SetCustImageRt _rt = new Data.WS_OPDB.OPAPI_SetCustImageRt() { RefNo = pRt.RefNo, ImageBytes = pRt.ImageBytes, CustNo = pRt.CustNo };
+                    bool _setResult = _webApiInfo.OPAPI_SetCustImage(_rt, ref pMsg);
+                    _rtn.wSuccess = _setResult;
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
             return _rtn;
         }
 

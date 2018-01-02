@@ -53,6 +53,19 @@ namespace CRM.Inventory.ViewModel {
         private string OrgPurchaseStatus = "";
         private bool isReadOnly = false;
         #endregion private properties
+
+        #region Original Data
+        private string _originalInputLotNo;
+        private string _originalVendorName;
+        private bool _originalIsCustomerOrder;
+        private string _originalUcAgentVMCodeIn;
+        private string _originalSelectedhouse;
+        private string _originalUcAmountVMCurrCode;
+        private decimal _originalUcAmountVMAmount;
+        private string _originalSelectedPurchaseType;
+        private string _originalRemarks;
+        private ObservableCollection<GetPurchaseDtlLstResult> _originalPurchaseDtlLstData;
+        #endregion
         public PurchaseDtlViewModel(IInventoryRepository pRepository) {
             _repository = pRepository;
         }
@@ -534,6 +547,17 @@ namespace CRM.Inventory.ViewModel {
                     PurchaseDtlLstOldData.Foreach(fe => fe.wIsEnableConfirmQty = false);
                 }
             }
+
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                if (WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Any()) {
+                    SelectedWarehouse = WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Select(s => s.RowID).FirstOrDefault().ToString();
+                    if (WarehouseLst != null && WarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedWarehouse)) {
+                        Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
+                    }
+                }
+            }
+            //设置初始数据 check click Esc button 要改成詢問是否跳出
+            SetOriginalData();
             base.Preload();
         }
 
@@ -605,6 +629,19 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
+        #region CloseCommand
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareOriginalData();
+            bool flag = base.Before_CloseCommand();
+            if (!flag) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return flag;
+            } else {
+                return true;
+            }
+        }
+        #endregion
+
         #region Action buttons
         public override void Run_Ext1Command() {
             switch (Ext1ActionType) {
@@ -619,7 +656,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetPurchaseRp _u = _repository.GetPurchase(new GetPurchaseRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -724,7 +762,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 9999,
-                    pLang = LoginInfo.wUsrSysLang
+                    pLang = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPurchaseDtlLstRp _u = _repository.GetPurchaseDtlLst(_rt);
                 if (_u.msg == "OK") {
@@ -897,7 +936,7 @@ namespace CRM.Inventory.ViewModel {
                         GetPurchaseDtlLstResult _rc = new GetPurchaseDtlLstResult();
                         _rc = Utils.CastWithPropertyNames<GetPurchaseDtlLstResult>(result);
 
-                        _rc.RowID = 0;
+                        _rc.RowID = -1;
                         _rc.wPurchaseRid = 0;
                         _rc.wConfirmQty = 0;
                         _rc.wStockInQty = 0;
@@ -907,8 +946,8 @@ namespace CRM.Inventory.ViewModel {
                         PurchaseConfirmQtyDtlLstData.Add(_rc);
                     }
 
-                    // Update the final Qty in Details
-                    PurchaseConfirmQtyDtlLstData.Where(q => q.wBal > 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
+                    // Update the final Qty in Details   
+                    PurchaseConfirmQtyDtlLstData.Where(q => q.RowID >= 0 && q.wConfirmQty > 0).ToList().ForEach(fe => { fe.RecordState = "U"; fe.wQty = fe.wConfirmQty; fe.wStockInQty = fe.wConfirmQty; });
                     if (PurchaseConfirmQtyDtlLstData != null && PurchaseConfirmQtyDtlLstData.Count > 0) {
                         decimal _totalCost = 0;
                         _totalCost = PurchaseConfirmQtyDtlLstData.Where(q => q.RecordState == "U" || q.wQty == q.wConfirmQty).Sum(u => u.wUnitCost * u.wQty * u.wCurrRate);
@@ -1028,6 +1067,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1048,6 +1088,8 @@ namespace CRM.Inventory.ViewModel {
                         OrgCurrCode = PurchaseResultData.wCurrCode;
                         OrgFxRate = PurchaseResultData.wCurrRate;
                     }
+                    //设置初始数据 check click Esc button 要改成詢問是否跳出
+                    SetOriginalData();
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {
@@ -1071,6 +1113,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = Utils.CastWithPropertyNames<GetPurchaseDtlResult>(_result);
                 _setRt.pLst = _lst;
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _setRt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseDtlRp _setRp = _repository.SetPurchaseDtl(_setRt);
 
@@ -1122,6 +1165,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pLst = _lst;
 
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetPurchaseRp _rp = _repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -1203,7 +1247,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetVendorLstRp _rp = _repository.GetVendorLst(new GetVendorLstRt() { pName = "", pTel = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetVendorLstRp _rp = _repository.GetVendorLst(new GetVendorLstRt() { pName = "", pTel = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetVendorLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedVendor) ? "0" : SelectedVendor)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
@@ -1223,7 +1267,7 @@ namespace CRM.Inventory.ViewModel {
 
                 WarehouseLstResultData = new List<GetWarehouseLstResult>();
 
-                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999 });
+                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid))).ToList()) {
                         WarehouseLstResultData.Add(result);
@@ -1246,7 +1290,7 @@ namespace CRM.Inventory.ViewModel {
                 string _processType = "INVENTORY_PURCHASE";
 
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedPurchaseStatus), Key = SelectedPurchaseStatus });
@@ -1342,6 +1386,62 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion
+
+        #region Set/Compare Original Data
+        private void SetOriginalData() {
+            _originalPurchaseDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>();
+            _originalInputLotNo = InputLotNo;
+            _originalVendorName = SelectedVendorName?.Key ?? "";
+            _originalIsCustomerOrder = IsCustomerOrder;
+            _originalUcAgentVMCodeIn = UcAgentVM?.wAgentCodeIn ?? "";
+            _originalSelectedhouse = Selectedhouse?.Key ?? "";
+            _originalUcAmountVMCurrCode = UcAmountVM?.wCurrCode ?? "";
+            _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
+            _originalSelectedPurchaseType = SelectedPurchaseType;
+            _originalRemarks = PurchaseResultData?.wRemarks ?? "";
+            if (PurchaseDtlLstData != null) {
+                foreach (var item in PurchaseDtlLstData) {
+                    var p = (GetPurchaseDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
+                    _originalPurchaseDtlLstData.Add(p);
+                }
+            } else {
+                _originalPurchaseDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>();
+            }
+        }
+
+        private bool CompareOriginalData() {
+            if (_originalInputLotNo != InputLotNo)
+                return false;
+            if (_originalVendorName != (SelectedVendorName?.Key ?? ""))
+                return false;
+            if (_originalIsCustomerOrder != IsCustomerOrder)
+                return false;
+            if (_originalUcAgentVMCodeIn != (UcAgentVM?.wAgentCodeIn ?? ""))
+                return false;
+            if (_originalSelectedhouse != (Selectedhouse?.Key ?? ""))
+                return false;
+            if (_originalUcAmountVMCurrCode != (UcAmountVM?.wCurrCode ?? ""))
+                return false;
+            if (_originalUcAmountVMAmount != (UcAmountVM?.wAmount ?? 0))
+                return false;
+            if (_originalSelectedPurchaseType != SelectedPurchaseType)
+                return false;
+            if (_originalRemarks != (PurchaseResultData?.wRemarks ?? ""))
+                return false;
+            if (_originalPurchaseDtlLstData.Count != (PurchaseDtlLstData?.Count() ?? 0))
+                return false;
+            if (PurchaseDtlLstData != null)
+                foreach (var item in PurchaseDtlLstData) {
+                    foreach (var p in _originalPurchaseDtlLstData) {
+                        if (item.RowID == p.RowID && (item.wCurrCode != p.wCurrCode || item.wQty != p.wQty || item.wStatus != p.wStatus || item.wUnitCost != p.wUnitCost || item.wConfirmQty != p.wConfirmQty))
+                            return false;
+                    }
+                }
+            return true;
+        }
+
+        #endregion
+
     }
 
 }

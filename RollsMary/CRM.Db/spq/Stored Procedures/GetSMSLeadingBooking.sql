@@ -9,7 +9,7 @@ AS
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
-		SET @pLangCd = LOWER(@pLangCd);
+        SET @pLangCd = LOWER(@pLangCd);
 
         WITH    ctePassengerData
                   AS ( SELECT   CASE WHEN @pLangCd = 'en-gb' THEN p.wEName
@@ -19,7 +19,10 @@ AS
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
                        WHERE    pd.wBookingRid = @pBookingRid
                      )
-            SELECT  bl.wBookingRid ,
+            SELECT  CAST(( CASE WHEN sc.wCode IN ( 'CR', 'FY-MFM' ) THEN 'SUNTRAVEL'
+                            ELSE 'SUNGROUP'
+                       END ) AS VARCHAR(30)) AS wHeaderType ,				--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)      tp.RowID ,
+					bl.wBookingRid ,
                     bl.wRegion ,
                     lp_r.wTitle AS wRegionName ,
                     bl.wTravelAgencyRid ,
@@ -46,6 +49,13 @@ AS
                     b.wDebitCustomerRid ,
                     b.wReqDepartment ,
                     b.wReqUserRid ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                   ELSE u_crt.wCName
+                              END
+                    END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
                     b.wDebitDt ,
@@ -87,12 +97,17 @@ AS
                           FOR
                             XML PATH('')
                           ), 1, 1, '') AS wPassengerName ,
-                    scc.wTel AS wServiceCounterTel ,
+                    --scc.wTel AS wServiceCounterTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingLeading bl
                     LEFT JOIN mLookUp lp_r ON lp_r.wCode = bl.wRegion
                                               AND lp_r.wType = 'REGION'
-                                  AND lp_r.wLangCd = @pLangCd
+                                              AND lp_r.wLangCd = @pLangCd
                     LEFT JOIN CRM.dbo.eBooking b ON bl.wBookingRid = b.RowID
                     LEFT JOIN CRM.dbo.mTravelAgency ta ON ta.RowID = bl.wTravelAgencyRid
                     LEFT JOIN CRM.dbo.eBookingCheckInService cis ON cis.RowId = b.RowID
@@ -103,7 +118,10 @@ AS
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
-                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-					LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid =sc.RowID  AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+                                                            AND sc.wStatus = 'A'
+                    LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
+                                                                    AND scc.wContactType = 'CSSMS'
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
             WHERE   b.RowID = @pBookingRid;
     END;

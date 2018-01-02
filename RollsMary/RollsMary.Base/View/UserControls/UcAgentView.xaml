@@ -83,7 +83,7 @@
                     <basebehav:ClickSelectAllBehavior />
                 </i:Interaction.Behaviors>
             </TextBox>
-            <Button
+            <!--<Button
                 Height="25"
                 MinWidth="70"
                 Margin="5,0,0,0"
@@ -91,7 +91,7 @@
                 Command="{Binding RemoteMachineInputCommand}"
                 Content="{x:Static lang:Lang.global_txtRemoteMachineInput}"
                 IsEnabled="{Binding wIsEnabled}"
-                Style="{StaticResource ButtonStyle_Global}" />
+                Style="{StaticResource ButtonStyle_Global}" />-->
             <StackPanel
                 x:Name="spAgentRating"
                 Orientation="Horizontal"

@@ -377,11 +377,44 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        //private string _wNickName;
-        //public string wNickName {
-        //    get { return _wNickName; }
+        private string _AuthIdentityKey;
+        public string AuthIdentityKey {
+            get { return _AuthIdentityKey; }
+            set {
+                Set(() => AuthIdentityKey, ref _AuthIdentityKey, value);
+
+                switch (_AuthIdentityKey) {
+                    case "AGENT":
+                        LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+                        IsNickNameEnabled = true;
+                        break;
+                    case "MDBOSS":
+                        LoadAuth();
+                        IsNickNameEnabled = true;
+                        break;
+                    default:
+                        IsNickNameEnabled = false;
+                        break;
+                }
+            }
+        }
+
+        private bool _IsNickNameEnabled = false;
+
+        public bool IsNickNameEnabled {
+            get { return _IsNickNameEnabled; }
+            set {
+                Set(() => IsNickNameEnabled, ref _IsNickNameEnabled, value);
+            }
+        }
+
+        private string _OrgNickName = "";
+
+        //private string _wAgentNickName;
+        //public string wAgentNickName {
+        //    get { return _wAgentNickName; }
         //    set {
-        //        Set(() => wNickName, ref _wNickName, value);
+        //        Set(() => wAgentNickName, ref _wAgentNickName, value);
         //    }
         //}
 
@@ -635,7 +668,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     pRollTranNo = curGetRollTranInForPlaceByCageV2.wTranNo
                 });
 
-                LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+                AgentDtlResult = new GetAgent_ByKeyResult();
+                //LoadMAgent(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
                 Load_AgentTypeRatio(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
@@ -813,8 +847,11 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 MDContactNotesData = new GetMDContactNotesByRollTranNoResult();
                 GetMDContactNotesByRollTranNoRp _u = await __repository.GetMDContactNotesByRollTranNo(_rt);
                 if (_u.msg == "OK") {
+                    AuthIdentityKey = "";
+
                     if (_u.wRecordCount > 0) {
                         MDContactNotesData = _u.wLst.FirstOrDefault();
+                        AuthIdentityKey = MDContactNotesData.wAuthIdentity;
                     }
                     LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
 
@@ -834,9 +871,14 @@ namespace RollsMary.Place.ViewModel.PopUp {
             if (_rp != null) {
                 if (_rp.msg == "OK" && _rp.wResult != null) {
                     AgentDtlResult = _rp.wResult;
-
+                    _OrgNickName = AgentDtlResult.wNickName;
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    AgentDtlResult = new GetAgent_ByKeyResult();
+                    if (AuthIdentityKey == "MDBOSS") {
+                        ShowMessage(DialogType.Error, Lang.Msg_NoMDBoss);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    }
                 }
             }
         }
@@ -938,6 +980,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private async void SaveMDContact() {
 
+
+
             GetMDContactNotesLstResult _model = new GetMDContactNotesLstResult();
             if (curGetRollTranInForPlaceByCageV2 != null) {
                 _model.RowID = MDContactNotesData == null ? 0 : MDContactNotesData.RowID;
@@ -945,12 +989,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wMDUpdBy = this.UpdateUserRid ?? 0;
                 _model.wAgentType = curGetRollTranInForPlaceByCageV2.wAgentType;
                 _model.wFieldIdentity = string.Empty;
+                _model.wAuthIdentity = AuthIdentityKey;
                 _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
-               // MD 原跟進接觸 同一樣
-               // 用SAVE 資料的經手人 密碼 去UPDATE
+                // MD 原跟進接觸 同一樣
+                // 用SAVE 資料的經手人 密碼 去UPDATE
                 if (SelectedMDType == "A") {
                     _model.wOnSiteContactBy = _model.wMDUpdBy;
                     _model.wMDFollowBy = MDContactNotesData.wFollowBy;
@@ -1030,6 +1075,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     new List<GetUsrSMSTel_ByUserResult>(),
                     new List<GetUsrSMSGroupSetResult>(),
                     'U');
+
+            if (_rtn.msg != "OK") {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
         }
 
         private string SetMeetUpReasonCBStr() {
@@ -1113,12 +1162,23 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
-                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y" && string.IsNullOrEmpty(AgentDtlResult.wNickName)) {
+                if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y"
+                    && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
 
                     ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
+
+                } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
+                    ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+
                 } else {
-                    SaveMDContact();
-                    SaveAgentData();
+                    if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
+                        SaveMDContact();
+
+                        if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
+                            SaveAgentData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                    }
                 }
 
             } else if (pFunctionCd == "PLACEV2TRAVEL" && pActionType == "INSERT") {
@@ -1162,7 +1222,26 @@ namespace RollsMary.Place.ViewModel.PopUp {
             wRatioStr = "[" + Lang.txtMDDetermine + "] " + Lang.wGamblersRatio + wGamblersCountRatio + "% | " + wAgentCountRatio + "%" + Lang.wAgentRatio;
         }
 
+        private async void LoadAuth() {
+            var _agendCodein = "";
 
+            GetAgentAuthByCodeInRp _rp = await __repository.GetAgentAuthByCodeInAsync(new GetAgentAuthByCodeInRt {
+                pAgentCodeIn = curGetRollTranInForPlaceByCageV2.wAgentCodeIn,
+                pType = ""
+            });
+
+            if (_rp.msg == "OK") {
+                if (_rp.wLst.Count() > 0) {
+                    _agendCodein = _rp.wLst.Where(m => m.wAuthIdentity == AuthIdentityKey).Select(s => s.wAgentCodeIn).FirstOrDefault();
+
+                    //if (!string.IsNullOrEmpty(_agendCodein))
+                    LoadMAgent(_agendCodein);
+                    //else {
+                    //    ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    //}
+                }
+            }
+        }
 
     }
 

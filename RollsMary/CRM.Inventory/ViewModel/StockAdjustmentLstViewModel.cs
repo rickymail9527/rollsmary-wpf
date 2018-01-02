@@ -14,11 +14,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using System.Windows.Controls;
-using System.ComponentModel;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class StockAdjustmentLstViewModel : ViewModelBase {
@@ -259,7 +259,7 @@ namespace CRM.Inventory.ViewModel {
             var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 StockAdjustmentLstData = new ObservableCollection<GetStockAdjustmentLstResult>(list);
-                StockAdjustmentLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wWarehouseRid).Any()) ? false : true));
+                StockAdjustmentLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wWarehouseRid).Any() || fe.wAdjustmentStatus == "COMPLETE") ? false : true));
 
                 __UcPagerVM.RecordCount = StockAdjustmentLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
@@ -289,7 +289,8 @@ namespace CRM.Inventory.ViewModel {
                     pLang = LoginInfo.wUsrSysLang,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
-                    pPageSize = pageSize
+                    pPageSize = pageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockAdjustmentLstRp _u = await __repository.GetStockAdjustmentLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -322,7 +323,7 @@ namespace CRM.Inventory.ViewModel {
             __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
-               // __warehouseKey = __spvm.UcList1VM.Key;
+                // __warehouseKey = __spvm.UcList1VM.Key;
                 __statusKey = __spvm.UcList3VM.Key;
                 __adjustmentStatusKey = __spvm.UcList2VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(__spvm.UcAgentCodeVM.wAgentCodeIn) ? "" : __spvm.UcAgentCodeVM.wAgentCodeIn);
@@ -335,12 +336,13 @@ namespace CRM.Inventory.ViewModel {
             try {
                 DataList<Option> _warehouseLst = new DataList<Option>();
                 if (!string.IsNullOrEmpty(pDeptCd)) {
-                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue });
+                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                     foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
                         _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
                     }
                     WarehouseLstResultByLoginData = _rp.wLst.Where(s => s.wDepartmentCode == LoginInfo.wDept && s.wStatus == 'A').ToList();
                 } else {
+                    WarehouseLstResultByLoginData = new List<GetWarehouseLstResult>();
                     _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
                 }
                 WarehouseLst = _warehouseLst;
@@ -348,7 +350,7 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
-            }           
+            }
         }
         /*private void LoadWarehouse() {
             IsBusy = true;
@@ -425,7 +427,7 @@ namespace CRM.Inventory.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "INVENTORY_ADJUSTMENT";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (var result in _rp.wLst.GroupBy(x => x.wCurrectStepValue).Select(x => new { wCurrectStepValue = x.Key }).ToList()) {
@@ -557,7 +559,24 @@ namespace CRM.Inventory.ViewModel {
         private void DelRecord(object pRecord) {
             IsBusy = true;
             try {
+
                 GetStockAdjustmentResult _result = pRecord as GetStockAdjustmentResult;
+                if (_result == null) {
+                    _result = new GetStockAdjustmentResult();
+                    GetStockAdjustmentLstResult tmp = pRecord as GetStockAdjustmentLstResult;
+                    if (tmp != null) {
+                        _result.RowID = tmp.RowID;
+                        _result.wAdjustDt = tmp.wAdjustDt;
+                        _result.wAdjustmentStatus = tmp.wAdjustmentStatus;
+                        _result.wApprovalByRid = tmp.wApprovalByRid;
+                        _result.ExtensionData = tmp.ExtensionData;
+                        _result.wCrtBy = tmp.wCrtBy;
+                        _result.wCrtDt = tmp.wCrtDt;
+                        _result.wRemarks = tmp.wRemarks;
+                        _result.wUpdDt = tmp.wUpdDt;
+                        _result.wStatus = tmp.wStatus;
+                    }
+                }
                 _result.wUpdBy = (long)base.UpdateUserRid;
                 _result.RecordState = "D";
 
@@ -566,6 +585,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = Utils.CastWithPropertyNames<GetStockAdjustmentResult>(_result);
                 _setRt.pLst = _lst;
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _setRt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockAdjustmentRp _setRp = __repository.SetStockAdjustment(_setRt);
 

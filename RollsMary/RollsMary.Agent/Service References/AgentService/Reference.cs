@@ -3088,6 +3088,9 @@ namespace RollsMary.Agent.AgentService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3186,6 +3189,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }
@@ -5057,6 +5073,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<long> wImportRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsSetCustomerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5390,6 +5409,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wImportRidField.Equals(value) != true)) {
                     this.wImportRidField = value;
                     this.RaisePropertyChanged("wImportRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
                 }
             }
         }
@@ -40457,7 +40489,7 @@ namespace RollsMary.Agent.AgentService {
         private string wLikeRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPlayRatioField;
+        private System.Nullable<decimal> wPlayRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlayTypeField;
@@ -40472,13 +40504,13 @@ namespace RollsMary.Agent.AgentService {
         private string wRefNoBPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wRollingAmtField;
+        private System.Nullable<decimal> wRollingAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wStepField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wTopAmtField;
+        private System.Nullable<decimal> wTopAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
@@ -40487,7 +40519,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wWinLossAmtField;
+        private System.Nullable<decimal> wWinLossAmtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -40630,12 +40662,12 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPlayRatio {
+        public System.Nullable<decimal> wPlayRatio {
             get {
                 return this.wPlayRatioField;
             }
             set {
-                if ((object.ReferenceEquals(this.wPlayRatioField, value) != true)) {
+                if ((this.wPlayRatioField.Equals(value) != true)) {
                     this.wPlayRatioField = value;
                     this.RaisePropertyChanged("wPlayRatio");
                 }
@@ -40695,7 +40727,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wRollingAmt {
+        public System.Nullable<decimal> wRollingAmt {
             get {
                 return this.wRollingAmtField;
             }
@@ -40721,7 +40753,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wTopAmt {
+        public System.Nullable<decimal> wTopAmt {
             get {
                 return this.wTopAmtField;
             }
@@ -40760,7 +40792,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wWinLossAmt {
+        public System.Nullable<decimal> wWinLossAmt {
             get {
                 return this.wWinLossAmtField;
             }
@@ -55124,7 +55156,16 @@ namespace RollsMary.Agent.AgentService {
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIDTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTelbetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
@@ -55218,6 +55259,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIDType {
+            get {
+                return this.wIDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIDTypeField, value) != true)) {
+                    this.wIDTypeField = value;
+                    this.RaisePropertyChanged("wIDType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsTelbet {
             get {
                 return this.wIsTelbetField;
@@ -55226,6 +55293,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsTelbetField.Equals(value) != true)) {
                     this.wIsTelbetField = value;
                     this.RaisePropertyChanged("wIsTelbet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNickName {
+            get {
+                return this.wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
+                    this.wNickNameField = value;
+                    this.RaisePropertyChanged("wNickName");
                 }
             }
         }

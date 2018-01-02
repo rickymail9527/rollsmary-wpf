@@ -3128,6 +3128,29 @@ namespace CRM.Booking.Service {
             }
         }
 
+        public GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt) {
+            GetAgentChipsByCage_CRMRp _rtn = new GetAgentChipsByCage_CRMRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentChipsByCage_CRM(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+        public GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt) {
+            GetAgentHoldAmount_ByCurrCode_CRMRp _rtn = new GetAgentHoldAmount_ByCurrCode_CRMRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentHoldAmount_ByCurrCode_CRM(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt) {
             GetCashTransferByBookingRp _rtn = new GetCashTransferByBookingRp();
             using (var _client = CreateClient()) {
@@ -3265,6 +3288,29 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetCashTransferByBookingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferCageDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetCashTransferCageDtlRp> GetCashTransferCageDtlAsync(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferCageDtlAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

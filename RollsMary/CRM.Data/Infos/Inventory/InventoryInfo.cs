@@ -415,28 +415,35 @@ namespace CRM.Data.Infos.Inventory {
                         using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                             XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                            string _pXMLStr = string.Empty;
+                            if (pRt.pDtlLst != null) {
+                                List<GetPurchaseDtlResult> _dtl = pRt.pDtlLst.Where(q => q.RecordState != "I").ToList();
+                                if (_dtl != null && _dtl.Count > 0) {
+                                    _pXMLStr = Transform.ToXML(_dtl).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                }
+                            }
+
+                            _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
                             _rtnLst = _dc.SetPurchase(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                             if (_rtnLst != null && _rtnLst.Count() > 0) {
-                                if (pRt.pDtlLst != null && pRt.pDtlLst.Where(q => q.RecordState == "I").ToList().Count > 0) {
-                                    long _newRid = 0;
-                                    _newRid = _rtnLst.Where(x => x.RowID != pRt.pLst.Where(q => q.RowID > 0).FirstOrDefault().RowID).FirstOrDefault().RowID;
-                                    if (_newRid == 0) {
-                                        throw new Exception("No New RowID Return");
-                                    }
-                                    pRt.pDtlLst.Where(q => q.RecordState == "I").ToList().ForEach(fe => fe.wPurchaseRid = _newRid);
-                                    List<SetPurchaseDtlResult> _rtnDtlLst = new List<SetPurchaseDtlResult>();
-                                    _pXMLStr = Transform.ToXML(pRt.pDtlLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtnDtlLst = _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                } else if (pRt.pDtlLst != null && pRt.pDtlLst.Where(q => q.RecordState == "U").ToList().Count > 0) {
-                                    List<SetPurchaseDtlResult> _rtnDtlLst = new List<SetPurchaseDtlResult>();
-                                    _pXMLStr = Transform.ToXML(pRt.pDtlLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtnDtlLst = _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                }
+                                if (pRt.pDtlLst != null) {
+                                    List<GetPurchaseDtlResult> _dtl = pRt.pDtlLst.Where(q => q.RecordState == "I").ToList();
+                                    if (_dtl != null && _dtl.Count > 0) {
 
+                                        long _newRid = 0;
+                                        _newRid = _rtnLst.Where(x => x.RowID != pRt.pLst.Where(q => q.RowID > 0).FirstOrDefault().RowID).FirstOrDefault().RowID;
+                                        if (_newRid == 0) {
+                                            throw new Exception("No New RowID Return");
+                                        }
+                                        _dtl.ForEach(fe => fe.wPurchaseRid = _newRid);
+                                        _pXMLStr = Transform.ToXML(_dtl).InnerXml;
+                                        pXML = XElement.Parse(_pXMLStr);
+                                        _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                    }
+                                }
                                 // When Purchase Order Remove, update mItemSerial's Status
                                 if (pRt.pLst.Where(q => q.RecordState == "D").ToList().Count > 0) {
                                     List<GetItemSerialLstByItemResult> _itemSerialDtl = new List<GetItemSerialLstByItemResult>();
@@ -467,8 +474,7 @@ namespace CRM.Data.Infos.Inventory {
 
 
                             if (pRt.pLst != null && pRt.pLst.Count() > 0
-                                && pRt.pDtlLst != null && pRt.pDtlLst.Count() > 0
-                                    && _rtnLst != null && _rtnLst.Count() > 0) {
+                                && pRt.pDtlLst != null && pRt.pDtlLst.Count() > 0) {
                                 List<RecalInventoryRt> _riRt = new List<RecalInventoryRt>();
 
                                 foreach (GetPurchaseDtlResult _gpdr in pRt.pDtlLst) {
@@ -476,14 +482,14 @@ namespace CRM.Data.Infos.Inventory {
                                         wInWarehouseRid = pRt.pLst[0].wInWarehouseRid,
                                         wItemRid = _gpdr.wItemRid,
                                         wOutWarehouseRid = 0,
-                                        wPurchaseRid = _rtnLst.Select(s => s.RowID).FirstOrDefault()
+                                        wPurchaseRid = _gpdr.wPurchaseRid
                                     });
-
-                                    XElement pRecalXML = null;
-                                    string _pRecalXMLStr = Transform.ToXML(_riRt).InnerXml;
-                                    pRecalXML = XElement.Parse(_pRecalXMLStr);
-                                    _dc.RecalInventory(pRecalXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                                 }
+
+                                XElement pRecalXML = null;
+                                string _pRecalXMLStr = Transform.ToXML(_riRt).InnerXml;
+                                pRecalXML = XElement.Parse(_pRecalXMLStr);
+                                _dc.RecalInventory(pRecalXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                             }
 
                             // For Recal Inventory                                
