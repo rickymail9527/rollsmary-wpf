@@ -32890,6 +32890,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 結算週期前(月).
+        /// </summary>
+        public static string txtNumOfMonth {
+            get {
+                return ResourceManager.GetString("txtNumOfMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 過期單數.
         /// </summary>
         public static string txtNumOfOverdue {
@@ -54355,6 +54364,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRAGENTTYPELOGRPT_Report {
             get {
                 return ResourceManager.GetString("typeRAGENTTYPELOGRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口身份判定報表.
+        /// </summary>
+        public static string typeRAGENTTYPERPT_Report {
+            get {
+                return ResourceManager.GetString("typeRAGENTTYPERPT_Report", resourceCulture);
             }
         }
         
