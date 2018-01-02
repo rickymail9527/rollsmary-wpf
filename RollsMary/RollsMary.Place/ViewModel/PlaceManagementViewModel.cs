@@ -1292,52 +1292,54 @@ namespace RollsMary.Place.ViewModel {
 
         private BitmapImage LoadImage(Binary imageBin, bool IsUseWaterMark) {
             BitmapImage wPhoto;
-
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                    new Uri("pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
             byte[] imageData = imageBin.Bytes;
 
-            if (IsUseWaterMark) {
-                var _image = new BitmapImage();
+            try {
+                if (IsUseWaterMark) {
+                    var _image = new BitmapImage();
 
-                BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
-                bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
 
 
-                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                MemoryStream memoryStream = new MemoryStream();
+                    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                    MemoryStream memoryStream = new MemoryStream();
 
-                encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                encoder.Save(memoryStream);
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    encoder.Save(memoryStream);
 
-                memoryStream.Position = 0;
-                _image.BeginInit();
-                _image.StreamSource = memoryStream;
-                _image.EndInit();
+                    memoryStream.Position = 0;
+                    _image.BeginInit();
+                    _image.StreamSource = memoryStream;
+                    _image.EndInit();
 
-                wPhoto = _image;
-            } else {
-                var defaultImage = new Image {
-                    Source = new BitmapImage(
-                        new Uri(
-                            "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
-                };
-                wPhoto = defaultImage.Source as BitmapImage;
+                    wPhoto = _image;
+                } else {
+                    wPhoto = defaultImage.Source as BitmapImage;
 
-                if (imageBin != null) {
+                    if (imageBin != null) {
 
-                    if (imageData == null || imageData.Length == 0) return null;
-                    var image = new BitmapImage();
-                    using (var mem = new MemoryStream(imageData)) {
-                        mem.Position = 0;
-                        image.BeginInit();
-                        image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
-                        image.CacheOption = BitmapCacheOption.OnLoad;
-                        image.UriSource = null;
-                        image.StreamSource = mem;
-                        image.EndInit();
+                        if (imageData == null || imageData.Length == 0) return null;
+                        var image = new BitmapImage();
+                        using (var mem = new MemoryStream(imageData)) {
+                            mem.Position = 0;
+                            image.BeginInit();
+                            image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+                            image.CacheOption = BitmapCacheOption.OnLoad;
+                            image.UriSource = null;
+                            image.StreamSource = mem;
+                            image.EndInit();
+                        }
+                        wPhoto = image;
                     }
-                    wPhoto = image;
-                }
 
+                }
+            } catch (Exception e) {
+                wPhoto = defaultImage.Source as BitmapImage;
             }
 
             return wPhoto;
