@@ -53081,6 +53081,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 直接授信MARKER天期報表.
+        /// </summary>
+        public static string typeMARKERIOULOANDAYRPT_REPORT_ReportGrp {
+            get {
+                return ResourceManager.GetString("typeMARKERIOULOANDAYRPT_REPORT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 個人借貸管理.
         /// </summary>
         public static string typeMARKERLST_C_Core {
@@ -55345,6 +55354,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRLA30DFIRMARKRACCRPT_Report {
             get {
                 return ResourceManager.GetString("typeRLA30DFIRMARKRACCRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 直接授信MARKER天期報表.
+        /// </summary>
+        public static string typeRMARKERIOULOANDAYRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRMARKERIOULOANDAYRPT_REPORT", resourceCulture);
             }
         }
         

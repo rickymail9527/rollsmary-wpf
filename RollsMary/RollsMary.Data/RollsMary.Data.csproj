@@ -691,6 +691,7 @@
     <Compile Include="Infos\Report\IOUReport\AtRptIOU1Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptIOU2Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptMarkerTranReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptDirectCreditMarkerIOULoanDay.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptGamblingIOU.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU1.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU2.cs" />
@@ -3284,7 +3285,7 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_CRM\sccrm.wsdl" />
-	<None Include="Service References\WS_OPDB\OperateDb.wsdl" />
+    <None Include="Service References\WS_OPDB\OperateDb.wsdl" />
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.GetCustBlackListResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
