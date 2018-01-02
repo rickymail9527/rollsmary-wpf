@@ -500,7 +500,6 @@ namespace RollsMary.Operate.ViewModel.Popup {
             IsShowSimilarCustStatus = true;
             IsShowOperateTranLstStatus = true;
             GetIdentifyFaceRt _rt = new GetIdentifyFaceRt() {
-                pCustRID = OperateTranDtl.wCustomerRID,
                 pFaceId = _faceId,
                 pImageArray = _imageArray,
                 pImage_width = _image_width,

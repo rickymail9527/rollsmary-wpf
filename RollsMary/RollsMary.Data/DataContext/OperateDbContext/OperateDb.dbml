@@ -1766,21 +1766,6 @@
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetOperateTranInfo_IdentifyFace" Method="GetOperateTranInfo_IdentifyFace">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pCustRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetOperateTranInfo_IdentifyFaceResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCustNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wIsBlackList" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wBlackListRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wFaceGroupGuid" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCustomerMappingLst" Method="GetCustomerMappingLst">
     <Parameter Name="pCustRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetCustomerMappingLstResult">
@@ -1806,6 +1791,20 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOperateTranInfo_IdentifyFace" Method="GetOperateTranInfo_IdentifyFace">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetOperateTranInfo_IdentifyFaceResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCustNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wIsBlackList" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wBlackListRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFaceGroupGuid" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -2979,7 +2979,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                             _pXml = XElement.Parse(_pXmlStr);
                             //db 返回的Customer
                             using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
-                                List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml, pRt.pCustRID).ToList();
+                                List<GetOperateTranInfo_IdentifyFaceResult> _infoList = _dc.GetOperateTranInfo_IdentifyFace(_pXml).ToList();
                                 if (_infoList != null && _infoList.Count() > 0) {
                                     List<WS_OP.OpTableCodeKeyModel> _agentKeyList = new List<WS_OP.OpTableCodeKeyModel>();
                                     //mAgent
