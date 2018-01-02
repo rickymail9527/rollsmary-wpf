@@ -6658,9 +6658,6 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pCustRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pFaceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6682,19 +6679,6 @@ namespace RollsMary.Operate.OperateDbService {
             }
             set {
                 this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pCustRID {
-            get {
-                return this.pCustRIDField;
-            }
-            set {
-                if ((this.pCustRIDField.Equals(value) != true)) {
-                    this.pCustRIDField = value;
-                    this.RaisePropertyChanged("pCustRID");
-                }
             }
         }
         
