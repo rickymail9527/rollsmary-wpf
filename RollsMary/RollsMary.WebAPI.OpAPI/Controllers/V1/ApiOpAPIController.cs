@@ -26,7 +26,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
 
         [HttpPost]
-         public byte[] GetOpsDemoImage()        {
+        public byte[] GetOpsDemoImage() {
             byte[] _photo = null;
             System.Drawing.Image _image = System.Drawing.Image.FromFile(@"C:\\Temp\1.jpg");
 
@@ -160,6 +160,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         while (thread.IsAlive) {
                             System.Threading.Thread.Sleep(50);
                         }
+                        _rtn.CustName = _custName;
                         _rtn.Photo = _rtnPhoto;
 
 
@@ -198,9 +199,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         _rtn.RefNo = _dbResult.wRefNo;
                         _rtn.CustName = _dbResult.wCustCName;
                         _rtn.CustNo = _dbResult.wCustomerRID;
-                    }
-                    else
-                    {
+                    } else {
                         _rtn.RefNo = pRt.RefNo;
                         if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
                             _msg = "Not Record";
