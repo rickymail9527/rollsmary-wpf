@@ -491,7 +491,7 @@
                                     </Style>
                                 </StackPanel.Resources>
                                 <sc:ListBoxEx
-                                    Width="485"
+                                    Width="340"
                                     Height="auto"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Stretch"
@@ -505,9 +505,8 @@
                                     <sc:ListBoxEx.ItemTemplate>
                                         <DataTemplate>
                                             <StackPanel
-                                                Width="125"
-                                                Height="120"
-                                                Margin="3"
+                                                Width="110"
+                                                Height="110"
                                                 Orientation="Horizontal">
                                                 <StackPanel Orientation="Vertical">
                                                     <StackPanel Orientation="Horizontal">
