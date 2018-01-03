@@ -2511,6 +2511,12 @@
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentSceneRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentDepositReceiptRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentDepositCardRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentExpenseRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentRollingRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentLoanRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
