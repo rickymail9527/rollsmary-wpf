@@ -10951,7 +10951,7 @@
       <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wIOURefNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPendingAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wOrgCreditDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />

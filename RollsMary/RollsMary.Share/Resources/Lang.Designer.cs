@@ -53083,9 +53083,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 直接授信MARKER天期報表.
         /// </summary>
-        public static string typeMARKERIOULOANDAYRPT_REPORT_ReportGrp {
+        public static string typeMARKERIOULOANDAYRPT_ReportGrp {
             get {
-                return ResourceManager.GetString("typeMARKERIOULOANDAYRPT_REPORT_ReportGrp", resourceCulture);
+                return ResourceManager.GetString("typeMARKERIOULOANDAYRPT_ReportGrp", resourceCulture);
             }
         }
         

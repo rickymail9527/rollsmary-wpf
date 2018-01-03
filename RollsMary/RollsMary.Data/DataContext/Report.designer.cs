@@ -146925,7 +146925,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wIOURefNo;
 		
-		private string _wCurrCode;
+		private string _wCurrCName;
 		
 		private System.Nullable<decimal> _wAmount;
 		
@@ -147083,18 +147083,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCName", DbType="NVarChar(20)")]
+		public string wCurrCName
 		{
 			get
 			{
-				return this._wCurrCode;
+				return this._wCurrCName;
 			}
 			set
 			{
-				if ((this._wCurrCode != value))
+				if ((this._wCurrCName != value))
 				{
-					this._wCurrCode = value;
+					this._wCurrCName = value;
 				}
 			}
 		}

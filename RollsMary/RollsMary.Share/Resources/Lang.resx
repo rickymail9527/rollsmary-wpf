@@ -25000,10 +25000,11 @@
   <data name="wHoldIOUOutstandingDiff_10K_V2" xml:space="preserve">
     <value>凍結柴倘欠(萬)</value>
   </data>
-  <data name="typeMARKERIOULOANDAYRPT_REPORT_ReportGrp" xml:space="preserve">
+  <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
     <value>直接授信MARKER天期報表</value>
   </data>
   <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
     <value>直接授信MARKER天期報表</value>
   </data>
+  
 </root>
