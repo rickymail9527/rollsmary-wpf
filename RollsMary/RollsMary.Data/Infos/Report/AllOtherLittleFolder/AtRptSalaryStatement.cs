@@ -2,7 +2,6 @@
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
 using RollsMary.Data.RequestModels.Base;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -290,8 +289,13 @@ namespace RollsMary.Data.Infos.Report {
             rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_CommForeign.Document.Pages);
             #endregion
 
+            var _sysTable = __info.GetRptSysTableFirst("IS_MTHEND_BPLAYCOMMRPT_NEWLAYOUT");
+            string _useNewLayout = string.Empty;
+            if (_sysTable != null) {
+                _useNewLayout = _sysTable.wValue;
+            }
 
-            if (SysInfo.mSysTable.Where(w => w.wItemCode == "IS_MTHEND_BPLAYCOMMRPT_NEWLAYOUT").Select(g => g.wValue).FirstOrDefault() == "Y") {
+            if (_useNewLayout == "Y") {
                 #region OP#15248, 新B數細數表
                 List<GetBPlayCommissionSummaryResult> _bPlayCommSumLst = new List<GetBPlayCommissionSummaryResult>();
                 _bPlayCommSumLst = __info.GetBPlayCommissionSummary(pYearMth, pAgentCodeIns, pTryRunMode);
