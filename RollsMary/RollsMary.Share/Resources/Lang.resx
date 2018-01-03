@@ -24979,4 +24979,7 @@
   <data name="Msg_ImportExistsCustomeForWaiting" xml:space="preserve">
     <value>戶口下已存在客戶姓名，是否繼續匯入</value>
   </data>
+  <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
+    <value>開戶問卷調查結果報表</value>
+  </data>
 </root>

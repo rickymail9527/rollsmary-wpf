@@ -394,6 +394,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 開戶問卷調查結果報表(RACCQUEFORMSUM)
+                case "RACCQUEFORMSUM":
+                    _rpt = new ExRptAccQueFormDataSum(__valCollect);
+                    break;
+                #endregion
+
                 #region 
 
                 // 身份重計報表                           --ok
