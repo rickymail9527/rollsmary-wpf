@@ -4573,7 +4573,7 @@ namespace CRM.Booking.ViewModel {
             if (BookingResultData != null && BookingResultData.RowID > 0) {
                 ActionBookingTravelPackageResultData.pBookingResult.RowID = BookingResultData.RowID;
             }
-            ActionBookingTravelPackageResultData.pBookingResult.wRefNo = "K";
+            ActionBookingTravelPackageResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingTravelPackageResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingTravelPackageResultData.pBookingResult.wBookingType = "TRAVEL_PACKAGE";// booking type is Helicopter need to modified with enum or mLookup table
 

@@ -3712,7 +3712,7 @@ namespace CRM.Booking.ViewModel {
 
         private BookingService.SetBookingResult SetBookingDetailObject() {
             if (ActionCheckInServiceDtlResultData.pBookingResult != null) {
-                ActionCheckInServiceDtlResultData.pBookingResult.wRefNo = "C";
+                ActionCheckInServiceDtlResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
                 ActionCheckInServiceDtlResultData.pBookingResult.wGUID = Guid.NewGuid();
                 ActionCheckInServiceDtlResultData.pBookingResult.wBookingType = "CHK_IN_SVC";// booking type is air ticket need to modified with enum or mLookup table
 

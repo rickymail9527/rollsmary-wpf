@@ -3323,7 +3323,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private BookingService.SetBookingResult SetBookingDetailObject() {
-            ActionBookingShowTicketResultData.pBookingResult.wRefNo = "S";
+            ActionBookingShowTicketResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingShowTicketResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingShowTicketResultData.pBookingResult.wBookingType = "SHOWTICKET";
             __nonceGuid = Convert.ToString(ActionBookingShowTicketResultData.pBookingResult.wGUID);

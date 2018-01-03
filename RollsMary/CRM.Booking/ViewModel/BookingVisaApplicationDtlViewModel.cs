@@ -2751,7 +2751,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private BookingService.SetBookingResult SetBookingDetailObject() {
-            ActionBookingVisaDtlResultData.pBookingResult.wRefNo = "V";
+            ActionBookingVisaDtlResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingVisaDtlResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingVisaDtlResultData.pBookingResult.wBookingType = "Visa";// booking type is Private Plane need to modified with enum or mLookup table
             if (!string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDebitStrCounter))

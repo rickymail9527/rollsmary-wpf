@@ -4012,7 +4012,7 @@ namespace CRM.Booking.ViewModel {
             if (BookingPrivatePlaneResultData != null) {
                 ActionBookingPrivatePlaneResultData.pBookingResult.RowID = BookingPrivatePlaneResultData.wBookingRid;
             }
-            ActionBookingPrivatePlaneResultData.pBookingResult.wRefNo = "P";
+            ActionBookingPrivatePlaneResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingPrivatePlaneResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingPrivatePlaneResultData.pBookingResult.wBookingType = PASSENGER_TYPE.PRIVATE_PLANE;
             ActionBookingPrivatePlaneResultData.pBookingResult.wDebitCounterRid = Func.ConvertStringToInt64(UcStrCounterAndAccountVM.wDebitStrCounter);
