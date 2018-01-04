@@ -25018,5 +25018,7 @@
   <data name="txtMDTransfer" xml:space="preserve">
     <value>MD轉介</value>
   </data>
-  
+  <data name="global_msgInfoPlsChoose" xml:space="preserve">
+    <value>請先選擇</value>
+  </data>
 </root>

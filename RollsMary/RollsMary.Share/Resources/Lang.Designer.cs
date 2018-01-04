@@ -4939,6 +4939,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先選擇.
+        /// </summary>
+        public static string global_msgInfoPlsChoose {
+            get {
+                return ResourceManager.GetString("global_msgInfoPlsChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先編輯要刪除的項.
         /// </summary>
         public static string global_msgInfoPlsEdit {
