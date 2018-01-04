@@ -18,7 +18,7 @@ AS
                   AS ( SELECT   smd.RowID ,
                                 smd.wStockMovementRid ,
                                 smd.wSalesType ,
-								smd.wAgentCodeIn , 
+                                smd.wAgentCodeIn ,
                                 sm.wOutWarehouseRid ,
                                 CASE WHEN @pLang = 'en-gb' THEN w_o.wEName
                                      ELSE w_o.wCName
@@ -57,6 +57,7 @@ AS
                                   OR sm.wOutWarehouseRid = @pWarehouseRid
                                 )
                                 AND smd.wItemRid = @pItemRid
+                                AND smd.wStatus = 'A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)

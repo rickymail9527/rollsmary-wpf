@@ -389,9 +389,9 @@ AS
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
                                                         wProductDetail = '',
-														wBookingRid = b.RowID,
-														wBookingActionRid = tmp.RowID,
-														wBookingStatus = br.wBookingStatus
+                                                        wBookingRid = b.RowID,
+                                                        wBookingActionRid = tmp.RowID,
+                                                        wBookingStatus = CASE WHEN tmp.wAction IN ('C', 'RF') THEN tmp.wAction ELSE br.wBookingStatus END--wAction = 'C' 确认消费 wAction = 'C' 房间退款
                                                FROM     #sDataSet_SetHotelChange tmp
                                                         LEFT JOIN dbo.eBookingRoom br ON tmp.wRoomBookingRid = br.RowID
                                                         LEFT JOIN dbo.eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
@@ -457,8 +457,8 @@ AS
                                                              ELSE br.wBookingRid
                                                         END AS wRefTableRid ,
                                                         tmp.wAction AS wOriActionType ,
-                                                        --b.wReqCounterRid AS wReqCounterRid ,
-														b.wDebitCounterRid AS wReqCounterRid ,
+                                                        b.wDebitCounterRid AS wDebitCounterRid ,
+                                                        b.wReqCounterRid AS wReqCounterRid ,
                                                         sc.wRollexCompNo AS wCompNo ,
                                                         @sCageCodeIn AS wCageCodeIn ,
                                                         b.wReqDepartment AS wReqDeptCd ,

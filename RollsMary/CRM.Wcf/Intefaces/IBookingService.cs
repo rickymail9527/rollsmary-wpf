@@ -205,6 +205,15 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/ActionRoomBookingDetails")]
         ActionRoomBookingDetailsRp ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, ActionType type);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingLst")]
+        GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingLstByHotelRid")]
+        GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt);
         #endregion
 
         #region HotelDailyCheckInRecord
@@ -1035,6 +1044,16 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentChipsByCage_CRM")]
+        GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentHoldAmount_ByCurrCode_CRM")]
+        GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferLst_UserControl")]
         GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
 
@@ -1042,6 +1061,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferByBooking")]
         GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferCageDtl")]
+        GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt);
         #endregion Cash Transfer
 
         #region Spa

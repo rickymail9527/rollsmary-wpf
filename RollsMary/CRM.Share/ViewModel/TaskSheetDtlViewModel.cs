@@ -1,6 +1,8 @@
 ﻿using CRM.Share.Model;
 using CRM.Share.Service;
 using CRM.Share.ShareService;
+using CRM.Share.View;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -18,6 +20,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Input;
 
 namespace CRM.Share.ViewModel {
 
@@ -190,6 +193,32 @@ namespace CRM.Share.ViewModel {
         }
         #endregion Option List
 
+        #region AutoComplete TextBing
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this.__serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+            }
+        }
+
+        private string __typeName;
+        public string TypeName {
+            get { return this.__typeName; }
+            set {
+                Set(() => TypeName, ref __typeName, value);
+            }
+        }
+
+        private string __subTypeName;
+        public string SubTypeName {
+            get { return this.__subTypeName; }
+            set {
+                Set(() => SubTypeName, ref __subTypeName, value);
+            }
+        }
+        #endregion
+
         #region Related Booking
 
         private string __bookingRefNo;
@@ -278,7 +307,7 @@ namespace CRM.Share.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 IsServiceCounterEnable = false;
                 LoadTaskSheet(ParamIn.bRowID);
-
+                LoadFollowStaff(ParamIn.bRowID);
                 //show the related booking information
                 if (ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK && ParamIn.bData != null) {
                     var refBooking = ParamIn.bData as TaskSheetRelatedModel;
@@ -356,7 +385,6 @@ namespace CRM.Share.ViewModel {
                     }
                 }
             }
-
             TaskSheetResultData.PropertyChanged += _TaskTypeList_PropertyChanged;
             base.Preload();
         }
@@ -388,6 +416,7 @@ namespace CRM.Share.ViewModel {
 
         public override bool Before_SaveCommand() {
             SetTaskSheet();
+            if (!ValidateAutoComplete()) return false;
             if (string.IsNullOrEmpty(selectedServiceCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtServiceCounter)));
                 return false;
@@ -409,7 +438,58 @@ namespace CRM.Share.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
+                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                    return false;
+                }
+            }
+            //類別
+            if (SelectedType == null) {
+                if (!string.IsNullOrWhiteSpace(TypeName) && TaskTypeLst != null && TaskTypeLst.Count > 0) {
+                    if (TaskTypeLst.Where(obj => obj.Title == TypeName).ToList().Count == 0) {
+                        TypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtType)));
+                        return false;
+                    } else {
+                        SelectedType = TaskTypeLst.Where(dl => dl.Title == TypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(TypeName) && (TaskTypeLst == null || TaskTypeLst.Count == 0)) {
+                    TypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtType)));
+                    return false;
+                }
+            }
+            //副類別
+            if (SelectedSubType == null) {
+                if (!string.IsNullOrWhiteSpace(SubTypeName) && SubTaskTypeLst != null && SubTaskTypeLst.Count > 0) {
+                    if (SubTaskTypeLst.Where(obj => obj.Title == SubTypeName).ToList().Count == 0) {
+                        SubTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtSubType)));
+                        return false;
+                    } else {
+                        SelectedSubType = SubTaskTypeLst.Where(dl => dl.Title == SubTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(SubTypeName) && (SubTaskTypeLst == null || SubTaskTypeLst.Count == 0)) {
+                    SubTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtSubType)));
+                    return false;
+                }
+            }
+            return true;
+        }
         private void SetTaskSheet() {
             if (!string.IsNullOrEmpty(selectedServiceCounter)) {
                 TaskSheetResultData.wCounterRid = Convert.ToInt64(selectedServiceCounter);
@@ -449,10 +529,8 @@ namespace CRM.Share.ViewModel {
 
         public override void Run_SaveCommand() {
             try {
-                bool isNoError = SaveResults();
-                if (isNoError) {
-                    Run_CloseCommand(true);
-                }
+                SaveResults();
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Corp Event Agent Detail", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -673,6 +751,7 @@ namespace CRM.Share.ViewModel {
                         ParamIn.bType = "0";
                         return false;
                     } else {
+                        LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
 
@@ -704,8 +783,9 @@ namespace CRM.Share.ViewModel {
                         if (_rp != null && _rp.wLst.Count() > 0) {
                             TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
 
-                            if (ParamIn.bActionType == ActionType.INSERT)
-                                LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+                            //if (ParamIn.bActionType == ActionType.INSERT) 
+                            LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
+
                         }
                         ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                     }
@@ -779,6 +859,108 @@ namespace CRM.Share.ViewModel {
 
             return false;
         }
+        #endregion
+
+        #region Add/Edit Follow Staff
+        private ICommand _addFollowStaff;
+        public ICommand AddFollowStaff {
+            get {
+                if (_addFollowStaff == null) {
+                    _addFollowStaff = new RelayCommand<object>((param) => AddTaskSheetFollowStaff(param));
+                }
+                return _addFollowStaff;
+            }
+        }
+
+        private void AddTaskSheetFollowStaff(object pRecord) {
+            if (TaskSheetResultData.RowID <= 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveHotelBookingFirst);
+                return;
+            }
+            GetTaskSheetUsrLstResult result = new GetTaskSheetUsrLstResult();
+            result.wTaskSheetRid = TaskSheetResultData.RowID;
+            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.INSERT };
+            bool isNew = CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.INSERT);
+            if (isNew) {
+                LoadFollowStaff(TaskSheetResultData.RowID);
+            }
+        }
+
+        private ICommand _editFollowStaff;
+        public ICommand EditFollowStaff {
+            get {
+                if (_editFollowStaff == null) {
+                    _editFollowStaff = new RelayCommand<object>((param) => EditTaskSheetFollowStaff(param));
+                }
+                return _editFollowStaff;
+            }
+        }
+
+        private void EditTaskSheetFollowStaff(object pRecord) {
+            GetTaskSheetUsrLstResult result = pRecord as GetTaskSheetUsrLstResult;
+            ModelBase _param = new ModelBase() { bData = result, bActionType = ActionType.UPDATE };
+            bool isNew = CreatePopup(typeof(TaskSheetFollowDtlView), "", _param, true, ActionType.UPDATE);
+            if (isNew) {
+                LoadFollowStaff(TaskSheetResultData.RowID);
+            }
+        }
+
+        private ICommand _removeFollowStaff;
+        public ICommand RemoveFollowStaff {
+            get {
+                if (_removeFollowStaff == null) {
+                    _removeFollowStaff = new RelayCommand<object>((param) => RemoveTaskSheetFollowStaff(param));
+                }
+                return _removeFollowStaff;
+            }
+        }
+
+
+        public void RemoveTaskSheetFollowStaff(object pRecord) {
+            try {
+                var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsr_ShareRt() {
+                    pData = new[] { new GetTaskSheetUsrLstResult {
+                        RowID=(pRecord as GetTaskSheetUsrLstResult).RowID,
+                        wStatus=(pRecord as GetTaskSheetUsrLstResult).wStatus
+            }},
+                    bActionType = 'D',
+                    bMainCompNo = LoginInfo.wCompMainNo
+                }, ActionType.DELETE);
+                if (!result.msg.Equals("OK")) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Log Add Failed", ParamIn.bActionType.ToString(), result.msg));
+                } else {
+                    LoadFollowStaff(TaskSheetResultData.RowID);
+                    ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Log Add Failed", ParamIn.bActionType.ToString(), ex.Message));
+            }
+        }
+
+        private ObservableCollection<GetTaskSheetUsrLstResult> _taskSheetUsrLst;
+        public ObservableCollection<GetTaskSheetUsrLstResult> TaskSheetUsrLst {
+            get { return _taskSheetUsrLst; }
+            set { Set(() => TaskSheetUsrLst, ref _taskSheetUsrLst, value); }
+        }
+
+
+        private void LoadFollowStaff(long wTaskSheetRid) {
+            GetTaskSheetUsrLstRt _rt = new GetTaskSheetUsrLstRt() {
+                pTaskSheetRid = wTaskSheetRid,
+                bLangCd = LoginInfo.wUsrSysLang,
+            };
+            GetTaskSheetUsrLstRp _u = __repository.GetTaskSheetUsrLst(_rt);
+            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                TaskSheetUsrLst = new ObservableCollection<GetTaskSheetUsrLstResult>(_u.wLst);
+
+            } else {
+                TaskSheetUsrLst = null;
+            }
+            if (!_u.msg.Equals("OK") && _u.wRecordCount == null) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "GetTaskSheetUsrLst", _u.msg));
+            }
+        }
+
         #endregion
     }
 }

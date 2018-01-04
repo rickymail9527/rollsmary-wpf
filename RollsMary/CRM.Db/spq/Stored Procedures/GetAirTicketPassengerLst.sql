@@ -280,8 +280,8 @@ AS
                        FROM     dbo.ePassengerDetails psd
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = psd.wBookingRid
                                 INNER JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = eb.RowID
-                                LEFT JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-                                LEFT JOIN RollsMary.dbo.mAgent rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
+                                INNER JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
+                                INNER JOIN RollsMary.dbo.mAgent rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
                                 LEFT JOIN dbo.mPerson ps ON ps.RowID = psd.wPersonRid
                                 LEFT JOIN cteDocDetails dd ON dd.wPassengerDetailsRid = psd.RowID
                                 LEFT JOIN cteFirstRouteDtl pfrd ON pfrd.wType = 'PASSENGER'
@@ -400,6 +400,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-			FETCH NEXT @pPageSize ROWS ONLY			
-			OPTION(RECOMPILE);  
+	FETCH NEXT @pPageSize ROWS ONLY
+	OPTION(RECOMPILE);  
     END;

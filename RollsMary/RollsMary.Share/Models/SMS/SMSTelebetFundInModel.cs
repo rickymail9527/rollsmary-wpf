@@ -80,6 +80,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wIsVoid { get; set; }
 
+        private string _wAgentTotCustCurTableBal;
         public string wAgentTotCustCurTableBal {
             get {
                 string _rtn = Environment.NewLine;
@@ -90,8 +91,7 @@ namespace RollsMary.Share.Models.SMS {
 
                 return _rtn;
             }
-
-            set { wAgentTotCustCurTableBal = value; }
+            set { _wAgentTotCustCurTableBal = value; }
         }
     }
 }

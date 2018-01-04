@@ -25,9 +25,9 @@ namespace CRM.Booking.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (__UcPagerVM != null) {
-                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-                __UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
             SearchPanelVM.Cleanup();
             base.Cleanup();
@@ -57,14 +57,14 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
         }
 
-        private UcPagerViewModel __UcPagerVM;
+        private UcPagerViewModel __ucPagerVM;
         public UcPagerViewModel UcPagerVM {
             get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel { PageNum = 1, PageSize = 100 };
+                    __ucPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
-                return __UcPagerVM;
+                return __ucPagerVM;
             }
         }
 
@@ -138,6 +138,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
             await this.LoadDropDown();
             await this.LoadData();
+            base.Preload();
             this.IsBusy = false;
         }
 
@@ -153,7 +154,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            __UcPagerVM.PageNum = 1;
+            __ucPagerVM.PageNum = 1;
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
@@ -238,46 +239,6 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async Task LoadData() {
-            SearchPanelVM.ShowShortSearchPanel();
-            try {
-                var rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
-                if (rp.msg == "OK") {
-                    if (rp.wLst?.Length > 0) {
-                        TravelAgencyInvoiceData = new ObservableCollection<GetTravelAgencyInvoiceResult>(rp.wLst);
-                        __UcPagerVM.RecordCount = rp.wLst.FirstOrDefault()?.wRecordCount ?? 0;
-                    } else {
-                        TravelAgencyInvoiceData?.Clear();
-                        __UcPagerVM.RecordCount = 0;
-
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
-                }
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, e.Message));
-            }
-        }
-
-        private GetTravelAgencyInvoiceRp LoadData(int pageNum, int pageSize) {
-            var request = new GetTravelAgencyInvoiceRt() {
-                pAgentCodeIn = string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn,
-                pHotelRid = Convert.ToInt64(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "-1" : SearchPanelVM.UcList1VM.Key),
-                pTravelAgencyInvoiceRefNo = string.IsNullOrEmpty(SearchPanelVM.UcList2VM.Key) ? "" : SearchPanelVM.UcList2VM.Key,
-                pStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList3VM.Key) ? " " : SearchPanelVM.UcList3VM.Key),
-                pStartDateFrom = SearchPanelVM.UcDateVM.wDate,
-                pEndDateFrom = SearchPanelVM.UcDate2VM.wDate,
-                pHotelBookingRid = -1,
-                pTravelAgencyInvoiceRid = -1,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = pageNum,
-                bPageSize = pageSize
-            };
-
-            return __repository.GetTravelAgencyInvoice(request);
-        }
-
         private async Task LoadDropDown() {
             try {
                 //先Get完數據再統一Update UI Binding Property
@@ -343,6 +304,46 @@ namespace CRM.Booking.ViewModel {
             };
 
             return __repository.GetTravelAgencyInvoice(_rt);
+        }
+
+        private async Task LoadData() {
+            SearchPanelVM.ShowShortSearchPanel();
+            try {
+                var rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                if (rp.msg == "OK") {
+                    if (rp.wLst?.Length > 0) {
+                        TravelAgencyInvoiceData = new ObservableCollection<GetTravelAgencyInvoiceResult>(rp.wLst);
+                        __ucPagerVM.RecordCount = rp.wLst.FirstOrDefault()?.wRecordCount ?? 0;
+                    } else {
+                        TravelAgencyInvoiceData?.Clear();
+                        __ucPagerVM.RecordCount = 0;
+
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, e.Message));
+            }
+        }
+
+        private GetTravelAgencyInvoiceRp LoadData(int pageNum, int pageSize) {
+            var request = new GetTravelAgencyInvoiceRt() {
+                pAgentCodeIn = string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn,
+                pHotelRid = Convert.ToInt64(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "-1" : SearchPanelVM.UcList1VM.Key),
+                pTravelAgencyInvoiceRefNo = string.IsNullOrEmpty(SearchPanelVM.UcList2VM.Key) ? "" : SearchPanelVM.UcList2VM.Key,
+                pStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList3VM.Key) ? " " : SearchPanelVM.UcList3VM.Key),
+                pStartDateFrom = SearchPanelVM.UcDateVM.wDate,
+                pEndDateFrom = SearchPanelVM.UcDate2VM.wDate,
+                pHotelBookingRid = -1,
+                pTravelAgencyInvoiceRid = -1,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = pageNum,
+                bPageSize = pageSize
+            };
+
+            return __repository.GetTravelAgencyInvoice(request);
         }
 
         private SearchPanelViewModel SetSearchPanelVM() {

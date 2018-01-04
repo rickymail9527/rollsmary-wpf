@@ -19,6 +19,7 @@ using System.Resources;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web;
 using System.Windows;
@@ -1226,7 +1227,7 @@ namespace RollsMary.Share {
             byte[] _rtn = jpgByteAry;
             // Format is automatically detected though can be changed.
             ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
-            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size(2000, 2000));
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)ConstantString.IMAGERESOLUTION, (int)ConstantString.IMAGERESOLUTION));
             _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Max;
             _sizeLayer.Upscale = false;
 
@@ -1322,6 +1323,28 @@ namespace RollsMary.Share {
             QRCodeGenerator qrGenerator = new QRCodeGenerator();
             QRCodeData qrCodeData = qrGenerator.CreateQrCode(str, QRCodeGenerator.ECCLevel.Q);
             return new QRCode(qrCodeData);
+        }
+
+        public static string GetLocalIPAddress() {
+            string _IPv4Pattern = @"\A(25[0-5]|2[0-4]\d|[0-1]?\d?\d)(\.(25[0-5]|2[0-4]\d|[0-1]?\d?\d)){3}\z";
+            // prefer local are connection ip first
+            var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
+
+            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(RollsMary.Share.Resources.Lang.txtLocalAreaNetwork));
+            if (_localAreaNetworkLst.Any()) {
+                _niLst = _localAreaNetworkLst.ToList();
+            }
+
+            foreach (var i in _niLst) {
+                foreach (var a in i.GetIPProperties().UnicastAddresses) {
+                    if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
+                        return a.Address.ToString();
+                    }
+
+                }
+            }
+
+            throw new Exception("No network adapters with an IPv4 address in the system!");
         }
 
         private static readonly Dummy _dummy = new Dummy();

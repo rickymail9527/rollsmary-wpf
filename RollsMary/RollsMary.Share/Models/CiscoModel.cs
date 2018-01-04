@@ -12,7 +12,6 @@ namespace RollsMary.Share.Models {
         private bool __isWaitingIVR = false;
 
         public bool IsWaitingIVR { get { return __isWaitingIVR; } set { __isWaitingIVR = value; } }
-
         public string Guid { get; set; }
         public string TargetAgentCodeIn { get; set; }
         public string AgentCodeIn { get; set; }
@@ -49,6 +48,9 @@ namespace RollsMary.Share.Models {
         /// eApiAuthTran RowID
         /// </summary>
         public long RequestID { get; set; }
+
+        private bool __IsPassReset = false;
+        public bool IsPassReset { get { return __IsPassReset; } set { __IsPassReset = value; } }
     };
 
     public class TelAgentModel {

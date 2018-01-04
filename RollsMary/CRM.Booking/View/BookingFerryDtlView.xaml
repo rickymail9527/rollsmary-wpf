@@ -181,14 +181,14 @@
                                         Style="{StaticResource TextBoxStyle}"
                                         Text="{Binding BookingFerryResultData.wOrderNo}" />
                                     <TextBlock Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                        <Run Text="{x:Static lang:Lang.txtFerryTicketType}" />
                                         <Run Foreground="Red" Text="*" />
                                     </TextBlock>
                                     <ComboBox
                                         Width="220"
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="True"
+                                        IsEnabled="{Binding IsPaymentInProgress}"
                                         ItemsSource="{Binding TicketTypeLst}"
                                         SelectedValue="{Binding TicketType, Mode=TwoWay}"
                                         SelectedValuePath="Key">
@@ -221,7 +221,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=RouteSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding RouteName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -347,7 +347,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -426,7 +426,7 @@
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
                                             Provider="{StaticResource ResourceKey=TCPSuggestionProvider}"
-                                            Text=""
+                                            Text="{Binding TicCollPointName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding

@@ -100,7 +100,7 @@ AS
                                     wContent = s.wContent ,
                                     wStatus = s.wStatus ,
                                     wCrtDt = dbo.fnUTC8Now() ,
-                                    wCrtBy = s.wCrtBy ,
+                                    wCrtBy = s.wUpdBy ,
                                     wUpdDt = dbo.fnUTC8Now() ,
                                     wUpdBy = s.wUpdBy
                             FROM    #sDataSet_SetAdvice s;

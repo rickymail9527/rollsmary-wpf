@@ -115,12 +115,43 @@
                     <StackPanel Visibility="{Binding VisMainChart}">
                         <!--  戶口結構Title  -->
                         <StackPanel>
-                            <TextBlock
-                                Margin="3,0,0,0"
-                                FontSize="19"
-                                FontWeight="Bold"
-                                Foreground="#5789D1"
-                                Text="{x:Static lang:Lang.txtAccountStructure}" />
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <TextBlock
+                                        Margin="3,0,0,0"
+                                        FontSize="19"
+                                        FontWeight="Bold"
+                                        Foreground="#5789D1"
+                                        Text="{x:Static lang:Lang.txtAccountStructure}" />
+                                </StackPanel>
+                                <StackPanel Margin="1580,20,0,0">
+                                    <ListBox
+                                        x:Name="lbAccountStructureTypeOptionLst"
+                                        ItemsSource="{Binding AccountStructureTypeOptionLst}"
+                                        SelectedIndex="0"
+                                        SelectedValuePath="Key">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding AccountStructureTypeChangedCommand}" CommandParameter="{Binding SelectedValue, ElementName=lbAccountStructureTypeOptionLst}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Margin="0,0,0,5"
+                                                    Padding="3"
+                                                    FontSize="14"
+                                                    Text="{Binding Path=Title}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </StackPanel>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -137,12 +168,24 @@
                             </Grid>
                         </StackPanel>
                         <AdornerDecorator>
-                            <StackPanel
-                                HorizontalAlignment="Left"
-                                b:AdornerBehaviour.Control="{StaticResource AccountStructureBusyCtrl}"
-                                b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}"
-                                Orientation="Horizontal">
-                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource AccountStructureBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}">
+                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructure_SummaryVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAllAccountVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAllCountHeadVM}" />
+                                </StackPanel>
+
+                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAllAgentVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAllGamblersVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAllCreditAccountVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAgentCreditVM}" />
+                                </StackPanel>
+
+                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieGamblersCreditVM}" />
+                                </StackPanel>
                             </StackPanel>
                         </AdornerDecorator>
                         <!--  業績Title  -->

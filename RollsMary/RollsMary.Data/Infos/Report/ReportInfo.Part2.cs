@@ -1242,5 +1242,58 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptRollingNationLogResult> GetRptRollingNationLog(string pCompNo, string pCageCodeIn, DateTime pFDate, DateTime pTDate, string pUsrID) {
+            List<GetRptRollingNationLogResult> _rtnList = new List<GetRptRollingNationLogResult>();
+            try {
+
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptRollingNationLog(_XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pUsrID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptRollingNationLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+		
+		public List<GetRptEasyBetRollingResult> GetRptEasyBetRolling(string pAgentCodeIn, string pYearMth) {
+            try {
+                List<GetRptEasyBetRollingResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptEasyBetRolling(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptEasyBetRollingSumByCageResult> GetRptEasyBetRollingSumByCage(string pAgentCodeIn, string pYearMth) {
+            try {
+                List<GetRptEasyBetRollingSumByCageResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptEasyBetRollingSumByCage(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayCommissionSummaryResult> GetBPlayCommissionSummary(string pYearMth, string pAgentCodeIn, string pTryRun) {
+            try {
+                List<GetBPlayCommissionSummaryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetBPlayCommissionSummary(pYearMth, pAgentCodeIn, pTryRun).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -1321,5 +1321,17 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptPlaceDtlChangeResult> GetRptPlaceDtlChange(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pUsrID, string pUsrCName, char pStatus, string pCageCodeIn, string pLineGrp, string pPlayType, string pChipType) {
+            try {
+                List<GetRptPlaceDtlChangeResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptPlaceDtlChange(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pUsrID, pUsrCName, pStatus, pCageCodeIn, pLineGrp, pPlayType, pChipType).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

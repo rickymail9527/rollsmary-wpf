@@ -211,9 +211,9 @@ namespace CRM.Master.ViewModel {
 
         #region 工作日志
         internal static WorkLogLstViewModel WorkLogLstViewMain(string pKey) {
-            string key = Func.Get_RealKey<WorkLogLstViewModel>(pKey);
-            var vm = ServiceLocator.Current.GetInstance<WorkLogLstViewModel>();
-            vm.TypeKey = key;
+            string _key = Func.Get_RealKey<WorkLogLstViewModel>(pKey);
+            var vm = ServiceLocator.Current.GetInstance<WorkLogLstViewModel>(_key);
+            vm.TypeKey = _key;
             return vm;
         }
         #endregion

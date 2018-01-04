@@ -130,6 +130,20 @@ namespace CRM.Booking.ViewModel {
                 Set(() => VehicleType, ref __VehicleType, value);
             }
         }
+        private string __routeName;
+        public string RouteName {
+            get { return this.__routeName; }
+            set {
+                Set(() => RouteName, ref __routeName, value);
+            }
+        }
+        private string __ticketTypeName;
+        public string TicketTypeName {
+            get { return this.__ticketTypeName; }
+            set {
+                Set(() => TicketTypeName, ref __ticketTypeName, value);
+            }
+        }
 
         private bool __isFerry = false;
         public bool IsFerry {
@@ -292,6 +306,8 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (IsFerry) {
                 if (wStartDate == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wStartDate)));
@@ -309,7 +325,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wFerryClass)));
                     return false;
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wTicketType) || TicketPricingResultData.wTicketType.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wTicketType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.txtFerryTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wCurrCode) || TicketPricingResultData.wCurrCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wCurrCode)));
@@ -354,7 +370,41 @@ namespace CRM.Booking.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //航線
+            if (SelectedRoute == null) {
+                if (!string.IsNullOrWhiteSpace(RouteName) && RouteLst != null && RouteLst.Count > 0) {
+                    if (RouteLst.Where(obj => obj.Title == RouteName).ToList().Count == 0) {
+                        RouteName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                        return false;
+                    } else {
+                        SelectedRoute = RouteLst.Where(dl => dl.Title == RouteName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RouteName) && (RouteLst == null || RouteLst.Count == 0)) {
+                    RouteName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                    return false;
+                }
+            }
+            //門票類別
+            if (SelectedTicketType == null) {
+                if (!string.IsNullOrWhiteSpace(TicketTypeName) && RouteTicketTypeLst != null && RouteTicketTypeLst.Count > 0) {
+                    if (RouteTicketTypeLst.Where(obj => obj.Title == TicketTypeName).ToList().Count == 0) {
+                        TicketTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgTicketTypeError);
+                        return false;
+                    } else {
+                        SelectedTicketType = RouteTicketTypeLst.Where(dl => dl.Title == TicketTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(TicketTypeName) && (RouteTicketTypeLst == null || RouteTicketTypeLst.Count == 0)) {
+                    TicketTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgTicketTypeError);
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
 

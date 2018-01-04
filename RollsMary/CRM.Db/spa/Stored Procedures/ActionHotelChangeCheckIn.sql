@@ -155,7 +155,7 @@ AS
 
 				EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 			END
-			IF @pActionType = 'I' OR ( @pActionType = 'U' AND EXISTS (SELECT 1 FROM (SELECT TOP 1 * FROM eHotelChange WHERE wRoomBookingRid = @oldRoomBookingRid ORDER BY wCrtDt DESC) hc INNER JOIN #DataSet_HotelChange tmp ON tmp.RowID = hc.RowID ))
+			IF @pActionType = 'I' OR ( @pActionType = 'U' AND EXISTS (SELECT 1 FROM (SELECT TOP 1 * FROM eHotelChange WHERE wRoomBookingRid = @oldRoomBookingRid ORDER BY RowID DESC) hc INNER JOIN #DataSet_HotelChange tmp ON tmp.RowID = hc.RowID ))
 			BEGIN         			   
 			   DECLARE @sBookingRoomRid BIGINT;
 			   DECLARE @sSeqNo INT;

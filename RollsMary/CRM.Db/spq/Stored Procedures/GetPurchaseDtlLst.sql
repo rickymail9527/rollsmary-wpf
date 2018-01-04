@@ -18,7 +18,8 @@ AS
                   AS ( SELECT   wItemRid ,
                                 COUNT(*) AS wCount
                        FROM     dbo.mItemSerial
-                       WHERE    wPurchaseRid = @pPurchaseRid AND wStatus = 'A'
+                       WHERE    wPurchaseRid = @pPurchaseRid
+                                AND wStatus = 'A'
                        GROUP BY wItemRid
                      ),
                 cteData
@@ -46,8 +47,11 @@ AS
                                 END AS wUpdByName ,
                                 i.wIsSerialItem ,
                                 ISNULL(si.wCount, 0) AS wSerialItemCount ,
+                                p.wLotNo ,
+                                p.wBatchNo ,
                                 'N' AS RecordState
                        FROM     dbo.ePurchaseDtl pd_t
+                                INNER JOIN dbo.ePurchase p ON p.RowID = pd_t.wPurchaseRid
                                 INNER JOIN dbo.mItem i ON i.RowID = pd_t.wItemRid
                                 LEFT JOIN cteSerialItem si ON si.wItemRid = pd_t.wItemRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = pd_t.wCrtBy

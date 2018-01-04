@@ -58,8 +58,9 @@ AS
                 wTotalRollingAmt = SUM(abrd.wRollingAPlayHKD + abrd.wRollingBPlayHKD + (CASE WHEN @pExcludeExtGrp = 'Y' THEN 0 ELSE abrd.wForeignTranHKD END)),
                 wAvgRollingAmt = AVG(abrd.wRollingAPlayHKD + abrd.wRollingBPlayHKD + (CASE WHEN @pExcludeExtGrp = 'Y' THEN 0 ELSE abrd.wForeignTranHKD END))
             FROM RollsMary.dbo.mAgentBalRollingDay AS abrd
+			INNER JOIN RollsMary.dbo.mAgent AS a ON abrd.wAgentCodeIn = a.wAgentCodeIn AND a.wAgentLevel >= 3
             WHERE @pHasRolling = 'Y' AND NULLIF(abrd.wAgentCodeIn, '') IS NOT NULL
-                AND ((@pAgentCodeIn IS NULL AND @pManualAgentCodeIn IS NULL ) OR wAgentCodeIn = @pAgentCodeIn OR wAgentCodeIn = @pManualAgentCodeIn) -- 戶口
+                AND ((@pAgentCodeIn IS NULL AND @pManualAgentCodeIn IS NULL ) OR abrd.wAgentCodeIn = @pAgentCodeIn OR abrd.wAgentCodeIn = @pManualAgentCodeIn) -- 戶口
                 AND (@pDateType IS NULL 
                     OR (@pDateType = 'pDatePeriod' AND ((@sFromDt IS NULL AND @sToDt IS NULL) OR (wDate BETWEEN @sFromDt AND @sToDt))) -- 時間段
                     OR (@pDateType = 'pDateCycle' AND (@sYearMth IS NULL OR abrd.wYearMth = @sYearMth))) -- 週期
@@ -81,24 +82,25 @@ AS
             sms.wTel
         INTO #tUsrSMSTel
         FROM RollsMary.dbo.eUsrSMSTel AS sms
-        LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = sms.wAgentCodeIn AND a.wType != 'AUTH'
+        LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = sms.wAgentCodeIn AND a.wType != 'AUTH' AND a.wAgentLevel >= 3
         LEFT JOIN #tRollingSummary AS rs ON rs.wAgentCodeIn = sms.wAgentCodeIn
         WHERE NULLIF(sms.wAgentCodeIn, '') IS NOT NULL AND sms.wType = 'AGENT' AND sms.wSMSGrp = 'SMS_GRP_PROMO'
             AND (@pAgentType IS NULL OR a.wAgentType = @pAgentType)
             AND (@pAccountType IS NULL OR a.wAccountType = @pAccountType)
             AND (@pHasRolling = 'N' OR rs.wAgentCodeIn IS NOT NULL)
-            AND (@pExcludeLineGrp IS NULL OR NOT EXISTS (SELECT 1 FROM @tmpLineGrp WHERE wLineGrp = a.wLineGrp OR wLineGrp = a.wViewGrp))
+            AND (@pExcludeLineGrp IS NULL OR NOT EXISTS (SELECT 1 FROM @tmpLineGrp WHERE wLineGrp = a.wShareGrp))
         OPTION(RECOMPILE);
 
-        SELECT
-            rsms.wAgentCodeIn ,
-            wSMSTel = STUFF((SELECT CONCAT(',', wDialCode, '-', wTel)
-                             FROM #tUsrSMSTel AS ssms
-                             WHERE ssms.wAgentCodeIn = rsms.wAgentCodeIn
-                             FOR XML PATH('')), 1, 1, '')
-        INTO #tSMS
-        FROM #tUsrSMSTel AS rsms
-        GROUP BY rsms.wAgentCodeIn;
+        WITH tSMS AS (
+		    SELECT
+                rsms.wAgentCodeIn ,
+                wSMSTel = STUFF((SELECT CONCAT(',', wDialCode, '-', wTel)
+                                 FROM #tUsrSMSTel AS ssms
+                                 WHERE ssms.wAgentCodeIn = rsms.wAgentCodeIn
+                                 FOR XML PATH('')), 1, 1, '')
+            FROM #tUsrSMSTel AS rsms
+            GROUP BY rsms.wAgentCodeIn
+		)
 
         SELECT
             a.wAgentCodeIn,
@@ -108,11 +110,11 @@ AS
             a.wNickName,
             wRolling = rs.wTotalRollingAmt,
             sms.wSMSTel
-        FROM #tSMS AS sms
-        INNER JOIN RollsMary.dbo.mAgent AS a ON sms.wAgentCodeIn = a.wAgentCodeIn
+        FROM tSMS AS sms
+        INNER JOIN RollsMary.dbo.mAgent AS a ON sms.wAgentCodeIn = a.wAgentCodeIn AND a.wAgentLevel >= 3
         LEFT JOIN #tRollingSummary AS rs ON rs.wAgentCodeIn = a.wAgentCodeIn
-        WHERE (@pHasRolling = 'N' OR rs.wAgentCodeIn IS NOT NULL)
-        ORDER BY a.wAgentCode_Display
+        WHERE (@pHasRolling = 'N' OR (rs.wAgentCodeIn IS NOT NULL AND rs.wTotalRollingAmt > 0))
+		ORDER BY a.wAgentCode_Display OPTION(RECOMPILE);
 
         IF OBJECT_ID('tempdb..#tRollingSummary') IS NOT NULL
             DROP TABLE #tRollingSummary;

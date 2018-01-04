@@ -259,6 +259,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wComplaintStatus { get; set; }
         public string wCancelRemark { get; set; }
         public long wUpdBy { get; set; }
+        public string wRefNo { get; set; }
     }
     public class FollowList_Data {
         public long RowID { get; set; }

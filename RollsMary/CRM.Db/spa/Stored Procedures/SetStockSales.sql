@@ -179,8 +179,8 @@ AS
                                                 @sThisTableName AS wRefTableName ,
                                                 tmp.RowID AS wRefTableRid ,
                                                 tmp.wSalesStatus AS wOriActionType ,
-                                                --0 AS wReqCounterRid ,
-												tmp.wDebitCounterRid AS wReqCounterRid ,
+                                                tmp.wDebitCounterRid AS wDebitCounterRid ,
+                                                0 AS wReqCounterRid ,
                                                 @pCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 tmp.wSalesDeptCd AS wReqDeptCd ,
@@ -221,7 +221,7 @@ AS
                                                           OR tmp.RecordState = 'D' THEN 'I'
                                                      ELSE 'U'
                                                 END AS RecordState ,
-                                                tmp.wGiftReasonCd AS wReasonCd ,
+                                                ISNULL(ss.wGiftReasonCd,'') AS wReasonCd ,
                                                 wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END
                                        FROM     #sDataSet_SetStockSales tmp
                                                 INNER JOIN dbo.eStockSales ss ON ss.RowID = tmp.RowID

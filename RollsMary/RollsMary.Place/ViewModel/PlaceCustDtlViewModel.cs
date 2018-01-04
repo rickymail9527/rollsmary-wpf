@@ -276,6 +276,8 @@ namespace RollsMary.Place.ViewModel {
                     __ucCustomerVM = new UcCustomerViewModel();
                     __ucCustomerVM.ShowUpload = false;
                     __ucCustomerVM.PropertyChanged += __ucCustomerVM_PropertyChanged;
+
+
                 }
 
                 return __ucCustomerVM;
@@ -680,11 +682,12 @@ namespace RollsMary.Place.ViewModel {
                 __seatNumberList.Add(new Option() { Key = "1", Title = "1" });
                 __seatNumberList.Add(new Option() { Key = "2", Title = "2" });
                 __seatNumberList.Add(new Option() { Key = "3", Title = "3" });
-                __seatNumberList.Add(new Option() { Key = "4", Title = "4" });
+                //__seatNumberList.Add(new Option() { Key = "4", Title = "4" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
                 __seatNumberList.Add(new Option() { Key = "5", Title = "5" });
                 __seatNumberList.Add(new Option() { Key = "6", Title = "6" });
                 __seatNumberList.Add(new Option() { Key = "7", Title = "7" });
                 __seatNumberList.Add(new Option() { Key = "8", Title = "8" });
+                __seatNumberList.Add(new Option() { Key = "9", Title = "9" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
 
                 return __seatNumberList;
             }
@@ -929,6 +932,15 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (!Check_AgentNickname(UcAgentVM.wAgentNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo) && string.IsNullOrEmpty(CustWinLossData.wIDType)) {
+                ShowMessage(DialogType.Error, Lang.msgIsCertification);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 
@@ -1093,8 +1105,6 @@ namespace RollsMary.Place.ViewModel {
                     StartUcDateVM.wTime = CustWinLossData.wStartTime;
                     EndUcDateVM.wDate = CustWinLossData.wEndTime;
                     EndUcDateVM.wTime = CustWinLossData.wEndTime;
-                    if (CustWinLossData.wSeatID != null)
-                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     if (!string.IsNullOrEmpty(CustWinLossData.wAgentCodeIn)) {
                         UcAgentVM.wAgentCodeIn = CustWinLossData.wAgentCodeIn;
@@ -1205,6 +1215,9 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustName = UcCustomerVM.wCustCName;
                 CustWinLossData.wCustomerRid = UcCustomerVM.wCustomerRID;
                 CustWinLossData.wCustRemark = "";
+                CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIDType = UcCustomerVM.wIDType;
+                CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer("", CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);
             }
@@ -1263,6 +1276,9 @@ namespace RollsMary.Place.ViewModel {
                     //    ShowConnectedRoute = true;
                     //    NotConnectedRoute = false;
                     //}
+
+                    if (CustWinLossData.wSeatID != null)
+                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
@@ -1686,7 +1702,7 @@ namespace RollsMary.Place.ViewModel {
 
                 var wOperateType = GetOrgValueByProp("wOperateType") as string;
                 if (__custWinLossDiff.Where(m => m.Prop == "wOperateType" && m.IsDiff == true).Any()) {
-                    _returnStr += "<wtxtCheckOut>：" + LoginInfo.wLineGrpCompCName;
+                    _returnStr += LoginInfo.wLineGrpCompCName;
 
                     if (!string.IsNullOrEmpty(wOperateType))
                         _returnStr += "[" + "<wtxt" + wOperateType + ">" + "]" + Environment.NewLine;

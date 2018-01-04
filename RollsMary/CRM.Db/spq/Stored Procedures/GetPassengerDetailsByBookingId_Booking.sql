@@ -66,7 +66,7 @@ AS
                                         ecippi.wAmount ,
                                         ISNULL(eb.wCancelReasonCd, '') AS wChangeOrderStatus ,
                                         ISNULL(p.wStatus, '') AS wPersonStatus ,
-                                        ISNULL(mluppr.wTitle, '') AS wPersonRole ,
+                                        ISNULL(p.wRole, '') AS wPersonRole ,
 			   --ISNULL(eb.wRefNo,'')As wRefNo,
                                         eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                         ISNULL(p.wNickname, '') AS wNickname ,
@@ -93,20 +93,20 @@ AS
                                         ecippi.wExpiryDt ,
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(( PDPPRT.wCode + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN PDPPRT.wEName
                                                                                                                          ELSE PDPPRT.wCName
-                                                                                                                    END + ', ' + PLCTDR.wTitle ), ' ')
+                                                                                                                    END + ', ' + PDPPRT.wCity ), ' ')
                                                ELSE COALESCE(( ADPPRT.wCode + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN ADPPRT.wEName
                                                                                           ELSE ADPPRT.wCName
-                                                                                     END + ', ' + ALCTDR.wTitle ), ' ')
+                                                                                     END + ', ' + ADPPRT.wCity ), ' ')
                                           END ) AS wDepartureAirport ,  -- departure airport
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(( ISNULL(PRTNRT.wCode, PLASTRT.wCode) + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN ISNULL(PRTNRT.wEName, PLASTRT.wEName)
                                                                                                                                                ELSE ISNULL(PRTNRT.wCName, PLASTRT.wCName)
-                                                                                                                                          END + ', ' + ISNULL(PRLCTAR.wTitle, PLLCTAR.wTitle) ), ' ')
+                                                                                                                                          END + ', ' + ISNULL(PRTNRT.wCity, PLASTRT.wCity) ), ' ')
                                                ELSE COALESCE(( ISNULL(ARTNRT.wCode, ALASTRT.wCode) + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN ISNULL(ARTNRT.wEName, ALASTRT.wEName)
                                                                                                                  ELSE ISNULL(ARTNRT.wCName, ALASTRT.wCName)
-                                                                                                            END + ', ' + ISNULL(ARLCTAR.wTitle, ALLCTAR.wTitle) ), ' ')
+                                                                                                            END + ', ' + ISNULL(ARTNRT.wCity, ALASTRT.wCity) ), ' ')
                                           END ) AS wArrivalAirport ,  -- ArrivalAirport airport
-                                        ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(PLKCS.wTitle, '')
-                                               ELSE COALESCE(AIRLKCS.wTitle, '')
+                                        ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(PSDRT.wClassCd, '')
+                                               ELSE COALESCE(ARTRT.wClassCd, '')
                                           END ) AS wAirportTravelClass , -- travel class
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN PSDRT.wTakeOffDt
                                                ELSE ARTRT.wTakeOffDt
@@ -116,7 +116,7 @@ AS
                                           END ) AS wArrivalTime ,  -- Arrival time
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN ISNULL(PRTNARD.wTakeOffDt, PLASTARD.wTakeOffDt)
                                                ELSE ISNULL(ARTNARD.wTakeOffDt, ALASTARD.wTakeOffDt)
-                                          END ) AS wReturnDepartureTime  -- return Departure time
+                                          END ) AS wReturnDepartureTime  -- return Departure time 
                                FROM     dbo.ePassengerDetails ecippi
                                         INNER JOIN ( SELECT *
                                                      FROM   dbo.eBooking
@@ -133,9 +133,6 @@ AS
                                         LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
                                         LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
                                         LEFT JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-                                        LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
-                                                                        AND mluppr.wLangCd = @pLangCd
-                                                                        AND mluppr.wType = 'PERSON_ROLE'
 
 		--- for default routes
                                         INNER JOIN ( SELECT *
@@ -144,12 +141,7 @@ AS
                                                             AND wLine = 1
                                                             AND wStatus = 'A'
                                                    ) ARTRT ON ARTRT.wTypeRid = ebat.RowID
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'AIR_CLASS'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) AIRLKCS ON AIRLKCS.wCode = ARTRT.wClassCd
+                                      
                                         LEFT JOIN ( SELECT  wTypeRid ,
                                                             MIN(wLine) AS wLine
                                                     FROM    dbo.eAirTicketRouteDtl
@@ -183,25 +175,7 @@ AS
                                                   ) ALASTRT ON ALASTRT.RowID = ALASTARD.wArrivalAirportRid
                                         LEFT JOIN ( SELECT  *
                                                     FROM    dbo.mAirport
-                                                  ) ADPPRT ON ADPPRT.RowID = ARTRT.wDepartureAirportRid
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) ARLCTAR ON ARLCTAR.wCode = ARTNRT.wCity
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) ALLCTAR ON ALLCTAR.wCode = ALASTRT.wCity
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) ALCTDR ON ALCTDR.wCode = ADPPRT.wCity
+                                                  ) ADPPRT ON ADPPRT.RowID = ARTRT.wDepartureAirportRid                                     
 
 		-- for passenger routes
                                         LEFT JOIN ( SELECT  *
@@ -210,12 +184,7 @@ AS
                                                             AND wStatus = 'A'
                                                             AND wLine = 1
                                                   ) PSDRT ON PSDRT.wTypeRid = ecippi.RowID
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'AIR_CLASS'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) PLKCS ON PLKCS.wCode = PSDRT.wClassCd
+                                       
                                         LEFT JOIN ( SELECT  wTypeRid ,
                                                             MIN(wLine) AS wLine
                                                     FROM    dbo.eAirTicketRouteDtl
@@ -249,26 +218,7 @@ AS
                                                   ) PLASTRT ON PLASTRT.RowID = PLASTARD.wArrivalAirportRid
                                         LEFT JOIN ( SELECT  *
                                                     FROM    dbo.mAirport
-                                                  ) PDPPRT ON PDPPRT.RowID = PSDRT.wDepartureAirportRid
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) PRLCTAR ON PRLCTAR.wCode = PRTNRT.wCity
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) PLLCTAR ON PLLCTAR.wCode = PLASTRT.wCity
-                                        LEFT JOIN ( SELECT  *
-                                                    FROM    dbo.mLookUp
-                                                    WHERE   wType = 'CITY'
-                                                            AND wStatus = 'A'
-                                                            AND wLangCd = @pLangCd
-                                                  ) PLCTDR ON PLCTDR.wCode = PDPPRT.wCity
-
+                                                  ) PDPPRT ON PDPPRT.RowID = PSDRT.wDepartureAirportRid                                     
 		-- Return passenger routs
                                         LEFT JOIN ( SELECT  * ,
                                                             ROW_NUMBER() OVER ( PARTITION BY wTypeRid ORDER BY wLine DESC ) AS ReturnFistRt
@@ -358,7 +308,7 @@ AS
                                             ecippi.wAmount ,
                                             ISNULL(eb.wCancelReasonCd, '') AS wChangeOrderStatus ,
                                             ISNULL(p.wStatus, '') AS wPersonStatus ,
-                                            ISNULL(mluppr.wTitle, '') AS wPersonRole ,
+                                            ISNULL(p.wRole, '') AS wPersonRole ,
 			   --ISNULL(eb.wRefNo,'')As wRefNo,
                                             eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                             ISNULL(p.wNickname, '') AS wNickname ,
@@ -396,9 +346,9 @@ AS
                                             LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
                                             LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
                                             LEFT JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-                                            LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
-                                                                            AND mluppr.wLangCd = @pLangCd
-                                                                            AND mluppr.wType = 'PERSON_ROLE'
+                                            --LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
+                                                                            --AND mluppr.wLangCd = @pLangCd
+                                                                            --AND mluppr.wType = 'PERSON_ROLE'
                                    WHERE    ( ecippi.wBookingRid = @pBookingRid
                                               AND ecippi.wType = @pType
                                             )
@@ -472,7 +422,7 @@ AS
                                                 ecippi.wAmount ,
                                                 ISNULL(eb.wCancelReasonCd, '') AS wChangeOrderStatus ,
                                                 ISNULL(p.wStatus, '') AS wPersonStatus ,
-                                                ISNULL(mluppr.wTitle, '') AS wPersonRole ,
+                                                ISNULL(p.wRole, '') AS wPersonRole ,
 			   --ISNULL(eb.wRefNo,'') As wRefNo,
                                                 eb.wRefNo + '-' + RIGHT('000' + CAST(( ebr.wSeqNo ) AS VARCHAR(3)), 3) + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                                 ISNULL(p.wNickname, '') AS wNickname ,
@@ -513,9 +463,9 @@ AS
                                                 LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
                                                 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
 	--LEFT JOIN dbo.mPersonTravelDoc  ptd ON ptd.RowID = ecippi.wPersonTravelDocRid 
-                                                LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
-                                                                                AND mluppr.wLangCd = @pLangCd
-                                                                                AND mluppr.wType = 'PERSON_ROLE'
+                                                --LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
+                                                                                --AND mluppr.wLangCd = @pLangCd
+                                                                                --AND mluppr.wType = 'PERSON_ROLE'
 	--LEFT join dbo.mLookUp  lupit ON lupit.wCode = ptd.wIDType AND lupit.wType = 'ID_TYPE' and lupit.wLangCd=@pLangCd  
                                      ),
                                 tCount
@@ -584,7 +534,7 @@ AS
                                                 ecippi.wAmount ,
                                                 ISNULL(eb.wCancelReasonCd, '') AS wChangeOrderStatus ,
                                                 ISNULL(p.wStatus, '') AS wPersonStatus ,
-                                                ISNULL(mluppr.wTitle, '') AS wPersonRole ,
+                                                ISNULL(p.wRole, '') AS wPersonRole ,
 			   --ISNULL(eb.wRefNo,'') As wRefNo,
                                                 eb.wRefNo + '-' + RIGHT('000' + CAST(( ecippi.wSeqNo ) AS VARCHAR(3)), 3) AS wRefNo ,
                                                 ISNULL(p.wNickname, '') AS wNickname ,
@@ -595,7 +545,7 @@ AS
                                                 XML PATH('')
                                              ), 1, 1, '') AS wEnglishPinyin,
                                                 ISNULL(p.wEName, '') AS wEName ,
-                                                lupit.wTitle wPersonTravelDocTypeName ,
+                                                ptd.wIDType wPersonTravelDocTypeName ,
                                                 ecippi.wCasinoCardRid ,
                                                 ecippi.wRoomBookingRid ,
                                                 ecippi.wCancelBy ,
@@ -614,19 +564,20 @@ AS
                                                 '' AS wAirportTravelClass , -- travel class
                                                 NULL AS wDepartureTime ,  -- departure time
                                                 NULL AS wArrivalTime ,  -- Arrival time
-                                                NULL AS wReturnDepartureTime  -- return Departure time
+                                                NULL AS wReturnDepartureTime,  -- return Departure time
+																								'' AS wPsdrtType
                                        FROM     dbo.ePassengerDetails ecippi
                                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ecippi.wBookingRid
                                                 LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
                                                 LEFT JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = ecippi.wAirTicketGroupBookingRid
                                                 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
                                                 LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ecippi.wPersonTravelDocRid
-                                                LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
-                                                                                AND mluppr.wLangCd = @pLangCd
-                                                                                AND mluppr.wType = 'PERSON_ROLE'
-                                                LEFT JOIN dbo.mLookUp lupit ON lupit.wCode = ptd.wIDType
-                                                                               AND lupit.wType = 'ID_TYPE'
-                                                                               AND lupit.wLangCd = @pLangCd
+                                                ---LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
+                                                                                --AND mluppr.wLangCd = @pLangCd
+                                                                                --AND mluppr.wType = 'PERSON_ROLE'
+                                                --LEFT JOIN dbo.mLookUp lupit ON lupit.wCode = ptd.wIDType
+                                                                               --AND lupit.wType = 'ID_TYPE'
+                                                                               --AND lupit.wLangCd = @pLangCd
                                        WHERE    ( ecippi.wBookingRid = @pBookingRid
                                                   AND ecippi.wType = @pType
                                                 )

@@ -68,7 +68,13 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-
+        private int? _realGuestAttend;
+        public int? RealGuestAttend {
+            get { return this._realGuestAttend; }
+            set {
+                Set(() => RealGuestAttend, ref _realGuestAttend, value);
+            }
+        }
 
         private ObservableCollection<Option> __subCategoryLst;
         public ObservableCollection<Option> SubCategoryLst {
@@ -352,8 +358,6 @@ namespace CRM.Marketing.ViewModel {
                         IsEnable_AddAgent = true;
                         IsEnable_AddGuest = true;
                         IsVisAddMode = Visibility.Visible;
-                    } else {
-                        Run_CloseCommand();
                     }
                 }
             } catch (Exception ex) {
@@ -488,31 +492,35 @@ namespace CRM.Marketing.ViewModel {
         }
         private async void LoadGuestData() {
             try {
-                if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if (((ParamIn.bData as GetCorpEventLstResult) != null) && AgentResult != null) {
-                        GetCorpEventGuestLstRt _rt = new GetCorpEventGuestLstRt() {
-                            pCorpEventRid = (ParamIn.bData as GetCorpEventLstResult).RowID,
-                            pAgentCodeIn = AgentResult.wAgentCodeIn,
-                            pLangCd = LoginInfo.wUsrSysLang,
-                            pPageSize = 99999,
-                            pPageNum = 1
-                        };
-                        GetCorpEventGuestLstRp _u = await _repository.GetCorpEventGuestLstAsync(_rt);
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
 
-                                GetCorpEventGuestLstResult[] _lst = _u.wLst;
-                                CorpEventGuestLstData = new ObservableCollection<GetCorpEventGuestLstResult>(_lst);
-                            } else {
-                                if (CorpEventGuestLstData != null)
-                                    CorpEventGuestLstData.Clear();
-                                //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                            }
+                if (((ParamIn.bData as GetCorpEventLstResult) != null) && AgentResult != null) {
+                    GetCorpEventGuestLstRt _rt = new GetCorpEventGuestLstRt() {
+                        pCorpEventRid = (ParamIn.bData as GetCorpEventLstResult).RowID,
+                        pAgentCodeIn = AgentResult.wAgentCodeIn,
+                        pLangCd = LoginInfo.wUsrSysLang,
+                        pPageSize = 99999,
+                        pPageNum = 1
+                    };
+                    GetCorpEventGuestLstRp _u = await _repository.GetCorpEventGuestLstAsync(_rt);
+                    if (_u.msg == "OK") {
+                        if (_u.wRecordCount > 0) {
+
+                            GetCorpEventGuestLstResult[] _lst = _u.wLst;
+                            CorpEventGuestLstData = new ObservableCollection<GetCorpEventGuestLstResult>(_lst);
+                            RealGuestAttend = CorpEventGuestLstData.Select(c => c.wGuestAttend).Sum();
                         } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                            if (CorpEventGuestLstData != null) {
+                                CorpEventGuestLstData.Clear();
+                                RealGuestAttend = 0;
+                            }
+
+                            //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
                 }
+
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

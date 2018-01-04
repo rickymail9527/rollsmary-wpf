@@ -338,7 +338,11 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _TotalAppsAmt; }
             set { Set(() => TotalAppsAmt, ref _TotalAppsAmt, value); }
         }
-
+        private decimal _TotalBookingAmt;
+        public decimal TotalBookingAmt {
+            get { return _TotalBookingAmt; }
+            set { Set(() => TotalBookingAmt, ref _TotalBookingAmt, value); }
+        }
         //本更存卡數
         private decimal? _ChipTranBShiftAmount;
         public decimal? ChipTranBShiftAmount {

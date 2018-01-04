@@ -330,8 +330,8 @@ AS
                                               'eBooking' AS wRefTableName ,
                                               tmp.wBookingRefRid AS wRefTableRid ,
                                               tmp.wBookingStatus AS wOriActionType ,
-                                              --b.wReqCounterRid AS wReqCounterRid ,
-                                              b.wDebitCounterRid AS wReqCounterRid ,
+                                              b.wDebitCounterRid AS wDebitCounterRid, -- 扣數櫃台
+                                              b.wReqCounterRid AS wReqCounterRid , -- 要求櫃台
                                               sc.wRollexCompNo AS wCompNo ,
                                               @sCageCodeIn AS wCageCodeIn ,
                                               b.wReqDepartment AS wReqDeptCd ,

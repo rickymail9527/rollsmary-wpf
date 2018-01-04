@@ -1339,6 +1339,12 @@ namespace CRM.Master.Service {
             }
             return result;
         }
+
+        public GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetRptTaskSheet(pRt);
+            }
+        }
         #endregion
 
         #region Counter Log
@@ -1586,19 +1592,19 @@ namespace CRM.Master.Service {
             return response;
         }
 
-        public GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt) {
-            var response = new GetRoomBookingDetailsRp();
+        public GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt) {
+            var response = new GetRoomBookingRefNoByRidRp();
             using (var client = CreateClient()) {
-                response = client.GetRoomBookingDetails(pRt);
+                response = client.GetRoomBookingRefNoByRid(pRt);
             }
 
             return response;
         }
 
-        public async Task<GetRoomBookingDetailsRp> GetRoomBookingDetailsAsync(GetRoomBookingDetailsRt pRt) {
-            var response = new GetRoomBookingDetailsRp();
+        public async Task<GetRoomBookingRefNoByRidRp> GetRoomBookingRefNoByRidAsync(GetRoomBookingRefNoByRidRt pRt) {
+            var response = new GetRoomBookingRefNoByRidRp();
             using (var client = CreateClient()) {
-                response = await client.GetRoomBookingDetailsAsync(pRt);
+                response = await client.GetRoomBookingRefNoByRidAsync(pRt);
             }
 
             return response;

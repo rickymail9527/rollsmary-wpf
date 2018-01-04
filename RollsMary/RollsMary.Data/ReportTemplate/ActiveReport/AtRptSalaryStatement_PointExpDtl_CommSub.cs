@@ -4,7 +4,6 @@ using RollsMary.Data.DataContext.ReportContext;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -49,7 +48,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-            txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
 
         }
 

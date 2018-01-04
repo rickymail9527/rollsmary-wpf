@@ -18,6 +18,28 @@ namespace RollsMary.Agent.ViewModel {
             //Clean all the vm which u use in this vm
 
             base.Cleanup();
+            if (_spvm != null) {
+                _spvm.Cleanup();
+            }
+            if (_UCMDAgentListVM != null) {
+                _UCMDAgentListVM.Cleanup();
+            }
+            if (_UCMDNewAssignListVM != null) {
+                _UCMDNewAssignListVM.Cleanup();
+            }
+
+            if (_UCMDTransferListVM != null) {
+                _UCMDTransferListVM.Cleanup();
+            }
+            if (_UcMDChartTopInfoVM != null) {
+                _UcMDChartTopInfoVM.Cleanup();
+            }
+            if (_UcTeamMemberListVM != null) {
+                _UcTeamMemberListVM.Cleanup();
+            }
+            if (_UCMDAgentTripListVM != null) {
+                _UCMDAgentTripListVM.Cleanup();
+            }
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MDAccountDataTrackingViewModel>(TypeKey);
         }
@@ -120,7 +142,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (_UCMDAgentTripListVM == null) {
                     _UCMDAgentTripListVM = new UCMDAgentTripListViewModel() {
-
+                        BaseParentTypeKey = this.TypeKey
                     };
                 }
                 return _UCMDAgentTripListVM;

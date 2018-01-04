@@ -17,7 +17,9 @@
     d:DesignHeight="600"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding }" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
         <Style TargetType="ToolTip" BasedOn="{StaticResource {x:Type ToolTip}}" x:Key="ToolTipStyle">
             <Setter Property="BorderBrush" Value="#682626" />
             <Setter Property="Background" Value="#e1d3d3" />
@@ -59,8 +61,6 @@
 
 
     </local:BaseCore.Resources>
-
-
 
     <StackPanel>
         <DockPanel>
@@ -111,530 +111,733 @@
                 <AdornerDecorator>
                     <StackPanel>
 
-                        <b:ListViewEx
-                            x:Name="lvDevice"
-                            Height="500"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                            b:GridViewSort.DataDetails="MDAGENT_LST|GetMDAgentList_MDD"
-                            b:GridViewSort.DataSort="True"
-                            b:GridViewSort.PagerObj="{Binding ElementName=pvSysTable}"
-                            base:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                            IsSynchronizedWithCurrentItem="True"
-                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
-                            ItemsSource="{Binding DataSet_AgentLst}">
-                            <b:ListViewEx.View>
-                                <GridView>
-                                    <GridView.ColumnHeaderContainerStyle>
-                                        <Style BasedOn="{StaticResource GridViewColumnHeaderStyle_CRM}" TargetType="{x:Type GridViewColumnHeader}">
-                                            <Setter Property="IsEnabled" Value="False" />
+                        <ContentControl Visibility="Collapsed" Content="{StaticResource ProxyElement}"/>
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                                    <TextBlock Text=" : "/>
+                                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                        </StackPanel>
+                        <DataGrid
+                              Height="500"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Stretch"
+                              Width="1880"
+                              ItemsSource="{Binding DataSet_AgentLst}"
+                              FrozenColumnCount="18"
+                              CanUserSortColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserResizeRows="False"
+                              CanUserResizeColumns="False"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="False"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                              SelectionUnit="FullRow"
+                              SelectionMode="Single"
+                              GridLinesVisibility="None"
+                              ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD}"
+                              ItemContainerStyle="{StaticResource DataGridRow_MD}"
+                              CellStyle="{StaticResource DataGridCell_MD}"
+                              >
+
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+
+                                            <Button
+                                                      Command="{Binding Path=DataContext.DialCommand, Source={StaticResource ProxyElement}}"
+                                                      CommandParameter="{Binding}"
+                                                      Style="{StaticResource ButtonStyle_ListView_Phone}" />
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+
+                                            <Button
+                                                      Command="{Binding Path=DataContext.ContactCommand, Source={StaticResource ProxyElement}}"
+                                                      CommandParameter="{Binding}"
+                                                      Style="{StaticResource ButtonStyle_ListView_Detail}" />
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+
+                                            <TextBlock Style="{DynamicResource FontAwesome}" Foreground="{Binding wMDFontColor}" FontSize="14" Margin="2,0,0,0" Cursor="Hand"
+                                                                                  IsEnabled="{Binding wHasMDBoss, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}" >
+                                                                              <Run Text="&#xf0c0;" />
+                                                                               <i:Interaction.Triggers>
+                        
+                                                                                  <i:EventTrigger EventName="MouseEnter">
+                        
+                                                                                      <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowMDBossCommand, Source={StaticResource ProxyElement}}"   CommandParameter="{Binding}"/>
+                        
+                                                                                  </i:EventTrigger>
+                        
+                                                                              </i:Interaction.Triggers>
+                                                <TextBlock.ToolTip>
+
+                                                    <ToolTip Style="{StaticResource  ToolTipStyle}">
+
+                                                        <Grid>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
+                                                                    <Ellipse.Fill>
+
+                                                                        <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
+
+                                                                    </Ellipse.Fill>
+                                                                </Ellipse>
+                                                                <StackPanel Orientation="Vertical">
+                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                    </StackPanel>
+                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickNameDisplay}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+
+                                                        </Grid>
+                                                    </ToolTip>
+                                                </TextBlock.ToolTip>
+                                                                          
+                                                                      </TextBlock>
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+
+                                <DataGridTemplateColumn Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+
+                                                <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
+                                                    <Ellipse.Stroke>
+                                                        <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
+                                                    </Ellipse.Stroke>
+                                                    <Ellipse.Fill>
+                                                        <ImageBrush ImageSource="{Binding wPhotoImage}" />
+                                                    </Ellipse.Fill>
+                                                    <Ellipse.ToolTip>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Image Source="{Binding wPhotoImage}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                        </StackPanel>
+                                                    </Ellipse.ToolTip>
+                                                </Ellipse>
+
+
+                                                <Border VerticalAlignment="Top" Margin="40,15,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
+
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Offset="0.5" Color="#682626" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtLastContactDate}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wContactDate"/>
                                         </Style>
-                                    </GridView.ColumnHeaderContainerStyle>
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
 
-                                                <Button
-                                                    Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Phone}" />
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
 
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-                                    <!--<GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-
-                                                    <Button Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Style="{StaticResource ButtonStyle_ListView_Calendar}" >
-                                                    </Button>
-
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>-->
-
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-
-                                                <Button
-                                                    Command="{Binding Path=DataContext.ContactCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Detail}" />
-
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-
-                                                <TextBlock Style="{DynamicResource FontAwesome}" Foreground="{Binding wMDFontColor}" FontSize="14" Margin="2,0,0,0" Cursor="Hand"
-                                                                                IsEnabled="{Binding wHasMDBoss, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter=Y}" >
-                                                                            <Run Text="&#xf0c0;" />
-                                                                             <i:Interaction.Triggers>
-
-                                                                                <i:EventTrigger EventName="MouseEnter">
-
-                                                                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowMDBossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
-
-                                                                                </i:EventTrigger>
-
-                                                                            </i:Interaction.Triggers>
-                                                                            <TextBlock.ToolTip>
-
-                                                                        <ToolTip Style="{StaticResource  ToolTipStyle}">
-                                                                                        
-                                                                                     <Grid>
-                                                                                    <StackPanel Orientation="Horizontal">
-                                                                                        <Ellipse Height="35" Width="35" Margin="2,0,0,0" >
-                                                                                            <Ellipse.Fill>
-
-                                                                                                <ImageBrush ImageSource="{Binding wMDBossPhotoImage}"/>
-
-                                                                                            </Ellipse.Fill>
-                                                                                        </Ellipse>
-                                                                                        <StackPanel Orientation="Vertical">
-                                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
-                                                                                            <StackPanel Orientation="Horizontal">
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
-                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                                            </StackPanel>
-                                                                                        </StackPanel>
-                                                                                    </StackPanel>
-
-                                                                                </Grid>
-                                                                            </ToolTip>
-                                                                        </TextBlock.ToolTip>
-                                                                        
-                                                                    </TextBlock>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-                                    <GridViewColumn Header="" Width="80">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*"/>
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="*"/>
-                                                    </Grid.RowDefinitions>
-                                                    
-                                                    <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
-                                                        <Ellipse.Stroke>
-                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
-                                                        </Ellipse.Stroke>
-                                                        <Ellipse.Fill>
-                                                            <ImageBrush ImageSource="{Binding wPhotoImage}" />
-                                                        </Ellipse.Fill>
-                                                    </Ellipse>
+                                            <TextBlock Text="{Binding wContactDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" >
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                        <Setter Property="HorizontalAlignment" Value="Left" />
+                                                        <Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
 
-                                                    <Border VerticalAlignment="Top" Margin="40,15,0,0" Visibility="{Binding wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}" Grid.Column="0" Grid.Row="0" Width="25">
-                                                        
-                                                        <Border.Background>
-                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                <GradientStop Offset="0.5" Color="#682626" />
-                                                            </LinearGradientBrush>
-                                                        </Border.Background>
-                                                        <TextBlock Text="{x:Static lang:Lang.txtMDBossTips}" Foreground="White"  FontSize="12" />
-                                                    </Border>
-                                                </Grid>
+                                <DataGridTemplateColumn >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <ToggleButton
+                                                          Style="{StaticResource ButtonStyle_ListView_Warning}"
+                                                          ToolTip="{Binding wReasonStr}"
+                                                          Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
+                                                    <ToggleButton.Resources>
+                                                        <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
+                                                            <Setter Property="BorderBrush" Value="#6daded" />
+                                                            <Setter Property="Foreground" Value="#6daded" />
 
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="LastContactDate"
-                                        Header="{x:Static lang:Lang.txtLastContactDate}" >
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wContactDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" >
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
-                                                            <Setter Property="HorizontalAlignment" Value="Left" />
-                                                            <Setter Property="Margin" Value="0" />
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
-                                                                    <Setter Property="Foreground" Value="#682626" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
                                                         </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-                                    <GridViewColumn Width="auto" Header="{x:Static lang:Lang.wReason}">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <StackPanel>
-                                                    <ToggleButton
-                                                        Style="{StaticResource ButtonStyle_ListView_Warning}"
-                                                        ToolTip="{Binding wReasonStr}"
-                                                        Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
-                                                        <ToggleButton.Resources>
-                                                            <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
-                                                                <Setter Property="BorderBrush" Value="#6daded" />
-                                                                <Setter Property="Foreground" Value="#6daded" />
-
-                                                            </Style>
-                                                        </ToggleButton.Resources>
-                                                    </ToggleButton>
+                                                    </ToggleButton.Resources>
+                                                </ToggleButton>
 
 
-                                                    <ToggleButton
-                                                        Style="{StaticResource ButtonStyle_ListView_Bell}"
-                                                        ToolTip="{Binding wReasonStr}"
-                                                        Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
-                                                        <ToggleButton.Resources>
-                                                            <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
-                                                                <Setter Property="BorderBrush" Value="#6daded" />
-                                                                <Setter Property="Foreground" Value="#6daded" />
+                                                <ToggleButton
+                                                          Style="{StaticResource ButtonStyle_ListView_Bell}"
+                                                          ToolTip="{Binding wReasonStr}"
+                                                          Visibility="{Binding wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
+                                                    <ToggleButton.Resources>
+                                                        <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
+                                                            <Setter Property="BorderBrush" Value="#6daded" />
+                                                            <Setter Property="Foreground" Value="#6daded" />
 
-                                                            </Style>
-                                                        </ToggleButton.Resources>
-                                                    </ToggleButton>
-
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-
-                                    </GridViewColumn>
-
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="AgentCode"
-                                        CellTemplate="{StaticResource Template_AgentCode}"
-                                        Header="{x:Static lang:Lang.wAgentCode}" />
-
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CName"
-                                        Header="{x:Static lang:Lang.wAgentName}" >
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wCName}" >
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
-                                                            <Setter Property="HorizontalAlignment" Value="Left" />
-                                                            <Setter Property="Margin" Value="0" />
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
-                                                                    <Setter Property="Foreground" Value="#682626" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
                                                         </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
+                                                    </ToggleButton.Resources>
+                                                </ToggleButton>
+
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn  Header="{x:Static lang:Lang.wAgentCode}" >
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wAgentCode_Display"/>
+                                        </Style>
                                         
-                                    </GridViewColumn>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="wNickName"
-                                        Header="{x:Static lang:Lang.wNickName}" >
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding wNickName}" >
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
-                                                            <Setter Property="HorizontalAlignment" Value="Left" />
-                                                            <Setter Property="Margin" Value="0" />
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
-                                                                    <Setter Property="Foreground" Value="#682626" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="AgentType"
-                                        DisplayMemberBinding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}"
-                                        Header="{x:Static lang:Lang.wAgentType}" />
+                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wAgentCode_Display}" >
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding Command="{Binding DataContext.Base_PopPageCommand, Source={StaticResource ProxyElement}}" MouseAction="LeftClick"
+                                                                                  CommandParameter="{Binding wAgentCodeIn}"/>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Place"
-                                        DisplayMemberBinding="{Binding wPlace}"
-                                        Header="{x:Static lang:Lang.txtPlace}" />
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Lang"
-                                        DisplayMemberBinding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}"
-                                        Header="{x:Static lang:Lang.global_txtLanguage}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CreateDate"
-                                        DisplayMemberBinding="{Binding wCreateDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                        Header="{x:Static lang:Lang.wAgentCreateDate}" />
+                                <DataGridTemplateColumn  Header="{x:Static lang:Lang.wAgentName}" >
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCName"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="BirthDate"
-                                        DisplayMemberBinding="{Binding wBirthDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                        Header="{x:Static lang:Lang.wBirthDate}" />
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Sex"
-                                        DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
-                                        Header="{x:Static lang:Lang.wSex}" />
+                                            <TextBlock Text="{Binding wCName}" >
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Age"
-                                        DisplayMemberBinding="{Binding wAge}"
-                                        Header="{x:Static lang:Lang.txtAge}" />
+                                <DataGridTemplateColumn  Header="{x:Static lang:Lang.wNickName}" >
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wNickName"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="InOutPeriod"
-                                        DisplayMemberBinding="{Binding wInOutPeriod}"
-                                        Header="{x:Static lang:Lang.global_txtYearMth}" />
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CreditDate"
-                                        DisplayMemberBinding="{Binding wCreditDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
-                                        Header="{x:Static lang:Lang.wCreditDate}" />
+                                            <TextBlock Text="{Binding wNickName}" >
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_CRMAgent_Data}">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CreditAmt"
-                                        DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCashType_Credit}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wAgentType}" Binding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wAgentType"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CapitalAmt"
-                                        DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtSO}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtPlace}" Binding="{Binding wPlace}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wPlace"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="ForeignCapitalAmt"
-                                        DisplayMemberBinding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCapitalTranC}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="StoreCashChip"
-                                        DisplayMemberBinding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.global_txtLanguage}"
+                                                      Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}"
+                                                      Binding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}" 
+                                                      >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wLang1"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="120"
-                                        b:GridViewSort.PropertyName="MthInterestAmt"
-                                        DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCreditTypeMonRate}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="MasterCasinoCreditAmt"
-                                        DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" />
+                                <!--<DataGridTextColumn Header="test" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}"/>-->
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="HighRollingKey"
-                                        DisplayMemberBinding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtMaxCustCapital}" />
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CreditRollingRatio"
-                                        DisplayMemberBinding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCreditRollingRatio}" />
+                                <!--<DataGridTextColumn Header="{x:Static lang:Lang.wAgentCreateDate}" Binding="{Binding wCreateDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCreateDate"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="IOUPenalty"
-                                        DisplayMemberBinding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtTotalInterestM}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>-->
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="HoldChipAmt"
-                                        DisplayMemberBinding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wHoldChipAmt_10k}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wBirthDate}" Binding="{Binding wBirthDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wBirthDate"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCredited_10k}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wSex}" Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wSex"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_M"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wRealOutstanding_M}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtAge}" Binding="{Binding wAge}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wAge"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_F"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wRealOutstanding_F}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.global_txtYearMth}" Binding="{Binding wInOutPeriod}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wInOutPeriod"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_Y"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.wRealOutstanding_Y}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wCreditDate}" Binding="{Binding wCreditDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCreditDate"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="PaidAmt"
-                                        DisplayMemberBinding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCashReturnM_10k}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCashType_Credit}" Binding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCreditAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_OD"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtTotalOverDue_10k}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtSO}" Binding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCapitalAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_M_OD"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtMarker_M_10k}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCapitalTranC}" Binding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wForeignCapitalAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_F_OD"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtOverDue_F}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" Binding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wStoreCashChip"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLOutstanding_Y_OD"
-                                        DisplayMemberBinding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtOverDue_OP}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" Binding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wMthInterestAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TTLFreezeAmt"
-                                        DisplayMemberBinding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCapitalTranF_10k}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" Binding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wMasterCasinoCreditAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Rolling"
-                                        DisplayMemberBinding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtRollingCurrMonth}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Rolling_last"
-                                        DisplayMemberBinding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtRollingLastMonth}" />
+                                <!--<DataGridTextColumn Header="{x:Static lang:Lang.txtMaxCustCapital}" Binding="{Binding wHighRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="HighRollingKey"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Rolling_last2"
-                                        DisplayMemberBinding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtRollingLast2Month}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>-->
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Rolling_last3"
-                                        DisplayMemberBinding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtRollingLast3Month}" />
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlWinLoss"
-                                        DisplayMemberBinding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtWinLossCurrMonth}" />
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TtlWinLoss_last"
-                                        DisplayMemberBinding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtWinLossLastMonth}" />
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TtlWinLoss_last2"
-                                        DisplayMemberBinding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtWinLossLast2Month}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCreditRollingRatio}" Binding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCreditRollingRatio"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="TtlWinLoss_last3"
-                                        DisplayMemberBinding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtWinLossLast3Month}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtTotalInterestM}" Binding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wIOUPenalty"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlRolling_C"
-                                        DisplayMemberBinding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlRolling_M"
-                                        DisplayMemberBinding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtMRollingCurrMonth}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}" Binding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wHoldChipAmt"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlRolling_CNY"
-                                        DisplayMemberBinding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCredited_10k}" Binding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="Rolling_OP"
-                                        DisplayMemberBinding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wRealOutstanding_M}" Binding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_M"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlRolling_NonMac"
-                                        DisplayMemberBinding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" />
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrForeign"
-                                        DisplayMemberBinding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" />
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wRealOutstanding_F}" Binding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_F"/>
+                                        </Style>
 
-                                    <GridViewColumn
-                                        Width="auto"
-                                        b:GridViewSort.PropertyName="CurrTtlRollingTel"
-                                        DisplayMemberBinding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                        Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" />
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="{x:Static lang:Lang.wRealOutstanding_Y}" Binding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_Y"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCashReturnM_10k}" Binding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wPaidAmt"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtTotalOverDue_10k}" Binding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_OD"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtMarker_M_10k}" Binding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_MD"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtOverDue_F}" Binding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_F_OD"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtOverDue_OP}" Binding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLOutstanding_Y_OD"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCapitalTranF_10k}" Binding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTTLFreezeAmt"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                    
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtRollingCurrMonth}" Binding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wRolling"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtRollingLastMonth}" Binding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtRollingLast2Month}" Binding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last2"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtRollingLast3Month}" Binding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_last3"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtWinLossCurrMonth}" Binding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlWinLoss"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtWinLossLastMonth}" Binding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtWinLossLast2Month}" Binding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last2"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtWinLossLast3Month}" Binding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.IsShowDtlColumns,Source={StaticResource ProxyElement}}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wTtlWinLoss_last3"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCashRollingCurrMonth}" Binding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_C"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtMRollingCurrMonth}" Binding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_M"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtCNYRollingCurrMonth}" Binding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_CNY"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtOPRollingCurrMonth}" Binding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wRolling_OP"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtForeignAreaRollingCurrMonth}" Binding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRolling_NonMac"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtOverseaRollingCurrMonth}" Binding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrForeign"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="{x:Static lang:Lang.txtTelbRollingCurrMonth}" Binding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}"/>
+                                            <Setter Property="CommandParameter" Value="wCurrTtlRollingTel"/>
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+
+
+
+
+                            </DataGrid.Columns>
+
+
+                        </DataGrid>
+
 
                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
                             <uc:UcPagerView

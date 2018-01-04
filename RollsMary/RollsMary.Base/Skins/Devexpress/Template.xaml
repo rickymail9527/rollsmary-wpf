@@ -320,6 +320,8 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+        <Setter Property="ToolTipService.ShowDuration" Value="9999999"/>
+
     </Style>
     <Style x:Key="TextStyle_MDChart_TopUserName" TargetType="TextBlock">
         <Setter Property="FontSize" Value="14" />

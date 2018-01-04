@@ -13,12 +13,50 @@ AS
     BEGIN    
         SET NOCOUNT ON;
 
-		-- dbml
-		/*			
-		Select e.*, 
-			CAST('' as UNIQUEIDENTIFIER) AS wGUID, 
-			CAST('' as NVARCHAR(20)) AS wAgentCode  from dbo.eBooking e
-		RETURN*/
+		-- dbml		
+		--SELECT
+		--	RowID,
+		--	wBookingType, 
+		--	wRefNo, 
+		--	[GUID], 
+		--	wReqCounterRid, 
+		--	wDebitCounterRid, 
+		--	wReqAgentCodeIn, 
+		--	wDebitAgentCodeIn, 
+		--	wReqCustomerRid, 
+		--	wDebitCustomerRid, 
+		--	wReqDepartment, 
+		--	wReqUserRid, 
+		--	wAsstBooker, 
+		--	wAssBookerTel, 
+		--	wApprovalAgentCodeIn, 
+		--	wDebitDt, 
+		--	wExpDt, 
+		--	wCancelDebitDt, 
+		--	wCancelReasonCd, 
+		--	wCancelBy, 
+		--	wCancelDt, 
+		--	wCrtDt, 
+		--	wCrtBy, 
+		--	wUpdDt, 
+		--	wUpdBy, 
+		--	wTravePkgRid, 
+		--	wEventCodeRid, 
+		--	wAsstBookerEmail, 
+		--	wDeptFollwedCd, 
+		--	wStaffFollwedRid, 
+		--	wStaffTelephone, 
+		--	wOwnerAuthTelephone, 
+		--	wOtherReason, 
+		--	wDepositAmt, 
+		--	wGiftReasonCd, 
+		--	wUseTravelPkg, 
+		--	wDepositDebitDt,
+		--  wBookingStatus = CAST('' AS VARCHAR(10)),
+		--	CAST('' as UNIQUEIDENTIFIER) AS wGUID, 
+		--	CAST('' as NVARCHAR(20)) AS wAgentCode
+		--FROM dbo.eBooking
+		--RETURN
        
         DECLARE @sThisTableName VARCHAR(50) = 'eBooking' ,-- For RowID    
             @sBeginTranCount INT = 0 ,
@@ -81,7 +119,9 @@ AS
 			wOwnerAuthTelephone VARCHAR(100),
 			wDepositAmt NUMERIC(18, 4),
 			wGiftReasonCd VARCHAR(30),
-			wUseTravelPkg CHAR(1) 
+			wUseTravelPkg CHAR(1),
+			wDepositDebitDt DATETIME2(7),
+			wBookingStatus VARCHAR(10)
 		);  
     
 		--- Booking Required Field Validation Start
@@ -233,7 +273,9 @@ AS
                 tmp.wStaffTelephone ,
                 tmp.wOwnerAuthTelephone ,
                 tmp.wDepositAmt ,
-                wOriginalDepositAmt = b.wDepositAmt
+                wOriginalDepositAmt = b.wDepositAmt,
+				tmp.wDepositDebitDt, -- 按金日期
+				tmp.wBookingStatus -- 預訂狀態
         INTO    #sTmpDepositAmt
         FROM    #sDataSet_SetBooking tmp
                 LEFT JOIN dbo.eBooking b ON tmp.RowID = b.RowID
@@ -485,7 +527,8 @@ AS
                               [wOwnerAuthTelephone] ,
                               [wDepositAmt] ,
                               [wGiftReasonCd],
-                              [wHasDeposit]
+                              [wHasDeposit],
+							  [wDepositDebitDt]
 					        )
                             SELECT  s.RowID ,
                                     s.wBookingType ,
@@ -523,7 +566,8 @@ AS
                                     ISNULL(s.wOwnerAuthTelephone, '') ,
                                     ISNULL(s.wDepositAmt, 0) ,
                                     ISNULL(s.wGiftReasonCd, ''),
-                                    wHasDeposit = CASE WHEN ISNULL(s.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END -- INSERT，按金不等於0， wHasDeposit = 'Y' ELSE 'N'
+                                    wHasDeposit = CASE WHEN ISNULL(s.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- INSERT，按金不等於0， wHasDeposit = 'Y' ELSE 'N'
+									wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) 
                             FROM    #sDataSet_SetBooking s;  
                 END;
             ELSE
@@ -563,7 +607,8 @@ AS
                                 eb.wOwnerAuthTelephone = ISNULL(tmp.wOwnerAuthTelephone, '') ,
                                 eb.wDepositAmt = ISNULL(tmp.wDepositAmt, 0) ,
                                 eb.wGiftReasonCd = ISNULL(tmp.wGiftReasonCd, ''),
-                                eb.wHasDeposit = CASE WHEN eb.wHasDeposit = 'Y' OR ISNULL(tmp.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END -- UPDATE，按金不等於0 OR wHasDeposit = 'Y'， wHasDeposit = 'Y' ELSE 'N'（如果已經Set過按金的，就不能再Set回N）
+                                eb.wHasDeposit = CASE WHEN eb.wHasDeposit = 'Y' OR ISNULL(tmp.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- UPDATE，按金不等於0 OR wHasDeposit = 'Y'， wHasDeposit = 'Y' ELSE 'N'（如果已經Set過按金的，就不能再Set回N）
+								eb.wDepositDebitDt = CAST(FORMAT(ISNULL(tmp.wDepositDebitDt, eb.wDepositDebitDt), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) -- 按金日期如果沒空，不能改變舊值
                         FROM    dbo.eBooking AS eb
                                 INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
                         WHERE   eb.RowID = tmp.RowID;
@@ -660,6 +705,8 @@ AS
                         @vwStaffTelephone VARCHAR(100) ,
                         @vwOwnerAuthTelephone VARCHAR(100) ,
                         @vwDepositAmt NUMERIC(18, 4) ,
+						@vwDepositDebitDt DATETIME2(7),
+						@vwBookingStatus VARCHAR(10),
                         @vwCompNo INT,
                         @vwCageCodeIn BIGINT,
                         @vwCurrCode	VARCHAR(6),
@@ -707,6 +754,8 @@ AS
                                 tmp.wStaffTelephone ,
                                 tmp.wOwnerAuthTelephone ,
                                 tmp.wDepositAmt,
+								tmp.wDepositDebitDt, -- 按金日期
+								tmp.wBookingStatus, -- 預訂狀態
                                 sc.wRollexCompNo,
                                 sc.wCurrCode,
                                 sc.wDefaultHotelCode,
@@ -727,9 +776,10 @@ AS
                                            AND tmp.wDepositAmt != tmp.wOriginalDepositAmt
                                          )
                                     )
-                    OPEN curXMLTempTbl  
-                    FETCH NEXT FROM curXMLTempTbl   
-			INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid,@vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
+
+                    OPEN curXMLTempTbl
+                    FETCH NEXT FROM curXMLTempTbl
+                    INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
 
                     WHILE @@FETCH_STATUS = 0
                         BEGIN 
@@ -745,9 +795,11 @@ AS
                             SET @vExpDesc = '';
 
 				-- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理
+							DECLARE @vwRoomOldBookingStatus VARCHAR(10); -- 房間預訂之前的預訂狀態
+
 							IF @vwBookingType = 'ROOM'
 							BEGIN
-								SELECT @vRefRid = br.RowID
+								SELECT @vRefRid = br.RowID, @vwRoomOldBookingStatus = br.wBookingStatus
 									FROM dbo.eBookingRoom AS br
 									WHERE br.wBookingRid = @vRowID;
 								--- insert 的時候 eBookingRoom 還沒有 update 數據，wHotelBookingRid 仍然為 null, 取不到..
@@ -755,7 +807,7 @@ AS
 							END
 							ELSE IF @vwBookingType = 'CHANGEHOTEL'
 							BEGIN
-								SELECT @vRefRid = br.RowID, @vRowID = bh.wBookingRid
+								SELECT @vRefRid = br.RowID, @vRowID = bh.wBookingRid, @vwRoomOldBookingStatus = br.wBookingStatus
 									FROM dbo.eBookingRoom AS br 
 										 INNER JOIN dbo.eBookingHotel AS bh ON br.wHotelBookingRid = bh.RowID
 									WHERE br.RowID = @sBookingHotelRid;
@@ -766,7 +818,17 @@ AS
 				
 				-- VOID original deposit Amt
                             IF @pActionType IN ( 'U', 'D' ) OR (@pActionType = 'I' AND @vwBookingType = 'CHANGEHOTEL')
-                                BEGIN
+                            BEGIN
+                                    -- 退按金【扣數日期】
+                                    DECLARE @vDebitDt DATETIME2(7);
+                                    SET @vDebitDt = CASE WHEN @vwBookingStatus = 'P' THEN @vwDepositDebitDt
+                                                         WHEN @vwBookingStatus = 'CL' THEN @vwDebitDt
+                                                         WHEN @vwBookingStatus = 'UQ' THEN @vwDebitDt
+                                                         WHEN @vwBookingStatus = 'C' AND ISNULL(@vwRoomOldBookingStatus, 'P') = 'P' THEN @vwDebitDt -- 非更改入住日期【完成】，用扣數日期
+                                                         WHEN @vwBookingStatus = 'RF' THEN @vwCancelDebitDt
+                                                         WHEN @vwBookingType = 'CHANGEHOTEL' AND @vwDepositAmt <= 0 THEN @vwDebitDt -- 已有按金 = 1000, 完成修改動作(eg.如房間的續房) (生成refund記錄-1000用扣數日期, 生成訂單的消費記錄用扣數日期)
+                                                         ELSE @vwDepositDebitDt END;
+
                                     DECLARE @vErrCodeVoidDeposit INT ,
                                         @vErrMsgVoidDeposit NVARCHAR(200) ,
                                         @vXMLVoidDeposit NVARCHAR(MAX);
@@ -780,24 +842,35 @@ AS
                                     INSERT INTO @tActionDepositDone(RowId)
                                     EXEC RollsMary.apiSet.CRM_ActionDepositDone @pXML = @vXMLVoidDeposit, -- nvarchar(max)
                                         @pUpdBy = @vwUpdBy, -- bigint
-                                        @pVoidDt = @vwDebitDt, -- datetime2
+                                        @pVoidDt = @vDebitDt, -- datetime2
                                         @pMainCompNo = @vwCompNo, -- int
                                         @pNonceToken = @pNonceToken, -- varchar(64)
                                         @pReturnResultSet = 'N', -- char(1)
                                         @pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
                                         @pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
-                                END
+                           END
 								
 				-- INSERT NEW Deposit Amt
                             IF @pActionType IN ( 'I', 'U' ) AND @vwDepositAmt > 0
                                 BEGIN
-                                    SET @vRemark = CONCAT(N'預訂按金, 編號: ', @vwRefNo);
+                                    -- 按金【扣數日期】(都是使用wDepositDebitDt)
+                                    DECLARE @sDebitDt DATETIME2(7);
+                                    SET @sDebitDt = CASE WHEN @vwBookingStatus = 'P' THEN @vwDepositDebitDt -- @vwDepositAmt > 0
+                                                         WHEN @vwBookingStatus = 'CL' THEN @vwDebitDt -- @vwDepositAmt = 0
+                                                         WHEN @vwBookingStatus = 'UQ' THEN @vwDebitDt -- @vwDepositAmt = 0
+                                                         WHEN @vwBookingStatus = 'C' AND ISNULL(@vwRoomOldBookingStatus, 'P') = 'P' THEN @vDebitDt   -- 確認消費，用【扣數日期】，房間完成后可以再修改，此后要用【按金日期】
+                                                         WHEN @vwBookingStatus = 'RF' THEN @vwCancelDebitDt -- @vwDepositAmt = 0
+                                                         WHEN @vwBookingType = 'CHANGEHOTEL' THEN @vwDepositDebitDt -- @vwDepositAmt > 0
+                                                         ELSE @vwDepositDebitDt END;
+
+									SET @vRemark = CONCAT(N'預訂按金, 編號: ', @vwRefNo);
+
 									SET @vXMLInsertExp = (
 										SELECT RowID = 0 ,
                                                 wCompNo = @vwCompNo ,
                                                 wCageCodeIn = @vwCageCodeIn ,
                                                 wTranNo = '' ,
-                                                wDate = FORMAT(ISNULL(@vwCancelDebitDt, @vwDebitDt), 'yyyy-MM-dd') ,
+                                                wDate = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wCurDateTime = @vNow ,
                                                 wShift = 1 ,
                                                 wAgentCodeIn = @vwDebitAgentCodeIn ,
@@ -821,7 +894,7 @@ AS
                                                 wAmount = @vwDepositAmt,
                                                 wExpLocation = @vwDefaultHotelCode ,
                                                 wVoucherNo = '' ,
-                                                wVoucherDt = FORMAT(ISNULL(@vwCancelDebitDt, @vwDebitDt), 'yyyy-MM-dd') ,
+                                                wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
                                                 wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
                                                 wExpType = 'I' ,
@@ -905,7 +978,7 @@ AS
                                         @pErrMsg_In = @vErrMsg OUTPUT -- nvarchar(200)*/
                                 END
 
-                            FETCH NEXT FROM curXMLTempTbl INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
+                            FETCH NEXT FROM curXMLTempTbl INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
                         END
                     CLOSE curXMLTempTbl;  
                     DEALLOCATE curXMLTempTbl; 

@@ -86,11 +86,12 @@
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 SelectedItem="{Binding BPlayTranDtlItem}"
                 VerticalAlignment="Stretch"
+                
                 >
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_btnEdit}">
-                            <GridViewColumn.CellTemplate>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_btnEdit}" >
+                            <GridViewColumn.CellTemplate>                                
                                 <DataTemplate>
                                     <Button Style="{StaticResource ButtonStyle_ListView_Edit}" 
                                                 Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" 
@@ -108,7 +109,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtSite}" DisplayMemberBinding="{Binding wGameSiteName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtCageCName}" DisplayMemberBinding="{Binding wCageCodeIn, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>

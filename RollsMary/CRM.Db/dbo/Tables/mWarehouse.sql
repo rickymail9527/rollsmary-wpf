@@ -6,6 +6,10 @@
     [wStatus]         CHAR (1)       CONSTRAINT [DF_mWareHouse_wStatus] DEFAULT ('A') NOT NULL,
     [wCrtDt]          DATETIME2 (7)  NOT NULL,
     [wUpdDt]          DATETIME2 (7)  NOT NULL,
+    [wCounterRid]     BIGINT         NOT NULL,
+    [wIsDefault]      CHAR (1)       NOT NULL,
     CONSTRAINT [PK_mWareHouse] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 

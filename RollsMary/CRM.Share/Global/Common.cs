@@ -67,5 +67,27 @@ namespace CRM.Share.Global {
 
         }
 
+        public static Dictionary<string, List<GetUsers_ByDeptResult>> allStaffList = new Dictionary<string, List<GetUsers_ByDeptResult>>();
+        public static List<GetUsers_ByDeptResult> GetUsers_ByDept(string sDept, string sStatus, string sLangCd) {
+            List<GetUsers_ByDeptResult> temp = new List<GetUsers_ByDeptResult>();
+            if (allStaffList.Any(x => x.Key == sDept)) {
+                foreach (var p in allStaffList) {
+                    if (p.Key == sDept) {
+                        return temp = p.Value;
+                    }
+                }
+            } else {
+                IShareRepository _shareRepository = new ShareRepository();
+                if (!string.IsNullOrEmpty(sDept)) {
+                    var rep = _shareRepository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = sDept, pStatus = sStatus, bLangCd = sLangCd });
+                    if (rep.msg.Equals("OK") && rep.wLst.Count() > 0) {
+                        temp = rep.wLst.ToList();
+                        allStaffList.Add(sDept, rep.wLst.ToList());
+                    }
+                }
+            }
+            return temp;
+        }
+
     }
 }
