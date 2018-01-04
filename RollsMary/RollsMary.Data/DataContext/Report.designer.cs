@@ -146907,420 +146907,60 @@ namespace RollsMary.Data.DataContext.ReportContext
 	public partial class GetRptAccQueFormDataSumResult
 	{
 		
-		private System.Nullable<int> _wQ1_Friend;
+		private System.Nullable<int> _wQuestionNo;
 		
-		private System.Nullable<int> _wQ1_Dvertisement;
+		private string _wAnswerType;
 		
-		private System.Nullable<int> _wQ1_TravelGuideline;
-		
-		private System.Nullable<int> _wQ1_Other;
-		
-		private System.Nullable<int> _wQ2_Unsatisfied;
-		
-		private System.Nullable<int> _wQ2_Normal;
-		
-		private System.Nullable<int> _wQ2_Satisfied;
-		
-		private System.Nullable<int> _wQ2_Excellent;
-		
-		private System.Nullable<int> _wQ3_Unsatisfied;
-		
-		private System.Nullable<int> _wQ3_Normal;
-		
-		private System.Nullable<int> _wQ3_Satisfied;
-		
-		private System.Nullable<int> _wQ3_Excellent;
-		
-		private System.Nullable<int> _wQ4_RoomRes;
-		
-		private System.Nullable<int> _wQ4_AirticketBook;
-		
-		private System.Nullable<int> _wQ4_FerryBook;
-		
-		private System.Nullable<int> _wQ4_HelicopterBook;
-		
-		private System.Nullable<int> _wQ4_ConcertBook;
-		
-		private System.Nullable<int> _wQ4_MealRes;
-		
-		private System.Nullable<int> _wQ4_Other;
-		
-		private System.Nullable<int> _wQ5_Unsatisfied;
-		
-		private System.Nullable<int> _wQ5_Normal;
-		
-		private System.Nullable<int> _wQ5_Satisfied;
-		
-		private System.Nullable<int> _wQ5_Excellent;
+		private System.Nullable<int> _wCount;
 		
 		public GetRptAccQueFormDataSumResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Friend", DbType="Int")]
-		public System.Nullable<int> wQ1_Friend
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuestionNo", DbType="Int")]
+		public System.Nullable<int> wQuestionNo
 		{
 			get
 			{
-				return this._wQ1_Friend;
+				return this._wQuestionNo;
 			}
 			set
 			{
-				if ((this._wQ1_Friend != value))
+				if ((this._wQuestionNo != value))
 				{
-					this._wQ1_Friend = value;
+					this._wQuestionNo = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Dvertisement", DbType="Int")]
-		public System.Nullable<int> wQ1_Dvertisement
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAnswerType", DbType="VarChar(100)")]
+		public string wAnswerType
 		{
 			get
 			{
-				return this._wQ1_Dvertisement;
+				return this._wAnswerType;
 			}
 			set
 			{
-				if ((this._wQ1_Dvertisement != value))
+				if ((this._wAnswerType != value))
 				{
-					this._wQ1_Dvertisement = value;
+					this._wAnswerType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_TravelGuideline", DbType="Int")]
-		public System.Nullable<int> wQ1_TravelGuideline
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCount", DbType="Int")]
+		public System.Nullable<int> wCount
 		{
 			get
 			{
-				return this._wQ1_TravelGuideline;
+				return this._wCount;
 			}
 			set
 			{
-				if ((this._wQ1_TravelGuideline != value))
+				if ((this._wCount != value))
 				{
-					this._wQ1_TravelGuideline = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Other", DbType="Int")]
-		public System.Nullable<int> wQ1_Other
-		{
-			get
-			{
-				return this._wQ1_Other;
-			}
-			set
-			{
-				if ((this._wQ1_Other != value))
-				{
-					this._wQ1_Other = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Unsatisfied", DbType="Int")]
-		public System.Nullable<int> wQ2_Unsatisfied
-		{
-			get
-			{
-				return this._wQ2_Unsatisfied;
-			}
-			set
-			{
-				if ((this._wQ2_Unsatisfied != value))
-				{
-					this._wQ2_Unsatisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Normal", DbType="Int")]
-		public System.Nullable<int> wQ2_Normal
-		{
-			get
-			{
-				return this._wQ2_Normal;
-			}
-			set
-			{
-				if ((this._wQ2_Normal != value))
-				{
-					this._wQ2_Normal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Satisfied", DbType="Int")]
-		public System.Nullable<int> wQ2_Satisfied
-		{
-			get
-			{
-				return this._wQ2_Satisfied;
-			}
-			set
-			{
-				if ((this._wQ2_Satisfied != value))
-				{
-					this._wQ2_Satisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Excellent", DbType="Int")]
-		public System.Nullable<int> wQ2_Excellent
-		{
-			get
-			{
-				return this._wQ2_Excellent;
-			}
-			set
-			{
-				if ((this._wQ2_Excellent != value))
-				{
-					this._wQ2_Excellent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Unsatisfied", DbType="Int")]
-		public System.Nullable<int> wQ3_Unsatisfied
-		{
-			get
-			{
-				return this._wQ3_Unsatisfied;
-			}
-			set
-			{
-				if ((this._wQ3_Unsatisfied != value))
-				{
-					this._wQ3_Unsatisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Normal", DbType="Int")]
-		public System.Nullable<int> wQ3_Normal
-		{
-			get
-			{
-				return this._wQ3_Normal;
-			}
-			set
-			{
-				if ((this._wQ3_Normal != value))
-				{
-					this._wQ3_Normal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Satisfied", DbType="Int")]
-		public System.Nullable<int> wQ3_Satisfied
-		{
-			get
-			{
-				return this._wQ3_Satisfied;
-			}
-			set
-			{
-				if ((this._wQ3_Satisfied != value))
-				{
-					this._wQ3_Satisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Excellent", DbType="Int")]
-		public System.Nullable<int> wQ3_Excellent
-		{
-			get
-			{
-				return this._wQ3_Excellent;
-			}
-			set
-			{
-				if ((this._wQ3_Excellent != value))
-				{
-					this._wQ3_Excellent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_RoomRes", DbType="Int")]
-		public System.Nullable<int> wQ4_RoomRes
-		{
-			get
-			{
-				return this._wQ4_RoomRes;
-			}
-			set
-			{
-				if ((this._wQ4_RoomRes != value))
-				{
-					this._wQ4_RoomRes = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_AirticketBook", DbType="Int")]
-		public System.Nullable<int> wQ4_AirticketBook
-		{
-			get
-			{
-				return this._wQ4_AirticketBook;
-			}
-			set
-			{
-				if ((this._wQ4_AirticketBook != value))
-				{
-					this._wQ4_AirticketBook = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_FerryBook", DbType="Int")]
-		public System.Nullable<int> wQ4_FerryBook
-		{
-			get
-			{
-				return this._wQ4_FerryBook;
-			}
-			set
-			{
-				if ((this._wQ4_FerryBook != value))
-				{
-					this._wQ4_FerryBook = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_HelicopterBook", DbType="Int")]
-		public System.Nullable<int> wQ4_HelicopterBook
-		{
-			get
-			{
-				return this._wQ4_HelicopterBook;
-			}
-			set
-			{
-				if ((this._wQ4_HelicopterBook != value))
-				{
-					this._wQ4_HelicopterBook = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_ConcertBook", DbType="Int")]
-		public System.Nullable<int> wQ4_ConcertBook
-		{
-			get
-			{
-				return this._wQ4_ConcertBook;
-			}
-			set
-			{
-				if ((this._wQ4_ConcertBook != value))
-				{
-					this._wQ4_ConcertBook = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_MealRes", DbType="Int")]
-		public System.Nullable<int> wQ4_MealRes
-		{
-			get
-			{
-				return this._wQ4_MealRes;
-			}
-			set
-			{
-				if ((this._wQ4_MealRes != value))
-				{
-					this._wQ4_MealRes = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Other", DbType="Int")]
-		public System.Nullable<int> wQ4_Other
-		{
-			get
-			{
-				return this._wQ4_Other;
-			}
-			set
-			{
-				if ((this._wQ4_Other != value))
-				{
-					this._wQ4_Other = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_Unsatisfied", DbType="Int")]
-		public System.Nullable<int> wQ5_Unsatisfied
-		{
-			get
-			{
-				return this._wQ5_Unsatisfied;
-			}
-			set
-			{
-				if ((this._wQ5_Unsatisfied != value))
-				{
-					this._wQ5_Unsatisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_Normal", DbType="Int")]
-		public System.Nullable<int> wQ5_Normal
-		{
-			get
-			{
-				return this._wQ5_Normal;
-			}
-			set
-			{
-				if ((this._wQ5_Normal != value))
-				{
-					this._wQ5_Normal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_Satisfied", DbType="Int")]
-		public System.Nullable<int> wQ5_Satisfied
-		{
-			get
-			{
-				return this._wQ5_Satisfied;
-			}
-			set
-			{
-				if ((this._wQ5_Satisfied != value))
-				{
-					this._wQ5_Satisfied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_Excellent", DbType="Int")]
-		public System.Nullable<int> wQ5_Excellent
-		{
-			get
-			{
-				return this._wQ5_Excellent;
-			}
-			set
-			{
-				if ((this._wQ5_Excellent != value))
-				{
-					this._wQ5_Excellent = value;
+					this._wCount = value;
 				}
 			}
 		}

@@ -10949,29 +10949,9 @@
     <Parameter Name="pQ4Ans" Type="System.String" DbType="VarChar(100)" />
     <Parameter Name="pQ5Ans" Type="System.String" DbType="VarChar(100)" />
     <ElementType Name="GetRptAccQueFormDataSumResult">
-      <Column Name="wQ1_Friend" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ1_Dvertisement" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ1_TravelGuideline" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ1_Other" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ2_Unsatisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ2_Normal" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ2_Satisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ2_Excellent" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ3_Unsatisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ3_Normal" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ3_Satisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ3_Excellent" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_RoomRes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_AirticketBook" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_FerryBook" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_HelicopterBook" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_ConcertBook" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_MealRes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ4_Other" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ5_Unsatisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ5_Normal" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ5_Satisfied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wQ5_Excellent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wQuestionNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAnswerType" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
