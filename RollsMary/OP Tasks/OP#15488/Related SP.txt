@@ -1,0 +1,2 @@
+[apiGet].[SUNCRM_GetAgentCreditV2]
+[apiGet].[SUNCRM_GetAgentCreditV2MthDtl]
