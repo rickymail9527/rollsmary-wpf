@@ -2203,15 +2203,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
 
-
-                    _rtn = new AgentPerformanceV2Model();
-                    //_rtn.wThisMonthWinLossRatio = (decimal)2200.1;
-                    //_rtn.wThisMonthWinLossAmountHKD = (decimal)200.23;
-                    //_rtn.wHasCredit = 'N';
-                    //_rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
-                    //_rtn.wPastSixMonthsCreditDetail.Add(new PastSixMonthsCreditDetailModel() { wMonth = "2", wYear = "2017" });
-                    //_rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
-                    //_rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() { wYear = "2017", wMonth = "2" });
                     _lstAllData = _webApiInfo.SUNCRM_GetAgentPerformanceV2(agent_codein, ref __errMsg);
 
                     if (_lstAllData == null || _lstAllData.Count() == 0) {
