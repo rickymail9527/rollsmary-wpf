@@ -1382,7 +1382,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public char? wIsSeniorAccount { get; set; }
 
         [JsonProperty(PropertyName = "activePeriodInDays")]
-        public decimal wActivePeriodInDays { get; set; }
+        public int? wActivePeriodInDays { get; set; }
 
         [JsonProperty(PropertyName = "hasMacau")]
         public char? wHasMacau { get; set; }
@@ -1429,7 +1429,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wRollingAmountHKD { get; set; }
 
         [JsonProperty(PropertyName = "checkInCount")]
-        public decimal wCheckInCount { get; set; }
+        public int wCheckInCount { get; set; }
 
         [JsonProperty(PropertyName = "avgCheckInAmountHKD")]
         public decimal wAvgCheckInAmountHKD { get; set; }

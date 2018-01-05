@@ -2181,10 +2181,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        #region 1.2X GetAgentPerformanceV2
-        [HttpPost, HttpGet] //1.2X GetAgentPerformanceV2
+        #region 1.25 GetAgentPerformanceV2
+        [HttpPost, HttpGet] //1.25 GetAgentPerformanceV2
         public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
+            List<SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
 
@@ -2202,15 +2203,93 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
 
 
-                    //demo
+
                     _rtn = new AgentPerformanceV2Model();
-                    _rtn.wThisMonthWinLossRatio = (decimal)2200.1;
-                    _rtn.wThisMonthWinLossAmountHKD = (decimal)200.23;
-                    _rtn.wHasCredit = 'N';
-                    _rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
-                    _rtn.wPastSixMonthsCreditDetail.Add(new PastSixMonthsCreditDetailModel() { wMonth = "2", wYear = "2017" });
-                    _rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
-                    _rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() { wYear = "2017", wMonth = "2" });
+                    //_rtn.wThisMonthWinLossRatio = (decimal)2200.1;
+                    //_rtn.wThisMonthWinLossAmountHKD = (decimal)200.23;
+                    //_rtn.wHasCredit = 'N';
+                    //_rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
+                    //_rtn.wPastSixMonthsCreditDetail.Add(new PastSixMonthsCreditDetailModel() { wMonth = "2", wYear = "2017" });
+                    //_rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
+                    //_rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() { wYear = "2017", wMonth = "2" });
+                    _lstAllData = _webApiInfo.SUNCRM_GetAgentPerformanceV2(agent_codein, ref __errMsg);
+
+                    if (_lstAllData == null || _lstAllData.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+                    /*wType VARCHAR(15), --Value有 LST, ROLLING_DTL, CREDIT_DTL, LST代表本身的數據， DTL代表最近6個月的轉碼詳情， DTL代表最近6個月的批額詳情*/
+                    SUNCRM_GetAgentPerformanceV2Result _mainResult = _lstAllData.Where(s => s.wType == "LST").FirstOrDefault();
+
+                    List<SUNCRM_GetAgentPerformanceV2Result> _lstRollingDtl = _lstAllData.Where(s => s.wType == "ROLLING_DTL").ToList();
+                    List<SUNCRM_GetAgentPerformanceV2Result> _lstCreditDtl = _lstAllData.Where(s => s.wType == "CREDIT_DTL").ToList();
+                    if (_mainResult != null) {
+                        _rtn.wThisMonthWinLossRatio = _mainResult.wThisMonthWinLossRatio ?? 0;
+                        _rtn.wThisMonthWinLossAmountHKD = _mainResult.wThisMonthWinLossAmountHKD ?? 0;
+                        _rtn.wLastMonthWinLossRatio = _mainResult.wLastMonthWinLossRatio ?? 0;
+                        _rtn.wLastMonthWinLossAmountHKD = _mainResult.wLastMonthWinLossAmountHKD ?? 0;
+                        _rtn.wPastSixMonthsWinLossRatio = _mainResult.wPastSixMonthsWinLossRatio ?? 0;
+                        _rtn.wPastSixMonthsWinLossAmountHKD = _mainResult.wPastSixMonthsWinLossAmountHKD ?? 0;
+                        _rtn.wPastTwelveMonthsWinLossRatio = _mainResult.wPastTwelveMonthsWinLossRatio ?? 0;
+                        _rtn.wPastTwelveMonthsWinLossAmountHKD = _mainResult.wPastTwelveMonthsWinLossAmountHKD ?? 0;
+                        _rtn.wWinLossRatio = _mainResult.wWinLossRatio ?? 0;
+                        _rtn.wWinLossAmountHKD = _mainResult.wWinLossAmountHKD ?? 0;
+
+                        _rtn.wAvgPastSixMonthsRollingAmountHKD = _mainResult.wAvgPastSixMonthsRollingAmountHKD ?? 0;
+                        _rtn.wAvgPastSixMonthsCheckInCount = _mainResult.wAvgPastSixMonthsCheckInCount ?? 0;
+                        _rtn.wAvgPastSixMonthsCheckInAmountHKD = _mainResult.wAvgPastSixMonthsCheckInAmountHKD ?? 0;
+
+                        _rtn.wAvgPastSixMonthsRollingAndCreditRatio = _mainResult.wAvgPastSixMonthsRollingAndCreditRatio ?? 0;
+                        _rtn.wHasCredit = _mainResult.wHasCredit;
+                        _rtn.wHasLargeDeposit = _mainResult.wHasLargeDeposit;
+                        _rtn.wHasSpecialApprovedCredit = _mainResult.wHasSpecialApprovedCredit;
+                        _rtn.wHasCreditExpired = _mainResult.wHasCreditExpired;
+                        _rtn.wIsSeniorAccount = _mainResult.wIsSeniorAccount;
+                        _rtn.wActivePeriodInDays = _mainResult.wActivePeriodInDays;
+                        _rtn.wHasMacau = _mainResult.wHasMacau;
+                        _rtn.wHasAustralia = _mainResult.wHasAustralia;
+                        _rtn.wHasManila = _mainResult.wHasManila;
+                        _rtn.wHasKorea = _mainResult.wHasKorea;
+                        _rtn.wHasVietnam = _mainResult.wHasVietnam;
+                        _rtn.wHasForeign = _mainResult.wHasForeign;
+                        _rtn.wHasCNY = _mainResult.wHasCNY;
+
+                        _rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
+                        _rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
+
+                        if (_lstRollingDtl != null && _lstRollingDtl.Count() > 0) {
+                            foreach (var _rolling in _lstRollingDtl) {
+                                _rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() {
+                                    wLocation = _rolling.wLocation,
+                                    wYear = _rolling.wYear,
+                                    wMonth = _rolling.wMonth,
+                                    wRollingAmountHKD = _rolling.wRollingAmountHKD ?? 0,
+                                    wCheckInCount = _rolling.wCheckInCount ?? 0,
+                                    wAvgCheckInAmountHKD = _rolling.wAvgCheckInAmountHKD ?? 0,
+                                    wHighestCheckInAmountHKD = _rolling.wHighestCheckInAmountHKD ?? 0,
+                                    wWinLossAmountHKD = _rolling.wCreditWinLossAmountHKD ?? 0
+                                });
+                            }
+                        }
+
+                        if (_lstCreditDtl != null && _lstCreditDtl.Count() > 0) {
+                            foreach (var _credit in _lstCreditDtl) {
+                                _rtn.wPastSixMonthsCreditDetail.Add(
+                                    new PastSixMonthsCreditDetailModel() {
+                                        wYear = _credit.wYear,
+                                        wMonth = _credit.wMonth,
+                                        wMonthEndCreditAmount = _credit.wMonthEndCreditAmount ?? 0
+                                    }
+                                    );
+                            }
+                        }
+
+
+                    }
+
+
+
+
 
                 }
 

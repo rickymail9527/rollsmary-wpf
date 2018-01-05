@@ -775,5 +775,24 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtn;
         }
+
+        public List<SUNCRM_GetAgentPerformanceV2Result> SUNCRM_GetAgentPerformanceV2(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentPerformanceV2Result> _rtnList = new List<SUNCRM_GetAgentPerformanceV2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentPerformanceV2(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentPerformanceV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }
