@@ -69,6 +69,13 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private ObservableCollection<Option> __HotelList;
+        public ObservableCollection<Option> HotelList {
+            get { return this.__HotelList; }
+            set {
+                Set(() => HotelList, ref __HotelList, value);
+            }
+        }
         private bool __isActive;
         public bool IsActive {
             get { return __isActive; }
@@ -302,15 +309,28 @@ namespace CRM.Master.ViewModel {
 
                 ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
                 _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                    foreach (HotelModel result in SysInfo.Hotel.ToList())
+
+                var _rp = __repository.GetHotel(new GetHotelRt() {
+                    pStatus = 'A',
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageNum = 1,
+                    bPageSize = 999
+                });
+
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (var result in _rp.wLst.ToList())
                         if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                            _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
+                            _hotelCodeList.Add(new Option { Title = result.wHotelCode + " -" + result.wHotelEname, Key = result.wHotelCode });
                         } else {
-                            _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
+                            _hotelCodeList.Add(new Option { Title = result.wHotelCode + " -" + result.wDisplayName, Key = result.wHotelCode });
                         }
                 }
+
                 HotelCodeLst = _hotelCodeList;
+
+                HotelList = new ObservableCollection<Option>();
+                HotelList = _hotelCodeList;
+
                 ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
                 foreach (Option result in CRMStatusOptionLst.Options)
                     _statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
@@ -553,6 +573,7 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
+
             ServiceCounterResultData = new GetServiceCounterResult();
             __oldServiceCounterResult = new GetServiceCounterResult();
             IsActive = true;
@@ -578,7 +599,9 @@ namespace CRM.Master.ViewModel {
                     //if (RegionLst != null && RegionLst.Count > 0 && ServiceCounterResultData.wRegion != null) {
                     //    SelectedRegion = RegionLst.Where(obj => obj.Key == ServiceCounterResultData.wRegion).FirstOrDefault();
                     //}
+
                     ServiceCounterResultData.wDefaultHotelCode = _serviceCounterResult.wDefaultHotelCode;
+
                     ServiceCounterResultData.wCurrCode = _serviceCounterResult.wCurrCode;
                     ServiceCounterResultData.wRemark = _serviceCounterResult.wRemark;
                     ServiceCounterResultData.wStatus = _serviceCounterResult.wStatus;
@@ -688,6 +711,8 @@ namespace CRM.Master.ViewModel {
             try {
                 //if (ServiceCounterResultData.wRemark == null)
                 //    ServiceCounterResultData.wRemark = "";
+
+                ServiceCounterResultData.wDefaultHotelCode = SelectedHotelCode.Key;
 
                 ActionStrCounterSubRt _actionResult = new ActionStrCounterSubRt();
                 _actionResult.pServiceCounterResult = new SetServiceCounterResult {
