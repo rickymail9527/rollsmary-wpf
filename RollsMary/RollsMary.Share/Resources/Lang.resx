@@ -25021,4 +25021,7 @@
   <data name="txtRealName" xml:space="preserve">
   <value>實名</value>
 </data>
+  <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
+  <value>此電話號碼未有登錄apps</value>
+</data>
 </root>

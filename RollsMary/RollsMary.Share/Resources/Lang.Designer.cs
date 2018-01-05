@@ -5722,6 +5722,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 此電話號碼未有登錄apps.
+        /// </summary>
+        public static string global_msgSUNAPPS_INACTIVE {
+            get {
+                return ResourceManager.GetString("global_msgSUNAPPS_INACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不能修改系統資料.
         /// </summary>
         public static string global_msgSystemDataCannotAmend {

@@ -1946,7 +1946,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                             RaisePropertyChanged("AllowAppIVRAction");
                         }
                     } else {
-                        ShowMessage(DialogType.Error, _rp.msg);
+
+                        switch (_rp.msg) {
+                            case "INACTIVE":
+                                ShowMessage(DialogType.Error, Lang.global_msgSUNAPPS_INACTIVE);
+                                break;
+                            default:
+                                ShowMessage(DialogType.Error, _rp.msg);
+                                break;
+                        }
+
                     }
                 }
 
