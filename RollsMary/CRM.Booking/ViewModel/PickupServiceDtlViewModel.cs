@@ -1076,6 +1076,7 @@ namespace CRM.Booking.ViewModel {
                     BookingPickUpResultData = (ParamIn.bData as GetBookingPickUpResult);
                     if (BookingPickUpResultData != null) {
                         BookingResultData.wTravePkgRid = BookingPickUpResultData.wTravePkgRid;
+                        Task.WaitAll(_taskList.ToArray());
                         LoadBookingDetails(BookingPickUpResultData);
                         LoadBookingResult();
                         if (BookingPickUpResultData != null && BookingPickUpResultData.wBookingRid > 0) {

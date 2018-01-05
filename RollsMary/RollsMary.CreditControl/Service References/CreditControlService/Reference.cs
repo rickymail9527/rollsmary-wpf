@@ -12149,6 +12149,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<char> wIsAlmostDueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOverdueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12417,6 +12420,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wIsAlmostDueField.Equals(value) != true)) {
                     this.wIsAlmostDueField = value;
                     this.RaisePropertyChanged("wIsAlmostDue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
                 }
             }
         }
@@ -24961,6 +24977,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wIOUTypeDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsVoidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25220,6 +25239,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wIOUTypeDescField, value) != true)) {
                     this.wIOUTypeDescField = value;
                     this.RaisePropertyChanged("wIOUTypeDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
                 }
             }
         }

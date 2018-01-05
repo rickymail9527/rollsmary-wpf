@@ -136,7 +136,7 @@
                             </StackPanel>
                             <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}">
-                                    <Run Text="{x:Static lang:Lang.wTicketType}" />
+                                    <Run Text="{x:Static lang:Lang.txtFerryTicketType}" />
                                     <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <!--<ComboBox ItemsSource="{Binding RouteTicketTypeLst}" Margin="5,0,0,0" Width="220"

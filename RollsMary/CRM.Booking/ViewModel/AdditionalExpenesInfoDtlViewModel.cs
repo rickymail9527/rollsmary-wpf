@@ -1162,7 +1162,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private BookingService.SetBookingResult SetBookingDetailObject() {
-            ActionAdditionalExpensesResultData.pBookingResult.wRefNo = "D";
+            ActionAdditionalExpensesResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
+
             ActionAdditionalExpensesResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionAdditionalExpensesResultData.pBookingResult.wBookingType = BookingType.ADDITIONALEXPENSES.ToString();
 

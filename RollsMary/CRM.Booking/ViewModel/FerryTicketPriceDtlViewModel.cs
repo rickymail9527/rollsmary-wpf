@@ -325,7 +325,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wFerryClass)));
                     return false;
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wTicketType) || TicketPricingResultData.wTicketType.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wTicketType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.txtFerryTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(TicketPricingResultData.wCurrCode) || TicketPricingResultData.wCurrCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketPricing, " " + Lang.wCurrCode)));

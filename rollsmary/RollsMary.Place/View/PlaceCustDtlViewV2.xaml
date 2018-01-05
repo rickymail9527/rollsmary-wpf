@@ -253,7 +253,7 @@
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
                             <ComboBox x:Name="cbAgentType_Agent" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:AgentTypeOptLst.PlaceOptions}"
-                                      SelectedValue="{Binding Path=CustWinLossData.wAgentType, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}, Converter={StaticResource OptionConverter}}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+                                      SelectedValue="{Binding Path=CustWinLossData.wAgentType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
                         </StackPanel>
 
                         <!--Row 2-->

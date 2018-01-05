@@ -323,7 +323,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.msgServiceCounterError)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wTicketTypeCode) || AllotmentsofFerryRecordResultData.wTicketTypeCode.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wTicketType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.txtFerryTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wFerryClassCode) || AllotmentsofFerryRecordResultData.wFerryClassCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wFerryClass)));

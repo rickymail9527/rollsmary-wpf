@@ -3570,6 +3570,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private SetBookingResult SetBookingDetailObject() {
+            ActionBookingHelicopterResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingHelicopterResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingHelicopterResultData.pBookingResult.wBookingType = "HELI";// booking type is Helicopter need to modified with enum or mLookup table
 
