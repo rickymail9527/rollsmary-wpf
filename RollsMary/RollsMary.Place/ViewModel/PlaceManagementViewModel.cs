@@ -41,7 +41,7 @@ namespace RollsMary.Place.ViewModel {
             _UcStatusVM.Cleanup();
             _UcSMSStatusVM.Cleanup();
 
-
+            _SelectedPlayType = "";
 
 
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
@@ -210,7 +210,7 @@ namespace RollsMary.Place.ViewModel {
             set {
                 Set(() => SelectedPlayType, ref _SelectedPlayType, value);
 
-                OnSearch();
+                //OnSearch();
             }
         }
 
