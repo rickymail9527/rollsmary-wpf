@@ -2182,7 +2182,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 1.25 GetAgentPerformanceV2
-        [HttpPost, HttpGet] //1.25 GetAgentPerformanceV2
+        [HttpPost] //1.25 GetAgentPerformanceV2
         public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
             List<SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
