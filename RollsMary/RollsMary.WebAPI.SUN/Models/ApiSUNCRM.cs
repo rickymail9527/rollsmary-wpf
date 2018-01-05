@@ -1321,5 +1321,136 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "跟進人員/組別")]
         public string wFollowUsr { get; set; }
     }
+
+    #region "AgentPerformanceV2Model"
+    public class AgentPerformanceV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "thisMonthWinLossRatio")]
+        public decimal wThisMonthWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "thisMonthWinLossAmountHKD")]
+        public decimal wThisMonthWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthWinLossRatio")]
+        public decimal wLastMonthWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthWinLossAmountHKD")]
+        public decimal wLastMonthWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsWinLossRatio")]
+        public decimal wPastSixMonthsWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsWinLossAmountHKD")]
+        public decimal wPastSixMonthsWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "pastTwelveMonthsWinLossRatio")]
+        public decimal wPastTwelveMonthsWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "pastTwelveMonthsWinLossAmountHKD")]
+        public decimal wPastTwelveMonthsWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "winLossRatio")]
+        public decimal wWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "winLossAmountHKD")]
+        public decimal wWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsRollingAmountHKD")]
+        public decimal wAvgPastSixMonthsRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsCheckInCount")]
+        public decimal wAvgPastSixMonthsCheckInCount { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsCheckInAmountHKD")]
+        public decimal wAvgPastSixMonthsCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsRollingAndCreditRatio")]
+        public decimal wAvgPastSixMonthsRollingAndCreditRatio { get; set; }
+
+        [JsonProperty(PropertyName = "hasCredit")]
+        public char? wHasCredit { get; set; }
+
+        [JsonProperty(PropertyName = "hasLargeDeposit")]
+        public char? wHasLargeDeposit { get; set; }
+
+        [JsonProperty(PropertyName = "hasSpecialApprovedCredit")]
+        public char? wHasSpecialApprovedCredit { get; set; }
+
+        [JsonProperty(PropertyName = "hasCreditExpired")]
+        public char? wHasCreditExpired { get; set; }
+
+        [JsonProperty(PropertyName = "isSeniorAccount")]
+        public char? wIsSeniorAccount { get; set; }
+
+        [JsonProperty(PropertyName = "activePeriodInDays")]
+        public decimal wActivePeriodInDays { get; set; }
+
+        [JsonProperty(PropertyName = "hasMacau")]
+        public char? wHasMacau { get; set; }
+
+        [JsonProperty(PropertyName = "hasAustralia")]
+        public char? wHasAustralia { get; set; }
+
+        [JsonProperty(PropertyName = "hasManila")]
+        public char? wHasManila { get; set; }
+
+        [JsonProperty(PropertyName = "hasKorea")]
+        public char? wHasKorea { get; set; }
+
+        [JsonProperty(PropertyName = "hasVietnam")]
+        public char? wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasForeign")]
+        public char? wHasForeign { get; set; }
+
+        [JsonProperty(PropertyName = "hasCNY")]
+        public char? wHasCNY { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsRollingDetail")]
+        public List<PastSixMonthsRollingDetailModel> wPastSixMonthsRollingDetail { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsCreditDetail")]
+        public List<PastSixMonthsCreditDetailModel> wPastSixMonthsCreditDetail { get; set; }
+
+
+
+    }
+    
+    public class PastSixMonthsRollingDetailModel {
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAmountHKD")]
+        public decimal wRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "checkInCount")]
+        public decimal wCheckInCount { get; set; }
+
+        [JsonProperty(PropertyName = "avgCheckInAmountHKD")]
+        public decimal wAvgCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "highestCheckInAmountHKD")]
+        public decimal wHighestCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "winLossAmountHKD")]
+        public decimal wWinLossAmountHKD { get; set; }
+    }
+
+    public class PastSixMonthsCreditDetailModel {
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndCreditAmount")]
+        public decimal wMonthEndCreditAmount { get; set; }
+    }
+    #endregion
 }
 

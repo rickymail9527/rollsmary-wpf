@@ -2081,6 +2081,50 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
+        #region 1.2X GetAgentPerformanceV2
+        [HttpPost,HttpGet] //1.2X GetAgentPerformanceV2
+        public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
+            AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            int? pErrCode = 0;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+
+
+                    //demo
+                    _rtn = new AgentPerformanceV2Model();
+                    _rtn.wThisMonthWinLossRatio = (decimal)2200.1;
+                    _rtn.wThisMonthWinLossAmountHKD = (decimal)200.23;
+                    _rtn.wHasCredit = 'N';
+                    _rtn.wPastSixMonthsCreditDetail = new List<PastSixMonthsCreditDetailModel>();
+                    _rtn.wPastSixMonthsCreditDetail.Add(new PastSixMonthsCreditDetailModel() { wMonth = "2", wYear = "2017" });
+                    _rtn.wPastSixMonthsRollingDetail = new List<PastSixMonthsRollingDetailModel>();
+                    _rtn.wPastSixMonthsRollingDetail.Add(new PastSixMonthsRollingDetailModel() { wYear = "2017", wMonth = "2" });
+
+                }
+
+                } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentPerformanceV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+   , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+        #endregion
+
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
             string pMsg = string.Empty;
