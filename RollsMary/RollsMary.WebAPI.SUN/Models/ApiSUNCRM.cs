@@ -1414,7 +1414,7 @@ namespace RollsMary.WebAPI.SUN.Models {
 
 
     }
-    
+
     public class PastSixMonthsRollingDetailModel {
         [JsonProperty(PropertyName = "location")]
         public string wLocation { get; set; }
@@ -1452,5 +1452,92 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal wMonthEndCreditAmount { get; set; }
     }
     #endregion
+
+    public class AgentCreditV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "iouContractNo")]
+        public string wIOUContractNo { get; set; }
+
+        [JsonProperty(PropertyName = "commission_condition_tags")]
+        public commission_condition_tags wCommission_condition_tags { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthTotalRollingAmountHKD")]
+        public decimal wLastMonthTotalRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthAvgCheckInAmountHKD")]
+        public decimal wLastMonthAvgCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "totalCreditAmountHKD")]
+        public decimal wTotalCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "presetCreditAmountHKD")]
+        public decimal wPresetCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "masterExpiredMarker")]
+        public AgentCreditV2MarkerModel wMasterExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "masterNonExpiredMarker")]
+        public AgentCreditV2MarkerModel wMasterNonExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "subExpiredMarker")]
+        public AgentCreditV2MarkerModel wSubExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "subNonExpiredMarker")]
+        public AgentCreditV2MarkerModel wSubNonExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsCreditDetail")]
+        public List<AgentCreditV2MonthDtl> wPastSixMonthsCreditDetail { get; set; }
+
+        public AgentCreditV2Model() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class AgentCreditV2MarkerModel {
+        [JsonProperty(PropertyName = "markerAmonutHKD")]
+        public decimal wMarkerAmonutHKD { get; set; }
+
+        [JsonProperty(PropertyName = "operationMarkerAmountHKD")]
+        public decimal wOperationMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "overseaMarkerAmountHKD")]
+        public decimal wOverseaMarkerAmountHKD { get; set; }
+    }
+
+    public class AgentCreditV2MonthDtl {
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "highestCreditSetAmountHKD")]
+        public decimal wHighestCreditSetAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "highestCreditUseAmountHKD")]
+        public decimal wHighestCreditUseAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndCreditAmountHKD")]
+        public decimal wMonthEndCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndExpiredMarkerAmountHKD")]
+        public decimal wMonthEndExpiredMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndNonExpiredMarkerAmountHKD")]
+        public decimal wMonthEndNonExpiredMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "returnMarkerAmountHKD")]
+        public decimal wReturnMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "expiredCount")]
+        public decimal wExpiredCount { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAndCreditRatio")]
+        public decimal wRollingAndCreditRatio { get; set; }
+    }
 }
 

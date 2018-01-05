@@ -737,5 +737,43 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
+
+        public SUNCRM_GetAgentCreditV2Result SUNCRM_GetAgentCreditV2(string pAgentCodeIn, ref string pMsg) {
+            SUNCRM_GetAgentCreditV2Result _rtn = new SUNCRM_GetAgentCreditV2Result();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtn = _dc.SUNCRM_GetAgentCreditV2(pAgentCodeIn).FirstOrDefault();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SUNCRM_GetAgentCreditV2MthDtlResult> SUNCRM_GetAgentCreditV2MthDtl(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentCreditV2MthDtlResult> _rtn = new List<SUNCRM_GetAgentCreditV2MthDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtn = _dc.SUNCRM_GetAgentCreditV2MthDtl(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditV2MthDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
     }
 }

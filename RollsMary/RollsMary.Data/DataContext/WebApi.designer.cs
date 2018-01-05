@@ -3919,6 +3919,20 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSearchKeyword);
 			return ((ISingleResult<SUNCRM_GetAgentListForSMS_FollowResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCreditV2")]
+		public ISingleResult<SUNCRM_GetAgentCreditV2Result> SUNCRM_GetAgentCreditV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentCreditV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCreditV2MthDtl")]
+		public ISingleResult<SUNCRM_GetAgentCreditV2MthDtlResult> SUNCRM_GetAgentCreditV2MthDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetAgentCreditV2MthDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -148932,6 +148946,526 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wTel != value))
 				{
 					this._wTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentCreditV2Result
+	{
+		
+		private string _wAgentCodein;
+		
+		private string _wIOUContractNo;
+		
+		private string _wCommissionConditionType;
+		
+		private System.Nullable<decimal> _wTotalCreditAmountHKD;
+		
+		private System.Nullable<decimal> _wPresetCreditAmountHKD;
+		
+		private System.Nullable<decimal> _wLastMonthTotalRollingAmountHKD;
+		
+		private System.Nullable<decimal> _wLastMonthAvgCheckInAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentExpiredMarkerAmonutHKD;
+		
+		private System.Nullable<decimal> _wAgentExpiredOperationMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentExpiredOverseaMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentNonExpiredMarkerAmonutHKD;
+		
+		private System.Nullable<decimal> _wAgentNonExpiredOperationMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentNonExpiredOverseaMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentDnNonExpiredMarkerAmonutHKD;
+		
+		private System.Nullable<decimal> _wAgentDnNonExpiredOperationMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentDnNonExpiredOverseaMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentDnExpiredMarkerAmonutHKD;
+		
+		private System.Nullable<decimal> _wAgentDnExpiredOperationMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wAgentDnExpiredOverseaMarkerAmountHKD;
+		
+		public SUNCRM_GetAgentCreditV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodein", DbType="VarChar(14)")]
+		public string wAgentCodein
+		{
+			get
+			{
+				return this._wAgentCodein;
+			}
+			set
+			{
+				if ((this._wAgentCodein != value))
+				{
+					this._wAgentCodein = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUContractNo", DbType="VarChar(20)")]
+		public string wIOUContractNo
+		{
+			get
+			{
+				return this._wIOUContractNo;
+			}
+			set
+			{
+				if ((this._wIOUContractNo != value))
+				{
+					this._wIOUContractNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommissionConditionType", DbType="NVarChar(50)")]
+		public string wCommissionConditionType
+		{
+			get
+			{
+				return this._wCommissionConditionType;
+			}
+			set
+			{
+				if ((this._wCommissionConditionType != value))
+				{
+					this._wCommissionConditionType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalCreditAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalCreditAmountHKD
+		{
+			get
+			{
+				return this._wTotalCreditAmountHKD;
+			}
+			set
+			{
+				if ((this._wTotalCreditAmountHKD != value))
+				{
+					this._wTotalCreditAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPresetCreditAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPresetCreditAmountHKD
+		{
+			get
+			{
+				return this._wPresetCreditAmountHKD;
+			}
+			set
+			{
+				if ((this._wPresetCreditAmountHKD != value))
+				{
+					this._wPresetCreditAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastMonthTotalRollingAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wLastMonthTotalRollingAmountHKD
+		{
+			get
+			{
+				return this._wLastMonthTotalRollingAmountHKD;
+			}
+			set
+			{
+				if ((this._wLastMonthTotalRollingAmountHKD != value))
+				{
+					this._wLastMonthTotalRollingAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastMonthAvgCheckInAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wLastMonthAvgCheckInAmountHKD
+		{
+			get
+			{
+				return this._wLastMonthAvgCheckInAmountHKD;
+			}
+			set
+			{
+				if ((this._wLastMonthAvgCheckInAmountHKD != value))
+				{
+					this._wLastMonthAvgCheckInAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentExpiredMarkerAmonutHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentExpiredMarkerAmonutHKD
+		{
+			get
+			{
+				return this._wAgentExpiredMarkerAmonutHKD;
+			}
+			set
+			{
+				if ((this._wAgentExpiredMarkerAmonutHKD != value))
+				{
+					this._wAgentExpiredMarkerAmonutHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentExpiredOperationMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentExpiredOperationMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentExpiredOperationMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentExpiredOperationMarkerAmountHKD != value))
+				{
+					this._wAgentExpiredOperationMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentExpiredOverseaMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentExpiredOverseaMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentExpiredOverseaMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentExpiredOverseaMarkerAmountHKD != value))
+				{
+					this._wAgentExpiredOverseaMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNonExpiredMarkerAmonutHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentNonExpiredMarkerAmonutHKD
+		{
+			get
+			{
+				return this._wAgentNonExpiredMarkerAmonutHKD;
+			}
+			set
+			{
+				if ((this._wAgentNonExpiredMarkerAmonutHKD != value))
+				{
+					this._wAgentNonExpiredMarkerAmonutHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNonExpiredOperationMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentNonExpiredOperationMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentNonExpiredOperationMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentNonExpiredOperationMarkerAmountHKD != value))
+				{
+					this._wAgentNonExpiredOperationMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNonExpiredOverseaMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentNonExpiredOverseaMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentNonExpiredOverseaMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentNonExpiredOverseaMarkerAmountHKD != value))
+				{
+					this._wAgentNonExpiredOverseaMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnNonExpiredMarkerAmonutHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnNonExpiredMarkerAmonutHKD
+		{
+			get
+			{
+				return this._wAgentDnNonExpiredMarkerAmonutHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnNonExpiredMarkerAmonutHKD != value))
+				{
+					this._wAgentDnNonExpiredMarkerAmonutHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnNonExpiredOperationMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnNonExpiredOperationMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentDnNonExpiredOperationMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnNonExpiredOperationMarkerAmountHKD != value))
+				{
+					this._wAgentDnNonExpiredOperationMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnNonExpiredOverseaMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnNonExpiredOverseaMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentDnNonExpiredOverseaMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnNonExpiredOverseaMarkerAmountHKD != value))
+				{
+					this._wAgentDnNonExpiredOverseaMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnExpiredMarkerAmonutHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnExpiredMarkerAmonutHKD
+		{
+			get
+			{
+				return this._wAgentDnExpiredMarkerAmonutHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnExpiredMarkerAmonutHKD != value))
+				{
+					this._wAgentDnExpiredMarkerAmonutHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnExpiredOperationMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnExpiredOperationMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentDnExpiredOperationMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnExpiredOperationMarkerAmountHKD != value))
+				{
+					this._wAgentDnExpiredOperationMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentDnExpiredOverseaMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentDnExpiredOverseaMarkerAmountHKD
+		{
+			get
+			{
+				return this._wAgentDnExpiredOverseaMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wAgentDnExpiredOverseaMarkerAmountHKD != value))
+				{
+					this._wAgentDnExpiredOverseaMarkerAmountHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentCreditV2MthDtlResult
+	{
+		
+		private string _wYearMth;
+		
+		private System.Nullable<decimal> _wHighestCreditSetAmountHKD;
+		
+		private System.Nullable<decimal> _wHighestCreditUseAmountHKD;
+		
+		private System.Nullable<decimal> _wMonthEndCreditAmountHKD;
+		
+		private System.Nullable<decimal> _wMonthEndExpiredMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wMonthEndNonExpiredMarkerAmountHKD;
+		
+		private System.Nullable<decimal> _wReturnMarkerAmountHKD;
+		
+		private System.Nullable<int> _wExpiredCount;
+		
+		private System.Nullable<decimal> _wRollingAndCreditRatio;
+		
+		public SUNCRM_GetAgentCreditV2MthDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHighestCreditSetAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHighestCreditSetAmountHKD
+		{
+			get
+			{
+				return this._wHighestCreditSetAmountHKD;
+			}
+			set
+			{
+				if ((this._wHighestCreditSetAmountHKD != value))
+				{
+					this._wHighestCreditSetAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHighestCreditUseAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHighestCreditUseAmountHKD
+		{
+			get
+			{
+				return this._wHighestCreditUseAmountHKD;
+			}
+			set
+			{
+				if ((this._wHighestCreditUseAmountHKD != value))
+				{
+					this._wHighestCreditUseAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonthEndCreditAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMonthEndCreditAmountHKD
+		{
+			get
+			{
+				return this._wMonthEndCreditAmountHKD;
+			}
+			set
+			{
+				if ((this._wMonthEndCreditAmountHKD != value))
+				{
+					this._wMonthEndCreditAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonthEndExpiredMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMonthEndExpiredMarkerAmountHKD
+		{
+			get
+			{
+				return this._wMonthEndExpiredMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wMonthEndExpiredMarkerAmountHKD != value))
+				{
+					this._wMonthEndExpiredMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMonthEndNonExpiredMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMonthEndNonExpiredMarkerAmountHKD
+		{
+			get
+			{
+				return this._wMonthEndNonExpiredMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wMonthEndNonExpiredMarkerAmountHKD != value))
+				{
+					this._wMonthEndNonExpiredMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReturnMarkerAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wReturnMarkerAmountHKD
+		{
+			get
+			{
+				return this._wReturnMarkerAmountHKD;
+			}
+			set
+			{
+				if ((this._wReturnMarkerAmountHKD != value))
+				{
+					this._wReturnMarkerAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpiredCount", DbType="Int")]
+		public System.Nullable<int> wExpiredCount
+		{
+			get
+			{
+				return this._wExpiredCount;
+			}
+			set
+			{
+				if ((this._wExpiredCount != value))
+				{
+					this._wExpiredCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingAndCreditRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollingAndCreditRatio
+		{
+			get
+			{
+				return this._wRollingAndCreditRatio;
+			}
+			set
+			{
+				if ((this._wRollingAndCreditRatio != value))
+				{
+					this._wRollingAndCreditRatio = value;
 				}
 			}
 		}

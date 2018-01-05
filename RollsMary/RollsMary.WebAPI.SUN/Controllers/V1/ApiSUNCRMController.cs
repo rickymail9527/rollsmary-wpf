@@ -2081,8 +2081,108 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
+        #region 1.24 GetAgentCreditV2
+        [HttpPost] //GetAgentCreditV2
+        public AgentCreditV2Model GetAgentCreditV2(string token, string user_id, string agent_codein) {
+
+            AgentCreditV2Model _rtn = new AgentCreditV2Model();
+            SUNCRM_GetAgentCreditV2Result _header = new SUNCRM_GetAgentCreditV2Result();
+            List<SUNCRM_GetAgentCreditV2MthDtlResult> _dtlList = new List<SUNCRM_GetAgentCreditV2MthDtlResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+
+
+                    var task_SUNCRM_GetAgentCreditV2 = new Task<SUNCRM_GetAgentCreditV2Result>(() => _webApiInfo.SUNCRM_GetAgentCreditV2(agent_codein, ref __errMsg));
+                    var task_SUNCRM_GetAgentCreditV2MthDtl = new Task<List<SUNCRM_GetAgentCreditV2MthDtlResult>>(() => _webApiInfo.SUNCRM_GetAgentCreditV2MthDtl(agent_codein, ref __errMsg));
+
+                    task_SUNCRM_GetAgentCreditV2.Start();
+                    task_SUNCRM_GetAgentCreditV2MthDtl.Start();
+                    Task.WaitAll(task_SUNCRM_GetAgentCreditV2, task_SUNCRM_GetAgentCreditV2MthDtl);
+
+                    _header = task_SUNCRM_GetAgentCreditV2.Result;
+                    _dtlList = task_SUNCRM_GetAgentCreditV2MthDtl.Result;
+
+                    if (_header == null || _dtlList == null || _dtlList.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    } else {
+                        _rtn.wAgentCodeIn = _header.wAgentCodein;
+                        _rtn.wIOUContractNo = _header.wIOUContractNo;
+                        _rtn.wCommission_condition_tags = Getcommission_condition_tags(_header.wCommissionConditionType);
+                        _rtn.wLastMonthTotalRollingAmountHKD = _header.wLastMonthTotalRollingAmountHKD ?? 0;
+                        _rtn.wLastMonthAvgCheckInAmountHKD = _header.wLastMonthAvgCheckInAmountHKD ?? 0;
+                        _rtn.wTotalCreditAmountHKD = _header.wTotalCreditAmountHKD ?? 0;
+                        _rtn.wPresetCreditAmountHKD = _header.wPresetCreditAmountHKD ?? 0;
+
+                        _rtn.wMasterExpiredMarker = new AgentCreditV2MarkerModel {
+                            wMarkerAmonutHKD = _header.wAgentExpiredMarkerAmonutHKD ?? 0,
+                            wOperationMarkerAmountHKD = _header.wAgentExpiredOperationMarkerAmountHKD ?? 0,
+                            wOverseaMarkerAmountHKD = _header.wAgentExpiredOverseaMarkerAmountHKD ?? 0
+                        };
+
+                        _rtn.wMasterNonExpiredMarker = new AgentCreditV2MarkerModel {
+                            wMarkerAmonutHKD = _header.wAgentNonExpiredMarkerAmonutHKD ?? 0,
+                            wOperationMarkerAmountHKD = _header.wAgentNonExpiredOperationMarkerAmountHKD ?? 0,
+                            wOverseaMarkerAmountHKD = _header.wAgentNonExpiredOverseaMarkerAmountHKD ?? 0
+                        };
+
+                        _rtn.wSubExpiredMarker = new AgentCreditV2MarkerModel {
+                            wMarkerAmonutHKD = _header.wAgentDnExpiredMarkerAmonutHKD ?? 0,
+                            wOperationMarkerAmountHKD = _header.wAgentDnExpiredOperationMarkerAmountHKD ?? 0,
+                            wOverseaMarkerAmountHKD = _header.wAgentDnExpiredOverseaMarkerAmountHKD ?? 0
+                        };
+
+                        _rtn.wSubNonExpiredMarker = new AgentCreditV2MarkerModel {
+                            wMarkerAmonutHKD = _header.wAgentDnNonExpiredMarkerAmonutHKD ?? 0,
+                            wOperationMarkerAmountHKD = _header.wAgentDnNonExpiredOperationMarkerAmountHKD ?? 0,
+                            wOverseaMarkerAmountHKD = _header.wAgentDnNonExpiredOverseaMarkerAmountHKD ?? 0
+                        };
+
+                        foreach (SUNCRM_GetAgentCreditV2MthDtlResult _dtl in _dtlList) {
+                            if (_rtn.wPastSixMonthsCreditDetail == null) _rtn.wPastSixMonthsCreditDetail = new List<AgentCreditV2MonthDtl>();
+                            _rtn.wPastSixMonthsCreditDetail.Add(new AgentCreditV2MonthDtl {
+                                wYear = _dtl.wYearMth.Substring(0, 4),
+                                wMonth = _dtl.wYearMth.Substring(4, 2),
+                                wHighestCreditSetAmountHKD = _dtl.wHighestCreditSetAmountHKD ?? 0,
+                                wHighestCreditUseAmountHKD = _dtl.wHighestCreditUseAmountHKD ?? 0,
+                                wMonthEndCreditAmountHKD = _dtl.wMonthEndCreditAmountHKD ?? 0,
+                                wMonthEndExpiredMarkerAmountHKD = _dtl.wMonthEndExpiredMarkerAmountHKD ?? 0,
+                                wMonthEndNonExpiredMarkerAmountHKD = _dtl.wMonthEndNonExpiredMarkerAmountHKD ?? 0,
+                                wReturnMarkerAmountHKD = _dtl.wReturnMarkerAmountHKD ?? 0,
+                                wExpiredCount = _dtl.wExpiredCount ?? 0,
+                                wRollingAndCreditRatio = _dtl.wRollingAndCreditRatio ?? 0,
+                            });
+                        }
+                    }
+
+                }
+
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentCreditV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+        #endregion
+
         #region 1.2X GetAgentPerformanceV2
-        [HttpPost,HttpGet] //1.2X GetAgentPerformanceV2
+        [HttpPost, HttpGet] //1.2X GetAgentPerformanceV2
         public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
             _rtn.Code = SuccessCode;
@@ -2114,7 +2214,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-                } catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = _ex.Message;
             }
