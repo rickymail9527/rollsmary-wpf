@@ -4170,6 +4170,19 @@ namespace CRM.Data.Infos.Booking {
             }
         }
 
+        public void CheckRoomKeyPasscode(ref string _pKeyPasscode) {
+            _pKeyPasscode = string.Empty;
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _dc.GetRoomKeyPasscode(ref _pKeyPasscode).ToString();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRoomKeyPasscode", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #endregion
 
         #region Airticket by order no

@@ -12067,6 +12067,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 沒有銷售產品, 不可更改為- 完成.
+        /// </summary>
+        public static string msgInvalidData_NoSalesDtl_CompleteStatus {
+            get {
+                return ResourceManager.GetString("msgInvalidData_NoSalesDtl_CompleteStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼.
         /// </summary>
         public static string msgIsCertification {

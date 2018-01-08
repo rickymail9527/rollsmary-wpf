@@ -733,6 +733,21 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt) {
+            GetSMSSendToSunPeopleRp _rp = new GetSMSSendToSunPeopleRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSSendToSunPeople(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region Event Code

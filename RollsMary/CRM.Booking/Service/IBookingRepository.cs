@@ -240,6 +240,8 @@ namespace CRM.Booking.Service {
 
         Task<GetPassengerTravelDocsRp> GetPassengerTravelDocsAsync(GetPassengerTravelDocRt pGetPassengerTravelDocRt);
 
+        GetPassengerTravelDocsRp GetPassengerTravelDocs(GetPassengerTravelDocRt getPassengerTravelDocRt);
+
         #endregion Air Ticket
 
         #region Passenger Details
@@ -456,6 +458,8 @@ namespace CRM.Booking.Service {
         GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt GetRoomBookingLstRt);
 
         GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt);
+
+        void CheckRoomKeyPasscode(ref string pKeyPasscode);
         #endregion RoomBookingDetails
 
         #region Hote Booking

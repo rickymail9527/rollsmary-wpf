@@ -819,12 +819,12 @@ namespace CRM.Inventory.ViewModel {
             //供應商
             if (SelectedVendorName == null) {
                 if (!string.IsNullOrWhiteSpace(VendorName) && VendorLst != null && VendorLst.Count > 0) {
-                    if (VendorLst.Where(obj => obj.Title == VendorName).ToList().Count == 0) {
+                    if (VendorLst.Count(obj => obj.Title == VendorName) == 0) {
                         VendorName = string.Empty;
                         ShowMessage(DialogType.Warning, Lang.msgSupplierError);
                         return false;
                     } else {
-                        SelectedVendorName = VendorLst.Where(dl => dl.Title == VendorName).FirstOrDefault();
+                        SelectedVendorName = VendorLst.FirstOrDefault(dl => dl.Title == VendorName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(VendorName) && (VendorLst == null || VendorLst.Count == 0)) {
                     VendorName = string.Empty;
@@ -835,12 +835,12 @@ namespace CRM.Inventory.ViewModel {
             //入貨倉庫
             if (Selectedhouse == null) {
                 if (!string.IsNullOrWhiteSpace(HouseName) && WarehouseLst != null && WarehouseLst.Count > 0) {
-                    if (WarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
+                    if (WarehouseLst.Count(obj => obj.Title == HouseName) == 0) {
                         HouseName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wInWarehouse)));
                         return false;
                     } else {
-                        Selectedhouse = WarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                        Selectedhouse = WarehouseLst.FirstOrDefault(dl => dl.Title == HouseName);
                     }
                 } else if (!string.IsNullOrWhiteSpace(HouseName) && (WarehouseLst == null || WarehouseLst.Count == 0)) {
                     HouseName = string.Empty;
