@@ -12250,7 +12250,7 @@
     <value>殺數</value>
   </data>
   <data name="txtWinLossRatio" xml:space="preserve">
-    <value>累積殺數率</value>
+    <value>殺數率</value>
   </data>
   <data name="txtWinLossRatioLastMthTitle" xml:space="preserve">
     <value>殺數率 – 上月 / 開戶</value>
@@ -24406,7 +24406,7 @@
   <data name="txtExpired_NoExipired" xml:space="preserve">
     <value>過期/未過期</value>
   </data>
-<data name="txtCreditCommision" xml:space="preserve">
+  <data name="txtCreditCommision" xml:space="preserve">
     <value>批額/佣金條件</value>
   </data>
   <data name="typeCRMBAR_CREDITCOMMISSION_Core" xml:space="preserve">
@@ -24420,9 +24420,6 @@
   </data>
   <data name="txtMthAvgRolling" xml:space="preserve">
     <value>平均轉碼數(每月)</value>
-  </data>
-  <data name="txtWinLossRatio" xml:space="preserve">
-    <value>殺數率</value>
   </data>
   <data name="txtCreateAccount" xml:space="preserve">
     <value>開戶</value>
@@ -24495,33 +24492,6 @@
   </data>
   <data name="wBookingAgentRatio" xml:space="preserve">
     <value>預約戶比例</value>
-  </data>
-  <data name="txtRptMDAgentFollowMovementDtl" xml:space="preserve">
-    <value>[市場部系統]新代理跟進</value>
-  </data>
-  <data name="global_txtIpadWinLoss10k" xml:space="preserve">
-    <value>Ipad輸贏數(萬)</value>
-  </data>
-  <data name="txtxFailedTofind" xml:space="preserve">
-    <value>查詢不到</value>
-  </data>
-  <data name="global_msgInfoCannotSaveWithStatusOfStopOrComplete" xml:space="preserve">
-    <value>停用或完成的狀態下不能保存</value>
-  </data>
-  <data name="global_msgInfoSameMainInChargeWithAgentAndTeam" xml:space="preserve">
-    <value>同一戶口,同一跟進級別, 只有一個主跟進</value>
-  </data>
-  <data name="global_msgInfoSameStaffWithAgentAndTeam" xml:space="preserve">
-    <value>同一戶口,同一跟進級別, 不能有相同的跟員工</value>
-  </data>
-  <data name="txtCustInBlackListGetOrderErrorInfo" xml:space="preserve">
-    <value>黑名單客人不能開營運數</value>
-  </data>
-  <data name="global_msgInfoCustBlackList" xml:space="preserve">
-    <value>黑名單: {0} , 黑名單備註: {1}</value>
-  </data>
-  <data name="typePLACEV2TRIP_Core" xml:space="preserve">
-    <value>新增客戶旅程</value>
   </data>
   <data name="txtAccountMainStructure_Summary" xml:space="preserve">
     <value>戶口主結構(總結)</value>
@@ -24679,8 +24649,8 @@
   <data name="txtOwnerNotInPlace" xml:space="preserve">
     <value>戶主不在場</value>
   </data>
-    <data name="action_SKIP_type" xml:space="preserve">
-      <value>跳過</value>
+  <data name="action_SKIP_type" xml:space="preserve">
+    <value>跳過</value>
   </data>
   <data name="SMS_SHAREROLLING_COMPANYGROUP" xml:space="preserve">
     <value>轉碼日結(集團股東)</value>
@@ -24696,5 +24666,8 @@
   </data>
   <data name="wRelatedStaff" xml:space="preserve">
     <value>相關員工</value>
+  </data>
+  <data name="txtProgressOrUntreated" xml:space="preserve">
+    <value>跟進中&amp;待處理</value>
   </data>
 </root>

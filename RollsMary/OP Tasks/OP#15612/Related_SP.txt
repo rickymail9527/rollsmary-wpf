@@ -1,0 +1,8 @@
+[RollsMary].[spq].[GetComplaintLst]
+[Rollsmary].[spq].[GetComplaintByAgent]
+
+
+BEGIN TRAN
+	UPDATE mFunctionSearchPanel SET wVisDefault='N' WHERE wFunctionCd='GetComplaintLst'AND wFieldName='wYear'
+	UPDATE mFunctionSearchPanel SET wVisDefault='Y',wDefaultValue='PROGRESS|UNTREATED' WHERE wFunctionCd='GetComplaintLst' AND wFieldName='wComplaintStatus'
+ROLLBACK;
