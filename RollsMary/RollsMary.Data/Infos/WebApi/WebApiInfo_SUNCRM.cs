@@ -238,6 +238,25 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<SUNCRM_GetAgentRollingDtlResult> SUNCRM_GetAgentRollingDtl(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentRollingDtlResult> _rtnList = new List<SUNCRM_GetAgentRollingDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentRollingDtl(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentRollingDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<SUNCRM_GetAgentWinLossDtlResult> SUNCRM_GetAgentWinLossDtl(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentWinLossDtlResult> _rtnList = new List<SUNCRM_GetAgentWinLossDtlResult>();
             try {
