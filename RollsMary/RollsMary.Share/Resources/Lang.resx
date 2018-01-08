@@ -25029,5 +25029,8 @@
   </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
   <value>此電話號碼未有登錄apps</value>
-</data>
+  </data>
+  <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
+    <value>沒有銷售產品, 不可更改為- 完成</value>
+  </data>
 </root>
