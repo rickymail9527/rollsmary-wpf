@@ -215,6 +215,12 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            // Check wAuthIdentity
+            if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
+                ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
+                return false;
+            }
+
             // 鉅星新戶口格式
             if (
                  (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&
@@ -271,11 +277,6 @@ namespace RollsMary.Agent.ViewModel {
                     return false;
                 }
 
-                // Check wAuthIdentity
-                if (string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
-                    return false;
-                }
 
                 // Old ver.
                 //if (_level >= 3) {
