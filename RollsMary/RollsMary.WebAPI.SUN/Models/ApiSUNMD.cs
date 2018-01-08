@@ -78,7 +78,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
-        [JsonProperty(PropertyName = "requestUserId")]
+        //[JsonProperty(PropertyName = "requestUserId")]
+        [JsonProperty(PropertyName = "requestUserRid")] //OP#15713
         public string wUsrId { get; set; }
         [JsonProperty(PropertyName = "category")]
         public string wExpCategory { get; set; }
@@ -95,7 +96,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
-        [JsonProperty(PropertyName = "requestUserId")]
+        // [JsonProperty(PropertyName = "requestUserId")]
+        [JsonProperty(PropertyName = "requestUserRid")] //OP#15713
         public string wUsrId { get; set; }
     }
 
