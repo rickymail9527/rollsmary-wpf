@@ -715,7 +715,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         [HttpPost]//1.7 GetAgentGamingProductsV2
-        public GetAgentGamingProductsV2Model SUNCRM_GetAgentRollingDtl(string token, string user_id, string agent_codein) {
+        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
 
             GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
             List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
