@@ -445,6 +445,141 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     #endregion GetAgentGamingProducts
 
+    #region GetAgentGamingProductsV2
+    public class GetAgentGamingProductsV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "hasMacau")]
+        public char wHasMacau { get; set; }
+
+        [JsonProperty(PropertyName = "hasAustralia")]
+        public char wHasAustralia { get; set; }
+
+        [JsonProperty(PropertyName = "hasManila")]
+        public char wHasManila { get; set; }
+
+        [JsonProperty(PropertyName = "hasKorea")]
+        public char wHasKorea { get; set; }
+
+        [JsonProperty(PropertyName = "hasVietnam")]
+        public char wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasForeign")]
+        public char wHasForeign { get; set; }
+
+        [JsonProperty(PropertyName = "hasCNY")]
+        public char wHasCNY { get; set; }
+
+        [JsonProperty(PropertyName = "lastSixMonthsProductDetail")]
+        public List<lastSixMonthsProductDetail> wLastSixMonthsProductDetail { get; set; }
+
+        [JsonProperty(PropertyName = "pastProductDetail")]
+        public List<pastProductDetail> wPastProductDetail { get; set; }
+
+    }
+
+    public class lastSixMonthsProductDetail {
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingAHKD")]
+        public decimal wRollingAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationAHKD")]
+        public decimal wRollingOperationAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetAHKD")]
+        public decimal wRollingTelebetAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBHKD")]
+        public decimal wRollingBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBHKD")]
+        public decimal wRollingOperationBHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBHKD")]
+        public decimal wRollingTelebetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingACNY")]
+        public decimal wRollingACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationACNY")]
+        public decimal wRollingOperationACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetACNY")]
+        public decimal wRollingTelebetACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBCNY")]
+        public decimal wRollingBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBCNY")]
+        public decimal wRollingOperationBCNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBCNY")]
+        public decimal wRollingTelebetBCNY { get; set; }
+    }
+
+    public class pastProductDetail {
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAHKD")]
+        public decimal wRollingAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationAHKD")]
+        public decimal wRollingOperationAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetAHKD")]
+        public decimal wRollingTelebetAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBHKD")]
+        public decimal wRollingBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBHKD")]
+        public decimal wRollingOperationBHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBHKD")]
+        public decimal wRollingTelebetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingACNY")]
+        public decimal wRollingACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationACNY")]
+        public decimal wRollingOperationACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetACNY")]
+        public decimal wRollingTelebetACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBCNY")]
+        public decimal wRollingBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBCNY")]
+        public decimal wRollingOperationBCNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBCNY")]
+        public decimal wRollingTelebetBCNY { get; set; }
+
+    }
+    #endregion GetAgentGamingProductsV2
+
     #region GetAgentCreditHistory
     public class GetAgentCreditHistoryModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "wAgentCodeIn")]
