@@ -16,13 +16,30 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private CellStyle _selectedStyle = new CellStyle();
 
+        private CellStyle _non_selectedStyle = new CellStyle();
+
+        private CellStyle _answerStyle = new CellStyle();
+
         public ExRptAccQueFormDataSum(NameValueCollection valCollect) {
             __valCollect = valCollect;
             base.InitParam();
+            _non_selectedStyle.WrapText = false;
+            _non_selectedStyle.Font = new ExcelFont {
+                Name = "新細明體",
+                Size = 220,
+            };
+
+            _selectedStyle.WrapText = false;
             _selectedStyle.FillPattern.SetPattern(FillPatternStyle.Solid, Color.Yellow, Color.Empty);
             _selectedStyle.Font = new ExcelFont {
                 Name = "新細明體",
-                Size = 220
+                Size = 220,
+            };
+
+            _answerStyle.HorizontalAlignment = HorizontalAlignmentStyle.Left;
+            _answerStyle.Font = new ExcelFont {
+                Name = "新細明體",
+                Size = 220,
             };
         }
 
@@ -53,6 +70,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 string _companiesStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompanies, StatusType.ALL);
 
+                string _printCompStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, __compMainNo, StatusType.ALL);
+
                 List<GetRptAccQueFormDataSumResult> _AccQueFormSum = _info.GetRptAccQueFormDataSum(pFDate, pTDate, pVersion, pCompanies, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAccQueFormDataSum.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAccQueFormDataSum.xlsx");
@@ -61,12 +80,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //戶口資料表
                 _ws.Cells["A1"].Value = Lang.typeRACCQUEFORMSUM_Report;
-                _ws.Cells["B2"].Value = _companiesStr;
-                _ws.Cells["D2"].Value = pVersion;
+                _ws.Cells["B5"].Value = _companiesStr;
+                _ws.Cells["B2"].Value = pVersion;
                 _ws.Cells["B3"].Value = pFDate.Value.ToString(ConstantString.STR_DATE);
                 _ws.Cells["D3"].Value = pTDate.Value.ToString(ConstantString.STR_DATE);
+                _ws.Cells["B4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["D4"].Value = _printCompStr;
 
-                int _startRow = 5;
+                int _startRow = 7;
 
                 if (_AccQueFormSum.Count > 0 && _AccQueFormSum != null) {
                     int _rowNum = _startRow;
@@ -82,7 +103,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                             break;
                     }
 
-                    for (int i = 5; i < _rowNum; i++) {
+                    for (int i = 7; i < _rowNum; i++) {
                         _ws.Cells.GetSubrangeAbsolute(i - 1, 1, i - 1, 3).Merged = true;
                     }
 
@@ -105,8 +126,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ReportInfo _info = new ReportInfo();
 
             List<GetRptLookUpResult> QueAnsList = _info.GetRptLookUpList(string.Empty, pAnswerType, string.Empty, "").ToList();
-
-            _selectedStyle.WrapText = pQuestionNo == 4;
+            List<String> QueAnsFilter = string.IsNullOrEmpty(pAnswerFilter) ? new List<string>() : pAnswerFilter.Split(',').ToList();
+            List<GetRptAccQueFormDataSumResult> _ansCount = pAnswer.Where(a => a.wQuestionNo == pQuestionNo).ToList();
 
             //Q1 Summary
             if (pQuestionTitle.Contains("QUEST_V1")) {
@@ -116,20 +137,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 pCurrRowNo++;
                 _currRowStr = pCurrRowNo.ToString();
 
-                foreach (GetRptAccQueFormDataSumResult _ans in pAnswer.Where(a => a.wQuestionNo == pQuestionNo).ToList()) {
-                    _ws.Cells["A" + _currRowStr].Value = QueAnsList.Where(a => a.wCode == _ans.wAnswerType).FirstOrDefault().wTitle;
-                    _ws.Cells["B" + _currRowStr].Value = _ans.wCount;
+                foreach (GetRptLookUpResult _ans in QueAnsList.OrderBy(qal => qal.wSeqNo)) {
+                    _ws.Cells["A" + _currRowStr].Value = _ans.wTitle;
+                    _ws.Cells["B" + _currRowStr].Value = _ansCount.Where(a => _ans.wCode == a.wAnswerType).FirstOrDefault().wCount;
 
                     //Highlight Selected Answer
-                    if (pAnswerFilter.Contains(_ans.wAnswerType)) {
-                        _ws.Cells["A" + _currRowStr].Style = _selectedStyle;
-                    }
+                    _ws.Cells["A" + _currRowStr].Style = QueAnsFilter.Count() > 0 && QueAnsFilter.Where(f => f == _ans.wCode).Any() ? _selectedStyle : _non_selectedStyle;
+                    _ws.Cells["B" + _currRowStr].Style = _answerStyle;
 
                     pCurrRowNo++;
                     _currRowStr = pCurrRowNo.ToString();
                 }
             }
 
+            pCurrRowNo++;
             return pCurrRowNo;
         }
     }
