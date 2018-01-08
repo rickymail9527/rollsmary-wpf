@@ -397,7 +397,7 @@ namespace RollsMary.Agent.ViewModel {
         #region private functions
         private async void SaveData() {
             if (UcPhotoVM.NewPhoto && !string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossAgentCodeIn)) {
-                UcPhotoVM.wRefRID = Convert.ToInt64(AgentExtByAgentCodeIn.wMDBossAgentCodeIn);
+                //UcPhotoVM.wRefRID = Convert.ToInt64(AgentExtByAgentCodeIn.wMDBossAgentCodeIn);
                 UcPhotoVM.SaveFile(UcPhotoVM.wRefRID.ToString(), base.UpdateUserRid);
             }
 

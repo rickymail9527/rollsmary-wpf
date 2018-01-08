@@ -693,9 +693,9 @@ namespace RollsMary.Base.ViewModel {
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                Run_CloseCommand(true);
             }
-
-            Run_CloseCommand(true);
         }
 
         public void GenTransferGuid() {
