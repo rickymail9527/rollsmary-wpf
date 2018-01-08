@@ -196,7 +196,7 @@
     <value>匯出</value>
   </data>
   <data name="action_FIRST_SET_PWD_type" xml:space="preserve">
-    <value>FirstSetPwd</value>
+    <value>重置密碼</value>
   </data>
   <data name="action_FOLLOWCONTACT_type" xml:space="preserve">
     <value>MD原跟進接觸</value>
@@ -274,7 +274,7 @@
     <value>已解鎖</value>
   </data>
   <data name="action_RESET_PWD_type" xml:space="preserve">
-    <value>重置密碼</value>
+    <value>修改密碼</value>
   </data>
   <data name="action_RESET_type" xml:space="preserve">
     <value>重置</value>
@@ -25019,8 +25019,14 @@
     <value>MD轉介</value>
   </data>
   <data name="txtRealName" xml:space="preserve">
-  <value>實名</value>
-</data>
+    <value>實名</value>
+  </data>
+  <data name="action_CLICK_RESET_type" xml:space="preserve">
+    <value>按修改密碼</value>
+  </data>
+  <data name="action_CLICK_FIRST_SET_type" xml:space="preserve">
+    <value>按重置密碼</value>
+  </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
   <value>此電話號碼未有登錄apps</value>
 </data>

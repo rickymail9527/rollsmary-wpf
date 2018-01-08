@@ -223,6 +223,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 按重置密碼.
+        /// </summary>
+        public static string action_CLICK_FIRST_SET_type {
+            get {
+                return ResourceManager.GetString("action_CLICK_FIRST_SET_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 按修改密碼.
+        /// </summary>
+        public static string action_CLICK_RESET_type {
+            get {
+                return ResourceManager.GetString("action_CLICK_RESET_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人取匙.
         /// </summary>
         public static string Action_ClientCltKey {
@@ -439,7 +457,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to FirstSetPwd.
+        ///   Looks up a localized string similar to 重置密碼.
         /// </summary>
         public static string action_FIRST_SET_PWD_type {
             get {
@@ -700,7 +718,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 重置密碼.
+        ///   Looks up a localized string similar to 修改密碼.
         /// </summary>
         public static string action_RESET_PWD_type {
             get {
