@@ -520,6 +520,14 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public void CheckRoomKeyPasscode(ref string pKeyPasscode) {
+            try {
+                BookingInfo _info = new BookingInfo();
+                _info.CheckRoomKeyPasscode(ref pKeyPasscode);
+            } catch (Exception _ex) {
+            }
+        }
         #endregion
 
         #region Hotel/Room Allotment Daily Record

@@ -25027,4 +25027,10 @@
   <data name="action_CLICK_FIRST_SET_type" xml:space="preserve">
     <value>按重置密碼</value>
   </data>
+  <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
+  <value>此電話號碼未有登錄apps</value>
+  </data>
+  <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
+    <value>沒有銷售產品, 不可更改為- 完成</value>
+  </data>
 </root>

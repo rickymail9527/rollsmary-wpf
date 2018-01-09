@@ -604,7 +604,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wOutStockDt,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
@@ -614,7 +614,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wInStockDt,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {

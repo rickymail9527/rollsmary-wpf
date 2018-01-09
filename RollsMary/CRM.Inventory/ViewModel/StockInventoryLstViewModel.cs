@@ -582,7 +582,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 9999 , bIp = LoginInfo.wCurrentIp });
+                GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 9999, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetWarehouseLstResult result in _rp.wLst.ToList())
@@ -600,7 +600,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999 , bIp = LoginInfo.wCurrentIp });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
@@ -832,7 +832,7 @@ namespace CRM.Inventory.ViewModel {
                         IsVisPurchaseHist = Visibility.Visible;
                         //_u.wLst.ToList().ForEach(fe => fe.wPurchaseStatusName = RollsMary.Share.Utils.GetLangByKey("INVENTORY_PURCHASE_" + fe.wPurchaseStatus) ?? "");
                         _u.wLst.ToList().ForEach(fe => fe.wPurchaseStatusName = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_PURCHASE") && x.wCode.Equals(fe.wPurchaseStatus)).FirstOrDefault().wTitle ?? "");
-                        GetPurchaseDtlLstByItemResult[] _lst = _u.wLst;
+                        GetPurchaseDtlLstByItemResult[] _lst = _u.wLst.Where(fe => fe.wStatusDtl != 'T').ToArray();//fixed BUG 庫存查詢管理 - 采购如果沒有到收貨，在列表中就不應顯示
                         return _lst;
                     }
                 } else {

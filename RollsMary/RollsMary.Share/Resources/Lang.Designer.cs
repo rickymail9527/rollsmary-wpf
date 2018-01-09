@@ -5740,6 +5740,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 此電話號碼未有登錄apps.
+        /// </summary>
+        public static string global_msgSUNAPPS_INACTIVE {
+            get {
+                return ResourceManager.GetString("global_msgSUNAPPS_INACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不能修改系統資料.
         /// </summary>
         public static string global_msgSystemDataCannotAmend {
@@ -12054,6 +12063,15 @@ namespace RollsMary.Share.Resources {
         public static string msgInvalidData_NoPurchaseDtl_CompleteStatus {
             get {
                 return ResourceManager.GetString("msgInvalidData_NoPurchaseDtl_CompleteStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有銷售產品, 不可更改為- 完成.
+        /// </summary>
+        public static string msgInvalidData_NoSalesDtl_CompleteStatus {
+            get {
+                return ResourceManager.GetString("msgInvalidData_NoSalesDtl_CompleteStatus", resourceCulture);
             }
         }
         

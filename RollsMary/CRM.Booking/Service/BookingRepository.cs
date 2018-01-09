@@ -992,6 +992,12 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
+        public GetPassengerTravelDocsRp GetPassengerTravelDocs(GetPassengerTravelDocRt getPassengerTravelDocRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetPassengerTravelDocs(getPassengerTravelDocRt);
+            }
+        }
+
         /// <summary>
         /// Get booking airticket
         /// </summary>
@@ -2221,6 +2227,15 @@ namespace CRM.Booking.Service {
             return response;
         }
 
+        public void CheckRoomKeyPasscode(ref string pKeyPasscode) {
+            using (var client = CreateClient()) {
+                try {
+                    client.CheckRoomKeyPasscode(ref pKeyPasscode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
         #endregion "HotelRepository"
 
         #region "PrivatePlaneRepository"

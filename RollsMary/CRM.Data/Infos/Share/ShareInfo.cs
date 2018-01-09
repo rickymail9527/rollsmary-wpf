@@ -554,6 +554,22 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSMSSendToSunPeopleResult> GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt, ref string pMsg) {
+            List<GetSMSSendToSunPeopleResult> _rtnList = new List<GetSMSSendToSunPeopleResult>();
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSSendToSunPeople(pRt.pReqAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSSendToSunPeople", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region Event Code      

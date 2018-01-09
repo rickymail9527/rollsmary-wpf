@@ -214,6 +214,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingLstByHotelRid")]
         GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckRoomKeyPasscode")]
+        void CheckRoomKeyPasscode(ref string pKeyPasscode);
         #endregion
 
         #region HotelDailyCheckInRecord
