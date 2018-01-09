@@ -51776,7 +51776,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外團管理.
+        ///   Looks up a localized string similar to 海外開團管理.
         /// </summary>
         public static string typeFOREIGNTOURLST_Core {
             get {
@@ -51803,7 +51803,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外管理.
+        ///   Looks up a localized string similar to 海外SMS管理.
         /// </summary>
         public static string typeFOREIGNTRANLST_Core {
             get {

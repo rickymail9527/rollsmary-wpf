@@ -13783,7 +13783,7 @@
     <value>SMS查詢(海外)</value>
   </data>
   <data name="typeFOREIGNTOURLST_Core" xml:space="preserve">
-    <value>海外團管理</value>
+    <value>海外開團管理</value>
   </data>
   <data name="typeFOREIGNTRANDTLV2_Core" xml:space="preserve">
     <value>海外記錄V2</value>
@@ -13792,7 +13792,7 @@
     <value>海外記錄</value>
   </data>
   <data name="typeFOREIGNTRANLST_Core" xml:space="preserve">
-    <value>海外管理</value>
+    <value>海外SMS管理</value>
   </data>
   <data name="typeFOREIGN_Core" xml:space="preserve">
     <value>海外</value>
