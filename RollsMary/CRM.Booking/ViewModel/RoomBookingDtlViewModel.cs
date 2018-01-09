@@ -961,7 +961,7 @@ namespace CRM.Booking.ViewModel {
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
                 if (__ucTaskSheetLstViewModel == null) {
-                    __ucDocumentLstViewModel = new UcDocumentLstViewModel(new Share.Service.ShareRepository());
+                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository());
                     __ucTaskSheetLstViewModel.PropertyChanged += __ucTaskSheetLstViewModel_PropertyChanged;
                 }
 

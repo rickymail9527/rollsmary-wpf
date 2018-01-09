@@ -511,14 +511,6 @@ namespace CRM.Share.ViewModel.Popup {
                         _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
                 }
 
-                // 添加發送到 sunpeople 的功能 navin --2018-01-05
-                GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wRecordCount > 0) {
-                    string _names = string.Join(",", _rp.wLst.Select(p => p.wADAccount));
-                    _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
-                }
-                // end 添加發送到 sunpeople 的功能 navin --2018-01-05
-
                 if (!string.IsNullOrEmpty(_sendGrp))
                     _sendGrp += ";";
                 _sendGrp += _sendNumber;
@@ -580,6 +572,51 @@ namespace CRM.Share.ViewModel.Popup {
             RollsMary.SMS.ViewModel.SMSProcess sms = new RollsMary.SMS.ViewModel.SMSProcess();
             string _u = string.Empty;
             _u = await sms.SendSMS(_rt);
+
+            // 添加發送到 sunpeople 的功能 navin --2018-01-05
+            GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+            if (_rp != null && _rp.wRecordCount > 0) {
+                string _names = string.Join(",", _rp.wLst.Select(p => p.wADAccount));
+                _eSMSTelDtlLst.Clear();
+                __eSMSLst.Clear();
+                _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
+
+                RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wDate = DateTime.UtcNow.AddHours(8),
+                    wCurDateTime = DateTime.UtcNow.AddHours(8),
+                    wMessage = wMessage,
+                    wSendGrp = _names,
+                    wAgentLevel = 99,
+                    wRelatedAgentCodeIn = "",
+                    wSendDateTime = DateTime.UtcNow.AddHours(8),
+                    wShift = LoginInfo.wInputShift,
+                    wType = SelectedTemplateType,            //      __SmsTemplateType.ToString(),
+                    wStatus = _smsStatusBase,
+                    wRoomId = null,
+                    wIsSentUpLvl = 'N',
+                    wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
+                    wReferRid = __ReferRid,
+                    wActionDt = null,  //__SMSActionDt,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wSendType = "MANAGE"
+                };
+
+                __eSMSLst.Add(_sundata);
+
+                RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
+                    pDataSMS = __eSMSLst,
+                    pDataSMSMsg = __smsMsgLst,
+                    pMainCompNo = LoginInfo.wCompNo,
+                    pDataSMSTelDtl = _eSMSTelDtlLst
+                };
+                _u = string.Empty;
+                _u = await sms.SendSMS(_sunRt);
+            }
+            // end 添加發送到 sunpeople 的功能 navin --2018-01-05
 
             if (_u == "OK") {
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
