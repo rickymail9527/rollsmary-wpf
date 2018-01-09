@@ -25006,5 +25006,11 @@
   <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
     <value>直接授信MARKER天期報表</value>
   </data>
-  
+  <data name="txtHasRealCustName" xml:space="preserve">
+    <value>有實名登記客人名稱</value>
+  </data>
+  <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
+    <value>場面V2(舊版)</value>
+ </data>
+
 </root>

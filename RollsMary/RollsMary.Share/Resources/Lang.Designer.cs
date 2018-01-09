@@ -26499,6 +26499,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有實名登記客人名稱.
+        /// </summary>
+        public static string txtHasRealCustName {
+            get {
+                return ResourceManager.GetString("txtHasRealCustName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有旅程.
         /// </summary>
         public static string txtHasTrip {
@@ -54184,6 +54193,15 @@ namespace RollsMary.Share.Resources {
         public static string typePLACEDTLCHGRPT_Report {
             get {
                 return ResourceManager.GetString("typePLACEDTLCHGRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面V2(舊版).
+        /// </summary>
+        public static string typePLACEMANGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePLACEMANGEMENT_Core", resourceCulture);
             }
         }
         

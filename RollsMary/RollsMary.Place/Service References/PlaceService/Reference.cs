@@ -31200,6 +31200,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsShowSubCustomerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31243,6 +31246,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCheckInInfoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wChipCodeField;
@@ -31460,6 +31466,9 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wWinLossColorField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -31467,6 +31476,19 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsShowSubCustomer {
+            get {
+                return this.IsShowSubCustomerField;
+            }
+            set {
+                if ((this.IsShowSubCustomerField.Equals(value) != true)) {
+                    this.IsShowSubCustomerField = value;
+                    this.RaisePropertyChanged("IsShowSubCustomer");
+                }
             }
         }
         
@@ -31661,6 +31683,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wCardCodeField, value) != true)) {
                     this.wCardCodeField = value;
                     this.RaisePropertyChanged("wCardCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCheckInInfo {
+            get {
+                return this.wCheckInInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCheckInInfoField, value) != true)) {
+                    this.wCheckInInfoField = value;
+                    this.RaisePropertyChanged("wCheckInInfo");
                 }
             }
         }
@@ -32597,6 +32632,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wWinLossColor {
+            get {
+                return this.wWinLossColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wWinLossColorField, value) != true)) {
+                    this.wWinLossColorField = value;
+                    this.RaisePropertyChanged("wWinLossColor");
                 }
             }
         }

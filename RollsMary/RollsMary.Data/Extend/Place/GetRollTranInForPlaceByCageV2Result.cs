@@ -71,5 +71,49 @@ namespace RollsMary.Data.DataContext.PlaceContext {
                 _wIsSelected = value;
             }
         }
+
+        private bool _IsShowSubCustomer;
+        [DataMember]
+        public bool IsShowSubCustomer {
+            get {
+
+                return _IsShowSubCustomer;
+            }
+            set {
+                _IsShowSubCustomer = value;
+            }
+        }
+
+        private string _wWinLossColor;
+        [DataMember]
+        public string wWinLossColor {
+            get {
+                string _wWinLossColor = "Black";
+
+                if (wCustWinLoss != null && wCustWinLoss < 0) _wWinLossColor = "#3cc0a9";
+                else if (wCustWinLoss != null && wCustWinLoss > 0) _wWinLossColor = "#f15454";
+                return _wWinLossColor;
+            }
+            set {
+                _wWinLossColor = value;
+            }
+        }
+
+        private string _wCheckInInfo;
+        [DataMember]
+        public string wCheckInInfo {
+            get {
+
+                return _wCheckInInfo;
+            }
+            set {
+                _wCheckInInfo = value;
+            }
+        }
+
+
+
+
+
     }
 }

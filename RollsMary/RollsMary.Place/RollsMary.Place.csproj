@@ -115,6 +115,7 @@
     <Compile Include="ViewModel\MDContactNotesViewModel.cs" />
     <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
     <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
+    <Compile Include="ViewModel\PlaceV2ViewModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerAddTravelModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerTravelMeetUpViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -153,6 +154,9 @@
     </Compile>
     <Compile Include="View\PlaceCustDtlViewV2.xaml.cs">
       <DependentUpon>PlaceCustDtlViewV2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PlaceV2View.xaml.cs">
+      <DependentUpon>PlaceV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpCustomerAddTravelView.xaml.cs">
       <DependentUpon>PopUpCustomerAddTravelView.xaml</DependentUpon>
@@ -626,6 +630,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PlaceCustDtlViewV2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PlaceV2View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
