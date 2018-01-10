@@ -1319,6 +1319,12 @@ namespace RollsMary.Queue.Infos {
                                     _smsDataObj = _SMSAgentTranLog;
                                 }
 
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wLineGrp)) {
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTRAN.ToString() + "_" + _SMSAgentTranLog.wLineGrp);
+                                } else {
+                                    ManageSMSTypeList.Add(_smsType);
+                                }
+
                                 break;
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                                 #region SMS_AGENT_FOLLOW_UPD
