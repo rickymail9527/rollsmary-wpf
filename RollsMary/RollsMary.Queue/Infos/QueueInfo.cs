@@ -1310,8 +1310,8 @@ namespace RollsMary.Queue.Infos {
                                 _smsTemplateType = SMSTemplateType.SMS_AGENTTRAN;
                                 _smsType = SMSTemplateType.SMS_AGENTTRAN.ToString();
 
-                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
-                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(_SMSAgentTranLog.wAgentCodeIn).FirstOrDefault();
                                     _EasyBetAgentDaily.wWrittenLang = _agent.wWrittenLang;
                                     _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                     _smsEbolaKey = "tranlog";
@@ -1452,7 +1452,9 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                                SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            }
                             _telStr = "";
                             foreach (eSMSTelDtl _tel in _SMSTelDtl) {
                                 if (!string.IsNullOrEmpty(_telStr))
