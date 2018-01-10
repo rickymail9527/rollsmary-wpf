@@ -1032,7 +1032,7 @@ namespace RollsMary.Place.ViewModel {
             foreach (var item in GetRollTranPlaceAgentPhotoLst) {
                 foreach (var CustItem in this.CustomerLst) {
                     if (CustItem.GetRollTranInForPlaceByCageV2Lst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).Any()) {
-                        (from p in CustItem.GetRollTranInForPlaceByCageV2Lst where p.wAgentCodeIn == item.wAgentCodeIn select p).ToList().ForEach(x => x.wPhotoImage = LoadImage(item.wFileData, true));
+                        (from p in CustItem.GetRollTranInForPlaceByCageV2Lst where p.wAgentCodeIn == item.wAgentCodeIn select p).ToList().ForEach(x => x.wPhotoImage = LoadImage(item.wFileData, true, item.wAgentCodeIn));
                         break;
                     }
 
@@ -1206,54 +1206,63 @@ namespace RollsMary.Place.ViewModel {
             return _rtn;
         }
 
-        private BitmapImage LoadImage(Binary imageBin, bool IsUseWaterMark) {
-            BitmapImage wPhoto;
+        private BitmapImage LoadImage(Binary imageBin, bool IsUseWaterMark, string pAgentCodeIn) {
+            BitmapImage wPhoto = wDefaultPhoto;
 
             byte[] imageData = imageBin.Bytes;
+            try {
+                if (IsUseWaterMark) {
+                    var _image = new BitmapImage();
 
-            if (IsUseWaterMark) {
-                var _image = new BitmapImage();
-
-                BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
-                bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
+                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
 
 
-                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                MemoryStream memoryStream = new MemoryStream();
+                    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                    MemoryStream memoryStream = new MemoryStream();
 
-                encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                encoder.Save(memoryStream);
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    encoder.Save(memoryStream);
 
-                memoryStream.Position = 0;
-                _image.BeginInit();
-                _image.StreamSource = memoryStream;
-                _image.EndInit();
+                    memoryStream.Position = 0;
+                    _image.BeginInit();
+                    _image.StreamSource = memoryStream;
+                    _image.EndInit();
 
-                wPhoto = _image;
-            } else {
-                var defaultImage = new Image {
-                    Source = new BitmapImage(
-                        new Uri(
-                            "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
-                };
-                wPhoto = defaultImage.Source as BitmapImage;
+                    wPhoto = _image;
+                } else {
+                    var defaultImage = new Image {
+                        Source = new BitmapImage(
+                            new Uri(
+                                "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+                    };
+                    wPhoto = defaultImage.Source as BitmapImage;
 
-                if (imageBin != null) {
+                    if (imageBin != null) {
 
-                    if (imageData == null || imageData.Length == 0) return null;
-                    var image = new BitmapImage();
-                    using (var mem = new MemoryStream(imageData)) {
-                        mem.Position = 0;
-                        image.BeginInit();
-                        image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
-                        image.CacheOption = BitmapCacheOption.OnLoad;
-                        image.UriSource = null;
-                        image.StreamSource = mem;
-                        image.EndInit();
+                        if (imageData == null || imageData.Length == 0) return null;
+                        var image = new BitmapImage();
+                        using (var mem = new MemoryStream(imageData)) {
+                            mem.Position = 0;
+                            image.BeginInit();
+                            image.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+                            image.CacheOption = BitmapCacheOption.OnLoad;
+                            image.UriSource = null;
+                            image.StreamSource = mem;
+                            image.EndInit();
+                        }
+                        wPhoto = image;
                     }
-                    wPhoto = image;
-                }
 
+                }
+            } catch (Exception ex) {
+
+                __repository.Add_ErrorLog(new Add_ErrorLogRt {
+                    pCompNo = -1,
+                    pMainCompNo = LoginInfo.wCompMainNo,
+                    pFormID = Share.Global.Constants.ViewModelCode.PLACEV2,
+                    pError = "Function Name: 'LoadImage', wAgentCodeIn: " + pAgentCodeIn + ", " + ex.Message
+                });
             }
 
             return wPhoto;
@@ -1863,7 +1872,7 @@ namespace RollsMary.Place.ViewModel {
 
                 GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetRollTranInForPlaceByCageV2Result)pData).wAgentCodeIn });
                 if (_u.wRecordCount > 0) {
-                    ((GetRollTranInForPlaceByCageV2Result)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
+                    ((GetRollTranInForPlaceByCageV2Result)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true, ((GetRollTranInForPlaceByCageV2Result)pData).wAgentCodeIn);
                 } else {
 
                     ((GetRollTranInForPlaceByCageV2Result)pData).wMDBossPhotoImage = defaultImage.Source as BitmapImage;

@@ -1566,6 +1566,20 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _info.Add_ErrorLog(pRt, ref _msg);
+            } catch (Exception _ex) {
+
+            }
+
+        }
+
+
     }
 
 

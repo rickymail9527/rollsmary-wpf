@@ -377,6 +377,7 @@
                                                        GridLinesVisibility="None"
                                                        EnableColumnVirtualization="True"
                                                        EnableRowVirtualization="True"
+                                                       IsSynchronizedWithCurrentItem="True"
                                                        SelectedItem="{Binding Path=DataContext.SelectedRollTranInForPlaceByCageV2, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                                                        ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD}"
                                                        >

@@ -12777,6 +12777,65 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Add_ErrorLogRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class Add_ErrorLogRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pErrorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pFormIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pMainCompNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                this.pCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pError {
+            get {
+                return this.pErrorField;
+            }
+            set {
+                this.pErrorField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pFormID {
+            get {
+                return this.pFormIDField;
+            }
+            set {
+                this.pFormIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pMainCompNo {
+            get {
+                return this.pMainCompNoField;
+            }
+            set {
+                this.pMainCompNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranByCompRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranByCompRp : RollsMary.Base.BaseService.BaseListRp {
@@ -38318,6 +38377,12 @@ namespace RollsMary.Place.PlaceService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgentAuthByCodeIn", ReplyAction="http://tempuri.org/IPlaceService/GetAgentAuthByCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(RollsMary.Place.PlaceService.GetAgentAuthByCodeInRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/Add_ErrorLog", ReplyAction="http://tempuri.org/IPlaceService/Add_ErrorLogResponse")]
+        void Add_ErrorLog(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/Add_ErrorLog", ReplyAction="http://tempuri.org/IPlaceService/Add_ErrorLogResponse")]
+        System.Threading.Tasks.Task Add_ErrorLogAsync(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -39221,6 +39286,14 @@ namespace RollsMary.Place.PlaceService {
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(RollsMary.Place.PlaceService.GetAgentAuthByCodeInRt pRt) {
             return base.Channel.GetAgentAuthByCodeInAsync(pRt);
+        }
+        
+        public void Add_ErrorLog(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt) {
+            base.Channel.Add_ErrorLog(pRt);
+        }
+        
+        public System.Threading.Tasks.Task Add_ErrorLogAsync(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt) {
+            return base.Channel.Add_ErrorLogAsync(pRt);
         }
     }
 }

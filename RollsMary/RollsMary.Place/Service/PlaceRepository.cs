@@ -1544,5 +1544,19 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            using (var _client = CreateClient()) {
+                try {
+
+                    _client.Add_ErrorLog(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+        }
+
+
     }
 }
