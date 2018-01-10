@@ -1176,6 +1176,7 @@ namespace CRM.Booking.ViewModel {
             UcBookingDateVM.wCancelDate = DateTime.Now;
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UcBookingDateVM.Status = VisaBookingStatus;
             StatusText = GetStatusTextFromCode(VisaBookingStatus);
             //StatusUpdate(VisaBookingStatus);
@@ -1208,6 +1209,7 @@ namespace CRM.Booking.ViewModel {
             UcBookingDateVM.IsCancelVisible = false;
             StatusText = GetStatusTextFromCode(VisaBookingStatus);
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             CalculateTotalAmount();
             if (PassengerInfoListData != null && PassengerInfoListData.Count > 0)
                 Quantity = PassengerInfoListData.Where(obj => obj.wPassengerBookingStatus == "P" || obj.wPassengerBookingStatus == "C").Count();
@@ -1258,6 +1260,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "RF";
             StatusText = GetStatusTextFromCode(VisaBookingStatus);
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UcBookingDateVM.Status = VisaBookingStatus;
             //ShowMessage(DialogType.Information, Lang.msg_SelectCancelReason);
             //StatusUpdate(VisaBookingStatus);
@@ -1342,6 +1345,7 @@ namespace CRM.Booking.ViewModel {
                     StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "UQ");
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "UQ";
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     UcBookingDateVM.Status = VisaBookingStatus;
                     StatusText = GetStatusTextFromCode(VisaBookingStatus);
                     //StatusUpdate(VisaBookingStatus);

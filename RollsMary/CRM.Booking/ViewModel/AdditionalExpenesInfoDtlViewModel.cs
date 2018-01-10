@@ -722,6 +722,7 @@ namespace CRM.Booking.ViewModel {
                     ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "C";
                     ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt = 0;
                     ucAdditionalExpensesDtlVM.ExpenseStatusId = "C";
+                    UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     //CHECKE 必填项
                     if (!ValidateCommonBooking() || !ValidateAdditionalExpensesDtl()) {
                         ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = tempBookingStatus;
@@ -738,6 +739,7 @@ namespace CRM.Booking.ViewModel {
                     ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = "RF";
                     ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "RF";
                     ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
                     ucAdditionalExpensesDtlVM.ExpenseStatusId = "RF";
                     ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Refunded";
@@ -758,6 +760,7 @@ namespace CRM.Booking.ViewModel {
             ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = "CL";
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "CL";
             ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
             ucAdditionalExpensesDtlVM.ExpenseStatusId = "CL";
             ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Cancelled";
@@ -790,6 +793,7 @@ namespace CRM.Booking.ViewModel {
                     ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingStatus = "UQ";
                     ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "UQ";
                     ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
                     ucAdditionalExpensesDtlVM.ExpenseStatusId = "UQ";
                     ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Unqualified";
