@@ -25033,4 +25033,7 @@
   <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
     <value>沒有銷售產品, 不可更改為- 完成</value>
   </data>
+  <data name="txtIsForeginGrp" xml:space="preserve">
+    <value>外團操作(是/否)</value>
+  </data>
 </root>
