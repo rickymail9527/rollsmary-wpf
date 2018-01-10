@@ -27,11 +27,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wLogDesc { get; set; }
 
-        public System.Nullable<System.DateTime> wUpdDt { get; set; }
+        public DateTime wUpdDt { get; set; }
 
         public string wDataCodeStr {
             get {
-                return Global.OptionLst.TranLogTableOptLst.Options.Find(m => m.Key == wDataCode).Title;
+                return "戶口";
             }
         }
 
