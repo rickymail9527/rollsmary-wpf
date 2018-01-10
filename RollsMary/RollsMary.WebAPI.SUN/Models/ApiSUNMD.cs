@@ -85,6 +85,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wExpCategory { get; set; }
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "regionCD")]
+        public string wRegionCD { get; set; }
     }
 
     public class EditActivityRt {
@@ -421,6 +423,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wExpCategory { get; set; }
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "regionCD")]
+        public string wRegionCD { get; set; }
     }
 
     public class SetAgentDatingProcessRt {
