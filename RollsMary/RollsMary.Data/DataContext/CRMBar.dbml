@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.CRMBarContext" ContextNamespace="RollsMary.Data.DataContext.CRMBarContext" Class="CRMBarDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiGet.SUNCRM_GetAgentCheckIn" Method="SUNCRM_GetAgentCheckIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCheckInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgCheckinStayInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgCheckinAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCheckinCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCheckIn_tags" Method="SUNCRM_GetAgentCheckIn_tags">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCheckIn_tagsResult">
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCodeIn" Method="SUNCRM_GetAgentCodeIn">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="SUNCRM_GetAgentCodeInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCredit" Method="SUNCRM_GetAgentCredit">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCreditResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="wIsHighDeposit" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCommCondition" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTtlRealOutStanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlRealOutStanding_OD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlRealOutStanding_N" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCredit_tags" Method="SUNCRM_GetAgentCredit_tags">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCredit_tagsResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentExpenses" Method="SUNCRM_GetAgentExpenses">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentExpensesResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAvgExpAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD_eat" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD_stay" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD_tran" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD_shop" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmountHKD_entertain" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSuggestRefuneAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentFollow" Method="SUNCRM_GetAgentFollow">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentFollowResult">
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhone" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentGamingProducts" Method="SUNCRM_GetAgentGamingProducts">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentGamingProductsResult">
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wHasLocation" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasCNY" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasAPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasBPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasOperate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHasTelb" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentImage" Method="SUNCRM_GetAgentImage">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentImageResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentType_tags" Method="SUNCRM_GetAgentType_tags">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentType_tagsResult">
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentTreeView" Method="SUNCRM_GetAgentTreeView">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentTreeViewResult">
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSubAgentCnt_Agent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSubAgentCnt_Player" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wUpAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentWinLossDtl" Method="SUNCRM_GetAgentWinLossDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentWinLossDtlResult">
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wWinLossRatio_LastMth" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPerformance" Method="SUNCRM_GetAgentPerformance">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentPerformanceResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentTypeAP" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wHighestRollgHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAvgRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossRatioLastMth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsHighDepositCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsSeniorAc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsSPappCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPerformance_Rolling" Method="SUNCRM_GetAgentPerformance_Rolling">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pAgentTypeAP" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="SUNCRM_GetAgentPerformance_RollingResult">
+      <Column Name="wRank" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="Char(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentProfile" Method="SUNCRM_GetAgentProfile">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentProfileResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgent_identity" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgent_identity_dtl" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentTypeAP" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wLang1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wBirthDiffDate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateDateDiff" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsNewRegistered" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRelationAc" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wLastHLDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMDBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentShoppingRecord" Method="SUNCRM_GetAgentShoppingRecord">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SUNCRM_GetAgentShoppingRecordResult">
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wWarehouseName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentLastActivity" Method="SUNCRM_GetAgentLastActivity">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentLastActivityResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLastTranDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLastTranAction_Title" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wLastTranAction_TextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLastTranAction_BGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLastCheckinDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLastCheckinDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLastCheckinAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastCheckinWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastCheckinRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCRMCompTimes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCRMCompAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDWTimesLastYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckinTimesLastYear" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckinTimesAll" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingHKDLastYear" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingHKDAll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKDLastYear" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKDAll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCheckinActivities" Method="SUNCRM_GetAgentCheckinActivities">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCheckinActivitiesResult">
+      <Column Name="wCustWinLossTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(24,10)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(24,10)" CanBeNull="true" />
+      <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsTelb" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsOperate" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentCheckinActivitiesDtl" Method="SUNCRM_GetAgentCheckinActivitiesDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentCheckinActivitiesDtlResult">
+      <Column Name="wCustWinLossTranRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wTime" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentFavoriteVIPHotel" Method="SUNCRM_GetAgentFavoriteVIPHotel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentFavoriteVIPHotelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo_R1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo_R2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo_R3" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo_R4" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo_R5" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCName_R1" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName_R2" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName_R3" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName_R4" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName_R5" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCheckin_R1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckin_R2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckin_R3" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckin_R4" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCheckin_R5" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wHotelName_R1" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName_R2" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName_R3" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName_R4" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName_R5" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelCheckin_R1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelCheckin_R2" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelCheckin_R3" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelCheckin_R4" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelCheckin_R5" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentSchedule" Method="SUNCRM_GetAgentSchedule">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentScheduleResult">
+      <Column Name="wDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentComment" Method="SUNCRM_GetAgentComment">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="SUNCRM_GetAgentCommentResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wSubject" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentMeetUp" Method="SUNCRM_GetAgentMeetUp">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentMeetUpResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSubject" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wMeetUpStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentMeetUpDtl" Method="SUNCRM_GetAgentMeetUpDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentMeetUpDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wComment" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wSubject" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPreferenceAndInterest" Method="SUNCRM_GetAgentPreferenceAndInterest">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentPreferenceAndInterestResult">
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemType" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentActivityDate" Method="SUNCRM_GetAgentActivityDate">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetAgentActivityDateResult">
+      <Column Name="wLastGamingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastContactStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wLastComplainStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextGamingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextContactStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextBookingStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wNextComplainStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentScheduleByDate" Method="SUNCRM_GetAgentScheduleByDate">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNCRM_GetAgentScheduleByDateResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIsOnFloor" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCategoryType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategoryDetailType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRegionLstStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Master" Method="SUNCRM_GetAgentPreferenceAndInterestV2_Master">
+    <ElementType Name="SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult">
+      <Column Name="wPreferenceCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsOthers" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentPreferenceAndInterestV2_Details" Method="SUNCRM_GetAgentPreferenceAndInterestV2_Details">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult">
+      <Column Name="wPreferenceCd" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

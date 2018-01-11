@@ -1,0 +1,149 @@
+﻿<local:BaseCore x:Class="CRM.Other.View.PointsTradingHistoryDtlView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
+        xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+        xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+        mc:Ignorable="d ignore">
+
+    <DockPanel LastChildFill="True">
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style x:Key="flatButton" TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="Blue" />
+                    <Setter Property="Cursor" Value="Hand" />
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal" >
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" >
+                    <StackPanel Orientation="Horizontal" Margin="10,5,0,0" HorizontalAlignment="Left">
+                        <TextBlock Text="{x:Static lang:Lang.typePOINTSTRADINGHISTORYDTL_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+
+                    </StackPanel>
+                </StackPanel>
+
+            </StackPanel>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <convert:CRMDateConverter x:Key="DateConverterKey" />
+                    <convert:BoolToVisibilityConverter x:Key="VisiblityConverter"/>
+                    <convert:CRMStatusToVisibilityConverter x:Key="StatusToVisibilityConverter"/>
+                    <convert:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter"/>
+                </DockPanel.Resources>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel.Resources>
+                        <Style x:Key="BigLabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="MinWidth" Value="100" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="200"/>
+                        </Style>
+                    </StackPanel.Resources>
+                    <StackPanel Orientation="Vertical">
+                        <!--Row 3-->
+                        <StackPanel Orientation="Vertical">
+
+                            <!--Details-->
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal">
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPointsType}"></TextBlock>
+                                        <ComboBox ItemsSource="{Binding PointsTypeLst}" SelectedValue="{Binding SelectedPointsType, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTradingType}"></TextBlock>
+                                        <ComboBox ItemsSource="{Binding TradingTypeLst}" SelectedValue="{Binding SelectedTradingType, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
+                                    </StackPanel>                                   
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPointTrading}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                 Text="{Binding wPoint, Mode=TwoWay,
+                                                 StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTargetDiscount}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                 Text="{Binding wDiscountRatio, Mode=TwoWay,
+                                                 StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <StackPanel Orientation="Horizontal" Width="220" Visibility="{Binding VisCurrCode}">
+                                            <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}"></TextBlock>
+                                            <ComboBox SelectedValue="{Binding wCurrCode}" SelectedValuePath="wCurrCode" DisplayMemberPath="wCName" ItemsSource="{Binding CurrCodeResult}"/>
+                                        </StackPanel>
+                                    </StackPanel>                                    
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5" IsEnabled="False">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtTransactionValue}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                 Text="{Binding PointsTradingHistoryResultData.wMoneyAmt, Mode=TwoWay,
+                                                 StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </StackPanel>                                   
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock   Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wProfitAmt}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                    Text="{Binding PointsTradingHistoryResultData.wProfit, Mode=TwoWay,
+                                                    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPaymentStatus}"></TextBlock>
+                                        <ComboBox ItemsSource="{Binding PaymentStatusLst}" SelectedValue="{Binding SelectedPaymentStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxMultiple}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" HorizontalAlignment="Left"
+                                            Text="{Binding PointsTradingHistoryResultData.wRemark, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

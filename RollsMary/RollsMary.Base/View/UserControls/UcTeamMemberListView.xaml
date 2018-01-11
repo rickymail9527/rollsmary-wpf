@@ -1,0 +1,281 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcTeamMemberListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    d:DesignHeight="2000"
+    d:DesignWidth="1500"
+    mc:Ignorable="d ignore">
+
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyTeamCtrl" />
+        <converter:BoolToMDChartTopColumnColorConverter x:Key="BoolToMDChartTopColumnColorConverter" />
+    </local:BaseCore.Resources>
+
+    <StackPanel Background="White">
+
+
+        <!--  Captail Detail  -->
+        <Border
+            Margin="10,10,10,0"
+            BorderBrush="#347bcc"
+            BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="False">
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    DockPanel.Dock="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource TextStyle_CRMDashboardListHeader}" Text="{Binding wTitle}" />
+                </StackPanel>
+
+                <!--<Button Style="{StaticResource ButtonStyle_Detail}" DockPanel.Dock="Right"></Button>-->
+            </DockPanel>
+        </Border>
+        <AdornerDecorator>
+            <b:ListViewEx
+                Margin="10"
+                b:AdornerBehaviour.Control="{StaticResource BusyTeamCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.DataSortAtTop="wRole"
+                ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                ItemsSource="{Binding GetMDTeamAnalysisLst}"
+                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                >
+                <b:ListViewEx.View>
+                    <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                        <GridViewColumn>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid MinWidth="130" HorizontalAlignment="Left">
+                                        <Rectangle
+                                            Width="130"
+                                            Height="30"
+                                            Fill="#eff9ff" />
+
+                                        <TextBlock
+                                            MinWidth="100"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontWeight="Bold"
+                                            Style="{StaticResource TextStyle_Data_V2}"
+                                            Text="{Binding wUsrCName}" />
+
+                                        <Button
+                                            Width="28"
+                                            Height="28"
+                                            MinWidth="28"
+                                            MinHeight="28"
+                                            Padding="2"
+                                            HorizontalAlignment="Right"
+                                            HorizontalContentAlignment="Right"
+                                            Command="{Binding Path=DataContext.getMDTeamContact, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}">
+
+                                            <Button.Template>
+                                                <ControlTemplate>
+                                                    <Border x:Name="border" Background="Transparent">
+                                                        <Image
+                                                            Width="22"
+                                                            Height="22"
+                                                            RenderOptions.BitmapScalingMode="HighQuality"
+                                                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/iconContact.png"
+                                                            Stretch="Fill" />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+                        <!--wTotalRollingMarker			
+                        wTotalRollingReturnM			
+                        wTotalRollingOperate			
+                        wTotalRollingCNY				
+                        wTotalRollingCash				
+                        
+                        wTotalRollingRatio			
+                        
+                        
+                        wTotalOverSeaRolling			
+                        wTotalForeignTourCnt			
+                        wCurrentMonthNewAgentCnt		
+                        wCurrentMonthNewAgentRolling	
+                        
+                        wCurrentMonthNewMarkerAgentCnt
+                        wRetentionRatio				
+                        wBookingAgentRatio-->
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCompliance}" DisplayMemberBinding="{Binding wTargetMeet}"/>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingMarker_10M}">    
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingMarker, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingReturnM_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingReturnM, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingReturnM, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingOperate_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingOperate, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingOperate, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingCNY_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingCNY, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingCNY, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingCash_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingCash, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingCash, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtRetentionRatio}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wRetentionRatio, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetRetentionRatio, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txttmpRollingMultiple}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalRollingRatio, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalRollingRatio, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtBookingAgentRatio}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wBookingAgentRatio, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetBookingAgentRatio, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalOverSeaRolling_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalOverSeaRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalOverSeaRolling, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalForeignTourCnt}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wTotalForeignTourCnt, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetTotalForeignTourCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentMonthNewAgentCnt}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wCurrentMonthNewAgentCnt, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetCurrentMonthNewAgentCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentMonthNewAgentRolling_10M}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wCurrentMonthNewAgentRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetCurrentMonthNewAgentRolling, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentMonthNewMarkerAgentCnt}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding wCurrentMonthNewMarkerAgentCnt, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                   Foreground="{Binding wIsMeetCurrentMonthNewMarkerAgentCnt, Converter={StaticResource BoolToMDChartTopColumnColorConverter}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </StackPanel>
+
+</local:BaseCore>
+

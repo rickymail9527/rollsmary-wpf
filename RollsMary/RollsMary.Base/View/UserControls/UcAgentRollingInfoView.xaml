@@ -1,0 +1,48 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcAgentRollingInfoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:design="clr-namespace:RollsMary.Base.Design"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:base="clr-namespace:RollsMary.Base"
+        mc:Ignorable="d ignore">
+
+    <Grid>
+        <StackPanel>
+            <StackPanel ScrollViewer.CanContentScroll="True">
+                <b:ListViewEx ItemsSource="{Binding AgentRollingInfoData}" ScrollViewer.CanContentScroll="True" Width="Auto" 
+                              base:ListViewBehavior.HideColumns="{Binding HideColumns}">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.wIOUOutstanding}" DisplayMemberBinding="{Binding wIOUOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCompGroupRollDailyAmt}" DisplayMemberBinding="{Binding wRollDailyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                            <!--Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCompGroupRollMothlyAmt}" DisplayMemberBinding="{Binding wRollMothlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRollCageAmt}" DisplayMemberBinding="{Binding wRollCageDailyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/> <!--StringFormat='yy-MM-dd HH:mm'}"-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRollCageMonthlyAmt}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="Txt" Text="{Binding wRollCageMonthlyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                                Foreground="{Binding wRollCageMonthlyAmt, Converter={converter:ComparisonToValueConverter CompareType=LT, TrueValue={StaticResource RedColorBrush}, FalseValue={StaticResource GreenColorBrush}}, ConverterParameter=0}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </StackPanel>
+            <!--<StackPanel>
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>-->
+        </StackPanel>
+    </Grid>
+</local:BaseCore>
