@@ -1232,7 +1232,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 lst.Add(new comment_list() {
                     wStatus = _m.wStatus,
                     wContent = _m.wContent,
-                    wCrtBy = _m.wCrtBy,
+                    wCrtBy = _m.wCrtCName,
                     wCrtDt = _m.wCrtDt,
                     wSubject = _m.wSubject,
                     wType = _m.wType,
