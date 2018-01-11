@@ -2330,6 +2330,7 @@
       <Column Name="wOverdueHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wIsCertification" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPlaceCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="wPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPenaltyHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -2379,6 +2380,7 @@
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wIsCertification" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPlaceCustCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wUserCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wGroupAllTotal_Real" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />

@@ -1040,7 +1040,7 @@ namespace RollsMary.Place.ViewModel {
 
             }
 
-
+            GetRollTranPlaceAgentPhotoLst = new List<GetRollTranPlaceAgentPhotoResult>();
 
         }
 

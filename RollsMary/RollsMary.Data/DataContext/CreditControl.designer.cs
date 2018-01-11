@@ -14064,7 +14064,7 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -15448,7 +15448,7 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -29478,6 +29478,8 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 		
 		private System.Nullable<char> _wIsCertification;
 		
+		private string _wPlaceCustCName;
+		
 		private string _wRemark;
 		
 		private System.Nullable<decimal> _wPenalty;
@@ -29840,6 +29842,22 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlaceCustCName", DbType="NVarChar(50)")]
+		public string wPlaceCustCName
+		{
+			get
+			{
+				return this._wPlaceCustCName;
+			}
+			set
+			{
+				if ((this._wPlaceCustCName != value))
+				{
+					this._wPlaceCustCName = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(1000)")]
 		public string wRemark
 		{
@@ -30071,6 +30089,8 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 		private string _wCustCName;
 		
 		private System.Nullable<char> _wIsCertification;
+		
+		private string _wPlaceCustCName;
 		
 		private string _wUserCName;
 		
@@ -30494,6 +30514,22 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 				if ((this._wIsCertification != value))
 				{
 					this._wIsCertification = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlaceCustCName", DbType="NVarChar(50)")]
+		public string wPlaceCustCName
+		{
+			get
+			{
+				return this._wPlaceCustCName;
+			}
+			set
+			{
+				if ((this._wPlaceCustCName != value))
+				{
+					this._wPlaceCustCName = value;
 				}
 			}
 		}
