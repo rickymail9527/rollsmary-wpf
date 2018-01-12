@@ -233,6 +233,7 @@
     <Compile Include="RequestModels\Booking\GetAddExpDetailsByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpensesByRowIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketDetailsByPackageIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />

@@ -917,6 +917,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAgentHoldAmount_ByCurrCode_CRMRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAgentIdentityRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetAirportListForBookingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

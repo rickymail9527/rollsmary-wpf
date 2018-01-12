@@ -5703,6 +5703,22 @@ namespace CRM.Data.Infos.Booking {
             return list;
         }
 
+        public List<GetAgentIdentityResult> GetAgentIdentity(GetAgentIdentityRt pRt, ref string pMsg) {
+            List<GetAgentIdentityResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetAgentIdentity(pRt.pAgentCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("BookingInfo.GetAgentIdentity", e);
+            }
+
+            return list;
+        }
+
         #endregion
     }
 }

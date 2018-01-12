@@ -2035,6 +2035,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCode, pDate, pPageSize, pPageNum);
 			return ((ISingleResult<GetHotelRoomRequestSummaryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentIdentity")]
+		public ISingleResult<GetAgentIdentityResult> GetAgentIdentity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode);
+			return ((ISingleResult<GetAgentIdentityResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentAuthList_ByAgentCodeInResult
@@ -87084,6 +87091,158 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wRoomName != value))
 				{
 					this._wRoomName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentIdentityResult
+	{
+		
+		private System.Nullable<int> _wShareLevel;
+		
+		private System.Nullable<int> _wAgentLevel;
+		
+		private System.Nullable<char> _wIsCapital;
+		
+		private System.Nullable<char> _wDirectCredit;
+		
+		private System.Nullable<char> _wIsCredit;
+		
+		private string _wAgentType;
+		
+		private System.Nullable<char> _wIsDownLevel;
+		
+		private string _wAgentIdentity;
+		
+		public GetAgentIdentityResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareLevel", DbType="Int")]
+		public System.Nullable<int> wShareLevel
+		{
+			get
+			{
+				return this._wShareLevel;
+			}
+			set
+			{
+				if ((this._wShareLevel != value))
+				{
+					this._wShareLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
+		public System.Nullable<int> wAgentLevel
+		{
+			get
+			{
+				return this._wAgentLevel;
+			}
+			set
+			{
+				if ((this._wAgentLevel != value))
+				{
+					this._wAgentLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCapital", DbType="Char(1)")]
+		public System.Nullable<char> wIsCapital
+		{
+			get
+			{
+				return this._wIsCapital;
+			}
+			set
+			{
+				if ((this._wIsCapital != value))
+				{
+					this._wIsCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDirectCredit", DbType="Char(1)")]
+		public System.Nullable<char> wDirectCredit
+		{
+			get
+			{
+				return this._wDirectCredit;
+			}
+			set
+			{
+				if ((this._wDirectCredit != value))
+				{
+					this._wDirectCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCredit", DbType="Char(1)")]
+		public System.Nullable<char> wIsCredit
+		{
+			get
+			{
+				return this._wIsCredit;
+			}
+			set
+			{
+				if ((this._wIsCredit != value))
+				{
+					this._wIsCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsDownLevel", DbType="Char(1)")]
+		public System.Nullable<char> wIsDownLevel
+		{
+			get
+			{
+				return this._wIsDownLevel;
+			}
+			set
+			{
+				if ((this._wIsDownLevel != value))
+				{
+					this._wIsDownLevel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentIdentity", DbType="VarChar(20)")]
+		public string wAgentIdentity
+		{
+			get
+			{
+				return this._wAgentIdentity;
+			}
+			set
+			{
+				if ((this._wAgentIdentity != value))
+				{
+					this._wAgentIdentity = value;
 				}
 			}
 		}

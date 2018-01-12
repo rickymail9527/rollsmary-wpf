@@ -3406,6 +3406,12 @@ namespace CRM.Booking.Service {
                 return _client.GetRollingAndWinLossForThreeMonth(pRt);
             }
         }
+
+        public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentIdentity(pRt);
+            }
+        }
         #endregion
     }
 }

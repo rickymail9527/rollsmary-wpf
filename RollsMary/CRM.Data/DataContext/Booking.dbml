@@ -6866,4 +6866,17 @@
       <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentIdentity" Method="GetAgentIdentity">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="GetAgentIdentityResult">
+      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsCapital" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wDirectCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsCredit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIsDownLevel" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
