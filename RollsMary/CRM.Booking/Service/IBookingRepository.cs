@@ -300,6 +300,8 @@ namespace CRM.Booking.Service {
 
         Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pGetBookingFerryRt);
 
+        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt);
+
         Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt);
 
         Task<GetBookingFerryTicketsAllotmentLstRp> GetBookingFerryTicketsAllotmentLstAsync(GetBookingFerryTicketsAllotmentLstRt pGetBookingFerryTicketsAllotmentLstRt);

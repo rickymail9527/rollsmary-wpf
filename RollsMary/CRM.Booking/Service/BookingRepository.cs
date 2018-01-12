@@ -1310,6 +1310,12 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="pGetBookingFerryRt"></param>
         /// <returns></returns>
+        public GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBookingFerryLst(pGetBookingFerryRt);
+            }
+        }
+
         public async Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt) {
             GetBookingFerryLstRp _rtn = new GetBookingFerryLstRp();
             using (var _client = CreateClient()) {
@@ -1321,7 +1327,6 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
-
         /// <summary>
         /// Get booking Ferry Ticket Allotment List.
         /// </summary>
