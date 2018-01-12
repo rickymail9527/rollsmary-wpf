@@ -1,15 +1,25 @@
-﻿using CRM.Booking.Helper;
+﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper;
 using CRM.Booking.Model;
+using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Global;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
+using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public class RoomRequestSummaryViewModel : MvvmObserver {
+        private string __deptCd;
+        private DateTime __reqDate = DateTime.Now.Date;
+        private bool __isInitial = true;
+        private BackgroundWorker __bgWorker;
+        private IBookingRepository __repository;
+
         private PageNavigatorViewModel __pageVM;
         public PageNavigatorViewModel PageVM {
             get {
@@ -40,6 +50,23 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private ObservableCollection<Option> __hotelLst;
+        public ObservableCollection<Option> HotelLst {
+            get { return __hotelLst; }
+            private set { this.SetValue(ref __hotelLst, value); }
+        }
+
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
+            set {
+                if (this.SetValue(ref __selectedHotel, value))
+                    this.NotifyPropertyChanged(nameof(SelectedHotelRid));
+            }
+        }
+
+        public long? SelectedHotelRid => this.SelectedHotel?.KeyID;
+
         private ObservableCollection<RoomRequestSummaryModel> __roomRequestSummaryLst;
         public ObservableCollection<RoomRequestSummaryModel> RoomRequestSummaryLst {
             get { return __roomRequestSummaryLst ?? (__roomRequestSummaryLst = new ObservableCollection<RoomRequestSummaryModel>()); }
@@ -47,7 +74,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public RoomRequestSummaryViewModel() {
+            this.__repository = new BookingRepository();
+        }
+
+        public void OnLoaded(object sender, RoutedEventArgs e) {
             this.LoadData();
+        }
+
+        public void SetDepartment(string deptCd) {
+            this.__deptCd = deptCd;
+        }
+
+        public void SetRequestDate(DateTime reqDate) {
+            this.__reqDate = reqDate.Date;
         }
 
         public void ExpandedButton_Checked(object sender, RoutedEventArgs e) {
@@ -57,89 +96,74 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.IsExpandedAll = false;
         }
 
-        private void LoadData() {
-            List<RoomRequestSummaryModel> _roomAllotmentLst = null;
+        public void LoadData() {
+            ObservableCollection<Option> _hoteLst = null;
+            GetRoomRequestSummaryLstRp _roomReqSummaryRp = null;
 
-            BgWorker.DoWork(
-                () => Parallel.Invoke(
-                    () => _roomAllotmentLst = this.LoadData(this.PageVM.PageNum, this.PageVM.PageSize)
-                ),
-                () => this.LoadHotelRoomDataCallback(_roomAllotmentLst),
+            this.__bgWorker?.CancelAsync();
+            this.__bgWorker = BgWorker.DoWork(
+                () => {
+                    _hoteLst = this.__isInitial ? this.LoadHotelData() : null;
+                    _roomReqSummaryRp = this.LoadRoomRequestSummaryData(this.__deptCd, this.__reqDate, this.PageVM.PageNum, this.PageVM.PageSize);
+                },
+                () => {
+                    this.LoadHotelRoomDataCallback(_roomReqSummaryRp, this.SelectedHotel?.KeyID <= 0);
+                    this.LoadHotelDataCallback(_hoteLst);
+
+                    this.__isInitial = false;
+                },
                 e => { }
             );
         }
 
-        private List<RoomRequestSummaryModel> LoadData(int pageNum, int pageSize) {
-            List<RoomRequestSummaryModel> roomAllotmentLst = null;
-
-            //if (pageNum > 0 && pageSize > 0) 
-            {
-                roomAllotmentLst = new List<RoomRequestSummaryModel>();
-
-                var room = new RoomRequestSummaryModel { Title = "星際酒店" };
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel {
-                    Title = "標準雙人房",
-                    RoomRequestAmt = 1,
-                    RoomAllotmentAmt = 1,
-                    RoomCompletedAmt = 1
-                });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "豪華雙人房" });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "行政套房" });
-
-                roomAllotmentLst.Add(room);
-
-                room = new RoomRequestSummaryModel { Title = "永利酒店" };
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel {
-                    Title = "標準雙人房",
-                    RoomRequestAmt = 4,
-                    RoomAllotmentAmt = 2,
-                    RoomCompletedAmt = 1
-                });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "豪華雙人房" });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "行政套房" });
-
-                roomAllotmentLst.Add(room);
-
-                room = new RoomRequestSummaryModel { Title = "美高米酒店" };
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel {
-                    Title = "標準雙人房",
-                    RoomRequestAmt = 4,
-                    RoomAllotmentAmt = 2,
-                    RoomCompletedAmt = 1
-                });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "豪華雙人房" });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "行政套房" });
-
-                room = new RoomRequestSummaryModel { Title = "永利皇宮酒店" };
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel {
-                    Title = "標準雙人房",
-                    RoomRequestAmt = 4,
-                    RoomAllotmentAmt = 2,
-                    RoomCompletedAmt = 1
-                });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "豪華雙人房" });
-                room.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel { Title = "行政套房" });
-
-                roomAllotmentLst.Add(room);
-            }
-
-            return roomAllotmentLst;
+        private ObservableCollection<Option> LoadHotelData() {
+            return BaseViewModel.GetHotel();
         }
 
-        private void LoadHotelRoomDataCallback(IEnumerable<RoomRequestSummaryModel> roomAllotmentLst, bool sumHotelRoomLst = true) {
+        private void LoadHotelDataCallback(ObservableCollection<Option> hotelLst) {
+            if (this.__isInitial)
+                this.HotelLst = hotelLst;
+        }
+
+        private GetRoomRequestSummaryLstRp LoadRoomRequestSummaryData(string pDeptCd, DateTime pDate, int pPageNum, int pPageSize) {
+            var _rt = new GetRoomRequestSummaryLstRt {
+                bPageNum = pPageNum > 0 ? pPageNum : 1,
+                bPageSize = pPageSize > 0 ? pPageSize : 20,
+                pDeptCode = pDeptCd,
+                pDate = pDate,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return this.__repository.GetRoomRequestSummaryLst(_rt);
+        }
+
+        private void LoadHotelRoomDataCallback(GetRoomRequestSummaryLstRp rp, bool sumHotelRoomLst = true) {
             this.RoomRequestSummaryLst.Clear();
 
-            if (roomAllotmentLst?.Any() == true) {
+            if (rp?.wLst?.Any() == true) {
+                var lst = rp.wLst.GroupBy(item => new { item.wHotelRid, item.wHotelName }).Select(group => new RoomRequestSummaryModel {
+                    Title = group.Key.wHotelName,
+                    //RoomAllotmentAmt = group.Sum(item => item.wAllotmentQty ?? 0),
+                    //RoomRequestAmt = group.Sum(item => item.wRequestCount ?? 0),
+                    //RoomCompletedAmt = group.Sum(item => item.wCompletedCount ?? 0),
+                    RoomRequestSummaryLst = new ObservableCollection<RoomRequestSummaryModel>(group.Select(item => new RoomRequestSummaryModel {
+                        Title = item.wRoomName,
+                        RoomAllotmentAmt = item.wAllotmentQty ?? 0,
+                        RoomRequestAmt = item.wRequestCount ?? 0,
+                        RoomCompletedAmt = item.wCompletedCount ?? 0
+                    }))
+                }).ToList();
+
                 // 計算所有酒店房間配額等信息，不能刪掉
                 if (sumHotelRoomLst)
                     this.RoomRequestSummaryLst.Add(new RoomRequestSummaryModel {
                         Title = Lang.txtAllHotelRoomTitle,
-                        RoomAllotmentAmt = roomAllotmentLst.Sum(item => item.RoomAllotmentAmt),
-                        RoomRequestAmt = roomAllotmentLst.Sum(item => item.RoomRequestAmt),
-                        RoomCompletedAmt = roomAllotmentLst.Sum(item => item.RoomCompletedAmt)
+                        RoomAllotmentAmt = lst.Sum(item => item.RoomAllotmentAmt),
+                        RoomRequestAmt = lst.Sum(item => item.RoomRequestAmt),
+                        RoomCompletedAmt = lst.Sum(item => item.RoomCompletedAmt)
                     });
 
-                this.RoomRequestSummaryLst.AddRange(roomAllotmentLst);
+                this.RoomRequestSummaryLst.AddRange(lst);
             }
         }
     }

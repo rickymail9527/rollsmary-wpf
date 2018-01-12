@@ -12,6 +12,11 @@
     d:DesignHeight="700"
     d:DesignWidth="747"
     mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <ei:CallMethodAction MethodName="OnLoaded" TargetObject="{Binding}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -37,34 +42,50 @@
                 FontSize="16"
                 Foreground="#FF3A3F4B"
                 Text="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=Title, Mode=OneWay}" />
-            <Border
+            <ComboBox
                 Width="200"
                 Height="35"
                 Margin="10,0"
                 Background="White"
-                CornerRadius="4"
-                DockPanel.Dock="Right">
-                <DockPanel>
-                    <Button
-                        Width="35"
-                        Height="35"
-                        Margin="0"
-                        Background="Transparent"
-                        DockPanel.Dock="Right"
-                        Style="{StaticResource StandardButtonStyle}">
-                        <Path Style="{StaticResource FilterPathStyle}" />
-                    </Button>
-                    <TextBox
-                        Padding="10,0"
-                        VerticalContentAlignment="Center"
-                        Background="{x:Null}"
-                        BorderBrush="{x:Null}"
-                        BorderThickness="0"
-                        Foreground="#FF3A3F4B"
-                        Text="所有酒店"
-                        TextWrapping="NoWrap" />
-                </DockPanel>
-            </Border>
+                DockPanel.Dock="Right"
+                IsEditable="False"
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding HotelLst, Mode=OneWay, IsAsync=True}"
+                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}"
+                SelectedIndex="0">
+                <ComboBox.Style>
+                    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                        <Style.Resources>
+                            <Style TargetType="{x:Type ToggleButton}">
+                                <Setter Property="OverridesDefaultStyle" Value="True" />
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Focusable" Value="False" />
+                                <Setter Property="ClickMode" Value="Press" />
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                <DockPanel>
+                                                    <Border DockPanel.Dock="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                                        <Path Style="{StaticResource FilterPathStyle}" />
+                                                    </Border>
+                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                </DockPanel>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Style.Resources>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
         </DockPanel>
         <DockPanel Height="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=SummaryListHeight, Mode=OneWay}">
             <DockPanel.Style>

@@ -113,7 +113,7 @@
                                 Style="{StaticResource StandardButtonStyle}">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="Click">
-                                        <ei:CallMethodAction MethodName="UpdateDataButton_Click" TargetObject="{Binding}" />
+                                        <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
                                 <StackPanel Orientation="Horizontal">
@@ -240,18 +240,19 @@
                                 <ColumnDefinition Width="10*" />
                             </Grid.ColumnDefinitions>
                             <!--  RoomRequestSummary  -->
+                            <!-- DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件 -->
                             <StackPanel Grid.Column="0">
                                 <local:RoomRequestSummaryView
                                     x:Name="RoomRequestSummary"
                                     Title="2018-01-08 全部酒店"
-                                    DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay, IsAsync=True}"/>
+                                    DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}"/>
                             </StackPanel>
                             <!--  Calendar  -->
                             <StackPanel Grid.Column="2">
                                 <local:CalendarView
                                     x:Name="Calendar"
                                     Title="全部酒店"
-                                    DataContext="{Binding CalendarVM, Mode=OneWay, IsAsync=True}"
+                                    DataContext="{Binding CalendarVM, Mode=OneWay}"
                                     IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
                             </StackPanel>
                         </Grid>
@@ -259,7 +260,7 @@
                             <local:RoomRequestView
                                 x:Name="RoomRequest"
                                 Title="2018-01-08 客戶列表（全部酒店）"
-                                DataContext="{Binding RoomRequestVM, Mode=OneWay, IsAsync=True}" />
+                                DataContext="{Binding RoomRequestVM, Mode=OneWay}" />
                         </DockPanel>
                     </DockPanel>
                 </Border>

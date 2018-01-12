@@ -428,8 +428,8 @@
                         SnapsToDevicePixels="True">
                         <Grid SnapsToDevicePixels="true">
                             <ToggleButton
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 Content="{TemplateBinding SelectionBoxItem}"
                                 ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
@@ -491,7 +491,7 @@
                                 <Grid SnapsToDevicePixels="true">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="26" />
+                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <TextBox
                                         x:Name="PART_EditableTextBox"
@@ -594,9 +594,13 @@
                 <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="AllowDrop" Value="True" />
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Background" Value="Red" />
                 <Setter Property="BorderBrush" Value="{x:Null}" />
                 <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="2,0"/>
+                <Setter Property="CaretBrush" Value="Black"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type TextBox}">

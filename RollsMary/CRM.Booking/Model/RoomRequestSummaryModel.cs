@@ -15,6 +15,13 @@ namespace CRM.Booking.Model {
                 }
                 return __roomRequestSummaryLst;
             }
+            set {
+                if (this.SetValue(ref __roomRequestSummaryLst, value)) {
+                    if (value != null) {
+                        value.CollectionChanged += (sender, e) => this.HotelRoomLst_CollectionChanged(e.OldItems, e.NewItems);
+                    }
+                }
+            }
         }
 
         private void HotelRoomLst_CollectionChanged(IList oldItems, IList newItems) {

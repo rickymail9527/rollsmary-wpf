@@ -19,9 +19,9 @@ namespace CRM.Booking.Helper {
             bgWorker.RunWorkerCompleted += (sender, e) => {
                 if (!e.Cancelled) {
                     if (ex != null)
-                        exception?.BeginInvoke(ex, null, null);
+                        exception?.Invoke(ex);
                     else
-                        callback?.BeginInvoke(null, null);
+                        callback?.Invoke();
                 }
             };
             bgWorker.RunWorkerAsync();

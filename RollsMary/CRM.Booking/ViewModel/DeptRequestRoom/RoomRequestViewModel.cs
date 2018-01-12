@@ -6,6 +6,8 @@ using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class RoomRequestViewModel : MvvmObserver {
+        private string __deptCd;
+
         private bool __isExpandedAll;
         public bool IsExpandedAll {
             get { return __isExpandedAll; }
@@ -25,6 +27,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public RoomRequestViewModel() {
             this.RoomRequestLst.Add(new RoomRequestModel<RoomResponseViewModel> { RowId = 1, IsExpanded = true, AgentCode_Display = "(AA) 001組1111", AgentCode_CName = "李四", RequestNo = "000000001", IsEdit = true });
             this.RoomRequestLst.Add(new RoomRequestModel<RoomResponseViewModel> { DeptCd = "CS", AgentCode_Display = "(AA) 001組2222", AgentCode_CName = "張三", RequestNo = "000000002" });
+        }
+
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+
+        }
+
+        public void SetDepartment(string deptCd) {
+            this.__deptCd = deptCd;
         }
 
         #region Events

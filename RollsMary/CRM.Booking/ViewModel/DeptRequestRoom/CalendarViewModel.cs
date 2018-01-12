@@ -3,11 +3,13 @@ using Microstar.Navigator.MvvmSharp;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : MvvmObserver {
-        private bool isUpdating;
+        private bool __isUpdating;
+        private string __deptCd;
 
         private DateTime __sysDate;
         public DateTime SystemDate {
@@ -66,11 +68,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.MaxYearMonth = new DateTime(2099, 12, 1);
             this.SystemDate = DateTime.Now.Date;
             this.YearMonth = DateTime.Now.Date;
+            // 在此处初始化Calendar，不要放在OnLoaded
             this.SetYearMonth(year, month);
         }
 
+        public void OnLoaded(object sender, RoutedEventArgs e) {
+
+        }
+
+        public void SetDepartment(string deptCd) {
+            this.__deptCd = deptCd;
+        }
+
         public void AddMonths(int months) {
-            if (!isUpdating) {
+            if (!__isUpdating) {
                 this.YearMonth = this.YearMonth.AddMonths(months);
                 this.UpdateCalendar(this.YearMonth);
             }
@@ -78,7 +89,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void Calendar_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             if (this.SelectedScheduleDate != null && this.SelectedScheduleDate.Date.Month != this.YearMonth.Month) {
-                if (!isUpdating) {
+                if (!__isUpdating) {
                     this.YearMonth = new DateTime(this.SelectedScheduleDate.Date.Year, this.SelectedScheduleDate.Date.Month, 1);
                     this.UpdateCalendar(this.YearMonth);
                 }
@@ -92,14 +103,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (month < 1 || month > 12)
                 throw new ArgumentOutOfRangeException("Invalid month which must between 1 and 12.");
 
-            if (!isUpdating) {
+            if (!__isUpdating) {
                 this.YearMonth = new DateTime(year, month, 1);
                 this.UpdateCalendar(this.YearMonth);
             }
         }
 
         private void UpdateCalendar(DateTime yearMonth) {
-            isUpdating = true;
+            __isUpdating = true;
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
             var startDateTime = dt.AddDays(-(int)dt.DayOfWeek);
@@ -123,7 +134,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             else
                 this.SelectedScheduleDate = this.Dates.FirstOrDefault(item => item.Date == this.SelectedDate) ?? (this.Dates.FirstOrDefault(item => item.Date == DateTime.Now.Date && item.Date.Month == yearMonth.Month) ?? this.Dates.FirstOrDefault(item => item.Date == dt));
 
-            isUpdating = false;
+            __isUpdating = false;
         }
 
         private void LoadData() {
