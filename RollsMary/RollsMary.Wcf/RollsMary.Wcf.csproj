@@ -429,6 +429,8 @@
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranList_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDLAgentExpCreditRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetImagesWithoutThumbRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDocumentByIdRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDocumentByRefRid_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpenseDtl_BFRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpenseDtl_CurrMTHRp.cs" />
