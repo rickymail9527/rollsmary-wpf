@@ -1,0 +1,141 @@
+﻿<local:BaseCore  x:Class="RollsMary.Core.View.DeptNotificationLstView"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                 xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                 xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+                 xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+                 mc:Ignorable="d" 
+                 xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                 xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                 xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                 xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+                 xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                 xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
+                 xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                 xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"             
+                 Height="610">
+
+    <local:BaseCore.Resources>
+        <converter:LangFunctionCdToCultureStrConverter x:Key="LangFunctionCdToCultureStrConverter" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+        <Style x:Key="flatButton" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="Blue" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+    </local:BaseCore.Resources>
+    <!--系統>匯款管理-->
+    <!--<StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding txtHeader}" Style="{StaticResource Header1Style}"></TextBlock>
+        </StackPanel>-->
+
+    <StackPanel>
+        <DockPanel Margin="0,0,0,0" DockPanel.Dock="Top" Height="300" MaxHeight="300" Width="Auto">
+            <Border DockPanel.Dock="Top" Style="{StaticResource BorderStyle_Header}" Margin="0,5">
+                <TextBlock Text="{x:Static lang:Lang.txtInbox}" Style="{StaticResource TextStyle_Header}" />
+            </Border>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvNewList" ItemsSource="{Binding DeptNotificationListResult}"
+                              SelectionMode="Single"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvNewList}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtMarkDone}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding MarkDone}" 
+                                                      Command="{Binding DataContext.OnMarkedCommand,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type StackPanel}}}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button 
+                                        Content="{x:Static lang:Lang.txtDetailInfo}"
+                                        Command="{Binding Path=DataContext.GoToDetailPage, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wFunctionCd, Converter={StaticResource LangFunctionCdToCultureStrConverter}}" Header="{x:Static lang:Lang.wTranType}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wRefNo }" Header="{x:Static lang:Lang.wTranNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wFmDeptCName }" Header="{x:Static lang:Lang.txtFmDept}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCurDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDate}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCreateByCName }" Header="{x:Static lang:Lang.wUpdByCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wAgentCName}" Header="{x:Static lang:Lang.global_txtName}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wData}" Header="{x:Static lang:Lang.txtContent}" />
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+
+        <DockPanel Margin="0,0,0,0" DockPanel.Dock="Bottom" Height="300" MaxHeight="300" Width="Auto">
+            <Border DockPanel.Dock="Top" Style="{StaticResource BorderStyle_Header}" Margin="0,5">
+                <TextBlock Text="{x:Static lang:Lang.txtSent}" Style="{StaticResource TextStyle_Header}" />
+            </Border>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView DataContext="{Binding UcPagerVM2}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvSentList" ItemsSource="{Binding SentNotificationListResult}"
+                              SelectionMode="Single"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
+                              VerticalAlignment="Stretch">
+                    <!--<i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvUserList}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>-->
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wFunctionCd, Converter={StaticResource LangFunctionCdToCultureStrConverter}}" Header="{x:Static lang:Lang.wTranType}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wRefNo }" Header="{x:Static lang:Lang.wTranNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wToDeptCName }" Header="{x:Static lang:Lang.txtToDept}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCurDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wDate}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wCreateByCName }" Header="{x:Static lang:Lang.wUpdByCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wAgentCName}" Header="{x:Static lang:Lang.global_txtName}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding Path=wData}" Header="{x:Static lang:Lang.txtContent}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+    </StackPanel>
+</local:BaseCore>

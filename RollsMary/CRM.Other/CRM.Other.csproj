@@ -1,0 +1,363 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E43CAA7F-4582-47A7-9E25-3A45CD369C0E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CRM.Other</RootNamespace>
+    <AssemblyName>CRM.Other</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FontAwesome.WPF">
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Model\AgentFollowUpTeamMemberTran.cs" />
+    <Compile Include="Model\Extend\GetComplaintLstResult.cs" />
+    <Compile Include="Model\Extend\GetAdviceLstResult.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
+    <Compile Include="Provider\ComplainCompNoSuggestionProvider.cs" />
+    <Compile Include="Service References\OtherService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IOtherRepository.cs" />
+    <Compile Include="Service\OtherRepository.cs" />
+    <Compile Include="ViewModel\PointsTradingHistoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\PointsTradingRemarksDtlViewModel.cs" />
+    <Compile Include="ViewModel\PointsTradingDtlViewModel.cs" />
+    <Compile Include="ViewModel\PointsTradingLstViewModel.cs" />
+    <Compile Include="ViewModel\AdviceLstViewModel.cs" />
+    <Compile Include="ViewModel\AdviceDtlViewModel.cs" />
+    <Compile Include="ViewModel\ComplaintLstViewModel.cs" />
+    <Compile Include="ViewModel\ComplaintDtlViewModel.cs" />
+    <Compile Include="ViewModel\ComplaintFollowDtlViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\PointsTradingHistoryDtlView.xaml.cs">
+      <DependentUpon>PointsTradingHistoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PointsTradingRemarksDtlView.xaml.cs">
+      <DependentUpon>PointsTradingRemarksDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PointsTradingDtlView.xaml.cs">
+      <DependentUpon>PointsTradingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PointsTradingLstView.xaml.cs">
+      <DependentUpon>PointsTradingLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AdviceLstView.xaml.cs">
+      <DependentUpon>AdviceLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AdviceDtlView.xaml.cs">
+      <DependentUpon>AdviceDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ComplaintLstView.xaml.cs">
+      <DependentUpon>ComplaintLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ComplaintDtlView.xaml.cs">
+      <DependentUpon>ComplaintDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ComplaintFollowDtlView.xaml.cs">
+      <DependentUpon>ComplaintFollowDtlView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.Share\CRM.Share.csproj">
+      <Project>{87098ceb-7031-4009-b15c-97f1e3640d3c}</Project>
+      <Name>CRM.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAdviceLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAdviceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentAuthList_ByAgentCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetAgentFollowUpTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetCasinoCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetCompByUserRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetCompByUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetComplaintFollowLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetComplaintFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetComplaintLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetComplaintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetComplaintUserLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingHistoryLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingRemarksLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingRemarksRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetPointsTradingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetProcessLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetRptAdviceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetRptComplaintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetUsers_ByDeptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetAdviceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetAgentFollowUpDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetAgentFollowUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetCasinoCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetComplaintFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetComplaintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetPointsTradingHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetPointsTradingRemarksRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.SetPointsTradingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\OtherService.wsdl" />
+    <None Include="Service References\OtherService\OtherService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService210.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService211.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService212.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService213.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService27.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService28.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService29.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OtherService\OtherService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\PointsTradingHistoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PointsTradingRemarksDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PointsTradingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PointsTradingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AdviceLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AdviceDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ComplaintLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ComplaintDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ComplaintFollowDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\OtherService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OtherService\OtherService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OtherService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OtherService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OtherService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

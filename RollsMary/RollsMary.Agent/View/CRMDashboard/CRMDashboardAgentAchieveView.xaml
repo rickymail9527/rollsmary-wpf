@@ -1,0 +1,958 @@
+﻿<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentAchieveView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+        xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+
+        d:DesignWidth="1500" d:DesignHeight="2000">
+    <base:BaseCore.Resources>
+        <converter:SumValue10KNoLangConverter x:Key="SumValue10KNoLangConverter"/>
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        <buc:UcBusyCtrl x:Key="CompAllStatusBusyCtrl" />
+        <buc:UcBusyCtrl x:Key="AgentCompAllStatusBusyCtrl" />
+        <buc:UcBusyCtrl x:Key="AchieveBustCtrl" />
+        <buc:UcBusyCtrl x:Key="AgentGamblingBusyCtrl" />
+        <buc:UcBusyCtrl x:Key="AgentPerformanceBusyCtrl" />
+        <buc:UcBusyCtrl x:Key="AgentRollingAmtDataBusyCtrl" />
+
+        <Style x:Key="BorderStyle_CreditLeftTop" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#FFFFFF" />
+            <Setter Property="BorderThickness" Value="1,1,0,0" />
+            <Setter Property="Height" Value="Auto" />
+        </Style>
+
+
+        <Style x:Key="GridStyle" TargetType="Grid">
+            <Setter Property="TextBlock.FontSize" Value="14" />
+            <Setter Property="TextBlock.Foreground" Value="#000000" />
+            <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+            <Setter Property="TextBlock.HorizontalAlignment" Value="Left" />
+        </Style>
+
+
+
+        <Style x:Key="YearHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#e2f7ff" />
+            <Setter Property="Foreground" Value="#e2f7ff"/>
+        </Style>
+
+        <Style x:Key="AHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#30a0db" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="BHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#255cbd" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="CHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#7760b6" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="OHeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#450081" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="THeaderStyle" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Background" Value="#b259ad" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="TypeCircleStyle" TargetType="Border" >
+            <Setter Property="CornerRadius" Value="50" />
+            <Setter Property="Width" Value="50" />
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="10,5,10,5"/>
+            <Setter Property="Background" Value="#68c2f9"/>
+        </Style>
+
+        <Style x:Key="TypeTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+    </base:BaseCore.Resources>
+
+    <DockPanel>
+
+        <StackPanel>
+
+
+            <!--集團概況-->
+            <AdornerDecorator>
+                <StackPanel Margin="0,0,0,10">
+
+                    <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsCompAllStatusBusy}" b:AdornerBehaviour.Control="{StaticResource CompAllStatusBusyCtrl}" >
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="{x:Static lang:Lang.txtCompAllStatus}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" DockPanel.Dock="Left"/>
+
+                                <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowCompFilterCommand}"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsAchieveBusy}" b:AdornerBehaviour.Control="{StaticResource AgentCompAllStatusBusyCtrl}">
+
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}"  Height="auto" Visibility="{Binding IsShowCompFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <uc:UcCompanyView  DataContext="{Binding UcCompAllStatusVM}" />
+                            </StackPanel>
+                        </Border>
+
+                        <b:ListViewEx x:Name="lvAgentSummaryComp" Tag="GetAgentSummary_AmountByCurrCodeResult" ItemsSource="{Binding AgentSummaryCompAll_Summary}"
+                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                            <b:ListViewEx.View>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCurrCName_AgentSummary}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Width="150"  Background="#EFF9FF">
+                                                    <TextBlock Text="{Binding wCurrCName}" FontSize="16" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+
+                                                <TextBlock Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}" >
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_ChipTranB" />
+                                                                    <Binding Source="B" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wHoldChipAmt 凍結存卡-->
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtHoldChipAmt10K}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_HoldChipAmt" />
+                                                                    <Binding  Path="wCurrCode" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wIAmount 存單 -->
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wIAmount_10k}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_ChipTranI" />
+                                                                    <Binding Source="I" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wIOUAmount 借貸-->
+                                    <GridViewColumn Width="250" Header="{x:Static lang:Lang.wIOUAmount_10k}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding wIOUAmount_M_ALL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_IOU" />
+                                                                        <Binding  Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock Text="( " VerticalAlignment="Bottom" FontSize="14"/>
+                                                    <TextBlock Text="{Binding wIOUAmount_M_P, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_IOU_P" />
+                                                                        <Binding  Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                    <TextBlock Text=" )" VerticalAlignment="Bottom" FontSize="14"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wIOUPenalty 罰息-->
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtPenaltyInterest}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_IOUPenalty" />
+                                                                    <Binding  Path="wCurrCode" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wExpAmount  本用消費-->
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wExpAmount}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wExpAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_Exp" />
+                                                                    <Binding Path="wCurrCode" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wRollingAmount  本月轉碼-->
+                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRollingAmount_10k}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wRollingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_Rolling" />
+                                                                    <Binding  Path="wCurrCode" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <!--wRollingAmount  本月己即出轉碼-->
+                                    <GridViewColumn Width="170" Header="{x:Static lang:Lang.wRollingAmount_Instant_10k}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wRollingAmount_Instant, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopCS_CA_Rolling_Instant" />
+                                                                    <Binding  Path="wCurrCode" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+
+                        <Grid Margin="0,0,0,3" Style="{StaticResource GridStyle}">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_CreditLeftTop}" VerticalAlignment="Stretch" Visibility="Collapsed">
+                                <Border Height="30" Style="{StaticResource BorderStyle_Label}">
+                                    <TextBlock Text="{x:Static lang:Lang.wPenalty}" Style="{StaticResource TextStyle_AgentSummary_Label}">
+                                    </TextBlock>
+                                </Border>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_CreditLeftTop}" Visibility="Collapsed">
+                                <Border Width="900" Style="{StaticResource BorderStyle_OddRow}">
+
+                                    <b:ListBoxEx ItemsSource="{Binding AgentSummaryCompAll_Penalty}" SelectionMode="Single"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"  Width="1260"  Height="30" BorderThickness="0" Margin="0,0,10,0">
+                                        <b:ListBoxEx.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" IsItemsHost="True" />
+                                            </ItemsPanelTemplate>
+                                        </b:ListBoxEx.ItemsPanel>
+                                        <b:ListBoxEx.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" Margin="1,0,0,0" Background="Transparent">
+                                                    <TextBlock Text="{Binding wCurrCode}"  Style="{StaticResource TextStyle_Data}" />
+                                                    <TextBlock Text="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Margin="3,0,0,0" Style="{StaticResource TextStyle_Data}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </b:ListBoxEx.ItemTemplate>
+                                        <b:ListBoxEx.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0"></Setter>
+                                                <Setter Property="Margin" Value="3"></Setter>
+                                            </Style>
+                                        </b:ListBoxEx.ItemContainerStyle>
+                                    </b:ListBoxEx>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+
+            <!--業績-->
+            <AdornerDecorator>
+                <StackPanel Margin="0,0,0,10">
+                    <StackPanel Orientation="Vertical">
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                            <DockPanel LastChildFill="False">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+
+                                    <TextBlock Text="{x:Static lang:Lang.txtAchievements}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Grid Margin="5" b:AdornerBehaviour.ShowAdorner="{Binding IsAgentPerformanceBusy}" b:AdornerBehaviour.Control="{StaticResource AgentPerformanceBusyCtrl}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="35" />
+                                <RowDefinition Height="35" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtActive12Mth}"/>
+                            <TextBlock Grid.Column="1" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wActiveMth}" />
+
+                            <TextBlock Grid.Column="2" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtAvgChip}"/>
+                            <TextBlock Grid.Column="3" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wAvgRollingHKD}" />
+
+                            <TextBlock Grid.Column="4" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtActiveDay}"/>
+                            <TextBlock Grid.Column="5" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wActivePeriodInDays}" Grid.ColumnSpan="2" Margin="5,0,145,0" />
+
+                            <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtIsHighDepositCredit}"/>
+                            <TextBlock Grid.Column="7" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wIsHighDepositCredit}" />
+
+                            <TextBlock Grid.Column="8" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtIsSPappCredit}"/>
+                            <TextBlock Grid.Column="9" Grid.Row="0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wIsSPappCredit}" />
+
+                            <TextBlock Grid.Column="0" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txt12TopChips}"/>
+                            <TextBlock Grid.Column="1" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wHeightestRollgHKD}" />
+
+                            <TextBlock Grid.Column="2" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDepositMulti}"/>
+                            <TextBlock Grid.Column="3" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wCreditRollingRatio}" />
+
+                            <TextBlock Grid.Column="4" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtWinlossRatioLastMth}"/>
+                            <TextBlock Grid.Column="5" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wWinLossRatio}"/>
+
+                            <TextBlock Grid.Column="6" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtWinLoss_Year}"/>
+                            <TextBlock Grid.Column="7" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wWinloss}" TextWrapping="WrapWithOverflow"/>
+
+                            <TextBlock Grid.Column="8" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtIsSeniorAC}"/>
+                            <TextBlock Grid.Column="9" Grid.Row="1" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= PerformanceItem.wIsSeniorAc}" />
+                        </Grid>
+
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+
+            <!--轉碼概況-->
+            <AdornerDecorator>
+                <StackPanel Margin="0,0,0,10"  b:AdornerBehaviour.ShowAdorner="{Binding IsAgentRollingAmtDataBusy}" b:AdornerBehaviour.Control="{StaticResource AgentRollingAmtDataBusyCtrl}">
+                    <StackPanel.Resources>
+                        <CollectionViewSource  x:Key="RollingAmtData_Orders" Source="{Binding AgentSummary_RollingAmtDataList}">
+                            <CollectionViewSource.SortDescriptions>
+                                <scm:SortDescription PropertyName="wCounterType" />
+                                <scm:SortDescription PropertyName="wCurrCode" />
+                            </CollectionViewSource.SortDescriptions>
+                            <CollectionViewSource.GroupDescriptions>
+                                <PropertyGroupDescription PropertyName="wCounterType">
+                                </PropertyGroupDescription>
+                                <PropertyGroupDescription PropertyName="wCurrCode">
+                                    <PropertyGroupDescription.Converter>
+                                        <converter:GroupStatusToStrConverter GroupParameter="{x:Static opt:CurrCodeLst.Options}" />
+                                    </PropertyGroupDescription.Converter>
+                                </PropertyGroupDescription>
+                            </CollectionViewSource.GroupDescriptions>
+                        </CollectionViewSource>
+                    </StackPanel.Resources>
+
+                    <uc:UcCRMDataSummaryByPeriodView  DataContext="{Binding UcDataSummaryByPeriodVM_Rolling}"/>
+
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" >
+                        <StackPanel Orientation="Horizontal">
+                            <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
+                            <uc:UcDateView DataContext="{Binding UcDateVM}" />
+
+                            <Button x:Name="btnSearch" Margin="5,0,0,0" Padding="2" Command="{Binding SearchAgentSummaryRollingAmt}" MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                            </Button>
+                            <TextBlock Text="{x:Static lang:Lang.Agent_txtCreditRollRatio}" Style="{StaticResource LabelStyle}" Margin="10,0,0,0" />
+                            <b:TextBoxEx MinTextValue="0" MaxLength="30" MinWidth="100"
+                                             Text="{Binding wCreditRollRatio, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsEnabled="False" />
+                            <TextBlock Text="%" Style="{StaticResource LabelStyle}" TextAlignment="Left" />
+                            <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource LabelStyle}"  Margin="10,0,0,0" />
+                            <ComboBox ItemsSource="{x:Static opt:PlayTypeLst.Options_PlayMethod_All}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding PlayMethod,Mode=TwoWay}" />
+                        </StackPanel>
+                    </Border>
+
+
+                    <b:ListViewEx x:Name="lvAgentSummaryRollingAmt" ItemsSource="{Binding Source={StaticResource RollingAmtData_Orders}}" Tag="GetAgentSummary_RollingAmtResult" MaxHeight="500"
+                                          b:GridViewSort.DataSort="True" ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
+                        <b:ListViewEx.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.ContainerStyle>
+                                    <Style TargetType="{x:Type GroupItem}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                    <ControlTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding Path=IsBottomLevel}" Value="True">
+                                                            <!--<Setter TargetName="gridTemplate" Property="StackPanel.Background" Value="LightBlue" />-->
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                    <StackPanel>
+                                                        <StackPanel x:Name="gridTemplate" Orientation="Horizontal" >
+                                                            <ToggleButton x:Name="btnShowHide" Style="{StaticResource ListViewGroupExpander}" IsChecked="True" />
+                                                            <TextBlock Text="{Binding Path=Name}" MinWidth="100" Style="{StaticResource TextStyle_CRMAgent_Data}" FontWeight="Bold" Background="#e2f7ff" />
+                                                            <TextBlock Text="-" Style="{StaticResource TextStyle_CRMAgent_Data}"
+                                                                               HorizontalAlignment="Center"  Margin="20,0,10,0" Width="150" />
+
+                                                            <!--<TextBlock Text="{x:Static lang:Lang.txtRollingTotalByCurrency}" TextAlignment="Right" Margin="0,0,20,0" />-->
+                                                            <TextBlock Text="{Binding Converter={StaticResource SumValue10KNoLangConverter}, ConverterParameter=wRollingCurrAmt}"
+				                                                            HorizontalAlignment="Center"  Style="{StaticResource TextStyle_CRMAgent_Data}" Margin="0,0,10,0" Width="150" />
+                                                            <!--<TextBlock Text="{x:Static Center:Lang.txtRollingTotal_HKD}" TextAlignment="Right" Margin="0,0,20,0" />-->
+                                                            <TextBlock Text="{Binding Converter={StaticResource SumValue10KNoLangConverter}, ConverterParameter=wRollingHKD}"
+				                                                                            HorizontalAlignment="Center" Style="{StaticResource TextStyle_CRMAgent_Data}" Margin="0,0,10,0"  Width="150" />
+                                                        </StackPanel>
+
+                                                        <ItemsPresenter Visibility="{Binding ElementName=btnShowHide, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </GroupStyle.ContainerStyle>
+                            </GroupStyle>
+                        </b:ListViewEx.GroupStyle>
+
+                        <b:ListViewEx.View >
+                            <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                <GridViewColumn Header="{x:Static lang:Lang.global_txtChip}" Width="120">
+                                    <GridViewColumn.CellTemplate >
+                                        <DataTemplate>
+                                            <StackPanel Background="#e2f7ff" Width="120">
+                                                <TextBlock Text="{Binding wChipCName}" Margin="20,0,0,0"  />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" Width="150">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, 
+                                                    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path_CRM}" HorizontalAlignment="Center">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="PopGetAgentSummary_RollingAmtDtl" />
+                                                                <Binding Path="wAgentCodeIn" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.txtRollingTotalByCurrency}" Width="150">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wRollingCurrAmt, Converter={StaticResource Amount10kConvertor},
+                                                    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="20,0,0,0" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.txtRollingTotal_HKD}" Width="150" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wRollingHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="30,0,0,0" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+            </AdornerDecorator>
+
+            <!--博彩項目-->
+            <AdornerDecorator>
+                <StackPanel Margin="0,0,0,10">
+                    <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                        <DockPanel LastChildFill="False">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+                                <TextBlock Text="{x:Static lang:Lang.txtGamblingSubject}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" />
+                            </StackPanel>
+
+                            <Button Style="{StaticResource ButtonStyle_Filter_CRM}" DockPanel.Dock="Right" Command="{Binding ShowGamblingFilterCommand}" />
+                        </DockPanel>
+
+                    </Border>
+
+                        <StackPanel>
+                            <StackPanel.Resources>
+                                <ResourceDictionary>
+                                    <ResourceDictionary.MergedDictionaries>
+                                        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                                    </ResourceDictionary.MergedDictionaries>
+                                </ResourceDictionary>
+                            </StackPanel.Resources>
+                            <AdornerDecorator>
+                                <StackPanel Visibility="{Binding IsShowAgentGambling, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsAgentGamblingBusy}" b:AdornerBehaviour.Control="{StaticResource AgentGamblingBusyCtrl}">
+                                    <Border Style="{StaticResource CRMDashboardBorderStyle_Filter}" Visibility="{Binding IsShowAgentGamblingFilter, Converter={StaticResource BoolToVisibilityConverter}}" Height="auto">
+                                        <StackPanel Orientation="Horizontal" Margin="5,5,5,0"  HorizontalAlignment="Center">
+                                            <base:SearchPanelV2View  DataContext="{Binding GamblingSearchPanelV2VM}" HorizontalAlignment="Center" />
+
+                                            <Button x:Name="btnSearchGambling" Margin="50,0,0,0" Padding="2" Command="{Binding SearchAgentGamblingCommand}" MinWidth="24" VerticalAlignment="Top" Cursor="Hand"  HorizontalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                                                <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                                            </Button>
+
+                                        </StackPanel>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid VerticalAlignment="Center">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="60"/>
+                                                    <RowDefinition Height="60"/>
+                                                </Grid.RowDefinitions>
+
+                                                <Border Grid.Column="0" Grid.Row="0"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtMacau}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="1" Grid.Row="0"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtPhilippines}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="2" Grid.Row="0" VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtAustralia}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="0" Grid.Row="1"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtKorea}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtVietnam}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+                                            </Grid>
+                                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAgentGamblingByLocationVM}" />
+                                        </StackPanel>
+
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid VerticalAlignment="Center">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="60"/>
+                                                    <RowDefinition Height="60"/>
+                                                </Grid.RowDefinitions>
+
+                                                <Border Grid.Column="0" Grid.Row="0"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtChipTypeA}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="1" Grid.Row="0"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtChipTypeB}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="2" Grid.Row="0" VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtCNY}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="0" Grid.Row="1"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtTelbDetail}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+
+                                                <Border Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                    <TextBlock Text="{x:Static lang:Lang.global_txtCustomerGroup_OP}" Style="{StaticResource TypeTextStyle}" />
+                                                </Border>
+                                            </Grid>
+                                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAgentGamblingByTypeVM}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                             
+                                    <StackPanel>
+                                        <b:ListViewEx x:Name="lvCustomer" ItemsSource="{Binding AgentGamblingByYearMthDisplayLst}"
+                                                b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True"
+                                                SelectionMode="Single" Tag="AgentGamblingByYearMthDisplayLst"
+                                                ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                                >
+
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="SelectionChanged">
+                                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCustomer}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                            <b:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn>
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button
+                                                        Content="{Binding DataContext.Change10KBtnStr, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+                                                        DataContext="{Binding}"
+                                                        Command="{Binding DataContext.Change10KCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_txtDetails}"
+                                                        Content="{Binding wButtonStr}"
+                                                        DataContext="{Binding}"
+                                                        Command="{Binding DataContext.ShowDetailCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+										                CommandParameter="{Binding}" 
+                                                        Visibility="{Binding wIsYear, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Contains}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wYearMthDisplay}" Header=""/>
+                                                    
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource AHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_A_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_A_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wARollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wARollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource AHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wAWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wAWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                                                                                             
+                                                    
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wAWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource AHeaderStyle}"/>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource BHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_B_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_B_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wBRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wBRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource BHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wBWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wBWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wBWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource BHeaderStyle}"/>
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource CHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_C_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_C_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wCRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wCRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource CHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wCWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wCWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource CHeaderStyle}"/>
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_T_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_T_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wTRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wTRollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wTWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wTWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wTWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource THeaderStyle}"/>
+
+
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource OHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_O_RollingAmt}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.wCRM_O_RollingAmt100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wORollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wORollingSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn HeaderContainerStyle="{StaticResource OHeaderStyle}">
+                                                        <GridViewColumn.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss10k}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss100M}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.HeaderTemplate>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding wOWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='K', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth10K, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <TextBlock Text="{Binding wOWinLossSum, Converter={StaticResource AmountConvertor}, ConverterParameter='M', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Visibility="{Binding DataContext.GamblingByYearMth100M, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wOWinLossRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                    Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource OHeaderStyle}"/>
+                                                </GridView>
+                                            </b:ListViewEx.View>
+                                        </b:ListViewEx>
+
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="auto"/>
+                                                <RowDefinition Height="2*"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding ElementName=datagrid1, Path=RowHeaderWidth}" />
+                                                    <ColumnDefinition Width="{Binding ElementName=Column1, Path=ActualWidth}" />
+                                                    <ColumnDefinition Width="{Binding ElementName=Column2, Path=ActualWidth}" />
+                                                    <ColumnDefinition Width="{Binding ElementName=Column3, Path=ActualWidth}" />
+                                                    <ColumnDefinition Width="{Binding ElementName=Column4, Path=ActualWidth}" />
+                                                </Grid.ColumnDefinitions>
+                                                <!--<Border Grid.Column="1" Grid.ColumnSpan="3" BorderBrush="Black" HorizontalAlignment="Stretch" BorderThickness="2">
+                                                    <Label>Super Header!!</Label>
+                                                </Border>-->
+                                            </Grid>
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </AdornerDecorator>
+                        </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+        </StackPanel>
+
+    </DockPanel>
+</base:BaseCore>
