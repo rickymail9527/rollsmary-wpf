@@ -29,14 +29,14 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, string pUsrId, ref string pMsg) {
             List<SUNCRM_GetAgentCodeInResult> _rtnList = new List<SUNCRM_GetAgentCodeInResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode, pUsrId).ToList();
                     pMsg = "OK";
 
                 }
