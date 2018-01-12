@@ -11,7 +11,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public static class BaseViewModel {
 
         #region 酒店
-        private static ObservableCollection<Option> __hotelLst = null;
+        private static GetHotel_BookingResult[] __hotelLst = null;
 
         public static void ClearHotelLst() {
             __hotelLst = null;
@@ -33,15 +33,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     var _bookingRepository = new BookingRepository();
                     var _rp = _bookingRepository.GetHotel(_rt);
                     if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                        __hotelLst = new ObservableCollection<Option>(_rp.wLst.Where(item => item != null).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
-                        __hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+                        __hotelLst = _rp.wLst;
                     } else {
                         __hotelLst = null;
                     }
                 } catch { }
             }
 
-            return __hotelLst;
+            var _hotelLst = new ObservableCollection<Option>(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+            _hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+
+            return _hotelLst;
         }
         #endregion
 

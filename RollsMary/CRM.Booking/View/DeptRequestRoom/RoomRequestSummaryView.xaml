@@ -86,6 +86,14 @@
                     </Style>
                 </ComboBox.Style>
             </ComboBox>
+            <ComboBox 
+                DockPanel.Dock="Right" 
+                Width="200" 
+                Height="35" 
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding RegionLst, Mode=OneWay, IsAsync=True}"
+                SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
+                Style="{StaticResource {x:Type ComboBox}}" />
         </DockPanel>
         <DockPanel Height="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=SummaryListHeight, Mode=OneWay}">
             <DockPanel.Style>
