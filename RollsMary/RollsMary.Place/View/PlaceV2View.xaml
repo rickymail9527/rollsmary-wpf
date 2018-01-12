@@ -736,12 +736,14 @@
                                                                             </Ellipse.Stroke>
                                                                             <Ellipse.Fill>
 
-                                                                                <ImageBrush ImageSource="{Binding wPhotoImage}"/>
+                                                                                <ImageBrush ImageSource="{Binding wPhotoImageSizeS}"/>
+
+
 
                                                                             </Ellipse.Fill>
                                                                             <Ellipse.ToolTip>
                                                                                 <StackPanel Orientation="Horizontal">
-                                                                                    <Image Source="{Binding wPhotoImage}" VerticalAlignment="Center"/>
+                                                                                    <Image Source="{Binding wPhotoImageSizeM}" VerticalAlignment="Center"/>
 
                                                                                     <b:ListViewEx ItemsSource="{Binding GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}"  ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Margin="5,0,0,0">
 

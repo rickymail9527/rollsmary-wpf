@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Windows.Media.Imaging;
 
 namespace RollsMary.Place.PlaceService {
     public partial class GetRollTranInForPlaceByCageV2Result {
@@ -39,16 +38,6 @@ namespace RollsMary.Place.PlaceService {
             set { }
         }
 
-        private BitmapImage _wPhotoImage;
-        public BitmapImage wPhotoImage {
-            get {
-
-                return _wPhotoImage;
-            }
-            set {
-                _wPhotoImage = value;
-            }
-        }
 
 
         public string wPhotoStrokeColor {

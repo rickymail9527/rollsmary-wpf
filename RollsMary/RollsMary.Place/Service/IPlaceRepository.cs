@@ -177,6 +177,7 @@ namespace RollsMary.Place.Service {
         Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
         Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType);
         Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(GetAgentAuthByCodeInRt pRt);
+        Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
 
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 

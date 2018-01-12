@@ -1008,6 +1008,7 @@
     <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
+    <Compile Include="ResponseModels\Place\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRollTranNoRp.cs" />

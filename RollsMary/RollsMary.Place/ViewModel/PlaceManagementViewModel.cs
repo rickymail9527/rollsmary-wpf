@@ -1062,17 +1062,17 @@ namespace RollsMary.Place.ViewModel {
                             foreach (var item in _u_Cage.wLst) {
 
                                 if (GetRollTranPlaceAgentPhotoLst.Any(x => x.wAgentCodeIn == item.wAgentCodeIn)) {
-                                    item.wPhotoImage = LoadImage(GetRollTranPlaceAgentPhotoLst
+                                    item.wPhotoImageSizeS = LoadImage(GetRollTranPlaceAgentPhotoLst
                                       .Where(x => x.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wFileData, true, item.wAgentCodeIn);
 
                                 } else {
-                                    item.wPhotoImage = wDefaultPhoto;
+                                    item.wPhotoImageSizeS = wDefaultPhoto;
                                 }
 
                             }
                         } else {
                             (from p in _u_Cage.wLst select p).ToList()
-                                                               .ForEach(x => x.wPhotoImage = wDefaultPhoto);
+                                                               .ForEach(x => x.wPhotoImageSizeS = wDefaultPhoto);
                         }
 
                         SetCustomerList(_u_Cage);
