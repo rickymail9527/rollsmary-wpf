@@ -4,9 +4,9 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class SetDeptReqRoomRt : BaseListRt {
+    public class SetDeptResponseRoomRt : BaseListRt {
         [DataMember]
-        public List<SetDeptReqRoomResult> pSetDeptReqRoomModel { get; set; }
+        public List<SetDeptResponseRoomResult> pSetDeptRespRoomModel { get; set; }
 
         [DataMember]
         public char pReturnResultSet { get; set; }

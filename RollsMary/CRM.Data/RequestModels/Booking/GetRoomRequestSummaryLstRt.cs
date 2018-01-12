@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetHotelRoomRequestSummaryRt : BaseListRt {
+    public class GetRoomRequestSummaryLstRt : BaseListRt {
         [DataMember]
         public string pDeptCode { get; set; }
 

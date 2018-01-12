@@ -762,15 +762,15 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理     
-        GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(GetHotelRoomRequestSummaryRt pRt);
+        GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt);
 
-        SetDeptReqRoomRp SetDeptReqRoom(SetDeptReqRoomRt pRt);
+        SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
 
-        SetDeptRespRoomRp SetDeptRespRoom(SetDeptRespRoomRt pRt);
+        SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt);
 
-        GetDeptReqRoomListRp GetDeptReqRoomList(GetDeptReqRoomListRt pRt);
+        GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt);
 
-        GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(GetDeptRespRoomByRequestNoRt pRt);
+        GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
 
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 

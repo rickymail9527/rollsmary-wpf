@@ -23674,9 +23674,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRoomRequestSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomRequestSummaryLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetHotelRoomRequestSummaryRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetRoomRequestSummaryLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pDateField;
@@ -23707,15 +23707,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptReqRoomRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRequsetRoomRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class SetDeptReqRoomRt : CRM.Share.ShareService.BaseListRt {
+    public partial class SetDeptRequsetRoomRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pReturnResultSetField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.SetDeptReqRoomResult[] pSetDeptReqRoomModelField;
+        private CRM.Booking.BookingService.SetDeptRequsetRoomResult[] pSetDeptReqRoomModelField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public char pReturnResultSet {
@@ -23728,7 +23728,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.SetDeptReqRoomResult[] pSetDeptReqRoomModel {
+        public CRM.Booking.BookingService.SetDeptRequsetRoomResult[] pSetDeptReqRoomModel {
             get {
                 return this.pSetDeptReqRoomModelField;
             }
@@ -23740,9 +23740,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptReqRoomResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRequsetRoomResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class SetDeptReqRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetDeptRequsetRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -23784,7 +23784,7 @@ namespace CRM.Booking.BookingService {
         private string wRequestNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wRespFlagField;
+        private char wRespFlagField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRoomRidField;
@@ -23977,7 +23977,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wRespFlag {
+        public char wRespFlag {
             get {
                 return this.wRespFlagField;
             }
@@ -24105,15 +24105,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRespRoomRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptResponseRoomRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class SetDeptRespRoomRt : CRM.Share.ShareService.BaseListRt {
+    public partial class SetDeptResponseRoomRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pReturnResultSetField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.SetDeptRespRoomResult[] pSetDeptRespRoomModelField;
+        private CRM.Booking.BookingService.SetDeptResponseRoomResult[] pSetDeptRespRoomModelField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public char pReturnResultSet {
@@ -24126,7 +24126,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.SetDeptRespRoomResult[] pSetDeptRespRoomModel {
+        public CRM.Booking.BookingService.SetDeptResponseRoomResult[] pSetDeptRespRoomModel {
             get {
                 return this.pSetDeptRespRoomModelField;
             }
@@ -24138,9 +24138,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRespRoomResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptResponseRoomResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class SetDeptRespRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetDeptResponseRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -24439,9 +24439,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomListRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRequsetRoomLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetDeptReqRoomListRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetDeptRequsetRoomLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -24563,9 +24563,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRespRoomByRequestNoRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptResponseRoomLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetDeptRespRoomByRequestNoRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetDeptResponseRoomLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRequestNoField;
@@ -48381,15 +48381,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRoomRequestSummaryRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomRequestSummaryLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetHotelRoomRequestSummaryRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetRoomRequestSummaryLstRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.GetHotelRoomRequestSummaryResult[] wLstField;
+        private CRM.Booking.BookingService.GetRoomRequestSummaryLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.GetHotelRoomRequestSummaryResult[] wLst {
+        public CRM.Booking.BookingService.GetRoomRequestSummaryLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -48401,9 +48401,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetHotelRoomRequestSummaryResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomRequestSummaryLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetHotelRoomRequestSummaryResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRoomRequestSummaryLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -48415,7 +48415,19 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<int> wCompletedCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHotelNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wHotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRequestCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoomNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRoomRidField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -48454,6 +48466,32 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHotelName {
+            get {
+                return this.wHotelNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHotelNameField, value) != true)) {
+                    this.wHotelNameField = value;
+                    this.RaisePropertyChanged("wHotelName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wHotelRid {
+            get {
+                return this.wHotelRidField;
+            }
+            set {
+                if ((this.wHotelRidField.Equals(value) != true)) {
+                    this.wHotelRidField = value;
+                    this.RaisePropertyChanged("wHotelRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRequestCount {
             get {
                 return this.wRequestCountField;
@@ -48462,6 +48500,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wRequestCountField.Equals(value) != true)) {
                     this.wRequestCountField = value;
                     this.RaisePropertyChanged("wRequestCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRoomName {
+            get {
+                return this.wRoomNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoomNameField, value) != true)) {
+                    this.wRoomNameField = value;
+                    this.RaisePropertyChanged("wRoomName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRoomRid {
+            get {
+                return this.wRoomRidField;
+            }
+            set {
+                if ((this.wRoomRidField.Equals(value) != true)) {
+                    this.wRoomRidField = value;
+                    this.RaisePropertyChanged("wRoomRid");
                 }
             }
         }
@@ -48478,15 +48542,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptReqRoomRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRequsetRoomRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class SetDeptReqRoomRp : CRM.Share.ShareService.BaseListRp {
+    public partial class SetDeptRequsetRoomRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.SetDeptReqRoomResult[] wLstField;
+        private CRM.Booking.BookingService.SetDeptRequsetRoomResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.SetDeptReqRoomResult[] wLst {
+        public CRM.Booking.BookingService.SetDeptRequsetRoomResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -48498,15 +48562,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptRespRoomRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetDeptResponseRoomRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class SetDeptRespRoomRp : CRM.Share.ShareService.BaseListRp {
+    public partial class SetDeptResponseRoomRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.SetDeptRespRoomResult[] wLstField;
+        private CRM.Booking.BookingService.SetDeptResponseRoomResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.SetDeptRespRoomResult[] wLst {
+        public CRM.Booking.BookingService.SetDeptResponseRoomResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -48518,15 +48582,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomListRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRequsetRoomLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetDeptReqRoomListRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetDeptRequsetRoomLstRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.GetDeptReqRoomListResult[] wLstField;
+        private CRM.Booking.BookingService.GetDeptRequsetRoomLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.GetDeptReqRoomListResult[] wLst {
+        public CRM.Booking.BookingService.GetDeptRequsetRoomLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -48538,9 +48602,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptReqRoomListResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRequsetRoomLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetDeptReqRoomListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetDeptRequsetRoomLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -49047,15 +49111,15 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRespRoomByRequestNoRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptResponseRoomLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
     [System.SerializableAttribute()]
-    public partial class GetDeptRespRoomByRequestNoRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetDeptResponseRoomLstRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Booking.BookingService.GetDeptRespRoomByRequestNoResult[] wLstField;
+        private CRM.Booking.BookingService.GetDeptResponseRoomLstResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Booking.BookingService.GetDeptRespRoomByRequestNoResult[] wLst {
+        public CRM.Booking.BookingService.GetDeptResponseRoomLstResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -49067,9 +49131,9 @@ namespace CRM.Booking.BookingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptRespRoomByRequestNoResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDeptResponseRoomLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
     [System.SerializableAttribute()]
-    public partial class GetDeptRespRoomByRequestNoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetDeptResponseRoomLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -96102,35 +96166,35 @@ namespace CRM.Booking.BookingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetSpaList", ReplyAction="http://tempuri.org/IBookingService/GetSpaListResponse")]
         System.Threading.Tasks.Task<CRM.Booking.BookingService.GetSpaListRp> GetSpaListAsync(CRM.Booking.BookingService.GetSpaListRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetHotelRoomRequestSummaryLst", ReplyAction="http://tempuri.org/IBookingService/GetHotelRoomRequestSummaryLstResponse")]
-        CRM.Booking.BookingService.GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(CRM.Booking.BookingService.GetHotelRoomRequestSummaryRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetRoomRequestSummaryLst", ReplyAction="http://tempuri.org/IBookingService/GetRoomRequestSummaryLstResponse")]
+        CRM.Booking.BookingService.GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(CRM.Booking.BookingService.GetRoomRequestSummaryLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetHotelRoomRequestSummaryLst", ReplyAction="http://tempuri.org/IBookingService/GetHotelRoomRequestSummaryLstResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetHotelRoomRequestSummaryRp> GetHotelRoomRequestSummaryLstAsync(CRM.Booking.BookingService.GetHotelRoomRequestSummaryRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetRoomRequestSummaryLst", ReplyAction="http://tempuri.org/IBookingService/GetRoomRequestSummaryLstResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetRoomRequestSummaryLstRp> GetRoomRequestSummaryLstAsync(CRM.Booking.BookingService.GetRoomRequestSummaryLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptReqRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptReqRoomResponse")]
-        CRM.Booking.BookingService.SetDeptReqRoomRp SetDeptReqRoom(CRM.Booking.BookingService.SetDeptReqRoomRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptRequsetRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptRequsetRoomResponse")]
+        CRM.Booking.BookingService.SetDeptRequsetRoomRp SetDeptRequsetRoom(CRM.Booking.BookingService.SetDeptRequsetRoomRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptReqRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptReqRoomResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptReqRoomRp> SetDeptReqRoomAsync(CRM.Booking.BookingService.SetDeptReqRoomRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptRequsetRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptRequsetRoomResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptRequsetRoomRp> SetDeptRequsetRoomAsync(CRM.Booking.BookingService.SetDeptRequsetRoomRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptRespRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptRespRoomResponse")]
-        CRM.Booking.BookingService.SetDeptRespRoomRp SetDeptRespRoom(CRM.Booking.BookingService.SetDeptRespRoomRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptResponseRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptResponseRoomResponse")]
+        CRM.Booking.BookingService.SetDeptResponseRoomRp SetDeptResponseRoom(CRM.Booking.BookingService.SetDeptResponseRoomRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptRespRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptRespRoomResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptRespRoomRp> SetDeptRespRoomAsync(CRM.Booking.BookingService.SetDeptRespRoomRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/SetDeptResponseRoom", ReplyAction="http://tempuri.org/IBookingService/SetDeptResponseRoomResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptResponseRoomRp> SetDeptResponseRoomAsync(CRM.Booking.BookingService.SetDeptResponseRoomRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptReqRoomList", ReplyAction="http://tempuri.org/IBookingService/GetDeptReqRoomListResponse")]
-        CRM.Booking.BookingService.GetDeptReqRoomListRp GetDeptReqRoomList(CRM.Booking.BookingService.GetDeptReqRoomListRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptRequsetRoomLst", ReplyAction="http://tempuri.org/IBookingService/GetDeptRequsetRoomLstResponse")]
+        CRM.Booking.BookingService.GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(CRM.Booking.BookingService.GetDeptRequsetRoomLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptReqRoomList", ReplyAction="http://tempuri.org/IBookingService/GetDeptReqRoomListResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptReqRoomListRp> GetDeptReqRoomListAsync(CRM.Booking.BookingService.GetDeptReqRoomListRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptRequsetRoomLst", ReplyAction="http://tempuri.org/IBookingService/GetDeptRequsetRoomLstResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRequsetRoomLstRp> GetDeptRequsetRoomLstAsync(CRM.Booking.BookingService.GetDeptRequsetRoomLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptRespRoomByRequestNo", ReplyAction="http://tempuri.org/IBookingService/GetDeptRespRoomByRequestNoResponse")]
-        CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptResponseRoomLst", ReplyAction="http://tempuri.org/IBookingService/GetDeptResponseRoomLstResponse")]
+        CRM.Booking.BookingService.GetDeptResponseRoomLstRp GetDeptResponseRoomLst(CRM.Booking.BookingService.GetDeptResponseRoomLstRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptRespRoomByRequestNo", ReplyAction="http://tempuri.org/IBookingService/GetDeptRespRoomByRequestNoResponse")]
-        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRp> GetDeptRespRoomByRequestNoAsync(CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptResponseRoomLst", ReplyAction="http://tempuri.org/IBookingService/GetDeptResponseRoomLstResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptResponseRoomLstRp> GetDeptResponseRoomLstAsync(CRM.Booking.BookingService.GetDeptResponseRoomLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetRollingAndWinLossForThreeMonth", ReplyAction="http://tempuri.org/IBookingService/GetRollingAndWinLossForThreeMonthResponse")]
         CRM.Booking.BookingService.GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(CRM.Booking.BookingService.GetRollingAndWinLossForThreeMonthRt pRt);
@@ -97372,44 +97436,44 @@ namespace CRM.Booking.BookingService {
             return base.Channel.GetSpaListAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(CRM.Booking.BookingService.GetHotelRoomRequestSummaryRt pRt) {
-            return base.Channel.GetHotelRoomRequestSummaryLst(pRt);
+        public CRM.Booking.BookingService.GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(CRM.Booking.BookingService.GetRoomRequestSummaryLstRt pRt) {
+            return base.Channel.GetRoomRequestSummaryLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetHotelRoomRequestSummaryRp> GetHotelRoomRequestSummaryLstAsync(CRM.Booking.BookingService.GetHotelRoomRequestSummaryRt pRt) {
-            return base.Channel.GetHotelRoomRequestSummaryLstAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetRoomRequestSummaryLstRp> GetRoomRequestSummaryLstAsync(CRM.Booking.BookingService.GetRoomRequestSummaryLstRt pRt) {
+            return base.Channel.GetRoomRequestSummaryLstAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.SetDeptReqRoomRp SetDeptReqRoom(CRM.Booking.BookingService.SetDeptReqRoomRt pRt) {
-            return base.Channel.SetDeptReqRoom(pRt);
+        public CRM.Booking.BookingService.SetDeptRequsetRoomRp SetDeptRequsetRoom(CRM.Booking.BookingService.SetDeptRequsetRoomRt pRt) {
+            return base.Channel.SetDeptRequsetRoom(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptReqRoomRp> SetDeptReqRoomAsync(CRM.Booking.BookingService.SetDeptReqRoomRt pRt) {
-            return base.Channel.SetDeptReqRoomAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptRequsetRoomRp> SetDeptRequsetRoomAsync(CRM.Booking.BookingService.SetDeptRequsetRoomRt pRt) {
+            return base.Channel.SetDeptRequsetRoomAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.SetDeptRespRoomRp SetDeptRespRoom(CRM.Booking.BookingService.SetDeptRespRoomRt pRt) {
-            return base.Channel.SetDeptRespRoom(pRt);
+        public CRM.Booking.BookingService.SetDeptResponseRoomRp SetDeptResponseRoom(CRM.Booking.BookingService.SetDeptResponseRoomRt pRt) {
+            return base.Channel.SetDeptResponseRoom(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptRespRoomRp> SetDeptRespRoomAsync(CRM.Booking.BookingService.SetDeptRespRoomRt pRt) {
-            return base.Channel.SetDeptRespRoomAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.SetDeptResponseRoomRp> SetDeptResponseRoomAsync(CRM.Booking.BookingService.SetDeptResponseRoomRt pRt) {
+            return base.Channel.SetDeptResponseRoomAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.GetDeptReqRoomListRp GetDeptReqRoomList(CRM.Booking.BookingService.GetDeptReqRoomListRt pRt) {
-            return base.Channel.GetDeptReqRoomList(pRt);
+        public CRM.Booking.BookingService.GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(CRM.Booking.BookingService.GetDeptRequsetRoomLstRt pRt) {
+            return base.Channel.GetDeptRequsetRoomLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptReqRoomListRp> GetDeptReqRoomListAsync(CRM.Booking.BookingService.GetDeptReqRoomListRt pRt) {
-            return base.Channel.GetDeptReqRoomListAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRequsetRoomLstRp> GetDeptRequsetRoomLstAsync(CRM.Booking.BookingService.GetDeptRequsetRoomLstRt pRt) {
+            return base.Channel.GetDeptRequsetRoomLstAsync(pRt);
         }
         
-        public CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRt pRt) {
-            return base.Channel.GetDeptRespRoomByRequestNo(pRt);
+        public CRM.Booking.BookingService.GetDeptResponseRoomLstRp GetDeptResponseRoomLst(CRM.Booking.BookingService.GetDeptResponseRoomLstRt pRt) {
+            return base.Channel.GetDeptResponseRoomLst(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRp> GetDeptRespRoomByRequestNoAsync(CRM.Booking.BookingService.GetDeptRespRoomByRequestNoRt pRt) {
-            return base.Channel.GetDeptRespRoomByRequestNoAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptResponseRoomLstRp> GetDeptResponseRoomLstAsync(CRM.Booking.BookingService.GetDeptResponseRoomLstRt pRt) {
+            return base.Channel.GetDeptResponseRoomLstAsync(pRt);
         }
         
         public CRM.Booking.BookingService.GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(CRM.Booking.BookingService.GetRollingAndWinLossForThreeMonthRt pRt) {
