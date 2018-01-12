@@ -5577,31 +5577,31 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 部門酒店訂房管理
-        public List<GetHotelRoomRequestSummaryResult> GetHotelRoomRequestSummaryLst(GetHotelRoomRequestSummaryRt pRt, ref string pMsg) {
-            List<GetHotelRoomRequestSummaryResult> list = null;
+        public List<GetRoomRequestSummaryLstResult> GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt, ref string pMsg) {
+            List<GetRoomRequestSummaryLstResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetHotelRoomRequestSummary(pRt.pDeptCode, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetRoomRequestSummaryLst(pRt.pDeptCode, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetHotelRoomRequestSummaryLst", e);
+                AcsUtils.WriteEvtLog("BookingInfo.GetRoomRequestSummaryLst", e);
             }
 
             return list;
         }
 
-        public List<SetDeptReqRoomResult> SetDeptReqRoom(SetDeptReqRoomRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetDeptReqRoomResult> list = null;
+        public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetDeptRequsetRoomResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmdocConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    list = dc.SetDeptReqRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResultSet, ref pErrCode, ref pMsg).ToList();
+                    list = dc.SetDeptRequsetRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResultSet, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5609,22 +5609,22 @@ namespace CRM.Data.Infos.Booking {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("SetDeptReqRoom", e);
+                AcsUtils.WriteEvtLog("SetDeptRequsetRoom", e);
             }
 
             return list;
 
         }
 
-        public List<SetDeptRespRoomResult> SetDeptRespRoom(SetDeptRespRoomRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetDeptRespRoomResult> list = null;
+        public List<SetDeptResponseRoomResult> SetDeptResponseRoom(SetDeptResponseRoomRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetDeptResponseRoomResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmdocConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pSetDeptRespRoomModel).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    list = dc.SetDeptRespRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResultSet, ref pErrCode, ref pMsg).ToList();
+                    list = dc.SetDeptResponseRoom(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pReturnResultSet, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -5632,40 +5632,40 @@ namespace CRM.Data.Infos.Booking {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("SetDeptRespRoom", e);
+                AcsUtils.WriteEvtLog("SetDeptResponseRoom", e);
             }
 
             return list;
 
         }
 
-        public List<GetDeptReqRoomListResult> GetDeptReqRoomList(GetDeptReqRoomListRt pRt, ref string pMsg) {
-            List<GetDeptReqRoomListResult> list = null;
+        public List<GetDeptRequsetRoomLstResult> GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt, ref string pMsg) {
+            List<GetDeptRequsetRoomLstResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptReqRoomList(pRt.pAgentCodeIn, pRt.pRequestNo, pRt.pDate, pRt.pRepStatus, pRt.pRoomType, pRt.pCheckOutDate, pRt.pStaffFollowedName, pRt.pUpdByName, pRt.pSort, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetDeptRequsetRoomLst(pRt.pAgentCodeIn, pRt.pRequestNo, pRt.pDate, pRt.pRepStatus, pRt.pRoomType, pRt.pCheckOutDate, pRt.pStaffFollowedName, pRt.pUpdByName, pRt.pSort, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetDeptReqRoomList", e);
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRequsetRoomLst", e);
             }
 
             return list;
         }
 
-        public List<GetDeptRespRoomByRequestNoResult> GetDeptRespRoomByRequestNo(GetDeptRespRoomByRequestNoRt pRt, ref string pMsg) {
-            List<GetDeptRespRoomByRequestNoResult> list = null;
+        public List<GetDeptResponseRoomLstResult> GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt, ref string pMsg) {
+            List<GetDeptResponseRoomLstResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRespRoomByRequestNo(pRt.pRequestNo).ToList();
+                    list = dc.GetDeptResponseRoomLst(pRt.pRequestNo).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRespRoomByRequestNo", e);
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptResponseRoomLst", e);
             }
 
             return list;

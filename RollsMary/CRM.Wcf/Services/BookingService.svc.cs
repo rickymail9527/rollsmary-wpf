@@ -3419,13 +3419,13 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region 部門酒店訂房管理
-        public GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(GetHotelRoomRequestSummaryRt pRt) {
-            GetHotelRoomRequestSummaryRp _rp = new GetHotelRoomRequestSummaryRp();
+        public GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt) {
+            GetRoomRequestSummaryLstRp _rp = new GetRoomRequestSummaryLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetHotelRoomRequestSummaryLst(pRt, ref _msg);
+                _rp.wLst = _info.GetRoomRequestSummaryLst(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -3436,13 +3436,13 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public SetDeptReqRoomRp SetDeptReqRoom(SetDeptReqRoomRt pRt) {
-            var reponse = new SetDeptReqRoomRp();
+        public SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt) {
+            var reponse = new SetDeptRequsetRoomRp();
             string msg = string.Empty;
             int? errCode = 0;
             try {
                 var info = new BookingInfo();
-                reponse.wLst = info.SetDeptReqRoom(pRt, ref errCode, ref msg);
+                reponse.wLst = info.SetDeptRequsetRoom(pRt, ref errCode, ref msg);
                 reponse.wRecordCount = reponse.wLst.Count;
                 reponse.ErrCode = errCode;
                 reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
@@ -3455,13 +3455,13 @@ namespace CRM.Wcf.Services {
             return reponse;
         }
 
-        public SetDeptRespRoomRp SetDeptRespRoom(SetDeptRespRoomRt pRt) {
-            var reponse = new SetDeptRespRoomRp();
+        public SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt) {
+            var reponse = new SetDeptResponseRoomRp();
             string msg = string.Empty;
             int? errCode = 0;
             try {
                 var info = new BookingInfo();
-                reponse.wLst = info.SetDeptRespRoom(pRt, ref errCode, ref msg);
+                reponse.wLst = info.SetDeptResponseRoom(pRt, ref errCode, ref msg);
                 reponse.wRecordCount = reponse.wLst.Count;
                 reponse.ErrCode = errCode;
                 reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
@@ -3474,13 +3474,13 @@ namespace CRM.Wcf.Services {
             return reponse;
         }
 
-        public GetDeptReqRoomListRp GetDeptReqRoomList(GetDeptReqRoomListRt pRt) {
-            GetDeptReqRoomListRp _rp = new GetDeptReqRoomListRp();
+        public GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt) {
+            GetDeptRequsetRoomLstRp _rp = new GetDeptRequsetRoomLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetDeptReqRoomList(pRt, ref _msg);
+                _rp.wLst = _info.GetDeptRequsetRoomLst(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -3491,13 +3491,13 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(GetDeptRespRoomByRequestNoRt pRt) {
-            GetDeptRespRoomByRequestNoRp _rp = new GetDeptRespRoomByRequestNoRp();
+        public GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt) {
+            GetDeptResponseRoomLstRp _rp = new GetDeptResponseRoomLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetDeptRespRoomByRequestNo(pRt, ref _msg);
+                _rp.wLst = _info.GetDeptResponseRoomLst(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

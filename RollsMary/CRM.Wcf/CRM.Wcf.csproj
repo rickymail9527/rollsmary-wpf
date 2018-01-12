@@ -131,8 +131,8 @@
     <Compile Include="ResponseModels\Booking\GetCashTransferLst_UserControlRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCheckInServiceLstRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetDeptReqRoomListRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetDeptRespRoomByRequestNoRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequsetRoomLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
@@ -145,7 +145,7 @@
     <Compile Include="ResponseModels\Booking\GetHotelCheckInLstByHotelChangeRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRequestDtlLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRequestPriorityHotelsRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetHotelRoomRequestSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomRequestSummaryLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRp.cs" />
     <Compile Include="ResponseModels\Booking\GeTicketCollectionPointRp.cs" />
@@ -236,8 +236,8 @@
     <Compile Include="ResponseModels\Booking\SetAllotmentTicketRp.cs" />
     <Compile Include="ResponseModels\Booking\SetBookingRp.cs" />
     <Compile Include="ResponseModels\Booking\SetCashTransferDtlRp.cs" />
-    <Compile Include="ResponseModels\Booking\SetDeptReqRoomRp.cs" />
-    <Compile Include="ResponseModels\Booking\SetDeptRespRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptRequsetRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptResponseRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDocumentRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAlterationOfShareRp.cs" />
     <Compile Include="ResponseModels\Booking\SeteVoucherRp.cs" />

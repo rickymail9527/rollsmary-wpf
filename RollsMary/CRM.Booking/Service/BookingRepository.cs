@@ -1310,6 +1310,12 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="pGetBookingFerryRt"></param>
         /// <returns></returns>
+        public GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBookingFerryLst(pGetBookingFerryRt);
+            }
+        }
+
         public async Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt) {
             GetBookingFerryLstRp _rtn = new GetBookingFerryLstRp();
             using (var _client = CreateClient()) {
@@ -1321,7 +1327,6 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
-
         /// <summary>
         /// Get booking Ferry Ticket Allotment List.
         /// </summary>
@@ -3365,33 +3370,33 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理
-        public GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(GetHotelRoomRequestSummaryRt pRt) {
+        public GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetHotelRoomRequestSummaryLst(pRt);
+                return _client.GetRoomRequestSummaryLst(pRt);
             }
         }
 
-        public SetDeptReqRoomRp SetDeptReqRoom(SetDeptReqRoomRt pRt) {
+        public SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.SetDeptReqRoom(pRt);
+                return _client.SetDeptRequsetRoom(pRt);
             }
         }
 
-        public SetDeptRespRoomRp SetDeptRespRoom(SetDeptRespRoomRt pRt) {
+        public SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.SetDeptRespRoom(pRt);
+                return _client.SetDeptResponseRoom(pRt);
             }
         }
 
-        public GetDeptReqRoomListRp GetDeptReqRoomList(GetDeptReqRoomListRt pRt) {
+        public GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetDeptReqRoomList(pRt);
+                return _client.GetDeptRequsetRoomLst(pRt);
             }
         }
 
-        public GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(GetDeptRespRoomByRequestNoRt pRt) {
+        public GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetDeptRespRoomByRequestNo(pRt);
+                return _client.GetDeptResponseRoomLst(pRt);
             }
         }
 

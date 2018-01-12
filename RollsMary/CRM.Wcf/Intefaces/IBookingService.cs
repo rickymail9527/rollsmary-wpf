@@ -1085,28 +1085,28 @@ namespace CRM.Wcf.Interfaces {
         #region 部門酒店訂房管理
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetHotelRoomRequestSummaryLst")]
-        GetHotelRoomRequestSummaryRp GetHotelRoomRequestSummaryLst(GetHotelRoomRequestSummaryRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomRequestSummaryLst")]
+        GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetDeptReqRoom")]
-        SetDeptReqRoomRp SetDeptReqRoom(SetDeptReqRoomRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetDeptRequsetRoom")]
+        SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetDeptRespRoom")]
-        SetDeptRespRoomRp SetDeptRespRoom(SetDeptRespRoomRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/SetDeptResponseRoom")]
+        SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptReqRoomList")]
-        GetDeptReqRoomListRp GetDeptReqRoomList(GetDeptReqRoomListRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequsetRoomLst")]
+        GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRespRoomByRequestNo")]
-        GetDeptRespRoomByRequestNoRp GetDeptRespRoomByRequestNo(GetDeptRespRoomByRequestNoRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptResponseRoomLst")]
+        GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

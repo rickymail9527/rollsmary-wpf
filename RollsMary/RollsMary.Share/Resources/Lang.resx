@@ -24775,4 +24775,172 @@
   <data name="typeDEPTREQUESTROOM_Core" xml:space="preserve">
     <value>部門酒店訂房管理</value>
   </data>
+  <data name="txtDeptRoomRequestTitle" xml:space="preserve">
+    <value>酒店訂房管理</value>
+  </data>
+  <data name="txtMDDeptTitle" xml:space="preserve">
+    <value>市場部</value>
+  </data>
+  <data name="txtCSDeptTitle" xml:space="preserve">
+    <value>房務部</value>
+  </data>
+  <data name="txtHelpTitle" xml:space="preserve">
+    <value>幫助</value>
+  </data>
+  <data name="txtUpdateTitle" xml:space="preserve">
+    <value>更新數據</value>
+  </data>
+  <data name="txtConfirm" xml:space="preserve">
+    <value>確定</value>
+  </data>
+  <data name="txtOrangeDescription" xml:space="preserve">
+    <value>當已要求數量未大於預設房額時會呈</value>
+  </data>
+  <data name="txtOrange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="txtRedDescription" xml:space="preserve">
+    <value>，而當已要求數量大於預設房額時會成</value>
+  </data>
+  <data name="txtRed" xml:space="preserve">
+    <value>紅色</value>
+  </data>
+  <data name="txtBlueDescription" xml:space="preserve">
+    <value>當已要求數量未全部完成時會呈</value>
+  </data>
+  <data name="txtBlue" xml:space="preserve">
+    <value>藍色</value>
+  </data>
+  <data name="txtGreenDecsription" xml:space="preserve">
+    <value>，而當已要求數量已經全部完成時會成</value>
+  </data>
+  <data name="txtGreen" xml:space="preserve">
+    <value>綠色</value>
+  </data>
+  <data name="txtAllotment" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="txtRequest" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="txtCompleted" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="txtYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="txtMonth" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="txtSunday" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="txtMonday" xml:space="preserve">
+    <value>一</value>
+  </data>
+  <data name="txtTuesday" xml:space="preserve">
+    <value>二</value>
+  </data>
+  <data name="txtWednesday" xml:space="preserve">
+    <value>三</value>
+  </data>
+  <data name="txtThursday" xml:space="preserve">
+    <value>四</value>
+  </data>
+  <data name="txtFriday" xml:space="preserve">
+    <value>五</value>
+  </data>
+  <data name="txtSaturday" xml:space="preserve">
+    <value>六</value>
+  </data>
+  <data name="txtPageTitle" xml:space="preserve">
+    <value>頁</value>
+  </data>
+  <data name="txtRecordNumberTitle" xml:space="preserve">
+    <value>記錄數：</value>
+  </data>
+  <data name="txtRoomAllotmentAmtTitle" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="txtRoomRequestAmtTitle" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="txtRoomCompletedAmtTitle" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="txtRoomRemainAmtTitle" xml:space="preserve">
+    <value>剩餘房額</value>
+  </data>
+  <data name="txtRoomUnCompletedAmtTitle" xml:space="preserve">
+    <value>未完成要求數</value>
+  </data>
+  <data name="txtAllHotelRoomTitle" xml:space="preserve">
+    <value>全部酒店</value>
+  </data>
+  <data name="txtFilterTitle" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="txtRollingSummaryTitle" xml:space="preserve">
+    <value>轉</value>
+  </data>
+  <data name="txtRollingPercentTitle" xml:space="preserve">
+    <value>殺</value>
+  </data>
+  <data name="txtLastSunChatTitle" xml:space="preserve">
+    <value>最後對話內容</value>
+  </data>
+  <data name="txtHotelNameTitle" xml:space="preserve">
+    <value>酒店名稱</value>
+  </data>
+  <data name="txtRoomTypeTitle" xml:space="preserve">
+    <value>房間類型</value>
+  </data>
+  <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
+    <value>大床&#13;房型</value>
+  </data>
+  <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
+    <value>雙床&#13;房型</value>
+  </data>
+  <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
+    <value>套房</value>
+  </data>
+  <data name="txtTotalRoomAmtTitle" xml:space="preserve">
+    <value>房間&#13;數量</value>
+  </data>
+  <data name="txtDayOffsetTitle" xml:space="preserve">
+    <value>入住&#13;天數</value>
+  </data>
+  <data name="txtCheckInDateTitle" xml:space="preserve">
+    <value>入住日期</value>
+  </data>
+  <data name="txtCheckOutDateTitle" xml:space="preserve">
+    <value>退房日期</value>
+  </data>
+  <data name="txtRemarkTitle" xml:space="preserve">
+    <value>備註</value>
+  </data>
+  <data name="txtStatusTitle" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="txtAgentCodeInTitle" xml:space="preserve">
+    <value>戶口號碼</value>
+  </data>
+  <data name="txtAgentNameTitle" xml:space="preserve">
+    <value>戶口姓名</value>
+  </data>
+  <data name="txtAgentIdentityTitle" xml:space="preserve">
+    <value>身份</value>
+  </data>
+  <data name="txtRequestNoTitle" xml:space="preserve">
+    <value>需求編號</value>
+  </data>
+  <data name="txtFollowByTitle" xml:space="preserve">
+    <value>跟進人</value>
+  </data>
+  <data name="txtUpdateByTitle" xml:space="preserve">
+    <value>最後&#13;修改人</value>
+  </data>
+  <data name="txtUpdateDtTitle" xml:space="preserve">
+    <value>最後&#13;修改日期</value>
+  </data>
 </root>
