@@ -37815,7 +37815,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 實名.
+        ///   Looks up a localized string similar to 實名登記客人名稱.
         /// </summary>
         public static string txtRealName {
             get {

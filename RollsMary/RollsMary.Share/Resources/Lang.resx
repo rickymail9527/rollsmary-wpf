@@ -24986,7 +24986,7 @@
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
   </data>
   <data name="txtRealName" xml:space="preserve">
-  <value>實名</value>
+  <value>實名登記客人名稱</value>
 </data>
  <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>

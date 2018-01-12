@@ -1657,23 +1657,7 @@
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wIOUTypeDesc}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.wAgentName}" DisplayMemberBinding="{Binding wAgentCName}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtBorrower}" DisplayMemberBinding="{Binding wCustCName}" />
-                                                            <GridViewColumn Header="{x:Static lang:Lang.txtRealName}" >
-                                                                <GridViewColumn.CellTemplate>
-                                                                    <DataTemplate>
-                                                                        <CheckBox
-                                                                                    VerticalAlignment="Center"
-                                                                                    VerticalContentAlignment="Center" IsEnabled="False">
-                                                                                                                <CheckBox.IsChecked>
-                                                                                                                <Binding
-                                                                                            Converter="{StaticResource CheckBoxValConverter}"
-                                                                                            NotifyOnValidationError="True"
-                                                                                            Path="CustWinLossData.wIsCertification"
-                                                                                            ValidatesOnExceptions="True" />     
-                                                                            </CheckBox.IsChecked>
-                                                                        </CheckBox>
-                                                                    </DataTemplate>
-                                                                </GridViewColumn.CellTemplate>
-                                                            </GridViewColumn>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtRealName}" DisplayMemberBinding="{Binding wPlaceCustCName}"/>
                                                             <GridViewColumn Header="" DisplayMemberBinding="{Binding wTypeDesc}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtHKAmount10k}" DisplayMemberBinding="{Binding wAmountHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtIOUAmount_10K}" DisplayMemberBinding="{Binding wGroupAllTotal_Real, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />

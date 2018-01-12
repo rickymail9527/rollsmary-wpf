@@ -31,6 +31,41 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             }
             set { __wAgentCardCode_Display = value; }
         }
+        private BitmapImage _wPhotoImageSizeS;
+        [DataMember]
+        public BitmapImage wPhotoImageSizeS {
+            get {
+
+                return _wPhotoImageSizeS;
+            }
+            set {
+                _wPhotoImageSizeS = value;
+            }
+        }
+
+        private string _wPhotoGuid;
+        [DataMember]
+        public string wPhotoGuid {
+            get {
+
+                return _wPhotoGuid;
+            }
+            set {
+                _wPhotoGuid = value;
+            }
+        }
+
+        private BitmapImage _wPhotoImageSizeM;
+        [DataMember]
+        public BitmapImage wPhotoImageSizeM {
+            get {
+
+                return _wPhotoImageSizeM;
+            }
+            set {
+                _wPhotoImageSizeM = value;
+            }
+        }
 
         private BitmapImage _wMDBossPhotoImage;
         [DataMember]

@@ -170,6 +170,21 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private List<LoadedSizeMImage> _LoadedSizeMImageLst;
+
+        public List<LoadedSizeMImage> LoadedSizeMImageLst {
+            get {
+                if (_LoadedSizeMImageLst == null) {
+                    _LoadedSizeMImageLst = new List<LoadedSizeMImage>();
+                }
+                return _LoadedSizeMImageLst;
+            }
+            set {
+                Set(() => LoadedSizeMImageLst, ref _LoadedSizeMImageLst, value);
+            }
+        }
+
+
         private UcCRMRightBarViewModel _UcCRMRightBarVM;
 
         public UcCRMRightBarViewModel UcCRMRightBarVM {
@@ -985,9 +1000,17 @@ namespace RollsMary.Place.ViewModel {
                     pRowID = 0,
                     pCustomerName = this.FilterCustomerName,
                     pStatus = UcStatusVM.SelectedValue,
-                    pSMSStatus = UcSMSStatusVM.SelectedValue
+                    pSMSStatus = UcSMSStatusVM.SelectedValue,
+                    pSizeType = "S"
 
                 };
+
+                var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
+
+                Task.WaitAll(_Task_LoadCustomerPhoto);
+
+                GetRollTranPlaceAgentPhotoLst = _Task_LoadCustomerPhoto.Result.wLst.ToList();
+
                 GetRollTranInForPlaceByCageV2Rp _u_Cage = await __repository.GetRollTranInForPlaceByCageV2(_rt_Cage);
                 if (_u_Cage.msg == "OK") {
                     if (_u_Cage.wLst == null || _u_Cage.wRecordCount == 0) {
@@ -999,10 +1022,18 @@ namespace RollsMary.Place.ViewModel {
 
                         foreach (var item in _u_Cage.wLst) {
                             var _custWinLossLst = GetCustWinLossTranByCompV2Lst.Where(x => x.wRollTranNo == item.wTranNo).ToList();
-                            item.wPhotoImage = wDefaultPhoto;
+
+                            if (GetRollTranPlaceAgentPhotoLst.Count > 0 && GetRollTranPlaceAgentPhotoLst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).Any()) {
+                                item.wPhotoImageSizeS = LoadImage(GetRollTranPlaceAgentPhotoLst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wFileData, true, item.wAgentCodeIn);
+                                item.wPhotoGuid = GetRollTranPlaceAgentPhotoLst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wGuid;
+                            } else item.wPhotoImageSizeS = wDefaultPhoto;
+
+                            if (LoadedSizeMImageLst.Count > 0 && LoadedSizeMImageLst.Where(x => x.wPhotoGuid == item.wPhotoGuid).Any() && !string.IsNullOrEmpty(item.wPhotoGuid)) {
+                                item.wPhotoImageSizeM = LoadImage(LoadedSizeMImageLst.Where(x => x.wPhotoGuid == item.wPhotoGuid).FirstOrDefault().wPhotoImageSizeMFileData, true, item.wAgentCodeIn);
+                            }
+
                             item.wIsCustomerExist = (_custWinLossLst.Count > 0);
                             item.wPlaceCount = _custWinLossLst.Count();
-
                             item.GetCustWinLossTranByCompV2Lst = _custWinLossLst
                                 .OrderByDescending(x => x.wStartTime)
                                 .ThenBy(x => x.wAgentCode_Display).ToList();
@@ -1010,11 +1041,11 @@ namespace RollsMary.Place.ViewModel {
                             item.wRowColor = RefreshColor(item, _custWinLossLst);
                         }
 
-                        var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
+                        //var _Task_LoadCustomerPhoto = Task.Run(() => __repository.GetRollTranPlaceAgentPhoto(_rt_Cage));
 
-                        Task.WaitAll(_Task_LoadCustomerPhoto);
+                        //Task.WaitAll(_Task_LoadCustomerPhoto);
 
-                        GetRollTranPlaceAgentPhotoLst = _Task_LoadCustomerPhoto.Result.wLst.ToList();
+                        //GetRollTranPlaceAgentPhotoLst = _Task_LoadCustomerPhoto.Result.wLst.ToList();
 
 
 
@@ -1029,17 +1060,18 @@ namespace RollsMary.Place.ViewModel {
                 IsBusy = false;
             }
 
-            foreach (var item in GetRollTranPlaceAgentPhotoLst) {
-                foreach (var CustItem in this.CustomerLst) {
-                    if (CustItem.GetRollTranInForPlaceByCageV2Lst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).Any()) {
-                        (from p in CustItem.GetRollTranInForPlaceByCageV2Lst where p.wAgentCodeIn == item.wAgentCodeIn select p).ToList().ForEach(x => x.wPhotoImage = LoadImage(item.wFileData, true, item.wAgentCodeIn));
-                        break;
-                    }
+            //foreach (var item in GetRollTranPlaceAgentPhotoLst) {
+            //    foreach (var CustItem in this.CustomerLst) {
+            //        if (CustItem.GetRollTranInForPlaceByCageV2Lst.Where(x => x.wAgentCodeIn == item.wAgentCodeIn).Any()) {
+            //            (from p in CustItem.GetRollTranInForPlaceByCageV2Lst where p.wAgentCodeIn == item.wAgentCodeIn select p).ToList().ForEach(x => x.wPhotoImage = LoadImage(item.wFileData, true, item.wAgentCodeIn));
+            //            break;
+            //        }
 
-                }
+            //    }
 
-            }
+            //}
 
+            GetRollTranPlaceAgentPhotoLst = new List<GetRollTranPlaceAgentPhotoResult>();
 
 
         }
@@ -1882,12 +1914,36 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private async void OnShowAgentPhotoCommand(object pData) {
+            List<LoadedSizeMImage> _list = new List<LoadedSizeMImage>();
+            _list = this.LoadedSizeMImageLst;
 
             var defaultImage = new Image {
                 Source = new BitmapImage(
                    new Uri(
                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
             };
+            string _guid = ((GetRollTranInForPlaceByCageV2Result)pData).wPhotoGuid;
+
+            if (((GetRollTranInForPlaceByCageV2Result)pData).wPhotoImageSizeM == null) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+
+                    foreach (var item in this.CustomerLst) {
+                        (from p in item.GetRollTranInForPlaceByCageV2Lst where p.wPhotoGuid == _guid select p).ToList()
+                        .ForEach(x => x.wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData, true, x.wAgentCodeIn));
+
+                    }
+
+                    _list.Add(new LoadedSizeMImage { wPhotoGuid = _guid, wPhotoImageSizeMFileData = _PhotoRp.wLst.FirstOrDefault().wFileData });
+
+                    this.LoadedSizeMImageLst = _list;
+                }
+
+            }
 
             if (((GetRollTranInForPlaceByCageV2Result)pData).GetFollowTeamMember_ByAgentCodeInLst == null) {
 
@@ -2046,7 +2102,32 @@ namespace RollsMary.Place.ViewModel {
 
     }
 
+    public class LoadedSizeMImage : INotifyPropertyChanged {
+        private string _wPhotoGuid;
+        public string wPhotoGuid {
+            get { return _wPhotoGuid; }
+            set {
+                _wPhotoGuid = value;
+                OnPropertyChanged("wPhotoGuid");
+            }
+        }
 
+        private Binary _wPhotoImageSizeMFileData;
+        public Binary wPhotoImageSizeMFileData {
+            get { return _wPhotoImageSizeMFileData; }
+            set {
+                _wPhotoImageSizeMFileData = value;
+                OnPropertyChanged("wPhotoImageSizeMFileData");
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
 
 
 }

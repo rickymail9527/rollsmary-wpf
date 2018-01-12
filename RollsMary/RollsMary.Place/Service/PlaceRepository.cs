@@ -1544,6 +1544,19 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetDocumentByGuidAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public void Add_ErrorLog(Add_ErrorLogRt pRt) {
 
             using (var _client = CreateClient()) {
