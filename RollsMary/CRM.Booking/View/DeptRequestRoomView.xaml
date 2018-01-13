@@ -164,8 +164,7 @@
                                 Visibility="Hidden" />
                             <ListBox
                                 DockPanel.Dock="Right"
-                                ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}"
-                                SelectedIndex="0"
+                                ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}"                              
                                 SelectedItem="{Binding SelectedDept}">
                                 <ListBox.Resources>
                                     <Style TargetType="{x:Type ListBox}">

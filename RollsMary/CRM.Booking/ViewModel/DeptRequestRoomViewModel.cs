@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.Model;
 using CRM.Booking.ViewModel.DeptRequestRoom;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
@@ -75,7 +76,7 @@ namespace CRM.Booking.ViewModels {
                         new DeptModel { DeptCd = "ROOM", DeptName = Lang.txtCSDeptTitle }
                     };
 
-                    this.SelectedDept = __deptLst.First();
+                    this.SelectedDept = __deptLst.FirstOrDefault(item => LoginInfo.wDept != "ROOM" || item.DeptCd == LoginInfo.wDept);
                 }
 
                 return __deptLst;
