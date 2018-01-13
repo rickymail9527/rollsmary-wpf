@@ -59,7 +59,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public Option SelectedRegion {
             get { return __selectedRegion; }
             set {
-                if (!this.__isInitial && this.SetValue(ref __selectedRegion, value)) {
+                if (this.SetValue(ref __selectedRegion, value)) {
                     this.LoadHotelDataCallback(this.LoadHotelData());
                 }
             }
@@ -128,8 +128,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     () => _roomReqSummaryRp = this.LoadRoomRequestSummaryData(this.__deptCd, this.SelectedDate, this.PageVM.PageNum, this.PageVM.PageSize)
                 ),
                 () => {
-                    this.LoadRegionDataCallback(_regionLst);
                     this.LoadHotelDataCallback(_hoteLst);
+                    this.LoadRegionDataCallback(_regionLst);
                     this.LoadHotelRoomDataCallback(_roomReqSummaryRp, this.SelectedHotel?.KeyID <= 0);
 
                     this.__isInitial = false;
@@ -153,6 +153,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadRegionDataCallback(ObservableCollection<Option> regionLst) {
             this.RegionLst = regionLst;
+            if (__isInitial)
+                SelectedRegion = RegionLst.Where(dl => dl.Key == LoginInfo.wServiceCounterRegionCd).FirstOrDefault();
         }
 
         private GetRoomRequestSummaryLstRp LoadRoomRequestSummaryData(string pDeptCd, DateTime pDate, int pPageNum, int pPageSize) {
