@@ -37,20 +37,6 @@
                 Style="{StaticResource DropDownToggleButtonStyle}">
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
-            <TextBlock
-                VerticalAlignment="Center"
-                FontSize="16"
-                Foreground="#FF3A3F4B">
-                <Run>
-                    <Run.Text>
-                        <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1}{2}">
-                            <Binding Path="SelectedDate" Mode="OneWay"/>
-                            <Binding Path="SelectedHotel.Title" Mode="OneWay"/>
-                            <Binding Source="{x:Static lang:Lang.txtLstTitle}" Mode="OneWay"/>
-                        </MultiBinding>
-                    </Run.Text>
-                </Run>
-            </TextBlock>
             <ComboBox
                 Width="200"
                 Height="35"
@@ -103,6 +89,20 @@
                 ItemsSource="{Binding RegionLst, Mode=OneWay, IsAsync=True}"
                 SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
                 Style="{StaticResource {x:Type ComboBox}}" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                Foreground="#FF3A3F4B" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path=Text, RelativeSource={RelativeSource Self}}">
+                <Run>
+                    <Run.Text>
+                        <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1}{2}">
+                            <Binding Path="SelectedDate" Mode="OneWay"/>
+                            <Binding Path="SelectedHotel.Title" Mode="OneWay"/>
+                            <Binding Source="{x:Static lang:Lang.txtLstTitle}" Mode="OneWay"/>
+                        </MultiBinding>
+                    </Run.Text>
+                </Run>
+            </TextBlock>
         </DockPanel>
         <DockPanel Height="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=SummaryListHeight, Mode=OneWay}">
             <DockPanel.Style>
