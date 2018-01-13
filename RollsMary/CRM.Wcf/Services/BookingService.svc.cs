@@ -3542,6 +3542,24 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+
+        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
+            GetEventCalendarSummaryRp _rp = new GetEventCalendarSummaryRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetEventCalendarSummary(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
             GetAgentIdentityRp _rp = new GetAgentIdentityRp();
             string _msg = String.Empty;

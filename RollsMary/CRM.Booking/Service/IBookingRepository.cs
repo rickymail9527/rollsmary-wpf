@@ -776,6 +776,8 @@ namespace CRM.Booking.Service {
 
         GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
 
+        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+
         GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
 
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);

@@ -26440,6 +26440,9 @@ namespace CRM.Booking.BookingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pHotelRidField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pDate {
             get {
@@ -26457,6 +26460,16 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.pDeptCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pHotelRid {
+            get {
+                return this.pHotelRidField;
+            }
+            set {
+                this.pHotelRidField = value;
             }
         }
     }
@@ -27364,23 +27377,16 @@ namespace CRM.Booking.BookingService {
     public partial class GetDeptRoomCalendarSummaryRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pDateField;
+        private string pDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDeptField;
+        private System.Nullable<System.DateTime> pEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pHotelRidField;
         
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pDate {
-            get {
-                return this.pDateField;
-            }
-            set {
-                this.pDateField = value;
-            }
-        }
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pStartDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pDept {
@@ -27393,12 +27399,78 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEndDate {
+            get {
+                return this.pEndDateField;
+            }
+            set {
+                this.pEndDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long pHotelRid {
             get {
                 return this.pHotelRidField;
             }
             set {
                 this.pHotelRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pStartDate {
+            get {
+                return this.pStartDateField;
+            }
+            set {
+                this.pStartDateField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCalendarSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Booking")]
+    [System.SerializableAttribute()]
+    public partial class GetEventCalendarSummaryRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEndDate {
+            get {
+                return this.pEndDateField;
+            }
+            set {
+                this.pEndDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pStartDate {
+            get {
+                return this.pStartDateField;
+            }
+            set {
+                this.pStartDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
             }
         }
     }
@@ -57679,6 +57751,9 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<long> wHotelRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRequestCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -57745,6 +57820,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wHotelRidField.Equals(value) != true)) {
                     this.wHotelRidField = value;
                     this.RaisePropertyChanged("wHotelRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }
@@ -58863,7 +58951,7 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wAllotmentQtyField;
+        private System.Nullable<int> wAllotmentQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompletedCountField;
@@ -58885,7 +58973,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wAllotmentQty {
+        public System.Nullable<int> wAllotmentQty {
             get {
                 return this.wAllotmentQtyField;
             }
@@ -58932,6 +59020,119 @@ namespace CRM.Booking.BookingService {
                 if ((this.wRequestCountField.Equals(value) != true)) {
                     this.wRequestCountField = value;
                     this.RaisePropertyChanged("wRequestCount");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCalendarSummaryRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Booking")]
+    [System.SerializableAttribute()]
+    public partial class GetEventCalendarSummaryRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Booking.BookingService.GetEventCalendarSummaryResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Booking.BookingService.GetEventCalendarSummaryResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCalendarSummaryResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.BookingDataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetEventCalendarSummaryResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wColorRGBField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEventNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCode {
+            get {
+                return this.wCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCodeField, value) != true)) {
+                    this.wCodeField = value;
+                    this.RaisePropertyChanged("wCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wColorRGB {
+            get {
+                return this.wColorRGBField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wColorRGBField, value) != true)) {
+                    this.wColorRGBField = value;
+                    this.RaisePropertyChanged("wColorRGB");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wDate {
+            get {
+                return this.wDateField;
+            }
+            set {
+                if ((this.wDateField.Equals(value) != true)) {
+                    this.wDateField = value;
+                    this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEventName {
+            get {
+                return this.wEventNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEventNameField, value) != true)) {
+                    this.wEventNameField = value;
+                    this.RaisePropertyChanged("wEventName");
                 }
             }
         }
@@ -96659,6 +96860,12 @@ namespace CRM.Booking.BookingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetDeptRoomCalendarSummary", ReplyAction="http://tempuri.org/IBookingService/GetDeptRoomCalendarSummaryResponse")]
         System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp> GetDeptRoomCalendarSummaryAsync(CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetEventCalendarSummary", ReplyAction="http://tempuri.org/IBookingService/GetEventCalendarSummaryResponse")]
+        CRM.Booking.BookingService.GetEventCalendarSummaryRp GetEventCalendarSummary(CRM.Booking.BookingService.GetEventCalendarSummaryRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetEventCalendarSummary", ReplyAction="http://tempuri.org/IBookingService/GetEventCalendarSummaryResponse")]
+        System.Threading.Tasks.Task<CRM.Booking.BookingService.GetEventCalendarSummaryRp> GetEventCalendarSummaryAsync(CRM.Booking.BookingService.GetEventCalendarSummaryRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBookingService/GetAgentIdentity", ReplyAction="http://tempuri.org/IBookingService/GetAgentIdentityResponse")]
         CRM.Booking.BookingService.GetAgentIdentityRp GetAgentIdentity(CRM.Booking.BookingService.GetAgentIdentityRt pRt);
         
@@ -98029,6 +98236,14 @@ namespace CRM.Booking.BookingService {
         
         public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRp> GetDeptRoomCalendarSummaryAsync(CRM.Booking.BookingService.GetDeptRoomCalendarSummaryRt pRt) {
             return base.Channel.GetDeptRoomCalendarSummaryAsync(pRt);
+        }
+        
+        public CRM.Booking.BookingService.GetEventCalendarSummaryRp GetEventCalendarSummary(CRM.Booking.BookingService.GetEventCalendarSummaryRt pRt) {
+            return base.Channel.GetEventCalendarSummary(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Booking.BookingService.GetEventCalendarSummaryRp> GetEventCalendarSummaryAsync(CRM.Booking.BookingService.GetEventCalendarSummaryRt pRt) {
+            return base.Channel.GetEventCalendarSummaryAsync(pRt);
         }
         
         public CRM.Booking.BookingService.GetAgentIdentityRp GetAgentIdentity(CRM.Booking.BookingService.GetAgentIdentityRt pRt) {

@@ -9,5 +9,8 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public DateTime? pDate { get; set; }
+
+        [DataMember]
+        public long? pHotelRid { get; set; }
     }
 }

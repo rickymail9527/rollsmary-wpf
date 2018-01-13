@@ -3406,6 +3406,12 @@ namespace CRM.Booking.Service {
             }
         }
 
+        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetEventCalendarSummary(pRt);
+            }
+        }
+
         public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
             using (var _client = CreateClient()) {
                 return _client.GetRollingAndWinLossForThreeMonth(pRt);
