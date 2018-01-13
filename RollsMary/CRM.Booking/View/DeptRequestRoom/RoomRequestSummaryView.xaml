@@ -40,8 +40,17 @@
             <TextBlock
                 VerticalAlignment="Center"
                 FontSize="16"
-                Foreground="#FF3A3F4B"
-                Text="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=Title, Mode=OneWay}" />
+                Foreground="#FF3A3F4B">
+                <Run>
+                    <Run.Text>
+                        <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1}{2}">
+                            <Binding Path="SelectedDate" Mode="OneWay"/>
+                            <Binding Path="SelectedHotel.Title" Mode="OneWay"/>
+                            <Binding Source="{x:Static lang:Lang.txtLstTitle}" Mode="OneWay"/>
+                        </MultiBinding>
+                    </Run.Text>
+                </Run>
+            </TextBlock>
             <ComboBox
                 Width="200"
                 Height="35"
@@ -86,10 +95,10 @@
                     </Style>
                 </ComboBox.Style>
             </ComboBox>
-            <ComboBox 
-                DockPanel.Dock="Right" 
-                Width="200" 
-                Height="35" 
+            <ComboBox
+                DockPanel.Dock="Right"
+                Width="200"
+                Height="35"
                 DisplayMemberPath="Title"
                 ItemsSource="{Binding RegionLst, Mode=OneWay, IsAsync=True}"
                 SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"

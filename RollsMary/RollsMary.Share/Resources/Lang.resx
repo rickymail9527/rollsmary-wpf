@@ -24943,4 +24943,7 @@
   <data name="txtUpdateDtTitle" xml:space="preserve">
     <value>最後&#13;修改日期</value>
   </data>
+  <data name="txtLstTitle" xml:space="preserve">
+    <value>列表</value>
+  </data>
 </root>

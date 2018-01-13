@@ -24,11 +24,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __roomRequestLst, value); }
         }
 
-        public RoomRequestViewModel() {
-            this.RoomRequestLst.Add(new RoomRequestModel<RoomResponseViewModel> { RowId = 1, IsExpanded = true, AgentCode_Display = "(AA) 001組1111", AgentCode_CName = "李四", RequestNo = "000000001", IsEdit = true });
-            this.RoomRequestLst.Add(new RoomRequestModel<RoomResponseViewModel> { DeptCd = "CS", AgentCode_Display = "(AA) 001組2222", AgentCode_CName = "張三", RequestNo = "000000002" });
-        }
-
         public void OnLoaded(object sender, RoutedEventArgs e) {
 
         }

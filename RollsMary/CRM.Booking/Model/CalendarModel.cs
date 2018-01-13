@@ -36,7 +36,7 @@ namespace CRM.Booking.Model {
 
         private ScheduleModel __schedule;
         public ScheduleModel Schedule {
-            get { return __schedule ?? (__schedule = new ScheduleModel() { AllotmentRoomAmt = 20, RequestRoomAmt = 20, ProvidedRoomAmt = 20 }); }
+            get { return __schedule ?? (__schedule = new ScheduleModel()); }
         }
 
         private ObservableCollection<SpecialDayModel> __specialDay;

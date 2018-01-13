@@ -10,12 +10,6 @@ namespace CRM.Booking.View.DeptRequestRoom {
             InitializeComponent();
         }
 
-        public static readonly DependencyProperty TitleProperty = DependencyProperty.Register("Title", typeof(string), typeof(RoomRequestSummaryView));
-        public string Title {
-            get { return (string)this.GetValue(TitleProperty); }
-            set { this.SetValue(TitleProperty, value); }
-        }
-
         public static readonly DependencyProperty IsSummaryListVisibleProperty = DependencyProperty.Register("IsSummaryListVisible", typeof(bool), typeof(RoomRequestSummaryView), new FrameworkPropertyMetadata(true) { BindsTwoWayByDefault = true });
         public bool IsSummaryListVisible {
             get { return (bool)this.GetValue(IsSummaryListVisibleProperty); }

@@ -10,12 +10,6 @@ namespace CRM.Booking.View.DeptRequestRoom {
             InitializeComponent();
         }
 
-        public static readonly DependencyProperty TitleProperty = DependencyProperty.Register("Title", typeof(string), typeof(CalendarView));
-        public string Title {
-            get { return (string)this.GetValue(TitleProperty); }
-            set { this.SetValue(TitleProperty, value); }
-        }
-
         public static readonly DependencyProperty IsCalendarVisibleProperty = DependencyProperty.Register("IsCalendarVisible", typeof(bool), typeof(CalendarView), new FrameworkPropertyMetadata(true));
         public bool IsCalendarVisible {
             get { return (bool)this.GetValue(IsCalendarVisibleProperty); }

@@ -90,7 +90,7 @@
                     VerticalAlignment="Center"
                     FontSize="16"
                     Foreground="#FF3A3F4B"
-                    Text="{Binding RelativeSource={RelativeSource AncestorType=local:CalendarView}, Path=Title, Mode=OneWay}" />
+                    Text="{Binding SelectedHotel.Title, Mode=OneWay}" />
             </StackPanel>
             <!--  Header  -->
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">

@@ -1,8 +1,14 @@
-﻿using CRM.Booking.Model;
+﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper;
+using CRM.Booking.Model;
+using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -10,6 +16,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : MvvmObserver {
         private bool __isUpdating;
         private string __deptCd;
+        private BackgroundWorker __bgWorker;
+        private IBookingRepository __bookingRepositoty;
 
         private DateTime __sysDate;
         public DateTime SystemDate {
@@ -61,6 +69,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
+            set { this.SetValue(ref __selectedHotel, value); }
+        }
+
         public CalendarViewModel() : this(DateTime.Today.Year, DateTime.Today.Month) { }
 
         public CalendarViewModel(int year, int month) {
@@ -70,14 +84,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.YearMonth = DateTime.Now.Date;
             // 在此处初始化Calendar，不要放在OnLoaded
             this.SetYearMonth(year, month);
+
+            this.__bookingRepositoty = new BookingRepository();
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
-
+            this.LoadData();
         }
 
-        public void SetDepartment(string deptCd) {
+        public void SetRequestDepartment(string deptCd) {
             this.__deptCd = deptCd;
+        }
+
+        public void SetRequestHotel(Option hotel) {
+            this.SelectedHotel = hotel;
         }
 
         public void AddMonths(int months) {
@@ -137,12 +157,34 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             __isUpdating = false;
         }
 
-        private void LoadData() {
-            foreach (var item in this.Dates) {
-                item.SpecialDay.Clear();
-                if (item.Date == new DateTime(2018, 2, 15))
-                    item.SpecialDay.Add(new SpecialDayModel { Title = "除夕", Date = item.Date, Color = "Red" });
-            }
+        public void LoadData() {
+            GetDeptRoomCalendarSummaryRp _calendarSummaryRp = null;
+
+            this.__bgWorker?.CancelAsync();
+            this.__bgWorker = BgWorker.DoWork(
+                () => {
+                    Parallel.Invoke(
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.SelectedHotel?.KeyID)
+                    );
+                },
+                () => {
+
+                },
+                e => {
+
+                });
+        }
+
+        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(long? hotelRid) {
+            var _rt = new GetDeptRoomCalendarSummaryRt {
+
+            };
+
+            return this.__bookingRepositoty.GetDeptRoomCalendarSummary(_rt);
+        }
+
+        private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp rp) {
+
         }
     }
 }

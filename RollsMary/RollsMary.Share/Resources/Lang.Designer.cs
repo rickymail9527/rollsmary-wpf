@@ -29190,6 +29190,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 列表.
+        /// </summary>
+        public static string txtLstTitle {
+            get {
+                return ResourceManager.GetString("txtLstTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 二級授信編號.
         /// </summary>
         public static string txtLvl2CrContractNo {

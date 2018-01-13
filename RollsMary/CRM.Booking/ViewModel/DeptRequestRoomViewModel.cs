@@ -36,6 +36,9 @@ namespace CRM.Booking.ViewModels {
                     __roomRequestSummaryVM = new RoomRequestSummaryViewModel();
                     __roomRequestSummaryVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__roomRequestSummaryVM.SelectedHotel):
+                                this.CalendarVM.SetRequestHotel(__roomRequestSummaryVM.SelectedHotel);
+                                break;
                             default:
                                 break;
                         }
@@ -84,9 +87,9 @@ namespace CRM.Booking.ViewModels {
             get { return __selectedDept; }
             set {
                 if (this.SetValue(ref __selectedDept, value)) {
-                    this.CalendarVM.SetDepartment(value?.DeptCd);
+                    this.CalendarVM.SetRequestDepartment(value?.DeptCd);
                     this.RoomRequestVM.SetDepartment(value?.DeptCd);
-                    this.RoomRequestSummaryVM.SetDepartment(value?.DeptCd);
+                    this.RoomRequestSummaryVM.SetRequestDepartment(value?.DeptCd);
                 }
             }
         }
@@ -94,6 +97,7 @@ namespace CRM.Booking.ViewModels {
         #region Events
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
             this.RoomRequestSummaryVM.LoadData();
+            this.CalendarVM.LoadData();
         }
         #endregion
     }
