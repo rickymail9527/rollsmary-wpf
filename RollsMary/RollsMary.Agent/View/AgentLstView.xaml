@@ -45,7 +45,7 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCageCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>

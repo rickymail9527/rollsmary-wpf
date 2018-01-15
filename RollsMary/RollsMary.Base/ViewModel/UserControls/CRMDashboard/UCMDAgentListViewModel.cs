@@ -348,7 +348,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
             if (((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentList_MDDResult)pData).wAgentCodeIn });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentList_MDDResult)pData).wAgentCodeIn, pSizeType = 'O' });
                 if (_u.wRecordCount > 0) {
                     ((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {
