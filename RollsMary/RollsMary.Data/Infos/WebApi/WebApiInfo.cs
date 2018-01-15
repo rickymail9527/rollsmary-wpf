@@ -5720,7 +5720,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
 
             pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
-
+            pRt.pData.wIsCertification = pRt.pData.wIsCertification == char.MinValue ? 'N' : pRt.pData.wIsCertification;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -8635,7 +8635,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnLst;
         }
 
-        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
             WS_OPDB.OPAPI_GetInvoiceInfoResult _rtn = null;
             try {
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
@@ -8649,7 +8649,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
-        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt,ref string pMsg) {
+        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
             bool _rtn = false;
             try {
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
