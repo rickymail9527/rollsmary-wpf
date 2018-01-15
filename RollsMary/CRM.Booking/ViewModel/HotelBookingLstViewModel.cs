@@ -386,7 +386,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
             if (!string.IsNullOrEmpty(__spvm.UcList3VM.Key))
                 request.pBookingStatus = __spvm.UcList3VM.Key.Trim();

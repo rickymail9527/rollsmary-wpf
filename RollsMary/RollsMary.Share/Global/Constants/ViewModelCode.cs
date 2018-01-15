@@ -1034,5 +1034,9 @@
         //CRM旅遊套票類型
         public const string TRAVELPACKAGETYPEDTL = "TRAVELPACKAGETYPEDTL";
         public const string TRAVELPACKAGETYPELST = "TRAVELPACKAGETYPELST";
+
+        //事件管理功能
+        public const string CRMEVENTDTL = "CRMEVENTDTL";
+        public const string CRMEVENTLST = "CRMEVENTLST";
     }
 }

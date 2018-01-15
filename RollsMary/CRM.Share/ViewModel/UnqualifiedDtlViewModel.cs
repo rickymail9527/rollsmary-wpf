@@ -372,7 +372,8 @@ namespace CRM.Share.ViewModel {
             IsBusy = true;
             try {
                 GetUnqualifiedRt _rt = new GetUnqualifiedRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetUnqualifiedRp _u = await _repository.GetUnqualifiedAsync(_rt);
                 if (_u.msg == "OK") {
@@ -484,7 +485,7 @@ namespace CRM.Share.ViewModel {
 
                 SetUnqualifiedRt _rt = new SetUnqualifiedRt();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
-
+                _rt.bIp = LoginInfo.wCurrentIp;
                 GetUnqualifiedResult[] _lst = new GetUnqualifiedResult[1];
                 _lst[0] = UnqualifiedResultData;
                 _rt.pLst = _lst;
@@ -646,9 +647,8 @@ namespace CRM.Share.ViewModel {
                         this.TryShowRelatedView("CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", rowId);
                         break;
                     //房間預訂
-                    case "ebookingroom": {
-                            this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId);
-                        }
+                    case "ebookingroom":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId);
                         break;
                     //酒店查詢
                     case "ehotelrequest":
@@ -694,7 +694,8 @@ namespace CRM.Share.ViewModel {
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBooking(long refRowId) {
             var request = new GetBooking_ShareRt {
                 pBookingRid = refRowId,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             var response = await Task.Factory.StartNew(() => this._repository.GetBooking(request));
             if (response.msg == "OK") {
@@ -714,7 +715,8 @@ namespace CRM.Share.ViewModel {
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
             var request = new GetRoomBookingRefNoByRid_ShareRt() {
                 pBookingRoomRid = refRowId,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingRefNoByRid(request));
             if (response.msg == "OK") {
@@ -733,7 +735,8 @@ namespace CRM.Share.ViewModel {
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long refRowId) {
             var request = new GetHotelRequestByRid_ShareRt {
-                pRowId = refRowId
+                pRowId = refRowId,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestByRid(request));

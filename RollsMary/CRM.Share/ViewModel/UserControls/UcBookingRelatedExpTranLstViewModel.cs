@@ -5,6 +5,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
+using System.Threading.Tasks;
 
 namespace CRM.Share.ViewModel.UserControls {
 
@@ -17,53 +18,40 @@ namespace CRM.Share.ViewModel.UserControls {
             /**************************************************************/
         }
 
-        #region Private Property
-
         private IShareRepository __repository;
-        private DataList<GetBookingRelatedExpTranLstResult> __bookingRelatedExpTranData;
-        private long __bookingRid = 0;
-        private long __bookingRoomRid = 0;
-        private string __langCd = "";
-        private char __status = ' ';
-        private bool __isVisible = true;
-
-        #endregion Private Property
-
-        #region Constructor
-
-        public UcBookingRelatedExpTranLstViewModel() {
-            __repository = new ShareRepository();
-        }
-
-        #endregion Constructor
 
         #region Public Property
-
+        private DataList<GetBookingRelatedExpTranLstResult> __bookingRelatedExpTranData;
         public DataList<GetBookingRelatedExpTranLstResult> BookingRelatedExpTranData {
-            get { return __bookingRelatedExpTranData; }
+            get { return __bookingRelatedExpTranData ?? (__bookingRelatedExpTranData = new DataList<GetBookingRelatedExpTranLstResult>()); }
             set { Set(() => BookingRelatedExpTranData, ref __bookingRelatedExpTranData, value); }
         }
 
+        private long __bookingRid;
         public long BookingRid {
             get { return __bookingRid; }
             set { Set(() => BookingRid, ref __bookingRid, value); }
         }
 
+        private long __bookingRoomRid;
         public long BookingRoomRid {
             get { return __bookingRoomRid; }
             set { Set(() => BookingRoomRid, ref __bookingRoomRid, value); }
         }
 
+        private string __langCd = string.Empty;
         public string LangCd {
             get { return __langCd; }
             set { Set(() => LangCd, ref __langCd, value); }
         }
 
+        private char __status = ' ';
         public char Status {
             get { return __status; }
             set { Set(() => Status, ref __status, value); }
         }
 
+        private bool __isVisible = true;
         public bool IsVisible {
             get { return __isVisible; }
             set { Set(() => IsVisible, ref __isVisible, value); }
@@ -71,52 +59,42 @@ namespace CRM.Share.ViewModel.UserControls {
 
         #endregion Public Property
 
+        #region CONSTRUCTOR
+        public UcBookingRelatedExpTranLstViewModel() {
+            __repository = new ShareRepository();
+        }
+        #endregion CONSTRUCTOR
+
         #region Function
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.UCBOOKINGRELATEDEXPTRANLST;
             ModuleTitle = "UCBOOKINGRELATEDEXPTRANLST";
-            base.Set_ViewModel();
-        }
-
-        public override void Preload() {
-            LoadData();
-            base.Preload();
         }
 
         public async void LoadData() {
-            if (BookingRid <= 0) {
-                BookingRelatedExpTranData = new DataList<GetBookingRelatedExpTranLstResult>();
-            }
+            if (BookingRid > 0) {
+                try {
+                    var _rt = new GetBookingRelatedExpTranLstRt() {
+                        pBookingRid = BookingRid,
+                        pBookingRoomRid = BookingRoomRid,
+                        pLangCd = LangCd,
+                        pStatus = Status,
+                        bIp = LoginInfo.wCurrentIp
+                    };
 
-            IsBusy = true;
-            try {
-                GetBookingRelatedExpTranLstRt _rt = new GetBookingRelatedExpTranLstRt() {
-                    pBookingRid = BookingRid,
-                    pBookingRoomRid = BookingRoomRid,
-                    pLangCd = LangCd,
-                    pStatus = Status
-                };
-                GetBookingRelatedExpTranLstRp _u = await __repository.GetBookingRelatedExpTranLstAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetBookingRelatedExpTranLstResult[] _lst = _u.wLst;
-                        BookingRelatedExpTranData = new DataList<GetBookingRelatedExpTranLstResult>(_lst);
+                    var _rp = await Task.Factory.StartNew(() => __repository.GetBookingRelatedExpTranLst(_rt));
+                    if (_rp.msg == "OK") {
+                        if (_rp.wLst?.Length > 0)
+                            this.BookingRelatedExpTranData = new DataList<GetBookingRelatedExpTranLstResult>(_rp.wLst);
                     } else {
-                        if (BookingRelatedExpTranData != null)
-                            BookingRelatedExpTranData.Clear();
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
                 }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-                throw _ex;
-            } finally {
-                IsBusy = false;
             }
         }
-
         #endregion Function
     }
 }

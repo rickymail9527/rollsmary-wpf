@@ -26,7 +26,7 @@ AS
                                 smd_t.wTotalCostHKD ,
                                 smd_t.wItemRid ,
                                 smd_t.wItemQty ,
-                                smd_t.wStatus ,
+                                sm_t.wStatus ,
                                 smd_t.wCrtDt ,
                                 smd_t.wCrtBy ,
                                 CASE WHEN @pLang = 'en-gb' THEN u_c.wName
@@ -39,6 +39,7 @@ AS
                                 END AS wUpdByName ,
                                 'N' AS RecordState
                        FROM     dbo.eStockMovementDtl smd_t
+                                INNER JOIN dbo.eStockMovement sm_t ON sm_t.RowID=smd_t.wStockMovementRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = smd_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = smd_t.wUpdBy
 								LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = smd_t.wAgentCodeIn

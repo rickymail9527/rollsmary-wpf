@@ -468,7 +468,7 @@ namespace CRM.Marketing.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -610,7 +610,7 @@ namespace CRM.Marketing.ViewModel {
 
                         //房間
                         case "0209":
-                            GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid };
+                            GetBookingRoomByBookingRidRt _rt = new GetBookingRoomByBookingRidRt() { pBookingRid = GiftResultData.wRefTableRid, bIp = LoginInfo.wCurrentIp };
                             GetBookingRoomByBookingRidRp _rp = __repository.GetBookingRoomByBookingRid(_rt);
                             if (_rp != null && _rp.wLst != null) {
                                 _param.bRowID = _rp.wLst.RowID;
@@ -708,7 +708,8 @@ namespace CRM.Marketing.ViewModel {
                 CRM.Marketing.MarketingService.SetDocumentRt rt = new CRM.Marketing.MarketingService.SetDocumentRt() {
                     bActionType = 'D',
                     pDocumentModel = agentDocLst.ToArray(),
-                    bMainCompNo = LoginInfo.wCompMainNo
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 _rtn = await __repository.SetDocumentAsync(rt);
 
@@ -732,7 +733,8 @@ namespace CRM.Marketing.ViewModel {
                             pRefTable = "eGift",
                             pType = "",
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         MarketingService.GetDocumentByRefTableRp _u = await __repository.GetDocumentByRefTableAsync(_rt);
                         if (_u.msg == "OK") {
@@ -904,6 +906,7 @@ namespace CRM.Marketing.ViewModel {
                 SetGiftRt pRt = new SetGiftRt();
                 GetGiftResult _data = Utils.CloneObject(GiftResultData) as GetGiftResult;
                 _data.wDebitCounterRid = LoginInfo.wServiceCounterRid;
+                pRt.bIp = LoginInfo.wCurrentIp;
                 pRt.pLst = new GetGiftResult[] { _data };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
@@ -957,6 +960,7 @@ namespace CRM.Marketing.ViewModel {
                 pRt.pLst = new GetGiftResult[] { GiftResultData };
                 pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
                 pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                pRt.bIp = LoginInfo.wCurrentIp;
 
                 SetGiftRp _rp = await __repository.SetGiftAsync(pRt);
 

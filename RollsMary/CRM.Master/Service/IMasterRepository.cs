@@ -295,9 +295,6 @@ namespace CRM.Master.Service {
         GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
         Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt pRt);
 
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt);
-        Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt pRt);
-
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
         Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
 
@@ -349,6 +346,13 @@ namespace CRM.Master.Service {
         Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetSpaDetailRt);
         GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetSpaDetailRt);
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
+        #endregion
+        #region Event
+        Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetSpaDetailRt);
+        GetEventLstRp GetEventLst(GetEventLstRt GetSpaDetailRt);
+        Task<GetEventRp> GetEventAsync(GetEventRt GetSpaDetailRt);
+        GetEventRp GetEvent(GetEventRt GetSpaDetailRt);
+        SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }
 }

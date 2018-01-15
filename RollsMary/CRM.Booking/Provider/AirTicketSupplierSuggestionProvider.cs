@@ -12,27 +12,26 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     internal class AirTicketSupplierSuggestionProvider : ISuggestionProvider {
+        private static IEnumerable<Option> __supplierLst;
 
-        public AirTicketSupplierSuggestionProvider() {
+        public void LoadData() {
             var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
+            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
+            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang , bIp = LoginInfo.wCurrentIp });
+            if (rsponse?.msg == "OK" && rsponse.wLst?.Length > 0) {
                 foreach (var item in rsponse.wLst.Where(obj => obj.wIsAirTic == 'Y'))
                     travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
             }
-            SupplierLst = travelAgencyList;
+
+            __supplierLst = travelAgencyList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return SupplierLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __supplierLst;
 
-            return SupplierLst
+            return __supplierLst
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
-
-        public IEnumerable<Option> SupplierLst { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 ﻿//using CRM.Share.ShareService;
 using CRM.Share.ShareService;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
@@ -9,7 +10,7 @@ using System.Collections.ObjectModel;
 namespace CRM.Share.ViewModel.UserControls {
 
     public class UcTicketCollectionViewModel : ViewModelBase {
-        private GetTicketCollectionPoint_ShareRt d = new GetTicketCollectionPoint_ShareRt();
+        private GetTicketCollectionPoint_ShareRt d = new GetTicketCollectionPoint_ShareRt() { bIp = LoginInfo.wCurrentIp };
 
         public override void Cleanup() {
             base.Cleanup();

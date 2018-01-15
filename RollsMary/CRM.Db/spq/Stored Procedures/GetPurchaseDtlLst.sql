@@ -49,7 +49,8 @@ AS
                                 ISNULL(si.wCount, 0) AS wSerialItemCount ,
                                 p.wLotNo ,
                                 p.wBatchNo ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                pd_t.wValidDate
                        FROM     dbo.ePurchaseDtl pd_t
                                 INNER JOIN dbo.ePurchase p ON p.RowID = pd_t.wPurchaseRid
                                 INNER JOIN dbo.mItem i ON i.RowID = pd_t.wItemRid

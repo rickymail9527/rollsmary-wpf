@@ -274,6 +274,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetSpaDetailRt rt = new SetSpaDetailRt();
                 SetSpaDetailRp rp = new SetSpaDetailRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -322,6 +323,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetSpaDetailRt rt = new SetSpaDetailRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -370,7 +372,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = __repository.GetHotel(_rt);
 

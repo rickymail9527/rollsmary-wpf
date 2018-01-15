@@ -148,7 +148,7 @@ namespace CRM.Marketing.ViewModel {
             }
             base.Run_SaveCommand();
         }
-       
+
         #endregion
 
         #region load data
@@ -157,7 +157,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetContactTranUsrRt _rt = new GetContactTranUsrRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetContactTranUsrRp _u = await __repository.GetContactTranUsrAsync(_rt);
                 if (_u.msg == "OK") {
@@ -206,6 +207,7 @@ namespace CRM.Marketing.ViewModel {
 
                 SetContactTranUsrRt _rt = new SetContactTranUsrRt();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 GetContactTranUsrResult[] _lst = new GetContactTranUsrResult[1];
 
                 _lst[0] = ContactTranUsrResultData;

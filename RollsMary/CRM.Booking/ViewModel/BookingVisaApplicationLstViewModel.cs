@@ -506,7 +506,8 @@ namespace CRM.Booking.ViewModel {
                 pwLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = 0,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetBookingVisaLstResult(request);
@@ -619,11 +620,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetTicketCollectionPointRp LoadTicketCollectionCd() {
-            return __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY" });
+            return __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY" , bIp = LoginInfo.wCurrentIp });
         }
 
         private GetTravelAgencyListRp LoadTravelAgency() {
-            return __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            return __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang , bIp = LoginInfo.wCurrentIp });
         }
         private SearchPanelViewModel SetSearchPanelVM() {
             var _searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
@@ -911,7 +912,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid , bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -924,7 +925,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingVisaLstResult result = pRecord;
                 ActionBookingVisaRt _rt = new ActionBookingVisaRt();
-                ActionBookingVisaDtlResultData = new ActionBookingVisaRt();
+                ActionBookingVisaDtlResultData = new ActionBookingVisaRt() { bIp = LoginInfo.wCurrentIp };
                 ActionBookingVisaDtlResultData.pBookingVisaResult = new GetBookingVisaResult();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
                 SetVisaBookingDetails(result);
@@ -937,6 +938,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingVisaRp _rp = __repository.ActionBookingVisaListResult(_rt, result.wBookingRid, ActionType.DELETE);
             } catch (Exception ex) {

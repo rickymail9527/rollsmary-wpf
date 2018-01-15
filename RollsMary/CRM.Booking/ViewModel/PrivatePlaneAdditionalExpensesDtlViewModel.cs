@@ -60,7 +60,7 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-            ActionBookingPrivatePlaneResultData = new ActionBookingPrivatePlaneRt();
+            ActionBookingPrivatePlaneResultData = new ActionBookingPrivatePlaneRt() { bIp = LoginInfo.wCurrentIp };
             ActionBookingPrivatePlaneResultData.pBookingResult = new SetBookingResult();
             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult = new GetBookingPrivatePlaneResult();
             AdditionalExpensesResultData = new AdditionalExpensesResult();
@@ -404,7 +404,7 @@ namespace CRM.Booking.ViewModel {
             StatusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", true, false);
 
             ObservableCollection<Option> expenseTypeList = new ObservableCollection<Option>();
-            var response = __repository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, pwExpenseCategory = null, pStatus = "A" });
+            var response = __repository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, pwExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             expenseTypeList.Add(new Option { Title = string.Empty, Key = "0" });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)
@@ -420,7 +420,7 @@ namespace CRM.Booking.ViewModel {
         private async void LoadExpenseSubType(Int64 expenseTypeId) {
             if (expenseTypeId > 0) {
                 ObservableCollection<Option> expenseSubTypeList = new ObservableCollection<Option>();
-                var response = await __repository.GetExpenseSubtypeAsync(new GetExpenseSubtypeRt() { wExpenseTypeId = expenseTypeId });
+                var response = await __repository.GetExpenseSubtypeAsync(new GetExpenseSubtypeRt() { wExpenseTypeId = expenseTypeId , bIp = LoginInfo.wCurrentIp });
                 expenseSubTypeList.Add(new Option { Title = string.Empty, Key = "0" });
                 if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                     foreach (var result in response.wLst)

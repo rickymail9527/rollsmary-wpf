@@ -305,6 +305,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service\CustomHttpBinding.cs" />
     <Compile Include="Service\IIVRRepository.cs" />
     <Compile Include="Service\IVRRepository.cs" />
     <Compile Include="Model\Interfaces\IDragable.cs" />

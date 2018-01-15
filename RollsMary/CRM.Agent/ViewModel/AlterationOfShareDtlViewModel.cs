@@ -185,7 +185,7 @@ namespace CRM.Agent.ViewModel {
 
                 UcUpdatedbyVM.IsShow = true;
                 if (!string.IsNullOrEmpty(AlterationOfShareResult.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pwType = "", pwStatus = ' ' });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger_Agent(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = AlterationOfShareResult.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
                         UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
@@ -230,7 +230,7 @@ namespace CRM.Agent.ViewModel {
                          wHandler = AlterationOfShareResult.wHandler
                      });
 
-                SetAlterationOfShareRt rt = new SetAlterationOfShareRt();
+                SetAlterationOfShareRt rt = new SetAlterationOfShareRt() { bIp = LoginInfo.wCurrentIp };
 
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
@@ -309,7 +309,8 @@ namespace CRM.Agent.ViewModel {
                 GetUsers_ByDeptRt _rt = new GetUsers_ByDeptRt() {
                     pDept = string.Empty,
                     pStatus = string.Empty,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetUsers_ByDeptRp _u = __repository.GetUsers_ByDept_Agent(_rt);
 

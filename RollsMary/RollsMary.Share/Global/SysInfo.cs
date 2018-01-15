@@ -16,6 +16,8 @@ namespace RollsMary.Share.Global {
 
         public const int MAX_NUM_OF_HISTORY = 5;
         public const int MAX_NUM_OF_AGENT_HISTORY = 5;
+        public const string WCF_USERNAME = "Administrator";
+        public const string WCF_PASSWORD = "gz6720";
 
         public static string SysVer = "";
 
@@ -593,6 +595,7 @@ namespace RollsMary.Share.Global {
         public static string OP_STR_ENDPOINT { get; set; }
 
         public static string UPDATETOOLS_ENDPOINT { get; set; }
+        public static bool USE_HTTPS { get; set; }
 
         public static bool IsOK(string msg) {
             return "OK" == (msg ?? string.Empty).ToUpper();

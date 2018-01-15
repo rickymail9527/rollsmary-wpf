@@ -319,6 +319,7 @@ namespace CRM.Master.ViewModel {
         });
 
                 SetHotelRt rt = new SetHotelRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -364,6 +365,7 @@ namespace CRM.Master.ViewModel {
                         wIsBase = '0',
                     });
                 SetHotelRt rt = new SetHotelRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotel(rt, ActionType.DELETE);

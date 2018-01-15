@@ -1,0 +1,159 @@
+﻿using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
+using System;
+using System.Collections.ObjectModel;
+
+namespace CRM.Booking.Model {
+    public class RoomResponseModel : MvvmObserver {
+        public long RowId { get; set; }
+
+        public long DeptRequestRoomRid { get; }
+        public string RequestNo { get; set; }
+
+        private bool __isBusy;
+        public bool IsBusy {
+            get { return __isBusy; }
+            set { this.SetValue(ref __isBusy, value); }
+        }
+
+        private bool __isEditabled = true;
+        public bool IsEditabled {
+            get { return __isEditabled; }
+            private set { this.SetValue(ref __isEditabled, value); }
+        }
+
+        private bool __isEdit;
+        public bool IsEdit {
+            get { return __isEdit; }
+            set { this.SetValue(ref __isEdit, value); }
+        }
+
+        private long? __hotelRid;
+        public long? HotelRid {
+            get { return __hotelRid; }
+            set {
+                if (__hotelRid != value) {
+                    this.SetValue(ref __hotelRid, value);
+                    this.HotelRoomLst.Clear();
+                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+                }
+            }
+        }
+
+        private long? __roomTypeRid;
+        public long? RoomTypeRid {
+            get { return __roomTypeRid; }
+            set { this.SetValue(ref __roomTypeRid, value); }
+        }
+
+        private ObservableCollection<Option> __hotelRoomLst;
+        public ObservableCollection<Option> HotelRoomLst {
+            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<Option>()); }
+        }
+
+        private int __bigBedRoomAmt;
+        public int BigBedRoomAmt {
+            get { return __bigBedRoomAmt; }
+            set {
+                if (this.SetValue(ref __bigBedRoomAmt, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+            }
+        }
+
+        private int __doubleBedRoomAmt;
+        public int DoubleBedRoomAmt {
+            get { return __doubleBedRoomAmt; }
+            set {
+                if (this.SetValue(ref __doubleBedRoomAmt, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+            }
+        }
+
+        private int __suiteRoomAmt;
+        public int SuiteRoomAmt {
+            get { return __suiteRoomAmt; }
+            set {
+                if (this.SetValue(ref __suiteRoomAmt, value))
+                    this.NotifyPropertyChanged(nameof(this.TotalRoomAmt));
+            }
+        }
+
+        public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
+
+        public int DateOffset => (int)this.CheckOutDate.Date.Subtract(this.CheckInDate.Date).TotalDays;
+
+        // 入住日期
+        private DateTime __checkInDate = DateTime.Now.Date;
+        public DateTime CheckInDate {
+            get { return __checkInDate.Date; }
+            set {
+                if (this.SetValue(ref __checkInDate, value.Date)) {
+                    this.NotifyPropertyChanged(nameof(DateOffset));
+                }
+            }
+        }
+
+        // 退房日期
+        private DateTime __checkOutDate = DateTime.Now.Date.AddDays(1);
+        public DateTime CheckOutDate {
+            get { return __checkOutDate.Date; }
+            set {
+                if (this.SetValue(ref __checkOutDate, value.Date)) {
+                    this.NotifyPropertyChanged(nameof(DateOffset));
+                }
+            }
+        }
+
+        private string __remark;
+        public string Remark {
+            get { return __remark; }
+            set { this.SetValue(ref __remark, value); }
+        }
+
+        private string __responseStatus;
+        public string ResponseStatus {
+            get { return __responseStatus; }
+            set {
+                if (this.SetValue(ref __responseStatus, value)) {
+                    switch (value) {
+                        default:
+                            IsEditabled = true;
+                            break;
+                    }
+                }
+            }
+        }
+
+        public long CrtByRid { get; set; }
+        private string __crtByName;
+        public string CrtByName {
+            get { return __crtByName; }
+            set { this.SetValue(ref __crtByName, value); }
+        }
+
+        private DateTime __crtDt = DateTime.Now;
+        public DateTime CrtDt {
+            get { return __crtDt; }
+            set { this.SetValue(ref __crtDt, value); }
+        }
+
+        public long UpdByRid { get; set; }
+        private string __updByName;
+        public string UpdByName {
+            get { return __updByName; }
+            set { this.SetValue(ref __updByName, value); }
+        }
+
+        private DateTime __updDt = DateTime.Now;
+        public DateTime UpdDt {
+            get { return __updDt; }
+            set { this.SetValue(ref __updDt, value); }
+        }
+
+        public string Status { get; set; } = "A";
+
+        public RoomResponseModel(long pDeptRequestRoomRid) {
+            this.DeptRequestRoomRid = pDeptRequestRoomRid;
+        }
+    }
+}

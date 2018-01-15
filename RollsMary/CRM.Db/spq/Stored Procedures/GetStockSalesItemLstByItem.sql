@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
+﻿CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pAgentCodeIn VARCHAR(14) ,
@@ -7,12 +6,12 @@ CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
-			
-		----------result set-----------
-		/*
+            
+        ----------result set-----------
+        /*
         DECLARE @sResultSet TABLE
             (
               RowID BIGINT NOT NULL ,
@@ -31,11 +30,11 @@ AS
         SELECT  *
         FROM    @sResultSet;
         RETURN;
-		*/
-		---------end result set--------			        
+        */
+        ---------end result set--------			        
 
         DECLARE @sLastRowNum AS INT;
-	
+    
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pQty = ISNULL(@pQty, 0);
 
@@ -45,7 +44,7 @@ AS
                 p.wLotNo ,
                 p.wBatchNo ,
                 si.wQty ,
-                SUM(si.wQty - si.wOnHoldQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
+                SUM(si.wQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
                 p.wCost ,
                 p.wCurrCode ,
                 p.wCurrRate ,
@@ -56,6 +55,7 @@ AS
                 LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid
         WHERE   si.wWarehouseRid = @pWarehouseRid
                 AND si.wItemRid = @pItemRid
+                AND si.wStatus ='A'
                 AND ( p.wAgentCodeIn = @pAgentCodeIn		-- 只有客人預訂 / 一般銷售, 但採購Stock數是分開, 即街客不可拿取客人預訂D貨
                 --      OR @pAgentCodeIn = ''
                       );
@@ -67,7 +67,7 @@ AS
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
-				ssi.wBatchNo ,
+                ssi.wBatchNo ,
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,
@@ -95,7 +95,7 @@ AS
                           wRowNum ,
                           wPurchaseRid ,
                           wLotNo ,
-						  wBatchNo ,
+                          wBatchNo ,
                           wQty ,
                           wRunningTotalQty ,
                           wCost ,
@@ -103,12 +103,12 @@ AS
                           wCurrRate ,
                           wStatus ,
                           RecordState
-			            )
+                        )
                         SELECT  ssi.RowID ,
                                 ssi.wRowNum ,
                                 ssi.wPurchaseRid ,
                                 ssi.wLotNo ,
-								ssi.wBatchNo ,
+                                ssi.wBatchNo ,
                                 ssi.wQty - ( ssi.wRunningTotalQty - @pQty ) AS wQty ,
                                 ssi.wRunningTotalQty ,
                                 ssi.wCost ,
@@ -128,7 +128,7 @@ AS
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
-				ssi.wBatchNo ,
+                ssi.wBatchNo ,
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,

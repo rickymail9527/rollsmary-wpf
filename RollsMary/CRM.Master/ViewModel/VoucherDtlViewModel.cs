@@ -474,6 +474,7 @@ namespace CRM.Master.ViewModel {
                 }
 
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -514,6 +515,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetVoucher(rt, ActionType.DELETE);
@@ -599,7 +601,8 @@ namespace CRM.Master.ViewModel {
                     @pDefaultHotelCode = "",
                     @pName = "",
                     @pStatus = ' ',
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetServiceCounterResult result in _u.wLst.Where(x => x.wStatus.Equals('A')))

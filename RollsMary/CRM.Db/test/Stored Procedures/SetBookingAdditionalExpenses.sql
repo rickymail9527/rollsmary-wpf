@@ -142,9 +142,9 @@ AS
 					)
 				
 				-- Check is already Mth end or not	
-				IF EXISTS(SELECT 1 FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth < @vMthEndYearMth) BEGIN
+				IF EXISTS(SELECT 1 FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth <= @vMthEndYearMth) BEGIN
 					DECLARE @vMaxYearMth VARCHAR(30) = '';
-					SELECT @vMaxYearMth = MAX(tmp.wYearMth) FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth < @vMthEndYearMth;
+					SELECT @vMaxYearMth = MAX(tmp.wYearMth) FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth <= @vMthEndYearMth;
 
 					SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that. Expense contains Period: ', @vMaxYearMth);
 					THROW 50001, @pErrMsg, 1;

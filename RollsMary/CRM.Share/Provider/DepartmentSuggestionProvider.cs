@@ -1,22 +1,27 @@
 ﻿using RollsMary.Share.Global;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using WpfControls.Editors;
 
 namespace CRM.Share.Provider {
 
     public class DepartmentSuggestionProvider : ISuggestionProvider {
-
         public DepartmentSuggestionProvider() {
-            List<Option> _departmentList = new List<Option>();
+            this.LoadData();
+        }
 
-            if (SysInfo.mServiceCounter != null && RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept.Count > 0) {
-                foreach (Option result in RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept.ToList())
-                    _departmentList.Add(new Option { Title = result.Key.Trim() + " - " + result.Title.Trim(), Key = result.Key.ToString() });
-            }
+        private async void LoadData() {
+            var _departmentList = new List<Option>();
+            await Task.Factory.StartNew(() => {
+                if (SysInfo.mServiceCounter != null && DepartmentLst.OptionsForRealDept.Count > 0)
+                    _departmentList.AddRange(DepartmentLst.OptionsForRealDept.Select(result => new Option { Title = result.Key.Trim() + " - " + result.Title.Trim(), Key = result.Key.ToString() }));
+            });
+
             DepartmentList = _departmentList;
         }
 

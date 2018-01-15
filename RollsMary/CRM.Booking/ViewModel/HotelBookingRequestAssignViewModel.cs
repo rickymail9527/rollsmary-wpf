@@ -533,7 +533,8 @@ namespace CRM.Booking.ViewModel {
         private void LoadAssignedRoomBookingDetails() {
             GetAssignedRoomBookingDetailsRt _rt = new GetAssignedRoomBookingDetailsRt() {
                 pHotelRequestId = HotelRequestId,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAssignedRoomBookingDetailsRp _u = __repository.GetAssignedRoomBookingDetails(_rt);
             if (_u.msg == "OK") {
@@ -561,7 +562,8 @@ namespace CRM.Booking.ViewModel {
                 pwCodes = wCodes,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageSize = int.MaxValue,
-                pwHotelRequestID = HotelRequestId
+                pwHotelRequestID = HotelRequestId,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRequestDtlRp _u = __repository.GetHotelRequestDtl(_rt);
             if (_u.msg == "OK") {
@@ -608,7 +610,7 @@ namespace CRM.Booking.ViewModel {
         #region popup closed events
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
-            long _hotelBookingNo = (long)((ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID == null ? 0 : (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID);
+            long _hotelBookingNo = (ParamIn.bData as GetHotelBookingRequestResult).wBookingRowID;
             if ((_hotelBookingNo > 0) && (!string.IsNullOrWhiteSpace((ParamIn.bData as GetHotelBookingRequestResult).wRefNo))) {
                 IsLinkVisible = true;
                 GetHotelBookingsByRequestRid();
@@ -701,7 +703,8 @@ namespace CRM.Booking.ViewModel {
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bLangCd = LoginInfo.wUsrSysLang,
-                    pRoomBookingRID = pRoomBookingRID
+                    pRoomBookingRID = pRoomBookingRID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetRoomBookingDetailsRp _u = await __repository.GetRoomBookingDetailsAsync(_rt);
 
@@ -738,6 +741,7 @@ namespace CRM.Booking.ViewModel {
                 SetHotelRequestDtlRt _rt = new SetHotelRequestDtlRt();
                 _rt.pLst = list.ToArray();
                 _rt.bActionType = 'U';
+                _rt.bIp = LoginInfo.wCurrentIp;
                 SetHotelRequestDtlRp _rp = __repository.SetHotelRequestDtl(_rt, ActionType.UPDATE);
                 if (_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
@@ -899,7 +903,8 @@ namespace CRM.Booking.ViewModel {
                 ParamIn.bData = null;
                 var result = await Task.Factory.StartNew(() => this.__repository.GetHotelBookingRequestDtl(new GetHotelBookingRequestDtlRt {
                     pHotelRequestRid = ParamIn.bRowID,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 }));
                 if (result.msg == "OK") {
                     if (result.wLst?.Any() == true) {
@@ -985,7 +990,7 @@ namespace CRM.Booking.ViewModel {
 
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
-                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(result.wDebitCounterRid.GetValueOrDefault(), result.wReqCounterRid,
+                await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(result.wDebitCounterRid.GetValueOrDefault(), result.wReqCounterRid,
                          result.wAgentCodeIn, result.wDebitAgentCodeIn, result.wAsstBooker, result.wAssBookerTel,
                          result.wReqCustomerRid.GetValueOrDefault(), result.wReqDepartment, result.wReqUserRid.GetValueOrDefault(),
                          result.wDebitCustomerRid.GetValueOrDefault(), result.wApprovalAgentCodeIn,
@@ -1057,7 +1062,7 @@ namespace CRM.Booking.ViewModel {
 
         private void GetHotelBookingsByRequestRid() {
             if (HotelRequestId > 0) {
-                GetHotelBookingsByRequestRidRp _rp = __repository.GetHotelBookingsByRequestRid(new GetHotelBookingsByRequestRidRt() { pRequestRid = HotelRequestId });
+                GetHotelBookingsByRequestRidRp _rp = __repository.GetHotelBookingsByRequestRid(new GetHotelBookingsByRequestRidRt() { pRequestRid = HotelRequestId, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && (_rp.msg == "OK" || _rp.wRecordCount > 0)) {
                     IsLinkVisible = true;
                     GetHotelBookingsByRequestRidResult = new ObservableCollection<GetHotelBookingsByRequestRidResult>(_rp.wLst);
@@ -1248,7 +1253,8 @@ namespace CRM.Booking.ViewModel {
                 pRelatedType = "eHotelRequestDtl",
                 bMainCompNo = LoginInfo.wCompNo,
                 pStatus = 'A',
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
             var _u = await Task.Factory.StartNew(() => __repository.GetAssignedRoomTaskSheetLst(_rt));
             if (_u.msg == "OK") {
@@ -1271,6 +1277,7 @@ namespace CRM.Booking.ViewModel {
                     rt.pLst = new[] { hotelRequest };
                     rt.bActionType = ParamIn.bActionType.ToString()[0];
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
                     SetHotelRequestRp _rp = await Task.Factory.StartNew(() => __repository.SetHotelRequest(rt, ParamIn.bActionType));
                     if (_rp.msg == "OK") {
                         //更新訂單狀態
@@ -1388,6 +1395,7 @@ namespace CRM.Booking.ViewModel {
             SetLockServiceCounterForHotelRequestRt rt = new SetLockServiceCounterForHotelRequestRt();
             rt.pLst = list.ToArray();
             rt.bActionType = 'U';
+            rt.bIp = LoginInfo.wCurrentIp;
             SetLockServiceCounterForHotelRequestRp _rp = __repository.SetLockServiceCounterForHotelRequest(rt, ActionType.UPDATE);
             if (_rp.msg == "OK") {
                 if (isLock)
@@ -1405,7 +1413,8 @@ namespace CRM.Booking.ViewModel {
             GetLockServiceCounterForHotelRequestRt _rt = new GetLockServiceCounterForHotelRequestRt() {
                 wHotelRequestRid = HotelRequestId,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
             GetLockServiceCounterForHotelRequestRp _u = __repository.GetLockServiceCounterForHotelRequest(_rt);
             if (_u.msg == "OK") {
@@ -1543,7 +1552,8 @@ namespace CRM.Booking.ViewModel {
                     if (CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT)) {
                         string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
                         ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
-                            pResult = new ActionHotelRequestRt()
+                            pResult = new ActionHotelRequestRt(),
+                            bIp = LoginInfo.wCurrentIp
                         };
                         rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
                             RowID = 0,
@@ -1628,7 +1638,8 @@ namespace CRM.Booking.ViewModel {
             GetLockServiceCounterForHotelRequestRt _rt = new GetLockServiceCounterForHotelRequestRt() {
                 wHotelRequestRid = hotelRequestId,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
             GetLockServiceCounterForHotelRequestRp _u = __repository.GetLockServiceCounterForHotelRequest(_rt);
             if (_u.msg == "OK") {
@@ -1646,14 +1657,5 @@ namespace CRM.Booking.ViewModel {
             LoadAssignRemark();
         }
         #endregion
-    }
-
-    public static class Ex_IEnumerable {
-        public static void Foreach<T>(this IEnumerable<T> source, Action<T> predicate) {
-            if (source?.Any() == true) {
-                foreach (var item in source)
-                    predicate?.Invoke(item);
-            }
-        }
     }
 }
