@@ -747,6 +747,7 @@ namespace CRM.Booking.Service {
         Task<GetCashTransferByBookingRp> GetCashTransferByBookingAsync(GetCashTransferByBookingRt pRt);
         GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt);
         Task<GetCashTransferCageDtlRp> GetCashTransferCageDtlAsync(GetCashTransferCageDtlRt pRt);
+        GetCashTransferInAgentLstRp GetCashTransferInAgentLst();
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst

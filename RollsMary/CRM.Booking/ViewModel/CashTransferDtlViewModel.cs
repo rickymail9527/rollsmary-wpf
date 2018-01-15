@@ -636,6 +636,12 @@ namespace CRM.Booking.ViewModel {
             get { return __AgentChipsByCage_Data_Item; }
             set { Set(() => AgentChipsByCage_Data_Item, ref __AgentChipsByCage_Data_Item, value); }
         }
+
+        private ObservableCollection<Option> __inAgentLst;
+        public ObservableCollection<Option> InAgentLst {
+            get { return this.__inAgentLst; }
+            set { Set(() => InAgentLst, ref __inAgentLst, value); }
+        }
         #endregion PROPERTY
 
         #region CONSTRUCTOR
@@ -699,6 +705,7 @@ namespace CRM.Booking.ViewModel {
             IsShowByPassAgent = true;
             IsShowIVRProcess = true;
             SelectedBookingRefNoLstData = new DataList<GetBookingByCashTransferResult>();
+            LoadInAgentLst();
 
             if (ParamIn != null)
                 PageActionType = ParamIn.bActionType;
@@ -1539,6 +1546,20 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 _data.wWithdrawAmt = _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Win;
+            }
+        }
+        private void LoadInAgentLst() {
+            try {
+                ObservableCollection<Option> __lst = new ObservableCollection<Option>();
+                __lst.Add(new Option { Title = string.Empty, Key = " " });
+                GetCashTransferInAgentLstRp _u = __repository.GetCashTransferInAgentLst();
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                    foreach (var result in _u.wLst)
+                        __lst.Add(new Option { Title = result.wAgentCode, Key = result.wAgentCodeIn });
+                }
+                InAgentLst = __lst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
         #endregion PRIVATE FUNCTIONS

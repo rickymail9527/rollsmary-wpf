@@ -207,7 +207,15 @@
                                                 Text="{Binding wSysRemark}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <uc:UcAgentView DataContext="{Binding UcInAgentVM}" />
+                                            <!--<uc:UcAgentView DataContext="{Binding UcInAgentVM}" />-->
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtInAgentCodeIn}" />
+                                            <ComboBox
+                                                Width="220"
+                                                Margin="5,0,0,0"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding InAgentLst}"
+                                                SelectedValue="{Binding UcInAgentVM.wAgentCodeIn, Mode=TwoWay}"
+                                                SelectedValuePath="Key" />
                                         </StackPanel>
                                         <StackPanel
                                             Margin="90,0,0,0"

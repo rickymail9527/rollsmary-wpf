@@ -3378,6 +3378,22 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+        public GetCashTransferInAgentLstRp GetCashTransferInAgentLst() {
+            GetCashTransferInAgentLstRp _rp = new GetCashTransferInAgentLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferInAgentLst(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst

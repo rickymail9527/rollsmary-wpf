@@ -5536,6 +5536,22 @@ namespace CRM.Data.Infos.Booking {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetCashTransferInAgentLstResult> GetCashTransferInAgentLst(ref string pMsg) {
+            List<GetCashTransferInAgentLstResult> _rtnLst = null;
+
+            try {
+                using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetCashTransferInAgentLst().ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferInAgentLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region

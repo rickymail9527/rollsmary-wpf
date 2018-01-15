@@ -1071,6 +1071,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferCageDtl")]
         GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferInAgentLst")]
+        GetCashTransferInAgentLstRp GetCashTransferInAgentLst();
         #endregion Cash Transfer
 
         #region Spa

@@ -124,6 +124,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingAirTicketLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingRestaurantLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingVisaLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferInAgentLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferCageDtlRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferByBookingRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferDtlRp.cs" />

@@ -3323,6 +3323,17 @@ namespace CRM.Booking.Service {
                 return _rtn;
             }
         }
+        public GetCashTransferInAgentLstRp GetCashTransferInAgentLst() {
+            GetCashTransferInAgentLstRp _rtn = new GetCashTransferInAgentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferInAgentLst();
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion Cash Transfer
 
         #region TravelPackageType

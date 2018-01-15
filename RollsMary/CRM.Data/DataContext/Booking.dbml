@@ -6932,4 +6932,10 @@
       <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCashTransferInAgentLst" Method="GetCashTransferInAgentLst">
+    <ElementType Name="GetCashTransferInAgentLstResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
