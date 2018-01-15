@@ -333,6 +333,9 @@ namespace RollsMary.Base.BaseService {
         private System.Xml.Linq.XElement pSearchXMLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -363,6 +366,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pSearchXMLField, value) != true)) {
                     this.pSearchXMLField = value;
                     this.RaisePropertyChanged("pSearchXML");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((this.pSizeTypeField.Equals(value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
                 }
             }
         }
@@ -1070,6 +1086,9 @@ namespace RollsMary.Base.BaseService {
         private RollsMary.Base.BaseService.GetDocumentLstByRefRIDResult[] pRefRIDLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -1094,6 +1113,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pRefRIDLstField, value) != true)) {
                     this.pRefRIDLstField = value;
                     this.RaisePropertyChanged("pRefRIDLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSizeTypeField, value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
                 }
             }
         }
@@ -1226,6 +1258,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<long> pRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -1250,6 +1285,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pRefRIDField.Equals(value) != true)) {
                     this.pRefRIDField = value;
                     this.RaisePropertyChanged("pRefRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSizeTypeField, value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
                 }
             }
         }
@@ -3026,6 +3074,67 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pPageAgentCodeInField, value) != true)) {
                     this.pPageAgentCodeInField = value;
                     this.RaisePropertyChanged("pPageAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByGuidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetDocumentByGuidRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pSizeTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGuid {
+            get {
+                return this.pGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
+                    this.pGuidField = value;
+                    this.RaisePropertyChanged("pGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((this.pSizeTypeField.Equals(value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
                 }
             }
         }
@@ -13913,7 +14022,7 @@ namespace RollsMary.Base.BaseService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
+        private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
@@ -13922,7 +14031,7 @@ namespace RollsMary.Base.BaseService {
         private string wCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCompNoField;
+        private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescField;
@@ -13937,16 +14046,22 @@ namespace RollsMary.Base.BaseService {
         private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.Guid> wFileDataStreamIDField;
+        private System.Guid wFileDataStreamIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wRefRIDField;
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefTableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wStatusField;
+        private char wSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysRemarkField;
@@ -13956,6 +14071,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
@@ -13971,7 +14089,7 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
+        public long RowID {
             get {
                 return this.RowIDField;
             }
@@ -14010,7 +14128,7 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCompNo {
+        public int wCompNo {
             get {
                 return this.wCompNoField;
             }
@@ -14075,7 +14193,7 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.Guid> wFileDataStreamID {
+        public System.Guid wFileDataStreamID {
             get {
                 return this.wFileDataStreamIDField;
             }
@@ -14088,7 +14206,20 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wRefRID {
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wRefRID {
             get {
                 return this.wRefRIDField;
             }
@@ -14114,7 +14245,20 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wStatus {
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
             get {
                 return this.wStatusField;
             }
@@ -14161,6 +14305,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wUpdByField.Equals(value) != true)) {
                     this.wUpdByField = value;
                     this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
                 }
             }
         }
@@ -19903,6 +20060,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDTeamContactRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckIVRRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByGuidRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -20982,6 +21140,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDTeamContactRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetMDBossPhoto_ByAgentCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckIVRRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByGuidRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCheckActionAuthorityRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
@@ -21476,6 +21635,29 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Base.BaseService.GetCheckIVRResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByGuidRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetDocumentByGuidRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.BaseService.GetDocumentByGuidResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.BaseService.GetDocumentByGuidResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -24395,7 +24577,16 @@ namespace RollsMary.Base.BaseService {
         private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPhotoGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wPhotoSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlaceField;
@@ -24968,6 +25159,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPhotoGuid {
+            get {
+                return this.wPhotoGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoGuidField, value) != true)) {
+                    this.wPhotoGuidField = value;
+                    this.RaisePropertyChanged("wPhotoGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Windows.Media.Imaging.BitmapImage wPhotoImage {
             get {
                 return this.wPhotoImageField;
@@ -24976,6 +25180,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wPhotoImageField, value) != true)) {
                     this.wPhotoImageField = value;
                     this.RaisePropertyChanged("wPhotoImage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeM {
+            get {
+                return this.wPhotoImageSizeMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoImageSizeMField, value) != true)) {
+                    this.wPhotoImageSizeMField = value;
+                    this.RaisePropertyChanged("wPhotoImageSizeM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wPhotoSizeType {
+            get {
+                return this.wPhotoSizeTypeField;
+            }
+            set {
+                if ((this.wPhotoSizeTypeField.Equals(value) != true)) {
+                    this.wPhotoSizeTypeField = value;
+                    this.RaisePropertyChanged("wPhotoSizeType");
                 }
             }
         }
@@ -25400,7 +25630,16 @@ namespace RollsMary.Base.BaseService {
         private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPhotoGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wPhotoSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlaceField;
@@ -25973,6 +26212,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPhotoGuid {
+            get {
+                return this.wPhotoGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoGuidField, value) != true)) {
+                    this.wPhotoGuidField = value;
+                    this.RaisePropertyChanged("wPhotoGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Windows.Media.Imaging.BitmapImage wPhotoImage {
             get {
                 return this.wPhotoImageField;
@@ -25981,6 +26233,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wPhotoImageField, value) != true)) {
                     this.wPhotoImageField = value;
                     this.RaisePropertyChanged("wPhotoImage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeM {
+            get {
+                return this.wPhotoImageSizeMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoImageSizeMField, value) != true)) {
+                    this.wPhotoImageSizeMField = value;
+                    this.RaisePropertyChanged("wPhotoImageSizeM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wPhotoSizeType {
+            get {
+                return this.wPhotoSizeTypeField;
+            }
+            set {
+                if ((this.wPhotoSizeTypeField.Equals(value) != true)) {
+                    this.wPhotoSizeTypeField = value;
+                    this.RaisePropertyChanged("wPhotoSizeType");
                 }
             }
         }
@@ -26405,7 +26683,16 @@ namespace RollsMary.Base.BaseService {
         private System.Data.Linq.Binary wPhotoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPhotoGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Media.Imaging.BitmapImage wPhotoImageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wPhotoSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlaceField;
@@ -26978,6 +27265,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPhotoGuid {
+            get {
+                return this.wPhotoGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoGuidField, value) != true)) {
+                    this.wPhotoGuidField = value;
+                    this.RaisePropertyChanged("wPhotoGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Windows.Media.Imaging.BitmapImage wPhotoImage {
             get {
                 return this.wPhotoImageField;
@@ -26986,6 +27286,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wPhotoImageField, value) != true)) {
                     this.wPhotoImageField = value;
                     this.RaisePropertyChanged("wPhotoImage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Media.Imaging.BitmapImage wPhotoImageSizeM {
+            get {
+                return this.wPhotoImageSizeMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPhotoImageSizeMField, value) != true)) {
+                    this.wPhotoImageSizeMField = value;
+                    this.RaisePropertyChanged("wPhotoImageSizeM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wPhotoSizeType {
+            get {
+                return this.wPhotoSizeTypeField;
+            }
+            set {
+                if ((this.wPhotoSizeTypeField.Equals(value) != true)) {
+                    this.wPhotoSizeTypeField = value;
+                    this.RaisePropertyChanged("wPhotoSizeType");
                 }
             }
         }
@@ -29680,6 +30006,339 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetDocumentByGuidResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
+    [System.SerializableAttribute()]
+    public partial class GetDocumentByGuidResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDocExtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDocNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Data.Linq.Binary wFileDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.Guid> wFileDataStreamIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRefRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSysRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCageCodeIn {
+            get {
+                return this.wCageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
+                    this.wCageCodeInField = value;
+                    this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCategory {
+            get {
+                return this.wCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCategoryField, value) != true)) {
+                    this.wCategoryField = value;
+                    this.RaisePropertyChanged("wCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDesc {
+            get {
+                return this.wDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDescField, value) != true)) {
+                    this.wDescField = value;
+                    this.RaisePropertyChanged("wDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDocExt {
+            get {
+                return this.wDocExtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDocExtField, value) != true)) {
+                    this.wDocExtField = value;
+                    this.RaisePropertyChanged("wDocExt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDocName {
+            get {
+                return this.wDocNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDocNameField, value) != true)) {
+                    this.wDocNameField = value;
+                    this.RaisePropertyChanged("wDocName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Data.Linq.Binary wFileData {
+            get {
+                return this.wFileDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFileDataField, value) != true)) {
+                    this.wFileDataField = value;
+                    this.RaisePropertyChanged("wFileData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.Guid> wFileDataStreamID {
+            get {
+                return this.wFileDataStreamIDField;
+            }
+            set {
+                if ((this.wFileDataStreamIDField.Equals(value) != true)) {
+                    this.wFileDataStreamIDField = value;
+                    this.RaisePropertyChanged("wFileDataStreamID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRefRID {
+            get {
+                return this.wRefRIDField;
+            }
+            set {
+                if ((this.wRefRIDField.Equals(value) != true)) {
+                    this.wRefRIDField = value;
+                    this.RaisePropertyChanged("wRefRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefTable {
+            get {
+                return this.wRefTableField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefTableField, value) != true)) {
+                    this.wRefTableField = value;
+                    this.RaisePropertyChanged("wRefTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSysRemark {
+            get {
+                return this.wSysRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
+                    this.wSysRemarkField = value;
+                    this.RaisePropertyChanged("wSysRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCheckActionAuthorityResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.BaseContext")]
     [System.SerializableAttribute()]
     public partial class GetCheckActionAuthorityResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -32274,13 +32933,22 @@ namespace RollsMary.Base.BaseService {
         private System.Guid wFileDataStreamIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefTableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSysRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
@@ -32448,6 +33116,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wRefRID {
             get {
                 return this.wRefRIDField;
@@ -32474,6 +33155,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wStatus {
             get {
                 return this.wStatusField;
@@ -32482,6 +33176,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSysRemark {
+            get {
+                return this.wSysRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
+                    this.wSysRemarkField = value;
+                    this.RaisePropertyChanged("wSysRemark");
                 }
             }
         }
@@ -57371,6 +58078,12 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckIVR", ReplyAction="http://tempuri.org/IBaseService/GetCheckIVRResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCheckIVRRp> GetCheckIVRAsync(RollsMary.Base.BaseService.GetCheckIVRRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByGuid", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByGuidResponse")]
+        RollsMary.Base.BaseService.GetDocumentByGuidRp GetDocumentByGuid(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetDocumentByGuid", ReplyAction="http://tempuri.org/IBaseService/GetDocumentByGuidResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetCheckActionAuthority", ReplyAction="http://tempuri.org/IBaseService/GetCheckActionAuthorityResponse")]
         RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt);
         
@@ -58317,6 +59030,14 @@ namespace RollsMary.Base.BaseService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetCheckIVRRp> GetCheckIVRAsync(RollsMary.Base.BaseService.GetCheckIVRRt pRt) {
             return base.Channel.GetCheckIVRAsync(pRt);
+        }
+        
+        public RollsMary.Base.BaseService.GetDocumentByGuidRp GetDocumentByGuid(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt) {
+            return base.Channel.GetDocumentByGuid(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetDocumentByGuidRp> GetDocumentByGuidAsync(RollsMary.Base.BaseService.GetDocumentByGuidRt pRt) {
+            return base.Channel.GetDocumentByGuidAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.GetCheckActionAuthorityRp GetCheckActionAuthority(RollsMary.Base.BaseService.GetCheckActionAuthorityRt pRt) {

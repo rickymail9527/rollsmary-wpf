@@ -299,5 +299,7 @@ namespace RollsMary.Base.Service {
         Task<GetAgentPreferenceAndInterestV2_DetailsRp> GetAgentPreferenceAndInterestV2_DetailsAsync(GetAgentCRMBarByKeyRt pRt);
         GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt);
 
+        Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
+
     }
 }

@@ -764,5 +764,13 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCheckIVR")]
         GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByGuid")]
+        GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt);
+
+
+
     }
 }
