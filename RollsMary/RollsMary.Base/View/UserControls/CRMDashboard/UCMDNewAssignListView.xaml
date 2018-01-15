@@ -229,6 +229,15 @@
                                                 </Grid.RowDefinitions>
 
                                                 <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
+                                                    <i:Interaction.Triggers>
+
+                                                        <i:EventTrigger EventName="MouseEnter">
+
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                        </i:EventTrigger>
+
+                                                    </i:Interaction.Triggers>
                                                     <Ellipse.Stroke>
                                                         <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
                                                     </Ellipse.Stroke>
@@ -237,7 +246,7 @@
                                                     </Ellipse.Fill>
                                                     <Ellipse.ToolTip>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Image Source="{Binding wPhotoImage}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
+                                                            <Image Source="{Binding wPhotoImageSizeM}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
                                                         </StackPanel>
                                                     </Ellipse.ToolTip>
                                                 </Ellipse>
