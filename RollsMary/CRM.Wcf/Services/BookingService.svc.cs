@@ -3608,6 +3608,23 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt) {
+            var _rp = new GetEventLstForCalendarRp();
+
+            try {
+                var _msg = String.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetEventLstForCalendar(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message ?? "";
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #endregion
     }
 }

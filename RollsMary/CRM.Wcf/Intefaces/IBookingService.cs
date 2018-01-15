@@ -1137,6 +1137,12 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
+        GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt);
+
         #endregion
     }
 }

@@ -5768,6 +5768,22 @@ namespace CRM.Data.Infos.Booking {
 
             return list;
         }
+
+        public List<GetEventLstForCalendarResult> GetEventLstForCalendar(GetEventLstForCalendarRt pRt, ref string pMsg) {
+            List<GetEventLstForCalendarResult> list = null;
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetEventLstForCalendar(pRt.pStartDate, pRt.pEndDate, pRt.pType).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("BookingInfo.GetEventLstForCalendar", e);
+            }
+            return list;
+        }
+
         #endregion
     }
 }
