@@ -13789,7 +13789,7 @@
     <value>SMS查詢(海外)</value>
   </data>
   <data name="typeFOREIGNTOURLST_Core" xml:space="preserve">
-    <value>海外團管理</value>
+    <value>海外開團管理</value>
   </data>
   <data name="typeFOREIGNTRANDTLV2_Core" xml:space="preserve">
     <value>海外記錄V2</value>
@@ -13798,7 +13798,7 @@
     <value>海外記錄</value>
   </data>
   <data name="typeFOREIGNTRANLST_Core" xml:space="preserve">
-    <value>海外管理</value>
+    <value>海外SMS管理</value>
   </data>
   <data name="typeFOREIGN_Core" xml:space="preserve">
     <value>海外</value>
@@ -25033,7 +25033,33 @@
   <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
     <value>沒有銷售產品, 不可更改為- 完成</value>
   </data>
+  <value>實名</value>
+ <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
+    <value>凍結柴本金(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstanding_10K_V2" xml:space="preserve">
+    <value>凍結柴本金倘欠(萬)</value>
+  </data>
+  <data name="wHoldIOUAmountDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstandingDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴倘欠(萬)</value>
+  </data>
+  <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
+    <value>直接授信MARKER天期報表</value>
+  </data>
+  <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
+    <value>直接授信MARKER天期報表</value>
+  </data>
+  <data name="txtHasRealCustName" xml:space="preserve">
+    <value>有實名登記客人名稱</value>
+  </data>
+  <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
+    <value>場面V2(舊版)</value>
+ </data>
   <data name="txtIsForeginGrp" xml:space="preserve">
     <value>外團操作(是/否)</value>
   </data>
+
 </root>

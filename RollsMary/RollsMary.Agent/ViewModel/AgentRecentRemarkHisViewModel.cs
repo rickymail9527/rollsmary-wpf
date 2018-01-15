@@ -4,6 +4,7 @@ using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Agent.View;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -13,6 +14,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -76,9 +78,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Preload() {
-            if (LoginInfo.wUserId == "admin10") {
+            if (LoginInfo.wUserId == "admin10")
                 VisResizeBtn = Visibility.Visible;
-            }
 
             Run_Base_Command(CommandLst.SearchCommand);
 
@@ -176,6 +177,17 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private RelayCommand __GenThumbnailCommand;
+
+        public RelayCommand GenThumbnailCommand {
+            get {
+                if (__GenThumbnailCommand == null) {
+                    __GenThumbnailCommand = new RelayCommand(() => this.OnGenThumbnailCommand());
+                }
+                return __GenThumbnailCommand;
+            }
+        }
+
         private List<string> _finishedImgID = new List<string>();
         private async void OnResizeImageCommand() {
             try {
@@ -195,6 +207,42 @@ namespace RollsMary.Agent.ViewModel {
                             RemoveFile(_img);
                             rp = null;
                         }
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+
+            } finally {
+                var _filename = @"\ResizeImageLog_" + DateTime.Now.AddHours(8).Ticks + ".txt";
+
+                using (StreamWriter outputFile = new StreamWriter(__mydocpath + _filename, true)) {
+                    foreach (var _rowId in _finishedImgID) {
+                        outputFile.WriteLine("'" + _rowId + "', ");
+                    }
+                }
+                _finishedImgID = new List<string>();
+                IsBusy = false;
+            }
+        }
+
+        private async void OnGenThumbnailCommand() {
+            try {
+                IsBusy = true;
+
+                GetImagesWithoutThumbRp _rp = await _repository.GetImagesWithoutThumbAsync();
+                GetDocumentByIdRp rp = new GetDocumentByIdRp();
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        await Task.Run(async () => {
+                            foreach (var _img in _rp.wLst) {
+                                rp = await _repository.GetDocumentByIdAsync(_img.RowID ?? 0);
+                                GenThumbnails(rp.wRtn);
+                                rp = null;
+                            }
+                        });
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -278,6 +326,82 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
             rt = null;
+        }
+
+        private async void GenThumbnails(GetDocumentByIdResult rtn) {
+            try {
+                var _guid = Func.GenGuid("DOC");
+
+                rtn.wGuid = _guid;
+
+                var _orgImg = rtn.CastWithPropertyNames<GetDocumentResult>();
+                var _medImg = rtn.CastWithPropertyNames<GetDocumentResult>();
+                var _smlImg = rtn.CastWithPropertyNames<GetDocumentResult>();
+
+                List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
+                photoLst.Add(_orgImg);
+
+                SetDocument_AgentRp orgRtn = new SetDocument_AgentRp();
+                SetDocument_AgentRt orgRt = new SetDocument_AgentRt() {
+                    //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                    bActionType = 'U',
+                    pDocumentModel = photoLst.ToArray(),
+                    pByteFile = rtn.wFileData.Bytes,
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+
+                _medImg.RowID = 0;
+                _medImg.wSizeType = 'M';
+                _medImg.wFileDataStreamID = null;
+
+                List<GetDocumentResult> medLst = new List<GetDocumentResult>();
+                medLst.Add(_medImg);
+
+                SetDocument_AgentRp medRtn = new SetDocument_AgentRp();
+                SetDocument_AgentRt medRt = new SetDocument_AgentRt() {
+                    //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                    bActionType = 'I',
+                    pDocumentModel = medLst.ToArray(),
+                    pByteFile = _medImg.wFileData.Bytes,
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+
+                _smlImg.RowID = 0;
+                _smlImg.wSizeType = 'S';
+                _smlImg.wFileDataStreamID = null;
+
+                List<GetDocumentResult> smlLst = new List<GetDocumentResult>();
+                smlLst.Add(_smlImg);
+
+                SetDocument_AgentRp smlRtn = new SetDocument_AgentRp();
+                SetDocument_AgentRt smlRt = new SetDocument_AgentRt() {
+                    //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                    bActionType = 'I',
+                    pDocumentModel = smlLst.ToArray(),
+                    pByteFile = _smlImg.wFileData.Bytes,
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+
+                /* Add to list before start async task to make sure the ID can write to file */
+                _finishedImgID.Add(rtn.RowID.ToString());
+
+                var _org = _repository.SetDocumentAsync(orgRt);
+                var _med = _repository.SetDocumentTmpAsync(medRt, 750.0);
+                var _sml = _repository.SetDocumentTmpAsync(smlRt, 75.0);
+
+                var rptLst = await Task.WhenAll(_org, _med, _sml);
+
+                if (rptLst[0].ErrCode == 0 && rptLst[1].ErrCode == 0 && rptLst[2].ErrCode == 0) {
+                    ShowMessage(DialogType.Information, rtn.RowID.ToString() + "\n" + Lang.global_msgSuccess);
+                } else {
+                    /* remove if the async task is fail */
+                    _finishedImgID.Remove(rtn.RowID.ToString());
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + orgRtn.msg);
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
         }
 
         private async void RemoveFile(GetLargeSizeImagesResult toRemove) {

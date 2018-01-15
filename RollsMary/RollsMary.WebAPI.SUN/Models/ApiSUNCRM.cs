@@ -45,6 +45,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "is_responsible_agent")]
+        public char wIsResponsibleAgent { get; set; }
     }
 
     #region GetAgentProfile
@@ -1032,7 +1035,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wCrtDt { get; set; }
 
         [JsonProperty(PropertyName = "create_by")]
-        public long wCrtBy { get; set; }
+        public string wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
         public DateTime? wUpdDt { get; set; }

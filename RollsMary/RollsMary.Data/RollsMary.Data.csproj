@@ -692,6 +692,7 @@
     <Compile Include="Infos\Report\IOUReport\AtRptIOU1Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptIOU2Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptMarkerTranReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptDirectCreditMarkerIOULoanDay.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptGamblingIOU.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU1.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU2.cs" />
@@ -1558,6 +1559,7 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetCheckIVRRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripDtlList_Month_MDDRt.cs" />
@@ -1954,9 +1956,11 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />

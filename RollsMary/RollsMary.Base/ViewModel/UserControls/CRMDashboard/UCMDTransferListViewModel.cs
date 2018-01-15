@@ -52,6 +52,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
+        private RelayCommand<object> __ShowPhotoCommand;
+
+        public RelayCommand<object> ShowPhotoCommand {
+            get {
+                if (__ShowPhotoCommand == null) {
+                    __ShowPhotoCommand = new RelayCommand<object>((param) => OnShowPhotoCommand(param));
+                }
+                return __ShowPhotoCommand;
+            }
+        }
+
         public override void Preload() {
             base.Preload();
         }
@@ -262,6 +273,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.bPageSize = UcPagerVM.PageSize;
                 _rt.pRole = Role;
                 _rt.pTeamRID = TeamRID;
+                _rt.pSizeType = 'S';
 
                 GetMDAgentTransferList_MDDRp _rp = await __repository.GetMDAgentTransferList_MDD(_rt);
                 if (_rp.msg == "OK") {
@@ -392,6 +404,32 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
                 }
             }
+        }
+
+        private async void OnShowPhotoCommand(object pData) {
+
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+            string _guid = ((RollsMary.Base.BaseService.GetMDAgentTransferList_MDDResult)pData).wPhotoGuid;
+
+            if (((RollsMary.Base.BaseService.GetMDAgentTransferList_MDDResult)pData).wPhotoImageSizeM == null) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+
+                    ((RollsMary.Base.BaseService.GetMDAgentTransferList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+
+                }
+
+            }
+
         }
     }
 }
