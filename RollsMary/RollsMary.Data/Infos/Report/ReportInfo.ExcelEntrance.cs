@@ -1167,6 +1167,14 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
+
+                #region 集團上下數報表
+                // 集團上下數報表
+                case "RCOMPWINLOSSROLLINGRPT":
+                    _rpt = new ExRptCompWinLossRolling(__valCollect);
+                    break;
+                #endregion
+                
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

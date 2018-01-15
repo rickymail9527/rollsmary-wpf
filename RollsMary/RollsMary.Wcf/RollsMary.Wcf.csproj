@@ -329,6 +329,7 @@
     <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
     <Content Include="ExcelTemplate\RptRollingNationLog.xlsx" />
     <Content Include="ExcelTemplate\RptRETELEBTROLLINGRPT.xlsx" />
+    <Content Include="ExcelTemplate\RptCompWinLossRolling.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

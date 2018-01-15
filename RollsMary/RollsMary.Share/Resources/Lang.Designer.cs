@@ -55052,6 +55052,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 集團上下數報表.
+        /// </summary>
+        public static string typeRCOMPWINLOSSROLLINGRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRCOMPWINLOSSROLLINGRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭場上下數報表.
         /// </summary>
         public static string typeRCOMPWINLOSSRPT_Report {
