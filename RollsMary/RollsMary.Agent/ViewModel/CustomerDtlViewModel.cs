@@ -161,6 +161,12 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
                 return false;
             }
+
+            if (CustomerResult.wIsCertification == 'Y' && string.IsNullOrEmpty(CustomerResult.wIDNo) && string.IsNullOrEmpty(CustomerResult.wIDType)) {
+                ShowMessage(DialogType.Error, Lang.msgIsCertification);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
         public override void Run_SaveCommand() {

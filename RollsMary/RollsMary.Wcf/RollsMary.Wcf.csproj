@@ -102,6 +102,7 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -323,6 +324,11 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV2.xlsx" />
     <Content Include="ExcelTemplate\RptAgentPointDtl.xlsx" />
     <DesignData Include="DBConfigForAll.config" />
+    <Content Include="ExcelTemplate\RptPlaceDtlChange.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRollingShareTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingNationLog.xlsx" />
+    <Content Include="ExcelTemplate\RptRETELEBTROLLINGRPT.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -386,6 +392,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingLvRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_AllIOUTrace_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_CheckInDetailRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_MDBossRp.cs" />
@@ -468,6 +475,8 @@
     <Compile Include="ResponseModels\Base\GetAddressListRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
+    <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripDtlList_Month_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripList_Month_MDDRp.cs" />
@@ -725,9 +734,12 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentGamingProductsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentLastActivityRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpDtlRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpV2Rp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentMeetUpRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPerformanceRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPerformance_RollingRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestV2_DetailsRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestV2_MasterRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentPreferenceAndInterestRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentProfileRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentScheduleRp.cs" />
@@ -735,6 +747,8 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentTreeViewRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentType_tagsRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentWinLossDtlRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\SUNCRM_GetAgentActivityDateRp.cs" />
+    <Compile Include="ResponseModels\CRMBar\SUNCRM_GetAgentScheduleByDateRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrChipCapitalBalRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrDepositWithdrawRequest_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\EMI\GetUsrDepositWithdrawRequestRp.cs" />
@@ -804,6 +818,7 @@
     <Compile Include="ResponseModels\Marker\GetAgentSummary_HoldChipAmtByCurrCodeRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCentroidPersonCheckHTMLRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCheckAgentCreditExpiryDateRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetIOUTranForRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\GetChipTranRp.cs" />
     <Compile Include="ResponseModels\Marker\GetCreditTranPresetByAgentCodeInRp.cs" />
@@ -818,18 +833,23 @@
     <Compile Include="ResponseModels\Marker\GetSpecialIOUPenalty_DtlRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIOUTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Marker\GetSpIOUTran_BySearchRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovement_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamRolling_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamTarget_MDMonthlyReportRp.cs" />
@@ -982,8 +1002,12 @@
     <Compile Include="ResponseModels\Others\SetTargetRollingRp.cs" />
     <Compile Include="ResponseModels\Place\CheckCustWinLossSeatRp.cs" />
     <Compile Include="ResponseModels\Place\CheckPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentAuthByCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentRelation_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentTripDtlByTranRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgentTypeRatioRp.cs" />
+    <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
@@ -1028,6 +1052,7 @@
     <Compile Include="ResponseModels\Place\GetTable_ByRowIdRp.cs" />
     <Compile Include="ResponseModels\Place\GetTable_MaroonRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTableStaff_ShifCutRp.cs" />
+    <Compile Include="ResponseModels\Place\SetAgentRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaff_ShifCutRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTableStaffRp.cs" />
     <Compile Include="ResponseModels\Place\SetCustWinLossTranForTableRp.cs" />
@@ -1053,6 +1078,7 @@
     <Compile Include="ResponseModels\Rolling\GetActionRemoteRollingRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentBPlayRollInfoRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetAgentExtByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />

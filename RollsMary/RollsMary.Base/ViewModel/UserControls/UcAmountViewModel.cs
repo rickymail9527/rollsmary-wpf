@@ -147,6 +147,18 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
         public bool IsChgCompNoToChgCurrCode { get { return _IsChgCompNoToChgCurrCode; } set { Set(() => IsChgCompNoToChgCurrCode, ref _IsChgCompNoToChgCurrCode, value); } }
 
+        private bool _IsShowDollar = false;
+        public bool IsShowDollar {
+            get {
+                return _IsShowDollar;
+            }
+            set {
+                Set(() => IsShowDollar, ref _IsShowDollar, value);
+                if (value) { IsShowTenk = false; } else { IsShowTenk = true; }
+            }
+        }
+        private bool _IsShowTenk = true;
+        public bool IsShowTenk { get { return _IsShowTenk; } set { Set(() => IsShowTenk, ref _IsShowTenk, value); } }
         public List<CurrencyModel> CurrCodeResult {
             get {
                 List<CurrencyModel> _rtn;
@@ -285,8 +297,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public decimal wAmount_Ttl {
             get { return wAmount + wAmount_Win; }
         }
-
-
         #endregion
 
         public ShortSearchPanelItemModel ToShortItem() {

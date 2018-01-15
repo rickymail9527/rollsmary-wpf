@@ -8,7 +8,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentMeetUpViewModel : ViewModelBase {
@@ -42,7 +41,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
-
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
 
         private string __wTitle;
         public string wTitle {
@@ -89,14 +94,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
                     __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -134,7 +139,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_MEETUP":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentMeetUp(wAgentCodeIn);
+                    }
                     break;
 
                 case "SHOWDTL":
@@ -147,46 +154,108 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
-        private void SwitchFilter(string pCategory) {
-            MeetUpItemList = MeetUpItemListTmp.Where(x => x.wCategory.Equals(pCategory) || (pCategory == "MD_REP" && x.wCategory == "MD_FLOOR")).ToList();
+        private void SwitchFilter(string pType) {
+            MeetUpItemList = MeetUpItemListTmp.Where(x => x.wType.Equals(pType)).ToList();
         }
 
         public async void GetAgentMeetUp(string pAgentCodeIn) {
-            List<MeetUpItem> rst = new List<MeetUpItem>();
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-            try {
+            if (IsShowTab) {
+                IsBusy = true;
+                List<MeetUpItem> rst = new List<MeetUpItem>();
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
 
-                var _Task_MeetUp = __repository.GetAgentMeetUpAsync(_rt);
-                var _Task_MeetUpDtl = __repository.GetAgentMeetUpDtlAsync(_rt);
+                try {
 
-                await Task.WhenAll(_Task_MeetUp, _Task_MeetUpDtl);
+                    var _Task_MeetUp = __repository.GetAgentMeetUpV2Async(_rt);
 
-                GetAgentMeetUpRp _rtn = await _Task_MeetUp;
-                GetAgentMeetUpDtlRp _rtn2 = await _Task_MeetUpDtl;
+                    GetAgentMeetUpV2Rp _rtn = await _Task_MeetUp;
 
 
-                foreach (SUNCRM_GetAgentMeetUpResult item in _rtn.wData) {
-                    rst.Add(new MeetUpItem() {
-                        RowID = item.RowID,
-                        wCategory = item.wCategory,
-                        wCrtDt = item.wCrtDt,
-                        wStatus = item.wCategory == "COMP" ? "(" +
-                            AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus)).FirstOrDefault().Title + ")" : "",
-                        wSubject = item.wSubject,
-                        wSubjectImagePath = GetSubjectImage(item.wCategory),
-                        wUpdByName = item.wUpdByName,
-                        wUpdDt = item.wUpdDt,
-                        MeetUpDtlItemList = GetMeetUpDtlItemList(_rtn2.wData.Where(x => x.RowID.Equals(item.RowID)).ToList())
-                    });
+                    foreach (SUNCRM_GetAgentMeetUpV2Result item in _rtn.wData.Where(q => q.wType != "MD_CONTACT").OrderBy(o => o.wType).OrderByDescending(o => o.wUpdDt)) {
+                        rst.Add(new MeetUpItem() {
+                            RowID = item.RowID,
+                            wCategory = item.wCategory,
+                            wType = item.wType,
+                            wTypeName = AgentMeetUpTypeLst.Options.Where(x => x.Key.Equals(item.wType)).Select(x => x.Title).FirstOrDefault() ?? "",
+                            wStatus = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.Title).FirstOrDefault() : "",
+                            wStatusColor = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.wDescr).FirstOrDefault() : "",
+                            wSubjectImagePath = GetSubjectImage(item.wType),
+                            wUpdByName = item.wUpdByName,
+                            wUpdDt = item.wUpdDt,
+                            wRemark = item.wRemark,
+                            wSubCategory = item.wSubCategory,
+                            wShowOther = true,
+                            wShowFollow = false,
+                            wShowOnSite = false
+
+                        });
+                    }
+
+                    foreach (SUNCRM_GetAgentMeetUpV2Result item in _rtn.wData.Where(q => q.wType == "MD_CONTACT").OrderByDescending(o => o.wUpdDt)) {
+                        if (rst.Where(q => q.RowID == item.RowID).Count() == 0) {
+                            rst.Add(new MeetUpItem() {
+                                RowID = item.RowID,
+                                wCategory = item.wCategory,
+                                wType = item.wType,
+                                wTypeName = AgentMeetUpTypeLst.Options.Where(x => x.Key.Equals(item.wType)).Select(x => x.Title).FirstOrDefault() ?? "",
+                                wStatus = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.Title).FirstOrDefault() : "",
+                                wStatusColor = item.wType == "COMP" ? AgentMeetUpStatusLst.Options.Where(x => x.Key.Equals(item.wStatus.ToString())).Select(x => x.wDescr).FirstOrDefault() : "",
+                                wSubjectImagePath = GetSubjectImage(item.wType),
+                                wUpdByName = item.wUpdByName,
+                                wFollowByName = item.wFollowByName,
+                                wUpdDt = item.wUpdDt,
+                                wRemark = item.wRemark,
+                                wFollowRemark = item.wContactRemark,
+                                wOnSiteRemark = item.wOnSiteRemark,
+                                wSubCategory = item.wSubCategory,
+                                wShowOther = false,
+                                wShowFollow = string.IsNullOrEmpty(item.wFollowByName) ? false : true,
+                                wShowOnSite = string.IsNullOrEmpty(item.wUpdByName) ? false : true
+
+                            });
+                        }
+
+                        if (rst.Where(q => q.RowID == item.RowID).Count() > 0 && item.wMDContactValue == "Y") {
+
+                            MeetUpItem _tmpitem = rst.Where(q => q.RowID == item.RowID).FirstOrDefault();
+                            if (_tmpitem.wFollowOptionLst == null) {
+                                _tmpitem.wFollowOptionLst = new Dictionary<string, string>();
+                            }
+
+                            if (_tmpitem.wFollowOptionLst.ContainsKey(item.wMDContactCategory)) {
+                                _tmpitem.wFollowOptionLst[item.wMDContactCategory] = _tmpitem.wFollowOptionLst[item.wMDContactCategory] + "," + item.wMDContactOptionName;
+                            } else {
+                                _tmpitem.wFollowOptionLst.Add(item.wMDContactCategory, item.wMDContactOptionName);
+                            }
+
+                            _tmpitem.wFollowOption = "";
+
+                            foreach (var Optitem in _tmpitem.wFollowOptionLst) {
+                                _tmpitem.wFollowOption =
+                                    _tmpitem.wFollowOption +
+                                    (string.IsNullOrEmpty(_tmpitem.wFollowOption) ? "" : Environment.NewLine) + " - " +
+                                    (MDContactCategoryLst.Options.Where(x => x.Key.Equals(Optitem.Key)).Select(x => x.Title).FirstOrDefault() ?? "") + " : " +
+                                    Optitem.Value;
+                            }
+
+                        }
+
+                    }
+
+
+                    //MeetUpItemList = rst;
+                    MeetUpItemListTmp = rst;
+                    SwitchFilter("MD_CONTACT");
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-
-                MeetUpItemList = rst;
-                MeetUpItemListTmp = rst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
 
@@ -197,7 +266,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 //case "MD_FLOOR":
                 //    image = "page-1.png";
                 //    break;
-                case "MD_REP":
+                case "MD_CONTACT":
                     image = "page-1.png";
                     break;
                 case "COLD_CALL":
@@ -210,21 +279,6 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             return imagePath + image;
         }
-        public List<MeetUpDtlItem> GetMeetUpDtlItemList(List<SUNCRM_GetAgentMeetUpDtlResult> pLst) {
-
-            List<MeetUpDtlItem> rst = new List<MeetUpDtlItem>();
-            foreach (SUNCRM_GetAgentMeetUpDtlResult item in pLst) {
-                rst.Add(new MeetUpDtlItem() {
-                    RowID = item.RowID,
-                    wSubject = item.wSubject,
-                    wCategory = item.wCategory,
-                    wComment = item.wComment
-                });
-            }
-            return rst;
-
-
-        }
     }
 
 
@@ -234,23 +288,29 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 }
 public class MeetUpItem {
     public long? RowID { get; set; }
-    public DateTime? wCrtDt { get; set; }
     public DateTime? wUpdDt { get; set; }
+    public string wType { get; set; }
+    public string wTypeName { get; set; }
     public string wSubjectImagePath { get; set; }
-    public string wSubject { get; set; }
     public string wCategory { get; set; }
+    public string wSubCategory { get; set; }
     public string wStatus { get; set; }
+    public string wStatusColor { get; set; }
     public string wUpdByName { get; set; }
-    public List<MeetUpDtlItem> MeetUpDtlItemList { get; set; }
-
-}
-
-public class MeetUpDtlItem {
-    public long? RowID { get; set; }
-    public string wCategory { get; set; }
-    public string wSubject { get; set; }
-    public string wComment { get; set; }
-
+    public string wFollowByName { get; set; }
+    public bool wShowOther { get; set; }
+    public bool wShowOnSite { get; set; }
+    public bool wShowFollow { get; set; }
+    public string wRemark { get; set; }
+    public string wOnSiteRemark { get; set; }
+    public string wFollowRemark { get; set; }
+    public string wFollowOption { get; set; }
+    public Dictionary<string, string> wFollowOptionLst { get; set; }
+    public string wCategoryName {
+        get {
+            return string.IsNullOrEmpty(wSubCategory) ? wCategory : wCategory + " - " + wSubCategory;
+        }
+    }
 }
 
 

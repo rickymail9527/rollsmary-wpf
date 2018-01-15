@@ -99,9 +99,9 @@
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="50"></RowDefinition>
+                            <RowDefinition Height="80"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>
-                            <RowDefinition Height="60"></RowDefinition>
-                            <RowDefinition Height="60"></RowDefinition>
+                            <RowDefinition Height="100"></RowDefinition>
                             <RowDefinition Height="60"></RowDefinition>                            
                             <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
@@ -110,7 +110,7 @@
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="310"/>
                             <ColumnDefinition Width="250"/>
-                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="250"/>
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
@@ -228,12 +228,14 @@
                         </StackPanel >
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="1">
-                            <StackPanel Orientation="Horizontal">
+                            <!--<StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.global_txtOperateType}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
-                            </StackPanel>
-                            <ComboBox x:Name="cbOperateType" ItemsSource="{x:Static opt:OperateTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="{Binding Path=wIsEnableOperateType}"
-                                 SelectedValue="{Binding Path=CustWinLossData.wOperateType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>
+                            </StackPanel>-->
+                            
+                            <!--<ComboBox x:Name="cbOperateType" ItemsSource="{x:Static opt:OperateTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" IsEnabled="{Binding Path=wIsEnableOperateType}"
+                                 SelectedValue="{Binding Path=CustWinLossData.wOperateType}" Style="{StaticResource CRM_Combobox}" HorizontalAlignment="Left" Width="150"/>-->
+                            <uc:UcListV2View Margin="0,2,0,0" DataContext="{Binding OperateTypeCB}"  IsEnabled="{Binding Path=wIsEnableOperateType}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="1">
@@ -339,6 +341,48 @@
 
                         <!--Row 3-->
                         <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="3">
+                            
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.txtCustomerIDNo}" Style="{StaticResource TextStyle_Label_V2}" />
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                
+                                <TextBlock Text="{x:Static lang:Lang.txtIsCertification}" Style="{StaticResource TextStyle_Label_V2}" Margin="15,0,0,0"/>
+                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                <CheckBox        Style="{StaticResource CheckBoxStyle_CRM}"
+                                                Margin="5,0,0,0"
+                                                VerticalAlignment="Center"
+                                                VerticalContentAlignment="Center">
+
+                                    <CheckBox.IsChecked>
+                                        <Binding
+                                                        Converter="{StaticResource CheckBoxValConverter}"
+                                                        Mode="TwoWay"
+                                                        NotifyOnValidationError="True"
+                                                        Path="CustWinLossData.wIsCertification"
+                                                        ValidatesOnExceptions="True" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                            </StackPanel>
+                            <TextBox Text="{Binding Path=CustWinLossData.wIDNo, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25"/>
+
+                            <StackPanel Orientation="Vertical" Margin="0,10,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.wIDType}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                </StackPanel>
+
+                                <ComboBox ItemsSource="{x:Static opt:IDTypeOptionLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="CustWinLossData.wIDType" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
+
+                            
+
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.global_txtWinLoss_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
@@ -346,7 +390,7 @@
                             <TextBox Text="" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="False"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="3">
+                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.txtCapital_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
@@ -358,7 +402,7 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="3">
+                        <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="3">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{x:Static lang:Lang.txtLeaveTable_iPad}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
@@ -477,7 +521,7 @@
                         <b:ListViewEx.View>
                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
                                 <GridViewColumn Header="{x:Static lang:Lang.wMemberClubName}" DisplayMemberBinding="{Binding wTitle}" Width="250" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wCustomerMemberClubID}" DisplayMemberBinding="{Binding wMemberClubID}" Width="75" />
+                                <GridViewColumn Header="{x:Static lang:Lang.wCustomerMemberClubID}" DisplayMemberBinding="{Binding wMemberClubID}" Width="500" />
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>
@@ -510,7 +554,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtTravelDays}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wTripDay}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="1" Grid.Row="0"  >
@@ -518,7 +562,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.wStartDate}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wStartDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="0" >
@@ -526,7 +570,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtEndDate}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wEndDateTime, ConverterParameter={x:Static const:ConstantString.STR_DATE}, Converter={converter:DateTimeConverter}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="3" Grid.Row="0" >
@@ -534,7 +578,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtGameIdentity}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="4" Grid.Row="0" >
@@ -542,7 +586,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.global_txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wTripRemark}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="5" Grid.Row="0"  >
@@ -550,7 +594,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtVisitReasonChoice}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wMeetUpReasonOption}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                         <StackPanel Orientation="Vertical" Grid.Column="6" Grid.Row="0" >
@@ -558,7 +602,7 @@
                                 <TextBlock Text="{x:Static lang:Lang.txtTransferOrgFollower}" Style="{StaticResource TextStyle_Label_V2}" />
                                 <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="" Style="{StaticResource TextStyle_Data_V2}" />
+                            <TextBlock Text="{Binding wReferralFollowOption}" Style="{StaticResource TextStyle_Data_V2}" />
                         </StackPanel>
 
                     </Grid>

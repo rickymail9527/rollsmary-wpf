@@ -402,7 +402,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (AgentFollowListFinal.FirstOrDefault(i => i.wTeamRid == _NonTeamData.RowId && i.RecordState == 'I') != null)
                     AgentFollowListFinal.Remove(AgentFollowListFinal.Where(i => i.wTeamRid == _TeamData.wTeamRid && i.RecordState == 'I').Single());
                 else
-                    AgentFollowListFinal.Add(new GetAgentFollowResult { RowID = _TeamData.RowID, wTeamRid = _TeamData.wTeamRid, RecordState = 'D', wStatus = 'T' });
+                    AgentFollowListFinal.Add(new GetAgentFollowResult { RowID = _TeamData.RowID, wTeamRid = _TeamData.wTeamRid, wTeamName = _TeamData.wTeamName, RecordState = 'D', wStatus = 'T' });
 
                 AgentFollowList.Remove(_TeamData);
                 NonTeamList.Add(_NonTeamData);
@@ -498,7 +498,9 @@ namespace RollsMary.Agent.ViewModel {
                 if (AgentFollowListFinal.FirstOrDefault(i => i.wTeamRid == _NonTeamData.RowId && i.RecordState == 'I') != null)
                     AgentFollowListFinal.Remove(AgentFollowListFinal.Where(i => i.wTeamRid == _TeamData.wTeamRid && i.RecordState == 'I').Single());
                 else {
-                    AgentFollowList.Where(x => x.RowID == _MemberData.wAgentFollowRid).ToList().ForEach(d => { d.RecordState = 'D'; d.wStatus = 'T'; });
+                    AgentFollowListFinal.Add(new GetAgentFollowResult { RowID = _TeamData.RowID, wTeamRid = _TeamData.wTeamRid, wTeamName = _TeamData.wTeamName, RecordState = 'D', wStatus = 'T' });
+
+                    //AgentFollowList.Where(x => x.RowID == _MemberData.wAgentFollowRid).ToList().ForEach(d => { d.RecordState = 'D'; d.wStatus = 'T'; });
                     //AgentFollowListFinal.Add(new GetAgentFollowResult { RowID = _TeamData.RowID, wTeamRid = _TeamData.wTeamRid, RecordState = 'D', wStatus = 'T' });
                 }
 

@@ -485,7 +485,7 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
 
-                                <GridViewColumn Header="">
+                                <!--<GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button
@@ -494,7 +494,7 @@
                                                 Style="{StaticResource ButtonStyle_ListView_PopEditDetail}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
+                                </GridViewColumn>-->
 
                                 <!--<GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
@@ -506,20 +506,6 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>-->
-                                
-                                <GridViewColumn Header="">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Button
-                                                Command="{Binding Path=DataContext.FollowStaffCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wFollowStatus, ConverterParameter=O, Converter={converter:ComparisonConverter CompareType=Contains}}"
-                                                Style="{StaticResource GridSwitchShiftButton}"
-                                                Visibility="{Binding wShowFollow, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-
                              
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
@@ -567,11 +553,12 @@
                                                                 </Ellipse>
                                                                 <StackPanel Orientation="Vertical">
                                                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossCName}" />
-                                                                    <StackPanel Orientation="Horizontal">
+                                                                    <!--<StackPanel Orientation="Horizontal">
                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickName}" />
                                                                         <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                    </StackPanel>
+                                                                    </StackPanel>-->
+                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= wMDBossNickNameDisplay}" />
                                                                 </StackPanel>
                                                             </StackPanel>
 

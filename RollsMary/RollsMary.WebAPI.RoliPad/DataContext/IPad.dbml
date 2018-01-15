@@ -155,9 +155,60 @@
   </Function>
   <Function Name="apiGet.RoliPad_GetAgentByCode" Method="RoliPad_GetAgentByCode">
     <Parameter Name="pStr" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pIsOnlyAgent" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLoginName" Type="System.String" DbType="NVarChar(50)" />
     <ElementType Name="RoliPad_GetAgentByCodeResult">
       <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTel1" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsNewFormatLineGrp_V" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wErrExceedMaxAgentLevel" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.RoliPad_CheckIsAgentCodeSrcDuplicate" Method="RoliPad_CheckIsAgentCodeSrcDuplicate">
+    <Parameter Name="pUpperAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pGroupNo" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pAgentNum" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="RoliPad_CheckIsAgentCodeSrcDuplicateResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.RoliPad_CheckAgentCodeOldExist" Method="RoliPad_CheckAgentCodeOldExist">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="RoliPad_CheckAgentCodeOldExistResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.RoliPad_GetAgentDtlByCode" Method="RoliPad_GetAgentDtlByCode">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="RoliPad_GetAgentDtlByCodeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
@@ -165,7 +216,25 @@
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPostalCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wOccupation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPost" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAssetsReport" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAgentCreateAmt" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wIsNameCardProvided" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsBindingMobileSunApps" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRelation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRelativeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelativeDepartment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEmail" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wExpAutoPay" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wPlaceOfIssue" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsQueProvided" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

@@ -91,6 +91,40 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private string __HideColumns = AgentCol;
+
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
+        private static string AgentCol = "2,7,9";
+        private static string PlayerCol = "3,6,8,14";
+        private static Dictionary<string, string> _colDict = new Dictionary<string, string>() { //Target name, Column index
+            { "wTargetRollingAgentCnt", "15" },
+            { "wTargetMarkerAgentCnt", "16" },
+            { "wTargetOperateAgentCnt", "17" },
+            { "wTargetCNYAgentCnt", "18" },
+            { "wTargetAandBAgentCnt", "19" },
+            { "wTargetTotalRollingTelAgentCnt", "20" },
+            { "wTargetTotalTelebetAgentCnt", "21" },
+            { "wTargetTotalRolling", "22" },
+            { "wTargetTotalRollingTel", "23" },
+            { "wTargetTotalRollingTelebet", "24" },
+            { "wTargetAreaMacau", "25" },
+            { "wTargetAreaPhilippines", "26" },
+            { "wTargetAreaKorea", "27" },
+            { "wTargetAreaVietnam", "28" },
+            { "wTargetAreaAustralia", "29" }
+        };
+
+
+        private string __teamGroupID;
+
+        public string TeamGroupID {
+            get { return __teamGroupID; }
+            set {
+                Set(() => TeamGroupID, ref __teamGroupID, value);
+            }
+        }
+
 
         private async void Loadata(GetMDTeamAnalysisRt pRt) {
 
@@ -112,6 +146,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         ShowMessage(DialogType.Information, Lang.txtNoData);
                     }
                 }
+                RemoveColumns();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
             } finally {
@@ -159,7 +194,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.txtTeamName, DisplayMemberBinding = new Binding("wName") });
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactPersonCName, DisplayMemberBinding = new Binding("wCName") });
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wContactMethod") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactMethodLst.Options } });
-                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_GroupBy, DisplayMemberBinding = new Binding("wContactCategory") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactCategoryLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_GroupBy, DisplayMemberBinding = new Binding("wContactCategory") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactCategoryLst.OptionsWithContactTran } });
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDateTime") });
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTelNo, DisplayMemberBinding = new Binding("wContactNumber") });
                         gridview.Columns.Add(new GridViewColumn { Header = Lang.txtCurrency, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } });
@@ -181,6 +216,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
             } finally {
                 this.IsBusy = false;
             }
+        }
+
+        private void RemoveColumns() {
+            string _columnToBeDeleted;
+
+            _columnToBeDeleted = TeamGroupID == "AGENT" ? AgentCol : PlayerCol;
+
+            if (GetMDTeamAnalysisLst != null && GetMDTeamAnalysisLst.Count() > 0) {
+                GetMDTeamAnalysisResult _targetItem = GetMDTeamAnalysisLst.Where(s => s.wUsrRID == 0).FirstOrDefault(); // Get Target
+                foreach (var _item in _colDict) {
+                    decimal _targetValue = Convert.ToDecimal(_targetItem.GetType().GetProperty(_item.Key).GetValue(_targetItem, null));
+                    if (_targetValue <= 0)
+                        _columnToBeDeleted += "," + _item.Value;
+                }
+            } else {
+                //_colDict,HideColumns
+                foreach (var _item in _colDict) {
+                    _columnToBeDeleted += "," + _item.Value;
+                }
+            }
+            HideColumns = _columnToBeDeleted;
         }
     }
 }

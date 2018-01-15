@@ -77,14 +77,14 @@
                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                             <Button Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}"/>
+                                                            IsEnabled="{Binding wIsAllowDel}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.wOutWarehouse}" DisplayMemberBinding="{Binding wOutWarehouseName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE' }"  />
+                            <GridViewColumn Header="{x:Static lang:Lang.wPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE_INVENTORY' }"  />
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesDateTime}" DisplayMemberBinding="{Binding wSalesDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesman}" DisplayMemberBinding="{Binding wSalesmanName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}"/>

@@ -9,6 +9,10 @@
     [wCrtBy]            BIGINT          NOT NULL,
     [wUpdDt]            DATETIME2 (7)   NOT NULL,
     [wUpdBy]            BIGINT          NOT NULL,
+    [wSalesType]        VARCHAR (30)    NOT NULL,
+    [wAgentCodeIn]      VARCHAR (14)    NOT NULL,
     CONSTRAINT [PK_eStockMovementDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 

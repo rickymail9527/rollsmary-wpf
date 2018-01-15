@@ -100,6 +100,13 @@ namespace CRM.Master.ViewModel {
                 if (ShowResultData != null) { ShowResultData.wDepartmentCd = value != null ? value.Key : string.Empty; }
             }
         }
+        private string __departmentName;
+        public string DepartmentName {
+            get { return __departmentName; }
+            set {
+                Set(() => DepartmentName, ref __departmentName, value);
+            }
+        }
         #endregion
 
         #region public function
@@ -202,7 +209,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
-
+            //部門
+            if (SelectedDepartment == null) {
+                if (!string.IsNullOrWhiteSpace(DepartmentName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartmentName).ToList().Count == 0) {
+                        DepartmentName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDepartment = DepartmentLst.Where(dl => dl.Title == DepartmentName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartmentName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartmentName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ShowResultData.wDepartmentCd)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wShift, " " + Lang.msgDepartmentError)));
                 return false;

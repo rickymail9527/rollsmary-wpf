@@ -29,7 +29,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace RollsMary.Rolling.ViewModel {
-    public class CounterRollingViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class CounterRollingViewModel : ViewModelBase {
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             //if (_UcPagerVM != null) {
@@ -45,13 +45,17 @@ namespace RollsMary.Rolling.ViewModel {
             //Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
             //Messenger.Default.Unregister<CounterCardReadMessage>(this, TypeKey, OnCounterCardReadMessage);
 
+            if (UcNationVM != null) {
+                UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
+                UcNationVM.Cleanup();
+            }
+
             base.Cleanup();
         }
 
 
         private RollingRepository __repository = new RollingRepository();
         private long? __UpdateAuthRid;
-        private long? __UpdateUsrRid;
         private bool __skipCheckAddCapital = false;
         private GetCounterRollingRollTranResult __pRecord = null;
         private bool __isSaveRolling = false;
@@ -62,6 +66,10 @@ namespace RollsMary.Rolling.ViewModel {
         private bool __isSavePrintSlip = false;
         private bool __continueSave = true;
         private SMSFirstRollFollowModel _firstRoll = null;
+
+        private string _ProvinceCode_Org = "";
+        private string _CountyCode_Org = "";
+        private string _CityCode_Org = "";
 
         public override void Set_ViewModel() {
 
@@ -88,7 +96,12 @@ namespace RollsMary.Rolling.ViewModel {
             }
             PrintQRCode = _allowQRScan == "Y";
 
-            int __curCompNo;
+            string _enableNationVM = SysInfo.mSysTable.Where(x => x.wItemCode == "Rolling_NationVM_On_Off" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            IsSysEnableNationVM = _enableNationVM == "Y" ? true : false;
+            IsEnableNationVM = IsSysEnableNationVM;
+            IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
+
+            //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
                 IsFlow = false;
@@ -341,8 +354,8 @@ namespace RollsMary.Rolling.ViewModel {
                         __UcWriteTempCardVM.wCardCode = selectedRollTran.wCardCode;
                         __UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                         __UcWriteTempCardVM.wCName = selectedRollTran.wCName;
-                        if (UcAgentVM.AgentData != null)
-                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+                        if (UcAgentVM.AgentFurtherData != null)
+                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
                     }
                     wOperateRefNo = selectedRollTran.wOperateRefNo;
                     wForeignRefNo = selectedRollTran.wForeignRefNo;
@@ -459,9 +472,33 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
-
                 }
+
+                _ProvinceCode_Org = "";
+                _CountyCode_Org = "";
+                _CityCode_Org = "";
+                UcNationVM.StartAddressList = new AddressList {
+                    CountryCode = string.Empty,
+                    CityCode = string.Empty,
+                    CountyCode = string.Empty,
+                    ProvinceCode = string.Empty
+                };
+                UcNationVM.VisDetail = Visibility.Collapsed;
+
+                if (UcAgentVM.AgentData != null && IsSysEnableNationVM) {
+                    if (UcAgentVM.AgentData.wIsOtherLineGrp == 'Y') {
+                        IsEnableNationVM = false;
+                        IsNationVMVisibility = Visibility.Collapsed;
+                    } else {
+                        IsEnableNationVM = true;
+                        IsNationVMVisibility = Visibility.Visible;
+                    }
+
+                    if (IsSysEnableNationVM && IsEnableNationVM) {
+                        LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
+                    }
+                }
+
                 SearchByRollingTranData();
             }
 
@@ -477,6 +514,10 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log Agent : ", UcAgentVM.wAgentCode, " ", UcAgentVM.wCardCode) +
                     "\r\n"
                     );
+            }
+
+            if (e.PropertyName == "AgentFurtherData") {
+                __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
             }
 
             if (e.PropertyName == "wIsEnabled") {
@@ -1055,6 +1096,70 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => PrintQRCode, ref __PrintQRCode, value);
             }
         }
+
+        private UcNationViewModel __UcNationVM;
+
+        public UcNationViewModel UcNationVM {
+            get {
+                if (__UcNationVM == null) {
+                    __UcNationVM = new UcNationViewModel();
+                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                    __UcNationVM.IsEnableNation = false;
+                }
+                return __UcNationVM;
+            }
+        }
+
+        private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "EnteredCountry") {
+                if (UcNationVM.EnteredCountry != null && AgentExtResult != null) {
+                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
+                        AgentExtResult.wProvinceCode = "";
+                        AgentExtResult.wProvinceDesc = "";
+                        AgentExtResult.wCityCode = "";
+                        AgentExtResult.wCityDesc = "";
+                        AgentExtResult.wCountyCode = "";
+                        AgentExtResult.wCountyDesc = "";
+                        AgentExtResult.wStreetCode = "";
+                        AgentExtResult.wStreetDesc = "";
+                    }
+                }
+            }
+            //if (UcNationVM.EnteredProvince != null && AgentDtlResult != null) {
+
+            //    AgentDtlResult.wProvince = UcNationVM.EnteredProvince.wCountryCode ?? "";
+            //    AgentDtlResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName ?? "";
+            //}
+
+            //if (UcNationVM.EnteredCity != null && AgentExtResult != null) {
+            //    AgentExtResult.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
+            //    AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName ?? "";
+            //}
+
+            //if (UcNationVM.EnteredCounty != null && AgentExtResult != null) {
+            //    AgentExtResult.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
+            //    AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName ?? "";
+            //}
+        }
+
+        private GetAgentExtByAgentCodeIn_RollingResult _agentExtResult;
+        public GetAgentExtByAgentCodeIn_RollingResult AgentExtResult {
+            get {
+                return _agentExtResult;
+            }
+            set {
+                Set(() => AgentExtResult, ref _agentExtResult, value);
+            }
+
+        }
+
+        private string _wIsSkipNation = "N";
+        public string wIsSkipNation {
+            get { return _wIsSkipNation; }
+            set {
+                Set(() => wIsSkipNation, ref _wIsSkipNation, value);
+            }
+        }
         #endregion
 
         #region Set enable
@@ -1107,6 +1212,30 @@ namespace RollsMary.Rolling.ViewModel {
         public string printQR {
             get {
                 return Lang.btnPrintQRCode + "(F8)";
+            }
+        }
+
+        public bool _IsSysEnableNationVM = false;
+        public bool IsSysEnableNationVM {
+            get { return _IsSysEnableNationVM; }
+            set {
+                Set(() => IsSysEnableNationVM, ref _IsSysEnableNationVM, value);
+            }
+        }
+
+        public bool _IsEnableNationVM = false;
+        public bool IsEnableNationVM {
+            get { return _IsEnableNationVM; }
+            set {
+                Set(() => IsEnableNationVM, ref _IsEnableNationVM, value);
+            }
+        }
+
+        public Visibility _IsNationVMVisibility = Visibility.Visible;
+        public Visibility IsNationVMVisibility {
+            get { return _IsNationVMVisibility; }
+            set {
+                Set(() => IsNationVMVisibility, ref _IsNationVMVisibility, value);
             }
         }
         #endregion
@@ -1401,6 +1530,14 @@ namespace RollsMary.Rolling.ViewModel {
                         __GuidType = "BGM";
                     }
 
+                    if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" && IsSysEnableNationVM) {
+                        IsEnableNationVM = true;
+                        IsNationVMVisibility = Visibility.Visible;
+                    } else {
+                        IsSysEnableNationVM = false;
+                        IsNationVMVisibility = Visibility.Collapsed;
+                    }
+
                     Base.BaseService.GetCardCodeRp _lst = await GetCardCode(new Base.BaseService.GetCardCodeRt() {
                         pCompNo = ((Model.RollingModel)ParamIn).wCompNo,
                         pAgentCodeIn = ParamIn.bAgentCodeIn,
@@ -1675,6 +1812,42 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private async void LoadAgentExt(string AgentCodeIn) {
+            try {
+                IsBusy = true;
+                GetAgentExtByAgentCodeInRt _rt = new GetAgentExtByAgentCodeInRt() {
+                    pAgentCodeIn = AgentCodeIn
+                };
+                GetAgentExtByAgentCodeInRp _rp = await __repository.GetAgentExtByAgentCodeInAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        AgentExtResult = _rp.wLst.FirstOrDefault();
+
+                        UcNationVM.StartAddressList = new AddressList {
+                            CountryCode = UcAgentVM.AgentData.wNationality,
+                            ProvinceCode = AgentExtResult.wProvinceCode,
+                            CountyCode = AgentExtResult.wCountyCode,
+                            CityCode = AgentExtResult.wCityCode
+
+                        };
+
+                        _ProvinceCode_Org = AgentExtResult.wProvinceCode;
+                        _CountyCode_Org = AgentExtResult.wCountyCode;
+                        _CityCode_Org = AgentExtResult.wCityCode;
+
+                        if (UcAgentVM.AgentData.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd == ViewModelCode.ROLLINGEDITREFNO.ToString() && pRtnType == PopupResultType.Success) {
                 LoadData();
@@ -1715,10 +1888,10 @@ namespace RollsMary.Rolling.ViewModel {
         public override bool Before_SaveCommand() {
             __isSaveRolling = true;
             //LogFatal("\r\n" + LoginInfo.wLoginGuid + "    " + DateTime.UtcNow.AddHours(8) + " Before_SaveCommand" + UcAgentVM.wAgentCode + UcAgentVM.wCardCode);
-
+            List<GetCounterRollingRollTranResult> _data;
 
             if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                List<GetCounterRollingRollTranResult> _data = RollingTranData.Where(q => q.wAgentCardCodeDisplay == string.Format("{0}{1}", UcAgentVM.wAgentCode_DisPlay, UcAgentVM.wCardCode)).ToList();
+                _data = RollingTranData.Where(q => q.wAgentCardCodeDisplay == string.Format("{0}{1}", UcAgentVM.wAgentCode_DisPlay, UcAgentVM.wCardCode)).ToList();
                 if (_data.Any()) {
 
                     if ((_data.FirstOrDefault().wTelbSessionID ?? -1) != -1 && _data.FirstOrDefault().wShowType == "KEY") {
@@ -1800,6 +1973,23 @@ namespace RollsMary.Rolling.ViewModel {
 
                 if (!__continueSave) {
                     __continueSave = true;
+                    __isSaveRolling = false;
+                    return false;
+                }
+            }
+
+
+            if (IsSysEnableNationVM && IsEnableNationVM) {
+                string _provinceCode = UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "";
+                long wSessionID = _data.Count() > 0 ? (_data.FirstOrDefault().wTelbSessionID ?? -1) : -1;
+                if (_provinceCode == "" && // 無入
+                    UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
+                    wOperateRefNo == "" && // 唔係營運數
+                    wForeignRefNo == "" && // 唔係海外數
+                    wSessionID == -1 && // 唔係電投數
+                    wIsSkipNation == "N"
+                    ) {
+                    ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
                     __isSaveRolling = false;
                     return false;
                 }
@@ -1961,6 +2151,47 @@ namespace RollsMary.Rolling.ViewModel {
                 "\r\n"
                 );
 
+                NationModel _nationModel = new NationModel();
+                if (IsSysEnableNationVM &&
+                            (
+                                _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ||
+                                _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ||
+                                _CityCode_Org != UcNationVM.EnteredCity.wCountryCode
+                            ) || wIsSkipNation == "Y") {
+
+                    string _action = "";
+                    bool _isNew = false;
+
+                    if (_ProvinceCode_Org == "" && _CountyCode_Org == "" && _CityCode_Org == "")
+                        _isNew = true;
+
+
+                    if (UcNationVM.EnteredProvince != null) {
+                        _nationModel.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode;
+                        _action = _isNew ? "I" : _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ? "U" : "";
+                    }
+
+                    if (UcNationVM.EnteredCounty != null) {
+                        _nationModel.wCountyCode = UcNationVM.EnteredCounty.wCountryCode;
+                        _action = _isNew ? "I" : _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ? "U" : "";
+                    }
+                    if (UcNationVM.EnteredCity != null) {
+                        _nationModel.wCityCode = UcNationVM.EnteredCity.wCountryCode;
+                        _action = _isNew ? "I" : _CountyCode_Org != UcNationVM.EnteredCity.wCountryCode ? "U" : "";
+                    }
+
+                    if (wIsSkipNation == "Y")
+                        _action = "S";
+
+                    _nationModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                    _nationModel.wUpdBy = base.UpdateUserRid ?? 0;
+                    _nationModel.wUpdDt = DateTime.UtcNow.AddHours(8);
+                    _nationModel.wAuthBy = base.UpdateAuthRid ?? 0;
+                    _nationModel.wActionType = _action;
+                }
+
+
+
                 CreatePopup(typeof(View.Popup.PopupRollingConfirmView), ViewModelCode.COUNTERROLLINGCONFIRM, new Model.RollingConfirmModel() {
                     wRollingCard = _RollTranDtl.wAgentCode + _RollTranDtl.wCardCode,
                     wCName = _RollTranDtl.wCName,
@@ -2002,7 +2233,7 @@ namespace RollsMary.Rolling.ViewModel {
                     }
 
                     List<GetRollTranDtlByTranNoResult> RollTranDtlLst = new List<GetRollTranDtlByTranNoResult>() { _RollTranDtl };
-                    ERollTranRecordInsertXMLRt rt = new ERollTranRecordInsertXMLRt() { pData = RollTranDtlLst.ToArray(), pCompNo = LoginInfo.wCompNo, bUserLineGrp = UcAgentVM.AgentData.wLineGrp };
+                    ERollTranRecordInsertXMLRt rt = new ERollTranRecordInsertXMLRt() { pData = RollTranDtlLst.ToArray(), pCompNo = LoginInfo.wCompNo, bUserLineGrp = UcAgentVM.AgentData.wLineGrp, pNationModel = _nationModel };
                     //LogFatal("\r\n" + LoginInfo.wLoginGuid + "    " + DateTime.UtcNow.AddHours(8) + " SaveData ERollTranRecordInsertXML " + UcAgentVM.wAgentCode + UcAgentVM.wCardCode);
 
                     LogFatal(
@@ -2073,6 +2304,7 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                         LoadData(true);
+
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
                             long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
@@ -2164,6 +2396,10 @@ namespace RollsMary.Rolling.ViewModel {
 
                         SaveStatus = "Success";
                         SetQuickTranRequest();
+
+                        if (_rtn.wAgentMsg != "" && _rtn.wAgentMsg != "OK") {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn.wAgentMsg);
+                        }
 
                     } else {
                         SaveStatus = "Error";
@@ -2994,10 +3230,12 @@ namespace RollsMary.Rolling.ViewModel {
                 wForeignRefNo = "";
                 wBPlayRefNo = "";
 
-                //Assign Back BPlay RefNo & Chip
-                if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" || ((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
-                    wBPlayRefNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
-                    wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                if (ParamIn is Model.RollingModel) {
+                    //Assign Back BPlay RefNo & Chip
+                    if (((Model.RollingModel)ParamIn).bFlowCd == "BPlay" || ((Model.RollingModel)ParamIn).bFlowCd == "TelebetB") {
+                        wBPlayRefNo = ((Model.RollingModel)ParamIn).wBPlayRefNo;
+                        wRollCombo = ((Model.RollingModel)ParamIn).wChipCode + "|" + ((Model.RollingModel)ParamIn).wCurrCode;
+                    }
                 }
 
 
@@ -3053,6 +3291,14 @@ namespace RollsMary.Rolling.ViewModel {
             UcAgentVM.Reset();
             selectedRollTran = null;
             UcAgentRollingInfoVM.wAgentCodeIn = string.Empty;
+            UcNationVM.StartAddressList = new AddressList {
+                CountryCode = string.Empty,
+                CityCode = string.Empty,
+                CountyCode = string.Empty,
+                ProvinceCode = string.Empty
+            };
+            UcNationVM.VisDetail = Visibility.Collapsed;
+            wIsSkipNation = "N";
 
             if (RollingTranDtlData != null) {
                 RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();

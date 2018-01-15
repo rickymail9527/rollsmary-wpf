@@ -1891,7 +1891,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                         _isSpecial = "N";
                     }
                     _rtnList = _dc.GetSMS(_sRowID, _seqNo, pRt.pCompNo, pRt.bCageCodeIn, pRt.pAgentCodeIn, pRt.pType, pRt.pTel,
-                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                                        pRt.pLineGrp, "", "", pRt.pFromDate, pRt.pToDate, _isSpecial, pRt.pSMSType, pRt.pMessage, pRt.pStatus, pRt.pRefNo, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
 
@@ -2989,7 +2989,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                                                 select new WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key }).ToList()
                                                 );
 
-                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName }));
+                                    _rtnList.AddRange(_infoList.Select(s => new OpIdentifyFaceCustModel() { wFaceGroupGuid = s.wFaceGroupGuid, wCustomerRID = s.wCustomerRID ?? 0, wCustCName = s.wCustCName, wOperateTranRID = s.RowID, wRefNo = s.wRefNo, wAgentCodeIn = s.wAgentCodeIn, wCustNickName = s.wCustNickName, wIsBlackList = s.wIsBlackList, wBlackListRemark = s.wBlackListRemark }));
 
 
                                     WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new WS_OP.OP_GetValue_ByTableCodeKeyListRt();
@@ -3651,10 +3651,13 @@ namespace RollsMary.Data.Infos.OperateDb {
                     string _pXMLStr = Transform.ToXML<GetCustomerResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetCustomer(pXML, pRt.pAgentCodeIn, pRt.pCName, pRt.pGroup, 'C', pRt.bMainCompNo, pRt.bNonceToken, ref _rtnRowID, ref _rtn, ref pMsg);
+
+                    long _custRid = pRt.pLst.Select(s => s.RowID).FirstOrDefault();
+
+                    List<GetCustomerByRowIDResult> _customerLst = _dc.GetCustomerByRowID(_custRid).ToList();
 
                     //2.insert if not exist
-                    if (_rtnRowID <= 0) {
+                    if (_customerLst == null || _customerLst.Count() <= 0) {
 
                         List<GetCustomerResult> _customer = new List<GetCustomerResult>() { new GetCustomerResult() {
                             RowID = 0,
@@ -3726,9 +3729,7 @@ namespace RollsMary.Data.Infos.OperateDb {
 
 
                     } else {
-                        List<GetCustomerByRowIDResult> _customerLst = _dc.GetCustomerByRowID(_rtnRowID ?? 0).ToList();
-                        if (_customerLst.Count > 0)
-                            _customerLst.FirstOrDefault().wNickName = pRt.pNickName;
+                        _customerLst.FirstOrDefault().wNickName = pRt.pNickName;
                         _pXMLStr = Transform.ToXML<GetCustomerByRowIDResult>(_customerLst).InnerXml;
                         pXML = XElement.Parse(_pXMLStr);
 

@@ -2,6 +2,8 @@
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.CRMWebApiContext;
 using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.SMS;
@@ -27,6 +29,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
     public class ApiSCController : ApiController {
         WebApiInfo _webApiInfo = new WebApiInfo();
         SMSInfo _smsInfo = new SMSInfo();
+        IVRInfo _IVRInfo = new IVRInfo();
 
         private string __errMsg = string.Empty;
         private int? __errNo = 0;
@@ -458,6 +461,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         switch (_rtn.wMsgNo) {
                             case 9999:
                             case 999:
+                                _rtn.wMsg = "RequestID Fail";
                                 _rtn.wMsgNo = 10016004;
                                 break;
                         }
@@ -750,6 +754,65 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 break;
                         }
 
+                        if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
+                            && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_RESET" }.Contains(_actionName)
+                            && _request.wOtherRequest != null) {
+
+                            //Close another Request
+                            SC_GetRequestResult _Otherrequest = _webApiInfo.SC_GetRequest(_request.wOtherRequest ?? 0);
+
+                            SetRequest _OtherrequestQueryData = JsonConvert.DeserializeObject<SetRequest>(_Otherrequest.wQueryStr);
+
+                            switch (_OtherrequestQueryData.sys_source) {
+                                case "IPAD3BO":
+
+                                    List<GetAgentByCodeInResult> _agent = _webApiInfo.GetAgentByCodeIn(String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth);
+
+                                    Ipad3Bo_PostAgentPasswordActionModel _IPAD3BOpostrt = new Ipad3Bo_PostAgentPasswordActionModel();
+                                    _IPAD3BOpostrt.ptoken = _request.wOtherRequest.ToString();
+                                    _IPAD3BOpostrt.pdevice = _OtherrequestQueryData.SUN_APPIVR_Data.FirstOrDefault().Device;
+                                    _IPAD3BOpostrt.pAction = "Q";
+                                    _IPAD3BOpostrt.wAgentCode = _agent.FirstOrDefault().wAgentCode;
+                                    _IPAD3BOpostrt.wAgentCodeIn = _agent.FirstOrDefault().wAgentCodeIn;
+                                    _IPAD3BOpostrt.wCName = _agent.FirstOrDefault().wCName;
+                                    _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
+                                    _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
+
+                                    Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                    _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
+                                    break;
+                                case "SUN":
+
+                                    string _sunlicenseKey = _webApiInfo.GetSysTable_ByItemCode(new GetSysTable_ByItemCodeRt() { pItemCode = "APPIVR_TOKEN" }, ref __errMsg).Select(s => s.wValue).FirstOrDefault();
+
+                                    SetIVRAction _Sunpostrt = new SetIVRAction();
+
+                                    _Sunpostrt.token = _sunlicenseKey;
+                                    _Sunpostrt.request_id = _request.wOtherRequest ?? 0;
+                                    _Sunpostrt.GUID = _OtherrequestQueryData.guid;
+                                    _Sunpostrt.agent_codein = String.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth;
+                                    _Sunpostrt.SMS_number = _request.wOtherRequest.ToString().Substring(6, 8);
+                                    _Sunpostrt.action = "T";
+                                    _Sunpostrt.verify_digits = _OtherrequestQueryData.verify_digits;
+                                    _Sunpostrt.Tel_code = _OtherrequestQueryData.dial_code;
+                                    _Sunpostrt.Tel = _OtherrequestQueryData.tel;
+
+                                    _IVRInfo.SetIVRAction(_Sunpostrt);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
+
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                        }
+
+
                     }
 
                     if (new string[] { "SUN", "IPAD3BO" }.Contains(_systemCode)
@@ -761,6 +824,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wMsgNo = _appIVRRtnCode;
                         _rtn.wSuccess = _appIVRRtnCode == 0;
                         _rtn.wMsg = _appIVRRtnCode == 0 ? "Success" : _appIVRRtnMessage;
+
+
                     }
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
@@ -1314,6 +1379,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wType = hdr.wType,
                             wChannel = hdr.wChannel,
                             wReceivedBy = hdr.wReceivedBy,
+                            wRefNo = hdr.wRefNo,
                             wReceivedDeptCd = hdr.wReceivedDeptCd,
                             wReceivedLocation = hdr.wReceivedLocation,
                             wComplaintBy = hdr.wComplainBy,
@@ -1323,7 +1389,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy                            
                         });
 
                         List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);

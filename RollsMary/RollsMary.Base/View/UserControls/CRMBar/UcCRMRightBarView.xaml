@@ -12,6 +12,48 @@
     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <StackPanel Orientation="Vertical" Visibility="{Binding ShowCRMRightBar}">
             <StackPanel Margin="0,0,0,2">
+                <!-- 喜好 CRMBarAgentPreferenceAndInterest-->
+                <uc:UcCRMBarAgentPreferenceAndInterestView DataContext="{Binding UcCRMBarAgentPreferenceAndInterestViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!--行程 CRMBarAgentScheduleV2-->
+                <uc:UcCRMBarAgentScheduleV2View DataContext="{Binding UcCRMBarAgentScheduleV2ViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!-- 投訴 CRMBarAgentComment-->
+                <uc:UcCRMBarAgentCommentView DataContext="{Binding UcCRMBarAgentCommentComplainViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!-- 購物記錄 CRMBarAgentExpensesRecord-->
+                <uc:UcCRMBarAgentExpensesRecordView DataContext="{Binding UcCRMBarAgentExpensesRecordViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!--客戶接觸 CRMBarAgentMeetUp-->
+                <uc:UcCRMBarAgentMeetUpView DataContext="{Binding UcCRMBarAgentMeetUpViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!--業積 CRMRightBarAgentPerformance-->
+                <uc:UcCRMRightBarAgentPerformanceView DataContext="{Binding UcCRMRightBarAgentPerformanceViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
+                <!--批額/佣金條件 CRMBarAgentCreditCommision-->
+                <uc:UcCRMBarAgentCreditCommisionView DataContext="{Binding UcCRMBarAgentCreditCommisionViewModel}"  />
+            </StackPanel>
+
+
+
+            <StackPanel Margin="0,0,0,2">
+                <!-- 戶口資訊 CRMBarAgentFavoriteVIPHotel-->
+                <uc:UcCRMBarAgentFavoriteVIPHotelView DataContext="{Binding UcCRMBarAgentFavoriteVIPHotelViewModel}"  />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,2">
                 <!--戶口數據 CRMBarAgentLastActivity-->
                 <uc:UcCRMBarAgentLastActivityView DataContext="{Binding UcCRMBarAgentLastActivityViewModel}"  />
             </StackPanel>
@@ -22,40 +64,23 @@
             </StackPanel>
 
 
-            <StackPanel Margin="0,0,0,2">
-                <!--行程 CRMBarAgentSchedule-->
+            <!--<StackPanel Margin="0,0,0,2">
+                --><!--行程 CRMBarAgentSchedule--><!--
                 <uc:UcCRMBarAgentScheduleView DataContext="{Binding UcCRMBarAgentScheduleViewModel}"  />
-            </StackPanel>
+            </StackPanel>-->
+    
+            
 
-            <StackPanel Margin="0,0,0,2">
-                <!--客戶接觸 CRMBarAgentMeetUp-->
-                <uc:UcCRMBarAgentMeetUpView DataContext="{Binding UcCRMBarAgentMeetUpViewModel}"  />
-            </StackPanel>
+           
 
             <StackPanel Margin="0,0,0,2">
                 <!--意見/需求 CRMBarAgentComment-->
                 <uc:UcCRMBarAgentCommentView DataContext="{Binding UcCRMBarAgentCommentRequestViewModel}"  />
             </StackPanel>
 
-            <StackPanel Margin="0,0,0,2">
-                <!-- 消費記錄 CRMBarAgentExpensesRecord-->
-                <uc:UcCRMBarAgentExpensesRecordView DataContext="{Binding UcCRMBarAgentExpensesRecordViewModel}"  />
-            </StackPanel>
 
-            <StackPanel Margin="0,0,0,2">
-                <!-- 投訴 CRMBarAgentComment-->
-                <uc:UcCRMBarAgentCommentView DataContext="{Binding UcCRMBarAgentCommentComplainViewModel}"  />
-            </StackPanel>
-
-            <StackPanel Margin="0,0,0,2">
-                <!-- 喜好 CRMBarAgentPreferenceAndInterest-->
-                <uc:UcCRMBarAgentPreferenceAndInterestView DataContext="{Binding UcCRMBarAgentPreferenceAndInterestViewModel}"  />
-            </StackPanel>
-
-            <StackPanel Margin="0,0,0,2">
-                <!-- 戶口資訊 CRMBarAgentFavoriteVIPHotel-->
-                <uc:UcCRMBarAgentFavoriteVIPHotelView DataContext="{Binding UcCRMBarAgentFavoriteVIPHotelViewModel}"  />
-            </StackPanel>
+            
+         
 
         </StackPanel>
 

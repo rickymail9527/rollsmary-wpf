@@ -438,7 +438,7 @@ namespace RollsMary.Share.Global {
 
         public static string SMSFormatAmtWithBillionString(decimal pAmt, string pWrittenLang, string pNumFormat, char pNeedAmtUnit) {
             string _rtn = "";
-            pNumFormat = string.IsNullOrEmpty(pNumFormat) ? ConstantString.STR_AMT_FORMAT : pNumFormat;
+            pNumFormat = string.IsNullOrEmpty(pNumFormat) ? ConstantString.STR_AMT_FORMAT_SMSBillion : pNumFormat;
             string _amtUnit = "";
             if (pNeedAmtUnit == 'Y') {
                 _amtUnit = (pWrittenLang == "ENG") ? " " + "<wtxtMil>" : "<wtxtTenK>";
@@ -1260,8 +1260,7 @@ namespace RollsMary.Share.Global {
                 if (result != null)
                     return result;
                 return System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
 
                 throw;
             }
@@ -1281,7 +1280,7 @@ namespace RollsMary.Share.Global {
             img.Save(ms, ImageFormat.Png);
             return ms;
         }
-        public static BitmapImage CreateImage(string pPath,string pFileName) {
+        public static BitmapImage CreateImage(string pPath, string pFileName) {
 
             Stream stream = Func.GetResourceStream(pPath, pFileName);
             return ImageHelper.CreateImageFromStream(stream);

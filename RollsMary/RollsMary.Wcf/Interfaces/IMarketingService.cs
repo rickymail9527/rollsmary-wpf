@@ -126,15 +126,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCalendarInfoList_ByTripRid")]
         GetCalendarInfoList_ByTripRidRp GetCalendarInfoList_ByTripRid(GetCalendarInfoList_ByTripRidRt pRt);
 
-     [OperationInspectorBehavior]
-     [OperationContract]
-     [WebInvoke(Method = "POST", UriTemplate = "/GetTeamList_Marketing")]
-     GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamList_Marketing")]
+        GetTeamList_MarketingRp GetTeamList_Marketing(GetTeamList_MarketingRt pRt);
 
-     [OperationInspectorBehavior]
-     [OperationContract]
-     [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_Marketing")]
-     GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_Marketing")]
+        GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -163,5 +163,24 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMDAgentFollowMovement")]
         ResponseModels.SetBaseRp SetProcessMDAgentFollowMovementDtl(SetProcessMDAgentFollowMovementDtlRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamListByUsrId")]
+        GetTeamListByUsrIdRp GetTeamListByUsrId(GetTeamListByUsrIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentLocationDataAnalysis")]
+        GetMD_AgentLocationDataAnalysisRp GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentLocationDataAnalysisDtl")]
+        GetMD_AgentLocationDataAnalysisDtlRp GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDAgentFollowMovementDtl_Import")]
+        GetMDAgentFollowMovementDtl_ImportRp GetMDAgentFollowMovementDtl_Import(GetMDAgentFollowMovementDtl_ImportRt pRt);
     }
 }

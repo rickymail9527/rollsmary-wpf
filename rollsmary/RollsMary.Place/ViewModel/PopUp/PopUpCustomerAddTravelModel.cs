@@ -5,6 +5,7 @@ using RollsMary.Place.PlaceService;
 using RollsMary.Place.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -28,7 +29,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.POP_CUSTOMERADDTRAVEL;
+            FunctionCd = ViewModelCode.PLACEV2TRIP;
 
             base.Set_ViewModel();
         }
@@ -166,9 +167,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 wLocationGrp = _pr.pLocationGrp;
 
             }
+            base.Preload();
         }
 
-        public async void OnAddTravelCommand() {
+        public async void AddTravel() {
             try {
                 IsBusy = true;
                 if (!BeforeSave()) {
@@ -186,7 +188,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     wCreateBy=LoginInfo.wUserRid??0,
                     wUpdBy=LoginInfo.wUserRid??0,
                     wLocationGrp=wLocationGrp,
-                    wType=string.Empty,
+                    wType = "WALKIN",//新增trip的時候都算預約，在接觸的時候沒有預約就算WALKIN 
                     wStatus='A',
                     RecordState="I"
                     }
@@ -208,6 +210,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
 
         }
+
 
         private bool BeforeSave() {
             bool _b = true;
@@ -237,6 +240,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
             return _b;
         }
 
+        private void OnAddTravelCommand() {
+            Check_ActionCodeProcess("EDIT", new ModelBase() {
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.PLACEV2TRIP);
+
+        }
+
         private void __UcDateVM_Start_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
 
             SetTtlDayValue();
@@ -259,7 +269,11 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pActionType == "EDIT") {
+                AddTravel();
+            }
+        }
 
 
 

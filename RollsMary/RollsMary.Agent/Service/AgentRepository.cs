@@ -467,6 +467,19 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentSummary_RollingLvRp> GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt) {
+            GetAgentSummary_RollingLvRp _rtn = new GetAgentSummary_RollingLvRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentSummary_RollingLvAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentFollowGroupDetailRp> GetAgentFollowGroupDetail(string pAgentCodeIn) {
             GetAgentFollowGroupDetailRp _rtn = new GetAgentFollowGroupDetailRp();
             using (var _client = CreateClient()) {

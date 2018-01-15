@@ -129,7 +129,10 @@
                                 dxsch:SchedulerControl.HitTestType="DayHeader"
                                 IsHitTestVisible="True"
                                 SnapsToDevicePixels="True">
-                                <TextBlock Padding="2" Text="{Binding IntervalStart, Converter={StaticResource ScheduleConverter}, ConverterParameter='INTERVALSTART_FG'}" />
+                                <TextBlock
+                                    Padding="2"
+                                    Foreground="{Binding IntervalStart, Converter={StaticResource ScheduleConverter}, ConverterParameter='INTERVALSTART_FGCO'}"
+                                    Text="{Binding IntervalStart, Converter={StaticResource ScheduleConverter}, ConverterParameter='INTERVALSTART_FG'}" />
 
                             </Grid>
                             <ContentControl
@@ -400,7 +403,9 @@
             ActiveViewType="Month"
             FormCustomizationUsingMVVMLocal="True"
             IsEnabled="True"
+            LimitInterval="{Binding LimitInterval}"
             MouseLeftButtonDown="schedulerControl1_MouseLeftButtonDown"
+            MouseLeftButtonUp="schedulerControl1_MouseLeftButtonUp"
             PopupMenuShowing="scheduler_PopupMenuShowing"
             ShowBorder="False"
             Start="{Binding StartTime}">
@@ -418,7 +423,7 @@
                     SelectionTemplate="{StaticResource SelectionTemplate}"
                     ShowMoreButtons="False"
                     ShowWeekend="True"
-                    WeekCount="5">
+                    WeekCount="6">
                     <dxsch:MonthView.AppointmentDisplayOptions>
                         <dxsch:SchedulerMonthViewAppointmentDisplayOptions
                             dx:FloatingContainerHeaderPanel.EnableLayoutCorrection="False"

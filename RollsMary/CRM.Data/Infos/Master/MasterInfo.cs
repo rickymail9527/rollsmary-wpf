@@ -888,9 +888,8 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetShowTicketPrice(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
+
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -952,9 +951,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetSpaDetail(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1116,9 +1113,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetShiftHandoverDetails(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1140,9 +1135,7 @@ namespace CRM.Data.Infos.Master {
                     pXML = XElement.Parse(_pXMLStr);
                     _result = _dc.SetRestaurantSetting(pXML, Utils.ParseActionType(pType), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+                pMsg = "OK";
                 return _result;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -1610,6 +1603,23 @@ namespace CRM.Data.Infos.Master {
 
             return resultList;
         }
+
+        public byte[] GetRptTaskSheet(GetRptTaskSheetRt pRt, out string pMsg) {
+            try {
+                using (var dc = new MasterDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var rltLst = dc.GetRptTaskSheet(pRt.pAgentCodeIn, pRt.pDeptCd, pRt.pCounterRid, pRt.pFromDate, pRt.pToDate, pRt.pTaskSheetStatus, pRt.pLangCd).ToArray();
+                    string msg = null;
+                    var buffer = new TaskSheetReport().Export(rltLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptTaskSheet", e);
+                return null;
+            }
+        }
         #endregion
 
         #region GetPersonAuthByAgentCodeIn
@@ -1918,21 +1928,18 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetRoomBookingDetails_MasterResult> GetRoomBookingDetails(GetRoomBookingDetailsRt pRt, ref string pMsg) {
-            List<GetRoomBookingDetails_MasterResult> list = null;
+        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoByRidResult> list = null;
 
             try {
                 using (var dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingDetails_Master(pRt.pOrderNo, pRt.pDate, pRt.pDebitCounterRid, pRt.pHotelRid, pRt.pDebitAgentCodeIn, pRt.pRequestAgentCodeIn, pRt.pRequestDeptCd,
-                        pRt.pFollowUpDeptCd, pRt.pBookerTel, pRt.pRoomRid, pRt.pRoomSerialNo, pRt.pReceiptNo, pRt.pConfirmNo, pRt.pRoomNo, pRt.pGetKeyMethod,
-                        pRt.pHasClientGetKey, pRt.pGetKeyPasscode, pRt.pCheckInDate, pRt.pNote, pRt.pHotelBookingRID, pRt.pRoomBookingRID, pRt.pTravelPkgRid,
-                        pRt.pBookingStatus, pRt.pSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetRoomBookingDetails", e);
+                AcsUtils.WriteEvtLog("MasterInfo.GetRoomBookingRefNoByRid", e);
             }
 
             return list;
@@ -2216,14 +2223,14 @@ namespace CRM.Data.Infos.Master {
 
         #region edit serverCounter status for ecounterLog
         public List<SetServiceCounterLogResult> SetServerCounterLog(SetServiceCounterLogRt pRt, ActionType type, ref int? errorCode, ref string msg) {
-            List<SetServiceCounterLogResult> list = null;
+            List<SetServiceCounterLogResult> list = new List<SetServiceCounterLogResult>();
 
             try {
                 using (MasterDataContext dc = new MasterDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     string xmlStr = Transform.ToXML<SetServiceCounterLogResult>(pRt.pLst).InnerXml;
                     XElement xml = XElement.Parse(xmlStr, LoadOptions.PreserveWhitespace);
-                    list = dc.SetServiceCounterLog(xml, pRt.bMainCompNo, Utils.ParseActionType(type), pRt.bNonceToken, 'Y', ref errorCode, ref msg).ToList();
+                    dc.SetServiceCounterLog(xml, pRt.bMainCompNo, Utils.ParseActionType(type), string.Empty, 'Y', ref errorCode, ref msg);
                 }
                 if (AcsUtils.IsOutputMessageOK(msg, errorCode)) {
                     msg = "OK";

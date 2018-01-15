@@ -416,56 +416,13 @@
     <None Include="Service References\MasterService\MasterService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1.wsdl" />
     <None Include="Service References\MasterService\MasterService1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService1110.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService114.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService115.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
@@ -657,9 +614,6 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetQueProcsRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -714,9 +668,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\MasterService\MasterService1.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

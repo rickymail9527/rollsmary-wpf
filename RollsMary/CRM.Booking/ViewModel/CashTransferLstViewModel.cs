@@ -242,13 +242,13 @@ namespace CRM.Booking.ViewModel {
                             } else if (_sort.IndexOf("|wIsAuthorized|") == 0) {
                                 _lst = _lst.OrderBy(s => s.wIsAuthorized).ToList();
                             } else if (_sort.IndexOf("|wCurrCd_DESC|") == 0) {
-                                _lst = _lst.OrderByDescending(s => s.wCurrCd).ToList();
+                                _lst = _lst.OrderByDescending(s => s.wInCurrCd).ToList();
                             } else if (_sort.IndexOf("|wCurrCd|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wCurrCd).ToList();
+                                _lst = _lst.OrderBy(s => s.wInCurrCd).ToList();
                             } else if (_sort.IndexOf("|wAmount_DESC|") == 0) {
-                                _lst = _lst.OrderByDescending(s => s.wAmount).ToList();
+                                _lst = _lst.OrderByDescending(s => s.wInAmount).ToList();
                             } else if (_sort.IndexOf("|wAmount|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wAmount).ToList();
+                                _lst = _lst.OrderBy(s => s.wInAmount).ToList();
                             } else if (_sort.IndexOf("|wRemark_DESC|") == 0) {
                                 _lst = _lst.OrderByDescending(s => s.wRemark).ToList();
                             } else if (_sort.IndexOf("|wRemark|") == 0) {
@@ -385,9 +385,16 @@ namespace CRM.Booking.ViewModel {
                 wInAgentCodeIn = pRecord.wInAgentCodeIn,
                 wOutAgentCodeIn = pRecord.wOutAgentCodeIn,
                 wIsAuthorized = pRecord.wIsAuthorized,
-                wCurrCd = pRecord.wCurrCd,
-                wCurrRate = pRecord.wCurrRate,
-                wAmount = pRecord.wAmount,
+                wInCurrCd = pRecord.wInCurrCd,
+                wInCurrRate = pRecord.wInCurrRate,
+                wInAmount = pRecord.wInAmount,
+                wOutCurrCd = pRecord.wOutCurrCd,
+                wOutCurrRate = pRecord.wOutCurrRate,
+                wOutAmount = pRecord.wOutAmount,
+                wIsAutoAdjust = pRecord.wIsAutoAdjust,
+                wTranDt = pRecord.wTranDt,
+                wRollexCompNo = pRecord.wRollexCompNo,
+                wDepositor = pRecord.wDepositor,
                 wRemark = pRecord.wRemark,
                 wStatus = pRecord.wStatus,
                 wCashTransferStatus = pRecord.wCashTransferStatus,

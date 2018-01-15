@@ -484,7 +484,50 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+        public GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt pRt) {
+            GetRoomBookingLstRp _rp = new GetRoomBookingLstRp();
 
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetRoomBookingLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt pRt) {
+            GetRoomBookingLstByHotelRidRp _rp = new GetRoomBookingLstByHotelRidRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetRoomBookingLstByHotelRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public void CheckRoomKeyPasscode(ref string pKeyPasscode) {
+            try {
+                BookingInfo _info = new BookingInfo();
+                _info.CheckRoomKeyPasscode(ref pKeyPasscode);
+            } catch (Exception _ex) {
+            }
+        }
         #endregion
 
         #region Hotel/Room Allotment Daily Record
@@ -3256,6 +3299,34 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+        public GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt) {
+            GetAgentChipsByCage_CRMRp _rp = new GetAgentChipsByCage_CRMRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetAgentChipsByCage_CRM(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+        public GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt) {
+            GetAgentHoldAmount_ByCurrCode_CRMRp _rp = new GetAgentHoldAmount_ByCurrCode_CRMRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetAgentHoldAmount_ByCurrCode_CRM(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
 
         public GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt) {
             GetCashTransferLst_UserControlRp _rp = new GetCashTransferLst_UserControlRp();
@@ -3282,6 +3353,22 @@ namespace CRM.Wcf.Services {
             try {
                 BookingInfo _info = new BookingInfo();
                 _rp.wLst = _info.GetCashTransferByBooking(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rp = new GetCashTransferCageDtlRp();
+            string _msg = string.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferCageDtl(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

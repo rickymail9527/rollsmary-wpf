@@ -129,7 +129,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G" + _rowNumStr].Value = item.wVoucherNo;
                     _ws.Cells["H" + _rowNumStr].Value = item.wExpDesc;
                     //_ws.Cells["I" + _rowNumStr].Value = item.wCName;
-                    _ws.Cells["I" + _rowNumStr].Value = Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG.Where(x => x.Key == item.wExpCategory).FirstOrDefault().Title ?? "";
+                    _ws.Cells["I" + _rowNumStr].Value = (Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG.Where(x => x.Key == item.wExpCategory).Any()) ?
+                                                            Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG.Where(x => x.Key == item.wExpCategory).FirstOrDefault().Title : item.wExpCategory;
 
                     //_ws.Cells["F" + _rowNumStr].Value = item.wExpDesc;
                     //_ws.Cells["G" + _rowNumStr].Value = item.wUnit;
@@ -166,7 +167,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["S" + _rowNumStr].Value = item.wExtUpdBy;
                     _ws.Cells["T" + _rowNumStr].Value = item.wUpdCName;
 
-                    char[] _ALChars = "ABCDEFGHIJKLMNOPQRS".ToCharArray();
+                    char[] _ALChars = "ABCDEFGHIJKLMNOPQRSTU".ToCharArray();
                     foreach (char _c in _ALChars) {
                         _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                     }

@@ -30,6 +30,7 @@ AS
                                 mtc.wCrtBy ,
                                 mtc.wUpdDt ,
                                 mtc.wUpdBy ,
+								mtc.wAddress,
                                 CASE WHEN @pwLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,

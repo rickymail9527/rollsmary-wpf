@@ -50,16 +50,7 @@ namespace RollsMary.Place.PlaceService {
             }
         }
 
-        private BitmapImage _wMDBossPhotoImage;
-        public BitmapImage wMDBossPhotoImage {
-            get {
 
-                return _wMDBossPhotoImage;
-            }
-            set {
-                _wMDBossPhotoImage = value;
-            }
-        }
 
 
         public string wPhotoStrokeColor {
@@ -106,6 +97,34 @@ namespace RollsMary.Place.PlaceService {
 
             }
         }
+
+        public string wOnSiteContactByColor {
+            get {
+                string _rtn = "Red";
+                if (wOnSiteContactBy != null) {
+                    _rtn = "Green";
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        public string wFollowByColor {
+            get {
+                string _rtn = "Red";
+                if (wFollowBy != null) {
+                    _rtn = "Green";
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+
+
+
+
+
 
 
 

@@ -110,7 +110,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -220,7 +220,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -265,7 +265,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{Binding HotelSupplier}"
-                                        Text=""
+                                        Text="{Binding HotelSupplierName, Mode=TwoWay}"
                                         Visibility="{Binding CanShowHotelList, Converter={StaticResource YesNoToVisibilityConverter}}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -296,7 +296,7 @@
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
                                         Provider="{Binding TravelSupplier}"
-                                        Text=""
+                                        Text="{Binding TravelSupplierName, Mode=TwoWay}"
                                         Visibility="{Binding CanShowAgencyList, Converter={StaticResource YesNoToVisibilityConverter}}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
@@ -492,7 +492,7 @@
                                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                             MaxLength="50"
                                                             Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                                            Text=""
+                                                            Text="{Binding DepartureAirportName, Mode=TwoWay}"
                                                             Watermark="{x:Static lang:Lang.wDepartureAirport}">
                                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                                 <Binding
@@ -533,7 +533,7 @@
                                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                             MaxLength="50"
                                                             Provider="{StaticResource ResourceKey=AirportSuggestionProviderKey}"
-                                                            Text=""
+                                                            Text="{Binding ArrivalAirportName, Mode=TwoWay}"
                                                             Watermark="{x:Static lang:Lang.wArrivalAirport}">
                                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                                 <Binding

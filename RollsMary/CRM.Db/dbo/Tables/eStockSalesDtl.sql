@@ -10,6 +10,9 @@
     [wCrtBy]         BIGINT          NOT NULL,
     [wUpdDt]         DATETIME2 (7)   NOT NULL,
     [wUpdBy]         BIGINT          NOT NULL,
+    [wUnitPriceHKD]  NUMERIC (18, 4) NOT NULL,
     CONSTRAINT [PK_eStockSalesDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 

@@ -131,6 +131,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public bool wIsAddCapital { get; set; }
 
+        public bool wIsPreStatusAddCap { get; set; }
+
         public string wCustAgentTypeStr {
             get {
                 return "<wtxtCustAgentType_" + wCustAgentType + ">";
@@ -368,7 +370,7 @@ namespace RollsMary.Share.Models.SMS {
 
                         _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
                         _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
+                        _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
                         _i++;
                     }
                 }

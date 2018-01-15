@@ -992,5 +992,30 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+
+        public async Task<SetIOUTranRoveRefNoRp> SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt) {
+            SetIOUTranRoveRefNoRp _rtn = new SetIOUTranRoveRefNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIOUTranRoveRefNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUTranForRoveRefNoRp> GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt) {
+            GetIOUTranForRoveRefNoRp _rtn = new GetIOUTranForRoveRefNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetIOUTranForRoveRefNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

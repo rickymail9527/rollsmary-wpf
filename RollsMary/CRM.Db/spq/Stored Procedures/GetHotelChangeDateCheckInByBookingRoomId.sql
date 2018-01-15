@@ -35,10 +35,9 @@ AS
                         CONCAT((SELECT TOP 1 splitdata FROM dbo.Split(EBK.wRefNo, '-')), '-',
                                FORMAT(BR.wSeqNo, '000')) AS wRoomBookingRefNo ,
                         BR.wRoomNo ,
-                        '' AS wRemark ,
+                        N'' AS wRemark ,
                         BR.[wUpdDt] ,
                         BR.[wUpdBy] ,
-                        EBK.wReqUserRid AS wReqUserRid ,
                         CAST(EBK.wReqUserRid AS BIGINT) AS wRequestStaffRid ,
                         CASE WHEN @pLangCd = 'en-gb' THEN USR.wName
                              ELSE USR.wCName
@@ -73,7 +72,7 @@ AS
 						CAST(0 AS NUMERIC(18, 4)) AS wCostChange,
 						BR.wTotalAmount AS wCurrTotalAmount,
 						BR.wTotalCost AS wCurrTotalCost,
-						'' AS wDateChange,
+						N'' AS wDateChange,
 						 BR.[wStartDate] AS wCheckInDateChange,-- 入住日期變動,
 						 BR.[wEndtDate] AS wCheckOutDateChange--退房日期變動,
 
@@ -122,7 +121,6 @@ AS
                         CNG.[wRemark] ,
                         BR.[wUpdDt] ,
                         CNG.[wUpdBy] ,
-                        EBK.wReqUserRid AS wReqUserRid ,
                         CAST(EBK.wReqUserRid AS BIGINT) AS wRequestStaffRid ,
                         CASE WHEN @pLangCd = 'en-gb' THEN USR.wName
                              ELSE USR.wCName

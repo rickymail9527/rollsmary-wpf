@@ -7,8 +7,8 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
 
         static AgentMeetUpStatusLst() {
-            __lst.Add(new Option() { Key = "A", Title = Lang.txtCOMPStatusA });
-            __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtCOMPStatusPending });
+            __lst.Add(new Option() { Key = "A", Title = Lang.txtCOMPStatusA, wDescr = "#55b85d" });
+            __lst.Add(new Option() { Key = "PENDING", Title = Lang.txtCOMPStatusPending, wDescr = "#F0E68C" });
 
 
 

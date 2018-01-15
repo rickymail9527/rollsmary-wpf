@@ -19,6 +19,7 @@
         d:DesignWidth="1300">
     <local:BaseCore.Resources>
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <converter:SmallerRedElseGreenConverter x:Key="SmallerRedElseGreenConverter" />
         <uc:UcBusyCtrl x:Key="BusyCtrl1" />
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         <uc:UcBusyCtrl x:Key="BusyCtrl3" />
@@ -1145,6 +1146,13 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtPenaltyAmt10K}" DisplayMemberBinding="{Binding wPenaltyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wCreditDay}" DisplayMemberBinding="{Binding wCreditDay}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}" DisplayMemberBinding="{Binding wDaysPassed}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wDaysLeft}" >
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding wDaysLeft}" Foreground="{Binding wDaysLeft, Converter={StaticResource SmallerRedElseGreenConverter}, ConverterParameter=0}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.wFreezeAmt}" DisplayMemberBinding="{Binding wFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wRemark}">

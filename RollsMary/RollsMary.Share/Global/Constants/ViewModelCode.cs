@@ -49,8 +49,7 @@
         public const string PLACE_FLOOR_PLAN = "PLACE_FLOOR_PLAN";
         public const string OPERATINGAPPROVAL = "OPERATINGAPPROVAL";
         public const string PLACE_NOTIFYAPPROVAL = "PLACE_NOTIFYAPPROVAL";
-        public const string POP_CUSTOMERTRAVEL = "POP_CUSTOMERTRAVEL";
-        public const string POP_CUSTOMERADDTRAVEL = "POP_CUSTOMERADDTRAVEL";
+        public const string PLACEV2TRIP = "PLACEV2TRIP";
         public const string PLACEMANAGEMENT = "PLACEMANAGEMENT";
         public const string UCCAPTIALROLLDTL = "UCCAPTIALROLLDTL";
         public const string PLACEV2 = "PLACEV2";
@@ -241,6 +240,8 @@
         public const string PLACE_TRIPLST = "PLACE_TRIPLST";
         public const string TRIPDTLRELATE = "TRIPDTLRELATE";
         public const string SERVICE_COUNTER_LOGBOOK = "SERVICE_COUNTER_LOGBOOK";
+        public const string SERVICE_COUNTER_RELATIVETOLOGDTBOOK = "SERVICE_COUNTER_RELATIVETOLOGDTBOOK";
+        public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -421,6 +422,7 @@
         public const string MARKERDRETURNDTL_C = "MARKERDRETURNDTL_C";
         public const string MARKERRETURNDTL = "MARKERRETURNDTL";
         public const string MARKERRETURNDTL_C = "MARKERRETURNDTL_C";
+        public const string MARKERROVEREFNOLST = "MARKERROVEREFNOLST";
 
         //Marker V2
         public const string MARKERDTLV2 = "MARKERDTLV2";
@@ -890,6 +892,9 @@
         public const string CRM_UCTASKSHEETLST = "CRM_UCTASKSHEETLST";
         public const string WORK_LOGBOOK = "WORK_LOGBOOK";
 
+        ////CRM  TASK Sheet 工作日誌-相關員工
+        public const string CRM_TASKSHEETFOLLOW = "CRM_TASKSHEETFOLLOW";
+
         //CRM Task Sheet 
         public const string CRM_TASKSHEETDTL = "CRM_TASKSHEETDTL";
         public const string CRM_POPUPTASKSHEET = "CRM_POPUPTASKSHEET";
@@ -911,6 +916,9 @@
         public const string AGENTMDLST = "AGENTMDLST";
         public const string MD_ACCOUNTDATAANALYSIS = "MD_ACCOUNTDATAANALYSIS";
         public const string MD_ACCOUNTDATATRACKING = "MD_ACCOUNTDATATRACKING";
+
+        //客戶組別分析
+        public const string TEAMANALYSIS = "TEAMANALYSIS";
 
         // Show Ticket Booking
         public const string BOOKINGSHOWTICKETLST = "BOOKINGSHOWTICKETLST";
@@ -956,6 +964,7 @@
         public const string PROMOTIONSMSAGENTPREVIEW = "CRM_PROMOTIONSMSAGENTPREVIEW";
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
+        public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";

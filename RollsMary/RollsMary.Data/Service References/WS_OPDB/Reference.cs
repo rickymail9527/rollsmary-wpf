@@ -226,6 +226,24 @@ namespace RollsMary.Data.WS_OPDB {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOpsCustBlackList_BetTran", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse> OPAPI_GetOpsCustBlackList_BetTranAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetInvoiceInfo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse OPAPI_GetInvoiceInfo(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetInvoiceInfo", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse> OPAPI_GetInvoiceInfoAsync(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_SetCustImage", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse OPAPI_SetCustImage(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_SetCustImage", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse> OPAPI_SetCustImageAsync(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest request);
     }
     
     /// <remarks/>
@@ -266,6 +284,8 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetCustImageRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetInvoiceInfoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetRefNoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_ByTableCodeKeyListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt))]
@@ -497,6 +517,80 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.bIsOperateNewDbFlowField = value;
                 this.RaisePropertyChanged("bIsOperateNewDbFlow");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetInvoiceInfoResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wRefNoField;
+        
+        private string wCustCNameField;
+        
+        private System.Nullable<long> wCustomerRIDField;
+        
+        private char wStatusField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                this.wRefNoField = value;
+                this.RaisePropertyChanged("wRefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wCustCName {
+            get {
+                return this.wCustCNameField;
+            }
+            set {
+                this.wCustCNameField = value;
+                this.RaisePropertyChanged("wCustCName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public System.Nullable<long> wCustomerRID {
+            get {
+                return this.wCustomerRIDField;
+            }
+            set {
+                this.wCustomerRIDField = value;
+                this.RaisePropertyChanged("wCustomerRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                this.wStatusField = value;
+                this.RaisePropertyChanged("wStatus");
             }
         }
         
@@ -772,6 +866,10 @@ namespace RollsMary.Data.WS_OPDB {
         
         private string custCNameField;
         
+        private string isFromParamField;
+        
+        private string nickNameField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string AgentCodeIn {
@@ -817,6 +915,30 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.custCNameField = value;
                 this.RaisePropertyChanged("CustCName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string IsFromParam {
+            get {
+                return this.isFromParamField;
+            }
+            set {
+                this.isFromParamField = value;
+                this.RaisePropertyChanged("IsFromParam");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string NickName {
+            get {
+                return this.nickNameField;
+            }
+            set {
+                this.nickNameField = value;
+                this.RaisePropertyChanged("NickName");
             }
         }
         
@@ -4292,6 +4414,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private long wCustomerRIDField;
         
+        private string isFromParamField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string wAgentCodeIn {
@@ -4313,6 +4437,18 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.wCustomerRIDField = value;
                 this.RaisePropertyChanged("wCustomerRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string IsFromParam {
+            get {
+                return this.isFromParamField;
+            }
+            set {
+                this.isFromParamField = value;
+                this.RaisePropertyChanged("IsFromParam");
             }
         }
         
@@ -4378,6 +4514,80 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.wTableNameField = value;
                 this.RaisePropertyChanged("wTableName");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_SetCustImageRt : BaseRt {
+        
+        private string refNoField;
+        
+        private string custNoField;
+        
+        private byte[] imageBytesField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string RefNo {
+            get {
+                return this.refNoField;
+            }
+            set {
+                this.refNoField = value;
+                this.RaisePropertyChanged("RefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string CustNo {
+            get {
+                return this.custNoField;
+            }
+            set {
+                this.custNoField = value;
+                this.RaisePropertyChanged("CustNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="base64Binary", Order=2)]
+        public byte[] ImageBytes {
+            get {
+                return this.imageBytesField;
+            }
+            set {
+                this.imageBytesField = value;
+                this.RaisePropertyChanged("ImageBytes");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.2102.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetInvoiceInfoRt : BaseRt {
+        
+        private string refNoField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string RefNo {
+            get {
+                return this.refNoField;
+            }
+            set {
+                this.refNoField = value;
+                this.RaisePropertyChanged("RefNo");
             }
         }
     }
@@ -4789,6 +4999,8 @@ namespace RollsMary.Data.WS_OPDB {
         
         private string pAgentCodeInField;
         
+        private string pAgentCodeField;
+        
         private string pCustField;
         
         /// <remarks/>
@@ -4805,6 +5017,18 @@ namespace RollsMary.Data.WS_OPDB {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string pAgentCode {
+            get {
+                return this.pAgentCodeField;
+            }
+            set {
+                this.pAgentCodeField = value;
+                this.RaisePropertyChanged("pAgentCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
         public string pCust {
             get {
                 return this.pCustField;
@@ -5895,6 +6119,86 @@ namespace RollsMary.Data.WS_OPDB {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetInvoiceInfo", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetInvoiceInfoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetInvoiceInfoRequest() {
+        }
+        
+        public OPAPI_GetInvoiceInfoRequest(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetInvoiceInfoResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetInvoiceInfoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfoResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetInvoiceInfoResponse() {
+        }
+        
+        public OPAPI_GetInvoiceInfoResponse(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfoResult, string pMsg) {
+            this.OPAPI_GetInvoiceInfoResult = OPAPI_GetInvoiceInfoResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_SetCustImage", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_SetCustImageRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_SetCustImageRequest() {
+        }
+        
+        public OPAPI_SetCustImageRequest(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_SetCustImageResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_SetCustImageResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public bool OPAPI_SetCustImageResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_SetCustImageResponse() {
+        }
+        
+        public OPAPI_SetCustImageResponse(bool OPAPI_SetCustImageResult, string pMsg) {
+            this.OPAPI_SetCustImageResult = OPAPI_SetCustImageResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateDbSoapChannel : RollsMary.Data.WS_OPDB.OperateDbSoap, System.ServiceModel.IClientChannel {
     }
@@ -6381,6 +6685,42 @@ namespace RollsMary.Data.WS_OPDB {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse> OPAPI_GetOpsCustBlackList_BetTranAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranRequest request) {
             return base.Channel.OPAPI_GetOpsCustBlackList_BetTranAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_GetInvoiceInfo(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest request) {
+            return base.Channel.OPAPI_GetInvoiceInfo(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_GetInvoiceInfo(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPAPI_GetInvoiceInfoResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResponse> OPAPI_GetInvoiceInfoAsync(RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoRequest request) {
+            return base.Channel.OPAPI_GetInvoiceInfoAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_SetCustImage(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest request) {
+            return base.Channel.OPAPI_SetCustImage(request);
+        }
+        
+        public bool OPAPI_SetCustImage(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_SetCustImage(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPAPI_SetCustImageResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse> OPAPI_SetCustImageAsync(RollsMary.Data.WS_OPDB.OPAPI_SetCustImageRequest request) {
+            return base.Channel.OPAPI_SetCustImageAsync(request);
         }
     }
 }

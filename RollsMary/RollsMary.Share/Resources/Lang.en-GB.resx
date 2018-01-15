@@ -13964,4 +13964,7 @@ If the value of processing fee column is 0, the processing fee will be calculate
   <data name="wCannotLessThan" xml:space="preserve">
     <value>Cannot Be Less Than</value>
   </data>
+  <data name="txtMsgOnlyEnglishCharacterAllowed" xml:space="preserve">
+    <value>Only english character allowed</value>
+  </data>
 </root>

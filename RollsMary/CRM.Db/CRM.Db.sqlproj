@@ -720,7 +720,6 @@
     <Build Include="spq\Stored Procedures\GetRoute_Master.sql" />
     <Build Include="spq\Stored Procedures\GetRoute_Report.sql" />
     <Build Include="spq\Stored Procedures\GetRoute_Share.sql" />
-    <Build Include="spq\Stored Procedures\GetRoomBookingDetails_Master.sql" />
     <Build Include="spq\Stored Procedures\GetRptAdditionalExpenses.sql" />
     <Build Include="spq\Stored Procedures\GetRptBookingAirTicket.sql" />
     <Build Include="spq\Stored Procedures\GetRptBookingFerry.sql" />
@@ -783,7 +782,6 @@
     <Build Include="util\Stored Procedures\CheckMissingExpTran.sql" />
     <Build Include="spq\Stored Procedures\GetSMSAirTicketStandby.sql" />
     <Build Include="Security\test.sql" />
-    <Build Include="util\Stored Procedures\InsertEBookingForHotelChnage.sql" />
     <Build Include="dbo\Tables\mAgentSMSPreference.sql" />
     <Build Include="dbo\Tables\ePassengerDetailsTmp.sql" />
     <Build Include="test\Stored Procedures\SetBookingAdditionalExpenses.sql" />
@@ -808,7 +806,6 @@
     <Build Include="spq\Stored Procedures\GetHotelRequestByRid_Share.sql" />
     <Build Include="spq\Stored Procedures\GetHotelRequestDtlByRid.sql" />
     <Build Include="spq\Stored Procedures\GetHotelRequestDtlLst.sql" />
-    <Build Include="spq\Stored Procedures\GetRoomBookingDetails_Share.sql" />
     <Build Include="spq\Stored Procedures\GetRptCheckBookingExpense.sql" />
     <Build Include="spq\Stored Procedures\SC_GetAdviceAndReq.sql" />
     <Build Include="spq\Stored Procedures\SC_GetComplaint.sql" />
@@ -847,12 +844,30 @@
     <Build Include="spa\Stored Procedures\ActionCashTransfer.sql" />
     <Build Include="dbo\Tables\mTravelPackageType.sql" />
     <Build Include="spq\Stored Procedures\GetTravelPackageType.sql" />
-    <Build Include="spq\Stored Procedures\GetRptVehicleUnqualified.sql" />
     <Build Include="spa\Stored Procedures\SetTravelPackageType.sql" />
     <Build Include="spq\Stored Procedures\GetTravelPackageTypeLst.sql" />
     <Build Include="test\Stored Procedures\GetRptCheckBookingExpense.sql" />
     <Build Include="spq\Stored Procedures\GetCashTransferLst_UserControl.sql" />
     <Build Include="spq\Stored Procedures\GetCashTransferByBooking.sql" />
+    <Build Include="dbo\Tables\eTaskSheetUsr.sql" />
+    <Build Include="dbo\Tables\eCashTransferCageDtl.sql" />
+    <Build Include="test\Stored Procedures\GetRptCheckFlightBookingExpense.sql" />
+    <Build Include="test\Stored Procedures\GetBookingAirTicket.sql" />
+    <Build Include="spq\Stored Procedures\GetTaskSheetUsrLst.sql" />
+    <Build Include="spq\Stored Procedures\GetRptTaskSheet.sql" />
+    <Build Include="spq\Stored Procedures\GetRptComplaint.sql" />
+    <Build Include="spq\Stored Procedures\GetRptCheckFlightBookingExpense.sql" />
+    <Build Include="spq\Stored Procedures\GetRptAdvice.sql" />
+    <Build Include="spq\Stored Procedures\GetRoomBookingRefNoByRid.sql" />
+    <Build Include="spq\Stored Procedures\GetRoomBookingLstByHotelRid.sql" />
+    <Build Include="spq\Stored Procedures\GetRoomBookingLst.sql" />
+    <Build Include="spq\Stored Procedures\GetPromotionSMSAgentByAgentCodeLst.sql" />
+    <Build Include="spq\Stored Procedures\GetCashTransferCageDtl.sql" />
+    <Build Include="spq\Stored Procedures\GetAgentHoldAmount_ByCurrCode_CRM.sql" />
+    <Build Include="spq\Stored Procedures\GetAgentChipsByCage_CRM.sql" />
+    <Build Include="spq\Stored Procedures\GetAccountRelationshipAnalysisLst.sql" />
+    <Build Include="spa\Stored Procedures\SetTaskSheetUsr.sql" />
+    <Build Include="spa\Stored Procedures\SetCashTransferCageDtl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

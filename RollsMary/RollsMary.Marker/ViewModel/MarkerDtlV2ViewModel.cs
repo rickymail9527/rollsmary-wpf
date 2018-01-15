@@ -763,6 +763,9 @@ namespace RollsMary.Marker.ViewModel {
                 Set(() => wRateType, ref __wRateType, value);
                 UcAmountVM.IsMonthRate = (value == 'M');
                 //UcAmountVM_Hold.IsMonthRate = (value == 'M');
+
+                Cal_wHoldStoreRate();
+                UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
             }
         }
 
@@ -1881,10 +1884,10 @@ namespace RollsMary.Marker.ViewModel {
                 // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {
                     if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet") {
-                        string _iouRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "IOU").Select(p => p.wRefNo).FirstOrDefault() ?? "";
+                        string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
 
-                        UpdateTelebetTranDtl(_iouRefNo, _HoldRefNo);
+                        UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                     }
                 }
 
@@ -2340,17 +2343,19 @@ namespace RollsMary.Marker.ViewModel {
         private void Cal_wHoldStoreRate() {
             if (__SkipAmountTrigger) {
                 if (UcAmountVM.wAmount > 0 && UcAmountVM_Hold.wAmount > 0) {
-                    wHoldStoreRate = UcAmountVM_Hold.wAmount / UcAmountVM.wAmount;
+                    wHoldStoreRate = 1 / UcAmountVM.wAmount / UcAmountVM_Hold.wAmount;
                 } else {
                     wHoldStoreRate = 0;
                 }
             } else {
-                if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).Count() > 0) {
+                if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Count() > 0) {
                     if (wRateType == 'D') {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
                     } else {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).FirstOrDefault().wFxRate_Mth ?? 1;
+                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate_Mth ?? 1;
                     }
+
+                    wHoldStoreRate = 1 / wHoldStoreRate;
                 } else {
                     wHoldStoreRate = 1;
                 }
@@ -3849,8 +3854,8 @@ namespace RollsMary.Marker.ViewModel {
 
                             string _SearchAgentType = "AGENT";
 
-                            if (UcAgentVM.AgentData != null) {
-                                if (UcAgentVM.AgentData.wCapitalAmt > 0) {
+                            if (UcAgentVM.AgentFurtherData != null) {
+                                if (UcAgentVM.AgentFurtherData.wCapitalAmt > 0) {
                                     _SearchAgentType = "PARTICIPANT";
                                 }
                             }
@@ -3933,12 +3938,12 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private void UpdateTelebetTranDtl(string pIOURefNo, string pHoldRefNo) {
+        private void UpdateTelebetTranDtl(string pIOUGuid, string pHoldRefNo) {
             GetTelebetTranDtlRp _u = __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
 
             if (_u.wRecordCount > 0) {
                 GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
-                _tranDtldata.wIOURefNo = pIOURefNo;
+                _tranDtldata.wIOUGuid = pIOUGuid;
                 //_tranDtldata.wHoldRefNo = pHoldRefNo;
 
                 SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');

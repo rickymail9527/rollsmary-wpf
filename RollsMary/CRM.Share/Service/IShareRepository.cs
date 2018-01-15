@@ -168,6 +168,9 @@ namespace CRM.Share.Service {
 
         Task<GetTaskSheetType_ShareRp> GetTaskSheetTypeAsync(GetTaskSheetType_ShareRt pRt);
 
+        GetTaskSheetUsr_ShareRp SetTaskSheetUsr(SetTaskSheetUsr_ShareRt SetTaskSheet_ShareRt, ActionType pType);
+
+        GetTaskSheetUsrLstRp GetTaskSheetUsrLst(GetTaskSheetUsrLstRt GetTaskSheetUsrRt);
         #endregion
 
         #region Task Sheet Type
@@ -210,6 +213,8 @@ namespace CRM.Share.Service {
 
         #region Agent SMS Preference 
         GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
+
+        GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
         #endregion
 
         #region Event Code
@@ -275,16 +280,13 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking Related Expenses Transaction
-
-        //GetBookingRelatedExpTranLst_ShareRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLst_ShareRt pRt);
         Task<GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(GetBookingRelatedExpTranLstRt pRt);
-
         #endregion
 
         #region Booking
         GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
 
-        GetRoomBookingDetails_ShareRp GetRoomBookingDetails(GetRoomBookingDetails_ShareRt pRt);
+        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
 
         GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt);
         #endregion

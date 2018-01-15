@@ -781,7 +781,7 @@ namespace CRM.Booking.ViewModel {
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = TicketTypeLst.ToList(),
-                            pUcList_ItemListName = Lang.wTicketType,
+                            pUcList_ItemListName = Lang.txtFerryTicketType,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });

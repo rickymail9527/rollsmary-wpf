@@ -12,6 +12,9 @@ namespace RollsMary.Data.RequestModels.Marketing {
         [DataMember]
         public string pLineGrp { get; set; }
 
+        [DataMember]
+        public string pIsOnlyAgentFollowMovementDtl { get; set; }
+
 
     }
 }

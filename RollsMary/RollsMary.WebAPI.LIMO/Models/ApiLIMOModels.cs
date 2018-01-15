@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Helper;
+using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.LIMO.Models {
@@ -212,4 +213,15 @@ namespace RollsMary.WebAPI.LIMO.Models {
         }
     }
 
+    // 2.1	Get LimoOrder max updDt
+    public class LIMO_GetLimoOrderMaxUpdDt : WsMsg {
+
+        public string maxUpdDt { get; set; }
+        public LIMO_GetLimoOrderMaxUpdDt() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+        }
+    }
 }

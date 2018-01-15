@@ -21,152 +21,163 @@
         mc:Ignorable="d ignore"
         d:DesignWidth="300">
 
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
 
-    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,0" >
-                 
-        <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWTAB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
+            <ToggleButton VerticalAlignment="Top" Command="{Binding ShowDtl_Command}" CommandParameter="SHOWTAB" Style="{StaticResource ToggleButtonStyle_ShowDetail}"/>
 
-        <!--Recent-->
-        <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
+            <!--Recent-->
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
 
-            <DockPanel DockPanel.Dock="Top">
-                <StackPanel Orientation="Vertical">
-             
-                    <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowRecentVM}" />
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Vertical">
 
-                    <StackPanel Visibility="{Binding IsShowRecent, Converter={StaticResource BoolToVisibilityConverter}}" >
+                        <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowRecentVM}" />
 
-                        <DockPanel DockPanel.Dock="Top">
-                            <StackPanel Orientation="Vertical">
-                                <Grid Margin="0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <ItemsControl ItemsSource="{Binding RecentList }">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <UniformGrid Columns="1" />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Background="#ecf5fe">
-                                                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Visibility="{Binding IsShowRecent, Converter={StaticResource BoolToVisibilityConverter}}" >
 
-                                                        <TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                            <DockPanel DockPanel.Dock="Top">
+                                <StackPanel Orientation="Vertical">
+                                    <Grid Margin="0,5,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ItemsControl ItemsSource="{Binding RecentList }">
+                                            <!--<ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="1" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>-->
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Background="#ecf5fe">
+                                                        <StackPanel Orientation="Horizontal">
 
-                                                        <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
 
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="300" TextWrapping="Wrap"/>
+
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock Text="{Binding wUpdDt}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock Text="{Binding wComplaintStatus}" Foreground="White" Background="{Binding wStatusColor}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                            <TextBlock Text="{Binding wUpdCName}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+
+
+                                                        </StackPanel>
 
                                                     </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
 
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock Text="{Binding wUpdDt}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-
-                                                    </StackPanel>
-
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock Text="{Binding wComplaintStatus}" Foreground="White" Background="{Binding wStatusColor}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-                                                        <TextBlock Text="{Binding wUpdCName}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-                                                        
-
-                                                    </StackPanel>
-
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-
-                                    </ItemsControl>
-                                </Grid>
+                                        </ItemsControl>
+                                    </Grid>
 
 
 
 
-                            </StackPanel>
-                        </DockPanel>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+
                     </StackPanel>
+                </DockPanel>
+
+            </StackPanel>
+
+            <!--Past-->
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
+
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Vertical">
+
+                        <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowPastVM}" />
+
+                        <StackPanel Visibility="{Binding IsShowPast, Converter={StaticResource BoolToVisibilityConverter}}" >
+
+                            <DockPanel DockPanel.Dock="Top">
+                                <StackPanel Orientation="Vertical">
+                                    <Grid Margin="0,5,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ItemsControl ItemsSource="{Binding PastList }">
+                                            <!--<ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="1" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>-->
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
+
+                                                            
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
 
 
-                </StackPanel>
-            </DockPanel>
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="300" TextWrapping="Wrap"/>
+
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock Text="{Binding wUpdDt}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock Text="{Binding wComplaintStatus}" Foreground="White" Background="{Binding wStatusColor}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                            <TextBlock Text="{Binding wUpdCName}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+
+
+                                                        </StackPanel>
+
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+
+                                        </ItemsControl>
+                                    </Grid>
+
+
+
+
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+
+                    </StackPanel>
+                </DockPanel>
+
+            </StackPanel>
+
 
         </StackPanel>
 
-        <!--Past-->
-        <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}" >
 
-            <DockPanel DockPanel.Dock="Top">
-                <StackPanel Orientation="Vertical">
-                   
-                    <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowPastVM}" />
-
-                    <StackPanel Visibility="{Binding IsShowPast, Converter={StaticResource BoolToVisibilityConverter}}" >
-
-                        <DockPanel DockPanel.Dock="Top">
-                            <StackPanel Orientation="Vertical">
-                                <Grid Margin="0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <ItemsControl ItemsSource="{Binding PastList }">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <UniformGrid Columns="1" />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <StackPanel>
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-
-                                                        <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
-
-
-                                                    </StackPanel>
-
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock Text="{Binding wUpdDt}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-
-                                                    </StackPanel>
-
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock Text="{Binding wComplaintStatus}" Foreground="White" Background="{Binding wStatusColor}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-                                                        <TextBlock Text="{Binding wUpdCName}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
-
-
-                                                    </StackPanel>
-
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-
-                                    </ItemsControl>
-                                </Grid>
-
-
-
-
-                            </StackPanel>
-                        </DockPanel>
-                    </StackPanel>
-
-
-                </StackPanel>
-            </DockPanel>
-
-        </StackPanel>
-
-
-    </StackPanel>
-
-
-
+    </DockPanel>
 </local:BaseCore>
 
 

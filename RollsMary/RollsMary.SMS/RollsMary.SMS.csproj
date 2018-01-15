@@ -214,21 +214,6 @@
     <WCFMetadataStorage Include="Service References\SMSService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SMSService\SMSService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\SMSOperateDbService\SMSOperateDbService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -239,6 +224,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\SMSOperateDbService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSService\SMSService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

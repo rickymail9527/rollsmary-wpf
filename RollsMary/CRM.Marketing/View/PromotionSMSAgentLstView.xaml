@@ -136,7 +136,10 @@
                 <!--  Send Date  -->
                 <StackPanel Margin="0,5">
                     <TextBlock Style="{StaticResource LeftLabelStyle}" Text="{x:Static lang:Lang.txtSendDate}" />
-                    <DatePicker SelectedDate="{Binding WDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}" Style="{StaticResource LeftDatePickerStyle}" />
+                    <DatePicker
+                        MinWidth="150"
+                        SelectedDate="{Binding WDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                        Style="{StaticResource LeftDatePickerStyle}" />
                 </StackPanel>
 
                 <!--  Message Box Label & Tag Buttons  -->

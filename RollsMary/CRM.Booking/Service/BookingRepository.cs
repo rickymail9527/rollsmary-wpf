@@ -992,6 +992,12 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
+        public GetPassengerTravelDocsRp GetPassengerTravelDocs(GetPassengerTravelDocRt getPassengerTravelDocRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetPassengerTravelDocs(getPassengerTravelDocRt);
+            }
+        }
+
         /// <summary>
         /// Get booking airticket
         /// </summary>
@@ -1026,16 +1032,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetBookingAirTicketLstRp> GetBookingAirTicketLstAsync(GetBookingAirTicketLstRt getBookingAirTicketRt) {
-            GetBookingAirTicketLstRp _rtn = new GetBookingAirTicketLstRp();
+        public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingAirTicketLstAsync(getBookingAirTicketRt);
-                } catch {
-                    throw;
-                }
+                return _client.GetBookingAirTicketLst(getBookingAirTicketRt);
             }
-            return _rtn;
         }
 
         public ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType) {
@@ -1123,6 +1123,17 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetBookingVisaLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt) {
+            GetBookingVisaLstRp _rtn = new GetBookingVisaLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetBookingVisaLst(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -2108,7 +2119,40 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
+        public async Task<GetRoomBookingLstRp> GetRoomBookingLstAsync(GetRoomBookingLstRt GetRoomBookingLstRt) {
+            GetRoomBookingLstRp _rtn = new GetRoomBookingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRoomBookingLstAsync(GetRoomBookingLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt GetRoomBookingLstRt) {
+            GetRoomBookingLstRp _rtn = new GetRoomBookingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRoomBookingLst(GetRoomBookingLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt) {
+            GetRoomBookingLstByHotelRidRp _rtn = new GetRoomBookingLstByHotelRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion RoomBookingDetails
 
         public GetAssignedRoomBookingDetailsRp GetAssignedRoomBookingDetails(GetAssignedRoomBookingDetailsRt getAssignedRoomBookingDetails) {
@@ -2183,6 +2227,15 @@ namespace CRM.Booking.Service {
             return response;
         }
 
+        public void CheckRoomKeyPasscode(ref string pKeyPasscode) {
+            using (var client = CreateClient()) {
+                try {
+                    client.CheckRoomKeyPasscode(ref pKeyPasscode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
         #endregion "HotelRepository"
 
         #region "PrivatePlaneRepository"
@@ -3090,6 +3143,29 @@ namespace CRM.Booking.Service {
             }
         }
 
+        public GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt) {
+            GetAgentChipsByCage_CRMRp _rtn = new GetAgentChipsByCage_CRMRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentChipsByCage_CRM(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+        public GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt) {
+            GetAgentHoldAmount_ByCurrCode_CRMRp _rtn = new GetAgentHoldAmount_ByCurrCode_CRMRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentHoldAmount_ByCurrCode_CRM(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt) {
             GetCashTransferByBookingRp _rtn = new GetCashTransferByBookingRp();
             using (var _client = CreateClient()) {
@@ -3227,6 +3303,29 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetCashTransferByBookingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferCageDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetCashTransferCageDtlRp> GetCashTransferCageDtlAsync(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rtn = new GetCashTransferCageDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferCageDtlAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

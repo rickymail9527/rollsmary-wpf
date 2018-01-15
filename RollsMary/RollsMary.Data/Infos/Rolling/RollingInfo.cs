@@ -724,7 +724,7 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
-        public void ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt, ref int? pErrCode, ref string pMsg, ref long? pRollTranDtlRID, ref long? pRollTranRID) {
+        public void ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt, ref int? pErrCode, ref string pMsg, ref long? pRollTranDtlRID, ref long? pRollTranRID, ref string pAgentMsg) {
 
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
@@ -780,13 +780,21 @@ namespace RollsMary.Data.Infos.Rolling {
                             CallApi_ERollTranRecordInsertXML(pRt, pRollTranDtlRID, _pNewTran, _queryStr);
                         }
 
+
+
                     } else {
                         string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
                         pXML = XElement.Parse(_pXMLStr);
                         _dc.eRollTranRecordInsertXML("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, ref pRollTranDtlRID, ref pRollTranRID);
                     }
 
+                    string _action = pRt.pNationModel.wActionType ?? "";
+                    if (_action != "") {
+                        pRt.pNationModel.wRollCompNo = pRt.pCompNo;
+                        pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
 
+                        UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
+                    }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1964,6 +1972,50 @@ namespace RollsMary.Data.Infos.Rolling {
                 return _rtnRowID ?? 0;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentExtByAgentCodeIn_RollingResult> GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentExtByAgentCodeIn_RollingResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentExtByAgentCodeIn_Rolling(pRt.pAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private void UpdateAgentNation(NationModel pModel, int pMainCompNo, ref string pAgentMsg) {
+            List<NationModel> _list = new List<NationModel>();
+
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+
+                    _list.Add(pModel);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<NationModel>(_list).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAgentNation(pMainCompNo, pXML, "", ref _ErrCode, ref _msg);
+
+                    if (_msg != "" || _msg != "OK")
+                        pAgentMsg = _msg;
+
+                }
+            } catch (Exception _ex) {
+
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }

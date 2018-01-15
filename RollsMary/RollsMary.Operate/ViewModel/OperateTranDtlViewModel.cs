@@ -149,11 +149,11 @@ namespace RollsMary.Operate.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrNeedMotifyRatio);
                 return false;
             }
-            //Task #37422 黑名單客人不能開新營運數(營運單)(待確認)
-            //if (OperateTranDtl.wStatusOperate == "1" && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
-            //             ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
-            //             return false;
-            //         }
+            //Task #37422 黑名單客人不能開新營運數(營運單)
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
+                return false;
+            }
 
             #region 檢查跟單員工
             string __compExclude = SysInfo.GetLoginInfoSysParam("COMP_EXCLUDE_FOLLOWER", "");
@@ -713,6 +713,12 @@ namespace RollsMary.Operate.ViewModel {
         public Visibility VisOpCustPhotoLbx {
             get { return __VisOpCustPhotoLbx; }
             set { Set(() => VisOpCustPhotoLbx, ref __VisOpCustPhotoLbx, value); }
+        }
+
+        private Visibility __VischkBlackList = Visibility.Collapsed;
+        public Visibility VischkBlackList {
+            get { return __VischkBlackList; }
+            set { Set(() => VischkBlackList, ref __VischkBlackList, value); }
         }
 
 
@@ -3537,6 +3543,15 @@ namespace RollsMary.Operate.ViewModel {
             switch (e.PropertyName) {
                 case "wCustCName":
                     LoadOpCustPhotoDtl();
+                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                        VischkBlackList = Visibility.Visible;
+                        if (OperateTranDtl.RowID <= 0) {
+                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, UcCustomerVM.CustomerData.wCustCName, UcCustomerVM.CustomerData.wBlackListRemark));
+                        }
+
+                    } else {
+                        VischkBlackList = Visibility.Collapsed;
+                    }
                     break;
                 default:
                     break;

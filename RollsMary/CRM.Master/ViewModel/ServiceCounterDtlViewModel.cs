@@ -58,7 +58,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__currencyLst; }
             set {
                 Set(() => CurrencyLst, ref __currencyLst, value);
-                RaisePropertyChanged("CurrencyLst");
             }
         }
 
@@ -67,7 +66,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__hotelCodeLst; }
             set {
                 Set(() => HotelCodeLst, ref __hotelCodeLst, value);
-                RaisePropertyChanged("HotelCodeLst");
             }
         }
 
@@ -76,7 +74,6 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
 
@@ -85,7 +82,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__regionLst; }
             set {
                 Set(() => RegionLst, ref __regionLst, value);
-                RaisePropertyChanged("RegionLst");
             }
         }
 
@@ -96,7 +92,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__rollexCompNoLst; }
             set {
                 Set(() => RollexCompNoLst, ref __rollexCompNoLst, value);
-                RaisePropertyChanged("RollexCompNoLst");
             }
         }
 
@@ -105,7 +100,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__roomsIDLst; }
             set {
                 Set(() => RoomsIDLst, ref __roomsIDLst, value);
-                RaisePropertyChanged("RoomsIDLst");
             }
         }
 
@@ -149,7 +143,27 @@ namespace CRM.Master.ViewModel {
             get { return __sequenceNo; }
             set {
                 Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
+            }
+        }
+        private string __rollexCompName;
+        public string RollexCompName {
+            get { return __rollexCompName; }
+            set {
+                Set(() => RollexCompName, ref __rollexCompName, value);
+            }
+        }
+        private string __regionName;
+        public string RegionName {
+            get { return __regionName; }
+            set {
+                Set(() => RegionName, ref __regionName, value);
+            }
+        }
+        private string __hotelCodeName;
+        public string HotelCodeName {
+            get { return __hotelCodeName; }
+            set {
+                Set(() => HotelCodeName, ref __hotelCodeName, value);
             }
         }
 
@@ -164,7 +178,6 @@ namespace CRM.Master.ViewModel {
             get { return __ServiceCounterResultData; }
             set {
                 Set(() => ServiceCounterResultData, ref __ServiceCounterResultData, value);
-                RaisePropertyChanged("ServiceCounterResultData");
             }
         }
 
@@ -173,7 +186,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -440,6 +452,8 @@ namespace CRM.Master.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (string.IsNullOrEmpty(ServiceCounterResultData.wCode) || ServiceCounterResultData.wCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounter, " " + Lang.wCode)));
                 return false;
@@ -471,7 +485,57 @@ namespace CRM.Master.ViewModel {
 
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //RollexCompNo
+            if (SelectedRollexComp == null) {
+                if (!string.IsNullOrWhiteSpace(RollexCompName) && RollexCompNoLst != null && RollexCompNoLst.Count > 0) {
+                    if (RollexCompNoLst.Where(obj => obj.Title == RollexCompName).ToList().Count == 0) {
+                        RollexCompName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRollexCompNo)));
+                        return false;
+                    } else {
+                        SelectedRollexComp = RollexCompNoLst.Where(dl => dl.Title == RollexCompName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RollexCompName) && (RollexCompNoLst == null || RollexCompNoLst.Count == 0)) {
+                    RollexCompName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRollexCompNo)));
+                    return false;
+                }
+            }
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionLst != null && RegionLst.Count > 0) {
+                    if (RegionLst.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                        return false;
+                    } else {
+                        SelectedRegion = RegionLst.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionLst == null || RegionLst.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                    return false;
+                }
+            }
+            //預設酒店編碼
+            if (SelectedHotelCode == null) {
+                if (!string.IsNullOrWhiteSpace(HotelCodeName) && HotelCodeLst != null && HotelCodeLst.Count > 0) {
+                    if (HotelCodeLst.Where(obj => obj.Title == HotelCodeName).ToList().Count == 0) {
+                        HotelCodeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDefaultHotelCode)));
+                        return false;
+                    } else {
+                        SelectedHotelCode = HotelCodeLst.Where(dl => dl.Title == HotelCodeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelCodeName) && (HotelCodeLst == null || HotelCodeLst.Count == 0)) {
+                    HotelCodeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDefaultHotelCode)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtn != null) {
                 if (string.Equals(pFunctionCd, "SERVICECOUNTERCONTACTDTL")) {

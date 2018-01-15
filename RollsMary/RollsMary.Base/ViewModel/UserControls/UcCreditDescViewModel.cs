@@ -287,6 +287,35 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public decimal TotalSharePoint_PHP { get { return _TotalSharePoint_PHP; } set { Set(() => TotalSharePoint_PHP, ref _TotalSharePoint_PHP, value); } }
         #endregion
 
+        #region 澳門 <> 馬尼拉 <> 越南 TWD
+        private decimal _CurSharePoint_TWD;
+        public decimal CurSharePoint_TWD { get { return _CurSharePoint_TWD; } set { Set(() => CurSharePoint_TWD, ref _CurSharePoint_TWD, value); } }
+
+        private decimal _CurTelbPoint_TWD;
+        public decimal CurTelbPoint_TWD { get { return _CurTelbPoint_TWD; } set { Set(() => CurTelbPoint_TWD, ref _CurTelbPoint_TWD, value); } }
+
+        private decimal _CurMthPoint_TWD;
+        public decimal CurMthPoint_TWD { get { return _CurMthPoint_TWD; } set { Set(() => CurMthPoint_TWD, ref _CurMthPoint_TWD, value); } }
+
+        private decimal _CurNonSharePoint_TWD;
+        public decimal CurNonSharePoint_TWD { get { return _CurNonSharePoint_TWD; } set { Set(() => CurNonSharePoint_TWD, ref _CurNonSharePoint_TWD, value); } }
+
+        private decimal _SharePoint_TWD;
+        public decimal SharePoint_TWD { get { return _SharePoint_TWD; } set { Set(() => SharePoint_TWD, ref _SharePoint_TWD, value); } }
+
+        private decimal _TelbPoint_TWD;
+        public decimal TelbPoint_TWD { get { return _TelbPoint_TWD; } set { Set(() => TelbPoint_TWD, ref _TelbPoint_TWD, value); } }
+
+        private decimal _MthPoint_TWD;
+        public decimal MthPoint_TWD { get { return _MthPoint_TWD; } set { Set(() => MthPoint_TWD, ref _MthPoint_TWD, value); } }
+
+        private decimal _NonSharePoint_TWD;
+        public decimal NonSharePoint_TWD { get { return _NonSharePoint_TWD; } set { Set(() => NonSharePoint_TWD, ref _NonSharePoint_TWD, value); } }
+
+        private decimal _TotalSharePoint_TWD;
+        public decimal TotalSharePoint_TWD { get { return _TotalSharePoint_TWD; } set { Set(() => TotalSharePoint_TWD, ref _TotalSharePoint_TWD, value); } }
+        #endregion
+
         #region 澳洲 AUD
         private decimal _CurSharePoint_AUST_AUD;
         public decimal CurSharePoint_AUST_AUD { get { return _CurSharePoint_AUST_AUD; } set { Set(() => CurSharePoint_AUST_AUD, ref _CurSharePoint_AUST_AUD, value); } }
@@ -485,6 +514,30 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public decimal PHP_To_KRW_Rate {
             get { return __PHP_To_KRW_Rate; }
             set { Set(() => PHP_To_KRW_Rate, ref __PHP_To_KRW_Rate, value); }
+        }
+
+        private decimal __HKD_To_TWD_Rate;
+        public decimal HKD_To_TWD_Rate {
+            get { return __HKD_To_TWD_Rate; }
+            set { Set(() => HKD_To_TWD_Rate, ref __HKD_To_TWD_Rate, value); }
+        }
+
+        private decimal __PHP_To_TWD_Rate;
+        public decimal PHP_To_TWD_Rate {
+            get { return __PHP_To_TWD_Rate; }
+            set { Set(() => PHP_To_TWD_Rate, ref __PHP_To_TWD_Rate, value); }
+        }
+
+        private decimal __TWD_To_AUD_Rate;
+        public decimal TWD_To_AUD_Rate {
+            get { return __TWD_To_AUD_Rate; }
+            set { Set(() => TWD_To_AUD_Rate, ref __TWD_To_AUD_Rate, value); }
+        }
+
+        private decimal __TWD_To_KRW_Rate;
+        public decimal TWD_To_KRW_Rate {
+            get { return __TWD_To_KRW_Rate; }
+            set { Set(() => TWD_To_KRW_Rate, ref __TWD_To_KRW_Rate, value); }
         }
         #endregion
         #endregion
@@ -747,6 +800,18 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 TotalSharePoint_PHP = BFPointSummary_ByAgentCodeInResult.Where(x => x.wDrinkGrp == 0).Sum(s => s.wPHP_Point).GetValueOrDefault();
                 #endregion
 
+                #region 澳門 <> 馬尼拉 <> 越南 TWD
+                CurSharePoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 0 && _ShareList.Contains(x.wPointType)).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                CurTelbPoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 0 && _TelbList.Contains(x.wPointType)).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                CurMthPoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 0 && x.wPointType == "MTHINT_POINT").Sum(s => s.wTWD_Point).GetValueOrDefault();
+                CurNonSharePoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 1).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                SharePoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod != UcDateVM.wYearMth && x.wDrinkGrp == 0 && _ShareList.Contains(x.wPointType)).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                TelbPoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod != UcDateVM.wYearMth && x.wDrinkGrp == 0 && _TelbList.Contains(x.wPointType)).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                MthPoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod != UcDateVM.wYearMth && x.wDrinkGrp == 0 && x.wPointType == "MTHINT_POINT").Sum(s => s.wTWD_Point).GetValueOrDefault();
+                NonSharePoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod != UcDateVM.wYearMth && x.wDrinkGrp == 1).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                TotalSharePoint_TWD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wDrinkGrp == 0).Sum(s => s.wTWD_Point).GetValueOrDefault();
+                #endregion
+
                 #region 澳洲 AUD
                 CurSharePoint_AUST_AUD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 0 && _ShareList.Contains(x.wPointType)).Sum(s => s.wAUD_AustPoint).GetValueOrDefault();
                 CurTelbPoint_AUST_AUD = BFPointSummary_ByAgentCodeInResult.Where(x => x.wExpirePeriod == UcDateVM.wYearMth && x.wDrinkGrp == 0 && _TelbList.Contains(x.wPointType)).Sum(s => s.wAUD_AustPoint).GetValueOrDefault();
@@ -821,6 +886,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 HKD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 PHP_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 PHP_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                HKD_To_TWD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "TWD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                PHP_To_TWD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "TWD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
             }
         }
 
