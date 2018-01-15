@@ -1043,7 +1043,7 @@ namespace CRM.Booking.ViewModel {
         private void _UcStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
             //新增時 只有「中央客戶訂務部」才默認「接受外館酒店」
-            if (e.PropertyName == "wReqStrCounter" && ParamIn.bActionType.Equals(ActionType.INSERT)) {
+            if (e.PropertyName == "wReqStrCounter" && ParamIn != null && ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 IsAgentHotel = (sender as UcStrCounterAndAccountViewModel).wReqStrCounter == "10000000010006";
             }
         }
