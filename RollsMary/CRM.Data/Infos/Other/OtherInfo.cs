@@ -286,7 +286,7 @@ namespace CRM.Data.Infos.Other {
             try {
                 using (OtherDataContext _dc = new OtherDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAdviceLst(pRt.pAdviceStatus, pRt.pDeptCd, pRt.pFromDate, pRt.pToDate, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList();
+                    _rtnList = _dc.GetAdviceLst(pRt.pAdviceStatus, pRt.pType, pRt.pDeptCd, pRt.pFromDate, pRt.pToDate, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

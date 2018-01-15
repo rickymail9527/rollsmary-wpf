@@ -2041,6 +2041,9 @@ namespace CRM.Other.OtherService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pToDateField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAdviceStatus {
             get {
@@ -2118,6 +2121,16 @@ namespace CRM.Other.OtherService {
             }
             set {
                 this.pToDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
             }
         }
     }
