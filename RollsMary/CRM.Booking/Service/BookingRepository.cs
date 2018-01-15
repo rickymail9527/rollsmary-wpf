@@ -3388,9 +3388,9 @@ namespace CRM.Booking.Service {
             }
         }
 
-        public GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt) {
+        public GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetDeptRequsetRoomLst(pRt);
+                return _client.GetDeptRequestRoomLst(pRt);
             }
         }
 
@@ -3421,6 +3421,12 @@ namespace CRM.Booking.Service {
         public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
             using (var _client = CreateClient()) {
                 return _client.GetAgentIdentity(pRt);
+            }
+        }
+
+        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptRequestRoomByRowId(pRt);
             }
         }
         #endregion

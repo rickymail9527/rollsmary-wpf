@@ -1,10 +1,43 @@
-﻿using CRM.Booking.Model;
-using Microstar.Navigator.MvvmSharp;
+﻿using CRM.Booking.BookingService;
+using CRM.Booking.Model;
+using CRM.Booking.Service;
+using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using System;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 
-namespace CRM.Booking.ViewModel {
+namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class RoomResponseViewModel : MvvmObserver {
-        public int RoomRequestRid { get; set; }
+        private bool __isVisible;
+        private bool __isRollingLoaded;
+        private IBookingRepository __repositoty;
+        private RoomResponseModel __editRoomResponse;
+
+        public long DeptRequestRoomRid { get; set; }
+        public string RequestNo { get; set; }
+        public long? HotelRid { get; set; }
+        public long? RoomTypeRid { get; set; }
+
+        // 入住日期
+        public DateTime CheckInDate { get; set; } = DateTime.Now.Date;
+
+        // 退房日期
+        public DateTime CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
+
+        private string __agentCodeIn;
+        public string AgentCodeIn {
+            get { return __agentCodeIn; }
+            set {
+                if (this.SetValue(ref __agentCodeIn, value) && this.__isVisible && !this.__isRollingLoaded) {
+                    this.LoadRollingSummary();
+                }
+            }
+        }
 
         private ObservableCollection<RollingModel> __rollingLst;
         public ObservableCollection<RollingModel> RollingLst {
@@ -18,15 +51,71 @@ namespace CRM.Booking.ViewModel {
             private set { this.SetValue(ref __roomResponseLst, value); }
         }
 
+        public RoomResponseViewModel() {
+            this.__repositoty = new BookingRepository();
+
+            this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date });
+            this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date.AddMonths(-1) });
+            this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date.AddMonths(-2) });
+        }
+
+        public ICommand RoomResponseSaveCommand {
+            get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
+        }
+
+        public override void Set_ViewModel() {
+            this.FunctionCd = "DEPTREQUESTROOM";
+        }
+
+        public override bool Before_SaveCommand() {
+            return base.Before_SaveCommand();
+        }
+
+        public async override void Run_SaveCommand() {
+            // 定義臨時變量，防止異常保存，其他操作把__editRoomResponse清空了
+            var _roomResponse = this.__editRoomResponse;
+            if (_roomResponse?.IsBusy == false) {
+                _roomResponse.IsBusy = true;
+                var pActionType = _roomResponse.RowId > 0 ? 'U' : 'I';
+                var _rp = await Task.Factory.StartNew(() => this.SaveDeptResponseRoom(_roomResponse, pActionType));
+                if (_rp?.msg == "OK") {
+                    var RowId = _rp.wLst?.FirstOrDefault()?.RowID ?? 0;
+                    if (RowId > 0) {
+                        _roomResponse.RowId = RowId;
+                        _roomResponse.IsEdit = false;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
+                }
+
+                _roomResponse.IsBusy = false;
+            }
+        }
+
         #region Events
+        public void RoomResponseVisibleChanged(Visibility visibility) {
+            this.__isVisible = visibility == Visibility.Visible;
+
+            if (this.__isVisible && !this.__isRollingLoaded)
+                this.LoadRollingSummary();
+
+            this.LoadDeptResponseRoom();
+        }
+
         public void CreateRoomResponse() {
-            this.RoomResponseLst.Insert(0, new RoomResponseModel(this.RoomRequestRid) { IsEdit = true });
+            var _rep = new RoomResponseModel(this.DeptRequestRoomRid) {
+                IsEdit = true,
+                HotelRid = this.HotelRid,
+                RoomTypeRid = this.RoomTypeRid,
+                CheckInDate = this.CheckInDate,
+                CheckOutDate = this.CheckOutDate
+            };
+
+            this.RoomResponseLst.Insert(0, _rep);
         }
 
         public void SaveRoomResponse(RoomResponseModel roomResponse) {
-            if (roomResponse != null) {
-                roomResponse.IsEdit = false;
-            }
+            this.__editRoomResponse = roomResponse;
         }
 
         public void EditRoomResponse(RoomResponseModel roomResponse) {
@@ -41,5 +130,122 @@ namespace CRM.Booking.ViewModel {
             this.RoomResponseLst.Remove(roomResponse);
         }
         #endregion
+
+        private async void LoadRollingSummary() {
+            var _rp = await Task.Factory.StartNew(() => this.LoadRollingSummary(this.AgentCodeIn));
+            this.__isRollingLoaded = this.LoadRollingSummaryCallback(_rp);
+        }
+
+        private GetRollingAndWinLossForThreeMonthRp LoadRollingSummary(string pAgentCodeIn) {
+            if (string.IsNullOrWhiteSpace(pAgentCodeIn)) return null;
+
+            var _rt = new GetRollingAndWinLossForThreeMonthRt {
+                pAgentCodeIn = pAgentCodeIn
+            };
+
+            return this.__repositoty.GetRollingAndWinLossForThreeMonth(_rt);
+        }
+
+        private bool LoadRollingSummaryCallback(GetRollingAndWinLossForThreeMonthRp rp) {
+            if (rp?.msg == "OK") {
+                if (rp.wLst?.Length > 0) {
+                    foreach (var item in this.RollingLst) {
+                        var result = rp.wLst.FirstOrDefault(x => x.wYearMonth == item.Date.ToString("yyyyMM"));
+                        if (result != null) {
+                            item.RollingSummary = result.wRollingHKD ?? 0;
+                            item.RollingPercent = result.wWinLossRatio ?? 0;
+                        }
+                    }
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        private async void LoadDeptResponseRoom() {
+            var _rt = new GetDeptResponseRoomLstRt {
+                pRequestNo = this.RequestNo
+            };
+
+            try {
+                var _rp = await Task.Factory.StartNew(() => this.__repositoty.GetDeptResponseRoomLst(_rt));
+
+                this.LoadDeptResponseRoomCallback(_rp);
+            } catch (Exception) {
+
+            }
+        }
+
+        private void LoadDeptResponseRoomCallback(GetDeptResponseRoomLstRp rp) {
+            if (rp?.msg == "OK") {
+                this.RoomResponseLst.Remove(item => item.RowId > 0 || !string.IsNullOrWhiteSpace(item.RequestNo));
+                if (rp.wLst?.Length > 0) {
+                    var list = rp.wLst.Select(result => this.ConvertToRoomResponseModel(result)).Where(item => item != null);
+                    this.RoomResponseLst.AddRange(list);
+                }
+            }
+        }
+
+        private SetDeptResponseRoomRp SaveDeptResponseRoom(RoomResponseModel pRoomResponse, char pActionType) {
+            try {
+                var _rt = new SetDeptResponseRoomRt {
+                    pReturnResultSet = 'Y',
+                    bActionType = pActionType,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    pSetDeptRespRoomModel = new[] { this.ConvertToSetDeptResponseRoomResult(pRoomResponse, pActionType) }
+                };
+
+                return this.__repositoty.SetDeptResponseRoom(_rt);
+            } catch (Exception e) {
+                return new SetDeptResponseRoomRp { msg = e.Message };
+            }
+        }
+
+        private SetDeptResponseRoomResult ConvertToSetDeptResponseRoomResult(RoomResponseModel pRoomResponse, char pActionType) {
+            return new SetDeptResponseRoomResult {
+                RowID = pActionType == 'I' ? 0 : pRoomResponse.RowId,
+                wHotelRid = pRoomResponse.HotelRid ?? 0,
+                wRoomRid = pRoomResponse.RoomTypeRid ?? 0,
+                wBigBedCount = pRoomResponse.BigBedRoomAmt,
+                wTwinBedCount = pRoomResponse.DoubleBedRoomAmt,
+                wSetRoomCount = pRoomResponse.SuiteRoomAmt,
+                wDayOfStay = pRoomResponse.DateOffset,
+                wStartDate = pRoomResponse.CheckInDate,
+                wEndDate = pRoomResponse.CheckOutDate,
+                wRemark = pRoomResponse.Remark,
+                wRepStatus = pRoomResponse.ResponseStatus ?? "P",
+                wRequestNo = pActionType == 'I' ? this.RequestNo : pRoomResponse.RequestNo,
+                wStatus = pActionType == 'I' ? "A" : pRoomResponse.Status,
+                wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : pRoomResponse.CrtByRid,
+                wCrtDt = pActionType == 'I' ? DateTime.Now : pRoomResponse.CrtDt,
+                wUpdBy = this.UpdateUserRid.GetValueOrDefault(0),
+                wUpdDt = DateTime.Now
+            };
+        }
+
+        private RoomResponseModel ConvertToRoomResponseModel(GetDeptResponseRoomLstResult pResult) {
+            return pResult == null ? null : new RoomResponseModel(0) {
+                RowId = pResult.RowID,
+                RequestNo = pResult.wRequestNo,
+                BigBedRoomAmt = pResult.wBigBedCount ?? 0,
+                DoubleBedRoomAmt = pResult.wTwinBedCount ?? 0,
+                SuiteRoomAmt = pResult.wSetRoomCount ?? 0,
+                CheckInDate = pResult.wStartDate,
+                CheckOutDate = pResult.wEndDate,
+                HotelRid = pResult.wHotelRid,
+                RoomTypeRid = pResult.wRoomRid,
+                Remark = pResult.wRemark,
+                ResponseStatus = pResult.wRepStatus,
+                CrtByRid = pResult.wCrtBy,
+                CrtByName = "",
+                CrtDt = pResult.wCrtDt,
+                UpdByRid = pResult.wUpdBy,
+                UpdByName = "",
+                UpdDt = pResult.wUpdDt,
+                Status = pResult.wStatus
+            };
+        }
     }
 }

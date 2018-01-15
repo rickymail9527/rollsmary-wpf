@@ -67,6 +67,7 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -111,8 +112,10 @@
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\ValidatorUtil.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
+    <Compile Include="Model\BaseRoomRequestModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\DeptModel.cs" />
+    <Compile Include="Model\FilterModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\RollingModel.cs" />
     <Compile Include="Model\RoomRequestModel.cs" />
@@ -1156,7 +1159,10 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCheckInServiceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequsetRoomLstRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptResponseRoomLstRp.datasource">
@@ -1166,6 +1172,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDocumentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetEventCalendarSummaryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GeteVoucherRp.datasource">

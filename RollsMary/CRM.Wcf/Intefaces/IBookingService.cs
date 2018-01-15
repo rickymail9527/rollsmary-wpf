@@ -1100,8 +1100,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequsetRoomLst")]
-        GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomLst")]
+        GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1127,6 +1127,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIdentity")]
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
+        GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
         #endregion
     }
 }

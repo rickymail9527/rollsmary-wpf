@@ -1,27 +1,32 @@
 ﻿using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
 using System;
+using System.Collections.ObjectModel;
 using System.Reflection;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
+        private bool __isBusy;
+        public bool IsBusy {
+            get { return __isBusy; }
+            set { this.SetValue(ref __isBusy, value); }
+        }
+
         private bool __isExpanded;
         public bool IsExpanded {
             get { return __isExpanded; }
             set { this.SetValue(ref __isExpanded, value); }
         }
 
-        private int __rowId;
-        public int RowId {
+        private long __rowId;
+        public long RowId {
             get { return __rowId; }
             set {
                 if (__rowId != value) {
-                    __rowId = value;
+                    this.SetValue(ref __rowId, value);
 
                     // 反射方式給Room Response設置Room Request RowId
-                    var roomRequestRid = this.RoomResponse.GetType().GetProperty("RoomRequestRid", BindingFlags.Instance | BindingFlags.Public | BindingFlags.SetProperty);
-                    if (roomRequestRid?.CanWrite == true) {
-                        roomRequestRid.SetValue(this.RoomResponse, value);
-                    }
+                    this.UpdateRoomResponse("DeptRequestRoomRid", value);
                 }
             }
         }
@@ -38,16 +43,23 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
-        private string __deptCd;
-        public string DeptCd {
-            get { return string.IsNullOrWhiteSpace(__deptCd) ? "MD" : __deptCd; }
-            set { this.SetValue(ref __deptCd, value); }
+        private string __requestDeptCd;
+        public string RequestDeptCd {
+            get { return string.IsNullOrWhiteSpace(__requestDeptCd) ? "MD" : __requestDeptCd; }
+            set { this.SetValue(ref __requestDeptCd, value); }
         }
 
         private string __agentCodeIn;
         public string AgentCodeIn {
             get { return __agentCodeIn; }
-            private set { this.SetValue(ref __agentCodeIn, value); }
+            set {
+                if (__agentCodeIn != value) {
+                    this.SetValue(ref __agentCodeIn, value);
+
+                    // 反射方式給Room Response設置AgentCodeIn
+                    this.UpdateRoomResponse("AgentCodeIn", value);
+                }
+            }
         }
 
         private string __agentCode_Display;
@@ -56,28 +68,56 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentCode_Display, value); }
         }
 
-        private string __agentCode_CName;
-        public string AgentCode_CName {
-            get { return __agentCode_CName; }
-            set { this.SetValue(ref __agentCode_CName, value); }
+        private string __agentCName;
+        public string AgentCName {
+            get { return __agentCName; }
+            set { this.SetValue(ref __agentCName, value); }
+        }
+
+        private string __agentIdentity;
+        public string AgentIdentity {
+            get { return __agentIdentity; }
+            set { this.SetValue(ref __agentIdentity, value); }
         }
 
         private string __requestNo;
         public string RequestNo {
             get { return __requestNo; }
-            set { this.SetValue(ref __requestNo, value); }
+            set {
+                if (__requestNo != value) {
+                    this.SetValue(ref __requestNo, value);
+
+                    this.UpdateRoomResponse("RequestNo", value);
+                }
+            }
         }
 
-        private int __hotelRid;
-        public int HotelRid {
+        private long? __hotelRid;
+        public long? HotelRid {
             get { return __hotelRid; }
-            set { this.SetValue(ref __hotelRid, value); }
+            set {
+                if (__hotelRid != value) {
+                    this.SetValue(ref __hotelRid, value);
+                    this.HotelRoomLst.Clear();
+                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+
+                    // 反射方式給Room Response設置Hotel RowId
+                    this.UpdateRoomResponse("HotelRid", value);
+                }
+            }
         }
 
-        private int __roomTypeRid;
-        public int RoomTypeRid {
+        private long? __roomTypeRid;
+        public long? RoomTypeRid {
             get { return __roomTypeRid; }
-            set { this.SetValue(ref __roomTypeRid, value); }
+            set {
+                if (__roomTypeRid != value) {
+                    this.SetValue(ref __roomTypeRid, value);
+
+                    // 反射方式給Room Response設置Room Type RowId
+                    this.UpdateRoomResponse("RoomTypeRid", value);
+                }
+            }
         }
 
         private int __bigBedRoomAmt;
@@ -116,8 +156,11 @@ namespace CRM.Booking.Model {
         public DateTime CheckInDate {
             get { return __checkInDate.Date; }
             set {
-                if (this.SetValue(ref __checkInDate, value.Date)) {
+                if (__checkInDate != value) {
+                    this.SetValue(ref __checkInDate, value.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
+
+                    this.UpdateRoomResponse("CheckInDate", value);
                 }
             }
         }
@@ -127,8 +170,11 @@ namespace CRM.Booking.Model {
         public DateTime CheckOutDate {
             get { return __checkOutDate.Date; }
             set {
-                if (this.SetValue(ref __checkOutDate, value.Date)) {
+                if (__checkOutDate != value) {
+                    this.SetValue(ref __checkOutDate, value.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
+
+                    this.UpdateRoomResponse("CheckOutDate", value);
                 }
             }
         }
@@ -139,10 +185,69 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __remark, value); }
         }
 
+        private ObservableCollection<Option> __hotelRoomLst;
+        public ObservableCollection<Option> HotelRoomLst {
+            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<Option>()); }
+        }
+
+        private string __deptFollowedCd;
+        public string DeptFollowedCd {
+            get { return __deptFollowedCd; }
+            set { this.SetValue(ref __deptFollowedCd, value); }
+        }
+
+        private long? __staffFollowRid;
+        public long? StaffFollowRid {
+            get { return __staffFollowRid; }
+            set { this.SetValue(ref __staffFollowRid, value); }
+        }
+
+        private string __requestStatus;
+        public string RequestStatus {
+            get { return __requestStatus; }
+            set { this.SetValue(ref __requestStatus, value); }
+        }
+
+        public long CrtByRid { get; set; }
+        private string __crtByName;
+        public string CrtByName {
+            get { return __crtByName; }
+            set { this.SetValue(ref __crtByName, value); }
+        }
+
+        private DateTime __crtDt = DateTime.Now;
+        public DateTime CrtDt {
+            get { return __crtDt; }
+            set { this.SetValue(ref __crtDt, value); }
+        }
+
+        public long UpdByRid { get; set; }
+        private string __updByName;
+        public string UpdByName {
+            get { return __updByName; }
+            set { this.SetValue(ref __updByName, value); }
+        }
+
+        private DateTime __updDt = DateTime.Now;
+        public DateTime UpdDt {
+            get { return __updDt; }
+            set { this.SetValue(ref __updDt, value); }
+        }
+
+        public string Status { get; set; } = "A";
+
         // 酒店房間詳細資料
         private T __roomResponse;
         public T RoomResponse {
             get { return __roomResponse ?? (__roomResponse = new T()); }
+        }
+
+        private void UpdateRoomResponse<T>(string propertyName, T value) {
+            // 反射方式給Room Response設置Hotel RowId
+            var property = this.RoomResponse.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.SetProperty);
+            if (property?.CanWrite == true) {
+                property.SetValue(this.RoomResponse, value);
+            }
         }
     }
 }

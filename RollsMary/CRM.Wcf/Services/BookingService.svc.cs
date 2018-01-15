@@ -3474,17 +3474,17 @@ namespace CRM.Wcf.Services {
             return reponse;
         }
 
-        public GetDeptRequsetRoomLstRp GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt) {
-            GetDeptRequsetRoomLstRp _rp = new GetDeptRequsetRoomLstRp();
-            string _msg = String.Empty;
+        public GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt) {
+            var _rp = new GetDeptRequestRoomLstRp();
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetDeptRequsetRoomLst(pRt, ref _msg);
+                var _msg = String.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRequestRoomLst(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = e.Message;
                 _rp.wLst = null;
             }
 
@@ -3571,6 +3571,22 @@ namespace CRM.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
+            var _rp = new GetDeptRequestRoomByRowIdRp();
+
+            try {
+                var _msg = String.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRequestRoomByRowId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message ?? "";
                 _rp.wLst = null;
             }
 

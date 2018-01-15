@@ -23150,6 +23150,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 日期.
+        /// </summary>
+        public static string txtDateTitle {
+            get {
+                return ResourceManager.GetString("txtDateTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 至.
         /// </summary>
         public static string txtDateTo {
@@ -24451,6 +24460,15 @@ namespace RollsMary.Share.Resources {
         public static string txtEventsWithSpecialApproval {
             get {
                 return ResourceManager.GetString("txtEventsWithSpecialApproval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 事件.
+        /// </summary>
+        public static string txtEventTitle {
+            get {
+                return ResourceManager.GetString("txtEventTitle", resourceCulture);
             }
         }
         

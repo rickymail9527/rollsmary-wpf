@@ -288,7 +288,7 @@
                                                 VerticalAlignment="Center"
                                                 Focusable="False"
                                                 IsHitTestVisible="False"
-                                                Opacity="0" />
+                                                Opacity="0" Visibility="Collapsed"/>
                                             <ScrollViewer
                                                 x:Name="PART_ContentHost"
                                                 HorizontalContentAlignment="Stretch"

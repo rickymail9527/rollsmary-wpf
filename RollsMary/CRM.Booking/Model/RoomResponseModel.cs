@@ -1,11 +1,20 @@
 ﻿using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
 using System;
+using System.Collections.ObjectModel;
 
 namespace CRM.Booking.Model {
     public class RoomResponseModel : MvvmObserver {
-        public int RowId { get; set; }
+        public long RowId { get; set; }
 
-        public int RoomRequestRid { get; }
+        public long DeptRequestRoomRid { get; }
+        public string RequestNo { get; set; }
+
+        private bool __isBusy;
+        public bool IsBusy {
+            get { return __isBusy; }
+            set { this.SetValue(ref __isBusy, value); }
+        }
 
         private bool __isEditabled = true;
         public bool IsEditabled {
@@ -19,16 +28,27 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
-        private int __hotelRid;
-        public int HotelRid {
+        private long? __hotelRid;
+        public long? HotelRid {
             get { return __hotelRid; }
-            set { this.SetValue(ref __hotelRid, value); }
+            set {
+                if (__hotelRid != value) {
+                    this.SetValue(ref __hotelRid, value);
+                    this.HotelRoomLst.Clear();
+                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+                }
+            }
         }
 
-        private int __roomTypeRid;
-        public int RoomTypeRid {
+        private long? __roomTypeRid;
+        public long? RoomTypeRid {
             get { return __roomTypeRid; }
             set { this.SetValue(ref __roomTypeRid, value); }
+        }
+
+        private ObservableCollection<Option> __hotelRoomLst;
+        public ObservableCollection<Option> HotelRoomLst {
+            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<Option>()); }
         }
 
         private int __bigBedRoomAmt;
@@ -104,8 +124,36 @@ namespace CRM.Booking.Model {
             }
         }
 
-        public RoomResponseModel(int roomRequestRid) {
-            this.RoomRequestRid = roomRequestRid;
+        public long CrtByRid { get; set; }
+        private string __crtByName;
+        public string CrtByName {
+            get { return __crtByName; }
+            set { this.SetValue(ref __crtByName, value); }
+        }
+
+        private DateTime __crtDt = DateTime.Now;
+        public DateTime CrtDt {
+            get { return __crtDt; }
+            set { this.SetValue(ref __crtDt, value); }
+        }
+
+        public long UpdByRid { get; set; }
+        private string __updByName;
+        public string UpdByName {
+            get { return __updByName; }
+            set { this.SetValue(ref __updByName, value); }
+        }
+
+        private DateTime __updDt = DateTime.Now;
+        public DateTime UpdDt {
+            get { return __updDt; }
+            set { this.SetValue(ref __updDt, value); }
+        }
+
+        public string Status { get; set; } = "A";
+
+        public RoomResponseModel(long pDeptRequestRoomRid) {
+            this.DeptRequestRoomRid = pDeptRequestRoomRid;
         }
     }
 }

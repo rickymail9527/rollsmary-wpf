@@ -24946,4 +24946,10 @@
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
   </data>
+  <data name="txtEventTitle" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="txtDateTitle" xml:space="preserve">
+    <value>日期</value>
+  </data>
 </root>

@@ -40,7 +40,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelLst(string pRegionCd = null) {
+        public static ObservableCollection<Option> GetHotelLst(string pRegionCd = null, bool includeAllHotel = true) {
             if (__hotelLst?.Any() != true) {
                 try {
                     var _rt = new GetHotelRt() {
@@ -62,11 +62,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
 
             var _hotelLst = new ObservableCollection<Option>(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
-            _hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+            if (includeAllHotel)
+                _hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
 
             return _hotelLst;
         }
         #endregion
-
     }
 }

@@ -21,8 +21,8 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __rollingSummary, value); }
         }
 
-        private double __rollingPercent;
-        public double RollingPercent {
+        private decimal __rollingPercent;
+        public decimal RollingPercent {
             get { return __rollingPercent; }
             set { this.SetValue(ref __rollingPercent, value); }
         }

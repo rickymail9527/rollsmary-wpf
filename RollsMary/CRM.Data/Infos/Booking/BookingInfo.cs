@@ -5596,7 +5596,7 @@ namespace CRM.Data.Infos.Booking {
         public List<SetDeptRequsetRoomResult> SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDeptRequsetRoomResult> list = null;
             try {
-                using (var dc = new BookingDataContext(crmdocConnectionString)) {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pSetDeptReqRoomModel).InnerXml;
@@ -5619,7 +5619,7 @@ namespace CRM.Data.Infos.Booking {
         public List<SetDeptResponseRoomResult> SetDeptResponseRoom(SetDeptResponseRoomRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDeptResponseRoomResult> list = null;
             try {
-                using (var dc = new BookingDataContext(crmdocConnectionString)) {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pSetDeptRespRoomModel).InnerXml;
@@ -5639,12 +5639,12 @@ namespace CRM.Data.Infos.Booking {
 
         }
 
-        public List<GetDeptRequsetRoomLstResult> GetDeptRequsetRoomLst(GetDeptRequsetRoomLstRt pRt, ref string pMsg) {
-            List<GetDeptRequsetRoomLstResult> list = null;
+        public List<GetDeptRequestRoomLstResult> GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt, ref string pMsg) {
+            List<GetDeptRequestRoomLstResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRequsetRoomLst(pRt.pAgentCodeIn, pRt.pRequestNo, pRt.pDate, pRt.pRepStatus, pRt.pRoomType, pRt.pCheckOutDate, pRt.pStaffFollowedName, pRt.pUpdByName, pRt.pSort, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetDeptRequestRoomLst(pRt.pAgentCodeIn, pRt.pEventRid, pRt.pRequestNo, pRt.pRequestStatus, pRt.pCheckInDate, pRt.bSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -5735,6 +5735,23 @@ namespace CRM.Data.Infos.Booking {
             return list;
         }
 
+
+        public List<GetDeptRequestRoomByRowIdResult> GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt, ref string pMsg) {
+            List<GetDeptRequestRoomByRowIdResult> list = null;
+
+            try {
+                using (var dc = new BookingDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    list = dc.GetDeptRequestRoomByRowId(pRt.pRowId).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRequestRoomByRowId", e);
+            }
+
+            return list;
+        }
         #endregion
     }
 }
