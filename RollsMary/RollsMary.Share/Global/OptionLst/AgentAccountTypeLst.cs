@@ -7,6 +7,11 @@ namespace RollsMary.Share.Global.OptionLst {
     public class AgentAccountTypeLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstImage = new List<Option>();
+        private static List<Option> _lstAll = new List<Option>();
+
+        private static List<Option> __gamblerslst = new List<Option>();
+        private static List<Option> __agentlst = new List<Option>();
+        private static List<Option> __sharelst = new List<Option>();
 
         static AgentAccountTypeLst() {
             __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
@@ -24,10 +29,40 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstImage.Add(new Option() { Key = "5", Title = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
             __lstImage.Add(new Option() { Key = "6", Title = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
             __lstImage.Add(new Option() { Key = "7", Title = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
+
+
+            __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01 });
+            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02 });
+            __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03 });
+            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04 });
+
+            __agentlst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01 });
+            __agentlst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02 });
+            __agentlst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03 });
+
+            __sharelst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01 });
+            __sharelst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02 });
+
+            _lstAll.AddRange(__lst);
+            _lstAll.AddRange(__gamblerslst);
+            _lstAll.AddRange(__agentlst);
+            _lstAll.AddRange(__sharelst);
         }
 
         public static List<Option> Options { get { return __lst; } }
         public static List<Option> ImageOptions { get { return __lstImage; } }
+
+        public static List<Option> GamblersOptions { get { return __gamblerslst; } }
+
+        public static List<Option> AgentOptions { get { return __agentlst; } }
+
+        public static List<Option> ShareOptions { get { return __sharelst; } }
+
+        public static List<Option> Options_All {
+            get {
+                return _lstAll;
+            }
+        }
 
         /*
 
