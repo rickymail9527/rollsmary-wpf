@@ -750,6 +750,19 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+
+        public GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt) {
+            GetSMSSendToSunPeopleRp _rtn = new GetSMSSendToSunPeopleRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSSendToSunPeople(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         #endregion
 
         #region Event Code

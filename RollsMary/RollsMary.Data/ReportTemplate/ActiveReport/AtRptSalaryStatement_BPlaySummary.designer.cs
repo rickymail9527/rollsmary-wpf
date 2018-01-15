@@ -34,6 +34,8 @@
             this.wAgentCodeIn = new DataDynamics.ActiveReports.Label();
             this.wIOURoll = new DataDynamics.ActiveReports.TextBox();
             this.wCIOURoll = new DataDynamics.ActiveReports.TextBox();
+            this.wTypeName = new DataDynamics.ActiveReports.TextBox();
+            this.wSettleCommission = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.label16 = new DataDynamics.ActiveReports.Label();
@@ -49,6 +51,7 @@
             this.wSettleCurrCode = new DataDynamics.ActiveReports.TextBox();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
+            this.label2 = new DataDynamics.ActiveReports.Label();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.txtTitle = new DataDynamics.ActiveReports.Label();
@@ -92,9 +95,6 @@
             this.txtThailand = new DataDynamics.ActiveReports.TextBox();
             this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.wTypeName = new DataDynamics.ActiveReports.TextBox();
-            this.label2 = new DataDynamics.ActiveReports.Label();
-            this.wSettleCommission = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.wCompCName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCashRoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCapitalRoll)).BeginInit();
@@ -104,6 +104,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wIOURoll)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCIOURoll)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTypeName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wSettleCommission)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVIPClub)).BeginInit();
@@ -115,6 +117,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCommissionRate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCommission)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSettleCurrCode)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label8)).BeginInit();
@@ -155,9 +158,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTypeName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wSettleCommission)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -254,7 +254,7 @@
             // 
             // wRollSum
             // 
-            this.wRollSum.DataField = "wSettleCommission";
+            this.wRollSum.DataField = "wRollSum";
             this.wRollSum.Height = 0.3F;
             this.wRollSum.Left = 9.879001F;
             this.wRollSum.Name = "wRollSum";
@@ -303,6 +303,33 @@
             this.wCIOURoll.Text = "wCIOURoll";
             this.wCIOURoll.Top = 0F;
             this.wCIOURoll.Width = 1.3F;
+            // 
+            // wTypeName
+            // 
+            this.wTypeName.DataField = "wTypeName";
+            this.wTypeName.Height = 0.3F;
+            this.wTypeName.Left = 0F;
+            this.wTypeName.Name = "wTypeName";
+            this.wTypeName.OutputFormat = "";
+            this.wTypeName.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 0, 1, 0);
+            this.wTypeName.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 0";
+            this.wTypeName.Text = "wTypeName";
+            this.wTypeName.Top = 0F;
+            this.wTypeName.Width = 0.756F;
+            // 
+            // wSettleCommission
+            // 
+            this.wSettleCommission.DataField = "wSettleCommission";
+            this.wSettleCommission.Height = 0.3F;
+            this.wSettleCommission.Left = 11.179F;
+            this.wSettleCommission.Name = "wSettleCommission";
+            this.wSettleCommission.OutputFormat = "#,##0.####萬;-#,##0.####萬";
+            this.wSettleCommission.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 0";
+            this.wSettleCommission.Text = "wSettleCommission";
+            this.wSettleCommission.Top = 0F;
+            this.wSettleCommission.Width = 1.3F;
             // 
             // pageFooter
             // 
@@ -488,6 +515,20 @@
             this.groupHeader2.Height = 0.5625F;
             this.groupHeader2.Name = "groupHeader2";
             this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
+            // 
+            // label2
+            // 
+            this.label2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label2.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label2.Height = 0.3F;
+            this.label2.HyperLink = null;
+            this.label2.Left = 11.179F;
+            this.label2.Name = "label2";
+            this.label2.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
+            this.label2.Text = "佣金(萬)";
+            this.label2.Top = 0.25F;
+            this.label2.Width = 1.3F;
             // 
             // groupFooter2
             // 
@@ -1058,47 +1099,6 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // wTypeName
-            // 
-            this.wTypeName.DataField = "wTypeName";
-            this.wTypeName.Height = 0.3F;
-            this.wTypeName.Left = 0F;
-            this.wTypeName.Name = "wTypeName";
-            this.wTypeName.OutputFormat = "";
-            this.wTypeName.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 0, 1, 0);
-            this.wTypeName.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 0";
-            this.wTypeName.Text = "wTypeName";
-            this.wTypeName.Top = 0F;
-            this.wTypeName.Width = 0.756F;
-            // 
-            // label2
-            // 
-            this.label2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label2.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label2.Height = 0.3F;
-            this.label2.HyperLink = null;
-            this.label2.Left = 11.179F;
-            this.label2.Name = "label2";
-            this.label2.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.label2.Text = "佣金(萬)";
-            this.label2.Top = 0.25F;
-            this.label2.Width = 1.3F;
-            // 
-            // wSettleCommission
-            // 
-            this.wSettleCommission.DataField = "wSettleCommission";
-            this.wSettleCommission.Height = 0.3F;
-            this.wSettleCommission.Left = 11.179F;
-            this.wSettleCommission.Name = "wSettleCommission";
-            this.wSettleCommission.OutputFormat = "#,##0.####萬;-#,##0.####萬";
-            this.wSettleCommission.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 0";
-            this.wSettleCommission.Text = "wSettleCommission";
-            this.wSettleCommission.Top = 0F;
-            this.wSettleCommission.Width = 1.3F;
-            // 
             // AtRptSalaryStatement_BPlaySummary
             // 
             this.PageSettings.PaperHeight = 11F;
@@ -1128,6 +1128,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCodeIn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wIOURoll)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCIOURoll)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTypeName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wSettleCommission)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtVIPClub)).EndInit();
@@ -1139,6 +1141,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCommissionRate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCommission)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wSettleCurrCode)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label8)).EndInit();
@@ -1179,9 +1182,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTypeName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wSettleCommission)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }

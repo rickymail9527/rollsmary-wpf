@@ -13,6 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
+
 namespace RollsMary.Base.ViewModel.CRMDashboard {
 
     public class UCMDAgentListViewModel : ViewModelBase {
@@ -43,6 +44,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         public override void Preload() {
             base.Preload();
+        }
+
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
         private string _Title = Lang.txtMDAgentList;
@@ -147,6 +154,16 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
+        private RelayCommand<object> __ShowPhotoCommand;
+
+        public RelayCommand<object> ShowPhotoCommand {
+            get {
+                if (__ShowPhotoCommand == null) {
+                    __ShowPhotoCommand = new RelayCommand<object>((param) => OnShowPhotoCommand(param));
+                }
+                return __ShowPhotoCommand;
+            }
+        }
 
 
         #endregion commands
@@ -164,6 +181,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
+
+        private ObservableCollection<GetMDAgentList_MDDResult> __DataSet_AgentLst_FULL;
+        public ObservableCollection<GetMDAgentList_MDDResult> DataSet_AgentLst_FULL { get { return __DataSet_AgentLst_FULL; } set { Set(() => DataSet_AgentLst_FULL, ref __DataSet_AgentLst_FULL, value); } }
 
         private ObservableCollection<GetMDAgentList_MDDResult> __DataSet_AgentLst;
         public ObservableCollection<GetMDAgentList_MDDResult> DataSet_AgentLst { get { return __DataSet_AgentLst; } set { Set(() => DataSet_AgentLst, ref __DataSet_AgentLst, value); } }
@@ -216,6 +236,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         }
 
         private void onSearchAgentLstCommand() {
+            UcPagerVM.PageNum = 1;
             LoadAgentLst();
         }
 
@@ -237,7 +258,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAgentLst();
+                    DataSetFilter();
                     break;
             }
         }
@@ -255,24 +276,30 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.bPageSize = UcPagerVM.PageSize;
                 _rt.pRole = Role;
                 _rt.pTeamRID = TeamRID;
+                _rt.pSizeType = 'S';
 
                 GetMDAgentList_MDDRp _rp = await __repository.GetMDAgentList_MDD(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDDResult>(_rp.wLst);
+                        DataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDDResult>(_rp.wLst);
 
-                        (from p in DataSet_AgentLst select p).ToList()
+                        (from p in DataSet_AgentLst_FULL select p).ToList()
                                         .ForEach(x => x.wPhotoImage = LoadImage(x.wPhoto));
 
 
-                        UcPagerVM.RecordCount = DataSet_AgentLst.FirstOrDefault().wCnt ?? 0;
+                        UcPagerVM.RecordCount = DataSet_AgentLst_FULL.FirstOrDefault().wCnt ?? 0;
+
+                        DataSetFilter();
                     } else {
-                        if (DataSet_AgentLst != null) {
+                        if (DataSet_AgentLst_FULL != null) {
+                            DataSet_AgentLst_FULL.Clear();
                             DataSet_AgentLst.Clear();
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         UcPagerVM.RecordCount = 0;
                     }
+
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -346,7 +373,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
 
 
-            LoadAgentLst();
+            DataSetFilter();
         }
 
         private void OnDialCommand(object pRecord) {
@@ -367,6 +394,51 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             GetMDAgentList_MDDResult AgentResult = (GetMDAgentList_MDDResult)pRecord;
             // CreatePopup(typeof(PopupAgentContactListView), "", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true);
             CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+        }
+
+        private void DataSetFilter() {
+            if (DataSet_AgentLst_FULL != null) {
+
+
+                var sortkey = typeof(GetMDAgentList_MDDResult).GetProperty(Sort.Replace("_Desc", ""));
+
+                if (sortkey == null) {
+                    sortkey = typeof(GetMDAgentList_MDDResult).GetProperty("wAgentCode_Display");
+                }
+
+                if (Sort.Contains("_Desc")) {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDDResult>(DataSet_AgentLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                } else {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDDResult>(DataSet_AgentLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+
+                }
+            }
+        }
+
+        private async void OnShowPhotoCommand(object pData) {
+
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+            string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoGuid;
+
+            if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+
+                    ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+
+                }
+
+            }
+
         }
     }
 }

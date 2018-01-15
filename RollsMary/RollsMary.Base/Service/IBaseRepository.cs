@@ -240,6 +240,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentMeetUpDtlRp> GetAgentMeetUpDtlAsync(GetAgentCRMBarByKeyRt pRt);
 
+        Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt);
+
         Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt);
 
         Task<GetAgentShoppingRecordRp> GetAgentShoppingRecordAsync(GetAgentCRMBarByKeyRt pRt);
@@ -296,6 +298,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentPreferenceAndInterestV2_DetailsRp> GetAgentPreferenceAndInterestV2_DetailsAsync(GetAgentCRMBarByKeyRt pRt);
         GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
 
     }
 }

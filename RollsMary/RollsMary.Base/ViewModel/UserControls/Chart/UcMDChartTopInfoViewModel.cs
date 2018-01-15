@@ -8,6 +8,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Controls;
@@ -30,11 +31,18 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
         private BaseRepository __repository;
         private bool _isLoaded = false;
 
+
         #region getter and setter
         private MDTopAccountModel _topAccountData;
         public MDTopAccountModel TopAccountData {
             get { return _topAccountData; }
             set { Set(() => TopAccountData, ref _topAccountData, value); }
+        }
+
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
 
@@ -322,6 +330,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                     SetToolTips();
                     SetGoalPercent();
                     //SetTargetBar();
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
 
                     _isLoaded = true;
                 } else {

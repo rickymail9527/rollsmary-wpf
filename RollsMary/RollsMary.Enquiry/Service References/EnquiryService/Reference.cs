@@ -35,6 +35,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<System.DateTime> pFromDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsForeignGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -96,6 +99,16 @@ namespace RollsMary.Enquiry.EnquiryService {
             }
             set {
                 this.pFromDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsForeignGrp {
+            get {
+                return this.pIsForeignGrpField;
+            }
+            set {
+                this.pIsForeignGrpField = value;
             }
         }
         
@@ -1844,6 +1857,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string wDataCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsForeignGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2016,6 +2032,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.wDataCodeField, value) != true)) {
                     this.wDataCodeField = value;
                     this.RaisePropertyChanged("wDataCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsForeignGrp {
+            get {
+                return this.wIsForeignGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsForeignGrpField, value) != true)) {
+                    this.wIsForeignGrpField = value;
+                    this.RaisePropertyChanged("wIsForeignGrp");
                 }
             }
         }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace CRM {
     public static class IEnumerableUtil {
@@ -14,6 +15,15 @@ namespace CRM {
             long _long;
             long.TryParse(t, out _long);
             return _long;
+        }
+
+        public static ICollection<T> AddRange<T>(this Collection<T> source, IEnumerable<T> collection) {
+            if (source != null && collection != null) {
+                foreach (var item in collection)
+                    source.Add(item);
+            }
+
+            return source;
         }
     }
 }

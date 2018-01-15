@@ -1320,6 +1320,7 @@ namespace CRM.Booking.ViewModel {
             SetPassangerStatus("CL");
             StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
             UCDebitDateVM.wCancelDate = DateTime.Now.Date;
             //if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null)
@@ -1371,12 +1372,12 @@ namespace CRM.Booking.ViewModel {
                 isSetStatus = true;
             }
             if (isSetStatus) {
-                //取消按金金額
-                UcStrCounterAndAccountVM.wDepositAmt = 0;
 
                 SetPassangerStatus("C");
                 StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "C";
+                //取消按金金額
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 UCDebitDateVM.IsCancelVisible = false;
                 //if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null) {
                 //    LockUnLockFields(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus);
@@ -1418,6 +1419,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_RefundCommand() {
             if (VerifyClientStatus("RF")) {
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 if (MessageBox.Show(Lang.msg_ConfirmRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                     Refund();
                 }
@@ -1461,6 +1463,7 @@ namespace CRM.Booking.ViewModel {
                     SetPassangerStatus("CL");
                     StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "UQ";
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
                     //if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null)
                     //    LockUnLockFields(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus);
@@ -3570,6 +3573,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private SetBookingResult SetBookingDetailObject() {
+            ActionBookingHelicopterResultData.pBookingResult.wRefNo = this.BookingResultData?.wRefNo;
             ActionBookingHelicopterResultData.pBookingResult.wGUID = Guid.NewGuid();
             ActionBookingHelicopterResultData.pBookingResult.wBookingType = "HELI";// booking type is Helicopter need to modified with enum or mLookup table
 

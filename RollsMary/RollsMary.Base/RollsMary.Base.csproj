@@ -1706,15 +1706,6 @@
     <None Include="Service References\BaseService\BaseService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1211.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService1212.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1739,12 +1730,6 @@
     <None Include="Service References\BaseService\BaseService1219.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService124.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1752,15 +1737,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService126.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService127.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService128.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService129.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService13.xsd">
@@ -1925,6 +1901,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformanceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2067,6 +2046,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">

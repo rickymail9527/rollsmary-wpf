@@ -166,9 +166,9 @@
       <DependentUpon>CRMBar.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\CRMBar.designer.cs">
-      <DependentUpon>CRMBar.dbml</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
+      <DependentUpon>CRMBar.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\CRMSMS.designer.cs">
       <AutoGen>True</AutoGen>
@@ -373,6 +373,7 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtlRollResult.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtlV2Result.cs" />
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
+    <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
@@ -1558,6 +1559,7 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetCheckIVRRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripDtlList_Month_MDDRt.cs" />
@@ -1874,6 +1876,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />

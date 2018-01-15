@@ -356,7 +356,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     // Task List
                     List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
-                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
 
                     List<ActivityModel> _activityList = new List<ActivityModel>();
                     foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
@@ -588,35 +588,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        [HttpPost]
-        public JsonResult<GetAgentContactByRowIDRp> GetAgentContactByRowID(GetAgentContactByRowIDRt pRt) {
-            GetAgentContactByRowIDRp _rp = new GetAgentContactByRowIDRp();
-
-            try {
-                SUNMD_GetAgentContactByRowIDResult _result = new SUNMD_GetAgentContactByRowIDResult();
-
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _result = _dc.SUNMD_GetAgentContactByRowID(pRt.pRowID).FirstOrDefault();
-                }
-
-                if (_result != null) {
-                    _rp.wResult = new AgentContactModel();
-                    _rp.wResult = _result.CastWithPropertyNames<AgentContactModel>();
-                }
-
-                _rp.wCode = 0;
-                _rp.wSuccess = true;
-                _rp.wMessage = "";
-
-            } catch (Exception _ex) {
-                _rp.wCode = 999;
-                _rp.wSuccess = false;
-                _rp.wMessage = _ex.Message;
-            }
-
-            return Json(_rp);
-        }
-
+        //2.5
         [HttpPost]
         public JsonResult<GetAgentDatingByRowIDRp> GetAgentDatingByRowID(GetAgentDatingByRowIDRt pRt) {
             GetAgentDatingByRowIDRp _rp = new GetAgentDatingByRowIDRp();
@@ -680,6 +652,149 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        //2.6
+        [HttpPost]
+        public JsonResult<GetAgentContactByRowIDRp> GetAgentContactByRowID(GetAgentContactByRowIDRt pRt) {
+            GetAgentContactByRowIDRp _rp = new GetAgentContactByRowIDRp();
+
+            try {
+                SUNMD_GetAgentContactByRowIDResult _result = new SUNMD_GetAgentContactByRowIDResult();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.SUNMD_GetAgentContactByRowID(pRt.pRowID).FirstOrDefault();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new AgentContactModel();
+                    _rp.wResult = _result.CastWithPropertyNames<AgentContactModel>();
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //2.7
+        [HttpPost]
+        public JsonResult<SetAgentDatingProcessRp> SetAgentDatingProcess([FromBody] SetAgentDatingProcessRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+            long? _rtnRid = 0;
+
+            SetAgentDatingProcessRp _rp = new SetAgentDatingProcessRp();
+            _rp.wResult = new SetAgentDatingProcessResultModel();
+
+            SUNMD_SetAgentDatingProcessResult _rtn = new SUNMD_SetAgentDatingProcessResult();
+
+            List<SetAgentDatingRt> _wHeaderLst = new List<SetAgentDatingRt>();
+            _wHeaderLst.Add(pRt.wDatingHeader);
+
+            List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
+            _wParticipantLst.AddRange(pRt.wDatingParticipantLst);
+
+            List<SetAgentDatingUsrRt> _wUsrLst = new List<SetAgentDatingUsrRt>();
+            _wUsrLst.AddRange(pRt.wDatingUsrLst);
+
+            List<SetAgentDatingTaskSheetRt> _wTaskSheetLst = new List<SetAgentDatingTaskSheetRt>();
+            _wTaskSheetLst.AddRange(pRt.wDatingTaskSheetLst);
+
+            foreach (SetAgentDatingTaskSheetRt _t in _wTaskSheetLst) {
+                string _pTaskSheetUsrLstXML = Transform.ToXML<SetAgentDatingTaskSheetUsrRt>(_t.wTaskSheetUsrLst).InnerXml;
+                _t.wTaskSheetUsrLstXML = XElement.Parse(_pTaskSheetUsrLstXML);
+                _t.wTaskSheetUsrLst = null;
+            }
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pHeaderXML = null;
+                    string _pHeaderXMLStr = Transform.ToXML<SetAgentDatingRt>(_wHeaderLst).InnerXml;
+                    pHeaderXML = XElement.Parse(_pHeaderXMLStr);
+
+                    XElement pUsrXML = null;
+                    string _pUsrXMLStr = Transform.ToXML<SetAgentDatingUsrRt>(_wUsrLst).InnerXml;
+                    pUsrXML = XElement.Parse(_pUsrXMLStr);
+
+                    XElement pParticipantXML = null;
+                    string _pParticipantXMLStr = Transform.ToXML<SetAgentDatingParticipantRt>(_wParticipantLst).InnerXml;
+                    pParticipantXML = XElement.Parse(_pParticipantXMLStr);
+
+                    XElement pTaskSheetXML = null;
+                    string _pTaskSheetXMLStr = Transform.ToXML<SetAgentDatingTaskSheetRt>(_wTaskSheetLst).InnerXml;
+                    pTaskSheetXML = XElement.Parse(_pTaskSheetXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAgentDatingProcess(pHeaderXML, pParticipantXML, pUsrXML, pTaskSheetXML, ref _rtnRid, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtnRid;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.8
+        [HttpPost]
+        public JsonResult<SetAgentContactRp> SetAgentContact([FromBody] SetAgentContactRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetAgentContactRp _rp = new SetAgentContactRp();
+            _rp.wResult = new SetAgentContactResultModel();
+
+            SUNMD_SetAgentContactResult _rtn = new SUNMD_SetAgentContactResult();
+
+            List<SetAgentContactRt> _wLst = new List<SetAgentContactRt>();
+            _wLst.Add(pRt);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetAgentContactRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAgentContact(pXML, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.9
         [HttpPost]
         public JsonResult<GetAgentContactDatingOptionListRp> GetAgentContactDatingOptionList() {
             GetAgentContactDatingOptionListRp _rp = new GetAgentContactDatingOptionListRp();
@@ -734,47 +849,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wMessage = _ex.Message;
             }
 
-            return Json(_rp);
-        }
-
-        [HttpPost]
-        public JsonResult<SetAgentContactRp> SetAgentContact([FromBody] SetAgentContactRt pRt) {
-            string _msg = "";
-            int? _errCode = 0;
-
-            SetAgentContactRp _rp = new SetAgentContactRp();
-            _rp.wResult = new SetAgentContactResultModel();
-
-            SUNMD_SetAgentContactResult _rtn = new SUNMD_SetAgentContactResult();
-
-            List<SetAgentContactRt> _wLst = new List<SetAgentContactRt>();
-            _wLst.Add(pRt);
-
-            if (!ModelState.IsValid) {
-                _rp.wCode = 1000;
-                _rp.wSuccess = false;
-                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
-            } else {
-                try {
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetAgentContactRt>(_wLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                        _rtn = _dc.SUNMD_SetAgentContact(pXML, ref _errCode, ref _msg).FirstOrDefault();
-                    }
-
-                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
-                    _rp.wCode = _errCode ?? 0;
-                    _rp.wSuccess = _errCode == 0 ? true : false;
-                    _rp.wMessage = _msg;
-
-                } catch (Exception _ex) {
-                    _rp.wCode = 999;
-                    _rp.wSuccess = false;
-                    _rp.wMessage = _ex.Message;
-                }
-            }
             return Json(_rp);
         }
 
@@ -983,73 +1057,5 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    return Json(_rp);
         //}
 
-        [HttpPost]
-        public JsonResult<SetAgentDatingProcessRp> SetAgentDatingProcess([FromBody] SetAgentDatingProcessRt pRt) {
-            string _msg = "";
-            int? _errCode = 0;
-            long? _rtnRid = 0;
-
-            SetAgentDatingProcessRp _rp = new SetAgentDatingProcessRp();
-            _rp.wResult = new SetAgentDatingProcessResultModel();
-
-            SUNMD_SetAgentDatingProcessResult _rtn = new SUNMD_SetAgentDatingProcessResult();
-
-            List<SetAgentDatingRt> _wHeaderLst = new List<SetAgentDatingRt>();
-            _wHeaderLst.Add(pRt.wDatingHeader);
-
-            List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
-            _wParticipantLst.AddRange(pRt.wDatingParticipantLst);
-
-            List<SetAgentDatingUsrRt> _wUsrLst = new List<SetAgentDatingUsrRt>();
-            _wUsrLst.AddRange(pRt.wDatingUsrLst);
-
-            List<SetAgentDatingTaskSheetRt> _wTaskSheetLst = new List<SetAgentDatingTaskSheetRt>();
-            _wTaskSheetLst.AddRange(pRt.wDatingTaskSheetLst);
-
-            foreach (SetAgentDatingTaskSheetRt _t in _wTaskSheetLst) {
-                string _pTaskSheetUsrLstXML = Transform.ToXML<SetAgentDatingTaskSheetUsrRt>(_t.wTaskSheetUsrLst).InnerXml;
-                _t.wTaskSheetUsrLstXML = XElement.Parse(_pTaskSheetUsrLstXML);
-                _t.wTaskSheetUsrLst = null;
-            }
-
-            if (!ModelState.IsValid) {
-                _rp.wCode = 1000;
-                _rp.wSuccess = false;
-                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
-            } else {
-                try {
-                    XElement pHeaderXML = null;
-                    string _pHeaderXMLStr = Transform.ToXML<SetAgentDatingRt>(_wHeaderLst).InnerXml;
-                    pHeaderXML = XElement.Parse(_pHeaderXMLStr);
-
-                    XElement pUsrXML = null;
-                    string _pUsrXMLStr = Transform.ToXML<SetAgentDatingUsrRt>(_wUsrLst).InnerXml;
-                    pUsrXML = XElement.Parse(_pUsrXMLStr);
-
-                    XElement pParticipantXML = null;
-                    string _pParticipantXMLStr = Transform.ToXML<SetAgentDatingParticipantRt>(_wParticipantLst).InnerXml;
-                    pParticipantXML = XElement.Parse(_pParticipantXMLStr);
-
-                    XElement pTaskSheetXML = null;
-                    string _pTaskSheetXMLStr = Transform.ToXML<SetAgentDatingTaskSheetRt>(_wTaskSheetLst).InnerXml;
-                    pTaskSheetXML = XElement.Parse(_pTaskSheetXMLStr);
-
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                        _rtn = _dc.SUNMD_SetAgentDatingProcess(pHeaderXML, pParticipantXML, pUsrXML, pTaskSheetXML, ref _rtnRid, ref _errCode, ref _msg).FirstOrDefault();
-                    }
-
-                    _rp.wResult.RowID = _rtnRid;
-                    _rp.wCode = _errCode ?? 0;
-                    _rp.wSuccess = _errCode == 0 ? true : false;
-                    _rp.wMessage = _msg;
-
-                } catch (Exception _ex) {
-                    _rp.wCode = 999;
-                    _rp.wSuccess = false;
-                    _rp.wMessage = _ex.Message;
-                }
-            }
-            return Json(_rp);
-        }
     }
 }

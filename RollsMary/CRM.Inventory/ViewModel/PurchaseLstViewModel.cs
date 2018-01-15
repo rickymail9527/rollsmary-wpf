@@ -321,7 +321,7 @@ namespace CRM.Inventory.ViewModel {
             var list = this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(list);
-                PurchaseLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wInWarehouseRid).Any()) ? false : true));
+                PurchaseLstData.Foreach(item => item.wIsAllowDel = ((item.wStatus != 'A' || item.wPurchaseStatus == "COMPLETE" || !WarehouseLstResultByLoginData.Where(q => q.RowID == item.wInWarehouseRid).Any()) ? false : true));
                 __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -629,7 +629,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wTime,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                          new SearchPanelModel {

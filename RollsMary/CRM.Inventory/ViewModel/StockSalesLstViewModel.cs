@@ -264,7 +264,7 @@ namespace CRM.Inventory.ViewModel {
             var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 StockSalesLstData = new ObservableCollection<GetStockSalesLstResult>(list);
-                StockSalesLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wOutWarehouseRid).Any()) ? false : true));
+                StockSalesLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || fe.wSalesStatus == "COMPLETE" || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wOutWarehouseRid).Any()) ? false : true));
 
                 __UcPagerVM.RecordCount = StockSalesLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
@@ -338,7 +338,7 @@ namespace CRM.Inventory.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "INVENTORY_SALES";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType , bIp = LoginInfo.wCurrentIp });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
                 if (_rp != null && _rp.wLst.Count() > 0) {
@@ -511,7 +511,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wSalesDateTime,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
 
                     __spvm.SearchPanelModel.Add(
