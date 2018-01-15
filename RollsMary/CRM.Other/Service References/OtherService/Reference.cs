@@ -1021,6 +1021,12 @@ namespace CRM.Other.OtherService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pComplainCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pComplainDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pComplaintStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1051,6 +1057,26 @@ namespace CRM.Other.OtherService {
             }
             set {
                 this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pComplainCompNo {
+            get {
+                return this.pComplainCompNoField;
+            }
+            set {
+                this.pComplainCompNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pComplainDeptCd {
+            get {
+                return this.pComplainDeptCdField;
+            }
+            set {
+                this.pComplainDeptCdField = value;
             }
         }
         

@@ -154,7 +154,7 @@ namespace CRM.Data.Infos.Other {
             try {
                 using (OtherDataContext _dc = new OtherDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetComplaintLst(pRt.pRefNo, pRt.pDateFrom, pRt.pDateTo, pRt.pAgentCodeIn, pRt.pComplaintStatus, pRt.pStatus, pRt.bLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
+                    _rtnList = _dc.GetComplaintLst(pRt.pRefNo, pRt.pDateFrom, pRt.pDateTo, pRt.pAgentCodeIn, pRt.pComplainCompNo, pRt.pComplainDeptCd, pRt.pComplaintStatus, pRt.pStatus, pRt.bLangCd, pRt.pPageSize, pRt.pPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
