@@ -137,19 +137,19 @@ AS
                         IF EXISTS ( SELECT  1
                                     FROM    dbo.mEvent tpy
                                             INNER JOIN #sDataSet_SetEventDetails temptpy ON tpy.wName = temptpy.wName
-                                                              AND tpy.RowID <> tpy.RowID )
+                                                              AND tpy.RowID <> temptpy.RowID )
                             THROW 50001, 'wName already exist.', 1;
 
                         IF EXISTS ( SELECT  1
                                     FROM    dbo.mEvent tpy
                                             INNER JOIN #sDataSet_SetEventDetails temptpy ON tpy.wCode = temptpy.wCode
-                                                              AND tpy.RowID <> tpy.RowID )
+                                                              AND tpy.RowID <> temptpy.RowID )
                             THROW 50001, 'Code already exist.', 1;
 
                         IF EXISTS ( SELECT  1
                                     FROM    dbo.mEvent tpy
                                             INNER JOIN #sDataSet_SetEventDetails temptpy ON tpy.wColorRGB = temptpy.wColorRGB
-                                                              AND tpy.RowID <> tpy.RowID )
+                                                              AND tpy.RowID <> temptpy.RowID )
                             THROW 50001, 'Color already exist.', 1;
 
                         UPDATE  mec
