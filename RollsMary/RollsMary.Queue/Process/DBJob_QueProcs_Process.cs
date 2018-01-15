@@ -80,6 +80,22 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessAgentTranLogSMS(long pRowID) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pRowID;
+            pRt.pSMSType = SMSTemplateType.SMS_AGENTTRAN;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
 
         public void SetChipTranIntSMSRequest(string pYear, string pMonth) {
             string pMsg = "";
@@ -576,11 +592,11 @@ namespace RollsMary.Queue {
                     }
 
                     //wRoute
-                    _smsFerryDataSet.wRoute =  _routeFrom + (_smsFerryDataSet.wIsTwoWay =='Y' ? "<wtxtFromTo>" :  " <wtxtTo>") + _routeTo;
-                    
+                    _smsFerryDataSet.wRoute = _routeFrom + (_smsFerryDataSet.wIsTwoWay == 'Y' ? "<wtxtFromTo>" : " <wtxtTo>") + _routeTo;
+
                     //wClass
                     _smsFerryDataSet.wClass = _fareClass + _smsFerryDataSet.wQuantity.ToString() + ((_smsFerryDataSet.wClassCd == "E" || _smsFerryDataSet.wClassCd == "S" || _smsFerryDataSet.wClassCd == "P") ? "<wtxtUnit_PCS>" : "<wtxtUnit_SET>");
-                    
+
                     _smsFerryDataSet.wDepartDtStr = ((DateTime)_smsFerryDataSet.wDepartDt).ToString("yyyy-MM-dd HH:mm");
 
                     //-----------------------------------------------------------------------------------------------------------------------

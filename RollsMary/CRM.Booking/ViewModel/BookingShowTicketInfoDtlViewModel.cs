@@ -1404,6 +1404,7 @@ namespace CRM.Booking.ViewModel {
             Status = "CL";
             BookingShowTicketResultData.wBookingStatus = Status;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == Status).Title;
             UCDebitDateVM.Status = Status;
             UCDebitDateVM.IsDebitDateEnable = false;
@@ -1427,6 +1428,7 @@ namespace CRM.Booking.ViewModel {
                 BookingShowTicketResultData.wBookingStatus = "C";
                 //取消按金金額
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 StatusName = StatusLst.Find(x => x.Key == Status).Title;
                 //LockUnLockFields(Status);
                 UCDebitDateVM.IsOtherReasonVisible = false;
@@ -1511,6 +1513,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.Status = Status;
             BookingShowTicketResultData.wBookingStatus = Status;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == Status).Title;
             //LockUnLockFields(Status);
             UCDebitDateVM.IsCancelVisible = true;
@@ -1583,6 +1586,7 @@ namespace CRM.Booking.ViewModel {
                     Status = "UQ";
                     BookingShowTicketResultData.wBookingStatus = Status;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     UCDebitDateVM.Status = Status;
                     StatusName = StatusLst.Find(x => x.Key == Status).Title;
                     UCDebitDateVM.IsDebitDateEnable = false;

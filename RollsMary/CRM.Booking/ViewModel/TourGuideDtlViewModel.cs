@@ -1101,6 +1101,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelReasonEnable = true;
             BookingTourResultData.wBookingStatus = TourGuideStatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == TourGuideStatus).Title;
 
             //if (BookingTourResultData != null)
@@ -1130,6 +1131,7 @@ namespace CRM.Booking.ViewModel {
             }
             TourGuideStatus = "C";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             BookingTourResultData.wBookingStatus = TourGuideStatus;
             StatusName = StatusLst.Find(x => x.Key == TourGuideStatus).Title;
 
@@ -1192,6 +1194,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingTourResultData.wBookingStatus = TourGuideStatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == TourGuideStatus).Title;
 
             //if (BookingTourResultData != null)
@@ -1238,6 +1241,7 @@ namespace CRM.Booking.ViewModel {
                     UCDebitDateVM.IsExpenseDateEnable = true;
                     BookingTourResultData.wBookingStatus = TourGuideStatus;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     StatusName = StatusLst.Find(x => x.Key == TourGuideStatus).Title;
 
                     //if (BookingTourResultData != null)

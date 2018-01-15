@@ -1007,6 +1007,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelReasonEnable = true;
             BookingLeadingResultData.wBookingStatus = LeadingServiceStatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == LeadingServiceStatus).Title;
 
             //if (BookingLeadingResultData != null)
@@ -1037,6 +1038,7 @@ namespace CRM.Booking.ViewModel {
             BookingLeadingResultData.wBookingStatus = LeadingServiceStatus;
             StatusName = StatusLst.Find(x => x.Key == LeadingServiceStatus).Title;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             //if (BookingLeadingResultData != null)
             //    LockUnLockFields(BookingLeadingResultData.wBookingStatus);
             UCDebitDateVM.IsOtherReasonVisible = false;
@@ -1095,6 +1097,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelDebitVisible = true;
             BookingLeadingResultData.wBookingStatus = LeadingServiceStatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == LeadingServiceStatus).Title;
 
             //if (BookingLeadingResultData != null)
@@ -1144,6 +1147,7 @@ namespace CRM.Booking.ViewModel {
                     UCDebitDateVM.IsExpenseDateEnable = true;
                     BookingLeadingResultData.wBookingStatus = LeadingServiceStatus;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     StatusName = StatusLst.Find(x => x.Key == LeadingServiceStatus).Title;
                     //if (BookingLeadingResultData != null)
                     //    LockUnLockFields(BookingLeadingResultData.wBookingStatus);

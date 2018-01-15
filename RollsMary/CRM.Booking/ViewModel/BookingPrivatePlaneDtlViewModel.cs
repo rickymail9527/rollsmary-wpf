@@ -1693,6 +1693,7 @@ namespace CRM.Booking.ViewModel {
                 case "CONFIRMPAYMENT":
                     string tempBookingStatus = ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PRIVATE_PLANE_STATUS.COMPLETED;
                     if (!ValidateBooking() || !ValidateRoutes()) {
                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = tempBookingStatus;
@@ -1731,6 +1732,7 @@ namespace CRM.Booking.ViewModel {
                     UCDebitDateVM.Status = PrivatePlaneBookingStatus;
                     StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     //LockUnLockFields(PrivatePlaneBookingStatus);
                     UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                     UCDebitDateVM.IsCancelDebitVisible = false;
@@ -1745,6 +1747,7 @@ namespace CRM.Booking.ViewModel {
                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.CHANGE_ORDER;
                         StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                         UcStrCounterAndAccountVM.wDepositAmt = 0;
+                        UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                         //LockUnLockFields(PrivatePlaneBookingStatus);
 
                         Set_CommandEnable(CommandLst.Ext4Command, true);
@@ -1766,6 +1769,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.CHANGE_ORDER;
                     StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     //LockUnLockFields(PrivatePlaneBookingStatus);
                     break;
             }
@@ -1792,6 +1796,7 @@ namespace CRM.Booking.ViewModel {
                             UCDebitDateVM.Status = PrivatePlaneBookingStatus;
                             StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                             UcStrCounterAndAccountVM.wDepositAmt = 0;
+                            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                             //LockUnLockFields(PrivatePlaneBookingStatus);
                             UCDebitDateVM.IsOtherReasonVisible = false;
                             UCDebitDateVM.IsCancelVisible = false;
@@ -1804,6 +1809,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = "C";
                     StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     //LockUnLockFields(PrivatePlaneBookingStatus);
                     break;
             }
@@ -1815,6 +1821,7 @@ namespace CRM.Booking.ViewModel {
                 case "CLIENTCLTKEY":
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.COMPLETED;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     break;
 
                 case "CONFIRMPAYMENT":
@@ -1827,6 +1834,7 @@ namespace CRM.Booking.ViewModel {
                             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.COMPLETED;
                             StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                             UcStrCounterAndAccountVM.wDepositAmt = 0;
+                            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                             //LockUnLockFields(PrivatePlaneBookingStatus);
                         }
                     }
@@ -3847,6 +3855,7 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                 UCDebitDateVM.wCancelDebitDate = DateTime.Now;
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 StatusText = GetStatusTextFromCode(PrivatePlaneBookingStatus);
                 //LockUnLockFields(PrivatePlaneBookingStatus);
                 UCDebitDateVM.IsCancelVisible = true;
