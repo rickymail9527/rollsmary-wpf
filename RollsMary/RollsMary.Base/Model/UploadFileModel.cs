@@ -1,7 +1,7 @@
-﻿using RollsMary.Share.Models;
-using System.Collections.Generic;
+﻿using RollsMary.Base.BaseService;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Base.BaseService;
+using RollsMary.Share.Models;
+using System.Collections.Generic;
 
 namespace RollsMary.Base.Model {
     public class UploadFileModel : ModelBase {
@@ -23,6 +23,8 @@ namespace RollsMary.Base.Model {
 
         public FileType pShowType { get; set; }
         public List<byte[]> pAllByteFiles { get; set; }
+
+        public string pPhotoGuid { get; set; }
 
         public List<GetDocumentByCategoryTypeResult> wDocumentByCategoryTypeLst { get; set; }
 

@@ -2306,7 +2306,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rp = new GetAgentSummaryPhotoRp();
 
             string _msg = String.Empty;

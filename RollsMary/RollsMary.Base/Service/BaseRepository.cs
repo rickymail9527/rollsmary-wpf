@@ -1879,7 +1879,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rtn = new GetAgentSummaryPhotoRp();
             using (var _client = CreateClient()) {
                 try {

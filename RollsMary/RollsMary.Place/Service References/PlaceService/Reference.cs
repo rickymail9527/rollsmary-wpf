@@ -12768,6 +12768,9 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pSizeTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -12775,6 +12778,16 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                this.pSizeTypeField = value;
             }
         }
     }
@@ -34130,7 +34143,13 @@ namespace RollsMary.Place.PlaceService {
         private RollsMary.Place.PlaceService.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMDBossAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34169,6 +34188,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wMDBossAgentCodeIn {
             get {
                 return this.wMDBossAgentCodeInField;
@@ -34177,6 +34209,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wMDBossAgentCodeInField, value) != true)) {
                     this.wMDBossAgentCodeInField = value;
                     this.RaisePropertyChanged("wMDBossAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
                 }
             }
         }
