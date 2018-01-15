@@ -25,6 +25,7 @@
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" >
             <TextBlock Text="{x:Static lang:Lang.typeAGENTRECENTREMARKHIS_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
             <Button x:Name="btnResizeImages" Content="Resize Images" MinWidth="80" Margin="5,0,0,5" Height="Auto" Command="{Binding ResizeImageCommand}" Visibility="{Binding VisResizeBtn}" />
+            <Button x:Name="btnGenThumnail" Content="Gen Thumbnail" MinWidth="80" Margin="5,0,0,5" Height="Auto" Command="{Binding GenThumbnailCommand}" Visibility="{Binding VisResizeBtn}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>

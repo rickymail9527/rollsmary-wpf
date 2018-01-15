@@ -1223,11 +1223,11 @@ namespace RollsMary.Share {
             return ms.ToArray();
         }
 
-        public static byte[] ResampleJPG(byte[] jpgByteAry) {
+        public static byte[] ResampleJPG(byte[] jpgByteAry, double maxSize = ConstantString.IMAGERESOLUTION) {
             byte[] _rtn = jpgByteAry;
             // Format is automatically detected though can be changed.
             ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
-            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)ConstantString.IMAGERESOLUTION, (int)ConstantString.IMAGERESOLUTION));
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxSize, (int)maxSize));
             _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Max;
             _sizeLayer.Upscale = false;
 
