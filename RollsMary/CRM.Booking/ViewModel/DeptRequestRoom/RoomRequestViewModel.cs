@@ -108,7 +108,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                             }
                         } else {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _rp.msg));
+                            ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _drp.msg));
                         }
                     }
                 } else {

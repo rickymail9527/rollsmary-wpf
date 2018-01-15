@@ -27,6 +27,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageNum):
+                                this.LoadData();
                                 break;
                             default:
                                 break;
@@ -77,7 +78,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __selectedDate; }
             set {
                 if (this.SetValue(ref __selectedDate, value)) {
-                    this.LoadData();
+                    this.PageVM.PageNum = 1;
                 }
             }
         }
@@ -87,7 +88,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __selectedHotel; }
             set {
                 if (this.SetValue(ref __selectedHotel, value)) {
-                    this.LoadData();
+                    this.PageVM.PageNum = 1;
                 }
             }
         }
@@ -139,7 +140,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.LoadHotelDataCallback(_hoteLst);
                     this.LoadRegionDataCallback(_regionLst);
                     this.LoadHotelRoomDataCallback(_roomReqSummaryRp);
-
+                    this.SetPage(_roomReqSummaryRp);
                     this.__isInitial = false;
                 },
                 e => { }
@@ -209,5 +210,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.RoomRequestSummaryLst.AddRange(lst);
             }
         }
+
+        private void SetPage(GetRoomRequestSummaryLstRp rp) {
+            if ((rp?.wLst?.Count() ?? 0) > 0) {
+                this.PageVM.TotalRecord = rp.wLst.GroupBy(item => new { item.wHotelRid, item.wHotelName }).Count();
+            } else {
+                this.PageVM.TotalRecord = 0;
+                this.PageVM.PageNum = 1;
+            }
+        }
+
     }
 }

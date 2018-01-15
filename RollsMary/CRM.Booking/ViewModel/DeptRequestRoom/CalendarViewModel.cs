@@ -200,7 +200,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(long? hotelRid) {
             var _rt = new GetDeptRoomCalendarSummaryRt {
-                pDept = this.__deptCd ?? (LoginInfo.wDept != "Room" ? "DEVELOP" : "Room"),
+                pDept = this.__deptCd ?? (LoginInfo.wDept != "Room" ? "DEVELOP" : "ROOM"),
                 pHotelRid = hotelRid ?? -1,
                 pStartDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[0].Date : DateTime.Now.Date,
                 pEndDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[this.Dates.Count() - 1].Date : DateTime.Now.Date,
