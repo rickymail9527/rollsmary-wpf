@@ -25033,4 +25033,22 @@
   <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
     <value>沒有銷售產品, 不可更改為- 完成</value>
   </data>
+  <data name="txtInstantCardTypeBFEXP" xml:space="preserve">
+    <value>久前消費即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
+    <value>B數即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEASYBET" xml:space="preserve">
+    <value>好E投即出咭</value>
+  </data>
+  <data name="txtInstantCardTypeEXP" xml:space="preserve">
+  <value>消費即出咭</value>
+  </data>
+  <data name="txtInstantCard" xml:space="preserve">
+    <value>即出咭</value>
+  </data>
+  <data name="typeSETTLEINSTANTCARDSETLST_Core" xml:space="preserve">
+    <value>即出咭管理</value>
+  </data>
 </root>

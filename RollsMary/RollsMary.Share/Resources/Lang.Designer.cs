@@ -27372,11 +27372,56 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 即出咭.
+        /// </summary>
+        public static string txtInstantCard {
+            get {
+                return ResourceManager.GetString("txtInstantCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to B數即出咭戶口.
         /// </summary>
         public static string txtInstantCardBPlay {
             get {
                 return ResourceManager.GetString("txtInstantCardBPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 久前消費即出咭.
+        /// </summary>
+        public static string txtInstantCardTypeBFEXP {
+            get {
+                return ResourceManager.GetString("txtInstantCardTypeBFEXP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B數即出咭.
+        /// </summary>
+        public static string txtInstantCardTypeBPLAY {
+            get {
+                return ResourceManager.GetString("txtInstantCardTypeBPLAY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 好E投即出咭.
+        /// </summary>
+        public static string txtInstantCardTypeEASYBET {
+            get {
+                return ResourceManager.GetString("txtInstantCardTypeEASYBET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 消費即出咭.
+        /// </summary>
+        public static string txtInstantCardTypeEXP {
+            get {
+                return ResourceManager.GetString("txtInstantCardTypeEXP", resourceCulture);
             }
         }
         
@@ -56686,6 +56731,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSETTLEINSTANT_Core {
             get {
                 return ResourceManager.GetString("typeSETTLEINSTANT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 即出咭.
+        /// </summary>
+        public static string typeSETTLEINSTANTCARDSETLST_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEINSTANTCARDSETLST_Core", resourceCulture);
             }
         }
         

@@ -104,6 +104,7 @@
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
+    <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -884,7 +885,6 @@
     <EmbeddedResource Include="Resources\Lang.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Lang.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\MsgLang.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

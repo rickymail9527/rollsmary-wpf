@@ -74,6 +74,7 @@
   <ItemGroup>
     <Compile Include="Converters\StatusSymbolConverter.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
+    <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
     <Compile Include="Model\GetSettleTranComplexLstResult.cs" />
     <Compile Include="Model\Messages\EditBFDrinkMessage.cs" />
@@ -97,7 +98,9 @@
     <Compile Include="Service\ISettlementRepository.cs" />
     <Compile Include="Service\SettlementRepository.cs" />
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSettleListViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantCardSetLstViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetDtlViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetLstViewModel.cs" />
     <Compile Include="ViewModel\BonusPointsApproveViewModel.cs" />
@@ -139,8 +142,14 @@
     <Compile Include="View\GroupMarkerSettleLstView.xaml.cs">
       <DependentUpon>GroupMarkerSettleLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupCustomerLstView.xaml.cs">
+      <DependentUpon>PopupCustomerLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupSettleListView.xaml.cs">
       <DependentUpon>PopupSettleListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantCardSetLstView.xaml.cs">
+      <DependentUpon>SettleInstantCardSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleItemDrinkSetDtlView.xaml.cs">
       <DependentUpon>SettleItemDrinkSetDtlView.xaml</DependentUpon>
@@ -269,7 +278,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\Popup\PopupCustomerLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\Popup\PopupSettleListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantCardSetLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -597,6 +614,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetServiceLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCommSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantInfoRp.datasource">

@@ -1583,5 +1583,81 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetSettleInstantCardSetLstRp> GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt) {
+            GetSettleInstantCardSetLstRp _rtn = new GetSettleInstantCardSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantCardSetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCardSetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCardSetProcessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetSettleInstantCommSetLstRp> GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt) {
+            GetSettleInstantCommSetLstRp _rtn = new GetSettleInstantCommSetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstantCommSetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCommSetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<OnlyMsgRp> SetSettleInstantCommSetProcessRt(SetSettleInstantCommSetProcessRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetSettleInstantCommSetProcessAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

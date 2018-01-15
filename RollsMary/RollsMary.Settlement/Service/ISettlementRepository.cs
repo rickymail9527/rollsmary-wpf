@@ -245,5 +245,17 @@ namespace RollsMary.Settlement.Service {
         Task<string> SetEasyBetMthEndSettle(SetEasyBetMthEndSettleRt pRt);
 
         Task<GetServiceLogRp> GetServiceLog(GetServiceLogRt pRt);
+
+        Task<GetSettleInstantCardSetLstRp> GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt);
+
+        Task<GetSettleInstantCommSetLstRp> GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCommSetProcessRt(SetSettleInstantCommSetProcessRt pRt);
     }
 }

@@ -535,6 +535,8 @@
         public const string BONUSPOINTSAPPROVE = "BONUSPOINTSAPPROVE";
         public const string CAPITALTRANG_SETTLE = "CAPITALTRANG_SETTLE";
 
+        public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
+        public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";

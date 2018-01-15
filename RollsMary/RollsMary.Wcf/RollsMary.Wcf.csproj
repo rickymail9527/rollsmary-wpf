@@ -1136,6 +1136,8 @@
     <Compile Include="ResponseModels\Settlement\GetServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndServiceLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetOutstandingBFPointListByAgent_SettlementRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCardSetLstRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstantCommSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPointExpenseRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantPrintOutV2Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingDtlRp.cs" />

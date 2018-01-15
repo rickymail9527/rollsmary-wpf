@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
+using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.Settlement;
 using System;
 using System.Collections.Generic;
@@ -1919,6 +1920,104 @@ namespace RollsMary.Wcf.Services {
                 _msg = (_ex.Source ?? "") + (_msg ?? "");
             }
             return _msg;
+        }
+
+        public GetSettleInstantCommSetLstRp GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt) {
+            GetSettleInstantCommSetLstRp _rp = new GetSettleInstantCommSetLstRp();
+            string _msg = string.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleInstantCommSetLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Source ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public OnlyMsgRp SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _info.SetSettleInstantCommSet(pRt, ref _errCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public OnlyMsgRp SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _info.SetSettleInstantCommSetProcess(pRt, ref _errCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public GetSettleInstantCardSetLstRp GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt) {
+            GetSettleInstantCardSetLstRp _rp = new GetSettleInstantCardSetLstRp();
+            string _msg = string.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleInstantCardSetLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Source ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public OnlyMsgRp SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _info.SetSettleInstantCardSet(pRt, ref _errCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
+        }
+
+        public OnlyMsgRp SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt) {
+            string _msg = String.Empty;
+            int? _errCode = 0;
+
+            var _rtn = new ResponseModels.OnlyMsgRp();
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _info.SetSettleInstantCardSetProcess(pRt, ref _errCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rtn;
         }
     }
 }

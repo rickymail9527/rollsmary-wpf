@@ -609,5 +609,35 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetEasyBetMthEndSettle")]
         string SetEasyBetMthEndSettle(SetEasyBetMthEndSettleRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCommSetLst")]
+        GetSettleInstantCommSetLstRp GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCommSet")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCommSetProcess")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCardSetLst")]
+        GetSettleInstantCardSetLstRp GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCardSet")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCardSetProcess")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt);
     }
 }
