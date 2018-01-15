@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE [spa].[SetDeptReqRoom]
+﻿CREATE PROCEDURE [spa].[SetDeptRequsetRoom]
     (
       @pXML XML ,
       @pActionType CHAR(1) , -- I/U/D
@@ -10,13 +10,15 @@
 AS
     BEGIN
         SET NOCOUNT ON;
-		--select * from mEvent;
+
         DECLARE @sThisTableName VARCHAR(50) = 'eDeptReqRoom' ,-- For RowID
+			@sRequestNo VARCHAR(30),
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
             @sDocHandle INT,
+			@pProcessXML XML,
             @vNow DATETIME2;
 		     
         SET @sBeginTranCount = @@trancount;
@@ -51,6 +53,7 @@ AS
 				wRemark nvarchar(4000),
 				wStaffFollowedRid bigint,
 				wDeptFollowedCode VARCHAR(20),
+				wStatus VARCHAR(20),
 
 				wCrtDt datetime2(7),
 				wCrtBy bigint,
@@ -62,7 +65,7 @@ AS
 
         IF @pActionType IN ( 'I', 'U' )
             BEGIN
-                SELECT  @errorMsg = CASE WHEN RTRIM(ISNULL(sec.RequestNo, '')) = ''
+                SELECT  @errorMsg = CASE WHEN RTRIM(ISNULL(sec.wRequestNo, '')) = '' AND @pActionType = 'U'
                                          THEN 'Request No is Missing'
                                          WHEN RTRIM(ISNULL(sec.wRequestDepartment, '')) = ''
                                          THEN 'RequestDepartment is Missing'
@@ -86,7 +89,7 @@ AS
                                         INNER JOIN #sDataSet_SetDeptReqRoomDetails temptpy ON tpy.wRequestNo = temptpy.wRequestNo )
                         THROW 50001, 'Request No already exist.', 1;
 
-			-- Set RowID by Sequence
+					-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetDeptReqRoomDetails
                     SET     RowID = 0;
                     SELECT  @sRecCount = COUNT(*)
@@ -95,9 +98,12 @@ AS
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
                                 @sRowID OUTPUT;
-					
+
+							SET @sRequestNo = FORMAT(NEXT VALUE FOR dbo.seqeDeptReqRoom, '00000000')
+							
                             UPDATE  #sDataSet_SetDeptReqRoomDetails
-                            SET     RowID = @sRowID
+                            SET     RowID = @sRowID,
+									wRequestNo = @sRequestNo
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;    		        
@@ -119,6 +125,8 @@ AS
 						wRemark,
 						wStaffFollowedRid,
 						wDeptFollowedCode,
+						wStatus,
+						wRespFlag,
 						wCrtDt,
 						wCrtBy,
 						wUpdDt,
@@ -139,21 +147,51 @@ AS
 						wRemark,
 						wStaffFollowedRid,
 						wDeptFollowedCode,
+						'A',
+						'Y',
 						@vNow,
 						wCrtBy,
 						@vNow,
 						wUpdBy
                      FROM  #sDataSet_SetDeptReqRoomDetails;
 
+					 SELECT @pProcessXML = 
+						(SELECT
+							RowID = 0 ,
+							--wRequestNo=pRec.wRequestNo,
+							wDeptReqRoomRid = pRec.RowID,
+							wHotelRid=pRec.wHotelRid,
+							wRoomRid=pRec.wRoomRid,
+
+							wBigBedCount=pRec.wBigBedCount,	
+							wTwinBedCount=pRec.wTwinBedCount,  
+							wSetRoomCount=pRec.wSetRoomCount,
+								
+							wDayOfStay=pRec.wDayOfStay,
+							wStartDate=pRec.wStartDate,
+							wEndDate=pRec.wEndDate,
+
+							wStatus = 'A',
+							wRepStatus='P',
+							wRemark=pRec.wRemark,
+
+							wCrtDt=@vNow,
+							wCrtBy=pRec.wCrtBy,
+							wUpdDt=@vNow,
+							wUpdBy=pRec.wUpdBy
+						FROM #sDataSet_SetDeptReqRoomDetails pRec
+						FOR XML RAW('Record'), ROOT('DataSet'))
+						--一開始市場部新增記錄填寫要求數量，save了以後，系統要自動生成可提供數量的記錄，這條記錄內的所有資料都自動default為市場部要求記錄內的資料
+						EXEC [spa].[SetDeptResponseRoom] @pProcessXML,'I',@pMainCompNo,'N',@pErrCode OUTPUT,@pErrMsg OUTPUT;
                 END;
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-						IF EXISTS ( SELECT  1
-                                    FROM    dbo.mEvent tpy
-                                            INNER JOIN #sDataSet_SetDeptReqRoomDetails temptpy ON tpy.wRequestNo = temptpy.wRequestNo
-                                                              AND tpy.RowID <> tpy.RowID )
-                            THROW 50001, 'Request No already exist.', 1;
+						--IF EXISTS ( SELECT  1
+      --                              FROM    dbo.mEvent tpy
+      --                                      INNER JOIN #sDataSet_SetDeptReqRoomDetails temptpy ON tpy.wRequestNo = temptpy.wRequestNo
+      --                                                        AND tpy.RowID <> tpy.RowID )
+      --                      THROW 50001, 'Request No already exist.', 1;
                        
 					   UPDATE  m
                         SET     
@@ -171,6 +209,7 @@ AS
 								m.wRemark=tmp.wRemark,
 								m.wStaffFollowedRid=tmp.wStaffFollowedRid,
 								m.wDeptFollowedCode=tmp.wDeptFollowedCode,
+								m.wStatus = tmp.wStatus,
 								m.wUpdDt=@vNow,
 								m.wUpdBy=tmp.wUpdBy
                         FROM    dbo.eDeptReqRoom AS m
@@ -199,7 +238,7 @@ AS
                 SELECT  RowID
                 FROM    #sDataSet_SetDeptReqRoomDetails;
 
-            RETURN;
+            --RETURN;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
