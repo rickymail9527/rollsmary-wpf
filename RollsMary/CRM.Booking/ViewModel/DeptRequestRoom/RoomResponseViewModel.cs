@@ -63,6 +63,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
         }
 
+        public ICommand RoomResponseDeleteCommand {
+            get { return this.Binding_RelayCommand(CommandLst.DelCommand); }
+        }
+
         public override void Set_ViewModel() {
             this.FunctionCd = "DEPTREQUESTROOM";
         }
@@ -92,6 +96,31 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        public override bool Before_DelCommand() {
+            if (this.__editRoomResponse?.RowId <= 0) {
+                this.RoomResponseLst.Remove(this.__editRoomResponse);
+
+                return false;
+            }
+
+            return base.Before_DelCommand();
+        }
+
+        public async override void Run_DelCommand() {
+            // 定義臨時變量，防止異常保存，其他操作把__editRoomResponse清空了
+            var _roomResponse = this.__editRoomResponse;
+            if (_roomResponse?.IsBusy == false) {
+                _roomResponse.IsBusy = true;
+                var _rp = await Task.Factory.StartNew(() => this.SaveDeptResponseRoom(_roomResponse, 'D'));
+                if (_rp?.msg == "OK") {
+                    this.RoomResponseLst.Remove(_roomResponse);
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
+                }
+
+                _roomResponse.IsBusy = false;
+            }
+        }
         #region Events
         public void RoomResponseVisibleChanged(Visibility visibility) {
             this.__isVisible = visibility == Visibility.Visible;
@@ -127,7 +156,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void DeleteRoomResponse(RoomResponseModel roomResponse) {
-            this.RoomResponseLst.Remove(roomResponse);
+            this.__editRoomResponse = roomResponse;
         }
         #endregion
 

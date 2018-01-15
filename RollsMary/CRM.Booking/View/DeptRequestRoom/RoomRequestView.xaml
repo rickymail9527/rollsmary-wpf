@@ -9,6 +9,7 @@
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:util="clr-namespace:CRM.Booking.Helper"
     d:DesignHeight="700"
     d:DesignWidth="1920"
@@ -24,6 +25,10 @@
                 <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/Calendar.xaml" />
                 <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <sys:Boolean x:Key="Boolean_False">False</sys:Boolean>
+            <sys:Boolean x:Key="Boolean_True">True</sys:Boolean>
+            <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
 
             <BitmapImage x:Key="Phone_Icon" UriSource="/CRM.Booking;component/Resources/phone-button.png" />
             <BitmapImage x:Key="MD_People_Icon" UriSource="/CRM.Booking;component/Resources/md-people-icon.png" />
@@ -243,7 +248,9 @@
         <!--  Grid List  -->
         <ListView
             MinHeight="400"
-            ItemsSource="{Binding RoomRequestLst, Mode=OneWay, IsAsync=True}">
+            ItemsSource="{Binding RoomRequestLst, Mode=OneWay, IsAsync=True}" 
+            local:RoomRequestView.BindingScrollViewer="True"
+            util:ItemsControlUtils.RaisePreviewMouseWheelEvent="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}, Path=Value, Mode=OneWay}">
             <ListView.Resources>
                 <!--  Label根據 IsEditabled、IsEdit狀態設置模板，只有兩者都為True時，才可以Edit  -->
                 <Style
@@ -252,7 +259,10 @@
                     TargetType="{x:Type TextBox}">
                     <Style.Resources>
                         <ControlTemplate x:Key="ReadOnlyTextBox" TargetType="{x:Type TextBox}">
-                            <TextBlock VerticalAlignment="Center" Text="{TemplateBinding Text}" TextWrapping="Wrap"/>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Text="{TemplateBinding Text}"
+                                TextWrapping="Wrap" />
                         </ControlTemplate>
                     </Style.Resources>
                     <Setter Property="IsEnabled" Value="False" />
@@ -367,8 +377,162 @@
                                     ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" />
                             </Border>
                         </ControlTemplate>
+                        <ControlTemplate x:Key="SelectComboBox" TargetType="{x:Type ComboBox}">
+                            <Border
+                                x:Name="templateRoot"
+                                Padding="2"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                                <Grid SnapsToDevicePixels="true">
+                                    <ToggleButton
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        Content="{TemplateBinding SelectionBoxItem}"
+                                        ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                        ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                        ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" >
+                                        <!-- Popup Select View， Window's scrollBar should be inactive-->
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Checked">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                    PropertyName="Value"
+                                                    Value="{StaticResource Boolean_False}" />
+                                            </i:EventTrigger>
+                                            <i:EventTrigger EventName="Unchecked">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                    PropertyName="Value"
+                                                    Value="{StaticResource Boolean_True}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </ToggleButton>
+                                    <Popup
+                                        x:Name="PART_Popup"
+                                        AllowsTransparency="True"
+                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Placement="Bottom"
+                                        PlacementTarget="{Binding ElementName=templateRoot}"
+                                        PopupAnimation="Slide">
+                                        <Border
+                                            x:Name="dropDownBorder"
+                                            MinWidth="{Binding ActualWidth, ElementName=templateRoot}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ScrollViewer x:Name="DropDownScrollViewer">
+                                                <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="HasItems" Value="false">
+                                    <Setter TargetName="dropDownBorder" Property="Height" Value="100" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                        <ControlTemplate x:Key="EditComboBox" TargetType="{x:Type ComboBox}">
+                            <Border
+                                x:Name="templateRoot"
+                                Padding="2"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                                <Grid SnapsToDevicePixels="true">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox
+                                        x:Name="PART_EditableTextBox"
+                                        Grid.Column="0"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <ToggleButton
+                                        Grid.Column="1"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                        <!-- Popup Select View， Window's scrollBar should be inactive-->
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Checked">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                    PropertyName="Value"
+                                                    Value="{StaticResource Boolean_False}" />
+                                            </i:EventTrigger>
+                                            <i:EventTrigger EventName="Unchecked">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                    PropertyName="Value"
+                                                    Value="{StaticResource Boolean_True}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </ToggleButton>
+                                    <Popup
+                                        x:Name="PART_Popup"
+                                        AllowsTransparency="True"
+                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Placement="Bottom"
+                                        PlacementTarget="{Binding ElementName=templateRoot}"
+                                        PopupAnimation="Slide">
+                                        <Border
+                                            x:Name="dropDownBorder"
+                                            MinWidth="{Binding ActualWidth, ElementName=templateRoot}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                            <ScrollViewer x:Name="DropDownScrollViewer">
+                                                <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Opacity" Value="0.56" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="true">
+                                    <Setter Property="Foreground" Value="Black" />
+                                </Trigger>
+                                <Trigger Property="HasItems" Value="false">
+                                    <Setter TargetName="dropDownBorder" Property="Height" Value="100" />
+                                </Trigger>
+                                <Trigger SourceName="PART_EditableTextBox" Property="IsKeyboardFocused" Value="true">
+                                    <Setter Property="BorderBrush" Value="#FF569DE5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
                     </Style.Resources>
                     <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsEditable}" Value="False"/>
+                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                <Condition Binding="{Binding IsEdit}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Template" Value="{StaticResource SelectComboBox}" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsEditable}" Value="True"/>
+                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                <Condition Binding="{Binding IsEdit}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Template" Value="{StaticResource EditComboBox}" />
+                        </MultiDataTrigger>
                         <DataTrigger Binding="{Binding IsEditabled}" Value="False">
                             <Setter Property="Template" Value="{StaticResource ReadOnlyComboBox}" />
                             <Setter Property="BorderBrush" Value="{x:Null}" />
@@ -406,7 +570,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListView}">
-                                <ScrollViewer>
+                                <ScrollViewer x:Name="PART_ItemHost">
                                     <ScrollViewer.Style>
                                         <Style TargetType="{x:Type ScrollViewer}">
                                             <Setter Property="Template">
@@ -426,8 +590,7 @@
                                                                     DockPanel.Dock="Top"
                                                                     Focusable="False"
                                                                     HorizontalScrollBarVisibility="Hidden"
-                                                                    VerticalScrollBarVisibility="Hidden"
-                                                                    util:ItemsControlUtils.RaisePreviewMouseWheelEvent="True">
+                                                                    VerticalScrollBarVisibility="Hidden">
                                                                     <GridViewHeaderRowPresenter
                                                                         AllowsColumnReorder="{Binding TemplatedParent.View.AllowsColumnReorder, RelativeSource={RelativeSource TemplatedParent}}"
                                                                         ColumnHeaderContainerStyle="{Binding TemplatedParent.View.ColumnHeaderContainerStyle, RelativeSource={RelativeSource TemplatedParent}}"
@@ -455,7 +618,7 @@
                                                                 Minimum="0"
                                                                 Orientation="Horizontal"
                                                                 ViewportSize="{TemplateBinding ViewportWidth}"
-                                                                Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
+                                                                Visibility="Collapsed"
                                                                 Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                                             <ScrollBar
                                                                 x:Name="PART_VerticalScrollBar"
@@ -783,28 +946,44 @@
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtBigBedRoomAmtTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                            <TextBox
+                                                                IsEnabled="True"
+                                                                Style="{StaticResource LabelTextBoxStyle}"
+                                                                TextAlignment="Center"
+                                                                Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtDoubleBedRoomAmtTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                            <TextBox
+                                                                IsEnabled="True"
+                                                                Style="{StaticResource LabelTextBoxStyle}"
+                                                                TextAlignment="Center"
+                                                                Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtSuiteRoomAmtTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                            <TextBox
+                                                                IsEnabled="True"
+                                                                Style="{StaticResource LabelTextBoxStyle}"
+                                                                TextAlignment="Center"
+                                                                Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn Header="{x:Static lang:Lang.txtTotalRoomAmtTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox IsEnabled="False" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding TotalRoomAmt, Mode=OneWay}"/>
+                                                            <TextBox
+                                                                IsEnabled="False"
+                                                                Style="{StaticResource LabelTextBoxStyle}"
+                                                                TextAlignment="Center"
+                                                                Text="{Binding TotalRoomAmt, Mode=OneWay}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -841,7 +1020,13 @@
                                                 <GridViewColumn Width="270" Header="{x:Static lang:Lang.txtRemarkTitle}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
-                                                            <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" Height="Auto" MinHeight="32" TextWrapping="Wrap" Text="{Binding Remark}"/>
+                                                            <TextBox
+                                                                IsEnabled="True"
+                                                                Style="{StaticResource LabelTextBoxStyle}"
+                                                                Height="Auto"
+                                                                MinHeight="32"
+                                                                TextWrapping="Wrap"
+                                                                Text="{Binding Remark}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
@@ -849,7 +1034,8 @@
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <ComboBox
-                                                                Height="32" MinWidth="72"
+                                                                Height="32"
+                                                                MinWidth="72"
                                                                 Style="{StaticResource LabelCombBoxStyle}"
                                                                 DisplayMemberPath="Title"
                                                                 ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}"
@@ -886,7 +1072,8 @@
                                                                     Margin="2"
                                                                     HorizontalContentAlignment="Center"
                                                                     VerticalContentAlignment="Center"
-                                                                    Background="#FF17b498" Command="{Binding DataContext.RoomResponseSaveCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                                                    Background="#FF17b498"
+                                                                    Command="{Binding DataContext.RoomResponseSaveCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <i:CallMethodAction
@@ -955,7 +1142,8 @@
                                                                     HorizontalContentAlignment="Center"
                                                                     VerticalContentAlignment="Center"
                                                                     Background="#FFF05050"
-                                                                    Style="{StaticResource StandardButtonStyle}">
+                                                                    Style="{StaticResource StandardButtonStyle}"
+                                                                    Command="{Binding DataContext.RoomResponseDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <i:CallMethodAction
@@ -1017,13 +1205,18 @@
                                             </Rectangle>
                                             <GridViewRowPresenter />
                                         </Grid>
-                                        <Border x:Name="RoomResponseBorder"
+                                        <Border
+                                            x:Name="RoomResponseBorder"
                                             Margin="48,0,0,0"
                                             BorderBrush="#FFD4D4D4"
-                                            BorderThickness="0,1,0,0" DataContext="{Binding RoomResponse, Mode=OneWay, IsAsync=True}">
+                                            BorderThickness="0,1,0,0"
+                                            DataContext="{Binding RoomResponse, Mode=OneWay, IsAsync=True}">
                                             <i:Interaction.Triggers>
                                                 <ei:PropertyChangedTrigger Binding="{Binding Visibility, ElementName=RoomResponseBorder}">
-                                                    <i:CallMethodAction MethodName="RoomResponseVisibleChanged" TargetObject="{Binding ElementName=RoomResponseBorder, Path=DataContext}" Parameter="{Binding ElementName=RoomResponseBorder, Path=Visibility}"/>
+                                                    <i:CallMethodAction
+                                                        MethodName="RoomResponseVisibleChanged"
+                                                        TargetObject="{Binding ElementName=RoomResponseBorder, Path=DataContext}"
+                                                        Parameter="{Binding ElementName=RoomResponseBorder, Path=Visibility}" />
                                                 </ei:PropertyChangedTrigger>
                                             </i:Interaction.Triggers>
                                             <Border.Style>
@@ -1037,7 +1230,7 @@
                                                 </Style>
                                             </Border.Style>
                                             <!--  Hotel Room Request Detail  -->
-                                            <ContentControl Style="{StaticResource RoomResponseViewStyle}"/>
+                                            <ContentControl Style="{StaticResource RoomResponseViewStyle}" />
                                         </Border>
                                     </DockPanel>
                                     <ToggleButton
@@ -1255,28 +1448,44 @@
                     <GridViewColumn Header="{x:Static lang:Lang.txtBigBedRoomAmtTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBox
+                                    IsEnabled="True"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    TextAlignment="Center"
+                                    Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtDoubleBedRoomAmtTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBox
+                                    IsEnabled="True"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    TextAlignment="Center"
+                                    Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtSuiteRoomAmtTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBox
+                                    IsEnabled="True"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    TextAlignment="Center"
+                                    Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtTotalRoomAmtTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="False" Style="{StaticResource LabelTextBoxStyle}" TextAlignment="Center" Text="{Binding TotalRoomAmt, Mode=OneWay}"/>
+                                <TextBox
+                                    IsEnabled="False"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    TextAlignment="Center"
+                                    Text="{Binding TotalRoomAmt, Mode=OneWay}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -1313,7 +1522,13 @@
                     <GridViewColumn Width="230" Header="{x:Static lang:Lang.txtRemarkTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="True" Style="{StaticResource LabelTextBoxStyle}" Height="Auto" MinHeight="32" TextWrapping="Wrap" Text="{Binding Remark}"/>
+                                <TextBox
+                                    IsEnabled="True"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    Height="Auto"
+                                    MinHeight="32"
+                                    TextWrapping="Wrap"
+                                    Text="{Binding Remark}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -1333,21 +1548,30 @@
                     <GridViewColumn Header="{x:Static lang:Lang.txtStatusTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="False" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding RequestStatus, Mode=OneWay}"/>
+                                <TextBox
+                                    IsEnabled="False"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    Text="{Binding RequestStatus, Mode=OneWay}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtUpdateByTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="False" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding UpdByName, Mode=OneWay}"/>
+                                <TextBox
+                                    IsEnabled="False"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    Text="{Binding UpdByName, Mode=OneWay}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="{x:Static lang:Lang.txtUpdateDtTitle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox IsEnabled="False" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding UpdDt, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}"/>
+                                <TextBox
+                                    IsEnabled="False"
+                                    Style="{StaticResource LabelTextBoxStyle}"
+                                    Text="{Binding UpdDt, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -1379,7 +1603,8 @@
                                         Margin="2"
                                         HorizontalContentAlignment="Center"
                                         VerticalContentAlignment="Center"
-                                        Background="#FF17b498" Command="{Binding DataContext.RoomRequestSaveCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                        Background="#FF17b498"
+                                        Command="{Binding DataContext.RoomRequestSaveCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <i:CallMethodAction
@@ -1448,7 +1673,8 @@
                                         HorizontalContentAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         Background="#FFF05050"
-                                        Style="{StaticResource StandardButtonStyle}">
+                                        Style="{StaticResource StandardButtonStyle}"
+                                        Command="{Binding DataContext.RoomRequestDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <i:CallMethodAction

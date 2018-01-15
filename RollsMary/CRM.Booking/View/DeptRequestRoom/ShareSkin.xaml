@@ -351,10 +351,13 @@
     </Style>
 
     <Style TargetType="{x:Type ScrollViewer}">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{x:Null}"/>
+        <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                    <Grid Background="{TemplateBinding Background}">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -367,7 +370,8 @@
                             Grid.Row="1"
                             Grid.Column="1"
                             Fill="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
-                        <ScrollContentPresenter
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollContentPresenter
                             x:Name="PART_ScrollContentPresenter"
                             Margin="{TemplateBinding Padding}"
                             CanContentScroll="{TemplateBinding CanContentScroll}"
@@ -375,6 +379,7 @@
                             CanVerticallyScroll="False"
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        </Border>
                         <ScrollBar
                             x:Name="PART_VerticalScrollBar"
                             Grid.Row="0"

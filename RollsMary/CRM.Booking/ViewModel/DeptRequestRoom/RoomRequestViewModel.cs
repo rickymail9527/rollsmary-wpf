@@ -73,6 +73,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
         }
 
+        public ICommand RoomRequestDeleteCommand {
+            get { return this.Binding_RelayCommand(CommandLst.DelCommand); }
+        }
+
         public override void Set_ViewModel() {
             this.FunctionCd = "DEPTREQUESTROOM";
         }
@@ -109,6 +113,32 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     }
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
+                }
+
+                _roomRequest.IsBusy = false;
+            }
+        }
+
+        public override bool Before_DelCommand() {
+            if (this.__editRoomRequest?.RowId <= 0) {
+                this.RoomRequestLst.Remove(this.__editRoomRequest);
+
+                return false;
+            }
+
+            return base.Before_DelCommand();
+        }
+
+        public async override void Run_DelCommand() {
+            // 定義臨時變量，防止異常保存，其他操作把__editRoomRequest清空了
+            var _roomRequest = this.__editRoomRequest;
+            if (_roomRequest?.IsBusy == false) {
+                _roomRequest.IsBusy = true;
+                var _rp = await Task.Factory.StartNew(() => this.SaveDeptRequestRoom(_roomRequest, 'D'));
+                if (_rp?.msg == "OK") {
+                    this.RoomRequestLst.Remove(_roomRequest);
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Delete Dept Request Room", _rp.msg));
                 }
 
                 _roomRequest.IsBusy = false;
@@ -154,15 +184,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void EditRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            if (roomRequest != null) {
-                if (roomRequest.IsEditabled) {
-                    roomRequest.IsEdit = true;
-                }
+            if (roomRequest?.IsEditabled == true) {
+                roomRequest.IsEdit = true;
             }
         }
 
         public void DeleteRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            this.RoomRequestLst.Remove(roomRequest);
+            this.__editRoomRequest = roomRequest;
         }
         #endregion
 

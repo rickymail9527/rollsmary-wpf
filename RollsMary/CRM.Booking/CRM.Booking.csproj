@@ -111,6 +111,7 @@
     <Compile Include="Helper\RoutedEventHandledAction.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\ValidatorUtil.cs" />
+    <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
     <Compile Include="Model\BaseRoomRequestModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />

@@ -33,9 +33,9 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Name="RootGrid">
-        <DockPanel Background="#FFEFEFEF">
+        <DockPanel Background="#FFEFEFEF" LastChildFill="True">
             <!--  Header  -->
-            <DockPanel
+            <!--<DockPanel
                 Height="55"
                 Background="{StaticResource TitleBrush}"
                 DockPanel.Dock="Top">
@@ -96,14 +96,18 @@
                         </Button.Style>
                     </Button>
                 </StackPanel>
-            </Grid>
-            <ScrollViewer Margin="20,18" HorizontalScrollBarVisibility="Disabled">
-                <Border
-                    Padding="20"
-                    Background="White"
-                    BorderBrush="#FFD4D4D4"
-                    BorderThickness="1">
-                    <DockPanel>
+            </Grid>-->
+
+            <Grid Margin="20,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ScrollViewer
+                HorizontalScrollBarVisibility="Disabled"
+                BorderBrush="#FFD4D4D4"
+                BorderThickness="1" Background="White" Padding="20">
+                    <DockPanel Grid.Row="0">
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                             <Button
                                 Width="90"
@@ -164,7 +168,7 @@
                                 Visibility="Hidden" />
                             <ListBox
                                 DockPanel.Dock="Right"
-                                ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}"                              
+                                ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}"
                                 SelectedItem="{Binding SelectedDept}">
                                 <ListBox.Resources>
                                     <Style TargetType="{x:Type ListBox}">
@@ -255,8 +259,10 @@
                             <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" />
                         </DockPanel>
                     </DockPanel>
-                </Border>
-            </ScrollViewer>
+                </ScrollViewer>
+                <ScrollBar Grid.Row="1" Orientation="Horizontal" ViewportSize="{Binding ElementName=RoomRequest, Path=ViewportWidth, Mode=OneWay}" Minimum="0" Maximum="{Binding ElementName=RoomRequest, Path=ScrollableWidth, Mode=OneWay}"
+                           Value="{Binding ElementName=RoomRequest, Path=HorizontalOffset, Mode=TwoWay}"/>
+            </Grid>
         </DockPanel>
     </Grid>
 </rolls:BaseCore>
