@@ -714,127 +714,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return lst;
         }
-
-        [HttpPost]//1.7 GetAgentGamingProductsV2
-        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
-
-            GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
-            List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
-
-            _rtn.Code = SuccessCode;
-            _rtn.Message = Success;
-
-            bool _isValid = true;
-            try {
-                //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
-                    _rtn.Code = ErrorCode;
-                    _rtn.Message = "Missing parameter: agent_codein; ";
-                    _isValid = false;
-                }
-
-                if (_isValid) {
-                    _list = _webApiInfo.SUNCRM_GetAgentRollingDtl(agent_codein, ref __errMsg);
-                    if (_list == null || _list.Count() == 0) {
-                        _rtn.Code = ErrorCode;
-                        _rtn.Message = ", Record Not Found";
-                    }
-
-                    _rtn.wHasAustralia = 'N';
-                    _rtn.wHasForeign = 'N'; ;
-                    _rtn.wHasKorea = 'N';
-                    _rtn.wHasMacau = 'N';
-                    _rtn.wHasManila = 'N';
-                    _rtn.wHasVietnam = 'N';
-                    _rtn.wHasCNY = 'N';
-
-                    if (_list.Where(s => s.wLocation == "australia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasAustralia = 'Y';
-                    if (_list.Where(s => s.wLocation == "foreign" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasForeign = 'Y';
-                    if (_list.Where(s => s.wLocation == "korea" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasKorea = 'Y';
-                    if (_list.Where(s => s.wLocation == "macau" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasMacau = 'Y';
-                    if (_list.Where(s => s.wLocation == "manila" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasManila = 'Y';
-                    if (_list.Where(s => s.wLocation == "vietnam" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasVietnam = 'Y';
-                    if (_list.Where(s => ((s.wHasCNY ?? 'N') == 'Y')).Any())
-                        _rtn.wHasCNY = 'Y';
-
-                    _rtn.wLastSixMonthsProductDetail = GetLastSixMonthsProductDetail(_list.Where(s => s.wYearMth != "").ToList());
-                    _rtn.wPastProductDetail = GetPastProductDetail(_list.Where(s => s.wYearMth == "").ToList());
-                    //_rtn.wPastProductDetail = Getproduct_detail_dataset(agent_codein);
-
-                }
-
-            } catch (Exception ex) {
-                _rtn.Code = ErrorCode;
-                _rtn.Message = ex.Message;
-            }
-
-            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETGAMINGPRODUCTSV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
-                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
-            return _rtn;
-        }
-
-        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
-            string msg = "";
-            List<lastSixMonthsProductDetail> lst = new List<lastSixMonthsProductDetail>();
-
-            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
-
-                lst.Add(new lastSixMonthsProductDetail() {
-                    wLocation = _m.wLocation,
-                    wYear = _m.wYearMth.Substring(0, 4),
-                    wMonth = _m.wYearMth.Substring(4, 2),
-                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
-                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
-                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
-                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
-                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
-                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
-                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
-                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
-                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
-                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
-                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
-                });
-            }
-
-
-            return lst;
-        }
-
-        public List<pastProductDetail> GetPastProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
-            string msg = "";
-            List<pastProductDetail> lst = new List<pastProductDetail>();
-
-            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
-
-                lst.Add(new pastProductDetail() {
-                    wLocation = _m.wLocation,
-                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
-                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
-                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
-                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
-                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
-                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
-                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
-                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
-                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
-                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
-                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
-                });
-            }
-
-
-            return lst;
-        }
-
         #endregion GetAgentGamingProducts
 
         #region 1.8 GetAgentExpenses
@@ -1354,7 +1233,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 lst.Add(new comment_list() {
                     wStatus = _m.wStatus,
                     wContent = _m.wContent,
-                    wCrtBy = _m.wCrtBy,
+                    wCrtBy = _m.wCrtCName,
                     wCrtDt = _m.wCrtDt,
                     wSubject = _m.wSubject,
                     wType = _m.wType,
@@ -2413,6 +2292,129 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
+
+        #region GetAgentGamingProductsV2
+        [HttpPost]//1.26 GetAgentGamingProductsV2
+        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
+
+            GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
+            List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetAgentRollingDtl(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn.wHasAustralia = 'N';
+                    _rtn.wHasForeign = 'N';
+                    _rtn.wHasKorea = 'N';
+                    _rtn.wHasMacau = 'N';
+                    _rtn.wHasManila = 'N';
+                    _rtn.wHasVietnam = 'N';
+                    _rtn.wHasCNY = 'N';
+
+                    if (_list.Where(s => s.wLocation == "australia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasAustralia = 'Y';
+                    if (_list.Where(s => s.wLocation == "foreign" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasForeign = 'Y';
+                    if (_list.Where(s => s.wLocation == "korea" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasKorea = 'Y';
+                    if (_list.Where(s => s.wLocation == "macau" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasMacau = 'Y';
+                    if (_list.Where(s => s.wLocation == "manila" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasManila = 'Y';
+                    if (_list.Where(s => s.wLocation == "vietnam" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasVietnam = 'Y';
+                    if (_list.Where(s => ((s.wHasCNY ?? 'N') == 'Y')).Any())
+                        _rtn.wHasCNY = 'Y';
+
+                    _rtn.wLastSixMonthsProductDetail = GetLastSixMonthsProductDetail(_list.Where(s => s.wYearMth != "").ToList());
+                    _rtn.wPastProductDetail = GetPastProductDetail(_list.Where(s => s.wYearMth == "").ToList());
+                    //_rtn.wPastProductDetail = Getproduct_detail_dataset(agent_codein);
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETGAMINGPRODUCTSV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
+            string msg = "";
+            List<lastSixMonthsProductDetail> lst = new List<lastSixMonthsProductDetail>();
+
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
+
+                lst.Add(new lastSixMonthsProductDetail() {
+                    wLocation = _m.wLocation,
+                    wYear = _m.wYearMth.Substring(0, 4),
+                    wMonth = _m.wYearMth.Substring(4, 2),
+                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
+                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
+                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
+                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
+                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
+                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
+                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
+                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
+                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
+                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
+                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
+                });
+            }
+
+
+            return lst;
+        }
+
+        public List<pastProductDetail> GetPastProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
+            string msg = "";
+            List<pastProductDetail> lst = new List<pastProductDetail>();
+
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
+
+                lst.Add(new pastProductDetail() {
+                    wLocation = _m.wLocation,
+                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
+                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
+                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
+                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
+                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
+                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
+                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
+                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
+                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
+                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
+                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
+                });
+            }
+
+
+            return lst;
+        }
+
+        #endregion GetAgentGamingProductsV2
 
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {

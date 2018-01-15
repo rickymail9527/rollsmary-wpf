@@ -78,12 +78,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
-        [JsonProperty(PropertyName = "requestUserId")]
-        public string wUsrId { get; set; }
+        //[JsonProperty(PropertyName = "requestUserId")]
+        //public string wUsrId { get; set; }
+        [JsonProperty(PropertyName = "requestUserRid")] //OP#15713
+        public long wUsrRid { get; set; }
         [JsonProperty(PropertyName = "category")]
         public string wExpCategory { get; set; }
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "regionCD")]
+        public string wRegionCD { get; set; }
     }
 
     public class EditActivityRt {
@@ -95,8 +99,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime wReminderDt { get; set; }
         [JsonProperty(PropertyName = "tripRowid")]
         public long wTripRid { get; set; }
-        [JsonProperty(PropertyName = "requestUserId")]
-        public string wUsrId { get; set; }
+        // [JsonProperty(PropertyName = "requestUserId")]
+        // public string wUsrId { get; set; }
+        [JsonProperty(PropertyName = "requestUserRid")] //OP#15713
+        public long wUsrRid { get; set; }
+
     }
 
     public class GetRptRollingSumRt {
@@ -419,6 +426,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wExpCategory { get; set; }
         [JsonProperty(PropertyName = "status")]
         public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "regionCD")]
+        public string wRegionCD { get; set; }
     }
 
     public class SetAgentDatingProcessRt {
