@@ -12040,7 +12040,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼.
+        ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼, 證件類型.
         /// </summary>
         public static string msgIsCertification {
             get {
