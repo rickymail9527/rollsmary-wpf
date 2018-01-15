@@ -784,6 +784,8 @@ namespace CRM.Booking.Service {
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt);
         #endregion
     }
 }

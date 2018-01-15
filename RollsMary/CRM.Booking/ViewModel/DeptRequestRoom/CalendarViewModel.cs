@@ -6,6 +6,7 @@ using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -160,20 +161,41 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public void LoadData() {
             GetDeptRoomCalendarSummaryRp _calendarSummaryRp = null;
-
+            GetEventLstForCalendarRp _eventLstForCalendar = null;
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
-                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.SelectedHotel?.KeyID)
-                    );
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.SelectedHotel?.KeyID),
+                        () => _eventLstForCalendar = this.LoadEventLstForCalendar()
+                        );
                 },
                 () => {
                     this.LoadCalendarSummaryCallback(_calendarSummaryRp);
+                    this.LoadGetEventLstForCalendarCallback(_eventLstForCalendar);
                 },
                 e => {
 
                 });
+        }
+
+        private GetEventLstForCalendarRp LoadEventLstForCalendar() {
+            var _rt = new GetEventLstForCalendarRt {
+                pStartDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[0].Date : DateTime.Now.Date,
+                pEndDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[this.Dates.Count() - 1].Date : DateTime.Now.Date,
+                pType = "MD"
+            };
+            return this.__bookingRepositoty.GetEventLstForCalendar(_rt);
+        }
+
+        private void LoadGetEventLstForCalendarCallback(GetEventLstForCalendarRp rp) {
+            this.Dates.Foreach(dates => dates.SpecialDay.Clear());
+            if (rp.wLst != null && rp.wLst.Count() > 0) {
+                foreach (var item in this.Dates) {
+                    List<SpecialDayModel> lst = rp.wLst.Where(result => result.wStartDate.Date <= item.Date && item.Date <= result.wEndDate.Date).Select(group => new SpecialDayModel { Color = group.wColorRGB, Date = item.Date, Title = group.wName }).ToList();
+                    item.SpecialDay.AddRange(lst);
+                }
+            }
         }
 
         private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(long? hotelRid) {

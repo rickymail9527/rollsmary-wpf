@@ -75,7 +75,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private DateTime __selectedDate = DateTime.Now.Date;
         public DateTime SelectedDate {
             get { return __selectedDate; }
-            set { this.SetValue(ref __selectedDate, value); }
+            set {
+                if (this.SetValue(ref __selectedDate, value)) {
+                    this.LoadData();
+                }
+            }
         }
 
         private Option __selectedHotel;

@@ -3440,6 +3440,11 @@ namespace CRM.Booking.Service {
                 return _client.GetDeptRequestRoomByRowId(pRt);
             }
         }
+        public GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetEventLstForCalendar(pRt);
+            }
+        }
         #endregion
     }
 }
