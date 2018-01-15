@@ -384,7 +384,7 @@ namespace RollsMary.Marker.ViewModel {
 
             //Create
             #region "Create"
-            foreach (var item in IOUSplitLst.OrderBy(o => o.RowID)) {
+            foreach (var item in IOUSplitLst.OrderByDescending(o => o.RowID)) {
 
                 if (_tmpRtnAmount > 0 || _tmpRtnPenaltyAmount > 0) {
                     _tmpRealRtnAmount = 0;
