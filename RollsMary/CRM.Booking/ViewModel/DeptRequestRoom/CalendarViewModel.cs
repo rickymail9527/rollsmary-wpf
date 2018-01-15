@@ -93,7 +93,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetRequestHotel(Option hotel) {
-            this.SelectedHotel = hotel;
+            if (this.SelectedHotel != hotel) {
+                this.SelectedHotel = hotel;
+                this.LoadData();
+            }
         }
 
         public void AddMonths(int months) {

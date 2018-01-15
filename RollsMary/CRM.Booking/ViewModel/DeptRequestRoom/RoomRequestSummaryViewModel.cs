@@ -2,7 +2,6 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.Booking.ViewModels;
 using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
@@ -36,36 +35,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                 }
                 return __pageVM;
-            }
-        }
-
-        private CalendarViewModel __calendarVM;
-        public CalendarViewModel CalendarVM {
-            get {
-                if (__calendarVM == null)
-                    __calendarVM = new CalendarViewModel();
-                return __calendarVM;
-            }
-        }
-
-        private RoomRequestSummaryViewModel __roomRequestSummaryVM;
-        public RoomRequestSummaryViewModel RoomRequestSummaryVM {
-            get {
-                if (__roomRequestSummaryVM == null)
-                    __roomRequestSummaryVM = new RoomRequestSummaryViewModel();
-
-                return __roomRequestSummaryVM;
-            }
-        }
-
-        private DeptRequestRoomViewModel __deptRequestRoomVM;
-        public DeptRequestRoomViewModel DeptRequestRoomVM {
-            get {
-                if (__deptRequestRoomVM == null) {
-                    __deptRequestRoomVM = new DeptRequestRoomViewModel();
-                }
-
-                return __deptRequestRoomVM;
             }
         }
 
@@ -114,12 +83,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __selectedHotel; }
             set {
                 if (this.SetValue(ref __selectedHotel, value)) {
-                    //this.CalendarVM.SelectedHotel = SelectedHotel;
-                    //this.CalendarVM.SetRequestDepartment(__deptCd);
-                    //this.RoomRequestSummaryVM.SetRequestDepartment(__deptCd);
-                    //this.CalendarVM.LoadData();
-                    //this.RoomRequestSummaryVM.LoadData();
-
+                    this.LoadData();
                 }
             }
         }
