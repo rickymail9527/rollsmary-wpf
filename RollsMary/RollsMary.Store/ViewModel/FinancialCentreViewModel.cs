@@ -2142,6 +2142,7 @@ namespace RollsMary.Store.ViewModel {
              //* 10. 存單提款額 = Amount
              //* 11. 還款額不能大過 Amount
              //* 12. 暫存未取 = Amount
+             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
 
              //* 66. ZZS1 不能用綜合提存月息
 
@@ -2253,6 +2254,23 @@ namespace RollsMary.Store.ViewModel {
                 if (wTotalWithDraw_IOUStore != Math.Round(UcAmountVM.wAmount) + Math.Round(UcAmountVM.wAmount_Win)) {
                     ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.global_txtIOUStore));
                     return false;
+                }
+            }
+
+            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB"
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                if (AreaType == "O") {
+                    if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode || (UcAmountVM_To.wAmount + UcAmountVM_To.wAmount_Win) != ((FinancialCentreModel)ParamIn).wAmount) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                        return false;
+                    }
+                } else {
+                    if (UcAmountVM.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode || (UcAmountVM.wAmount + UcAmountVM.wAmount_Win) != ((FinancialCentreModel)ParamIn).wAmount) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                        return false;
+                    }
                 }
             }
 

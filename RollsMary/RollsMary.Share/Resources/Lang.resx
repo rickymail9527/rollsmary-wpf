@@ -25036,4 +25036,7 @@
   <data name="txtIsForeginGrp" xml:space="preserve">
     <value>外團操作(是/否)</value>
   </data>
+  <data name="global_msgInputAmountOrCurrCodeError" xml:space="preserve">
+    <value>輸入金額/貨幣與出碼要求不相符</value>
+  </data>
 </root>
