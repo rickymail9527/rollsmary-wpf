@@ -2115,6 +2115,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_CancelCommand() {
             BookingTravelPackageResultData.wBookingStatus = UcDebitDateVM.Status = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             SetPassangerStatus();
             UcDebitDateVM.wCancelDate = DateTime.Now.Date;
             //if (ActionBookingTravelPackageResultData != null && ActionBookingTravelPackageResultData.pBookingTravelPackageResult != null)
@@ -2131,6 +2132,7 @@ namespace CRM.Booking.ViewModel {
             BookingTravelPackageResultData.wBookingStatus = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "C";
             //取消按金金額
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             if (!ValidateBookingTravelPackageObject() || !ValidateCommonBookingObject()) {
                 //如果缺少必填值 就返回原来的状态
                 BookingTravelPackageResultData.wBookingStatus = tempwBookingStatus;
@@ -2177,6 +2179,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_RefundCommand() {
             BookingTravelPackageResultData.wBookingStatus = UcDebitDateVM.Status = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "RF";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             SetPassangerStatus();
             UcDebitDateVM.wCancelDate = DateTime.Now;
             UcDebitDateVM.wCancelDebitDate = DateTime.Now;
@@ -2218,6 +2221,7 @@ namespace CRM.Booking.ViewModel {
 
                     BookingTravelPackageResultData.wBookingStatus = UcDebitDateVM.Status = ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "UQ";
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     SetPassangerStatus();
                     //if (ActionBookingTravelPackageResultData != null && ActionBookingTravelPackageResultData.pBookingTravelPackageResult != null)
                     //    LockUnLockFields(ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus);

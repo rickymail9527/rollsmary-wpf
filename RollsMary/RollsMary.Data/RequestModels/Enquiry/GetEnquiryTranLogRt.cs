@@ -35,5 +35,8 @@ namespace RollsMary.Data.RequestModels.Enquiry {
 
         [DataMember]
         public DateTime? pToDate { get; set; }
+
+        [DataMember]
+        public string pIsForeignGrp { get; set; }
     }
 }

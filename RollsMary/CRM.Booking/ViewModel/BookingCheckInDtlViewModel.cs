@@ -1387,6 +1387,7 @@ namespace CRM.Booking.ViewModel {
             SetPassangerStatus("CL");
             Status = ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UCDebitDateVM.Status = Status;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDt = DateTime.Now;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelBy = (long)LoginInfo.wUserRid;
@@ -1419,6 +1420,7 @@ namespace CRM.Booking.ViewModel {
             SetPassangerStatus("C");
             Status = ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "C";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             //if (ActionCheckInServiceDtlResultData != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult != null)
             //    LockUnlockProperty(ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus);
             UCDebitDateVM.IsOtherReasonVisible = false;
@@ -1458,6 +1460,7 @@ namespace CRM.Booking.ViewModel {
             SetPassangerStatus("RF");
             Status = ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "RF";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             UCDebitDateVM.Status = Status;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDt = DateTime.Now;
             ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDt = DateTime.Now;
@@ -1502,6 +1505,7 @@ namespace CRM.Booking.ViewModel {
             ActionCheckInServiceDtlResultData.pTicketCollectionResult.wIsCollected = "true";
             Status = ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "C";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             IsTicketCollectionEnabled = true;
             IsTicketCollectedEnable = true;
             ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
@@ -1534,6 +1538,7 @@ namespace CRM.Booking.ViewModel {
                     SetPassangerStatus("CL");
                     ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "UQ";
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     Status = "UQ";
                     UCDebitDateVM.Status = Status;
                     //if (ActionCheckInServiceDtlResultData != null && ActionCheckInServiceDtlResultData.pGetCheckInServiceResult != null) {

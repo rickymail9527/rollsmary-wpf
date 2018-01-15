@@ -1228,6 +1228,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelReasonEnable = true;
             BookingPickUpResultData.wBookingStatus = PickUpServicestatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == PickUpServicestatus).Title;
 
             //if (BookingPickUpResultData != null)
@@ -1261,6 +1262,7 @@ namespace CRM.Booking.ViewModel {
 
             PickUpServicestatus = "C";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             BookingPickUpResultData.wBookingStatus = PickUpServicestatus;
             StatusName = StatusLst.Find(x => x.Key == PickUpServicestatus).Title;
 
@@ -1343,6 +1345,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelReasonEnable = true;
             BookingPickUpResultData.wBookingStatus = PickUpServicestatus;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             StatusName = StatusLst.Find(x => x.Key == PickUpServicestatus).Title;
 
             //if (BookingPickUpResultData != null)
@@ -1386,6 +1389,7 @@ namespace CRM.Booking.ViewModel {
                     UCDebitDateVM.IsExpenseDateEnable = true;
                     BookingPickUpResultData.wBookingStatus = PickUpServicestatus;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     StatusName = StatusLst.Find(x => x.Key == PickUpServicestatus).Title;
 
                     //if (BookingPickUpResultData != null)

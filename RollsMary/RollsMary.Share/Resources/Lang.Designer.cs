@@ -28020,6 +28020,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 外團操作(是/否).
+        /// </summary>
+        public static string txtIsForeginGrp {
+            get {
+                return ResourceManager.GetString("txtIsForeginGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 海外廳佣金.
         /// </summary>
         public static string txtIsForeignComm {

@@ -25058,5 +25058,8 @@
   <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
     <value>場面V2(舊版)</value>
  </data>
+  <data name="txtIsForeginGrp" xml:space="preserve">
+    <value>外團操作(是/否)</value>
+  </data>
 
 </root>

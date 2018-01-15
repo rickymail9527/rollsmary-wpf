@@ -1162,6 +1162,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingResult.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             ActionBookingAirTicketResultData.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             //if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null)
             //    LockUnLockFields(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus);
             UCDebitDateVM.IsCancelVisible = true;
@@ -1176,6 +1177,7 @@ namespace CRM.Booking.ViewModel {
                 //取消按金金額
                 ActionBookingAirTicketResultData.pBookingResult.wDepositAmt = 0;
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
 
                 if (ValidateBooking() && UCDebitDateVM.ValidateCancelStatus(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus, Lang.wBookingAirTicket)) {
                     StatusName = "C";
@@ -1220,6 +1222,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_RefundCommand() {
             if (VerifyClientStatus("RF")) {
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 if (MessageBox.Show(Lang.msg_ConfirmRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                     //如果是因為客戶狀態全部變為退款導致的大單退款，則只需要執行這個邏輯
                     Refund();
@@ -1271,6 +1274,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_UnqualifiedCommand() {
             if (this.BookingResultData?.RowID > 0) {
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                 var _result = new GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
                     wBookingRid = this.BookingResultData.RowID,

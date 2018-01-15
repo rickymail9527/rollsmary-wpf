@@ -1360,6 +1360,7 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             //if (BookingFerryResultData != null)
             //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
 
@@ -1375,6 +1376,7 @@ namespace CRM.Booking.ViewModel {
             if (BeforeSaveBookingResult() && BeforeSaveBookingFerryResult() && UCDebitDateVM.ValidateCancelStatus(BookingFerryResultData.wBookingStatus, Lang.wBookingFerry)) {
                 //取消按金金額
                 UcStrCounterAndAccountVM.wDepositAmt = 0;
+                UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
 
                 //if (BookingFerryResultData != null)
                 //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
@@ -1431,6 +1433,7 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             BookingResultData.wOtherReason = UCDebitDateVM.wOtherReason;
             UcStrCounterAndAccountVM.wDepositAmt = 0;
+            UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             //if (BookingFerryResultData != null)
             //    LockUnLockFields(BookingFerryResultData.wBookingStatus);
 
@@ -1486,6 +1489,7 @@ namespace CRM.Booking.ViewModel {
                     // BookingFerryResultData.wStatusName = "Unqualified";
                     UCDebitDateVM.Status = BookingFerryResultData.wBookingStatus;
                     UcStrCounterAndAccountVM.wDepositAmt = 0;
+                    UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
                     UCDebitDateVM.IsOtherReasonVisible = false;
                     UCDebitDateVM.IsCancelVisible = false;
                 }
