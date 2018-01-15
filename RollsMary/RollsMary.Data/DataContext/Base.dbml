@@ -2326,28 +2326,6 @@
       <Column Name="wShift" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummaryPhoto" Method="GetAgentSummaryPhoto">
-    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetAgentSummaryPhotoResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCalendarInfo" Method="GetCalendarInfo">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetCalendarInfoResult">
@@ -2489,14 +2467,6 @@
       <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetMDBossPhoto_ByAgentCodeIn" Method="GetMDBossPhoto_ByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetMDBossPhoto_ByAgentCodeInResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wMDBossAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetTeamMemberList_Base" Method="GetTeamMemberList_Base">
@@ -3387,6 +3357,42 @@
       <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummaryPhoto" Method="GetAgentSummaryPhoto">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSizeType" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetAgentSummaryPhotoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefTable" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileDataStreamID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wDocName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSysRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDBossPhoto_ByAgentCodeIn" Method="GetMDBossPhoto_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSizeType" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetMDBossPhoto_ByAgentCodeInResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDBossAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSizeType" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

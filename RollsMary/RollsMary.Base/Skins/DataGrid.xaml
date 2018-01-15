@@ -93,7 +93,7 @@
 
     </Style>
 
-    <Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}">
+    <!--<Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
@@ -133,7 +133,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
 
 
-    </Style>
+    </Style>-->
 
     <Style x:Key="DataGridRow_MD" TargetType="{x:Type DataGridRow}">
         <!--<Setter Property="Background" Value="#ffffff" />-->

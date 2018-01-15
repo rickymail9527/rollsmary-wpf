@@ -1338,7 +1338,7 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (CustWinLossData.wIsCertification == 'Y' && string.IsNullOrEmpty(CustWinLossData.wIDNo) && string.IsNullOrEmpty(CustWinLossData.wIDType)) {
+            if (CustWinLossData.wIsCertification == 'Y' && (string.IsNullOrEmpty(CustWinLossData.wIDNo) || string.IsNullOrEmpty(CustWinLossData.wIDType))) {
                 ShowMessage(DialogType.Error, Lang.msgIsCertification);
                 return false;
             }

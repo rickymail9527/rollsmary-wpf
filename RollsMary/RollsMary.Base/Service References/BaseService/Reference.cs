@@ -1192,6 +1192,9 @@ namespace RollsMary.Base.BaseService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pSizeTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -1201,6 +1204,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((this.pSizeTypeField.Equals(value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
                 }
             }
         }
@@ -2867,16 +2883,18 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt_Base", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryPhotoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetChipTran_Base_ByGuidRt))]
-    public partial class GetByRowIdRt_Base : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentSummaryPhotoRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSizeTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2901,35 +2919,25 @@ namespace RollsMary.Base.BaseService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSizeType {
+            get {
+                return this.pSizeTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSizeTypeField, value) != true)) {
+                    this.pSizeTypeField = value;
+                    this.RaisePropertyChanged("pSizeType");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetChipTran_Base_ByGuidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
-    [System.SerializableAttribute()]
-    public partial class GetChipTran_Base_ByGuidRt : RollsMary.Base.BaseService.GetByRowIdRt_Base {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGuidField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGuid {
-            get {
-                return this.pGuidField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
-                    this.pGuidField = value;
-                    this.RaisePropertyChanged("pGuid");
-                }
             }
         }
     }
@@ -5042,6 +5050,75 @@ namespace RollsMary.Base.BaseService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt_Base", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetChipTran_Base_ByGuidRt))]
+    public partial class GetByRowIdRt_Base : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetChipTran_Base_ByGuidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetChipTran_Base_ByGuidRt : RollsMary.Base.BaseService.GetByRowIdRt_Base {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGuidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGuid {
+            get {
+                return this.pGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
+                    this.pGuidField = value;
+                    this.RaisePropertyChanged("pGuid");
+                }
             }
         }
     }
@@ -23779,10 +23856,16 @@ namespace RollsMary.Base.BaseService {
         private System.Guid wFileDataStreamIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -23930,6 +24013,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wRefRID {
             get {
                 return this.wRefRIDField;
@@ -23951,6 +24047,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wRefTableField, value) != true)) {
                     this.wRefTableField = value;
                     this.RaisePropertyChanged("wRefTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
                 }
             }
         }
@@ -29898,7 +30007,13 @@ namespace RollsMary.Base.BaseService {
         private System.Data.Linq.Binary wFileDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMDBossAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -29937,6 +30052,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wMDBossAgentCodeIn {
             get {
                 return this.wMDBossAgentCodeInField;
@@ -29945,6 +30073,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMDBossAgentCodeInField, value) != true)) {
                     this.wMDBossAgentCodeInField = value;
                     this.RaisePropertyChanged("wMDBossAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
                 }
             }
         }
@@ -57977,10 +58118,10 @@ namespace RollsMary.Base.BaseService {
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.OnlyMsgRp_Base> SetCalendarInfoAsync(RollsMary.Base.BaseService.SetCalendarInfoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentSummaryPhoto", ReplyAction="http://tempuri.org/IBaseService/GetAgentSummaryPhotoResponse")]
-        RollsMary.Base.BaseService.GetAgentSummaryPhotoRp GetAgentSummaryPhoto(RollsMary.Base.BaseService.GetByRowIdRt_Base pRt);
+        RollsMary.Base.BaseService.GetAgentSummaryPhotoRp GetAgentSummaryPhoto(RollsMary.Base.BaseService.GetAgentSummaryPhotoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentSummaryPhoto", ReplyAction="http://tempuri.org/IBaseService/GetAgentSummaryPhotoResponse")]
-        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSummaryPhotoRp> GetAgentSummaryPhotoAsync(RollsMary.Base.BaseService.GetByRowIdRt_Base pRt);
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSummaryPhotoRp> GetAgentSummaryPhotoAsync(RollsMary.Base.BaseService.GetAgentSummaryPhotoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetFunctionSearchPanel", ReplyAction="http://tempuri.org/IBaseService/GetFunctionSearchPanelResponse")]
         RollsMary.Base.BaseService.GetFunctionSearchPanelRp GetFunctionSearchPanel(RollsMary.Base.BaseService.GetFunctionSearchPanelRt pRt);
@@ -58896,11 +59037,11 @@ namespace RollsMary.Base.BaseService {
             return base.Channel.SetCalendarInfoAsync(pRt);
         }
         
-        public RollsMary.Base.BaseService.GetAgentSummaryPhotoRp GetAgentSummaryPhoto(RollsMary.Base.BaseService.GetByRowIdRt_Base pRt) {
+        public RollsMary.Base.BaseService.GetAgentSummaryPhotoRp GetAgentSummaryPhoto(RollsMary.Base.BaseService.GetAgentSummaryPhotoRt pRt) {
             return base.Channel.GetAgentSummaryPhoto(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSummaryPhotoRp> GetAgentSummaryPhotoAsync(RollsMary.Base.BaseService.GetByRowIdRt_Base pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentSummaryPhotoRp> GetAgentSummaryPhotoAsync(RollsMary.Base.BaseService.GetAgentSummaryPhotoRt pRt) {
             return base.Channel.GetAgentSummaryPhotoAsync(pRt);
         }
         

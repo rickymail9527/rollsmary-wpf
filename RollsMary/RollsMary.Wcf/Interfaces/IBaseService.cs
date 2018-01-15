@@ -680,7 +680,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryPhoto")]
-        GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+        GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

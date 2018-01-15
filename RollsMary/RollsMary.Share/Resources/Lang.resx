@@ -24836,7 +24836,7 @@
   <value>ID號碼</value>
 </data>
   <data name="msgIsCertification" xml:space="preserve">
-  <value>如實名登記, 必須填入ID號碼</value>
+  <value>如實名登記, 必須填入ID號碼, 證件類型</value>
 </data>
   <data name="txtCustomerIDNo" xml:space="preserve">
   <value>客人ID</value>
