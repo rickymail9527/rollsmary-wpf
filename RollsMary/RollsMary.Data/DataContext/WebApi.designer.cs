@@ -3892,13 +3892,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<GetUsrSMSTel_ByUser_WebApiResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCodeIn")]
-		public ISingleResult<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pSearchParam)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSearchParam);
-			return ((ISingleResult<SUNCRM_GetAgentCodeInResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentListForSMS_Label")]
 		public ISingleResult<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pSearchKeyword)
 		{
@@ -3946,6 +3939,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetAgentRollingDtlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCodeIn")]
+		public ISingleResult<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pSearchParam, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSearchParam, pUsrId);
+			return ((ISingleResult<SUNCRM_GetAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -148393,86 +148393,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 	}
 	
-	public partial class SUNCRM_GetAgentCodeInResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCName;
-		
-		private string _wMDBOSS_CName;
-		
-		public SUNCRM_GetAgentCodeInResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBOSS_CName", DbType="NVarChar(30)")]
-		public string wMDBOSS_CName
-		{
-			get
-			{
-				return this._wMDBOSS_CName;
-			}
-			set
-			{
-				if ((this._wMDBOSS_CName != value))
-				{
-					this._wMDBOSS_CName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNCRM_GetAgentListForSMS_LabelResult
 	{
 		
@@ -150450,6 +150370,104 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wHasCNY != value))
 				{
 					this._wHasCNY = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentCodeInResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wMDBOSS_CName;
+		
+		private char _wIsResponsibleAgent;
+		
+		public SUNCRM_GetAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBOSS_CName", DbType="NVarChar(30)")]
+		public string wMDBOSS_CName
+		{
+			get
+			{
+				return this._wMDBOSS_CName;
+			}
+			set
+			{
+				if ((this._wMDBOSS_CName != value))
+				{
+					this._wMDBOSS_CName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsResponsibleAgent", DbType="Char(1) NOT NULL")]
+		public char wIsResponsibleAgent
+		{
+			get
+			{
+				return this._wIsResponsibleAgent;
+			}
+			set
+			{
+				if ((this._wIsResponsibleAgent != value))
+				{
+					this._wIsResponsibleAgent = value;
 				}
 			}
 		}

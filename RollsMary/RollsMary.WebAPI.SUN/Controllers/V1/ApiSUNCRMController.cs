@@ -104,7 +104,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    _list = _webApiInfo.SUNCRM_GetAgentCodeIn(agent_query_key, ref __errMsg);
+                    _list = _webApiInfo.SUNCRM_GetAgentCodeIn(agent_query_key, user_id, ref __errMsg);
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
@@ -115,7 +115,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentCodeIn = _m.wAgentCodeIn,
                             wAgentCode_Display = _m.wAgentCode_Display,
                             wCName = _m.wCName,
-                            wMDBOSS_CName = _m.wMDBOSS_CName
+                            wMDBOSS_CName = _m.wMDBOSS_CName,
+                            wIsResponsibleAgent = _m.wIsResponsibleAgent
                         });
 
                     }

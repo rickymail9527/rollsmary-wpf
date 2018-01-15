@@ -115,6 +115,7 @@
     <Compile Include="ViewModel\MDContactNotesViewModel.cs" />
     <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
     <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
+    <Compile Include="ViewModel\PlaceV2ViewModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerAddTravelModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerTravelMeetUpViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -153,6 +154,9 @@
     </Compile>
     <Compile Include="View\PlaceCustDtlViewV2.xaml.cs">
       <DependentUpon>PlaceCustDtlViewV2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PlaceV2View.xaml.cs">
+      <DependentUpon>PlaceV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PopUp\PopUpCustomerAddTravelView.xaml.cs">
       <DependentUpon>PopUpCustomerAddTravelView.xaml</DependentUpon>
@@ -447,6 +451,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetCustWinLossTran_MDAgentTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetDocumentByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -626,6 +633,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PlaceCustDtlViewV2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PlaceV2View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

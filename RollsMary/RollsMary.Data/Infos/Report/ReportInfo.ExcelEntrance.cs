@@ -1167,6 +1167,12 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
+
+                case "RMARKERIOULOANDAYRPT":
+                    _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
+                    break;
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

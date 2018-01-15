@@ -45,6 +45,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "is_responsible_agent")]
+        public char wIsResponsibleAgent { get; set; }
     }
 
     #region GetAgentProfile
