@@ -166,7 +166,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private async void LoadDeptResponseRoom() {
             var _rt = new GetDeptResponseRoomLstRt {
-                pRequestNo = this.RequestNo
+                pDeptReqRoomRid = this.DeptRequestRoomRid
             };
 
             try {
