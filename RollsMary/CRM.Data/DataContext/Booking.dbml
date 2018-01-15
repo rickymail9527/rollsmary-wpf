@@ -6771,30 +6771,6 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptResponseRoomLst" Method="GetDeptResponseRoomLst">
-    <Parameter Name="pRequestNo" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetDeptResponseRoomLstResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wBigBedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wTwinBedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wSetRoomCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wRepStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRoomRequestSummaryLst" Method="GetRoomRequestSummaryLst">
     <Parameter Name="pDeptCode" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
@@ -6930,6 +6906,30 @@
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wIsDownLevel" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptResponseRoomLst" Method="GetDeptResponseRoomLst">
+    <Parameter Name="pDeptReqRoomRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetDeptResponseRoomLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBigBedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTwinBedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSetRoomCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRepStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

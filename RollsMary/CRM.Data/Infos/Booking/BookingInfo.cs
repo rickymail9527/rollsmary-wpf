@@ -5660,7 +5660,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptResponseRoomLst(pRt.pRequestNo).ToList();
+                    list = dc.GetDeptResponseRoomLst(pRt.pDeptReqRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
