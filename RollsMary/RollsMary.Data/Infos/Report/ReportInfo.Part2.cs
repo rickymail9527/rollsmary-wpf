@@ -1296,6 +1296,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptAccQueFormDataSumResult> GetRptAccQueFormDataSum(DateTime? pFromDate, DateTime? pToDate, int? pVersion, string pCompNo, string pQ1Ans,
+            string pQ2Ans, string pQ3Ans, string pQ4Ans, string pQ5Ans) {
+            try {
+                List<GetRptAccQueFormDataSumResult> _return = null;
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAccQueFormDataSum(_XMLCompNo, pFromDate, pToDate, pVersion, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pDate) {
             try {
                 List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;

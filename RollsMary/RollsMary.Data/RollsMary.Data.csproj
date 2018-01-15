@@ -730,6 +730,7 @@
     <Compile Include="Infos\Report\OperateReport\ExRptOperateTranCustEnquiryReport.cs" />
     <Compile Include="Infos\Report\OtherReport\AtRptAccQueFormReportByDate.cs" />
     <Compile Include="Infos\Report\OtherReport\ExMDShiftUsrTemplate.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAccQueFormDataSum.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentExpWithoutRollingList.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentData.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentInfo.cs" />

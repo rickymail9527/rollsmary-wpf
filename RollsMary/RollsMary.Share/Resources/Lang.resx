@@ -25062,4 +25062,7 @@
     <value>外團操作(是/否)</value>
   </data>
 
+  <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
+    <value>開戶問卷調查結果報表</value>
+  </data>
 </root>
