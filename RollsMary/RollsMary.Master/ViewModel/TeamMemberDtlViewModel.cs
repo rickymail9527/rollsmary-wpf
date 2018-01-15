@@ -85,10 +85,17 @@ namespace RollsMary.Master.ViewModel {
 
             get { return (Team != null) ? Team.wDept.ToString() : "0"; }
             set {
+                IsMDGroupVis = Visibility.Collapsed;
+                IsOtherGroupVis = Visibility.Visible;
+                if (SysInfo.Department.Where(s => s.RowID == Convert.ToInt64(value)).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP")) {
+                    IsMDGroupVis = Visibility.Visible;
+                    IsOtherGroupVis = Visibility.Collapsed;
+                }
                 Team.wDept = Convert.ToInt64(value);
                 //DeptName = DepartmentLst.Options.Single(v => v.Key.Equals(value)).Title;
                 if (!value.Equals("0"))
                     DeptName = CRMDeptLst.Options.Single(v => v.Key.Equals(value)).Title;
+
                 RaisePropertyChanged("DeptRID");
 
                 MemberListData.ToList().ForEach(m => this.RemoveMember(m));
@@ -175,6 +182,11 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
                 return false;
 
+            } else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
+                //Group ID is wrong.
+                Team.wGroupID = string.Empty;
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                return false;
             } else if (Team.wSunPeopleID == null || string.IsNullOrEmpty(Team.wSunPeopleID.Trim())) {
                 //Group ID is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));
@@ -267,9 +279,6 @@ namespace RollsMary.Master.ViewModel {
             Name = Name ?? wSearchText;
             IsBusy = true;
             try {
-                IsMDGroupVis = Visibility.Collapsed;
-                IsOtherGroupVis = Visibility.Visible;
-
                 //GetNonTeamMemberListRp _u = await _repository.GetNonTeamMemberListAsync(new GetNonTeamMemberListRt { pTeamID = ParamIn.bRowID,pDeptCode = DeptCode });
                 GetNonTeamMemberListRp _u = await _repository.GetNonTeamMemberListAsync(new GetNonTeamMemberListRt { pName = Name, pTeamID = ParamIn.bRowID, pDeptRid = Convert.ToInt64(DeptRID) });
 
@@ -279,13 +288,6 @@ namespace RollsMary.Master.ViewModel {
                     ////Move that row between tables
 
                     string _dept = NonMemberListData.Select(s => s.wDept).FirstOrDefault();
-
-                    if (_dept == "DEVELOP") {
-                        Team.wGroupID = "";
-
-                        IsMDGroupVis = Visibility.Visible;
-                        IsOtherGroupVis = Visibility.Collapsed;
-                    }
                 } else {
                     NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>();
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);

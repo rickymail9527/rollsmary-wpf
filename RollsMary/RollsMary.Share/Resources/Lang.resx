@@ -274,7 +274,7 @@
     <value>已解鎖</value>
   </data>
   <data name="action_RESET_PWD_type" xml:space="preserve">
-    <value>修改密碼</value>
+    <value>重置密碼</value>
   </data>
   <data name="action_RESET_type" xml:space="preserve">
     <value>重置</value>
@@ -25068,4 +25068,7 @@
   <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
     <value>開戶問卷調查結果報表</value>
   </data>
+  <data name="txtMDChartSpecialIdentity" xml:space="preserve">
+  <value>特殊性質比例圖</value>
+</data>
 </root>
