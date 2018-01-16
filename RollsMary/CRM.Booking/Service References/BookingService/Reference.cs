@@ -24219,6 +24219,9 @@ namespace CRM.Booking.BookingService {
         private int wDayOfStayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDeptReqRoomRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24229,9 +24232,6 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRepStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRequestNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRoomRidField;
@@ -24330,6 +24330,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDeptReqRoomRid {
+            get {
+                return this.wDeptReqRoomRidField;
+            }
+            set {
+                if ((this.wDeptReqRoomRidField.Equals(value) != true)) {
+                    this.wDeptReqRoomRidField = value;
+                    this.RaisePropertyChanged("wDeptReqRoomRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wEndDate {
             get {
                 return this.wEndDateField;
@@ -24377,19 +24390,6 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wRepStatusField, value) != true)) {
                     this.wRepStatusField = value;
                     this.RaisePropertyChanged("wRepStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRequestNo {
-            get {
-                return this.wRequestNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRequestNoField, value) != true)) {
-                    this.wRequestNoField = value;
-                    this.RaisePropertyChanged("wRequestNo");
                 }
             }
         }
@@ -49908,6 +49908,9 @@ namespace CRM.Booking.BookingService {
         private int wDayOfStayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDeptReqRoomRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49921,9 +49924,6 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRepStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRequestNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomNameField;
@@ -50025,6 +50025,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wDeptReqRoomRid {
+            get {
+                return this.wDeptReqRoomRidField;
+            }
+            set {
+                if ((this.wDeptReqRoomRidField.Equals(value) != true)) {
+                    this.wDeptReqRoomRidField = value;
+                    this.RaisePropertyChanged("wDeptReqRoomRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wEndDate {
             get {
                 return this.wEndDateField;
@@ -50085,19 +50098,6 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wRepStatusField, value) != true)) {
                     this.wRepStatusField = value;
                     this.RaisePropertyChanged("wRepStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRequestNo {
-            get {
-                return this.wRequestNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRequestNoField, value) != true)) {
-                    this.wRequestNoField = value;
-                    this.RaisePropertyChanged("wRequestNo");
                 }
             }
         }

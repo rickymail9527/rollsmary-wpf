@@ -209,7 +209,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadDeptResponseRoomCallback(GetDeptResponseRoomLstRp rp) {
             if (rp?.msg == "OK") {
-                this.RoomResponseLst.Remove(item => item.RowId > 0 || !string.IsNullOrWhiteSpace(item.RequestNo));
+                this.RoomResponseLst.Remove(item => item.RowId > 0);
                 if (rp.wLst?.Length > 0) {
                     var list = rp.wLst.Select(result => this.ConvertToRoomResponseModel(result)).Where(item => item != null);
                     this.RoomResponseLst.AddRange(list);
@@ -237,6 +237,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 RowID = pActionType == 'I' ? 0 : pRoomResponse.RowId,
                 wHotelRid = pRoomResponse.HotelRid ?? 0,
                 wRoomRid = pRoomResponse.RoomTypeRid ?? 0,
+                wDeptReqRoomRid = pActionType == 'I' ? this.DeptRequestRoomRid : pRoomResponse.DeptRequestRoomRid,
                 wBigBedCount = pRoomResponse.BigBedRoomAmt,
                 wTwinBedCount = pRoomResponse.DoubleBedRoomAmt,
                 wSetRoomCount = pRoomResponse.SuiteRoomAmt,
@@ -245,7 +246,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wEndDate = pRoomResponse.CheckOutDate,
                 wRemark = pRoomResponse.Remark,
                 wRepStatus = pRoomResponse.ResponseStatus ?? "P",
-                wRequestNo = pActionType == 'I' ? this.RequestNo : pRoomResponse.RequestNo,
                 wStatus = pActionType == 'I' ? "A" : pRoomResponse.Status,
                 wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : pRoomResponse.CrtByRid,
                 wCrtDt = pActionType == 'I' ? DateTime.Now : pRoomResponse.CrtDt,
@@ -255,9 +255,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private RoomResponseModel ConvertToRoomResponseModel(GetDeptResponseRoomLstResult pResult) {
-            return pResult == null ? null : new RoomResponseModel(0) {
+            return pResult == null ? null : new RoomResponseModel(pResult.wDeptReqRoomRid) {
                 RowId = pResult.RowID,
-                RequestNo = pResult.wRequestNo,
                 BigBedRoomAmt = pResult.wBigBedCount ?? 0,
                 DoubleBedRoomAmt = pResult.wTwinBedCount ?? 0,
                 SuiteRoomAmt = pResult.wSetRoomCount ?? 0,
