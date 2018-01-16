@@ -216,7 +216,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.PageVM.TotalRecord = rp.wLst.GroupBy(item => new { item.wHotelRid, item.wHotelName }).Count();
             } else {
                 this.PageVM.TotalRecord = 0;
-                this.PageVM.PageNum = 1;
+                this.PageVM.PageNum = 0;
             }
         }
 

@@ -8,7 +8,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set {
                 __pageNum = value;
                 // 無論頁碼值是否改變，都執行此語句
-                if (value > 0 && value <= (this.TotalRecord * 1.0 / this.PageSize))
+                if (value > 0)
                     this.NotifyPropertyChanged(nameof(PageNum));
             }
         }
