@@ -1674,5 +1674,51 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "rollingAndCreditRatio")]
         public decimal wRollingAndCreditRatio { get; set; }
     }
+    public class AgentSavingHistoryRecordModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        public AgentSavingHistoryRecordModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentSavingHistoryList {
+        [JsonProperty(PropertyName = "rownum")]
+        public int? wRowNum { get; set; }
+
+        [JsonProperty(PropertyName = "datetime")]
+        public DateTime? wDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+        [JsonProperty(PropertyName = "relateAccount")]
+        public string wRelateAccount { get; set; }
+
+        [JsonProperty(PropertyName = "balanceDetail")]
+        public List<BalanceDetailModel> wBalanceDetailList { get; set; }
+    }
+    public class BalanceDetailModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+    }
+
 }
 

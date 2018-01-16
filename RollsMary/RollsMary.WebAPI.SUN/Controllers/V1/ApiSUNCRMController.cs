@@ -1563,7 +1563,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var wMainCatLst = rst.Select
                 (x => new {
-                    x.wCategory, x.wCategoryName, x.wIsNegative
+                    x.wCategory,
+                    x.wCategoryName,
+                    x.wIsNegative
                 }).Distinct().ToList();
 
 
@@ -1590,7 +1592,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var SubList = rst.Select
                 (x => new {
-                    x.wItemType, x.wItemName, x.wSeqNo
+                    x.wItemType,
+                    x.wItemName,
+                    x.wSeqNo
                 }).Distinct().OrderBy(o => o.wSeqNo).ToList();
 
 
@@ -1662,8 +1666,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var wMainCatLst = rst.Select
                 (x => new {
-                    x.wPurchaseDateTime, x.wPurchaseLotNo, x.wWarehouseName,
-                    x.wStatus, x.wUpdDt, x.wUpdByName
+                    x.wPurchaseDateTime,
+                    x.wPurchaseLotNo,
+                    x.wWarehouseName,
+                    x.wStatus,
+                    x.wUpdDt,
+                    x.wUpdByName
                 }).Distinct().ToList();
 
 
@@ -2300,7 +2308,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 1.25 GetAgentPerformanceV2
-        [HttpPost] //1.25 GetAgentPerformanceV2
+        [HttpPost, HttpGet] //1.25 GetAgentPerformanceV2
         public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
             List<SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
@@ -2413,6 +2421,83 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
+        #region 1.25 GetAgentSavingHistoryRecord
+        [HttpPost, HttpGet] //1.25GetAgentSavingHistoryRecord
+        public AgentSavingHistoryRecordModel GetAgentSavingHistoryRecord(string token, string user_id, string agent_codein) {
+
+            AgentSavingHistoryRecordModel _rtn = new AgentSavingHistoryRecordModel();
+            List<SUNCRM_GetAgentSavingHistoryResult> _list = new List<SUNCRM_GetAgentSavingHistoryResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+
+                    _list = _webApiInfo.SUNCRM_GetAgentSavingHistory(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wLst = GetAgentSavingHistorydataset(_list);
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETSAVINGHISTORYRECORD", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<AgentSavingHistoryList> GetAgentSavingHistorydataset(List<SUNCRM_GetAgentSavingHistoryResult> list) {
+
+            List<AgentSavingHistoryList> _rtnLst = new List<AgentSavingHistoryList>();
+            if (list != null && list.Count() > 0) {
+
+                _rtnLst = (from o in list
+                           where o.wRecordType == "RECORD"
+                           select new AgentSavingHistoryList() {
+                               wRowNum = o.wRowNum,
+                               wAmount = o.wAmount,
+                               wCurrencyCode = o.wCurrCode,
+                               wDateTime = o.wCurDateTime,
+                               wRelateAccount = o.wRelateAccount,
+                               wType = o.wType
+
+                           }).ToList();
+
+                foreach (AgentSavingHistoryList item in _rtnLst) {
+                    item.wBalanceDetailList = (from o in list
+                                               where o.wRecordType == "BALANCE" && o.wRowNum == item.wRowNum
+                                               select new BalanceDetailModel() {
+                                                   wAmount = o.wAmount,
+                                                   wCurrencyCode = o.wCurrCode,
+                                               }).ToList();
+                }
+
+            }
+
+
+            return _rtnLst;
+        }
+
+        #endregion
+
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
             string pMsg = string.Empty;
@@ -2440,6 +2525,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 throw ex;
             }
             #endregion
+
+
         }
     }
 }
