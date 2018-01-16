@@ -1710,7 +1710,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "balanceDetail")]
         public List<BalanceDetailModel> wBalanceDetailList { get; set; }
     }
-    public class BalanceDetailModel : SUNApiResponseBase {
+    public class BalanceDetailModel {
 
         [JsonProperty(PropertyName = "currencyCode")]
         public string wCurrencyCode { get; set; }
