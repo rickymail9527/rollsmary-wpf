@@ -1902,7 +1902,7 @@ namespace RollsMary.Place.ViewModel {
 
             if (((GetRollTranInForPlaceByCageV2Result)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetRollTranInForPlaceByCageV2Result)pData).wAgentCodeIn, pSizeType = 'O' });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetRollTranInForPlaceByCageV2Result)pData).wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
                     ((GetRollTranInForPlaceByCageV2Result)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true, ((GetRollTranInForPlaceByCageV2Result)pData).wAgentCodeIn);
                 } else {
