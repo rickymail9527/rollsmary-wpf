@@ -1,16 +1,5 @@
 ﻿namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentNewAssignList_MDDResult {
-        //private BitmapImage _wMDBossPhotoImage;
-        //public BitmapImage wMDBossPhotoImage {
-        //    get {
-
-        //        return _wMDBossPhotoImage;
-        //    }
-        //    set {
-        //        _wMDBossPhotoImage = value;
-        //    }
-        //}
-
 
         public string wPhotoStrokeColor {
             get {

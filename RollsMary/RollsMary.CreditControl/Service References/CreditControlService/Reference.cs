@@ -12149,6 +12149,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<char> wIsAlmostDueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOverdueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12174,6 +12177,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPenaltyHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlaceCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
@@ -12422,6 +12428,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wIsOverdue {
             get {
                 return this.wIsOverdueField;
@@ -12534,6 +12553,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wPenaltyHKDField.Equals(value) != true)) {
                     this.wPenaltyHKDField = value;
                     this.RaisePropertyChanged("wPenaltyHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlaceCustCName {
+            get {
+                return this.wPlaceCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlaceCustCNameField, value) != true)) {
+                    this.wPlaceCustCNameField = value;
+                    this.RaisePropertyChanged("wPlaceCustCName");
                 }
             }
         }
@@ -24961,7 +24993,13 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wIOUTypeDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCertificationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsVoidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlaceCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
@@ -25225,6 +25263,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCertification {
+            get {
+                return this.wIsCertificationField;
+            }
+            set {
+                if ((this.wIsCertificationField.Equals(value) != true)) {
+                    this.wIsCertificationField = value;
+                    this.RaisePropertyChanged("wIsCertification");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIsVoid {
             get {
                 return this.wIsVoidField;
@@ -25233,6 +25284,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wIsVoidField, value) != true)) {
                     this.wIsVoidField = value;
                     this.RaisePropertyChanged("wIsVoid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlaceCustCName {
+            get {
+                return this.wPlaceCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlaceCustCNameField, value) != true)) {
+                    this.wPlaceCustCNameField = value;
+                    this.RaisePropertyChanged("wPlaceCustCName");
                 }
             }
         }

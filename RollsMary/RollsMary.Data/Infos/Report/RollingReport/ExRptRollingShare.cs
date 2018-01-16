@@ -55,8 +55,8 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //戶口開場資料查詢
 
                 _ws.Cells["A1"].Value = pTDate.Value.ToString(ConstantString.STR_DATE) + Lang.rRollingDesc;
-                _ws.Cells["L2"].Value = __compMainName;
-                _ws.Cells["N2"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["K2"].Value = __compMainName;
+                _ws.Cells["M2"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
 
                 int _startRow = 7;
                 int _currRow = _startRow;
@@ -75,46 +75,48 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     */
 
                     foreach (GetRptRollingShareResult item in _lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).OrderBy(q => q.wShareGrp)) { //.OrderBy(q => q.wDate)
-                        if (item.wShareType == "MIX") {
-                            _ws.Cells["A" + _currRow].Value = "*";
-                        }
-                        _ws.Cells["B" + _currRow].Value = item.wShareGrp;
-                        _ws.Cells["C" + _currRow].Value = item.wAgentNo;
-                        _ws.Cells["D" + _currRow].Value = item.wAgentCName;
+                        //2017-12-25 股東轉碼 報表 COLUMN A 度個雙重身份可以唔出...因為得返集團股東
+                        //if (item.wShareType == "MIX") {
+                        //    _ws.Cells["A" + _currRow].Value = "*";
+                        //}
 
-                        _ws.Cells["E" + _currRow].Value = (double)(item.wGroupDailyRolling ?? 0) / _sBase;
+                        _ws.Cells["A" + _currRow].Value = item.wShareGrp;
+                        _ws.Cells["B" + _currRow].Value = item.wAgentNo;
+                        _ws.Cells["C" + _currRow].Value = item.wAgentCName;
+
+                        _ws.Cells["D" + _currRow].Value = (double)(item.wGroupDailyRolling ?? 0) / _sBase;
+                        _ws.Cells["D" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["E" + _currRow].Value = (double)(item.wGroupMthRolling ?? 0) / _sBase;
                         _ws.Cells["E" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["F" + _currRow].Value = (double)(item.wGroupMthRolling ?? 0) / _sBase;
-                        _ws.Cells["F" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
 
-                        _ws.Cells["G" + _currRow].Value = item.wGroupMthMultiple;
+                        _ws.Cells["F" + _currRow].Value = item.wGroupMthMultiple;
 
                         if (Convert.ToDouble(item.wGroupMthMultiple) == 0) {
-                            _ws.Cells["G" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["F" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupMthMultiple) < 6) {
-                            _ws.Cells["G" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["F" + _currRow].Style.Font.Color = Color.Red;
                         }
-                        _ws.Cells["H" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
-                        _ws.Cells["H" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                        _ws.Cells["I" + _currRow].Value = item.wGroupLstMthMultiple;
+                        _ws.Cells["G" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
+                        _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["H" + _currRow].Value = item.wGroupLstMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstMthMultiple) == 0) {
-                            _ws.Cells["I" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["H" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstMthMultiple) < 6) {
-                            _ws.Cells["I" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["H" + _currRow].Style.Font.Color = Color.Red;
                         }
-                        _ws.Cells["J" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
+                        _ws.Cells["I" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
                         //if ((item.wManilaLstMthRanking ?? 0) > 100) {
                         //    _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
                         //}
-                        _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthMultiple;
+                        _ws.Cells["J" + _currRow].Value = item.wGroupLstTwoMthMultiple;
                         if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) == 0) {
-                            _ws.Cells["K" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                            _ws.Cells["J" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
                         } else if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) < 6) {
-                            _ws.Cells["K" + _currRow].Style.Font.Color = Color.Red;
+                            _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
                         }
 
-                        _ws.Cells["L" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
-                        _ws.Cells["M" + _currRow].Value = item.wGroupLstYearMthMultiple;
+                        _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
+                        _ws.Cells["L" + _currRow].Value = item.wGroupLstYearMthMultiple;
                         //if ((item.wManilaLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["L" + _currRow].Style.Font.Color = Color.Red;
                         //}
@@ -123,33 +125,33 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     }
 
                     _currRow++;
-                    _ws.Cells["D" + _currRow].Value = Lang.txtSum;
+                    _ws.Cells["C" + _currRow].Value = Lang.txtSum;
+                    _ws.Cells["C" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["C" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["C" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["D" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupDailyRolling) ?? 0) / _sBase;
+                    _ws.Cells["D" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["D" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["D" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["D" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-                    _ws.Cells["E" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupDailyRolling) ?? 0) / _sBase;
+                    _ws.Cells["E" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRolling) ?? 0) / _sBase;
                     _ws.Cells["E" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["E" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["E" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["E" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-                    _ws.Cells["F" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRolling) ?? 0) / _sBase;
-                    _ws.Cells["F" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
                     _ws.Cells["F" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["F" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["F" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
-
+                    _ws.Cells["G" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+                    _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
                     _ws.Cells["G" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                     _ws.Cells["G" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                     _ws.Cells["G" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
-
-                    _ws.Cells["H" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
-                    _ws.Cells["H" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
-                    _ws.Cells["H" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                    _ws.Cells["H" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
-                    _ws.Cells["H" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
 
 
                     //外線
@@ -157,9 +159,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _ws.Cells["A" + _currRow].Value = Lang.txtOtherLineGrp;
                     _ws.Cells["A" + _currRow].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currRow++;
-                    _ws.Cells["A" + _currRow].Value = _ws.Cells["B" + 6].Value;
-                    _ws.Cells["B" + _currRow].Value = _ws.Cells["E" + 6].Value;
-                    _ws.Cells["C" + _currRow].Value = _ws.Cells["F" + 6].Value;
+                    _ws.Cells["A" + _currRow].Value = _ws.Cells["A" + 6].Value;
+                    _ws.Cells["B" + _currRow].Value = _ws.Cells["D" + 6].Value;
+                    _ws.Cells["C" + _currRow].Value = _ws.Cells["E" + 6].Value;
 
                     _currRow++;
 
@@ -199,9 +201,9 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _ws.Cells["A" + _currRow].Value = Lang.txtOtherMixLineGrp;
                     _ws.Cells["A" + _currRow].Style.Font.Weight = ExcelFont.BoldWeight;
                     _currRow++;
-                    _ws.Cells["A" + _currRow].Value = _ws.Cells["B" + 6].Value;
-                    _ws.Cells["B" + _currRow].Value = _ws.Cells["E" + 6].Value;
-                    _ws.Cells["C" + _currRow].Value = _ws.Cells["F" + 6].Value;
+                    _ws.Cells["A" + _currRow].Value = _ws.Cells["A" + 6].Value;
+                    _ws.Cells["B" + _currRow].Value = _ws.Cells["D" + 6].Value;
+                    _ws.Cells["C" + _currRow].Value = _ws.Cells["E" + 6].Value;
 
                     _currRow++;
 

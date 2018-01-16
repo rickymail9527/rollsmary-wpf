@@ -1487,7 +1487,7 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
-		public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+        public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
             GetAgentTypeRatioRp _rtn = new GetAgentTypeRatioRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1530,6 +1530,46 @@ namespace RollsMary.Place.Service {
 
             return _rtn;
         }
+
+        public async Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(GetAgentAuthByCodeInRt pRt) {
+            GetAgentAuthByCodeInRp _rtn = new GetAgentAuthByCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentAuthByCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetDocumentByGuidAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            using (var _client = CreateClient()) {
+                try {
+
+                    _client.Add_ErrorLog(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+        }
+
 
     }
 }

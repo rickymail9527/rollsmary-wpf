@@ -4,7 +4,6 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
-using RollsMary.Marketing.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -12,8 +11,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Data;
+using System.Data.OleDb;
 using System.Linq;
 using System.Windows;
+using System.Windows.Forms;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -197,6 +199,8 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => IsSaveEnabled, ref _IsSaveEnabled, value); }
         }
 
+        private List<GetMDAgentFollowMovementDtl_ImportResult> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportResult>();
+
         private ObservableCollection<GetMDAgentFollowMovementDtlResult> _MDAgentFollowMovementDtlAllList;
         public ObservableCollection<GetMDAgentFollowMovementDtlResult> MDAgentFollowMovementDtlAllList {
             get {
@@ -206,6 +210,7 @@ namespace RollsMary.Marketing.ViewModel {
                 Set(() => MDAgentFollowMovementDtlAllList, ref _MDAgentFollowMovementDtlAllList, value);
             }
         }
+
 
         private List<GetTeamMemberList_MarketingResult> __AllTeamMemberList = new List<GetTeamMemberList_MarketingResult>();
 
@@ -321,7 +326,16 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ImportCommand;
 
+        public ICommand ImportCommand {
+            get {
+                if (_ImportCommand == null) {
+                    _ImportCommand = new RelayCommand(OnImportCommand);
+                }
+                return _ImportCommand;
+            }
+        }
 
         #endregion "Command"
 
@@ -340,7 +354,8 @@ namespace RollsMary.Marketing.ViewModel {
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     MDAgentFollowMovementData = new GetMDAgentFollowMovement_ByRowIDResult() {
                         RowID = 0,
-                        wStatus = 'A',
+                        wStatus = 'P',
+                        wApproveStatus = 'S',
                         wCreateBy = LoginInfo.wUserRid ?? 0,
                         wCreateDate = DateTime.Now
 
@@ -352,8 +367,9 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadMDAgentFollowMovementData();
                 }
 
+                LoadTeamList();
                 LoadTeamMemberListAndMovementDtlAsync();
-                //LoadTeamList();
+
             }
 
             base.Preload();
@@ -372,6 +388,16 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!(_MDAgentFollowMovementDtlAllList_Import != null && _MDAgentFollowMovementDtlAllList_Import.Count() > 0)) {
+                ShowMessage(DialogType.Error, "請先匯入數據");
+                return false;
+            }
+
+            if (_MDAgentFollowMovementDtlAllList_Import.Where(q => q.wCheckingStatus == "N").Count() > 0) {
+                ShowMessage(DialogType.Error, "數據有問題,請修正後重新匯入");
+                return false;
+            }
+
             if (MDAgentFollowMovementData.wStatus == '\0') {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
@@ -545,8 +571,6 @@ namespace RollsMary.Marketing.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
                 }
-
-                LoadTeamList();
 
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
@@ -744,7 +768,7 @@ namespace RollsMary.Marketing.ViewModel {
                         AgentFollowMovementRid = _rp.ReturnRowID;
                     }
 
-                    CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
+                    //CreatePopup(typeof(MDAgentFollowPreviewView).Module.Name, typeof(MDAgentFollowPreviewView).FullName, ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL, new ModelBase() { bRowID = AgentFollowMovementRid }, true, ActionType.PREVIEW);
                     ReloadPage();
 
                 } else {
@@ -874,7 +898,10 @@ namespace RollsMary.Marketing.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
             }
 
-            LoadMDAgentFollowMovementDtlListData();
+            if (ParamIn.bActionType != ActionType.INSERT) {
+                LoadMDAgentFollowMovementDtlListData();
+            }
+
             // SetDtlTeamMemberLst();
 
 
@@ -960,15 +987,15 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void OnStatusChangedCommand(object o) {
-            if (o != null && o is Option) {
-                Option _item = (Option)o;
-                if (_item.Key == "P" || _item.Key == "C") {
-                    IsApproveStatusEnabled = true;
-                } else {
-                    IsApproveStatusEnabled = false;
-                    MDAgentFollowMovementData.wApproveStatus = null;
-                }
-            }
+            //if (o != null && o is Option) {
+            //    Option _item = (Option)o;
+            //    if (_item.Key == "P" || _item.Key == "C") {
+            //        IsApproveStatusEnabled = true;
+            //    } else {
+            //        IsApproveStatusEnabled = false;
+            //        MDAgentFollowMovementData.wApproveStatus = null;
+            //    }
+            //}
         }
 
         private void ResetIndexOfPageList(bool pIsNeedResetPageNum = false) {
@@ -996,10 +1023,10 @@ namespace RollsMary.Marketing.ViewModel {
                 IsSaveEnabled = true;
             }
 
-            if (MDAgentFollowMovementData.wStatus == 'C' || MDAgentFollowMovementData.wStatus == 'T' || MDAgentFollowMovementData.wStatus == 'P') {
+            if (MDAgentFollowMovementData.wStatus == 'C' || MDAgentFollowMovementData.wStatus == 'T') {
                 IsPageLstEnabled = false;
             } else {
-                IsPageLstEnabled = true;
+                IsPageLstEnabled = false;
             }
 
             if (MDAgentFollowMovementData.wStatus == 'P') {
@@ -1017,6 +1044,159 @@ namespace RollsMary.Marketing.ViewModel {
                 VistxtComplete = Visibility.Collapsed;
             }
         }
+        private void OnImportCommand() {
+            ImportData();
+        }
+
+        private void ImportData() {
+
+
+
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
+            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+            if (result == DialogResult.OK) {
+                string file = openFileDialog1.FileName;
+                try {
+                    string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+                    OleDbConnection conn = new OleDbConnection(strConn);
+                    conn.Open();
+                    string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+                    OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+
+                    OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+                    List<AgentFollowImportModel> ImportLst = new List<AgentFollowImportModel>();
+                    int _ExcelRow = 1;
+                    while (myReader.Read()) {
+
+
+                        //if (myReader["業績歸屬戶口號碼"].ToString() == string.Empty ||
+                        //    myReader["業績歸屬中文名稱"].ToString() == string.Empty ||
+                        //    myReader["原跟進組別"].ToString() == string.Empty ||
+                        //    myReader["原跟進同事員工號碼"].ToString() == string.Empty ||
+                        //    myReader["原跟進同事"].ToString() == string.Empty ||
+                        //    myReader["跟進組別"].ToString() == string.Empty ||
+                        //    myReader["跟進同事員工號碼"].ToString() == string.Empty ||
+                        //    myReader["跟進同事"].ToString() == string.Empty
+
+                        //    ) {
+                        //    ShowMessage(DialogType.Information,
+                        //        Lang.global_msgErrCorrectRow + (_ExcelRow + 1) + ", " + Lang.global_msgErrUploadAgain, 6, true);
+                        //    conn.Close();
+                        //    return;
+                        //}
+
+                        AgentFollowImportModel data = new AgentFollowImportModel();
+                        data.wAgentCode = (string)myReader["業績歸屬戶口號碼"].ToString();
+                        data.wAgentName = (string)myReader["業績歸屬中文名稱"].ToString();
+                        data.wTeamName_Org = (string)myReader["原跟進組別"].ToString();
+                        data.wUsrId_Org = (string)myReader["原跟進同事員工號碼"].ToString();
+                        data.wUsrCName_Org = (string)myReader["原跟進同事"].ToString();
+                        data.wTeamName_New = (string)myReader["跟進組別"].ToString();
+                        data.wUsrId_New = (string)myReader["跟進同事員工號碼"].ToString();
+                        data.wUsrCName_New = (string)myReader["跟進同事"].ToString();
+                        data.wIsMainInCharge_New = 'Y';
+
+                        ImportLst.Add(data);
+                        _ExcelRow++;
+                    }
+
+                    conn.Close();
+
+                    GetMDAgentFollowMovementDtl_ImportAsync(ImportLst);
+
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                }
+            }
+        }
+
+        private async void GetMDAgentFollowMovementDtl_ImportAsync(List<AgentFollowImportModel> pList) {
+
+            try {
+                GetMDAgentFollowMovementDtl_ImportRt _rt = new GetMDAgentFollowMovementDtl_ImportRt() { pLst = pList.ToArray(), pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = "" };
+                GetMDAgentFollowMovementDtl_ImportRp _rp = await _repository.GetMDAgentFollowMovementDtl_ImportAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        _MDAgentFollowMovementDtlAllList_Import = _rp.wLst.ToList();
+                    } else {
+                        if (_MDAgentFollowMovementDtlAllList_Import != null) {
+                            _MDAgentFollowMovementDtlAllList_Import.Clear();
+                        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgError + "/n" + _ex.Message);
+            }
+
+            MDAgentFollowMovementDtlAllList = new ObservableCollection<GetMDAgentFollowMovementDtlResult>();
+            MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>();
+
+            foreach (var item in _MDAgentFollowMovementDtlAllList_Import) {
+                MDAgentFollowMovementDtlAllList.Add(new GetMDAgentFollowMovementDtlResult() {
+                    wIndex = item.wIndex
+                    , wFromTable = item.wFromTable
+                    , RowID = item.RowID
+                    , wAgentCode_Display = item.wAgentCode_Display
+                    , wAgentCName = item.wAgentCName
+                    , wTeamName_org = item.wTeamName_org
+                    , wUsrCName_org = item.wUsrCName_org
+                    , wIsMainInCharge_org = item.wIsMainInCharge_org
+                    , wAction = item.wAction
+                    , wTeamName = item.wTeamName
+                    , wUsrCName = item.wUsrCName
+                    , wIsMainInCharge = item.wIsMainInCharge
+                    , wAgentFollowMovementRid = item.wAgentFollowMovementRid
+                    , wAgentFollowDtlRid = item.wAgentFollowDtlRid
+                    , wAgentCodeIn = item.wAgentCodeIn
+                    , wTeamRid_org = item.wTeamRid_org
+                    , wUsrRid_org = item.wUsrRid_org
+                    , wTeamRid = item.wTeamRid
+                    , wUsrRid = item.wUsrRid
+                    , wCheckingStatus = item.wCheckingStatus
+                    , wCheckingRemark = item.wCheckingRemark
+                    , wUpdDt = item.wUpdDt
+                    , wUpdBy = item.wUpdBy
+                    , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                });
+                MDAgentFollowMovementDtPageList.Add(new GetMDAgentFollowMovementDtlResult() {
+                    wIndex = item.wIndex
+                     , wFromTable = item.wFromTable
+                     , RowID = item.RowID
+                     , wAgentCode_Display = item.wAgentCode_Display
+                     , wAgentCName = item.wAgentCName
+                     , wTeamName_org = item.wTeamName_org
+                     , wUsrCName_org = item.wUsrCName_org
+                     , wIsMainInCharge_org = item.wIsMainInCharge_org
+                     , wAction = item.wAction
+                     , wTeamName = item.wTeamName
+                     , wUsrCName = item.wUsrCName
+                     , wIsMainInCharge = item.wIsMainInCharge
+                     , wAgentFollowMovementRid = item.wAgentFollowMovementRid
+                     , wAgentFollowDtlRid = item.wAgentFollowDtlRid
+                     , wAgentCodeIn = item.wAgentCodeIn
+                     , wTeamRid_org = item.wTeamRid_org
+                     , wUsrRid_org = item.wUsrRid_org
+                     , wTeamRid = item.wTeamRid
+                     , wUsrRid = item.wUsrRid
+                     , wCheckingStatus = item.wCheckingStatus
+                     , wCheckingRemark = item.wCheckingRemark
+                     , wUpdDt = item.wUpdDt
+                     , wUpdBy = item.wUpdBy
+                     , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                });
+
+
+                ResetIndexOfPageList(true);
+                SetControllEabledAndVisibility();
+                LoadPagerFilterAndSetPageNum(true);
+            }
+        }
+
         #endregion "private function"
 
 
@@ -1070,6 +1250,8 @@ namespace RollsMary.Marketing.ViewModel {
             //LoadTeamList();
 
         }
+
+
 
     }
 

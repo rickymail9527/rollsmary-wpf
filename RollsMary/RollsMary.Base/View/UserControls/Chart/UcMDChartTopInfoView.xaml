@@ -27,6 +27,52 @@
                 <converter:AmountConvertor x:Key="AmountConvertor" />
                 <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
                 <converter:BoolToMDChartTopColumnColorConverter x:Key="BoolToMDChartTopColumnColorConverter" />
+
+                <Style
+                    x:Key="ButtonStyle_Info"
+                    BasedOn="{StaticResource {x:Type Button}}"
+                    TargetType="Button">
+                    <Setter Property="Width" Value="25" />
+                    <Setter Property="Height" Value="105" />
+                    <Setter Property="Background" Value="#3F7BC9" />
+                    <Setter Property="Cursor" Value="Hand" />
+
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border
+                                    x:Name="border"
+                                    Background="#3F7BC9"
+                                    BorderThickness="1"
+                                    CornerRadius="2">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="border" Property="Background" Value="#4286f4" />
+                                        <Setter Property="Cursor" Value="Hand" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+
+                    <Setter Property="ContentTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Inlines>
+                                        <Run
+                                            FontSize="25"
+                                            Foreground="White"
+                                            Style="{StaticResource FontAwesome}"
+                                            Text="&#xf05a;" />
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -103,6 +149,13 @@
         </DockPanel.Resources>-->
         <AdornerDecorator>
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                    <TextBlock Text=" : "/>
+                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                </StackPanel>
                 <StackPanel
                     Margin="0,20,0,0"
                     HorizontalAlignment="Left"
@@ -206,6 +259,7 @@
                                 <ColumnDefinition Width="100" />
                                 <ColumnDefinition Width="100" />
                                 <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="50" />
 
 
                             </Grid.ColumnDefinitions>
@@ -393,10 +447,10 @@
                                         Fill="Red"
                                         Visibility="{Binding IsNotMeetTarget_Marker, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </StackPanel>
-                                <TextBlock                                    
+                                <TextBlock
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding TopAccountData.TotalRollingMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"
-                                    ToolTip="{Binding TargetRollingMarkerTips}" >
+                                    ToolTip="{Binding TargetRollingMarkerTips}">
                                     <TextBlock.Resources>
                                         <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
                                             <Setter Property="BorderBrush" Value="#6daded" />
@@ -718,6 +772,14 @@
                                         </Style>
                                     </TextBlock.Resources>
                                 </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel
+                                Grid.Row="0"
+                                Grid.Column="11"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                <Button Style="{StaticResource ButtonStyle_Info}" Command="{Binding PopUpMDCustomerTargetCommand}"/>
                             </StackPanel>
                         </Grid>
                     </Border>

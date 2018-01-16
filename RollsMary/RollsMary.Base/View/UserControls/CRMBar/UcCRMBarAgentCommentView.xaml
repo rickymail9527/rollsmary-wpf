@@ -42,24 +42,27 @@
 
                             <DockPanel DockPanel.Dock="Top">
                                 <StackPanel Orientation="Vertical">
-                                    <Grid Margin="0">
+                                    <Grid Margin="0,5,0,0">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <ItemsControl ItemsSource="{Binding RecentList }">
-                                            <ItemsControl.ItemsPanel>
+                                            <!--<ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
                                                     <UniformGrid Columns="1" />
                                                 </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
+                                            </ItemsControl.ItemsPanel>-->
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Background="#ecf5fe">
                                                         <StackPanel Orientation="Horizontal">
 
-                                                            <TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
 
-                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="300" TextWrapping="Wrap"/>
 
 
                                                         </StackPanel>
@@ -110,24 +113,28 @@
 
                             <DockPanel DockPanel.Dock="Top">
                                 <StackPanel Orientation="Vertical">
-                                    <Grid Margin="0">
+                                    <Grid Margin="0,5,0,0">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <ItemsControl ItemsSource="{Binding PastList }">
-                                            <ItemsControl.ItemsPanel>
+                                            <!--<ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
                                                     <UniformGrid Columns="1" />
                                                 </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
+                                            </ItemsControl.ItemsPanel>-->
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
                                                         <StackPanel Orientation="Horizontal">
 
-                                                            <TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
 
-                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                                                            
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="300" TextWrapping="Wrap"/>
 
 
                                                         </StackPanel>

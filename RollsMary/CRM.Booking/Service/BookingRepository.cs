@@ -50,8 +50,6 @@ namespace CRM.Booking.Service {
 
         #endregion Shop
 
-
-
         #region ShowTicket
 
         /// <summary>

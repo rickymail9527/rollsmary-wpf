@@ -691,7 +691,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
-                                <ColumnDefinition Width="114"/>
+                                <ColumnDefinition Width="114" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" MinWidth="125" />
@@ -1061,7 +1061,10 @@
                                 Grid.Column="0"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_Label}">
-                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtStateCountry}" />
+                                    <TextBlock
+                                        Width="100"
+                                        Style="{StaticResource TextStyle_AgentSummary_Label}"
+                                        Text="{x:Static lang:Lang.global_txtStateCountry}" />
                                 </Border>
                             </Border>
 
@@ -1199,7 +1202,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding Path=AgentSummaryData.wAgentCode_Display}">
                                             <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick" Command="{Binding Agent_SelectionChangedCommand}"/>
+                                                <MouseBinding Command="{Binding Agent_SelectionChangedCommand}" MouseAction="LeftClick" />
                                             </TextBlock.InputBindings>
                                         </TextBlock>
                                     </StackPanel>
@@ -4970,7 +4973,7 @@
                                         AllowDrop="False"
                                         AllowEditing="False"
                                         AllowScrollAnimation="True"
-                                        DataRowTemplate="{DynamicResource AgentSummaryCredit_expandableTemplate}"
+                                        DataRowTemplate="{StaticResource AgentSummaryCredit_expandableTemplate}"
                                         IsColumnChooserVisible="False"
                                         IsColumnMenuEnabled="False"
                                         KeyFieldName="wAgentCodeIn"

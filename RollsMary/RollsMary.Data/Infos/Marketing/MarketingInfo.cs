@@ -516,5 +516,41 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetMDAgentFollowMovementDtl_ImportResult> GetMDAgentFollowMovementDtl_Import(GetMDAgentFollowMovementDtl_ImportRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetMDAgentFollowMovementDtl_ImportResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.AgentFollowImportModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.GetMDAgentFollowMovementDtl_Import(pXML, pRt.pUsrRid, pRt.pLineGrp, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentLocationDataAnalysisDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentSpecialIdentityDataAnalysisResult> GetMD_AgentSpecialIdentityDataAnalysis(ref string pMsg) {
+            List<GetMD_AgentSpecialIdentityDataAnalysisResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentSpecialIdentityDataAnalysis().ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentSpecialIdentityDataAnalysis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

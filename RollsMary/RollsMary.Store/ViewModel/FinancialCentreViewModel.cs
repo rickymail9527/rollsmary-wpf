@@ -5379,10 +5379,11 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void Reset_ExchangeRate() {
-
+            UcAmountVM_To.IsMonthRate = false;
             if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null) {
                 if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                     wExchangeFxRate = 1;
+                    UcAmountVM_To.IsMonthRate = true;
                     UcAmountVM_To.wFxRate = 0;
                 } else if (UcAmountVM.wCurrCode == "HKD") {
                     wExchangeFxRate = 1 / ChipRtnRate;

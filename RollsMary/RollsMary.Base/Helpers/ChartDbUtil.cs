@@ -55,6 +55,38 @@ namespace RollsMary.Base.Helpers {
             _accountData.TargetRetentionRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetRetentionRatio);
             _accountData.TargetBookingAgentRatio = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetBookingAgentRatio);
 
+            _accountData.GroupTotalRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetCurrentMonthNewAgentRolling);
+            _accountData.TotalMarkerAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalMarkerAgentCnt);
+            _accountData.TotalRolling_AandBAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalRolling_AandBAgentCnt);
+            _accountData.TotalRolling_TelebetCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalRolling_TelebetCnt);
+            _accountData.GroupTotalRollingCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.GroupTotalRollingCnt);
+            _accountData.TotalRollingOperateCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalRollingOperateCnt);
+            _accountData.TotalRollingCNYCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TotalRollingCNYCnt);
+            _accountData.TotalRolling_Telebet = GetGroupAmtHKD(pDataList, MDTopAccountType.TotalRolling_Telebet);
+            _accountData.Product_Rolling_TelCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Product_Rolling_TelCnt);
+            _accountData.Product_Rolling_Tel = GetGroupAmtHKD_Achieve(pDataList, MDTopAccountType.Product_Rolling_Tel);
+            _accountData.Area_MacauCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Area_MacauCnt);
+            _accountData.Area_KoreaCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Area_KoreaCnt);
+            _accountData.Area_AustraliaCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Area_AustraliaCnt);
+            _accountData.Area_PhilippinesCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Area_PhilippinesCnt);
+            _accountData.Area_VietnamCnt = GetGroupAgentCnt_Achieve(pDataList, MDTopAccountType.Area_VietnamCnt);
+
+            _accountData.TargetRollingAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetRollingAgentCnt);
+            _accountData.TargetMarkerAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetMarkerAgentCnt);
+            _accountData.TargetOperateAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetOperateAgentCnt);
+            _accountData.TargetCNYAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetCNYAgentCnt);
+            _accountData.TargetAandBAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAandBAgentCnt);
+            _accountData.TargetTotalRollingTelAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetTotalRollingTelAgentCnt);
+            _accountData.TargetTotalTelebetAgentCnt = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetTotalTelebetAgentCnt);
+            _accountData.TargetTotalRolling = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetTotalRolling);
+            _accountData.TargetTotalRollingTel = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetTotalRollingTel);
+            _accountData.TargetTotalRollingTelebet = GetGroupAmtHKD(pDataList, MDTopAccountType.TargetTotalRollingTelebet);
+            _accountData.TargetAreaMacau = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAreaMacau);
+            _accountData.TargetAreaPhilippines = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAreaPhilippines);
+            _accountData.TargetAreaKorea = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAreaKorea);
+            _accountData.TargetAreaVietnam = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAreaVietnam);
+            _accountData.TargetAreaAustralia = GetGroupAgentCnt(pDataList, MDTopAccountType.TargetAreaAustralia);
+
             return _accountData;
         }
         private static string GetGroupAgentName(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
@@ -103,6 +135,67 @@ namespace RollsMary.Base.Helpers {
 
         private static decimal GetGroupOtherAmtHKD(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
             GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Top").FirstOrDefault();
+            /* 直接用Converter轉
+             *  switch (pFieldType) {
+                  //STR_AMT_FORMAT100M  億
+                  case MDTopAccountType.TotalRollingMarker:
+                  case MDTopAccountType.TotalRollingCash:
+                  case MDTopAccountType.TotalRollingCNY:
+                  case MDTopAccountType.TotalRollingOperate:
+                      if (_data == null || _data.wGroupAmtHKD == null) {
+                          return 0;
+                      }
+                      return Func.GetValueByBase(_data.wGroupAmtHKD, 100000000);
+
+                  //萬
+                  case MDTopAccountType.TotalAchieve:
+                  case MDTopAccountType.tmpTotalAgentMarker:
+                  case MDTopAccountType.tmpTotalAgentMarkerExpired:
+                      return Func.GetValueByBase(_data.wGroupAmtHKD, 10000);
+
+              }
+              */
+            return (_data == null) ? 0 : _data.wGroupOtherAmtHKD ?? 0;
+        }
+
+        private static int GetGroupAgentCnt_Achieve(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
+            GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Achieve").FirstOrDefault();
+            return (_data == null) ? 0 : _data.wGroupAgentCnt ?? 0;
+        }
+
+        private static int GetGroupOtherCnt_Achieve(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
+            GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Achieve").FirstOrDefault();
+            return (_data == null) ? 0 : _data.wGroupOtherCnt ?? 0;
+        }
+
+        private static decimal GetGroupAmtHKD_Achieve(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
+            GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Achieve").FirstOrDefault();
+            /* 直接用Converter轉
+             *  switch (pFieldType) {
+                  //STR_AMT_FORMAT100M  億
+                  case MDTopAccountType.TotalRollingMarker:
+                  case MDTopAccountType.TotalRollingCash:
+                  case MDTopAccountType.TotalRollingCNY:
+                  case MDTopAccountType.TotalRollingOperate:
+                      if (_data == null || _data.wGroupAmtHKD == null) {
+                          return 0;
+                      }
+                      return Func.GetValueByBase(_data.wGroupAmtHKD, 100000000);
+
+                  //萬
+                  case MDTopAccountType.TotalAchieve:
+                  case MDTopAccountType.tmpTotalAgentMarker:
+                  case MDTopAccountType.tmpTotalAgentMarkerExpired:
+                      return Func.GetValueByBase(_data.wGroupAmtHKD, 10000);
+
+              }
+              */
+            return (_data == null) ? 0 : _data.wGroupAmtHKD ?? 0;
+        }
+
+
+        private static decimal GetGroupOtherAmtHKD_Achieve(List<GetMD_AgentDataAnalysisResult> pDataList, MDTopAccountType pFieldType) {
+            GetMD_AgentDataAnalysisResult _data = pDataList.Where(s => s.wGroupType == pFieldType.ToString() && s.wTabType == "Achieve").FirstOrDefault();
             /* 直接用Converter轉
              *  switch (pFieldType) {
                   //STR_AMT_FORMAT100M  億

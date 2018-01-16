@@ -197,6 +197,7 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
+    <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
     <Compile Include="Model\Extend\GetFunctionSearchPanelResult.cs" />
     <Compile Include="Model\Extend\GetIVRAuthPersonResult.cs" />
     <Compile Include="Model\Extend\GetCalendarInfoListResult.cs" />
@@ -369,6 +370,7 @@
     <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDeviceSelectorViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupIVRStatusViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpMDCustomerTargetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMDLeaveFollowReminderViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentRelateViewModel.cs" />
@@ -523,6 +525,9 @@
     <Compile Include="View\Popup\PopupIVRViewV2.xaml.cs">
       <DependentUpon>PopupIVRViewV2.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopUpMDCustomerTargetView.xaml.cs">
+      <DependentUpon>PopUpMDCustomerTargetView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupMDLeaveFollowReminderView.xaml.cs">
       <DependentUpon>PopupMDLeaveFollowReminderView.xaml</DependentUpon>
     </Compile>
@@ -611,6 +616,10 @@
       <DependentUpon>UcMDChartTopInfoView.xaml</DependentUpon>
     </Compile>
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpMDCustomerTargetView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1653,6 +1662,45 @@
     <None Include="Service References\BaseService\BaseService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1010.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1011.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1012.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1013.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1014.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService109.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1854,6 +1902,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentMeetUpV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentPerformanceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1996,6 +2047,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByGuidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentByRowIDRp.datasource">

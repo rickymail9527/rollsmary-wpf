@@ -173,5 +173,19 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { wMDBossNickNameStr = value; }
         }
+
+        public string wAgentNickNameStr {
+            get {
+                string _rtn = "";
+
+                if (string.IsNullOrEmpty(wAgentNickName))
+                    return _rtn;
+
+                _rtn = Environment.NewLine + "戶主暱稱： " + wAgentNickName;
+
+                return _rtn;
+            }
+            set { wAgentNickNameStr = value; }
+        }
     }
 }

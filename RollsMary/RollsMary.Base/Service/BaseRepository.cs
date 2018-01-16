@@ -1697,6 +1697,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentMeetUpV2Rp _rtn = new GetAgentMeetUpV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentMeetUpV2Async(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentPreferenceAndInterestRp _rtn = new GetAgentPreferenceAndInterestRp();
             using (var _client = CreateClient()) {
@@ -1867,7 +1879,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rtn = new GetAgentSummaryPhotoRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2155,6 +2167,18 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
 
     }
 }

@@ -240,6 +240,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentMeetUpDtlRp> GetAgentMeetUpDtlAsync(GetAgentCRMBarByKeyRt pRt);
 
+        Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt);
+
         Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt);
 
         Task<GetAgentShoppingRecordRp> GetAgentShoppingRecordAsync(GetAgentCRMBarByKeyRt pRt);
@@ -262,7 +264,7 @@ namespace RollsMary.Base.Service {
         Task<GetCalendarInfoRp> GetCalendarInfo(GetCalendarInfoRt pRt);
         Task<OnlyMsgRp_Base> SetCalendarInfo(SetCalendarInfoRt pRt);
 
-        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt);
 
         GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt);
 
@@ -296,6 +298,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentPreferenceAndInterestV2_DetailsRp> GetAgentPreferenceAndInterestV2_DetailsAsync(GetAgentCRMBarByKeyRt pRt);
         GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
 
     }
 }

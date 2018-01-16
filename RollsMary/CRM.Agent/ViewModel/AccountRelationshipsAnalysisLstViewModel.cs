@@ -113,7 +113,6 @@ namespace CRM.Agent.ViewModel {
         public override void Run_ResetCommand() {
             if (__spvm != null) {
                 __spvm.Reset();
-
             }
             LoadData();
             base.Run_ResetCommand();

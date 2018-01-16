@@ -213,6 +213,8 @@ namespace CRM.Share.Service {
 
         #region Agent SMS Preference 
         GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
+
+        GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
         #endregion
 
         #region Event Code

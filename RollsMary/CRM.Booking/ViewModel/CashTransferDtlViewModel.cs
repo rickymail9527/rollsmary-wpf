@@ -738,7 +738,7 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 IsEnable = true;
                 UcAmountVM.wCurrCode = "";
-                GenTransferGuid();
+                TransferGuid = GenGuid("CTC");
                 if (ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
                     GetBookingByCashTransferResult _r = ParamIn.bData as GetBookingByCashTransferResult;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn = _r.wDebitAgentCodeIn;
@@ -1117,6 +1117,7 @@ namespace CRM.Booking.ViewModel {
             pTM.wCheckGuid = 'Y';
             pTM.wWithStore = 'Y';
             pTM.wWinFirst = 'Y';
+            pTM.wType = "CRMTRAN";
 
             if (wTotalWithDraw > 0) {
                 foreach (GetAgentChipsByCage_CRMResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {

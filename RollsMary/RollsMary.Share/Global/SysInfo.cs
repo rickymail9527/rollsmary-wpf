@@ -774,6 +774,8 @@ namespace RollsMary.Share.Global {
             set { __MDAgentTripLastLoadGripMsgGuid = value; }
         }
 
+        public static DateTime? UcMDMthSchdleCurrMth { get; set; }
+
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 
         //public static List<RollsMary.Share.Models.GlDeptModel> GlDept {

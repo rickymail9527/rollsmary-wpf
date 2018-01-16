@@ -54,11 +54,16 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
         private string __agentCodeIn;
         public string AgentCodeIn { get { return __agentCodeIn; } set { __agentCodeIn = value; } }
+
+        private bool __wIsExpireDate = false;
+        public bool wIsExpireDate { get { return __wIsExpireDate; } set { Set(() => wIsExpireDate, ref __wIsExpireDate, value); } }
+
         private bool __IsCreditStatus_V2Busy;
         public bool IsCreditStatus_V2Busy {
             get { return __IsCreditStatus_V2Busy; }
             set { Set(() => IsCreditStatus_V2Busy, ref __IsCreditStatus_V2Busy, value); }
         }
+
 
         private bool __IsCreditTranHistoryBusy;
         public bool IsCreditTranHistoryBusy {
@@ -343,6 +348,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 string _wAgentCodeIn = pAgentCodeIn;
 
                 wCreditExpiryDate = pExpiryDateTime;
+                if (pExpiryDateTime != null && pExpiryDateTime.Value.Date < DateTime.Now.Date) this.wIsExpireDate = true;
+
                 wCommCondition = pCommCondition;
 
                 Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = _wAgentCodeIn, pIsUpAgent = 'Y', pCreditType = CreditStatusItemV2.First() };
@@ -1290,14 +1297,14 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     wPercent = _selfCredit / _ttlCredit,
                     wPointName = Lang.txtSelf,
                     wSubDesc = string.Format("{0:P0}", (_ttlCredit == 0) ? 0 : (_selfCredit / _ttlCredit)),
-                    wLastDesc = string.Format("{0:F0}{1}", _selfCredit / 10000, Lang.global_txt10k)
+                    wLastDesc = string.Format("{0:F0}{1}", (_selfCredit / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                 });
 
                 _agentCreditList.Add(new ChartPieModel {
                     wPercent = _uagentCredit / _ttlCredit,
                     wPointName = Lang.txtULAcc,
                     wSubDesc = string.Format("{0:P0}", (_ttlCredit == 0) ? 0 : (_uagentCredit / _ttlCredit)),
-                    wLastDesc = string.Format("{0:F0}{1}", _uagentCredit / 10000, Lang.global_txt10k)
+                    wLastDesc = string.Format("{0:F0}{1}", (_uagentCredit / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                 });
             }
 

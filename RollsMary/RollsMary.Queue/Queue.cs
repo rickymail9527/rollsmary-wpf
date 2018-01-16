@@ -89,7 +89,7 @@ namespace RollsMary.Queue {
             LogUtil.Log(LogType.Trace, "Inclusive=" + __inclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "Exclusive=" + __exclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "IsIncludeQueProcs=" + __isIncludeQueProcs);
-            LogUtil.Log(LogType.Trace, "IsIncludeCRMSMS=" + __isIncludeMDTripSMS);
+            LogUtil.Log(LogType.Trace, "IsIncludeMDTripSMS=" + __isIncludeMDTripSMS);
             if (__isIncludeQueProcs == "Y") {
                 LogUtil.Log(LogType.Trace, (string.Format("***Is Include QueProcs***('{0}')", __isIncludeQueProcs)));
             } else {

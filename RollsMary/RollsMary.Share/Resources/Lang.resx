@@ -196,7 +196,7 @@
     <value>匯出</value>
   </data>
   <data name="action_FIRST_SET_PWD_type" xml:space="preserve">
-    <value>FirstSetPwd</value>
+    <value>重置密碼</value>
   </data>
   <data name="action_FOLLOWCONTACT_type" xml:space="preserve">
     <value>MD原跟進接觸</value>
@@ -4804,7 +4804,7 @@
     <value>戶口經理版</value>
   </data>
   <data name="txtAgentMeetUp" xml:space="preserve">
-    <value>客戶接觸</value>
+    <value>MD接觸</value>
   </data>
   <data name="txtAgentMeetUpCOMP" xml:space="preserve">
     <value>客戶接觸/禮遇</value>
@@ -6996,6 +6996,9 @@
   <data name="txtErrImportData" xml:space="preserve">
     <value>匯入資料錯誤:{0}</value>
   </data>
+  <data name="txtImportData" xml:space="preserve">
+    <value>匯入資料</value>
+  </data>
   <data name="txtError" xml:space="preserve">
     <value>錯誤</value>
   </data>
@@ -7081,7 +7084,7 @@
     <value>消費記錄</value>
   </data>
   <data name="txtExpensesRecord" xml:space="preserve">
-    <value>消費紀錄</value>
+    <value>購物紀錄</value>
   </data>
   <data name="txtExpenseTerminated" xml:space="preserve">
     <value>停止消費</value>
@@ -8504,6 +8507,9 @@
   </data>
   <data name="txtMeetUpSimpleRpt" xml:space="preserve">
     <value>接觸簡報 (50字)</value>
+  </data>
+  <data name="txtMeetUpSimpleReport" xml:space="preserve">
+    <value>接觸簡報</value>
   </data>
   <data name="txtMelbourne" xml:space="preserve">
     <value>墨爾本</value>
@@ -13783,7 +13789,7 @@
     <value>SMS查詢(海外)</value>
   </data>
   <data name="typeFOREIGNTOURLST_Core" xml:space="preserve">
-    <value>海外團管理</value>
+    <value>海外開團管理</value>
   </data>
   <data name="typeFOREIGNTRANDTLV2_Core" xml:space="preserve">
     <value>海外記錄V2</value>
@@ -13792,7 +13798,7 @@
     <value>海外記錄</value>
   </data>
   <data name="typeFOREIGNTRANLST_Core" xml:space="preserve">
-    <value>海外管理</value>
+    <value>海外SMS管理</value>
   </data>
   <data name="typeFOREIGN_Core" xml:space="preserve">
     <value>海外</value>
@@ -24143,10 +24149,10 @@
     <value>記錄</value>
   </data>
   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
-    <value>新代理跟進編輯</value>
+    <value>MD戶口批量編輯</value>
   </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
-    <value>新代理跟進管理</value>
+    <value>MD戶口批量管理</value>
   </data>
   <data name="global_txtFollowGroup_New" xml:space="preserve">
     <value>跟進組別(新)</value>
@@ -24814,6 +24820,33 @@
   <data name="txtGreenDecsription" xml:space="preserve">
     <value>，而當已要求數量已經全部完成時會成</value>
   </data>
+  <data name="txtTripAuthIdentity_None" xml:space="preserve">
+    <value>沒有</value>
+  </data>
+  <data name="txtNumberCount" xml:space="preserve">
+<value>數</value>
+</data>
+  <data name="txtTelbetRolling" xml:space="preserve">
+<value>電投轉碼</value>
+</data>
+  <data name="txteTelbetRolling" xml:space="preserve">
+<value>好e投轉碼</value>
+</data>
+  <data name="txtIsCertification" xml:space="preserve">
+  <value>實名登記</value>
+</data>
+  <data name="txtIDNo" xml:space="preserve">
+  <value>ID號碼</value>
+</data>
+  <data name="msgIsCertification" xml:space="preserve">
+  <value>如實名登記, 必須填入ID號碼, 證件類型</value>
+</data>
+  <data name="txtCustomerIDNo" xml:space="preserve">
+  <value>客人ID</value>
+</data>
+  <data name="txtTransferOut" xml:space="preserve">
+    <value>轉出</value>
+</data>
   <data name="txtGreen" xml:space="preserve">
     <value>綠色</value>
   </data>
@@ -24829,6 +24862,135 @@
   <data name="txtYear" xml:space="preserve">
     <value>年</value>
   </data>
+  <data name="txtLocalAreaNetwork" xml:space="preserve">
+    <value>區域連線</value>
+  </data>
+  <data name="txtTeamTargetType_AandBAgentCnt" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Australia" xml:space="preserve">
+    <value>澳洲</value>
+  </data>
+  <data name="txtTeamTargetType_CNYAgentCnt" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Korea" xml:space="preserve">
+    <value>韓國</value>
+  </data>
+  <data name="txtTeamTargetType_Macau" xml:space="preserve">
+    <value>澳門</value>
+  </data>
+  <data name="txtTeamTargetType_OperateAgentCnt" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtTeamTargetType_Philippines" xml:space="preserve">
+    <value>菲律賓</value>
+  </data>
+  <data name="txtTeamTargetType_TotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtTeamTargetType_Vietnam" xml:space="preserve">
+    <value>越南</value>
+  </data>
+  <data name="txtTotalMarkerAgentCnt" xml:space="preserve">
+    <value>總批M戶口</value>
+  </data>
+  <data name="txtGroupTotalRollingAgentCnt" xml:space="preserve">
+    <value>集團總轉碼戶口</value>
+  </data>
+  <data name="txtTotalRollingTel" xml:space="preserve">
+    <value>電投轉碼</value>
+  </data>
+  <data name="txtTotalRollingTelAgentCnt" xml:space="preserve">
+    <value>電投戶口</value>
+  </data>
+  <data name="txtTotalRollingTelebet" xml:space="preserve">
+    <value>好e投轉碼</value>
+  </data>
+  <data name="txtTotalRollingTelebetAgentCnt" xml:space="preserve">
+    <value>好e投戶口</value>
+  </data>
+  <data name="txtGroupTotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtTotalRollingAAndB_AgentCnt" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txtTotalRollingCNY_AgentCnt" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtTotalRollingOperate_AgentCnt" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtProductAccount" xml:space="preserve">
+    <value>產品使用戶口</value>
+  </data>
+  <data name="txtCompTotalRolling" xml:space="preserve">
+    <value>集團總轉碼</value>
+  </data>
+  <data name="txtCompTotalRollingAccount" xml:space="preserve">
+    <value>集團總轉碼數戶口</value>
+  </data>
+  <data name="txtCompTotalMarkerAccount" xml:space="preserve">
+    <value>總批M戶口</value>
+  </data>
+  <data name="txtCompNewMarkerAccount" xml:space="preserve">
+    <value>新批M戶口</value>
+  </data>
+  <data name="txtOperateAccount" xml:space="preserve">
+    <value>營運戶口</value>
+  </data>
+  <data name="txtCNYAccount" xml:space="preserve">
+    <value>人民幣戶口</value>
+  </data>
+  <data name="txtABAccount" xml:space="preserve">
+    <value>A+B數戶口</value>
+  </data>
+  <data name="txteTelbetAccount" xml:space="preserve">
+    <value>好e投戶口</value>
+  </data>
+  <data name="txtBookingRatio_WorkAC" xml:space="preserve">
+    <value>預約比例(開工戶口)</value>
+  </data>
+  <data name="txtRollingSubject" xml:space="preserve">
+    <value>轉碼項目</value>
+  </data>
+  <data name="txtCompTotalTolling_B" xml:space="preserve">
+    <value>集團總轉碼 (億)</value>
+  </data>
+  <data name="txtReturnMarkerRolling_B" xml:space="preserve">
+    <value>已回M總轉碼 (億)</value>
+  </data>
+  <data name="txtTelbetRolling_10M" xml:space="preserve">
+  <value>電投轉碼 (億)</value>
+</data>
+  <data name="txtForeginRolling_10M" xml:space="preserve">
+  <value>海外廳轉碼 (億)</value>
+</data>
+  <data name="txteTelbetRolling_10M" xml:space="preserve">
+  <value>好e投轉碼 (億)</value>
+</data>
+  <data name="txtRegionAccount" xml:space="preserve">
+  <value>地區使用戶口</value>
+</data>
+  <data name="txtNumberCount" xml:space="preserve">
+  <value>數</value>
+</data>
+  <data name="txtTelbetRolling" xml:space="preserve">
+  <value>電投轉碼</value>
+</data>
+  <data name="txteTelbetRolling" xml:space="preserve">
+  <value>好e投轉碼</value>
+</data>
+  <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
+    <value>帳房轉碼省/縣/市報表</value>
+ </data>
+  <data name="typeRROLLTRANNATIONLOGRPT_Report" xml:space="preserve">
+    <value>帳房轉碼省/縣/市報表</value>
+ </data>
+  <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
+    <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
+</data>
   <data name="txtMonth" xml:space="preserve">
     <value>月</value>
   </data>
@@ -24952,4 +25114,87 @@
   <data name="txtDateTitle" xml:space="preserve">
     <value>日期</value>
   </data>
+  <data name="Msg_NoMDBoss" xml:space="preserve">
+    <value>找不到戶口授權人 : 幕佬-MD提供</value>
+  </data>
+  <data name="txtCreditPresetAmt" xml:space="preserve">
+    <value>臨時批額</value>
+  </data>
+  <data name="txt12MthActive" xml:space="preserve">
+    <value>近12個月活躍月份</value>
+  </data>
+  <data name="txtHighestMth_Green" xml:space="preserve">
+    <value>(綠色=最高月份)</value>
+  </data>
+  <data name="txtMD_VISFATOR" xml:space="preserve">
+    <value>到訪因素/途徑</value>
+  </data>
+  <data name="txtMD_TRANFOLLOW" xml:space="preserve">
+    <value>轉介原跟進</value>
+  </data>
+  <data name="txtMD_SERCOUNTER" xml:space="preserve">
+    <value>服務接觸</value>
+  </data>
+  <data name="txtMD_IDENTITY" xml:space="preserve">
+    <value>本場接觸戶口身份</value>
+  </data>
+  <data name="txtMD_SWITCHEDCOMM" xml:space="preserve">
+    <value>交換通訊</value>
+  </data>
+  <data name="txtMDTransfer" xml:space="preserve">
+    <value>MD轉介</value>
+  </data>
+  <data name="global_msgInfoPlsChoose" xml:space="preserve">
+    <value>請先選擇</value>
+  </data>
+  <data name="txtRealName" xml:space="preserve">
+    <value>實名</value>
+  </data>
+  <data name="action_CLICK_RESET_type" xml:space="preserve">
+    <value>按修改密碼</value>
+  </data>
+  <data name="action_CLICK_FIRST_SET_type" xml:space="preserve">
+    <value>按重置密碼</value>
+  </data>
+  <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
+  <value>此電話號碼未有登錄apps</value>
+  </data>
+  <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
+    <value>沒有銷售產品, 不可更改為- 完成</value>
+  </data>
+  <value>實名</value>
+  <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
+    <value>凍結柴本金(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstanding_10K_V2" xml:space="preserve">
+    <value>凍結柴本金倘欠(萬)</value>
+  </data>
+  <data name="wHoldIOUAmountDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴(萬)</value>
+  </data>
+  <data name="wHoldIOUOutstandingDiff_10K_V2" xml:space="preserve">
+    <value>凍結柴倘欠(萬)</value>
+  </data>
+  <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
+    <value>直接授信MARKER天期報表</value>
+  </data>
+  <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
+    <value>直接授信MARKER天期報表</value>
+  </data>
+  <data name="txtHasRealCustName" xml:space="preserve">
+    <value>有實名登記客人名稱</value>
+  </data>
+  <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
+    <value>場面V2(舊版)</value>
+ </data>
+  <data name="txtIsForeginGrp" xml:space="preserve">
+    <value>外團操作(是/否)</value>
+  </data>
+
+  <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
+    <value>開戶問卷調查結果報表</value>
+  </data>
+  <data name="txtMDChartSpecialIdentity" xml:space="preserve">
+  <value>特殊性質比例圖</value>
+</data>
 </root>

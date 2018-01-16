@@ -157,8 +157,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             List<Option> _qNameList = Func.Get_ValueSourceByStartsWith("ACCT_QUEST").ToList();
             switch (SelectedVersion.Key) {
                 case "1":
-                    txtQ1Text = _qNameList.Where(m => m.Key == "QUEST_V1_Q1").Single().wDescr;
-                    txtQ1TextEng = _qNameList.Where(m => m.Key == "QUEST_V1_Q1E").Single().wDescr;
+                    txtQ1Text = _qNameList.Where(m => m.Key == "QUEST_V1_Q1").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V1_Q1E").Single().wDescr;
                     txtQ2Text = _qNameList.Where(m => m.Key == "QUEST_V1_Q2").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V1_Q2E").Single().wDescr;
                     txtQ3Text = _qNameList.Where(m => m.Key == "QUEST_V1_Q3").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V1_Q3E").Single().wDescr;
                     txtQ4Text = _qNameList.Where(m => m.Key == "QUEST_V1_Q4").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V1_Q4E").Single().wDescr;

@@ -56,7 +56,6 @@ namespace RollsMary.Rolling.ViewModel {
 
         private RollingRepository __repository = new RollingRepository();
         private long? __UpdateAuthRid;
-        private long? __UpdateUsrRid;
         private bool __skipCheckAddCapital = false;
         private GetCounterRollingRollTranResult __pRecord = null;
         private bool __isSaveRolling = false;
@@ -102,7 +101,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
-            int __curCompNo;
+            //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
                 IsFlow = false;
@@ -355,7 +354,7 @@ namespace RollsMary.Rolling.ViewModel {
                         __UcWriteTempCardVM.wCardCode = selectedRollTran.wCardCode;
                         __UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                         __UcWriteTempCardVM.wCName = selectedRollTran.wCName;
-                        if (UcAgentVM.AgentData != null)
+                        if (UcAgentVM.AgentFurtherData != null)
                             __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
                     }
                     wOperateRefNo = selectedRollTran.wOperateRefNo;
@@ -3299,6 +3298,7 @@ namespace RollsMary.Rolling.ViewModel {
                 ProvinceCode = string.Empty
             };
             UcNationVM.VisDetail = Visibility.Collapsed;
+            wIsSkipNation = "N";
 
             if (RollingTranDtlData != null) {
                 RollingTranDtlData = new ObservableCollection<GetRollTranDtlByTranNoResult>();
