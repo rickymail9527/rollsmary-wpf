@@ -2308,7 +2308,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 1.25 GetAgentPerformanceV2
-        [HttpPost, HttpGet] //1.25 GetAgentPerformanceV2
+        [HttpPost] //1.25 GetAgentPerformanceV2
         public AgentPerformanceV2Model GetAgentPerformanceV2(string token, string user_id, string agent_codein) {
             AgentPerformanceV2Model _rtn = new AgentPerformanceV2Model();
             List<SUNCRM_GetAgentPerformanceV2Result> _lstAllData;
@@ -2421,11 +2421,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        #region 1.25 GetAgentSavingHistoryRecord
-        [HttpPost, HttpGet] //1.25GetAgentSavingHistoryRecord
-        public AgentSavingHistoryRecordModel GetAgentSavingHistoryRecord(string token, string user_id, string agent_codein) {
+        #region 1.25 GetAgentSavingHistory
+        [HttpPost, HttpGet] //1.25GetAgentSavingHistory
+        public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein) {
 
-            AgentSavingHistoryRecordModel _rtn = new AgentSavingHistoryRecordModel();
+            AgentSavingHistoryModel _rtn = new AgentSavingHistoryModel();
             List<SUNCRM_GetAgentSavingHistoryResult> _list = new List<SUNCRM_GetAgentSavingHistoryResult>();
 
             _rtn.Code = SuccessCode;
@@ -2459,7 +2459,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.Message = ex.Message;
             }
 
-            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETSAVINGHISTORYRECORD", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETSAVINGHISTORY", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
                 , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
@@ -2478,7 +2478,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                wDateTime = o.wCurDateTime,
                                wRelateAccount = o.wRelateAccount,
                                wType = o.wType
-
                            }).ToList();
 
                 foreach (AgentSavingHistoryList item in _rtnLst) {

@@ -1674,7 +1674,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "rollingAndCreditRatio")]
         public decimal wRollingAndCreditRatio { get; set; }
     }
-    public class AgentSavingHistoryRecordModel : SUNApiResponseBase {
+    public class AgentSavingHistoryModel : SUNApiResponseBase {
 
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
@@ -1682,7 +1682,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "savingDetailRecord")]
         public List<AgentSavingHistoryList> wLst { get; set; }
 
-        public AgentSavingHistoryRecordModel() {
+        public AgentSavingHistoryModel() {
             Code = "";
             Message = "";
         }
