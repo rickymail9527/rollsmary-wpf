@@ -1,4 +1,5 @@
 ﻿using CRM.Master.MasterService;
+using CRM.Master.Provider;
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
@@ -122,6 +123,7 @@ namespace CRM.Master.ViewModel {
                 if (ServiceCounterResultData != null) {
                     ServiceCounterResultData.wRegion = value != null ? value.Key : string.Empty;
                 }
+                HotelLstSuggestionProvider.LoadData(ServiceCounterResultData.wRegion);
             }
         }
 
@@ -213,6 +215,12 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private HotelCodeSuggestionProvider _hotelLstSuggestionProvider;
+        public HotelCodeSuggestionProvider HotelLstSuggestionProvider {
+            get { return _hotelLstSuggestionProvider ?? (_hotelLstSuggestionProvider = new HotelCodeSuggestionProvider()); }
+        }
+
+
         private ICommand _editServiceCounterContact;
         public ICommand editServiceCounterContact {
             get {
@@ -300,17 +308,6 @@ namespace CRM.Master.ViewModel {
                 }
                 RollexCompNoLst = _rollexCompNoList;
 
-                ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
-                _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                    foreach (HotelModel result in SysInfo.Hotel.ToList())
-                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                            _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
-                        } else {
-                            _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                        }
-                }
-                HotelCodeLst = _hotelCodeList;
                 ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
                 foreach (Option result in CRMStatusOptionLst.Options)
                     _statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
@@ -596,8 +593,13 @@ namespace CRM.Master.ViewModel {
                     UcAgentVM.wAgentCodeIn = ServiceCounterResultData.wStoreAgentCodeIn = _serviceCounterResult.wStoreAgentCodeIn;
                     UcAgentVM.IncludeTerminate = string.Empty;
                     ServiceCounterResultData.wHandlingFee = _serviceCounterResult.wHandlingFee;
-
                     Set_CommandEnable(CommandLst.ResetCommand, false);
+
+                    HotelLstSuggestionProvider.LoadData(ServiceCounterResultData.wRegion);
+
+                    if (HotelLstSuggestionProvider.HotelCodeLst != null && HotelLstSuggestionProvider.HotelCodeLst.Count() > 0 && !string.IsNullOrEmpty(ServiceCounterResultData.wDefaultHotelCode)) {
+                        SelectedHotelCode = HotelLstSuggestionProvider.HotelCodeLst.Where(obj => obj.Key == ServiceCounterResultData.wDefaultHotelCode).FirstOrDefault();
+                    }
                 }
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 ObservableCollection<GetServiceCounterResult> _record = ParamIn.bData as ObservableCollection<GetServiceCounterResult>;
@@ -621,15 +623,15 @@ namespace CRM.Master.ViewModel {
             }
 
             LoadData();
+
             if (RegionLst != null && RegionLst.Count > 0 && ServiceCounterResultData.wRegion != null) {
                 SelectedRegion = RegionLst.Where(obj => obj.Key == ServiceCounterResultData.wRegion).FirstOrDefault();
             }
+
             if (RollexCompNoLst != null && RollexCompNoLst.Count > 0 && ServiceCounterResultData.wRollexCompNo > 0) {
                 SelectedRollexComp = RollexCompNoLst.Where(obj => obj.Key == ServiceCounterResultData.wRollexCompNo.ToString()).FirstOrDefault();
             }
-            if (HotelCodeLst != null && HotelCodeLst.Count > 0 && !string.IsNullOrEmpty(ServiceCounterResultData.wDefaultHotelCode)) {
-                SelectedHotelCode = HotelCodeLst.Where(obj => obj.Key == ServiceCounterResultData.wDefaultHotelCode).FirstOrDefault();
-            }
+
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                (string.Equals(ServiceCounterResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(ServiceCounterResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
