@@ -2,6 +2,7 @@
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -63,10 +64,12 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["L" + _startRow].Value = FormatAmount(item.wPendingAmount);
                     _ws.Cells["M" + _startRow].Value = item.wOrgCreditDay;
                     _ws.Cells["N" + _startRow].Value = item.wNewCreditDay;
+                    _ws.Cells["O" + _startRow].Value = item.wIsUpdate == 'Y' ? Lang.txtYes : Lang.txtNo;
+                    _ws.Cells["P" + _startRow].Value = item.wIsCertification == 'Y' ? Lang.txtYes : Lang.global_txtNo;
 
 
 
-                    for (int i = 0; i < 14; i++) {
+                    for (int i = 0; i < 16; i++) {
 
                         _ws.Cells[_startRow - 1, i].Style.Borders.SetBorders(MultipleBorders.Outside, Color.DarkGray, LineStyle.Thin);
                     }

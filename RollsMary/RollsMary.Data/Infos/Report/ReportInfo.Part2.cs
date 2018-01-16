@@ -954,7 +954,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetDocumentByCategoryTypeResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum).ToList();
+                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, "O", pPageSize, pPageNum).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

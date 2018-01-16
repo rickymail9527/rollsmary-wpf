@@ -319,7 +319,7 @@ namespace RollsMary.Queue.Infos {
             List<GetDocumentByRefRid_QueueResult> _rtnList = null;
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
