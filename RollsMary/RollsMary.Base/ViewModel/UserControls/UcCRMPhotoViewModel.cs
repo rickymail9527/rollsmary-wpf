@@ -376,7 +376,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             ActiveBtnSIGNATURE = false;
             ActiveBtnAPPLICATION = false;
 
-            curPhotoItem = PhotoItemList.Where(x => x.wType.Equals(pType)).FirstOrDefault();
+            if (PhotoItemList != null) {
+                curPhotoItem = PhotoItemList.Where(x => x.wType.Equals(pType)).FirstOrDefault();
+            }
 
             switch (pType.ToString()) {
                 case "ID":

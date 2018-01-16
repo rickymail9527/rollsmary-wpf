@@ -611,13 +611,13 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn Width="100" Header="">
+                                                    <!--<GridViewColumn Width="100" Header="">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <CheckBox Content="{x:Static lang:Lang.txtBadDebt}" IsChecked="{Binding wBadDebt, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding DataContext.IsEnableCreditDayRate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
+                                                    </GridViewColumn>-->
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>
