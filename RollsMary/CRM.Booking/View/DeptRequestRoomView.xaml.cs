@@ -8,6 +8,7 @@ namespace CRM.Booking.View {
     public partial class DeptRequestRoomView : BaseCore {
         public DeptRequestRoomView() {
             this.DataContext = new DeptRequestRoomViewModel();
+
             InitializeComponent();
         }
     }
