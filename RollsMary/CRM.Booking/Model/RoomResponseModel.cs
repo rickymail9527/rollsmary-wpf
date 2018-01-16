@@ -8,7 +8,6 @@ namespace CRM.Booking.Model {
         public long RowId { get; set; }
 
         public long DeptRequestRoomRid { get; }
-        public string RequestNo { get; set; }
 
         private bool __isBusy;
         public bool IsBusy {

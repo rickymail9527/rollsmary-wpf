@@ -190,6 +190,25 @@ namespace CRM.Booking.ViewModel {
                         CashTransferResultData.wRemark = string.Empty;
                     }
                     wExchangeFxRate = 1;
+                    ResetBookingRefNo();
+                    ResetSelectedBookingRefNo();
+                }
+                if (value && ParamIn.bActionType.Equals(ActionType.INSERT) && ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
+                    long _bookingRefNo = (ParamIn.bData as GetBookingByCashTransferResult).RowID;
+                    if (BookingRefNoLstData.Any(obj => obj.RowID == _bookingRefNo) && !CashTransferDtlData.Any(obj => obj.wBookingRid == _bookingRefNo)) {
+                        IsDirty = true;
+                        GetBookingByCashTransferResult _itemCopy = (GetBookingByCashTransferResult)RollsMary.Share.Utils.CloneObject(BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).FirstOrDefault());
+                        CashTransferDtlData.Add(new GetCashTransferDtlLstResult() {
+                            RowID = 0,
+                            wCashTransferRid = CashTransferResultData.RowID,
+                            wBookingRid = _itemCopy.RowID,
+                            wStatus = 'A',
+                            wCrtBy = base.UpdateUserRid ?? 0,
+                            RecordState = "I"
+                        });
+                        BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).Foreach(obj => obj.wIsSelected = 'Y');
+                        SelectedBookingRefNoLstData.Add(_itemCopy);
+                    }
                 }
             }
         }
