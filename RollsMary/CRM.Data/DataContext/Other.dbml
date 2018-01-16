@@ -574,33 +574,6 @@
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptComplaint" Method="GetRptComplaint">
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pComplaintStatus" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetRptComplaintResult">
-      <Column Name="wTranDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wReceivedDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wReceivedUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wComplaintType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wComplaintFrom" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wComplaintDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wComplaintUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wComplaintContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="wComplaintStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUserName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUserNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptAdvice" Method="GetRptAdvice">
     <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
@@ -697,6 +670,35 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptComplaint" Method="GetRptComplaint">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pFromDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pComplaintStatus" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptComplaintResult">
+      <Column Name="wTranDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wReceivedDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wReceivedUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wComplaintType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wComplaintFrom" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wComplaintDept" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wComplaintUsr" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wComplaintContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplaintStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUserName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUserNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wReceivedLocation" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainCompNo" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

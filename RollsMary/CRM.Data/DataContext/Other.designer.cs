@@ -305,13 +305,6 @@ namespace CRM.Data.DataContext.OtherDataContext
 			return ((ISingleResult<GetCompByUserRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptComplaint")]
-		public ISingleResult<GetRptComplaintResult> GetRptComplaint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pComplaintStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pAgentCodeIn, pFromDt, pToDt, pComplaintStatus, pStatus, pLangCd);
-			return ((ISingleResult<GetRptComplaintResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAdvice")]
 		public ISingleResult<GetRptAdviceResult> GetRptAdvice([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAdviceStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
@@ -331,6 +324,13 @@ namespace CRM.Data.DataContext.OtherDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdviceStatus, pType, pDeptCd, pFromDate, pToDate, pLangCd, pStatus, pPageSize, pPageNum);
 			return ((ISingleResult<GetAdviceLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptComplaint")]
+		public ISingleResult<GetRptComplaintResult> GetRptComplaint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pComplaintStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pAgentCodeIn, pFromDt, pToDt, pComplaintStatus, pStatus, pLangCd);
+			return ((ISingleResult<GetRptComplaintResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6214,302 +6214,6 @@ namespace CRM.Data.DataContext.OtherDataContext
 		}
 	}
 	
-	public partial class GetRptComplaintResult
-	{
-		
-		private System.DateTime _wTranDt;
-		
-		private string _wRefNo;
-		
-		private string _wAgentCode_Old;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wReceivedDept;
-		
-		private string _wReceivedUsr;
-		
-		private string _wComplaintType;
-		
-		private string _wComplaintFrom;
-		
-		private string _wComplaintDept;
-		
-		private string _wComplaintUsr;
-		
-		private string _wComplaintContent;
-		
-		private string _wComplaintStatus;
-		
-		private string _wUserName;
-		
-		private string _wUserNo;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _wUpdBy;
-		
-		public GetRptComplaintResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wTranDt
-		{
-			get
-			{
-				return this._wTranDt;
-			}
-			set
-			{
-				if ((this._wTranDt != value))
-				{
-					this._wTranDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
-		public string wAgentCode_Old
-		{
-			get
-			{
-				return this._wAgentCode_Old;
-			}
-			set
-			{
-				if ((this._wAgentCode_Old != value))
-				{
-					this._wAgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedDept", DbType="NVarChar(100)")]
-		public string wReceivedDept
-		{
-			get
-			{
-				return this._wReceivedDept;
-			}
-			set
-			{
-				if ((this._wReceivedDept != value))
-				{
-					this._wReceivedDept = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedUsr", DbType="NVarChar(40)")]
-		public string wReceivedUsr
-		{
-			get
-			{
-				return this._wReceivedUsr;
-			}
-			set
-			{
-				if ((this._wReceivedUsr != value))
-				{
-					this._wReceivedUsr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintType", DbType="NVarChar(50)")]
-		public string wComplaintType
-		{
-			get
-			{
-				return this._wComplaintType;
-			}
-			set
-			{
-				if ((this._wComplaintType != value))
-				{
-					this._wComplaintType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintFrom", DbType="NVarChar(50)")]
-		public string wComplaintFrom
-		{
-			get
-			{
-				return this._wComplaintFrom;
-			}
-			set
-			{
-				if ((this._wComplaintFrom != value))
-				{
-					this._wComplaintFrom = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintDept", DbType="NVarChar(100)")]
-		public string wComplaintDept
-		{
-			get
-			{
-				return this._wComplaintDept;
-			}
-			set
-			{
-				if ((this._wComplaintDept != value))
-				{
-					this._wComplaintDept = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintUsr", DbType="NVarChar(40)")]
-		public string wComplaintUsr
-		{
-			get
-			{
-				return this._wComplaintUsr;
-			}
-			set
-			{
-				if ((this._wComplaintUsr != value))
-				{
-					this._wComplaintUsr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string wComplaintContent
-		{
-			get
-			{
-				return this._wComplaintContent;
-			}
-			set
-			{
-				if ((this._wComplaintContent != value))
-				{
-					this._wComplaintContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintStatus", DbType="NVarChar(50)")]
-		public string wComplaintStatus
-		{
-			get
-			{
-				return this._wComplaintStatus;
-			}
-			set
-			{
-				if ((this._wComplaintStatus != value))
-				{
-					this._wComplaintStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserName", DbType="NVarChar(MAX)")]
-		public string wUserName
-		{
-			get
-			{
-				return this._wUserName;
-			}
-			set
-			{
-				if ((this._wUserName != value))
-				{
-					this._wUserName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserNo", DbType="NVarChar(MAX)")]
-		public string wUserNo
-		{
-			get
-			{
-				return this._wUserNo;
-			}
-			set
-			{
-				if ((this._wUserNo != value))
-				{
-					this._wUserNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="NVarChar(40)")]
-		public string wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptAdviceResult
 	{
 		
@@ -7627,6 +7331,338 @@ namespace CRM.Data.DataContext.OtherDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptComplaintResult
+	{
+		
+		private System.DateTime _wTranDt;
+		
+		private string _wRefNo;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wReceivedDept;
+		
+		private string _wReceivedUsr;
+		
+		private string _wComplaintType;
+		
+		private string _wComplaintFrom;
+		
+		private string _wComplaintDept;
+		
+		private string _wComplaintUsr;
+		
+		private string _wComplaintContent;
+		
+		private string _wComplaintStatus;
+		
+		private string _wUserName;
+		
+		private string _wUserNo;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wUpdBy;
+		
+		private string _wReceivedLocation;
+		
+		private string _wComplainCompNo;
+		
+		public GetRptComplaintResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wTranDt
+		{
+			get
+			{
+				return this._wTranDt;
+			}
+			set
+			{
+				if ((this._wTranDt != value))
+				{
+					this._wTranDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedDept", DbType="NVarChar(100)")]
+		public string wReceivedDept
+		{
+			get
+			{
+				return this._wReceivedDept;
+			}
+			set
+			{
+				if ((this._wReceivedDept != value))
+				{
+					this._wReceivedDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedUsr", DbType="NVarChar(40)")]
+		public string wReceivedUsr
+		{
+			get
+			{
+				return this._wReceivedUsr;
+			}
+			set
+			{
+				if ((this._wReceivedUsr != value))
+				{
+					this._wReceivedUsr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintType", DbType="NVarChar(50)")]
+		public string wComplaintType
+		{
+			get
+			{
+				return this._wComplaintType;
+			}
+			set
+			{
+				if ((this._wComplaintType != value))
+				{
+					this._wComplaintType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintFrom", DbType="NVarChar(50)")]
+		public string wComplaintFrom
+		{
+			get
+			{
+				return this._wComplaintFrom;
+			}
+			set
+			{
+				if ((this._wComplaintFrom != value))
+				{
+					this._wComplaintFrom = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintDept", DbType="NVarChar(100)")]
+		public string wComplaintDept
+		{
+			get
+			{
+				return this._wComplaintDept;
+			}
+			set
+			{
+				if ((this._wComplaintDept != value))
+				{
+					this._wComplaintDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintUsr", DbType="NVarChar(40)")]
+		public string wComplaintUsr
+		{
+			get
+			{
+				return this._wComplaintUsr;
+			}
+			set
+			{
+				if ((this._wComplaintUsr != value))
+				{
+					this._wComplaintUsr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wComplaintContent
+		{
+			get
+			{
+				return this._wComplaintContent;
+			}
+			set
+			{
+				if ((this._wComplaintContent != value))
+				{
+					this._wComplaintContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplaintStatus", DbType="NVarChar(50)")]
+		public string wComplaintStatus
+		{
+			get
+			{
+				return this._wComplaintStatus;
+			}
+			set
+			{
+				if ((this._wComplaintStatus != value))
+				{
+					this._wComplaintStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserName", DbType="NVarChar(MAX)")]
+		public string wUserName
+		{
+			get
+			{
+				return this._wUserName;
+			}
+			set
+			{
+				if ((this._wUserName != value))
+				{
+					this._wUserName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserNo", DbType="NVarChar(MAX)")]
+		public string wUserNo
+		{
+			get
+			{
+				return this._wUserNo;
+			}
+			set
+			{
+				if ((this._wUserNo != value))
+				{
+					this._wUserNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="NVarChar(40)")]
+		public string wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedLocation", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wReceivedLocation
+		{
+			get
+			{
+				return this._wReceivedLocation;
+			}
+			set
+			{
+				if ((this._wReceivedLocation != value))
+				{
+					this._wReceivedLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComplainCompNo", DbType="NVarChar(40)")]
+		public string wComplainCompNo
+		{
+			get
+			{
+				return this._wComplainCompNo;
+			}
+			set
+			{
+				if ((this._wComplainCompNo != value))
+				{
+					this._wComplainCompNo = value;
 				}
 			}
 		}
