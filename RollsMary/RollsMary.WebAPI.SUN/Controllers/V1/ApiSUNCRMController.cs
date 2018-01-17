@@ -1993,7 +1993,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
-                        _rtn.wProfile = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit).wProfile;                       
+                        _rtn.wProfile = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit).wProfile;
 
 
                     } else if (type == "SAVING") {
@@ -2186,14 +2186,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtnStr;
         }
 
-        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit){
+        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
             //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
             string _fmt1 = "{0:####.####} {1}" + Lang.txt10K;
             List<string> _totalSavingAmount = new List<string>();
             string _rtnStr = string.Empty;
             if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
                 pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
-                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount, s.wCurrCode));                   
+                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount, s.wCurrCode));
                 });
 
                 _rtnStr = "," + string.Join(",", _totalSavingAmount);
@@ -2381,7 +2381,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                     wMonth = _rolling.wMonth,
                                     wRollingAmountHKD = _rolling.wRollingAmountHKD ?? 0,
                                     wCheckInCount = _rolling.wCheckInCount ?? 0,
-                                    wAvgCheckInAmountHKD = _rolling.wAvgCheckInAmountHKD ?? 0,
+                                    wTotalCheckInAmountHKD = _rolling.wTotalCheckInAmountHKD ?? 0,
                                     wHighestCheckInAmountHKD = _rolling.wHighestCheckInAmountHKD ?? 0,
                                     wWinLossAmountHKD = _rolling.wCreditWinLossAmountHKD ?? 0
                                 });
