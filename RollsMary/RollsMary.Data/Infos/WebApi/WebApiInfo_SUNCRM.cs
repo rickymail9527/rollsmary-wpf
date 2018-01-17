@@ -737,7 +737,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-
+               
         public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_LabelResult>();
             try {
@@ -752,6 +752,24 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Label", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMS_CreditResult> SUNCRM_GetAgentListForSMS_Credit(string pType,string pSearchKeyword,ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMS_CreditResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_CreditResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Credit(pType, pSearchKeyword).ToList();
+                    pMsg = "OK";
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Credit", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
