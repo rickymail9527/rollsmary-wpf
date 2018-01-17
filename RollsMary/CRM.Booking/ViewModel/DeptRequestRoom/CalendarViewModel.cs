@@ -209,7 +209,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp rp) {
-            if (rp != null && rp.wLst.Count() > 0) {
+            if (rp != null && rp.wLst?.Count() > 0) {
                 foreach (var item in this.Dates) {
                     //清空原來的數據
                     item.Schedule.AllotmentRoomAmt = 0;
