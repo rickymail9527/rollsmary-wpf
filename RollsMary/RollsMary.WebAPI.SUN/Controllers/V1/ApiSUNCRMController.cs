@@ -1443,7 +1443,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var wMainCatLst = rst.Select
                 (x => new {
-                    x.wCategory, x.wCategoryName, x.wIsNegative
+                    x.wCategory,
+                    x.wCategoryName,
+                    x.wIsNegative
                 }).Distinct().ToList();
 
 
@@ -1470,7 +1472,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var SubList = rst.Select
                 (x => new {
-                    x.wItemType, x.wItemName, x.wSeqNo
+                    x.wItemType,
+                    x.wItemName,
+                    x.wSeqNo
                 }).Distinct().OrderBy(o => o.wSeqNo).ToList();
 
 
@@ -1542,8 +1546,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             var wMainCatLst = rst.Select
                 (x => new {
-                    x.wPurchaseDateTime, x.wPurchaseLotNo, x.wWarehouseName,
-                    x.wStatus, x.wUpdDt, x.wUpdByName
+                    x.wPurchaseDateTime,
+                    x.wPurchaseLotNo,
+                    x.wWarehouseName,
+                    x.wStatus,
+                    x.wUpdDt,
+                    x.wUpdByName
                 }).Distinct().ToList();
 
 
@@ -1978,18 +1986,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    if (type == "CREDIT" || type == "SAVING") {
+                    if (type == "CREDIT") {
 
-                        var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword,user_id,isAllowWildcardSearch, ref __errMsg);
+                        var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg);
                         if (_agentListForSMS_Credit == null) {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
-                        if (type == "CREDIT") {
-                            _rtn = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit);
-                        } else {
-                            _rtn = GetAgentListForSMSModel_SAVING(searchKeyword, _agentListForSMS_Credit);
+                        _rtn.wProfile = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit).wProfile;                       
+
+
+                    } else if (type == "SAVING") {
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task__SUNCRM_GetAgentListForSMS_Credit = new Task<List<SUNCRM_GetAgentListForSMS_CreditResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+
+                        task_SUNCRM_GetAgentListForSMS.Start();
+                        task__SUNCRM_GetAgentListForSMS_Credit.Start();
+                        Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task__SUNCRM_GetAgentListForSMS_Credit);
+                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                            _rtn.Code = ErrorCode;
+                            _rtn.Message = ", Record Not Found";
                         }
+
+                        _rtn.wProfile = GetAgentListForSMSModel_SAVING(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task__SUNCRM_GetAgentListForSMS_Credit.Result).wProfile;
 
 
                     } else {
@@ -2007,7 +2026,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.Message = ", Record Not Found";
                         }
 
-                        _rtn = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
+                        _rtn.wProfile = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result).wProfile;
                     }
 
 
@@ -2060,7 +2079,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
-            string _amtFmt = "{0} HKD" + Lang.txt10K;
+            string _amtFmt = "{0:####.####} HKD" + Lang.txt10K;
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
             pListAgentListForSMS_Credit.ForEach(s => {
@@ -2095,17 +2114,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
-            pListAgentListForSMS_Credit.ForEach(s => {
+            pListSUNCRM_GetAgentListForSMS.ForEach(s => {
                 AgentListForSMS_SAVINGCommentModel _commentObj = new AgentListForSMS_SAVINGCommentModel {
-                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCodeIn_Display, s.wAgentCodeIn),
+                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
-                    wTotalSavingAmount = string.Format("{0}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit)
                 };
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
@@ -2161,6 +2180,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 });
 
                 _rtnStr = "," + string.Join(",", _followUser);
+            }
+
+
+            return _rtnStr;
+        }
+
+        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit){
+            //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+            string _fmt1 = "{0:####.####} {1}" + Lang.txt10K;
+            List<string> _totalSavingAmount = new List<string>();
+            string _rtnStr = string.Empty;
+            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
+                pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
+                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount, s.wCurrCode));                   
+                });
+
+                _rtnStr = "," + string.Join(",", _totalSavingAmount);
+            } else {
+                _rtnStr = "0 HKD" + Lang.txt10K;
             }
 
 
