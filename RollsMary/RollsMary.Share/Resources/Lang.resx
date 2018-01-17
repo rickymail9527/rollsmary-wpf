@@ -25195,6 +25195,9 @@
     <value>開戶問卷調查結果報表</value>
   </data>
   <data name="txtMDChartSpecialIdentity" xml:space="preserve">
-  <value>特殊性質比例圖</value>
-</data>
+    <value>特殊性質比例圖</value>
+  </data>
+  <data name="global_msgInputCurrCodeError" xml:space="preserve">
+    <value>輸入貨幣與出碼要求不相符</value>
+  </data>
 </root>
