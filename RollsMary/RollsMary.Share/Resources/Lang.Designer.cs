@@ -4957,6 +4957,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先選擇.
+        /// </summary>
+        public static string global_msgInfoPlsChoose {
+            get {
+                return ResourceManager.GetString("global_msgInfoPlsChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先編輯要刪除的項.
         /// </summary>
         public static string global_msgInfoPlsEdit {
@@ -12085,7 +12094,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼.
+        ///   Looks up a localized string similar to 如實名登記, 必須填入ID號碼, 證件類型.
         /// </summary>
         public static string msgIsCertification {
             get {
@@ -26562,6 +26571,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有實名登記客人名稱.
+        /// </summary>
+        public static string txtHasRealCustName {
+            get {
+                return ResourceManager.GetString("txtHasRealCustName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有旅程.
         /// </summary>
         public static string txtHasTrip {
@@ -29897,6 +29915,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDChartGroupType_RollingCash {
             get {
                 return ResourceManager.GetString("txtMDChartGroupType_RollingCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特殊性質比例圖.
+        /// </summary>
+        public static string txtMDChartSpecialIdentity {
+            get {
+                return ResourceManager.GetString("txtMDChartSpecialIdentity", resourceCulture);
             }
         }
         
@@ -51920,7 +51947,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外團管理.
+        ///   Looks up a localized string similar to 海外開團管理.
         /// </summary>
         public static string typeFOREIGNTOURLST_Core {
             get {
@@ -51947,7 +51974,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外管理.
+        ///   Looks up a localized string similar to 海外SMS管理.
         /// </summary>
         public static string typeFOREIGNTRANLST_Core {
             get {
@@ -53236,9 +53263,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 直接授信MARKER天期報表.
         /// </summary>
-        public static string typeMARKERIOULOANDAYRPT_REPORT_ReportGrp {
+        public static string typeMARKERIOULOANDAYRPT_ReportGrp {
             get {
-                return ResourceManager.GetString("typeMARKERIOULOANDAYRPT_REPORT_ReportGrp", resourceCulture);
+                return ResourceManager.GetString("typeMARKERIOULOANDAYRPT_ReportGrp", resourceCulture);
             }
         }
         
@@ -54341,6 +54368,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場面V2(舊版).
+        /// </summary>
+        public static string typePLACEMANGEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePLACEMANGEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金確認資料報表.
         /// </summary>
         public static string typePLACENOTIFYRPT_ReportGrp {
@@ -54805,6 +54841,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRACCQUEFORMBYDATE_Report {
             get {
                 return ResourceManager.GetString("typeRACCQUEFORMBYDATE_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開戶問卷調查結果報表.
+        /// </summary>
+        public static string typeRACCQUEFORMSUM_Report {
+            get {
+                return ResourceManager.GetString("typeRACCQUEFORMSUM_Report", resourceCulture);
             }
         }
         

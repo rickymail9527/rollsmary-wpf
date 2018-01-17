@@ -524,6 +524,7 @@ namespace RollsMary.Data.Infos.WebApi {
                             _dc.SUN_SetIVR(pLicenseKey, _XML, pRequestID, ref _code, ref _msg);
 
                             if (_code == 0) {
+                                _model.pwd = _symCrpt.Encrypt(pIVRNew);
                                 _model.status = "0015";
                                 _rslt.code = "0";
                                 _rslt.msg = "";

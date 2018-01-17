@@ -274,7 +274,7 @@
     <value>已解鎖</value>
   </data>
   <data name="action_RESET_PWD_type" xml:space="preserve">
-    <value>修改密碼</value>
+    <value>重置密碼</value>
   </data>
   <data name="action_RESET_type" xml:space="preserve">
     <value>重置</value>
@@ -13789,7 +13789,7 @@
     <value>SMS查詢(海外)</value>
   </data>
   <data name="typeFOREIGNTOURLST_Core" xml:space="preserve">
-    <value>海外團管理</value>
+    <value>海外開團管理</value>
   </data>
   <data name="typeFOREIGNTRANDTLV2_Core" xml:space="preserve">
     <value>海外記錄V2</value>
@@ -13798,7 +13798,7 @@
     <value>海外記錄</value>
   </data>
   <data name="typeFOREIGNTRANLST_Core" xml:space="preserve">
-    <value>海外管理</value>
+    <value>海外SMS管理</value>
   </data>
   <data name="typeFOREIGN_Core" xml:space="preserve">
     <value>海外</value>
@@ -24836,7 +24836,7 @@
   <value>ID號碼</value>
 </data>
   <data name="msgIsCertification" xml:space="preserve">
-  <value>如實名登記, 必須填入ID號碼</value>
+  <value>如實名登記, 必須填入ID號碼, 證件類型</value>
 </data>
   <data name="txtCustomerIDNo" xml:space="preserve">
   <value>客人ID</value>
@@ -25018,6 +25018,9 @@
   <data name="txtMDTransfer" xml:space="preserve">
     <value>MD轉介</value>
   </data>
+  <data name="global_msgInfoPlsChoose" xml:space="preserve">
+    <value>請先選擇</value>
+  </data>
   <data name="txtRealName" xml:space="preserve">
     <value>實名</value>
   </data>
@@ -25051,10 +25054,26 @@
   <data name="wHoldIOUOutstandingDiff_10K_V2" xml:space="preserve">
     <value>凍結柴倘欠(萬)</value>
   </data>
-  <data name="typeMARKERIOULOANDAYRPT_REPORT_ReportGrp" xml:space="preserve">
+  <data name="typeMARKERIOULOANDAYRPT_ReportGrp" xml:space="preserve">
     <value>直接授信MARKER天期報表</value>
   </data>
   <data name="typeRMARKERIOULOANDAYRPT_REPORT" xml:space="preserve">
     <value>直接授信MARKER天期報表</value>
   </data>
+  <data name="txtHasRealCustName" xml:space="preserve">
+    <value>有實名登記客人名稱</value>
+  </data>
+  <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
+    <value>場面V2(舊版)</value>
+ </data>
+  <data name="txtIsForeginGrp" xml:space="preserve">
+    <value>外團操作(是/否)</value>
+  </data>
+
+  <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
+    <value>開戶問卷調查結果報表</value>
+  </data>
+  <data name="txtMDChartSpecialIdentity" xml:space="preserve">
+  <value>特殊性質比例圖</value>
+</data>
 </root>

@@ -10,8 +10,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
             </ResourceDictionary>
         </DockPanel.Resources>
@@ -26,7 +25,7 @@
                             DockPanel.Dock="Right"
                             IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
                             Style="{StaticResource GridAddButton}">
-                            <TextBlock Style="{DynamicResource FontAwesome}">
+                            <TextBlock Style="{StaticResource FontAwesome}">
                                 <Run Text="&#xf055;" />
                                 <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                             </TextBlock>

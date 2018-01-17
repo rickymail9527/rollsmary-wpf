@@ -2610,6 +2610,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetBPlayCommissionSummaryResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccQueFormDataSum")]
+		public ISingleResult<GetRptAccQueFormDataSumResult> GetRptAccQueFormDataSum([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pVersion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ1Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ2Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ3Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ4Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ5Ans)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNoXML, pFmDate, pToDate, pVersion, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+			return ((ISingleResult<GetRptAccQueFormDataSumResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptEasyBetRollingSumByCage")]
 		public ISingleResult<GetRptEasyBetRollingSumByCageResult> GetRptEasyBetRollingSumByCage([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -44885,7 +44892,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -45207,7 +45214,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -64151,7 +64158,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -68515,7 +68522,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -117341,7 +117348,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -129105,7 +129112,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -129121,7 +129128,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -129941,7 +129948,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -129957,7 +129964,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -145628,6 +145635,68 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
+	public partial class GetRptAccQueFormDataSumResult
+	{
+		
+		private System.Nullable<int> _wQuestionNo;
+		
+		private string _wAnswerType;
+		
+		private System.Nullable<int> _wCount;
+		
+		public GetRptAccQueFormDataSumResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuestionNo", DbType="Int")]
+		public System.Nullable<int> wQuestionNo
+		{
+			get
+			{
+				return this._wQuestionNo;
+			}
+			set
+			{
+				if ((this._wQuestionNo != value))
+				{
+					this._wQuestionNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAnswerType", DbType="VarChar(100)")]
+		public string wAnswerType
+		{
+			get
+			{
+				return this._wAnswerType;
+			}
+			set
+			{
+				if ((this._wAnswerType != value))
+				{
+					this._wAnswerType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCount", DbType="Int")]
+		public System.Nullable<int> wCount
+		{
+			get
+			{
+				return this._wCount;
+			}
+			set
+			{
+				if ((this._wCount != value))
+				{
+					this._wCount = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetRptEasyBetRollingSumByCageResult
 	{
 		
@@ -146997,7 +147066,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wIOURefNo;
 		
-		private string _wCurrCode;
+		private string _wCurrCName;
 		
 		private System.Nullable<decimal> _wAmount;
 		
@@ -147006,6 +147075,10 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private int _wOrgCreditDay;
 		
 		private int _wNewCreditDay;
+		
+		private char _wIsUpdate;
+		
+		private char _wIsCertification;
 		
 		public GetIOUNewCreditDayUpdateHistoryResult()
 		{
@@ -147155,18 +147228,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCName", DbType="NVarChar(20)")]
+		public string wCurrCName
 		{
 			get
 			{
-				return this._wCurrCode;
+				return this._wCurrCName;
 			}
 			set
 			{
-				if ((this._wCurrCode != value))
+				if ((this._wCurrCName != value))
 				{
-					this._wCurrCode = value;
+					this._wCurrCName = value;
 				}
 			}
 		}
@@ -147231,6 +147304,38 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wNewCreditDay != value))
 				{
 					this._wNewCreditDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsUpdate", DbType="Char(1) NOT NULL")]
+		public char wIsUpdate
+		{
+			get
+			{
+				return this._wIsUpdate;
+			}
+			set
+			{
+				if ((this._wIsUpdate != value))
+				{
+					this._wIsUpdate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCertification", DbType="Char(1) NOT NULL")]
+		public char wIsCertification
+		{
+			get
+			{
+				return this._wIsCertification;
+			}
+			set
+			{
+				if ((this._wIsCertification != value))
+				{
+					this._wIsCertification = value;
 				}
 			}
 		}

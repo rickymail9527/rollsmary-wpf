@@ -39,6 +39,17 @@ namespace RollsMary.Data.DataContext.BaseContext {
             set { _wMDBossNickNameDisplay = value; }
         }
 
+        private BitmapImage _wPhotoImageSizeM;
+        [DataMember]
+        public BitmapImage wPhotoImageSizeM {
+            get {
+
+                return _wPhotoImageSizeM;
+            }
+            set {
+                _wPhotoImageSizeM = value;
+            }
+        }
 
     }
 }

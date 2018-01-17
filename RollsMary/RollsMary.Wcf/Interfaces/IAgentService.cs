@@ -1052,6 +1052,14 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranLog")]
         GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentById")]
+        GetDocumentByIdRp GetDocumentById(long pRowID);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetImagesWithoutThumb")]
+        GetImagesWithoutThumbRp GetImagesWithoutThumb();
     }
 }

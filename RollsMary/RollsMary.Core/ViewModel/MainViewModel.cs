@@ -1864,7 +1864,7 @@ namespace RollsMary.Core.ViewModel {
                             SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                             SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                             SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
-                            SysInfo.IVR.wIVRpw = SysInfo.CiscoAppIVR.AgentIVR;
+                            SysInfo.IVR.wIVRpw = pMessage.PIN;
                             SysInfo.IVR.wAgentCode_Display = SysInfo.CiscoAppIVR.AgentCode;
                         }
 
@@ -2932,7 +2932,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnShowIVRCommand() {
-            if (string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
+            if (SysInfo.IVR == null || string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
                 ShowMessage(DialogType.Information, Lang.msgErrIVRAuthIncorrect);
             } else {
                 ShowMessage(DialogType.Information, string.Concat(Lang.global_CurrentIVR, " ", SysInfo.IVR.wAgentCode_Display, "\r\n", Lang.wIVRAuthDt, " ", SysInfo.IVR.wExpireDateTime));

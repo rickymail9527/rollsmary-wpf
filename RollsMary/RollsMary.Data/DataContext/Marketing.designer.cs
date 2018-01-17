@@ -278,6 +278,13 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<GetMDAgentFollowMovementDtl_ImportResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMD_AgentSpecialIdentityDataAnalysis")]
+		public ISingleResult<GetMD_AgentSpecialIdentityDataAnalysisResult> GetMD_AgentSpecialIdentityDataAnalysis()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetMD_AgentSpecialIdentityDataAnalysisResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgent_MDMonthlyReportResult
@@ -5893,6 +5900,140 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMD_AgentSpecialIdentityDataAnalysisResult
+	{
+		
+		private string _wLabelTitle;
+		
+		private string _wBackGroundColorA;
+		
+		private string _wForeGroundColor;
+		
+		private string _wType;
+		
+		private System.Nullable<int> _wActive_Cnt;
+		
+		private System.Nullable<int> _wInactive_Cnt;
+		
+		private System.Nullable<int> _wBlacklist_Cnt;
+		
+		public GetMD_AgentSpecialIdentityDataAnalysisResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLabelTitle", DbType="NVarChar(50)")]
+		public string wLabelTitle
+		{
+			get
+			{
+				return this._wLabelTitle;
+			}
+			set
+			{
+				if ((this._wLabelTitle != value))
+				{
+					this._wLabelTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBackGroundColorA", DbType="VarChar(20)")]
+		public string wBackGroundColorA
+		{
+			get
+			{
+				return this._wBackGroundColorA;
+			}
+			set
+			{
+				if ((this._wBackGroundColorA != value))
+				{
+					this._wBackGroundColorA = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeGroundColor", DbType="VarChar(20)")]
+		public string wForeGroundColor
+		{
+			get
+			{
+				return this._wForeGroundColor;
+			}
+			set
+			{
+				if ((this._wForeGroundColor != value))
+				{
+					this._wForeGroundColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActive_Cnt", DbType="Int")]
+		public System.Nullable<int> wActive_Cnt
+		{
+			get
+			{
+				return this._wActive_Cnt;
+			}
+			set
+			{
+				if ((this._wActive_Cnt != value))
+				{
+					this._wActive_Cnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInactive_Cnt", DbType="Int")]
+		public System.Nullable<int> wInactive_Cnt
+		{
+			get
+			{
+				return this._wInactive_Cnt;
+			}
+			set
+			{
+				if ((this._wInactive_Cnt != value))
+				{
+					this._wInactive_Cnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBlacklist_Cnt", DbType="Int")]
+		public System.Nullable<int> wBlacklist_Cnt
+		{
+			get
+			{
+				return this._wBlacklist_Cnt;
+			}
+			set
+			{
+				if ((this._wBlacklist_Cnt != value))
+				{
+					this._wBlacklist_Cnt = value;
 				}
 			}
 		}

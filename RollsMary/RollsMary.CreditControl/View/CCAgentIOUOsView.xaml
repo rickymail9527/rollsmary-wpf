@@ -131,23 +131,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" CellTemplate="{StaticResource Template_IOURefNo}" />
                             <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wBorrower}" DisplayMemberBinding="{Binding wCustCName}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtRealName}" >
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox
-                                                VerticalAlignment="Center"
-                                                VerticalContentAlignment="Center" IsEnabled="False">
-                                            <CheckBox.IsChecked>
-                                                <Binding
-                                                        Converter="{StaticResource CheckBoxValConverter}"
-                                                        NotifyOnValidationError="True"
-                                                        Path="wIsCertification"
-                                                        ValidatesOnExceptions="True" />
-                                            </CheckBox.IsChecked>
-                                        </CheckBox>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRealName}" DisplayMemberBinding="{Binding wPlaceCustCName}"/> 
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wAmount}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             <GridViewColumn Width="80" Header="{x:Static lang:Lang.wPenalty}" DisplayMemberBinding="{Binding wPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
