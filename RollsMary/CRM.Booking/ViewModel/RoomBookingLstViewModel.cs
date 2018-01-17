@@ -653,7 +653,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
                 _hotelLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetHotelListRp _u = __repository.GetHotelList(new GetHotelListRt { pIsLoadBaseHotel = '0', bLangCd = LoginInfo.wUsrSysLang, pBookingRid = null, bPageNum = 1, bPageSize = int.MaxValue });
+                GetHotelListRp _u = __repository.GetHotelList(new GetHotelListRt { pIsLoadBaseHotel = '0', bLangCd = LoginInfo.wUsrSysLang, pBookingRid = null, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     foreach (GetHotelListResult _result in _u.wLst) {
@@ -685,7 +685,8 @@ namespace CRM.Booking.ViewModel {
                     pStatus = 'A',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = Int32.MaxValue
+                    bPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetHotelRoomRp _u = __repository.GetHotelRoom(_rt);
@@ -976,7 +977,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {

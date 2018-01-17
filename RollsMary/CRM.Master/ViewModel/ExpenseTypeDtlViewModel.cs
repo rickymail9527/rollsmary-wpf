@@ -244,7 +244,7 @@ namespace CRM.Master.ViewModel {
 
                 SetExpenseTypeRt rt = new SetExpenseTypeRt();
                 SetExpenseTypeRp _rp = new SetExpenseTypeRp();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -291,6 +291,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetExpenseTypeRt rt = new SetExpenseTypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetExpenseType(rt, ActionType.DELETE);

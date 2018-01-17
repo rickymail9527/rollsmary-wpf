@@ -211,6 +211,15 @@ namespace CRM.Master.ViewModel {
             __repository = pRepository;
         }
 
+        private Option __selectedDepartment;
+        public Option SelectedDepartment {
+            get { return __selectedDepartment; }
+            set {
+                Set(() => SelectedDepartment, ref __selectedDepartment, value);
+                RoomAllotmentQuantityResultData.wDepartment = value?.Key ?? string.Empty;
+            }
+        }
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ROOMALLOTMENTQTYDTL;
@@ -230,6 +239,7 @@ namespace CRM.Master.ViewModel {
             _oldAllotmentHotelResult = new GetAllotmentHotelResult();
             RoomAllotmentQuantityResultData.wStatus = (char)Status.Active;
             IsActive = true;
+            LoadDepartment();
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 GetAllotmentHotelResult _allotmentHotelResult = ParamIn.bData as GetAllotmentHotelResult;
                 _oldAllotmentHotelResult = ParamIn.bData as GetAllotmentHotelResult;
@@ -244,6 +254,7 @@ namespace CRM.Master.ViewModel {
                     RoomAllotmentQuantityResultData.wRoomRid = RoomId = _allotmentHotelResult.wRoomRid;
                     RoomAllotmentQuantityResultData.wIsSpecialDate = _allotmentHotelResult.wIsSpecialDate;
                     RoomAllotmentQuantityResultData.wSeqNo = _allotmentHotelResult.wSeqNo;
+                    RoomAllotmentQuantityResultData.wDepartment = _allotmentHotelResult.wDepartment;
                     wStartDate = _allotmentHotelResult.wStartDt;
                     wEndDate = _allotmentHotelResult.wEndDt;
                     SequenceNo = _allotmentHotelResult.wSeqNo;
@@ -259,6 +270,12 @@ namespace CRM.Master.ViewModel {
                         IsSPeriod = true;
                     else
                         IsSPeriod = false;
+
+                    // Do not show the first element by default.
+                    if ((DepartmentLst?.Count ?? 0) > 0) {
+                        SelectedDepartment = DepartmentLst.FirstOrDefault(w => w.Key == RoomAllotmentQuantityResultData.wDepartment);
+                    }
+
                     Set_CommandEnable(CommandLst.ResetCommand, false);
                 }
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
@@ -278,6 +295,11 @@ namespace CRM.Master.ViewModel {
                 wStartDate = DateTime.Now;
                 wEndDate = DateTime.Now;
                 IsSPeriod = false;
+                // Do not show the first element by default.
+                if ((DepartmentLst?.Count ?? 0) > 0) {
+                    SelectedDepartment = DepartmentLst.FirstOrDefault(w => w.Key == LoginInfo.wDept) ?? DepartmentLst[0];
+                }
+
             }
 
             RoomAllotmentQuantityResultData.wCrtDt = DateTime.Now;
@@ -420,7 +442,9 @@ namespace CRM.Master.ViewModel {
                     wCrtDt = DateTime.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = DateTime.Now,
+                    wDepartment = RoomAllotmentQuantityResultData.wDepartment
+
                 };
 
                 actionResult.pAllotmentHotelDtlResults = LoadRoomAllotmentQuantityDtlLst(RoomAllotmentQuantityDtlData).ToArray();
@@ -428,6 +452,7 @@ namespace CRM.Master.ViewModel {
                 // ParamIn.bActionType = ActionType.DELETE;
 
                 ActionAllotmentHotelRt _rt = new ActionAllotmentHotelRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -533,6 +558,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionAllotmentHotelRt _rt = new ActionAllotmentHotelRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -606,7 +632,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _u = await __repository.GetHotelAsync(_rt);
 
@@ -625,7 +652,8 @@ namespace CRM.Master.ViewModel {
             GetAllotmentHotelRt _rt = new GetAllotmentHotelRt() {
                 pStatus = 'A',
                 bPageNum = 1,
-                bPageSize = 1000
+                bPageSize = 1000,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAllotmentHotelRp _u = __repository.GetAllotmentHotel(_rt);
             if (_u != null && _u.wLst.Length > 0) {
@@ -645,7 +673,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = 'A',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelRoomRp _u = __repository.GetHotelRoom(_rt);
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -681,7 +710,8 @@ namespace CRM.Master.ViewModel {
 
         private void LoadRoomAllotmentQuantityDtl(long pAllotmentHotelRid) {
             GetAllotmentHotelDtlRt _rt = new GetAllotmentHotelDtlRt() {
-                pwAllotmentHotelRid = pAllotmentHotelRid
+                pwAllotmentHotelRid = pAllotmentHotelRid,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAllotmentHotelDtlRp _u = __repository.GetAllotmentHotelDtl(_rt);
             if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -689,6 +719,18 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        #region Load Department
+
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return __departmentLst; }
+            set { Set(() => DepartmentLst, ref __departmentLst, value); }
+        }
+
+        private void LoadDepartment() {
+            DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode);
+        }
+        #endregion
 
     }
 }

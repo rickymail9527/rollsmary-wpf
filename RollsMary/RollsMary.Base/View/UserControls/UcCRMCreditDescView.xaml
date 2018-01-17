@@ -4634,10 +4634,10 @@
                         <Border BorderThickness="0,0,1,1" BorderBrush="#c8c8d1" Grid.Column="1" Grid.Row="2">
                             <Border>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Green" FontSize="30" Visibility="{Binding VisTick}">
+                                    <TextBlock Style="{StaticResource FontAwesome}" Foreground="Green" FontSize="30" Visibility="{Binding VisTick}">
                                     <Run Text="&#xf14a;" />
                                     </TextBlock>
-                                    <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Red" FontSize="30" Visibility="{Binding VisCross}">
+                                    <TextBlock Style="{StaticResource FontAwesome}" Foreground="Red" FontSize="30" Visibility="{Binding VisCross}">
                                     <Run Text="&#xf2d3;" />
                                     </TextBlock>
                                 </StackPanel>

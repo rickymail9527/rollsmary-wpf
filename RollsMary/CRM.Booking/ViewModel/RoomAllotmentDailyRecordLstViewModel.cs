@@ -179,6 +179,7 @@ namespace CRM.Booking.ViewModel {
                 SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
@@ -240,7 +241,8 @@ namespace CRM.Booking.ViewModel {
             GetRoomAllotmentDailyRecordRt request = new GetRoomAllotmentDailyRecordRt() {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             if (!string.IsNullOrEmpty(__spvm.UcList1VM.Key))
@@ -593,7 +595,8 @@ namespace CRM.Booking.ViewModel {
                 pIsLoadBaseHotel = '1',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelListRp _u = __repository.GetHotelList(_rt);
             if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -610,7 +613,8 @@ namespace CRM.Booking.ViewModel {
                 pStatus = ' ',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = __repository.GetHotelRoom(_rt);
@@ -628,7 +632,8 @@ namespace CRM.Booking.ViewModel {
                 pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = 999,
-                pwHotelRid = Convert.ToInt64(__spvm.UcList2VM.Key)
+                pwHotelRid = Convert.ToInt64(__spvm.UcList2VM.Key),
+                bIp = LoginInfo.wCurrentIp
             };
             var response = __repository.GetRoomAllotmentNoServiceCounter(_rt);
             __roomAllotmentLst.Add(new Option { Title = string.Empty, Key = "" });

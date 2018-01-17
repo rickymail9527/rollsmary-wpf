@@ -197,6 +197,7 @@ namespace CRM.Master.ViewModel {
                         wIsOtherExp = result.wIsOtherExp
                     });
                 SetTravelAgencyRt rt = new SetTravelAgencyRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 SetTravelAgencyRp _rp = _repository.SetTravelAgency(rt, ActionType.DELETE);
@@ -260,7 +261,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__statusKey1) ? ' ' : __statusKey1.ToCharArray()[0],
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTravelAgencyRp _u = await _repository.GetTravelAgencyAsync(_rt);
                 if (_u.msg == "OK") {

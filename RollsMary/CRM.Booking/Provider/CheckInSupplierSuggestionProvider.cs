@@ -16,7 +16,7 @@ namespace CRM.Booking.Provider {
         public CheckInSupplierSuggestionProvider() {
             var repository = new BookingRepository();
             ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
             if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
                 foreach (var item in rsponse.wLst.Where(obj => obj.wIsCheckIn == 'Y'))

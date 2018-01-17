@@ -172,7 +172,7 @@ namespace CRM.Marketing.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -395,7 +395,8 @@ namespace CRM.Marketing.ViewModel {
                 MarketingService.SetDocumentRt rt = new MarketingService.SetDocumentRt() {
                     bActionType = 'D',
                     pDocumentModel = agentDocLst.ToArray(),
-                    bMainCompNo = LoginInfo.wCompMainNo
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 _rtn = await _repository.SetDocumentAsync(rt);
 
@@ -428,7 +429,8 @@ namespace CRM.Marketing.ViewModel {
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetContactTranParticipantLstRp _u = await _repository.GetContactTranParticipantLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -463,7 +465,8 @@ namespace CRM.Marketing.ViewModel {
                             bLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetContactTranUsrLstRp _u = await _repository.GetContactTranUsrLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -498,7 +501,8 @@ namespace CRM.Marketing.ViewModel {
                             pRefTable = "eContactTran",
                             pType = "",
                             bPageSize = 99999,
-                            bPageNum = 1
+                            bPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         MarketingService.GetDocumentByRefTableRp _u = await _repository.GetDocumentByRefTableAsync(_rt);
                         if (_u.msg == "OK") {
@@ -657,7 +661,7 @@ namespace CRM.Marketing.ViewModel {
         private async void DelData() {
             try {
 
-                SetContactTranRt pRt = new SetContactTranRt();
+                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp };
                 pRt.wLst = new GetContactTranResult[] { ContactTranResultData };
                 pRt.bActionType = Utils.ParseActionType(ActionType.DELETE);
 
@@ -719,7 +723,7 @@ namespace CRM.Marketing.ViewModel {
                 ContactTranResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 ContactTranResultData.wUpdDt = DateTime.Now;
 
-                SetContactTranRt pRt = new SetContactTranRt();
+                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp };
                 pRt.wLst = new GetContactTranResult[] { ContactTranResultData };
                 pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
 
@@ -751,6 +755,7 @@ namespace CRM.Marketing.ViewModel {
         private async void LoadData(long pRowID) {
             GetContactTranRt _rt = new GetContactTranRt {
                 pRowID = pRowID,
+                bIp = LoginInfo.wCurrentIp
             };
             GetContactTranRp _u = await _repository.GetContactTranAsync(_rt);
 

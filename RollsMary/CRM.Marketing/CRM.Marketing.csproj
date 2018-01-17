@@ -89,6 +89,7 @@
     <Compile Include="Model\Extend\GetContactTranParticipantLstResult.cs" />
     <Compile Include="Model\Extend\GetCorpEventLstResult.cs" />
     <Compile Include="Model\Extend\GetTabControlElementsTemplate.cs" />
+    <Compile Include="Model\CorpEventImportModel.cs" />
     <Compile Include="Model\PromotionSMSAgentLstResultHolder.cs" />
     <Compile Include="Model\TabElementViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -191,6 +192,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetAgentLstByAngentCodeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.GetAgentPersonByAgentCodeInLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -300,6 +304,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCorpEventGuestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCorpEventImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\CRM.Marketing.MarketingService.SetCorpEventRp.datasource">

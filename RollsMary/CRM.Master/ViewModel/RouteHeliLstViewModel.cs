@@ -216,6 +216,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetRouteRt rt = new SetRouteRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetRoute(rt, ActionType.DELETE);
@@ -315,7 +316,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     pwLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetRouteRp _u = await _repository.GetRouteAsync(_rt);
 

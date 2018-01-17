@@ -674,7 +674,26 @@ namespace CRM.Data.Infos.Marketing {
 
             return list;
         }
-
+        public List<SetCorpEventImportResult> SetCorpEventImport(SetCorpEventImportRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCorpEventImportResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCorpEventGuestLstResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetCorpEventImport(pXML, pRt.pCorpEventRid, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region "送禮/特批"
@@ -877,8 +896,6 @@ namespace CRM.Data.Infos.Marketing {
                     _rtnLst = _dc.GetPromotionSMSAgentLst(
                         pRt.pManaualAgentCodeIn,
                         pRt.pAgentCodeIn,
-                        pRt.pRollingMthCnt,
-                        pRt.pRollingAmountOver,
                         pRt.pAgentType,
                         pRt.pAccountType,
                         pRt.pDateType,
@@ -908,7 +925,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (var sc = new MarketingDataContext(connectionString)) {
                     sc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    list = sc.GetPromotionSMSAgentByAgentCodeLst(pRt.pAgentCode, pRt.pRollingMthCnt, pRt.pRollingAmountOver, pRt.pAgentType, pRt.pAccountType, pRt.pLangCd).ToList();
+                    list = sc.GetPromotionSMSAgentByAgentCodeLst(pRt.pAgentCode, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {

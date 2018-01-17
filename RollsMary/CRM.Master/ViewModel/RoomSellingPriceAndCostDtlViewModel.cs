@@ -415,7 +415,8 @@ namespace CRM.Master.ViewModel {
             GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() {
                 pwStatus = ' ',
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRoomPricingRp _u = __repository.GetHotelRoomPricing(_rt);
             if (_u != null && _u.wLst.Length > 0) {
@@ -470,7 +471,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetHotelRoomPricingRt _rt = new SetHotelRoomPricingRt();
-
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = list.ToArray();
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -512,6 +513,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = result.wStatus
                     });
                 SetHotelRoomPricingRt rt = new SetHotelRoomPricingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotelRoomPricing(rt, ActionType.DELETE);
@@ -611,7 +613,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = 'A',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelRoomRp _u = __repository.GetHotelRoom(_rt);
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -636,7 +639,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _u = await __repository.GetHotelAsync(_rt);
 
@@ -653,7 +657,7 @@ namespace CRM.Master.ViewModel {
 
         private void LoadCurrencyDropDown() {
             ObservableCollection<Option> _curencyList = new ObservableCollection<Option>();
-            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt();
+            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() { bIp = LoginInfo.wCurrentIp };
             _curencyList.Add(new Option { Title = string.Empty, Key = "0" });
             CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
         }

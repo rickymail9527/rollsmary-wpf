@@ -512,7 +512,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = new ActionBookingPrivatePlaneRt(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+            ModelBase _param = new ModelBase() { bData = new ActionBookingPrivatePlaneRt() { bIp = LoginInfo.wCurrentIp }, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingPrivatePlaneDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
         }
@@ -608,7 +608,8 @@ namespace CRM.Booking.ViewModel {
                 pPaymentMethod = __paymentMethodKey,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -706,7 +707,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadAirport() {
             DataList<Option> _airportLst = new DataList<Option>();
             _airportLst.Add(new Option { Title = string.Empty, Key = "0" });
-            GetAirportListForBookingRp _u = __repository.GetAirportList(new GetAirportListForBookingRt());
+            GetAirportListForBookingRp _u = __repository.GetAirportList(new GetAirportListForBookingRt() { bIp = LoginInfo.wCurrentIp });
 
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetAirportListForBookingResult _result in _u.wLst.Where(obj => obj.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && obj.wStatus != 'T'))
@@ -772,14 +773,14 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _supplierLst = new DataList<Option>();
                 _supplierLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst.Where(obj => obj.wIsHotel == 'Y'))
                         _supplierLst.Add(new Option { Title = _result.wCode + " - " + _result.wName, Key = _result.RowID.ToString() });
                 }
 
-                GetHotelRp _v = __repository.GetHotel(new GetHotelRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 9999 });
+                GetHotelRp _v = __repository.GetHotel(new GetHotelRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 9999, bIp = LoginInfo.wCurrentIp });
 
                 if (_v.msg.Equals("OK") && _v.wRecordCount > 0) {
                     foreach (GetHotel_BookingResult _result in _v.wLst)
@@ -809,7 +810,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -843,6 +844,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 if (_rt.pBookingPrivatePlaneResult.wStatus == '\0') {
                     _rt.pBookingPrivatePlaneResult.wStatus = 'T';

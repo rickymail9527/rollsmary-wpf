@@ -11,18 +11,14 @@ using WpfControls.Editors;
 namespace CRM.Share.Provider {
 
     public class EventCodeSuggestionProvider : ISuggestionProvider {
-        private IShareRepository __repository;
+        public void LoadData() {
+            var __repository = new ShareRepository();
 
-        public EventCodeSuggestionProvider() {
-            __repository = new ShareRepository();
+            var _eventCodeLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
+            GetEventCodeList_ShareRp _rp = __repository.GetEventCodeList(new GetEventCodeList_ShareRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
+                _eventCodeLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(result => new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() }));
 
-            List<Option> _eventCodeLst = new List<Option>();
-            _eventCodeLst.Add(new Option { Title = string.Empty, Key = " " });
-            GetEventCodeList_ShareRp _rp = __repository.GetEventCodeList(new GetEventCodeList_ShareRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang });
-            if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0 && _rp.wLst.Count() > 0) {
-                foreach (GetEventCodeListResult result in _rp.wLst.Where(item => item.wStatus == 'A'))
-                    _eventCodeLst.Add(new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() });
-            }
             EventCodeLst = _eventCodeLst;
         }
 

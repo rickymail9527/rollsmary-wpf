@@ -5,18 +5,13 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
-    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <AdornerDecorator>
-            <Border b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-                <ucBooking:ucAdditionalExpensesDtlView DataContext="{Binding ucAdditionalExpensesDtlVM, Mode=TwoWay}" />
-            </Border>
-        </AdornerDecorator>
-    </DockPanel>
+    xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <ucBooking:ucAdditionalExpensesDtlView DataContext="{Binding UcAdditionalExpensesDtlVM, Mode=TwoWay}" />
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

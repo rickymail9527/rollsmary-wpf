@@ -235,7 +235,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetPointsTradingHistoryRt _rt = new GetPointsTradingHistoryRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPointsTradingHistoryRp _u = await _repository.GetPointsTradingHistoryAsync(_rt);
                 if (_u.msg == "OK") {
@@ -338,6 +339,7 @@ namespace CRM.Other.ViewModel {
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
                 _lst[0] = PointsTradingHistoryResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetPointsTradingHistoryRp _rp = _repository.SetPointsTradingHistory(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

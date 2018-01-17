@@ -13,7 +13,7 @@
 AS
     BEGIN
         SET NOCOUNT ON;
-		--select * from eBookingTravelPackage;
+        --select * from eBookingTravelPackage;
         DECLARE @sThisTableName VARCHAR(50) = 'eBookingTravelPackage' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
@@ -27,7 +27,7 @@ AS
             @vMthEndYearMth VARCHAR(8) ,
             @vDateUsingCRM DATE ,
             @sDocHandle INT;
-			
+            
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
         SET @sBeginTranCount = @@trancount;
@@ -41,42 +41,42 @@ AS
                                                                         AND c.wStatus = 'A'
                              WHERE  b.RowID = @pBookingRId
                            );
-	   
+       
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;	
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
                 *
         INTO    #sDataSet_SetBookingTravelPackage
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (
-				RowID BIGINT ,
-				wBookingRid BIGINT,				
-				wStartDt DATETIME2(7),
-				wEndDt DATETIME2(7),
-				wDeptCd VARCHAR(30),
-				wDestCd VARCHAR(10),
-				wPkgTypeCd VARCHAR(30),
-				wPaymentMethod VARCHAR(10),
-				wCurrCode VARCHAR(10),
-				wExpAmt NUMERIC(18,4),
-				wTotalAmt NUMERIC(18,4),
-				wTotalCost NUMERIC(18,4),
-				wRemark NVARCHAR(500),
-				wBookingStatus VARCHAR(5),
-				wUnqualifiedRid BIGINT,
-				wReceiptNo NVARCHAR(50),
-				wOrderNo NVARCHAR(50),
-				wSeqNo INT,
-				wUpdBy BIGINT,
-				wUpdDt DATETIME2(7),
-				wStatus CHAR(1),
-				wTravelAgencyRid BIGINT,	
-				wTravelPkgTypeRid BIGINT
-			);		
+        WITH (
+                RowID BIGINT ,
+                wBookingRid BIGINT,				
+                wStartDt DATETIME2(7),
+                wEndDt DATETIME2(7),
+                wDeptCd VARCHAR(30),
+                wDestCd VARCHAR(10),
+                wPkgTypeCd VARCHAR(30),
+                wPaymentMethod VARCHAR(10),
+                wCurrCode VARCHAR(10),
+                wExpAmt NUMERIC(18,4),
+                wTotalAmt NUMERIC(18,4),
+                wTotalCost NUMERIC(18,4),
+                wRemark NVARCHAR(500),
+                wBookingStatus VARCHAR(5),
+                wUnqualifiedRid BIGINT,
+                wReceiptNo NVARCHAR(50),
+                wOrderNo NVARCHAR(50),
+                wSeqNo INT,
+                wUpdBy BIGINT,
+                wUpdDt DATETIME2(7),
+                wStatus CHAR(1),
+                wTravelAgencyRid BIGINT,	
+                wTravelPkgTypeRid BIGINT
+            );		
         UPDATE  #sDataSet_SetBookingTravelPackage
         SET     wBookingRid = @pBookingRId
         WHERE   wBookingRid <= 0;
 
-	-- Required Field Validation Start
+    -- Required Field Validation Start
         DECLARE @errorMsg VARCHAR(MAX);
         IF @pActionType IN ( 'I', 'U' )
             BEGIN				 
@@ -87,31 +87,31 @@ AS
             END;
         IF @errorMsg <> ''
             THROW 50001, @errorMsg, 1;		
-		--- Required Field Validation end
+        --- Required Field Validation end
 
-		-- Non Edit field validation
+        -- Non Edit field validation
 
-		--IF @pActionType = 'U' 
-		--BEGIN
-		--SELECT  @errorMsg = case 
-		--						  when et.wCurrCode <> temp.wCurrCode  then 'Can not edit currency' 								 				 				 
-		--					end
-		--   FROM dbo.[eBookingTravelPackage] et
-		--   INNER JOIN #sDataSet_SetBookingTravelPackage temp ON temp.RowID=et.RowID
-		--END
-		--IF @errorMsg <> ''
-		--THROW 50001, @errorMsg, 1;
+        --IF @pActionType = 'U' 
+        --BEGIN
+        --SELECT  @errorMsg = case 
+        --						  when et.wCurrCode <> temp.wCurrCode  then 'Can not edit currency' 								 				 				 
+        --					end
+        --   FROM dbo.[eBookingTravelPackage] et
+        --   INNER JOIN #sDataSet_SetBookingTravelPackage temp ON temp.RowID=et.RowID
+        --END
+        --IF @errorMsg <> ''
+        --THROW 50001, @errorMsg, 1;
 
         BEGIN TRY
-		    -- Try to make the transaction scope as small as possible to reduce locking
+            -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END; 
 
-			---------------------------------------------------------------------------------------------
-			-- Sync Expense to rollsmary
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Sync Expense to rollsmary
+            ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
             FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
             SET @vDateUsingCRM = ( SELECT TOP 1
@@ -166,18 +166,18 @@ AS
                             OR ( tmp.wBookingStatus = 'RF'
                                  AND ISNULL(tp.wBookingStatus, 'P') != 'RF'
                                );
-				
-				-- Check is already Mth end or not	
+                
+                -- Check is already Mth end or not	
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetBookingTravelPackage tmp
-                                WHERE   wYearMth < @vMthEndYearMth )
+                                WHERE   wYearMth <= @vMthEndYearMth )
                         BEGIN
                             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
                             THROW 50001, @pErrMsg, 1;
                         END;
 
                     IF @vNow >= @vDateUsingCRM
-				-- Changed Status To CONFIRM, ADD expense tran
+                -- Changed Status To CONFIRM, ADD expense tran
                         SET @vXMLInsertExp = ( SELECT   RowID = 0 ,
                                                         wCompNo = sc.wRollexCompNo ,
                                                         wCageCodeIn = c.wCageCodeIn ,
@@ -282,34 +282,34 @@ AS
 
                     IF @vXMLInsertExp != ''
                         BEGIN							
-							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
-								@pActionType = 'I', -- char(1)
-								@pMainCompNo = @pMainCompNo, -- int
-								@pNonceToken = @pNonceToken, -- varchar(64)
-								@pErrCode = @vErrCode OUTPUT, -- int
-								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
-							IF @vErrCode != 0
+                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+                                @pActionType = 'I', -- char(1)
+                                @pMainCompNo = @pMainCompNo, -- int
+                                @pNonceToken = @pNonceToken, -- varchar(64)
+                                @pErrCode = @vErrCode OUTPUT, -- int
+                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+                            IF @vErrCode != 0
                                 BEGIN
                                     SET @pErrMsg = @vErrMsg;
                                     THROW 50001, @pErrMsg, 1;
                                 END;
                         END;
                 END;
-			---------------------------------------------------------------------------------------------
-			-- End Sync Expense
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- End Sync Expense
+            ---------------------------------------------------------------------------------------------
 
-			---------------------------------------------------------------------------------------------
-			-- Add eGift record
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Add eGift record
+            ---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT 1
                         FROM #sDataSet_SetBookingTravelPackage tmp
-						INNER JOIN dbo.eBookingTravelPackage btg ON tmp.wBookingRid = btg.wBookingRid
+                        INNER JOIN dbo.eBookingTravelPackage btg ON tmp.wBookingRid = btg.wBookingRid
                         WHERE ((tmp.wBookingStatus = 'C' AND ISNULL(btg.wBookingStatus, 'P') != 'C')
                                OR (tmp.wBookingStatus = 'RF' AND ISNULL(btg.wBookingStatus, 'P') != 'RF')
                                OR (tmp.wBookingStatus = 'C' AND btg.wBookingStatus = 'C')
-							   OR (tmp.wBookingStatus = 'RF' AND btg.wBookingStatus = 'RF'))
-						AND tmp.wPaymentMethod = 'GC')
+                               OR (tmp.wBookingStatus = 'RF' AND btg.wBookingStatus = 'RF'))
+                        AND tmp.wPaymentMethod = 'GC')
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
                                                 tmp.wBookingRid AS wRefBookingRid ,
@@ -360,13 +360,13 @@ AS
                         @pErrCode = 0, -- int
                         @pErrMsg = N''; -- nvarchar(200)     
                 END;               
-				---------------------------------------------------------------------------------------------
-				-- End Add eGift record
-				---------------------------------------------------------------------------------------------
+                ---------------------------------------------------------------------------------------------
+                -- End Add eGift record
+                ---------------------------------------------------------------------------------------------
             
             IF @pActionType = 'I'
                 BEGIN
-				-- Set RowID by Sequence
+                -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetBookingTravelPackage
                     SET     RowID = 0;
                     SELECT  @sRecCount = COUNT(*)
@@ -374,17 +374,17 @@ AS
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
-					
+                    
                             UPDATE  #sDataSet_SetBookingTravelPackage
                             SET     RowID = @sRowID ,
                                     wBookingRid = @pBookingRId
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;						
-					
+                    
                     SET @pTravelPackageRid = @sRowID;
 
-				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
+                -- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[eBookingTravelPackage]
                             ( [RowID] ,
                               [wBookingRid] ,
@@ -402,7 +402,7 @@ AS
                               [wBookingStatus] ,
                               [wUnqualifiedRid] ,
                               [wReceiptNo] ,
-							  [wOrderNo],
+                              [wOrderNo],
                               [wSeqNo] ,
                               [wCrtBy] ,
                               [wCrtDt] ,
@@ -410,9 +410,9 @@ AS
                               [wUpdDt] ,
                               [wStatus] ,
                               [wTravelAgencyRid],
-							  [wTravelPkgTypeRid]
-								
-							)
+                              [wTravelPkgTypeRid]
+                                
+                            )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
                                     s.wStartDt ,
@@ -429,7 +429,7 @@ AS
                                     s.wBookingStatus ,
                                     ISNULL(s.wUnqualifiedRid, 0) ,
                                     s.wReceiptNo ,
-									s.wOrderNo,
+                                    s.wOrderNo,
                                     s.wSeqNo ,
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now() ,
@@ -437,7 +437,7 @@ AS
                                     dbo.fnUTC8Now() ,
                                     s.wStatus ,
                                     ISNULL(s.wTravelAgencyRid, 0),
-									ISNULL(s.wTravelPkgTypeRid, 0)
+                                    ISNULL(s.wTravelPkgTypeRid, 0)
                             FROM    #sDataSet_SetBookingTravelPackage s;
                 END;
             ELSE
@@ -464,11 +464,11 @@ AS
                                 met.wUpdDt = dbo.fnUTC8Now() ,
                                 met.wStatus = tmp.wStatus ,
                                 met.wTravelAgencyRid = ISNULL(tmp.wTravelAgencyRid, 0),
-								met.wTravelPkgTypeRid = ISNULL(tmp.wTravelPkgTypeRid, 0)
+                                met.wTravelPkgTypeRid = ISNULL(tmp.wTravelPkgTypeRid, 0)
                         FROM    dbo.eBookingTravelPackage AS met
                                 INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON met.[wBookingRid] = tmp.[wBookingRid]
                         WHERE   met.RowID = tmp.RowID;
-					
+                    
                         UPDATE  b
                         SET     wTravePkgRid = -1
                         FROM    eBooking b
@@ -505,9 +505,9 @@ AS
                     WHERE   tmp.wBookingStatus IN ( 'CL', 'RF', 'UQ' );
                 END;
 
-			---------------------------------------------------------------------------------------------
-			-- SetActionAffectedTableLog
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- SetActionAffectedTableLog
+            ---------------------------------------------------------------------------------------------
             SET @sActionAffectedXML = ( SELECT  wActionSp = OBJECT_NAME(@@PROCID) ,
                                                 wActionType = @pActionType ,
                                                 wNonceToken = @pNonceToken ,
@@ -529,13 +529,13 @@ AS
                     COMMIT;
                 END;
 
-			-- Return RowID affected
+            -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
                 FROM    #sDataSet_SetBookingTravelPackage;
            
             RETURN;    
-	
+    
         END TRY
         BEGIN CATCH
             DECLARE @vErrorNum INT ,
@@ -544,18 +544,18 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	        
+            
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -566,10 +566,10 @@ AS
                 THROW;
 
         END CATCH;
-	
+    
         EXEC sp_xml_removedocument @sDocHandle;
 
         IF OBJECT_ID('tempdb..#sDataSet_SetBookingTravelPackage') IS NOT NULL
             DROP TABLE #sDataSet_SetBookingTravelPackage;
-		
+        
     END;

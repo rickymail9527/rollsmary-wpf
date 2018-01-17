@@ -28,7 +28,7 @@ AS
             @sBeginTranCount INT = 0;                
 
         DECLARE @sReturnRowID TABLE ( RowID BIGINT ); 
-		
+        
         SET @sBeginTranCount = @@trancount; 
 
         SET @sCageCodeIn = ( SELECT TOP 1
@@ -47,99 +47,99 @@ AS
                 *
         INTO    #sDataSet_SetBookingCheckInService
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)                                    
-		WITH (                        
-    			RowID BIGINT,                       
-    			wBookingRid BIGINT,                       
-    			wBookDt DATETIME2(7),                       
-    			wExpAmt NUMERIC(18,4),                      
-    			wTotalAmt NUMERIC(18,4) ,                               
-				wPaymentMethod VARCHAR(10) ,                               
-    			wReceiptNo NVARCHAR(50),                          
-    			wCurrCode VARCHAR(6) ,                               
-    			wExtraFee  NUMERIC(18,4) ,                               
-				wRemark NVARCHAR(500),                               
-    			wBookingStatus VARCHAR(2),                               
-    			wCrtBy BIGINT ,                               
-    			wCrtDt DATETIME,                        
-    			wTicketCollectionRid BIGINT,                       
-    			wBookingDateRid BIGINT,                       
-    			wServiceCounterRid BIGINT,                       
-    			wOrderNo NVARCHAR(50),                       
-    			wUpdBy BIGINT, 
-				wUpdDt DATETIME2 (7)
-				,wSupplier BIGINT
-				,wRelatedOrderNo NVARCHAR(50)
-				,wFlightNo	VARCHAR(30)	
-				,wDepartAirport	VARCHAR(50)	
-				,wDestination	VARCHAR(50)	
-				,wDepartDt	DATETIME2(7)	
-				,wArrivalDt	DATETIME2(7)	
-				,wArrivalTimeToG15nG16	DATETIME2 (7)
-				,wNoOfBaggage	NUMERIC(18,4)
-				,wPassengerName	NVARCHAR(50)
-				,wPassengerPhoneTel	NVARCHAR(50)
-				,wVIPRoom	CHAR(1)
-				,wVIPRoomPrice	NUMERIC(18,4)
-				,wUnitPrice	NUMERIC(18,4)
-				,wQuantity NUMERIC(18,4)
-				,wCost NUMERIC(18,4)
-				,wSeatRequest NVARCHAR(50)
-				,wAdditionalFee NUMERIC(18,4)
-				,wCheckInRemarks NVARCHAR(50)
-				,wUnqualifiedRid BIGINT,
-				 wStatus CHAR(1)
-			); 
+        WITH (                        
+                RowID BIGINT,                       
+                wBookingRid BIGINT,                       
+                wBookDt DATETIME2(7),                       
+                wExpAmt NUMERIC(18,4),                      
+                wTotalAmt NUMERIC(18,4) ,                               
+                wPaymentMethod VARCHAR(10) ,                               
+                wReceiptNo NVARCHAR(50),                          
+                wCurrCode VARCHAR(6) ,                               
+                wExtraFee  NUMERIC(18,4) ,                               
+                wRemark NVARCHAR(500),                               
+                wBookingStatus VARCHAR(2),                               
+                wCrtBy BIGINT ,                               
+                wCrtDt DATETIME,                        
+                wTicketCollectionRid BIGINT,                       
+                wBookingDateRid BIGINT,                       
+                wServiceCounterRid BIGINT,                       
+                wOrderNo NVARCHAR(50),                       
+                wUpdBy BIGINT, 
+                wUpdDt DATETIME2 (7)
+                ,wSupplier BIGINT
+                ,wRelatedOrderNo NVARCHAR(50)
+                ,wFlightNo	VARCHAR(30)	
+                ,wDepartAirport	VARCHAR(50)	
+                ,wDestination	VARCHAR(50)	
+                ,wDepartDt	DATETIME2(7)	
+                ,wArrivalDt	DATETIME2(7)	
+                ,wArrivalTimeToG15nG16	DATETIME2 (7)
+                ,wNoOfBaggage	NUMERIC(18,4)
+                ,wPassengerName	NVARCHAR(50)
+                ,wPassengerPhoneTel	NVARCHAR(50)
+                ,wVIPRoom	CHAR(1)
+                ,wVIPRoomPrice	NUMERIC(18,4)
+                ,wUnitPrice	NUMERIC(18,4)
+                ,wQuantity NUMERIC(18,4)
+                ,wCost NUMERIC(18,4)
+                ,wSeatRequest NVARCHAR(50)
+                ,wAdditionalFee NUMERIC(18,4)
+                ,wCheckInRemarks NVARCHAR(50)
+                ,wUnqualifiedRid BIGINT,
+                 wStatus CHAR(1)
+            ); 
 
         UPDATE  #sDataSet_SetBookingCheckInService
         SET     wBookingRid = @pBookingRid
         WHERE   wBookingRid <= 0;
-				--- Check In Service Required Field Validation Start
+                --- Check In Service Required Field Validation Start
 /*
-				DECLARE @errorMsg varchar(max);	
-				IF  @pActionType IN ('I', 'U') 
-				BEGIN
-						SELECT  @errorMsg = CASE 
-										WHEN RTRIM(ISNULL(tmp.wOrderNo,'')) = '' THEN 'Order No is Missing' 
-										WHEN tmp.wSupplier <= 0  THEN 'Supplier is Missing'
-										WHEN RTRIM(ISNULL(tmp.wCurrCode,'')) = '' THEN 'Currency is Missing'
-										WHEN tmp.wArrivalTimeToG15nG16 = '18000101' THEN 'Arrival Time To G15 & G16 Date Time is Missing'
-										WHEN RTRIM(ISNULL(tmp.wPaymentMethod,'')) = '' THEN 'Payment Method is missing'	
-										WHEN RTRIM(ISNULL(tmp.wBookingStatus,'')) = '' THEN 'Status is missing'	
-										WHEN tmp.wTotalAmt<0 THEN 'Total amount is missing'					 
-										WHEN tmp.wCost<0 THEN 'Cost is missing'								  					 
-								END
-					FROM #sDataSet_SetBookingCheckInService tmp
-				END
-				IF @errorMsg <> ''
-					throw 50001, @errorMsg, 1;
-			IF  @pActionType = 'U' 
-				BEGIN
-					SELECT  @errorMsg =  CASE 
-											WHEN cs.wCurrCode<>tmp.wCurrCode THEN 'Can not be updated Currency when booking status is ' +lup.wTitle 
-											WHEN cs.wUnitPrice<>tmp.wUnitPrice  and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Unit Price when booking status is '+lup.wTitle  
-											WHEN cs.wQuantity<>tmp.wQuantity and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Quantity when booking status is '+lup.wTitle  
-											WHEN cs.wTotalAmt<>tmp.wTotalAmt and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Total Amount when booking status is '+lup.wTitle  
-											WHEN cs.wExpAmt<>tmp.wExpAmt and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Expense Amount when booking status is '+lup.wTitle  
-											WHEN cs.wAdditionalFee<>tmp.wAdditionalFee and cs.wBookingStatus IN ('CL','UQ') THEN 'Can not be updated Additional Fee when booking status is '+lup.wTitle  
-											WHEN cs.wCost<>tmp.wCost and cs.wBookingStatus IN ('C','CL','UQ','RF') then 'Can not be updated Cost when booking status is ' +lup.wTitle  
-											WHEN cs.wPaymentMethod<>tmp.wPaymentMethod and cs.wBookingStatus IN ('C','CL','UQ','RF')  THEN 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  
-											WHEN cs.wBookingStatus in ('RF','CL','UQ') AND  cs.wBookingStatus <> tmp.wBookingStatus THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus
-											WHEN cs.wBookingStatus in ('C') AND  tmp.wBookingStatus in ('P','CL','UQ') THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus
-											WHEN cs.wBookingStatus in ('P') AND  tmp.wBookingStatus in ('RF') THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus								  
-										END
-					FROM eBookingCheckInService cs 
-					INNER JOIN #sDataSet_SetBookingCheckInService tmp on cs.wBookingRid=tmp.wBookingRid 
-					INNER JOIN mLookUp lup On lup.wCode = cs.wBookingStatus AND lup.wType = 'BOARDING_SERVICE_BOOKING_STATUS' AND lup.wlangCd='en-GB'			
-				END
-			ELSE IF @pActionType = 'D' 
-				BEGIN
-					SELECT  @errorMsg = 
-										CASE 								  
-											WHEN cs.wBookingStatus <> ('P') THEN 'Booking can not be deleted if it not "In-Progress"' 
-										END
-					FROM eBookingCheckInService cs inner join
-						#sDataSet_SetBookingCheckInService tmp on cs.wBookingRid=tmp.wBookingRid			   
-			END
+                DECLARE @errorMsg varchar(max);	
+                IF  @pActionType IN ('I', 'U') 
+                BEGIN
+                        SELECT  @errorMsg = CASE 
+                                        WHEN RTRIM(ISNULL(tmp.wOrderNo,'')) = '' THEN 'Order No is Missing' 
+                                        WHEN tmp.wSupplier <= 0  THEN 'Supplier is Missing'
+                                        WHEN RTRIM(ISNULL(tmp.wCurrCode,'')) = '' THEN 'Currency is Missing'
+                                        WHEN tmp.wArrivalTimeToG15nG16 = '18000101' THEN 'Arrival Time To G15 & G16 Date Time is Missing'
+                                        WHEN RTRIM(ISNULL(tmp.wPaymentMethod,'')) = '' THEN 'Payment Method is missing'	
+                                        WHEN RTRIM(ISNULL(tmp.wBookingStatus,'')) = '' THEN 'Status is missing'	
+                                        WHEN tmp.wTotalAmt<0 THEN 'Total amount is missing'					 
+                                        WHEN tmp.wCost<0 THEN 'Cost is missing'								  					 
+                                END
+                    FROM #sDataSet_SetBookingCheckInService tmp
+                END
+                IF @errorMsg <> ''
+                    throw 50001, @errorMsg, 1;
+            IF  @pActionType = 'U' 
+                BEGIN
+                    SELECT  @errorMsg =  CASE 
+                                            WHEN cs.wCurrCode<>tmp.wCurrCode THEN 'Can not be updated Currency when booking status is ' +lup.wTitle 
+                                            WHEN cs.wUnitPrice<>tmp.wUnitPrice  and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Unit Price when booking status is '+lup.wTitle  
+                                            WHEN cs.wQuantity<>tmp.wQuantity and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Quantity when booking status is '+lup.wTitle  
+                                            WHEN cs.wTotalAmt<>tmp.wTotalAmt and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Total Amount when booking status is '+lup.wTitle  
+                                            WHEN cs.wExpAmt<>tmp.wExpAmt and cs.wBookingStatus IN ('C','CL','UQ','RF') THEN 'Can not be updated Expense Amount when booking status is '+lup.wTitle  
+                                            WHEN cs.wAdditionalFee<>tmp.wAdditionalFee and cs.wBookingStatus IN ('CL','UQ') THEN 'Can not be updated Additional Fee when booking status is '+lup.wTitle  
+                                            WHEN cs.wCost<>tmp.wCost and cs.wBookingStatus IN ('C','CL','UQ','RF') then 'Can not be updated Cost when booking status is ' +lup.wTitle  
+                                            WHEN cs.wPaymentMethod<>tmp.wPaymentMethod and cs.wBookingStatus IN ('C','CL','UQ','RF')  THEN 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  
+                                            WHEN cs.wBookingStatus in ('RF','CL','UQ') AND  cs.wBookingStatus <> tmp.wBookingStatus THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus
+                                            WHEN cs.wBookingStatus in ('C') AND  tmp.wBookingStatus in ('P','CL','UQ') THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus
+                                            WHEN cs.wBookingStatus in ('P') AND  tmp.wBookingStatus in ('RF') THEN lup.wTitle + ' status can not be changed to status code ' + tmp.wBookingStatus								  
+                                        END
+                    FROM eBookingCheckInService cs 
+                    INNER JOIN #sDataSet_SetBookingCheckInService tmp on cs.wBookingRid=tmp.wBookingRid 
+                    INNER JOIN mLookUp lup On lup.wCode = cs.wBookingStatus AND lup.wType = 'BOARDING_SERVICE_BOOKING_STATUS' AND lup.wlangCd='en-GB'			
+                END
+            ELSE IF @pActionType = 'D' 
+                BEGIN
+                    SELECT  @errorMsg = 
+                                        CASE 								  
+                                            WHEN cs.wBookingStatus <> ('P') THEN 'Booking can not be deleted if it not "In-Progress"' 
+                                        END
+                    FROM eBookingCheckInService cs inner join
+                        #sDataSet_SetBookingCheckInService tmp on cs.wBookingRid=tmp.wBookingRid			   
+            END
       --better don't put everything within try, for example                                    
 
       --getting mSysTable value       
@@ -147,19 +147,19 @@ AS
   --getting currency, period, mCompany ...                                    
 
        IF @errorMsg <> ''
-		 throw 50001, @errorMsg, 1;
+         throw 50001, @errorMsg, 1;
 */
 
         BEGIN TRY
-		    -- Try to make the transaction scope as small as possible to reduce locking
+            -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;                                                 
 
-			---------------------------------------------------------------------------------------------
-			-- Sync Expense to rollsmary
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Sync Expense to rollsmary
+            ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
             FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
             SET @vDateUsingCRM = ( SELECT TOP 1
@@ -212,18 +212,18 @@ AS
                             AND ISNULL(bh.wBookingStatus, 'P') != 'C'
                             OR tmp.wBookingStatus = 'RF'
                             AND ISNULL(bh.wBookingStatus, 'P') != 'RF';
-				
-				-- Check is already Mth end or not	
+                
+                -- Check is already Mth end or not	
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetBookingCheckInService tmp
-                                WHERE   wYearMth < @vMthEndYearMth )
+                                WHERE   wYearMth <= @vMthEndYearMth )
                         BEGIN
                             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
                             THROW 50001, @pErrMsg, 1;
                         END;
 
                     IF @vNow >= @vDateUsingCRM
-				-- Changed Status To CONFIRM, ADD expense tran
+                -- Changed Status To CONFIRM, ADD expense tran
                         SET @vXMLInsertExp = ( SELECT   RowID = 0 ,
                                                         wCompNo = sc.wRollexCompNo ,
                                                         wCageCodeIn = c.wCageCodeIn ,
@@ -299,8 +299,8 @@ AS
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
                                                         wProductDetail = '',
-														wBookingRid = tmp.wBookingRid,
-														wBookingStatus = tmp.wBookingStatus
+                                                        wBookingRid = tmp.wBookingRid,
+                                                        wBookingStatus = tmp.wBookingStatus
                                                FROM     #sDataSet_SetBookingCheckInService tmp
                                                         LEFT JOIN dbo.eBookingCheckInService bh ON tmp.wBookingRid = bh.wBookingRid
                                                                                                    AND bh.wStatus = 'A'
@@ -322,15 +322,15 @@ AS
                                                XML RAW('Record') ,
                                                    ROOT('DataSet')
                                              );
-				
+                
                     IF @vXMLInsertExp != ''
                         BEGIN
-							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
-								@pActionType = 'I', -- char(1)
-								@pMainCompNo = @pMainCompNo, -- int
-								@pNonceToken = @pNonceToken, -- varchar(64)
-								@pErrCode = @vErrCode OUTPUT, -- int
-								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
+                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+                                @pActionType = 'I', -- char(1)
+                                @pMainCompNo = @pMainCompNo, -- int
+                                @pNonceToken = @pNonceToken, -- varchar(64)
+                                @pErrCode = @vErrCode OUTPUT, -- int
+                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
                             IF @vErrCode != 0
                                 BEGIN
                                     SET @pErrMsg = @vErrMsg;
@@ -338,20 +338,20 @@ AS
                                 END;
                         END;
                 END;
-			---------------------------------------------------------------------------------------------
-			-- End Sync Expense
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- End Sync Expense
+            ---------------------------------------------------------------------------------------------
 
-			---------------------------------------------------------------------------------------------
-			-- Add eGift record
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Add eGift record
+            ---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT  1
                         FROM #sDataSet_SetBookingCheckInService tmp
                         INNER JOIN dbo.eBookingCheckInService bcis ON tmp.wBookingRid = bcis.wBookingRid
                         WHERE ((tmp.wBookingStatus = 'C' AND ISNULL(bcis.wBookingStatus, 'P') != 'C')
                                OR (tmp.wBookingStatus = 'RF' AND ISNULL(bcis.wBookingStatus, 'P') != 'RF')
-							   OR (tmp.wBookingStatus = 'C' AND bcis.wBookingStatus = 'C')
-							   OR (tmp.wBookingStatus = 'RF' AND bcis.wBookingStatus = 'RF'))
+                               OR (tmp.wBookingStatus = 'C' AND bcis.wBookingStatus = 'C')
+                               OR (tmp.wBookingStatus = 'RF' AND bcis.wBookingStatus = 'RF'))
                           AND tmp.wPaymentMethod = 'GC')
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
@@ -403,14 +403,14 @@ AS
                         @pErrCode = 0, -- int
                         @pErrMsg = N''; -- nvarchar(200)     
                 END;               
-				---------------------------------------------------------------------------------------------
-				-- End Add eGift record
-				---------------------------------------------------------------------------------------------
+                ---------------------------------------------------------------------------------------------
+                -- End Add eGift record
+                ---------------------------------------------------------------------------------------------
 
             IF @pActionType = 'I'
                 BEGIN
 
-			-- Set RowID by Sequence             
+            -- Set RowID by Sequence             
 
                     UPDATE  #sDataSet_SetBookingCheckInService
                     SET     RowID = 0;
@@ -421,7 +421,7 @@ AS
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 
-				--set @pCheckinServiceRid = @sRowID                           
+                --set @pCheckinServiceRid = @sRowID                           
 
                             UPDATE  #sDataSet_SetBookingCheckInService
                             SET     RowID = @sRowID ,
@@ -430,7 +430,7 @@ AS
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;
 
-			-- MAIN Logic here, example here is inserting dataset to eIOUPenalty                                    
+            -- MAIN Logic here, example here is inserting dataset to eIOUPenalty                                    
 
                     INSERT  INTO dbo.[eBookingCheckInService]
                             ( RowId ,
@@ -519,7 +519,7 @@ AS
                                                 FROM    #sDataSet_SetBookingCheckInService
                                               );
                 END;
-		---------------------------------------------------------                              
+        ---------------------------------------------------------                              
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
@@ -591,9 +591,9 @@ AS
 
                         END;
 
-			---------------------------------------------------------------------------------------------
-			-- SetActionAffectedTableLog
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- SetActionAffectedTableLog
+            ---------------------------------------------------------------------------------------------
             SET @sActionAffectedXML = ( SELECT  wActionSp = OBJECT_NAME(@@PROCID) ,
                                                 wActionType = @pActionType ,
                                                 wNonceToken = @pNonceToken ,
@@ -613,8 +613,8 @@ AS
                 BEGIN
                     COMMIT;
                 END;  
-				
-				-- Return RowID affected
+                
+                -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
                 FROM    #sDataSet_SetBookingCheckInService; 
@@ -627,18 +627,18 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	        
+            
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -649,7 +649,7 @@ AS
                 THROW;
 
         END CATCH;
-	
+    
         EXEC sp_xml_removedocument @sDocHandle;
 
         IF OBJECT_ID('tempdb..#sDataSet_SetBookingCheckInService') IS NOT NULL

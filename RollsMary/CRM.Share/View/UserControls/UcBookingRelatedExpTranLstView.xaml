@@ -4,79 +4,65 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <AdornerDecorator>
-            <DockPanel Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-                <TextBlock
-                    Margin="0,0,0,5"
-                    DockPanel.Dock="Top"
-                    FontWeight="Bold"
-                    Style="{StaticResource TextStyle_Data}"
-                    Text="{x:Static lang:Lang.typeUCBOOKINGRELATEDEXPTRANLST_CORE}" />
-                <Border
-                    Margin="0,4,0,4"
-                    BorderBrush="Black"
-                    BorderThickness="1"
-                    DockPanel.Dock="Top" />
-                <b:ListViewEx
-                    x:Name="lvBookingRelatedExpTran"
-                    MaxHeight="400"
-                    HorizontalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    ItemsSource="{Binding BookingRelatedExpTranData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="BookingRelatedExpTranData">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtDebitDate}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtCurDateTime}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.txtIsDeposit}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <CheckBox
-                                                HorizontalAlignment="Center"
-                                                IsChecked="{Binding wIsDeposit, Converter={StaticResource CheckBoxValConverter}}"
-                                                IsEnabled="False" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtIsDepositDone}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <CheckBox
-                                                HorizontalAlignment="Center"
-                                                IsChecked="{Binding wIsDepositDone, Converter={StaticResource CheckBoxValConverter}}"
-                                                IsEnabled="False" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdByName}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
+    <local:BaseCore.Resources>
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+    </local:BaseCore.Resources>
+
+    <DockPanel Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+        <TextBlock
+            Margin="0,0,0,5"
+            DockPanel.Dock="Top"
+            FontWeight="Bold"
+            Style="{StaticResource TextStyle_Data}"
+            Text="{x:Static lang:Lang.typeUCBOOKINGRELATEDEXPTRANLST_CORE}" />
+        <Rectangle
+            Height="2"
+            Margin="0,4"
+            DockPanel.Dock="Top"
+            Fill="Black" />
+        <b:ListViewEx
+            x:Name="lvBookingRelatedExpTran"
+            MaxHeight="400"
+            ItemsSource="{Binding BookingRelatedExpTranData, Mode=OneWay, IsAsync=True}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectionMode="Single"
+            Tag="BookingRelatedExpTranData">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtDebitDate}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtCurDateTime}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                    <GridViewColumn Header="{x:Static lang:Lang.txtIsDeposit}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox
+                                    HorizontalAlignment="Center"
+                                    IsChecked="{Binding wIsDeposit, Converter={StaticResource CheckBoxValConverter}}"
+                                    IsEnabled="False" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.txtIsDepositDone}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox
+                                    HorizontalAlignment="Center"
+                                    IsChecked="{Binding wIsDepositDone, Converter={StaticResource CheckBoxValConverter}}"
+                                    IsEnabled="False" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdByName}" />
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
     </DockPanel>
 </local:BaseCore>

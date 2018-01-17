@@ -280,7 +280,7 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking Related Expenses Transaction
-        Task<GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(GetBookingRelatedExpTranLstRt pRt);
+        GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt);
         #endregion
 
         #region Booking

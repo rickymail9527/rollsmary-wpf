@@ -38,6 +38,9 @@ namespace CRM.Marketing.Service {
         SetCorpEventRp SetCorpEvent(SetCorpEventRt pRt, ActionType pType);
         SetCorpEventAgentRp SetCorpEventAgent(SetCorpEventAgentRt pRt, ActionType pType);
         SetCorpEventGuestRp SetCorpEventGuest(SetCorpEventGuestRt pRt, ActionType pType);
+        GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt);
+
+        SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
         #endregion
 
         #region "送禮/特批"

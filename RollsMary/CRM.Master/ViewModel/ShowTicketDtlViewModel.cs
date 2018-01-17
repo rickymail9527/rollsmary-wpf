@@ -480,7 +480,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-                GetTravelAgencyRp _u = await __repository.GetTravelAgencyAsync(new GetTravelAgencyRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyRp _u = await __repository.GetTravelAgencyAsync(new GetTravelAgencyRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 travelAgencyList.Add(new Option { Title = string.Empty, Key = "-1" });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyResult result in _u.wLst.Where(obj => obj.wIsShowTic == 'Y'))
@@ -500,7 +500,8 @@ namespace CRM.Master.ViewModel {
             try {
                 GetShowTicketPriceByShowIDRt _rt = new GetShowTicketPriceByShowIDRt() {
                     pWShowID = pwShowID,
-                    pwLangcd = LoginInfo.wUsrSysLang
+                    pwLangcd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetShowTicketPriceByShowIDRp _u = await __repository.GetShowTicketPriceByShowIDAsync(_rt);
                 if (_u.msg == "OK") {
@@ -534,7 +535,7 @@ namespace CRM.Master.ViewModel {
                 SetShowDetailsResult _setShowDetailsResult = LoadShowDetailsResult();
                 list.Add(_setShowDetailsResult);
                 SetShowDetailsRt rt = new SetShowDetailsRt();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -606,6 +607,7 @@ namespace CRM.Master.ViewModel {
                 _showTicketList.Add(_setShowTicketPriceResult);
             }
             SetShowTicketPriceRt rt = new SetShowTicketPriceRt();
+            rt.bIp = LoginInfo.wCurrentIp;
             rt.pLst = _showTicketList.ToArray();
             rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
             rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -673,6 +675,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(_setShowDetailsResult);
 
                 SetShowDetailsRt rt = new SetShowDetailsRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

@@ -215,7 +215,7 @@ namespace CRM.Marketing.ViewModel {
                 CorpEventGuestResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 CorpEventGuestResultData.wRemark = CorpEventGuestResultData.wRemark ?? "";
 
-                SetCorpEventGuestRt _rt = new SetCorpEventGuestRt();
+                SetCorpEventGuestRt _rt = new SetCorpEventGuestRt() { bIp = LoginInfo.wCurrentIp };
                 GetCorpEventGuestResult[] _lst = new GetCorpEventGuestResult[1];
                 _lst[0] = CorpEventGuestResultData;
                 _rt.pLst = _lst;
@@ -241,7 +241,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetCorpEventGuestRt _rt = new GetCorpEventGuestRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCorpEventGuestRp _u = await _repository.GetCorpEventGuestAsync(_rt);
                 if (_u.msg == "OK") {

@@ -182,7 +182,7 @@ AS
                 @pTestMode = @pTestMode, -- int
                 @pNonceToken = @pNonceToken, -- varchar(64)
                 @pErrCode = @pErrCode OUTPUT, -- int
-                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	        
+                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)                	               
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

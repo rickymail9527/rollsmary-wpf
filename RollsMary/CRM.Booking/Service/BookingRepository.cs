@@ -1,8 +1,8 @@
 ﻿using CRM.Booking.BookingService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Booking.Service {
@@ -10,11 +10,14 @@ namespace CRM.Booking.Service {
     public class BookingRepository : IBookingRepository {
 
         private BookingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             BookingServiceClient _client = new BookingServiceClient(_certBaseBinding, ConnectionSet.CRM_BookingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<BookingService.IBookingService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<BookingService.IBookingService>.Configure(_client);
+            //BookingServiceClient _client = new BookingServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IBookingService>(_client);
             return _client;
         }
 
@@ -46,8 +49,6 @@ namespace CRM.Booking.Service {
         }
 
         #endregion Shop
-
-
 
         #region ShowTicket
 
@@ -509,16 +510,10 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="getAdditionalExpenseRt"></param>
         /// <returns></returns>
-        public async Task<GetAdditionalExpenseLstRp> GetAdditionalExpenseLstAsync(GetAdditionalExpenseRt getAdditionalExpenseRt) {
-            GetAdditionalExpenseLstRp _rtn = new GetAdditionalExpenseLstRp();
+        public GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseRt getAdditionalExpenseRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAdditionalExpenseLstAsync(getAdditionalExpenseRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetAdditionalExpenseLst(getAdditionalExpenseRt);
             }
-            return _rtn;
         }
 
         public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long bookingId, ActionType pType) {
@@ -599,16 +594,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetCasinoByPersonRp> GetCasinoByPersonAsync(GetCasinoByPersonRt GetCasinoByPersonRt) {
-            GetCasinoByPersonRp _rtn = new GetCasinoByPersonRp();
+        public GetCasinoByPersonRp GetCasinoByPerson(GetCasinoByPersonRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetCasinoByPersonAsync(GetCasinoByPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetCasinoByPerson(pRt);
             }
-            return _rtn;
         }
 
         #region Hotel Dily Check In Record
@@ -1050,16 +1039,10 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
-        public async Task<GetAirTicketPassengerLstRp> GetAirTicketPassengerLstAsync(GetAirTicketPassengerLstRt pGetAirTicketPassengerList) {
-            GetAirTicketPassengerLstRp _rtn = new GetAirTicketPassengerLstRp();
+        public GetAirTicketPassengerLstRp GetAirTicketPassengerLst(GetAirTicketPassengerLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAirTicketPassengerLstAsync(pGetAirTicketPassengerList);
-                } catch {
-                    throw;
-                }
+                return _client.GetAirTicketPassengerLst(pRt);
             }
-            return _rtn;
         }
 
         #endregion Air Ticket
@@ -1325,6 +1308,12 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="pGetBookingFerryRt"></param>
         /// <returns></returns>
+        public GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBookingFerryLst(pGetBookingFerryRt);
+            }
+        }
+
         public async Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt) {
             GetBookingFerryLstRp _rtn = new GetBookingFerryLstRp();
             using (var _client = CreateClient()) {
@@ -1336,7 +1325,6 @@ namespace CRM.Booking.Service {
             }
             return _rtn;
         }
-
         /// <summary>
         /// Get booking Ferry Ticket Allotment List.
         /// </summary>
@@ -2236,6 +2224,7 @@ namespace CRM.Booking.Service {
                 }
             }
         }
+
         #endregion "HotelRepository"
 
         #region "PrivatePlaneRepository"
@@ -3332,6 +3321,17 @@ namespace CRM.Booking.Service {
                 return _rtn;
             }
         }
+        public GetCashTransferInAgentLstRp GetCashTransferInAgentLst() {
+            GetCashTransferInAgentLstRp _rtn = new GetCashTransferInAgentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCashTransferInAgentLst();
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion Cash Transfer
 
         #region TravelPackageType
@@ -3376,6 +3376,73 @@ namespace CRM.Booking.Service {
             return _rtn;
         }
 
+        #endregion
+
+        #region 部門酒店訂房管理
+        public GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRoomRequestSummaryLst(pRt);
+            }
+        }
+
+        public SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.SetDeptRequsetRoom(pRt);
+            }
+        }
+
+        public SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.SetDeptResponseRoom(pRt);
+            }
+        }
+
+        public GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptRequestRoomLst(pRt);
+            }
+        }
+
+        public GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptResponseRoomLst(pRt);
+            }
+        }
+
+        public GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptRoomCalendarSummary(pRt);
+            }
+        }
+
+        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetEventCalendarSummary(pRt);
+            }
+        }
+
+        public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRollingAndWinLossForThreeMonth(pRt);
+            }
+        }
+
+        public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentIdentity(pRt);
+            }
+        }
+
+        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetDeptRequestRoomByRowId(pRt);
+            }
+        }
+        public GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetEventLstForCalendar(pRt);
+            }
+        }
         #endregion
     }
 }

@@ -348,6 +348,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 SetTravelAgencyInvoiceRp _rp = await Task.Factory.StartNew(() => __repository.SetTravelAgencyInvoice(rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, ParamIn.bActionType.ToString(), _rp.msg));
@@ -401,6 +402,7 @@ namespace CRM.Booking.ViewModel {
                 SetTravelAgencyInvoiceRt rt = new SetTravelAgencyInvoiceRt();
                 rt.pLst = list;
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 var _rp = await Task.Factory.StartNew(() => __repository.SetTravelAgencyInvoice(rt, ActionType.DELETE));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, ActionType.DELETE, Lang.global_msgOperateSettleDeleted));
@@ -488,7 +490,8 @@ namespace CRM.Booking.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = TravelAgencyInvoiceResult.wBookingRid,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetHotelList(_rt);
@@ -497,7 +500,8 @@ namespace CRM.Booking.ViewModel {
         private GetTravelAgencyListRp LoadTravelAgency() {
             var _rt = new GetTravelAgencyListRt() {
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetTravelAgencyList(_rt);
@@ -509,7 +513,8 @@ namespace CRM.Booking.ViewModel {
                     pAgentCodeIn = pAgentCodeIn,
                     pwType = "",
                     pwStatus = 'A',
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 return __repository.GetAgentAuthList_ByAgentCodeInForPassenger(_rt);
@@ -532,7 +537,8 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = 999,
                 pHotelRid = -1,
                 pTravelAgencyInvoiceRefNo = "",
-                pAgentCodeIn = ""
+                pAgentCodeIn = "",
+                bIp = LoginInfo.wCurrentIp
 
             };
             GetTravelAgencyInvoiceRp _rep = await Task.Factory.StartNew(() => __repository.GetTravelAgencyInvoice(_rt));

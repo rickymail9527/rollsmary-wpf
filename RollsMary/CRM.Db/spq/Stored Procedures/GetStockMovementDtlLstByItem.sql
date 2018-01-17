@@ -44,7 +44,7 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                smd.wStatus ,
+                                sm.wStatus ,
                                 'N' AS RecordState
                        FROM     dbo.eStockMovementDtl smd
                                 LEFT JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid

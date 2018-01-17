@@ -277,14 +277,14 @@ namespace CRM.Master.ViewModel {
                 list.Add(_result);
 
                 SetAirportRt rt = new SetAirportRt();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetAirportRp _setAirportRp = __repository.SetAirport(rt, ParamIn.bActionType);
                 if (_setAirportRp.msg == "OK") {
                     //机场更新 static AirportList 要重新Load 更新 AirportList
-                    Common.AirportList = null;
+                    Common.ClearAirportLst();
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), Lang.Msg_SaveSuccess));
                 } else
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), _setAirportRp.msg));
@@ -324,6 +324,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetAirportRt rt = new SetAirportRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetAirport(rt, ActionType.DELETE);
@@ -372,7 +373,8 @@ namespace CRM.Master.ViewModel {
                 GetAirportRt _rt = new GetAirportRt() {
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 9999
+                    bPageSize = 9999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAirportRp _u = await __repository.GetAirportAsync(_rt);
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {

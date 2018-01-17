@@ -1,9 +1,9 @@
-﻿
-CREATE PROCEDURE [spq].[GetPurchaseLst]
+﻿CREATE PROCEDURE [spq].[GetPurchaseLst]
     @pLotNo VARCHAR(50) ,
     @pVendorRid BIGINT ,
     @pWarehouseRid BIGINT ,
     @pAgentCodeIn VARCHAR(14) ,
+    @pCategoryRid BIGINT,
     @pFromDt DATETIME2 ,
     @pToDt DATETIME2 ,
     @pPurchaseStatus VARCHAR(30) ,
@@ -16,7 +16,7 @@ CREATE PROCEDURE [spq].[GetPurchaseLst]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 
@@ -25,11 +25,13 @@ AS
         SET @pToDt = ISNULL(@pToDt, '2099-12-31');    
         SET @pPurchaseStatus = ISNULL(@pPurchaseStatus, '');
         SET @pLang = LOWER(ISNULL(@pLang, ''));
-		SET @pDepartmentCode = ISNULL(@pDepartmentCode, '');
-	
+        SET @pDepartmentCode = ISNULL(@pDepartmentCode, '');
+        SET @pStatus = NULLIF(@pStatus, '');
+        SET @pCategoryRid=ISNULL(@pCategoryRid,0);
+    
         DECLARE @vWarehouseRidCount INT;
         DECLARE @vData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
-	
+    
         IF CAST(@pWarehouseRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
             BEGIN
                 INSERT  INTO @vData_WarehouseRid
@@ -44,7 +46,8 @@ AS
                                   );
 
         WITH    cteData
-                  AS ( SELECT   p_t.RowID ,
+                  AS ( SELECT DISTINCT   
+                                p_t.RowID ,
                                 p_t.wLotNo ,
                                 p_t.wBatchNo ,
                                 p_t.wVendorRid ,
@@ -79,6 +82,8 @@ AS
                                 END AS wUpdByName ,
                                 'N' AS RecordState
                        FROM     dbo.ePurchase p_t
+                                INNER JOIN dbo.ePurchaseDtl pdtl_t ON p_t.RowID=pdtl_t.wPurchaseRid
+                                INNER JOIN dbo.mItem item ON (@pCategoryRid=0 OR (pdtl_t.wItemRid=item.RowID AND item.wCategoryRid=@pCategoryRid))--添加產品名稱filter
                                 INNER JOIN dbo.mWarehouse w ON w.RowID = p_t.wInWarehouseRid
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = p_t.wSettleBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
@@ -86,7 +91,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
                                 LEFT JOIN @vData_WarehouseRid v ON v.SelectionItem = p_t.wInWarehouseRid
                        WHERE    ( @pLotNo = ''
-                                  OR p_t.wLotNo = SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), 1, 6) + '-' + @pLotNo
+                                  OR p_t.wLotNo = SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), 1, 2)+SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), LEN(p_t.wVendorRid)-3, 4) + '-' + @pLotNo
                                 )
                                 AND ( @pVendorRid = 0
                                       OR p_t.wVendorRid = @pVendorRid
@@ -103,7 +108,7 @@ AS
                                 AND ( @pPurchaseStatus = ''
                                       OR p_t.wPurchaseStatus = @pPurchaseStatus
                                     )
-                                AND ( @pStatus = ' '
+                                AND ( @pStatus IS NULL
                                       OR p_t.wStatus = @pStatus
                                     )
                                 AND ( @pDepartmentCode = ''
@@ -123,6 +128,6 @@ AS
                     cteCount c
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
+    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;
