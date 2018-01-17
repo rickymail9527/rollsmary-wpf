@@ -1,19 +1,22 @@
 ﻿using CRM.Other.OtherService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Other.Service {
     public class OtherRepository : IOtherRepository {
 
         private OtherServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OtherServiceClient _client = new OtherServiceClient(_certBaseBinding, ConnectionSet.CRM_OtherEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //OtherServiceClient _client = new OtherServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IOtherService>(_client);
             return _client;
         }
 

@@ -80,7 +80,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetPointsTradingRemarksRt _rt = new GetPointsTradingRemarksRt() {
-                    pRowID =pRID
+                    pRowID =pRID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPointsTradingRemarksRp _u = await _repository.GetPointsTradingRemarksAsync(_rt);
                 if (_u.msg == "OK") {
@@ -136,6 +137,7 @@ namespace CRM.Other.ViewModel {
                 SetPointsTradingRemarksRt _rt = new SetPointsTradingRemarksRt();
                 GetPointsTradingRemarksResult[] _lst = new GetPointsTradingRemarksResult[1];
                 _lst[0] = PointsTradingRemarksResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetPointsTradingRemarksRp _rp = _repository.SetPointsTradingRemarks(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

@@ -56,7 +56,10 @@
         </StackPanel>
 
         <AdornerDecorator>
-            <DockPanel IsEnabled="{Binding IsActive}">
+            <DockPanel
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                IsEnabled="{Binding IsActive}">
                 <DockPanel.Resources>
                     <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                     <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
@@ -131,7 +134,7 @@
                                             Text="{Binding RealGuestAttend, Mode=TwoWay}" />
 
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                         <TextBox
                                             Width="300"
@@ -157,103 +160,121 @@
                         </StackPanel>
 
                         <!--  Row 4  -->
-                        <StackPanel Margin="0,20,0,0" Orientation="Vertical">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock
-                                    Width="500"
-                                    FontWeight="Bold"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtGuestInviteInfo}"
-                                    TextAlignment="Left"
-                                    Visibility="{Binding IsVisAddMode}" />
+                        <DockPanel Margin="0,10,0,0">
+                            <DockPanel DockPanel.Dock="Top">
                                 <Button
-                                    HorizontalAlignment="Right"
+                                    Margin="10,0"
                                     Command="{Binding AddAgentCmd}"
                                     Content="{x:Static lang:Lang.global_btnAdd}"
+                                    DockPanel.Dock="Right"
                                     IsEnabled="{Binding IsEnable_AddAgent}"
-                                    Style="{StaticResource ButtonStyle_Default}"
+                                    Style="{StaticResource GridAddButton}"
                                     Visibility="{Binding IsVisAddMode}" />
-                            </StackPanel>
-
-                            <StackPanel>
-                                <b:ListViewEx
-                                    x:Name="lvAgent"
-                                    Grid.ColumnSpan="6"
-                                    MinHeight="150"
-                                    MaxHeight="80"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Top"
-                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                                    ItemsSource="{Binding CorpEventAgentLstData}"
-                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                    SelectedItem="{Binding AgentResult, Mode=TwoWay}"
-                                    SelectionMode="Single"
-                                    Tag="EventAgentLstData"
+                                <Button
+                                    Margin="10,0"
+                                    Command="{Binding DownloadAgentTemplateCommand}"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource GridAddButton}"
+                                    ToolTip="{x:Static lang:Lang.txtDownloadGuestTemplate}"
                                     Visibility="{Binding IsVisAddMode}">
-                                    <b:ListViewEx.View>
-                                        <GridView>
+                                    <Button.ContentTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{x:Static lang:Lang.txtDownloadGuestTemplate}" />
+                                        </DataTemplate>
+                                    </Button.ContentTemplate>
+                                </Button>
+                                <Button
+                                    Margin="10,0"
+                                    Command="{Binding ImportAgentCommand}"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource GridAddButton}"
+                                    ToolTip="{x:Static lang:Lang.txtUploadGuestInfo}"
+                                    Visibility="{Binding IsVisAddMode}">
+                                    <Button.ContentTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{x:Static lang:Lang.txtUploadGuestInfo}" />
+                                        </DataTemplate>
+                                    </Button.ContentTemplate>
+                                </Button>
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtGuestInviteInfo}"
+                                    Visibility="{Binding IsVisAddMode}" />
+                            </DockPanel>
 
-                                            <GridViewColumn Header="">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Button
-                                                                Command="{Binding Path=DataContext.EditAgentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                CommandParameter="{Binding}"
-                                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                            <!--<Button
+                            <b:ListViewEx
+                                x:Name="lvAgent"
+                                MinHeight="150"
+                                MaxHeight="80"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                ItemsSource="{Binding CorpEventAgentLstData}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                SelectedItem="{Binding AgentResult, Mode=TwoWay}"
+                                SelectionMode="Single"
+                                Tag="EventAgentLstData"
+                                Visibility="{Binding IsVisAddMode}">
+                                <b:ListViewEx.View>
+                                    <GridView>
+
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button
+                                                            Command="{Binding Path=DataContext.EditAgentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                        <!--<Button
                                                                 Command="{Binding Path=DataContext.AddGuestCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                                 CommandParameter="{Binding}"
                                                                 Style="{StaticResource ButtonStyle_ListView_Add}" />-->
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wName}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wResponseType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CORP_EVENT_RESP'}" Header="{x:Static lang:Lang.wResponseType}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
-                                        </GridView>
-                                    </b:ListViewEx.View>
-                                </b:ListViewEx>
-                            </StackPanel>
-                        </StackPanel>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wName}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wResponseType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CORP_EVENT_RESP'}" Header="{x:Static lang:Lang.wResponseType}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </DockPanel>
 
                         <!--  Row 5  -->
 
-                        <StackPanel Orientation="Vertical" Visibility="{Binding IsVisAddMode}">
-
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock
-                                    Width="500"
-                                    FontWeight="Bold"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtGuestAttendInfo}"
-                                    TextAlignment="Left"
-                                    Visibility="{Binding IsVisAddMode}" />
+                        <DockPanel Margin="0,20,0,0" Visibility="{Binding IsVisAddMode}">
+                            <DockPanel DockPanel.Dock="Top">
                                 <Button
-                                    HorizontalAlignment="Right"
+                                    Margin="15,0"
                                     Command="{Binding NewGuestCmd}"
                                     Content="{x:Static lang:Lang.global_btnAdd}"
+                                    DockPanel.Dock="Right"
                                     IsEnabled="{Binding IsEnable_AddGuest}"
-                                    Style="{StaticResource ButtonStyle_Default}"
+                                    Style="{StaticResource GridAddButton}"
                                     Visibility="{Binding IsVisAddMode}" />
-                            </StackPanel>
+
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.txtGuestAttendInfo}"
+                                    Visibility="{Binding IsVisAddMode}" />
+                            </DockPanel>
+
                             <b:ListViewEx
                                 x:Name="lvGuet"
                                 MinHeight="150"
                                 MaxHeight="100"
-                                HorizontalAlignment="Left"
+                                HorizontalAlignment="Stretch"
                                 VerticalAlignment="Top"
-                                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                 ItemsSource="{Binding CorpEventGuestLstData}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible"
@@ -288,7 +309,7 @@
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
-                        </StackPanel>
+                        </DockPanel>
 
                     </StackPanel>
 

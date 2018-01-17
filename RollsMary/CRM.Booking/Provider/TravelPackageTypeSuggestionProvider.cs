@@ -16,7 +16,7 @@ namespace CRM.Booking.Provider {
         public TravelPackageTypeSuggestionProvider() {
             var respository = new BookingRepository();
             ObservableCollection<Option> List = new ObservableCollection<Option>();
-            var response = respository.GetTravelPackageTypeLst(new GetTravelPackageTypeLstRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bPageNum = 1 });
+            var response = respository.GetTravelPackageTypeLst(new GetTravelPackageTypeLstRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bPageNum = 1, bIp = LoginInfo.wCurrentIp });
             List.Add(new Option { Title = string.Empty, Key = string.Empty });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var result in response.wLst)

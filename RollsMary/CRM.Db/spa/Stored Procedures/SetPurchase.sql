@@ -64,7 +64,14 @@ AS /*
         INTO    #sDataSet_SetPurchase
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wLotNo VARCHAR(50), wBatchNo VARCHAR(50), wVendorRid BIGINT, wInWarehouseRid BIGINT, wAgentCodeIn VARCHAR(14), wCurrCode CHAR(3), wCurrRate NUMERIC(12,6), wCost NUMERIC(18, 4), wType VARCHAR(30), wRemarks NVARCHAR(500), wPurchaseStatus VARCHAR(30), wPayExpiryDt DATETIME2, wSettleBy BIGINT, wSettleDt DATETIME2,  wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wLotNo VARCHAR(50), wBatchNo VARCHAR(50), 
+         wVendorRid BIGINT, wInWarehouseRid BIGINT, wAgentCodeIn VARCHAR(14), 
+         wCurrCode CHAR(3), wCurrRate NUMERIC(12,6), wCost NUMERIC(18, 4), 
+         wType VARCHAR(30), wRemarks NVARCHAR(500), wPurchaseStatus VARCHAR(30), 
+         wPayExpiryDt DATETIME2, wSettleBy BIGINT, wSettleDt DATETIME2,  
+         wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, 
+         wUpdBy BIGINT, RecordState VARCHAR(1),wNoticeRecord NVARCHAR(300),
+         wStoreLocation NVARCHAR(300),wMaturityDate DATETIME2);        
         BEGIN TRY	        
 			-- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -109,7 +116,35 @@ AS /*
                     ;
                     THROW 50001, 'Lot No already exists', 1;
                 END;
-				        
+			
+            -- 如果是刪除,check 這條記錄是否做過 貨存調整,轉倉,銷售 中任何一個操作 
+            IF EXISTS ( SELECT 1
+                        FROM #sDataSet_SetPurchase
+                        WHERE RecordState = 'D' )
+               BEGIN
+                    IF ( SELECT COUNT(*)
+                         FROM dbo.eStockAdjustmentItem adjustitem
+                         INNER JOIN dbo.eStockAdjustmentDtl adjustdtl ON adjustdtl.RowID=adjustitem.wStockAdjustmentDtlRid AND adjustdtl.wStatus='A'
+                         INNER JOIN dbo.eStockAdjustment adjust ON adjust.RowID=adjustdtl.wStockAdjustmentRid AND (adjust.wStatus='A' OR adjust.wAdjustmentStatus='COMPLETE')
+                         INNER JOIN #sDataSet_SetPurchase tmp ON adjustitem.wPurchaseRid=tmp.RowID AND adjustitem.wStatus='A'
+                         )+
+                       ( SELECT COUNT(*)
+                         FROM dbo.eStockSalesItem salesitem
+                         INNER JOIN dbo.eStockSalesDtl salesdtl ON salesdtl.RowID=salesitem.wStockSalesDtlRid AND salesdtl.wStatus='A'
+                         INNER JOIN  dbo.eStockSales sales ON sales.RowID=salesdtl.wStockSalesRid AND (sales.wStatus='A' OR sales.wSalesStatus='COMPLETE')
+                         INNER JOIN #sDataSet_SetPurchase tmp ON salesitem.wPurchaseRid=tmp.RowID AND salesitem.wStatus='A'
+                       )+
+                       ( SELECT COUNT(*)
+                         FROM dbo.eStockMovementItem movementitem
+                         INNER JOIN dbo.eStockMovementDtl movementdtl ON movementdtl.RowID=movementitem.wStockMovementDtlRid AND movementdtl.wStatus='A'
+                         INNER JOIN dbo.eStockMovement movement ON movement.RowID=movementdtl.wStockMovementRid AND movement.wStatus='A'
+                         INNER JOIN #sDataSet_SetPurchase tmp ON movementitem.wPurchaseRid=tmp.RowID AND movementitem.wStatus='A'
+                       )>0                      
+                       BEGIN;
+                            THROW 50001, 'This Lot No already Used ', 1;
+                       END;
+               END;
+            	        
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
@@ -162,7 +197,10 @@ AS /*
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wNoticeRecord,
+                              wStoreLocation,
+                              wMaturityDate
                             )
                             SELECT  RowID ,
                                     wLotNo ,
@@ -183,7 +221,10 @@ AS /*
                                     @sNow ,
                                     wCrtBy ,
                                     @sNow ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    wNoticeRecord,
+                                    wStoreLocation,
+                                    wMaturityDate
                             FROM    #sDataSet_SetPurchase
                             WHERE   RecordState = 'I';
                 END;
@@ -209,7 +250,10 @@ AS /*
                             wSettleDt = tmp.wSettleDt ,
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wNoticeRecord=tmp.wNoticeRecord,
+                            wStoreLocation=tmp.wStoreLocation,
+                            wMaturityDate=tmp.wMaturityDate
                     FROM    [dbo].[ePurchase] p_t
                             INNER JOIN #sDataSet_SetPurchase tmp ON p_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';
@@ -224,7 +268,7 @@ AS /*
                             wUpdDt = @sNow
                     FROM    [dbo].[ePurchase] p_t
                             INNER JOIN #sDataSet_SetPurchase tmp ON p_t.RowID = tmp.RowID
-                    WHERE   tmp.RecordState = 'D'; 					
+                    WHERE   tmp.RecordState = 'D';                    					
                 END; 			
 
 			 -- Recal Inventory
@@ -246,6 +290,19 @@ AS /*
                 @pNonceToken = @pNonceToken, -- varchar(64)
                 @pErrCode = @pErrCode OUTPUT, -- int
                 @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	
+            
+            IF EXISTS ( SELECT  1
+                        FROM    #sDataSet_SetPurchase
+                        WHERE   RecordState = 'D' )
+                BEGIN			               
+                    -------------刪除后庫存記錄也要刪除---------------------                  
+                    UPDATE  In_t
+                    SET     wStatus = 'T' ,
+                            wUpdDt = @sNow
+                    FROM    [dbo].[eStockInventory] In_t
+                            INNER JOIN #sDataSet_SetPurchase tmp ON In_t.wPurchaseRid = tmp.RowID
+                    WHERE   tmp.RecordState = 'D';                                                                          					
+                END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

@@ -587,11 +587,6 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingAirTicket")]
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCheckinService")]
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
 
@@ -680,6 +675,23 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTravelPackageType")]
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type);
-        #endregion 
+        #endregion
+
+        #region Event
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEventLst")]
+        GetEventLstRp GetEventLst(GetEventLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEvent")]
+        GetEventRp GetEvent(GetEventRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetEvent")]
+        SetEventRp SetEvent(SetEventRt pRt, ActionType type);
+        #endregion
     }
 }

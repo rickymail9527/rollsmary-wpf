@@ -207,7 +207,15 @@
                                                 Text="{Binding wSysRemark}" />
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <uc:UcAgentView DataContext="{Binding UcInAgentVM}" />
+                                            <!--<uc:UcAgentView DataContext="{Binding UcInAgentVM}" />-->
+                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtInAgentCodeIn}" />
+                                            <ComboBox
+                                                Width="220"
+                                                Margin="5,0,0,0"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{Binding InAgentLst}"
+                                                SelectedValue="{Binding UcInAgentVM.wAgentCodeIn, Mode=TwoWay}"
+                                                SelectedValuePath="Key" />
                                         </StackPanel>
                                         <StackPanel
                                             Margin="90,0,0,0"
@@ -246,22 +254,39 @@
                                                 DataContext="{Binding UcAmountVM_To}" />
                                         </StackPanel>
                                         <StackPanel IsEnabled="{Binding IsEnable}" Orientation="Horizontal">
-                                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIVRProcess}" />
+                                            <CheckBox
+                                                Margin="140,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Content="{x:Static lang:Lang.txtByPassAgentAuth}"
+                                                FontSize="16"
+                                                IsChecked="{Binding IsByPass, Mode=TwoWay}"
+                                                IsEnabled="{Binding IsShowByPassAgent}" />
+                                        </StackPanel>
+                                        <StackPanel IsEnabled="{Binding IsEnable}" Orientation="Horizontal">
+                                            <CheckBox
+                                                Margin="140,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Content="{x:Static lang:Lang.txtIVRProcess}"
+                                                FontSize="16"
+                                                IsChecked="{Binding IsIVRProcess, Mode=TwoWay}"
+                                                IsEnabled="{Binding IsIVRProcessEnable}" />
                                             <Button
-                                                Margin="5,0,140,0"
+                                                Margin="40,0,140,0"
                                                 Command="{Binding ProcessIVRCommand}"
                                                 Content="{x:Static lang:Lang.btnIVRProcess}"
                                                 IsEnabled="{Binding IsActive}"
-                                                Style="{StaticResource ButtonStyle_Default}" />
+                                                Style="{StaticResource ButtonStyle_Default}"
+                                                Visibility="{Binding IsIVRProcess, Converter={StaticResource VisiblityConverter}}" />
                                             <TextBlock
                                                 Style="{StaticResource LabelStyle}"
                                                 Text="{x:Static lang:Lang.txtIsAuthorized}"
                                                 Visibility="{Binding IsShowCashTransfer, Converter={StaticResource VisiblityConverter}}" />
                                             <CheckBox
-                                                Margin="5,0,200,0"
+                                                Margin="5,0,60,0"
                                                 IsChecked="{Binding CashTransferResultData.wIsAuthorized, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
                                                 IsEnabled="False"
                                                 Visibility="{Binding IsShowCashTransfer, Converter={StaticResource VisiblityConverter}}" />
+
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock

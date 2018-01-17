@@ -248,6 +248,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'A'
                     });
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetExpenseSubtype(rt, ActionType.DELETE);
@@ -338,7 +339,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetExpenseSubtypeRp _u = await _repository.GetExpenseSubtypeAsync(_rt);
@@ -424,7 +426,8 @@ namespace CRM.Master.ViewModel {
                 pwStatus = 'A',
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetExpenseTypeRp _u = _repository.GetExpenseType(_rt);
 

@@ -11,7 +11,6 @@ using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
 using System;
-using System.Data.Linq;
 using System.ServiceModel;
 
 
@@ -2318,14 +2317,6 @@ namespace RollsMary.Wcf.Services {
 
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
-                byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetAgentSummaryPhotoResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
 
             } catch (Exception _ex) {
 

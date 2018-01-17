@@ -917,51 +917,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetPromotionSMSAgentByAgentCodeLst" Method="GetPromotionSMSAgentByAgentCodeLst">
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pRollingMthCnt" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRollingAmountOver" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pAccountType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetPromotionSMSAgentByAgentCodeLstResult">
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wSMSTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetPromotionSMSAgentLst" Method="GetPromotionSMSAgentLst">
-    <Parameter Name="pManualAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pRollingMthCnt" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRollingAmountOver" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pAccountType" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pDateType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pFmDatePeriod" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDatePeriod" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pDateCycle" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pHasRolling" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pRollingType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pAvgRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pTotalRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pExcludeExtGrp" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pExcludeLineGrp" Type="System.String" DbType="VarChar(2000)" />
-    <ElementType Name="GetPromotionSMSAgentLstResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wSMSTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetGift" Method="SetGift">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
@@ -1236,6 +1191,58 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetCorpEventImport" Method="SetCorpEventImport">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pCorpEventRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pReturnResultSet" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetCorpEventImportResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPromotionSMSAgentByAgentCodeLst" Method="GetPromotionSMSAgentByAgentCodeLst">
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetPromotionSMSAgentByAgentCodeLstResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetPromotionSMSAgentLst" Method="GetPromotionSMSAgentLst">
+    <Parameter Name="pManualAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAccountType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pDateType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pFmDatePeriod" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDatePeriod" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pDateCycle" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pHasRolling" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pRollingType" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAvgRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pTotalRollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pExcludeExtGrp" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pExcludeLineGrp" Type="System.String" DbType="VarChar(2000)" />
+    <ElementType Name="GetPromotionSMSAgentLstResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wSMSTel" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

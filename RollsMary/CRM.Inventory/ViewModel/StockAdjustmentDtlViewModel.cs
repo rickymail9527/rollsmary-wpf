@@ -236,8 +236,16 @@ namespace CRM.Inventory.ViewModel {
         public Option Selectedhouse {
             get { return this.__selectedhouse; }
             set {
-                Set(() => Selectedhouse, ref __selectedhouse, value);
-                SelectedWarehouse = value != null ? value.Key : string.Empty;
+                if (Set(() => Selectedhouse, ref __selectedhouse, value)) {
+                    SelectedWarehouse = value != null ? value.Key : string.Empty;
+                    if (!IsInitState && StockAdjustmentDtlLstData != null && StockAdjustmentDtlLstData.Count > 0) {
+                        foreach (var item in StockAdjustmentDtlLstData) {
+                            DelRecord(item);
+                        }
+                        LoadStockAdjustment(StockAdjustmentRid);
+                        LoadDtlLstData(StockAdjustmentRid);
+                    }
+                }
             }
         }
 
@@ -461,6 +469,7 @@ namespace CRM.Inventory.ViewModel {
                 } else {
                     StockAdjustmentResultData.wStatus = 'A';
                 }
+                IsEnable_Warehouse = SelectedAdjustmentStatus == "OPEN" ? true : false;
             } else {
                 StockAdjustmentResultData.wStatus = 'A';
                 SelectedStatus = "A";
@@ -600,9 +609,9 @@ namespace CRM.Inventory.ViewModel {
                     //__UcPagerVM.RecordCount = 0;
                 }
 
-                if (StockAdjustmentDtlLstData != null && StockAdjustmentDtlLstData.Count() > 0) {
-                    IsEnable_Warehouse = false;
-                }
+                //if (StockAdjustmentDtlLstData != null && StockAdjustmentDtlLstData.Count() > 0) {
+                //    IsEnable_Warehouse = false;
+                //}
 
             } else {                        // Get from Memory
                 StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();

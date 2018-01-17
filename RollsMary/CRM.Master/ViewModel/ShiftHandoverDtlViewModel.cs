@@ -274,7 +274,7 @@ namespace CRM.Master.ViewModel {
         }
         private void LoadShift(string Dept) {
             List<Option> ShiftList = new List<Option>();
-            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept });
+            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept, bIp = LoginInfo.wCurrentIp });
             ShiftList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
@@ -375,6 +375,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
                 SetShiftHandoverDetailsRp rp = new SetShiftHandoverDetailsRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

@@ -113,7 +113,8 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                ss_t.wDebitCounterRid
                        FROM     dbo.eStockSales ss_t
                                 LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss_t.wDebitAgentCodeIn

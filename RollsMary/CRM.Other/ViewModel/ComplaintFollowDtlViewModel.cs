@@ -236,7 +236,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetComplaintFollowRt _rt = new GetComplaintFollowRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetComplaintFollowRp _u = await _repository.GetComplaintFollowAsync(_rt);
                 if (_u.msg == "OK") {
@@ -319,6 +320,7 @@ namespace CRM.Other.ViewModel {
                 SetComplaintFollowRt _rt = new SetComplaintFollowRt();
                 GetComplaintFollowResult[] _lst = new GetComplaintFollowResult[1];
                 _lst[0] = ComplaintFollowResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetComplaintFollowRp _rp = _repository.SetComplaintFollow(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

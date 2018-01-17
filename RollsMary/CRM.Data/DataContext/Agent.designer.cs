@@ -77,13 +77,6 @@ namespace CRM.Data.DataContext.AgentDataContext
 			return ((ISingleResult<GetAccountAnalysisAgentRollingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDownlineSettings")]
-		public ISingleResult<GetDownlineSettingsResult> GetDownlineSettings([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pwAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pwForDownline, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pwUplineSettingType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwAgentCodeIn, pwForDownline, pwUplineSettingType, pPageSize, pPageNum, pwLangCd);
-			return ((ISingleResult<GetDownlineSettingsResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAlterationOfShare")]
 		public ISingleResult<GetAlterationOfShareResult> GetAlterationOfShare([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pwStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -155,6 +148,13 @@ namespace CRM.Data.DataContext.AgentDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentLevel, pUpLvlAgentCodeIn, pPageSize, pPageNum);
 			return ((ISingleResult<GetAccountRelationshipAnalysisLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDownlineSettings")]
+		public ISingleResult<GetDownlineSettingsResult> GetDownlineSettings([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pForDownline, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pUplineSettingType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pForDownline, pUplineSettingType, pPageSize, pPageNum, pLangCd);
+			return ((ISingleResult<GetDownlineSettingsResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -933,410 +933,6 @@ namespace CRM.Data.DataContext.AgentDataContext
 				if ((this._wFxRate != value))
 				{
 					this._wFxRate = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetDownlineSettingsResult
-	{
-		
-		private long _RowID;
-		
-		private string _wIsMeetingReminder;
-		
-		private string _wIsEventReminder;
-		
-		private string _wIsGiftReminder;
-		
-		private string _wGiftRemark;
-		
-		private string _wIsInvitationReminder;
-		
-		private string _wIsBirthdayReminder;
-		
-		private string _wIsProvideRepaymentStatus;
-		
-		private string _wBirthdayMealPresentArrangement;
-		
-		private string _wTargetAchievedGift;
-		
-		private string _wEventInvitation;
-		
-		private string _wWaytoRemind;
-		
-		private string _wWaytoRemindRemarks;
-		
-		private string _wIsResponsibleForExpenses;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wDownlineAgentCodeIn;
-		
-		private System.DateTime _wCrtDt;
-		
-		private long _wCrtBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUplineSettingsType;
-		
-		private int _wRecordCount;
-		
-		public GetDownlineSettingsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMeetingReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsMeetingReminder
-		{
-			get
-			{
-				return this._wIsMeetingReminder;
-			}
-			set
-			{
-				if ((this._wIsMeetingReminder != value))
-				{
-					this._wIsMeetingReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsEventReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsEventReminder
-		{
-			get
-			{
-				return this._wIsEventReminder;
-			}
-			set
-			{
-				if ((this._wIsEventReminder != value))
-				{
-					this._wIsEventReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsGiftReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsGiftReminder
-		{
-			get
-			{
-				return this._wIsGiftReminder;
-			}
-			set
-			{
-				if ((this._wIsGiftReminder != value))
-				{
-					this._wIsGiftReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wGiftRemark
-		{
-			get
-			{
-				return this._wGiftRemark;
-			}
-			set
-			{
-				if ((this._wGiftRemark != value))
-				{
-					this._wGiftRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsInvitationReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsInvitationReminder
-		{
-			get
-			{
-				return this._wIsInvitationReminder;
-			}
-			set
-			{
-				if ((this._wIsInvitationReminder != value))
-				{
-					this._wIsInvitationReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBirthdayReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsBirthdayReminder
-		{
-			get
-			{
-				return this._wIsBirthdayReminder;
-			}
-			set
-			{
-				if ((this._wIsBirthdayReminder != value))
-				{
-					this._wIsBirthdayReminder = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsProvideRepaymentStatus", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsProvideRepaymentStatus
-		{
-			get
-			{
-				return this._wIsProvideRepaymentStatus;
-			}
-			set
-			{
-				if ((this._wIsProvideRepaymentStatus != value))
-				{
-					this._wIsProvideRepaymentStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthdayMealPresentArrangement", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wBirthdayMealPresentArrangement
-		{
-			get
-			{
-				return this._wBirthdayMealPresentArrangement;
-			}
-			set
-			{
-				if ((this._wBirthdayMealPresentArrangement != value))
-				{
-					this._wBirthdayMealPresentArrangement = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTargetAchievedGift", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wTargetAchievedGift
-		{
-			get
-			{
-				return this._wTargetAchievedGift;
-			}
-			set
-			{
-				if ((this._wTargetAchievedGift != value))
-				{
-					this._wTargetAchievedGift = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEventInvitation", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wEventInvitation
-		{
-			get
-			{
-				return this._wEventInvitation;
-			}
-			set
-			{
-				if ((this._wEventInvitation != value))
-				{
-					this._wEventInvitation = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWaytoRemind", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wWaytoRemind
-		{
-			get
-			{
-				return this._wWaytoRemind;
-			}
-			set
-			{
-				if ((this._wWaytoRemind != value))
-				{
-					this._wWaytoRemind = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWaytoRemindRemarks", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wWaytoRemindRemarks
-		{
-			get
-			{
-				return this._wWaytoRemindRemarks;
-			}
-			set
-			{
-				if ((this._wWaytoRemindRemarks != value))
-				{
-					this._wWaytoRemindRemarks = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsResponsibleForExpenses", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wIsResponsibleForExpenses
-		{
-			get
-			{
-				return this._wIsResponsibleForExpenses;
-			}
-			set
-			{
-				if ((this._wIsResponsibleForExpenses != value))
-				{
-					this._wIsResponsibleForExpenses = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDownlineAgentCodeIn", DbType="VarChar(14)")]
-		public string wDownlineAgentCodeIn
-		{
-			get
-			{
-				return this._wDownlineAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wDownlineAgentCodeIn != value))
-				{
-					this._wDownlineAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
-		public long wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUplineSettingsType", DbType="VarChar(5)")]
-		public string wUplineSettingsType
-		{
-			get
-			{
-				return this._wUplineSettingsType;
-			}
-			set
-			{
-				if ((this._wUplineSettingsType != value))
-				{
-					this._wUplineSettingsType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int NOT NULL")]
-		public int wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
 				}
 			}
 		}
@@ -3631,6 +3227,410 @@ namespace CRM.Data.DataContext.AgentDataContext
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
 		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDownlineSettingsResult
+	{
+		
+		private long _RowID;
+		
+		private string _wIsMeetingReminder;
+		
+		private string _wIsEventReminder;
+		
+		private string _wIsGiftReminder;
+		
+		private string _wGiftRemark;
+		
+		private string _wIsInvitationReminder;
+		
+		private string _wIsBirthdayReminder;
+		
+		private string _wIsProvideRepaymentStatus;
+		
+		private string _wBirthdayMealPresentArrangement;
+		
+		private string _wTargetAchievedGift;
+		
+		private string _wEventInvitation;
+		
+		private string _wWaytoRemind;
+		
+		private string _wWaytoRemindRemarks;
+		
+		private string _wIsResponsibleForExpenses;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wDownlineAgentCodeIn;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private long _wUpdBy;
+		
+		private string _wUplineSettingsType;
+		
+		private int _wRecordCount;
+		
+		public GetDownlineSettingsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMeetingReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsMeetingReminder
+		{
+			get
+			{
+				return this._wIsMeetingReminder;
+			}
+			set
+			{
+				if ((this._wIsMeetingReminder != value))
+				{
+					this._wIsMeetingReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsEventReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsEventReminder
+		{
+			get
+			{
+				return this._wIsEventReminder;
+			}
+			set
+			{
+				if ((this._wIsEventReminder != value))
+				{
+					this._wIsEventReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsGiftReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsGiftReminder
+		{
+			get
+			{
+				return this._wIsGiftReminder;
+			}
+			set
+			{
+				if ((this._wIsGiftReminder != value))
+				{
+					this._wIsGiftReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wGiftRemark
+		{
+			get
+			{
+				return this._wGiftRemark;
+			}
+			set
+			{
+				if ((this._wGiftRemark != value))
+				{
+					this._wGiftRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsInvitationReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsInvitationReminder
+		{
+			get
+			{
+				return this._wIsInvitationReminder;
+			}
+			set
+			{
+				if ((this._wIsInvitationReminder != value))
+				{
+					this._wIsInvitationReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBirthdayReminder", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsBirthdayReminder
+		{
+			get
+			{
+				return this._wIsBirthdayReminder;
+			}
+			set
+			{
+				if ((this._wIsBirthdayReminder != value))
+				{
+					this._wIsBirthdayReminder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsProvideRepaymentStatus", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsProvideRepaymentStatus
+		{
+			get
+			{
+				return this._wIsProvideRepaymentStatus;
+			}
+			set
+			{
+				if ((this._wIsProvideRepaymentStatus != value))
+				{
+					this._wIsProvideRepaymentStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthdayMealPresentArrangement", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wBirthdayMealPresentArrangement
+		{
+			get
+			{
+				return this._wBirthdayMealPresentArrangement;
+			}
+			set
+			{
+				if ((this._wBirthdayMealPresentArrangement != value))
+				{
+					this._wBirthdayMealPresentArrangement = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTargetAchievedGift", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wTargetAchievedGift
+		{
+			get
+			{
+				return this._wTargetAchievedGift;
+			}
+			set
+			{
+				if ((this._wTargetAchievedGift != value))
+				{
+					this._wTargetAchievedGift = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEventInvitation", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wEventInvitation
+		{
+			get
+			{
+				return this._wEventInvitation;
+			}
+			set
+			{
+				if ((this._wEventInvitation != value))
+				{
+					this._wEventInvitation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWaytoRemind", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wWaytoRemind
+		{
+			get
+			{
+				return this._wWaytoRemind;
+			}
+			set
+			{
+				if ((this._wWaytoRemind != value))
+				{
+					this._wWaytoRemind = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWaytoRemindRemarks", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wWaytoRemindRemarks
+		{
+			get
+			{
+				return this._wWaytoRemindRemarks;
+			}
+			set
+			{
+				if ((this._wWaytoRemindRemarks != value))
+				{
+					this._wWaytoRemindRemarks = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsResponsibleForExpenses", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wIsResponsibleForExpenses
+		{
+			get
+			{
+				return this._wIsResponsibleForExpenses;
+			}
+			set
+			{
+				if ((this._wIsResponsibleForExpenses != value))
+				{
+					this._wIsResponsibleForExpenses = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDownlineAgentCodeIn", DbType="VarChar(14)")]
+		public string wDownlineAgentCodeIn
+		{
+			get
+			{
+				return this._wDownlineAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wDownlineAgentCodeIn != value))
+				{
+					this._wDownlineAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUplineSettingsType", DbType="VarChar(5)")]
+		public string wUplineSettingsType
+		{
+			get
+			{
+				return this._wUplineSettingsType;
+			}
+			set
+			{
+				if ((this._wUplineSettingsType != value))
+				{
+					this._wUplineSettingsType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int NOT NULL")]
+		public int wRecordCount
 		{
 			get
 			{

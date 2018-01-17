@@ -5,6 +5,6 @@ namespace CRM.Data.RequestModels.Agent {
     [DataContract]
     public class ActionAccountRelationshipsAnalysisRt : BaseRt {
         [DataMember]
-        public ActionAccountRelationshipsAnalysisSubRt pResult { get; set; }
+        public ActionAccountRelationshipsAnalysisSubResult pResult { get; set; }
     }
 }

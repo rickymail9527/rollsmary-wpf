@@ -86,6 +86,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             ParamRefTable = (ParamIn.bData as PopupNameCardViewModel).ParamRefTable;
             ParamRefRid = (ParamIn.bData as PopupNameCardViewModel).ParamRefRid;
             Set_CommandEnable(CommandLst.SaveCommand, Convert.ToBoolean(ParamIn.bPageActionType));
+            Set_CommandEnable(CommandLst.AddCommand, false);
 
             ParamIn.bActionType = ActionType.INSERT;
             NameCardData = new GetNameCardResult() {

@@ -2152,23 +2152,6 @@ namespace CRM.Data.Infos.Master {
             return list;
         }
 
-        public List<GetBookingAirTicket_MasterResult> GetBookingAirTicket(GetBookingAirTicketRt pRt, ref string pMsg) {
-            List<GetBookingAirTicket_MasterResult> list = null;
-
-            try {
-                using (var dc = new MasterDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetBookingAirTicket_Master(pRt.pBookingRid, pRt.pTravePkgRid, pRt.bLangCd).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("MasterInfo.GetBookingAirTicket", e);
-            }
-
-            return list;
-        }
-
         public List<GetAdditionalExpense_MasterResult> GetAdditionalExpense(GetAdditionalExpenseRt pRt, ref string pMsg) {
             List<GetAdditionalExpense_MasterResult> list = null;
 
@@ -2326,6 +2309,58 @@ namespace CRM.Data.Infos.Master {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTravelPackageType", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+        #region Event
+        public List<GetEventLstResult> GetEventLst(GetEventLstRt pRt, ref string pMsg) {
+            List<GetEventLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetEventLst(pRt.pName, pRt.pCode, pRt.pStartDate, pRt.pEndDate, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetEventLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetEventResult> GetEvent(GetEventRt pRt, ref string pMsg) {
+            List<GetEventResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetEvent(pRt.pRowID, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetEvent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetEventResult> SetEvent(SetEventRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetEventResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetEventResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetEvent(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetEvent", _ex);
                 throw new Exception(_ex.Message);
             }
         }

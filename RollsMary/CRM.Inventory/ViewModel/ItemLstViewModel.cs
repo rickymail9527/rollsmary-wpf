@@ -14,9 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
-using System.Windows.Controls;
 using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class ItemLstViewModel : ViewModelBase {
@@ -119,6 +119,7 @@ namespace CRM.Inventory.ViewModel {
             __statusKey = __spvm.UcList2VM.Key;
             __barcodeKey = __spvm.wText2;
             __isSerialItemKey = __spvm.wCheckBox1 == "N" ? " " : __spvm.wCheckBox1;
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }

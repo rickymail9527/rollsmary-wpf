@@ -1987,7 +1987,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetDocumentByRefRidResult> _rtnList = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid(pRt.pRefRID, pRt.pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid(pRt.pRefRID, pRt.pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("GetDocumentByRefRid", _ex);
@@ -3869,7 +3869,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentContractLst(pRt.pAgentCodeIn, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetAgentContractLst(pRt.pAgentCodeIn, pRt.pStatus, pRt.pLangCd, "O", pRt.pPageNum, pRt.pPageSize).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -3968,6 +3968,7 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        //已停用 Carey Checked 2018-01-16
         public List<GetMDAgentList_MDDResult> GetMDAgentList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentList_MDDResult> _rtnLst = null;
             try {
@@ -3985,6 +3986,7 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        //已停用 Carey Checked 2018-01-16
         public List<GetMDAgentNewAssignList_MDDResult> GetMDAgentNewAssignList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentNewAssignList_MDDResult> _rtnLst = null;
             try {
@@ -4002,6 +4004,7 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        //已停用 Carey Checked 2018-01-16
         public List<GetMDAgentTransferList_MDDResult> GetMDAgentTransferList_MDD(GetMDAgentSearchRt pRt, ref string pMsg) {
             List<GetMDAgentTransferList_MDDResult> _rtnLst = null;
             try {
@@ -4168,7 +4171,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetDocumentByRefRid_MDDResult> _rtnList = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_MDD(pRt.pRefRID, pRt.pCategory, pRt.bPageNum, pRt.bPageSize, pRt.pConditionXML).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_MDD(pRt.pRefRID, pRt.pCategory, "O", pRt.bPageNum, pRt.bPageSize, pRt.pConditionXML).ToList();
                 }
             } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("GetDocumentByRefRid_MDD", _ex);

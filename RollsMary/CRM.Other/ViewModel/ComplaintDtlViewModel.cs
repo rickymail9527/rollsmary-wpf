@@ -108,7 +108,7 @@ namespace CRM.Other.ViewModel {
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -193,6 +193,7 @@ namespace CRM.Other.ViewModel {
                 }
                 if (string.IsNullOrEmpty(ComplaintResultData.wReceivedLocation) && __selectedReceivedStaff != null) {
                     CRM.Other.OtherService.GetCompByUserRidRt _rt = new CRM.Other.OtherService.GetCompByUserRidRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.pUserRid = __selectedReceivedStaff.RowID;
                     _rt.pLangCd = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? "en-us" : LoginInfo.wUsrSysLang;
                     CRM.Other.OtherService.GetCompByUserRidRp _rp = _repository.GetCompByUserRid(_rt);
@@ -361,6 +362,7 @@ namespace CRM.Other.ViewModel {
                 }
                 if (string.IsNullOrEmpty(ComplaintResultData.wComplainLocation) && __selectedComplainStaff != null) {
                     CRM.Other.OtherService.GetCompByUserRidRt _rt = new CRM.Other.OtherService.GetCompByUserRidRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.pUserRid = __selectedComplainStaff.RowID;
                     _rt.pLangCd = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? "en-us" : LoginInfo.wUsrSysLang;
                     CRM.Other.OtherService.GetCompByUserRidRp _rp = _repository.GetCompByUserRid(_rt);
@@ -594,7 +596,8 @@ namespace CRM.Other.ViewModel {
                 if (_UcAgentVM.AgentData != null) {
                     GetAgentAuthList_ByAgentCodeRp _rp = _repository.GetAgentAuthList_ByAgentCode(new GetAgentAuthList_ByAgentCodeRt() {
                         pAgentCode = _UcAgentVM.AgentData.wAgentCode_Old,
-                        bLangCd = LoginInfo.wUsrSysLang
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        bIp = LoginInfo.wCurrentIp
                     });
                     if (_rp != null && _rp.wRecordCount > 0 && _rp.wLst.Count() > 0) {
                         GetAgentAuthList_ByAgentCode_OtherResult _rtn = _rp.wLst.Where(q => q.wAuthIdentity.ToUpper() == "OWNER").FirstOrDefault();
@@ -730,7 +733,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetComplaintRt _rt = new GetComplaintRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetComplaintRp _u = _repository.GetComplaint(_rt);
                 if (_u.msg == "OK") {
@@ -966,6 +970,7 @@ namespace CRM.Other.ViewModel {
                 SetComplaintRt _rt = new SetComplaintRt();
                 GetComplaintResult[] _lst = new GetComplaintResult[1];
                 _lst[0] = ComplaintResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetComplaintRp _rp = _repository.SetComplaint(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
@@ -998,7 +1003,8 @@ namespace CRM.Other.ViewModel {
                             pStatus = ' ',
                             pLangCd = LoginInfo.wUsrSysLang,
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetComplaintFollowLstRp _u = await _repository.GetComplaintFollowLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -1046,7 +1052,7 @@ namespace CRM.Other.ViewModel {
                 string _processType = "OTHER_COMPLAINT";
 
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedComplaintStatus), Key = SelectedComplaintStatus });

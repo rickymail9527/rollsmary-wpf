@@ -20,7 +20,8 @@ namespace CRM.Booking.Provider {
                 pwStatus = "",
                 bPageNum = 1,
                 bPageSize = 99,
-                pLangcd = LoginInfo.wUsrSysLang
+                pLangcd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             ObservableCollection<Option> showList = new ObservableCollection<Option>();
             GetShowRp response = repository.GetShow(_rt);
