@@ -52532,7 +52532,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外SMS管理.
+        ///   Looks up a localized string similar to 海外團出碼管理.
         /// </summary>
         public static string typeFOREIGNTRANLST_Core {
             get {
