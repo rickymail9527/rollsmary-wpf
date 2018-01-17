@@ -1632,7 +1632,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "checkInCount")]
         public int wCheckInCount { get; set; }
 
-        [JsonProperty(PropertyName = "CheckInAmountHKD")]
+        [JsonProperty(PropertyName = "checkInAmountHKD")]
         public decimal wTotalCheckInAmountHKD { get; set; }
 
         [JsonProperty(PropertyName = "highestCheckInAmountHKD")]
