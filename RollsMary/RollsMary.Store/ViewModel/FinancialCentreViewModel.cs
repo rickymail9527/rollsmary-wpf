@@ -2262,13 +2262,13 @@ namespace RollsMary.Store.ViewModel {
              || ((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
              || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                 if (AreaType == "O") {
-                    if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode || (UcAmountVM_To.wAmount + UcAmountVM_To.wAmount_Win) != ((FinancialCentreModel)ParamIn).wAmount) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                    if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
                         return false;
                     }
                 } else {
-                    if (UcAmountVM.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode || (UcAmountVM.wAmount + UcAmountVM.wAmount_Win) != ((FinancialCentreModel)ParamIn).wAmount) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                    if (UcAmountVM.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
                         return false;
                     }
                 }

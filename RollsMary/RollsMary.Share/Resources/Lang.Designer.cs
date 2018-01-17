@@ -5173,15 +5173,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 輸入金額/貨幣與出碼要求不相符.
-        /// </summary>
-        public static string global_msgInputAmountOrCurrCodeError {
-            get {
-                return ResourceManager.GetString("global_msgInputAmountOrCurrCodeError", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 必須輸入公司.
         /// </summary>
         public static string global_msgInputComp {
@@ -5196,6 +5187,15 @@ namespace RollsMary.Share.Resources {
         public static string global_msgInputCurrCode {
             get {
                 return ResourceManager.GetString("global_msgInputCurrCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 輸入貨幣與出碼要求不相符.
+        /// </summary>
+        public static string global_msgInputCurrCodeError {
+            get {
+                return ResourceManager.GetString("global_msgInputCurrCodeError", resourceCulture);
             }
         }
         
