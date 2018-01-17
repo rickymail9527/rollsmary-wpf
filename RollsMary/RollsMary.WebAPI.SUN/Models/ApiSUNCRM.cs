@@ -1460,6 +1460,69 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wFollowUsr { get; set; }
     }
 
+    public class AgentListForSMS_CREDITCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "直接授信")]
+        public string wIsDirectCreditAcc { get; set; }
+
+
+        [JsonProperty(PropertyName = "信貸額")]
+        public string wCreditTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "已簽額")]
+        public string wMarkerTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "信貸餘額")]
+        public string wCreditRemaininHKD { get; set; }
+
+        [JsonProperty(PropertyName = "過期額")]
+        public string wMarkerOverdueinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "未結算")]
+        public string wMarkerNonSettleinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "暫存/未取")]
+        public string wTempStoreinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "股本已簽")]
+        public string wMarkerCreditShareinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "U已簽")]
+        public string wMarkerUinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "個人已簽")]
+        public string wMarkerPersonalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "營運已簽")]
+        public string wMarkerOperationinHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "海外已簽")]
+        public string wMarkerOverseainHKD { get; set; }
+
+    }
+
+    public class AgentListForSMS_SAVINGCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "結餘")]
+        public string wTotalSavingAmount { get; set; }
+    }
     #region "AgentPerformanceV2Model"
     public class AgentPerformanceV2Model : SUNApiResponseBase {
         [JsonProperty(PropertyName = "thisMonthWinLossRatio")]

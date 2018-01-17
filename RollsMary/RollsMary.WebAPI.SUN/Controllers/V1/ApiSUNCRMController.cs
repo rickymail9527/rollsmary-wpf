@@ -1949,8 +1949,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.23 GetAgetnListForSMS
 
+
         [HttpPost] //1.23 GetAgetnListForSMS
-        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword) {
+        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL", string isAllowWildcardSearch = "Y") {
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
 
             _rtn.Code = SuccessCode;
@@ -1966,23 +1967,49 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _isValid = false;
                 }
 
+                /*
+                    - "type":"CREDIT"
+                    - "type":"SAVING"
+                    - "type":"DETAIL" <-- (目前API 只做了這一種, 由於不想影響目前API的運作, 請把 "type":null 視為 "type":"DETAIL" 來處理)
+                 */
+                if (string.IsNullOrEmpty(type)) {
+                    type = "DETAIL";
+                }
+
                 if (_isValid) {
 
-                    var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, ref __errMsg));
-                    var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, ref __errMsg));
-                    var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, ref __errMsg));
+                    if (type == "CREDIT" || type == "SAVING") {
 
-                    task_SUNCRM_GetAgentListForSMS.Start();
-                    task_SUNCRM_GetAgentListForSMS_Follow.Start();
-                    task_SUNCRM_GetAgentListForSMS_Label.Start();
-                    Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task_SUNCRM_GetAgentListForSMS_Follow, task_SUNCRM_GetAgentListForSMS_Label);
+                        var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword,user_id,isAllowWildcardSearch, ref __errMsg);
+                        if (_agentListForSMS_Credit == null) {
+                            _rtn.Code = ErrorCode;
+                            _rtn.Message = ", Record Not Found";
+                        }
+                        if (type == "CREDIT") {
+                            _rtn = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit);
+                        } else {
+                            _rtn = GetAgentListForSMSModel_SAVING(searchKeyword, _agentListForSMS_Credit);
+                        }
 
-                    if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
-                        _rtn.Code = ErrorCode;
-                        _rtn.Message = ", Record Not Found";
+
+                    } else {
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+
+                        task_SUNCRM_GetAgentListForSMS.Start();
+                        task_SUNCRM_GetAgentListForSMS_Follow.Start();
+                        task_SUNCRM_GetAgentListForSMS_Label.Start();
+                        Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task_SUNCRM_GetAgentListForSMS_Follow, task_SUNCRM_GetAgentListForSMS_Label);
+
+                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                            _rtn.Code = ErrorCode;
+                            _rtn.Message = ", Record Not Found";
+                        }
+
+                        _rtn = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
                     }
 
-                    _rtn = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
 
                 }
             } catch (Exception _ex) {
@@ -1991,8 +2018,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNLISTFORSMS", "VIEW",
-                string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_query_key: {4}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
-                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(searchKeyword) ? "--" : searchKeyword));
+                string.Format("Result:{0} {1}, Parameters: token: {2}, user_id: {3}, agent_query_key: {4},type:{5}", _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(searchKeyword) ? "--" : searchKeyword, type));
             return _rtn;
         }
 
@@ -2029,6 +2056,68 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+
+        public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+            const string _fmt1 = "[{0}](rollsmary://{1})";
+            const string _fmt2 = "{0}({1})";
+            string _amtFmt = "{0} HKD" + Lang.txt10K;
+            AgentListForSMSModel _rtn = new AgentListForSMSModel();
+            _rtn.wProfile = new List<AgentListForSMSProfileModel>();
+            pListAgentListForSMS_Credit.ForEach(s => {
+                AgentListForSMS_CREDITCommentModel _commentObj = new AgentListForSMS_CREDITCommentModel {
+                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCodeIn_Display, s.wAgentCodeIn),
+                    wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
+                    wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
+                    wIsDirectCreditAcc = s.wIsDirectCreditAcc == 'Y' ? "是" : "否",
+                    wCreditTotalinHKD = string.Format(_amtFmt, s.wCreditTotalinHKD / __amtBase),
+                    wMarkerTotalinHKD = string.Format(_amtFmt, s.wMarkerTotalinHKD / __amtBase),
+                    wCreditRemaininHKD = string.Format(_amtFmt, s.wCreditRemaininHKD / __amtBase),
+                    wMarkerOverdueinHKD = string.Format(_amtFmt, s.wMarkerOverdueinHKD / __amtBase),
+                    wMarkerNonSettleinHKD = string.Format(_amtFmt, s.wMarkerNonSettleinHKD / __amtBase),
+                    wTempStoreinHKD = string.Format(_amtFmt, s.wTempStoreinHKD / __amtBase),
+                    wMarkerCreditShareinHKD = string.Format(_amtFmt, s.wMarkerCreditShareinHKD / __amtBase),
+                    wMarkerUinHKD = string.Format(_amtFmt, s.wMarkerUinHKD / __amtBase),
+                    wMarkerPersonalinHKD = string.Format(_amtFmt, s.wMarkerPersonalinHKD / __amtBase),
+                    wMarkerOperationinHKD = string.Format(_amtFmt, s.wMarkerOperationinHKD / __amtBase),
+                    wMarkerOverseainHKD = string.Format(_amtFmt, s.wMarkerOverseainHKD / __amtBase)
+
+                };
+                string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+                _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
+
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
+                    wAgentCodeIn = s.wAgentCodeIn,
+                    wComment = _comment
+                });
+
+            });
+
+            return _rtn;
+        }
+
+        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+            const string _fmt1 = "[{0}](rollsmary://{1})";
+            const string _fmt2 = "{0}({1})";
+            AgentListForSMSModel _rtn = new AgentListForSMSModel();
+            _rtn.wProfile = new List<AgentListForSMSProfileModel>();
+            pListAgentListForSMS_Credit.ForEach(s => {
+                AgentListForSMS_SAVINGCommentModel _commentObj = new AgentListForSMS_SAVINGCommentModel {
+                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCodeIn_Display, s.wAgentCodeIn),
+                    wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
+                    wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
+                    wTotalSavingAmount = string.Format("{0}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+                };
+                string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+                _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
+
+                _rtn.wProfile.Add(new AgentListForSMSProfileModel() {
+                    wAgentCodeIn = s.wAgentCodeIn,
+                    wComment = _comment
+                });
+
+            });
+            return _rtn;
+        }
         public string GetAgentListForSMSLabel(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
             string _labelStr = string.Empty;
 
