@@ -236,13 +236,11 @@ namespace RollsMary.Agent.ViewModel {
                 GetDocumentByIdRp rp = new GetDocumentByIdRp();
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Any()) {
-                        await Task.Run(async () => {
-                            foreach (var _img in _rp.wLst) {
-                                rp = await _repository.GetDocumentByIdAsync(_img.RowID ?? 0);
-                                GenThumbnails(rp.wRtn);
-                                rp = null;
-                            }
-                        });
+                        foreach (var _img in _rp.wLst) {
+                            rp = await _repository.GetDocumentByIdAsync(_img.RowID ?? 0);
+                            GenThumbnails(rp.wRtn);
+                            rp = null;
+                        }
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
