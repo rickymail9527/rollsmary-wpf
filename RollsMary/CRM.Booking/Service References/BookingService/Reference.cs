@@ -23727,10 +23727,13 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<System.DateTime> pDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDeptCodeField;
+        private string pDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pHotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRegionCdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pDate {
@@ -23743,12 +23746,12 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pDeptCode {
+        public string pDeptCd {
             get {
-                return this.pDeptCodeField;
+                return this.pDeptCdField;
             }
             set {
-                this.pDeptCodeField = value;
+                this.pDeptCdField = value;
             }
         }
         
@@ -23759,6 +23762,16 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.pHotelRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRegionCd {
+            get {
+                return this.pRegionCdField;
+            }
+            set {
+                this.pRegionCdField = value;
             }
         }
     }
@@ -24627,29 +24640,32 @@ namespace CRM.Booking.BookingService {
     public partial class GetDeptRoomCalendarSummaryRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDeptField;
+        private string pDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pEndDateField;
+        private System.DateTime pEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pHotelRidField;
+        private System.Nullable<long> pHotelRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pStartDateField;
+        private string pRegionCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime pStartDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pDept {
+        public string pDeptCd {
             get {
-                return this.pDeptField;
+                return this.pDeptCdField;
             }
             set {
-                this.pDeptField = value;
+                this.pDeptCdField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pEndDate {
+        public System.DateTime pEndDate {
             get {
                 return this.pEndDateField;
             }
@@ -24659,7 +24675,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pHotelRid {
+        public System.Nullable<long> pHotelRid {
             get {
                 return this.pHotelRidField;
             }
@@ -24669,7 +24685,17 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pStartDate {
+        public string pRegionCd {
+            get {
+                return this.pRegionCdField;
+            }
+            set {
+                this.pRegionCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime pStartDate {
             get {
                 return this.pStartDateField;
             }
@@ -49150,7 +49176,10 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<int> wAllotmentQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCompletedCountField;
+        private System.Nullable<int> wCompleteCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHotelCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wHotelNameField;
@@ -49162,7 +49191,13 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRegionCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRequestCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoomCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoomNameField;
@@ -49194,14 +49229,27 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCompletedCount {
+        public System.Nullable<int> wCompleteCount {
             get {
-                return this.wCompletedCountField;
+                return this.wCompleteCountField;
             }
             set {
-                if ((this.wCompletedCountField.Equals(value) != true)) {
-                    this.wCompletedCountField = value;
-                    this.RaisePropertyChanged("wCompletedCount");
+                if ((this.wCompleteCountField.Equals(value) != true)) {
+                    this.wCompleteCountField = value;
+                    this.RaisePropertyChanged("wCompleteCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHotelCd {
+            get {
+                return this.wHotelCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHotelCdField, value) != true)) {
+                    this.wHotelCdField = value;
+                    this.RaisePropertyChanged("wHotelCd");
                 }
             }
         }
@@ -49246,6 +49294,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRegionCd {
+            get {
+                return this.wRegionCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRegionCdField, value) != true)) {
+                    this.wRegionCdField = value;
+                    this.RaisePropertyChanged("wRegionCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRequestCount {
             get {
                 return this.wRequestCountField;
@@ -49254,6 +49315,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wRequestCountField.Equals(value) != true)) {
                     this.wRequestCountField = value;
                     this.RaisePropertyChanged("wRequestCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRoomCd {
+            get {
+                return this.wRoomCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoomCdField, value) != true)) {
+                    this.wRoomCdField = value;
+                    this.RaisePropertyChanged("wRoomCd");
                 }
             }
         }
@@ -50359,10 +50433,10 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wAllotmentQtyField;
+        private int wAllotmentQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCompletedCountField;
+        private int wCompleteCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wDateField;
@@ -50381,7 +50455,7 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wAllotmentQty {
+        public int wAllotmentQty {
             get {
                 return this.wAllotmentQtyField;
             }
@@ -50394,14 +50468,14 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCompletedCount {
+        public int wCompleteCount {
             get {
-                return this.wCompletedCountField;
+                return this.wCompleteCountField;
             }
             set {
-                if ((this.wCompletedCountField.Equals(value) != true)) {
-                    this.wCompletedCountField = value;
-                    this.RaisePropertyChanged("wCompletedCount");
+                if ((this.wCompleteCountField.Equals(value) != true)) {
+                    this.wCompleteCountField = value;
+                    this.RaisePropertyChanged("wCompleteCount");
                 }
             }
         }

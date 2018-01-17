@@ -123,24 +123,32 @@ namespace CRM.Share.Global {
             return (__deptStaffLst.FirstOrDefault(item => item.Key == pDeptCd).Value ?? new List<GetUsers_ByDeptResult>()).Where(item => string.IsNullOrWhiteSpace(pStatus) || item.wStatus == pStatus).ToList();
         }
         #endregion
+
         #region 酒店
-        private static ObservableCollection<Option> _hotelList;
+        private static ObservableCollection<Option> __hotelList;
         public static void ClearHotelLst() {
-            _hotelList = null;
+            __hotelList = null;
         }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
         public static ObservableCollection<Option> GetHotelLst() {
-            if (_hotelList?.Any() != true) {
-                _hotelList = new ObservableCollection<Option>();
-                _hotelList.Add(new Option { Title = string.Empty, Key = "0" });
+            if (__hotelList?.Any() != true) {
+                __hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+
+                var _rt = new GetHotel_ShareRt() {
+                    pStatus = 'A',
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
                 var _repository = new ShareRepository();
-                var _rp = _repository.GetHotel(new GetHotel_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && (_rp.wLst?.Count() ?? 0) > 0) {
-                    foreach (var result in _rp.wLst) {
-                        _hotelList.Add(new Option { Title = result.wCode, Key = result.wCode, wDescr = result.wRegionCode });
-                    }
+                var _rp = _repository.GetHotel(_rt);
+                if (_rp?.wLst?.Length > 0) {
+                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode, Key = result.wCode, wDescr = result.wRegionCode }));
                 }
             }
-            return _hotelList;
+
+            return __hotelList;
         }
 
         #endregion

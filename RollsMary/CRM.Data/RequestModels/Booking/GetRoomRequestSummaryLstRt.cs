@@ -5,12 +5,12 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetRoomRequestSummaryLstRt : BaseListRt {
         [DataMember]
-        public string pDeptCode { get; set; }
-
+        public string pDeptCd { get; set; }
         [DataMember]
-        public DateTime? pDate { get; set; }
-
+        public string pRegionCd { get; set; }
         [DataMember]
         public long? pHotelRid { get; set; }
+        [DataMember]
+        public DateTime? pDate { get; set; }
     }
 }

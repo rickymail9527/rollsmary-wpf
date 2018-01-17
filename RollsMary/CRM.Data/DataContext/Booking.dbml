@@ -6744,35 +6744,6 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRoomRequestSummaryLst" Method="GetRoomRequestSummaryLst">
-    <Parameter Name="pDeptCode" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRoomRequestSummaryLstResult">
-      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompletedCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetDeptRoomCalendarSummary" Method="GetDeptRoomCalendarSummary">
-    <Parameter Name="pDept" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStartDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="GetDeptRoomCalendarSummaryResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRequestCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompletedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetEventCalendarSummary" Method="GetEventCalendarSummary">
     <Parameter Name="pStartDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
@@ -6949,6 +6920,40 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRoomRequestSummaryLst" Method="GetRoomRequestSummaryLst">
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRoomRequestSummaryLstResult">
+      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wHotelCd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRegionCd" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRoomCd" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompleteCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomCalendarSummary" Method="GetDeptRoomCalendarSummary">
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="GetDeptRoomCalendarSummaryResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompleteCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

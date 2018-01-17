@@ -144,6 +144,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 _roomRequest.IsBusy = false;
             }
         }
+
         #region Events
         public void ExpandedButton_Click(object sender, RoutedEventArgs e) {
             if (this.RoomRequestLst.All(item => item.IsExpanded))

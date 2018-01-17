@@ -40,6 +40,9 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestSummaryVM.SelectedHotel):
                                 this.CalendarVM.SetRequestHotel(__roomRequestSummaryVM.SelectedHotel);
                                 break;
+                            case nameof(__roomRequestSummaryVM.SelectedRegion):
+                                this.CalendarVM.SetHotelRegion(__roomRequestSummaryVM.SelectedRegion);
+                                break;
                             default:
                                 break;
                         }
@@ -76,7 +79,7 @@ namespace CRM.Booking.ViewModels {
                         new DeptModel { DeptCd = "ROOM", DeptName = Lang.txtCSDeptTitle }
                     };
 
-                    this.SelectedDept = __deptLst.FirstOrDefault(item => LoginInfo.wDept != "ROOM" || item.DeptCd == LoginInfo.wDept);
+                    this.SelectedDept = __deptLst.FirstOrDefault(item => item.DeptCd == LoginInfo.wDept?.ToUpper()) ?? __deptLst.First();
                 }
 
                 return __deptLst;

@@ -3,10 +3,8 @@ using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
-using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -69,7 +67,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private Option __selectedHotel;
         public Option SelectedHotel {
             get { return __selectedHotel; }
-            set { this.SetValue(ref __selectedHotel, value); }
+            private set { this.SetValue(ref __selectedHotel, value); }
+        }
+
+        private Option __selectedRegion;
+        public Option SelectedRegigon {
+            get { return __selectedRegion; }
+            private set { this.SetValue(ref __selectedRegion, value); }
         }
 
         public CalendarViewModel() : this(DateTime.Today.Year, DateTime.Today.Month) { }
@@ -86,7 +90,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
-            this.LoadData();
+            //this.LoadData();
         }
 
         public void SetRequestDepartment(string deptCd) {
@@ -98,6 +102,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.SelectedHotel = hotel;
                 this.LoadData();
             }
+        }
+
+        public void SetHotelRegion(Option region) {
+            this.SelectedRegigon = region;
         }
 
         public void AddMonths(int months) {
@@ -166,13 +174,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
-                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.SelectedHotel?.KeyID),
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotel?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
                         () => _eventLstForCalendar = this.LoadEventLstForCalendar()
                         );
                 },
                 () => {
                     this.LoadCalendarSummaryCallback(_calendarSummaryRp);
-                    this.LoadGetEventLstForCalendarCallback(_eventLstForCalendar);
+                    this.LoadEventLstForCalendarCallback(_eventLstForCalendar);
                 },
                 e => {
 
@@ -188,43 +196,40 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return this.__bookingRepositoty.GetEventLstForCalendar(_rt);
         }
 
-        private void LoadGetEventLstForCalendarCallback(GetEventLstForCalendarRp rp) {
-            this.Dates.Foreach(dates => dates.SpecialDay.Clear());
-            if (rp.wLst != null && rp.wLst.Count() > 0) {
-                foreach (var item in this.Dates) {
-                    List<SpecialDayModel> lst = rp.wLst.Where(result => result.wStartDate.Date <= item.Date && item.Date <= result.wEndDate.Date).Select(group => new SpecialDayModel { Color = group.wColorRGB, Date = item.Date, Title = group.wName }).ToList();
-                    item.SpecialDay.AddRange(lst);
-                }
+        private void LoadEventLstForCalendarCallback(GetEventLstForCalendarRp rp) {
+            if (rp?.wLst?.Length > 0) {
+                this.Dates.Foreach(item => {
+                    var lst = rp.wLst.Where(result => item.Date >= result.wStartDate.Date && item.Date <= result.wEndDate.Date);
+                    item.SpecialDay.Clear();
+                    item.SpecialDay.AddRange(lst.Select(result => new SpecialDayModel { Date = item.Date, Title = result.wName, Color = result.wColorRGB }));
+                });
+            } else {
+                this.Dates.Foreach(item => item.SpecialDay.Clear());
             }
         }
 
-        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(long? hotelRid) {
+        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, long? pHotelRid, DateTime pStartDate, DateTime pEndDate) {
             var _rt = new GetDeptRoomCalendarSummaryRt {
-                pDept = this.__deptCd ?? (LoginInfo.wDept != "Room" ? "DEVELOP" : "ROOM"),
-                pHotelRid = hotelRid ?? -1,
-                pStartDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[0].Date : DateTime.Now.Date,
-                pEndDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[this.Dates.Count() - 1].Date : DateTime.Now.Date,
+                pDeptCd = pDeptCd,
+                pRegionCd = pRegionCd,
+                pHotelRid = pHotelRid,
+                pStartDate = pStartDate,
+                pEndDate = pEndDate
             };
+
             return this.__bookingRepositoty.GetDeptRoomCalendarSummary(_rt);
         }
 
         private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp rp) {
-            if (rp != null && rp.wLst?.Count() > 0) {
-                foreach (var item in this.Dates) {
-                    //清空原來的數據
-                    item.Schedule.AllotmentRoomAmt = 0;
-                    item.Schedule.RequestRoomAmt = 0;
-                    item.Schedule.ProvidedRoomAmt = 0;
-                    //item.SpecialDay.Clear();
-
-                    foreach (var result in rp.wLst) {
-                        if (item.Date == result.wDate) {
-                            item.Schedule.AllotmentRoomAmt += result.wAllotmentQty ?? 0;
-                            item.Schedule.RequestRoomAmt += result.wRequestCount;
-                            item.Schedule.ProvidedRoomAmt += result.wCompletedCount;
-                        }
+            if (rp?.wLst?.Length > 0) {
+                this.Dates.Foreach(item => {
+                    var result = rp.wLst.FirstOrDefault(x => x.wDate == item.Date);
+                    if (result != null) {
+                        item.Schedule.AllotmentRoomAmt = result.wAllotmentQty;
+                        item.Schedule.RequestRoomAmt = result.wRequestCount;
+                        item.Schedule.ProvidedRoomAmt = result.wCompleteCount;
                     }
-                }
+                });
             }
         }
     }

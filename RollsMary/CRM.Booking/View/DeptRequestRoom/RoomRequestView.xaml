@@ -298,37 +298,35 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBox
-                                                x:Name="tb"
+                                            <TextBox x:Name="PART_TextBox"
                                                 Grid.Column="0"
                                                 Margin="2"
                                                 Panel.ZIndex="1"
                                                 BorderThickness="0"
                                                 Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content}">
                                                 <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="LostFocus">
-                                                        <i:CallMethodAction MethodName="GetAgentIdentity" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
-                                                            <i:CallMethodAction.Parameter>
-                                                                <i:ParameterCollection>
-                                                                    <i:Parameter Key="roomRequest" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                                                    <i:Parameter Key="inputText" Value="{Binding ElementName=tb, Path=Text, Mode=OneWay}" />
-                                                                </i:ParameterCollection>
-                                                            </i:CallMethodAction.Parameter>
-                                                        </i:CallMethodAction>
-                                                    </i:EventTrigger>
                                                     <ei:KeyTrigger FiredOn="KeyUp" Key="Return">
+                                                        <i:Interaction.Behaviors>
+                                                            <ei:ConditionBehavior>
+                                                                <ei:ConditionalExpression ForwardChaining="And">
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=PART_TextBox, Path=IsFocused}" RightOperand="{StaticResource Boolean_True}"/>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding Path=DataContext.IsEditabled, RelativeSource={RelativeSource TemplatedParent}}" Operator="Equal" RightOperand="{StaticResource Boolean_True}"/>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding Path=DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Operator="Equal" RightOperand="{StaticResource Boolean_True}"/>
+                                                                </ei:ConditionalExpression>
+                                                            </ei:ConditionBehavior>
+                                                        </i:Interaction.Behaviors>
                                                         <i:CallMethodAction MethodName="GetAgentIdentity" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
                                                             <i:CallMethodAction.Parameter>
                                                                 <i:ParameterCollection>
                                                                     <i:Parameter Key="roomRequest" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                                                    <i:Parameter Key="inputText" Value="{Binding ElementName=tb, Path=Text, Mode=OneWay}" />
+                                                                    <i:Parameter Key="inputText" Value="{Binding ElementName=PART_TextBox, Path=Text, Mode=OneWay}" />
                                                                 </i:ParameterCollection>
                                                             </i:CallMethodAction.Parameter>
                                                         </i:CallMethodAction>
                                                     </ei:KeyTrigger>
                                                 </i:Interaction.Triggers>
                                             </TextBox>
-                                            <Button
+                                            <Button x:Name="PART_Button"
                                                 Grid.Column="1"
                                                 Width="32"
                                                 Height="32"
@@ -337,6 +335,27 @@
                                                 Background="Transparent"
                                                 IsTabStop="True"
                                                 Style="{StaticResource StandardButtonStyle}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <i:Interaction.Behaviors>
+                                                            <ei:ConditionBehavior>
+                                                                <ei:ConditionalExpression>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=PART_Button, Path=IsFocused}" RightOperand="{StaticResource Boolean_True}"/>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding Path=DataContext.IsEditabled, RelativeSource={RelativeSource TemplatedParent}}" Operator="Equal" RightOperand="{StaticResource Boolean_True}"/>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding Path=DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Operator="Equal" RightOperand="{StaticResource Boolean_True}"/>
+                                                                </ei:ConditionalExpression>
+                                                            </ei:ConditionBehavior>
+                                                        </i:Interaction.Behaviors>
+                                                        <i:CallMethodAction MethodName="GetAgentIdentity" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                            <i:CallMethodAction.Parameter>
+                                                                <i:ParameterCollection>
+                                                                    <i:Parameter Key="roomRequest" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                                                    <i:Parameter Key="inputText" Value="{Binding ElementName=PART_TextBox, Path=Text, Mode=OneWay}" />
+                                                                </i:ParameterCollection>
+                                                            </i:CallMethodAction.Parameter>
+                                                        </i:CallMethodAction>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
                                                 <Path
                                                     Width="18"
                                                     Height="18"
@@ -348,10 +367,10 @@
                                             <Rectangle
                                                 Grid.ColumnSpan="2"
                                                 Panel.ZIndex="0"
-                                                Fill="{Binding ElementName=tb, Path=Background}"
+                                                Fill="{Binding ElementName=PART_TextBox, Path=Background}"
                                                 RadiusX="4"
                                                 RadiusY="4"
-                                                Stroke="{Binding ElementName=tb, Path=BorderBrush}"
+                                                Stroke="{Binding ElementName=PART_TextBox, Path=BorderBrush}"
                                                 StrokeThickness="1" />
                                         </Grid>
                                     </ControlTemplate>

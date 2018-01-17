@@ -20,7 +20,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static ObservableCollection<Option> GetRegionLst() {
-            if (__hotelLst?.Any() != true) {
+            if (__regionLst?.Any() != true) {
                 __regionLst = SysInfo.mCRMDBLookup?.Count > 0 ? new ObservableCollection<Option>(SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION").Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode })) : null;
                 __regionLst.Insert(0, new Option { Title = string.Empty, Key = string.Empty });
             }
@@ -61,7 +61,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 } catch { }
             }
 
-            var _hotelLst = new ObservableCollection<Option>(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+            var _hotelLst = new ObservableCollection<Option>();
+            if (__hotelLst?.Any() == true)
+                _hotelLst.AddRange(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+
             if (includeAllHotel)
                 _hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
 

@@ -144,21 +144,21 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type TreeListView}">
-                                        <ScrollViewer
-                                            Padding="{TemplateBinding Padding}"
-                                            util:ItemsControlUtils.RaisePreviewMouseWheelEvent="True"
-                                            Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            HorizontalScrollBarVisibility="Disabled"
-                                            VerticalScrollBarVisibility="Auto">
-                                            <DockPanel>
-                                                <GridViewHeaderRowPresenter x:Name="PART_Header" DockPanel.Dock="Top" />
+                                        <DockPanel>
+                                            <GridViewHeaderRowPresenter x:Name="PART_Header" DockPanel.Dock="Top" />
+                                            <ScrollViewer
+                                                Padding="{TemplateBinding Padding}"
+                                                util:ItemsControlUtils.RaisePreviewMouseWheelEvent="True"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                HorizontalScrollBarVisibility="Disabled"
+                                                VerticalScrollBarVisibility="Auto">
                                                 <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
                                                     <ItemsPresenter />
                                                 </Border>
-                                            </DockPanel>
-                                        </ScrollViewer>
+                                            </ScrollViewer>
+                                        </DockPanel>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>

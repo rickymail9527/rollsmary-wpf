@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace CRM.Booking.View.DeptRequestRoom {
     [TemplatePart(Name = "PART_CurrentPageNumber", Type = typeof(TextBox))]
@@ -104,18 +103,18 @@ namespace CRM.Booking.View.DeptRequestRoom {
                 int oldPage = (int)e.OldValue;
                 int newPage = (int)e.NewValue;
                 // 當前頁碼大於總頁碼，報出異常
-                if (newPage > pn.TotalPageNumber) {
-                    pn.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => {
-                        pn.CurrentPageNumber = pn.TotalPageNumber;
-                        if (pn.pageNumeber != null)
-                            pn.pageNumeber.SelectionStart = pn.pageNumeber.Text.Length;
-                    }));
+                if (newPage > pn.TotalPageNumber && pn.TotalPageNumber > 0) {
+                    pn.CurrentPageNumber = pn.TotalPageNumber;
+                    if (pn.pageNumeber != null) {
+                        pn.pageNumeber.Text = pn.CurrentPageNumber.ToString();
+                        pn.pageNumeber.SelectionStart = pn.pageNumeber.Text.Length;
+                    }
                 } else if (newPage == 0 && pn.TotalPageNumber > 0) {
-                    pn.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => {
-                        pn.CurrentPageNumber = 1;
-                        if (pn.pageNumeber != null)
-                            pn.pageNumeber.SelectionStart = pn.pageNumeber.Text.Length;
-                    }));
+                    pn.CurrentPageNumber = 1;
+                    if (pn.pageNumeber != null) {
+                        pn.pageNumeber.Text = pn.CurrentPageNumber.ToString();
+                        pn.pageNumeber.SelectionStart = pn.pageNumeber.Text.Length;
+                    }
                 } else {
                     if (pn.firstPage != null)
                         pn.firstPage.IsEnabled = newPage > 1;
@@ -140,8 +139,18 @@ namespace CRM.Booking.View.DeptRequestRoom {
         public static readonly DependencyProperty TotalPageNumberProperty = DependencyProperty.Register("TotalPageNumber", typeof(int), typeof(PageNavigator),
             new FrameworkPropertyMetadata(0, (sender, e) => {
                 var pn = (sender as PageNavigator);
-                // 頁碼總數發生變化，當前頁需要重置
-                pn.CurrentPageNumber = (int)e.NewValue > 0 ? 1 : 0;
+
+                if (pn.firstPage != null)
+                    pn.firstPage.IsEnabled = pn.CurrentPageNumber > 1;
+
+                if (pn.lastPage != null)
+                    pn.lastPage.IsEnabled = pn.CurrentPageNumber < pn.TotalPageNumber;
+
+                if (pn.previousPage != null)
+                    pn.previousPage.IsEnabled = pn.CurrentPageNumber > 1;
+
+                if (pn.nextPage != null)
+                    pn.nextPage.IsEnabled = pn.CurrentPageNumber < pn.TotalPageNumber;
             }), new ValidateValueCallback(value => (int)value >= 0));
         public int TotalPageNumber {
             get { return (int)this.GetValue(TotalPageNumberProperty); }
