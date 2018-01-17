@@ -118,7 +118,7 @@
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
                 -->
-                <StackPanel IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal">
                     <!--  Department  -->
                     <TextBlock Width="80" Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtDept}" />
@@ -170,10 +170,7 @@
                     </ComboBox>
                 </StackPanel>
                 <!--  類型 & 副類型  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtType}" />
                     <ComboBox
                         DisplayMemberPath="Title"
@@ -190,10 +187,7 @@
                         SelectedValuePath="Key" />
                 </StackPanel>
                 <!--  收禮人  -->
-                <StackPanel
-                    Margin="0,5"
-                    IsEnabled="{Binding IsEnableMode}"
-                    Orientation="Horizontal">
+                <StackPanel Margin="0,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRecipient}" />
                     <TextBox
                         IsEnabled="{Binding IsEnable}"
