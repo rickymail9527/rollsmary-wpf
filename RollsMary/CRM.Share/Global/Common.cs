@@ -3,7 +3,9 @@ using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -120,6 +122,27 @@ namespace CRM.Share.Global {
 
             return (__deptStaffLst.FirstOrDefault(item => item.Key == pDeptCd).Value ?? new List<GetUsers_ByDeptResult>()).Where(item => string.IsNullOrWhiteSpace(pStatus) || item.wStatus == pStatus).ToList();
         }
+        #endregion
+        #region 酒店
+        private static ObservableCollection<Option> _hotelList;
+        public static void ClearHotelLst() {
+            _hotelList = null;
+        }
+        public static ObservableCollection<Option> GetHotelLst() {
+            if (_hotelList?.Any() != true) {
+                _hotelList = new ObservableCollection<Option>();
+                _hotelList.Add(new Option { Title = string.Empty, Key = "0" });
+                var _repository = new ShareRepository();
+                var _rp = _repository.GetHotel(new GetHotel_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+                if (_rp != null && (_rp.wLst?.Count() ?? 0) > 0) {
+                    foreach (var result in _rp.wLst) {
+                        _hotelList.Add(new Option { Title = result.wCode, Key = result.wCode, wDescr = result.wRegionCode });
+                    }
+                }
+            }
+            return _hotelList;
+        }
+
         #endregion
     }
 }
