@@ -1257,9 +1257,9 @@ namespace CRM.Booking.ViewModel {
                 }
             }
             //活動代碼
-            if (!string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText)) {
-                if (UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst != null && UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Count > 0) {
-                    if (UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
+            if (UcAdditionalExpensesDtlVM.UcTravelPackageVM.SelectedEventCode == null && !string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText)) {
+                if (UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst?.Count > 0) {
+                    if (UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeLst.FirstOrDefault(obj => obj.Title.ToString() == UcAdditionalExpensesDtlVM.UcTravelPackageVM.EventCodeText.ToString()) == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
                         return false;
                     }

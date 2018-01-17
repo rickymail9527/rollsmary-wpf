@@ -1042,5 +1042,22 @@ namespace CRM.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+        #region 活動代碼
+        public List<GetEventCodeListResult> GetEventCodeList(GetEventCodeListRt pRt, ref string pMsg) {
+            List<GetEventCodeListResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetEventCodeList(pRt.pStatus, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetEventCodeList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

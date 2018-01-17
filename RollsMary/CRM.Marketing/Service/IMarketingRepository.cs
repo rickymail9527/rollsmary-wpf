@@ -88,6 +88,10 @@ namespace CRM.Marketing.Service {
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
+
+        #region 活動代碼
+        GetEventCodeListRp GetEventCodeList(GetEventCodeListRt pRt);
+        #endregion
     }
 
 }

@@ -336,6 +336,7 @@
     <Compile Include="ResponseModels\Marketing\GetAgentPreferenceRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCashTransferLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetDocumentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEventCodeListRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetBookingRoomByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftRp.cs" />

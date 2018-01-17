@@ -88,6 +88,28 @@
                     IsEnabled="{Binding IsEnableMode}"
                     Orientation="Horizontal">
                     <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                    <TextBlock
+                        Margin="90,0,0,0"
+                        Style="{StaticResource LabelStyle}"
+                        Text="{x:Static lang:Lang.wEventCode}" />
+                    <editors:AutoCompleteTextBox
+                        Width="220"
+                        Height="26"
+                        HorizontalAlignment="Left"
+                        CharacterCasing="Upper"
+                        DisplayMember="Title"
+                        ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                        MaxLength="50"
+                        Provider="{Binding EventCodeSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                        Text="{Binding EventCodeText, Mode=TwoWay}">
+                        <editors:AutoCompleteTextBox.SelectedItem>
+                            <Binding
+                                Mode="TwoWay"
+                                Path="SelectedEventCode"
+                                UpdateSourceTrigger="PropertyChanged"
+                                ValidatesOnDataErrors="True" />
+                        </editors:AutoCompleteTextBox.SelectedItem>
+                    </editors:AutoCompleteTextBox>
                 </StackPanel>
                 <!--  負責用事 & 部門  -->
                 <!--
@@ -118,7 +140,7 @@
                     </editors:AutoCompleteTextBox>
                 </StackPanel>
                 -->
-                <StackPanel Orientation="Horizontal">
+                <StackPanel IsEnabled="{Binding IsEnableMode}" Orientation="Horizontal">
                     <!--  Department  -->
                     <TextBlock Width="80" Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtDept}" />
@@ -170,7 +192,10 @@
                     </ComboBox>
                 </StackPanel>
                 <!--  類型 & 副類型  -->
-                <StackPanel Margin="0,5" Orientation="Horizontal">
+                <StackPanel
+                    Margin="0,5"
+                    IsEnabled="{Binding IsEnableMode}"
+                    Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtType}" />
                     <ComboBox
                         DisplayMemberPath="Title"
@@ -178,7 +203,10 @@
                         ItemsSource="{Binding GiftTypeLst}"
                         SelectedValue="{Binding GiftResultData.wType, Mode=TwoWay}"
                         SelectedValuePath="Key" />
-                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtSubType}" />
+                    <TextBlock
+                        Margin="120,0,0,0"
+                        Style="{StaticResource LabelStyle}"
+                        Text="{x:Static lang:Lang.global_txtSubType}" />
                     <ComboBox
                         DisplayMemberPath="Title"
                         IsEnabled="{Binding IsEnable}"
@@ -187,12 +215,22 @@
                         SelectedValuePath="Key" />
                 </StackPanel>
                 <!--  收禮人  -->
-                <StackPanel Margin="0,5" Orientation="Horizontal">
+                <StackPanel
+                    Margin="0,5"
+                    IsEnabled="{Binding IsEnableMode}"
+                    Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRecipient}" />
                     <TextBox
                         IsEnabled="{Binding IsEnable}"
                         Style="{StaticResource TextBoxStyle}"
                         Text="{Binding GiftResultData.wRecipient, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,5"
+                    IsEnabled="{Binding IsEnableMode}"
+                    Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCost}" />
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding GiftResultData.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <!--  貨幣 & 金額  -->
                 <StackPanel

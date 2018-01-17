@@ -313,5 +313,12 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
+
+        #region 活動代碼
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCodeList")]
+        GetEventCodeListRp GetEventCodeList(GetEventCodeListRt pRt);
+        #endregion
     }
 }
