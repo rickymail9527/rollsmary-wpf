@@ -490,44 +490,32 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<SetDocumentResult> SetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
-            bool _result = true;
+            List<SetDocumentWithThumbnailResult> _rtnLst2 = null;
             var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
                 Share.Global.Func.GenGuid("DOC") :
                 pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
             pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
             try {
-                using (var tx = new TransactionScope()) {
-                    using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                        XElement pXML = null;
-                        string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+                    } else {
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                        _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
-
-                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
-                        if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I') {
-                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 750);
-                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'M');
-                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
-
-                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 75);
-                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'S');
-                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
-                        }
-
-                        if (_result) {
-                            pMsg = "OK";
-                            tx.Complete();
-                        }
-
                     }
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+
                 }
 
                 return _rtnLst;

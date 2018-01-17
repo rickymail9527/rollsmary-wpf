@@ -2810,6 +2810,26 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public SetDocument_AgentRp SetDocumentTmp(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
+            SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile, imgSize);
+                        }
+                    }
+                    _rtn = _client.SetDocument_Agent(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         public async Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID) {
             GetDocumentByIdRp _rp = new GetDocumentByIdRp();
             using (var _client = CreateClient()) {
