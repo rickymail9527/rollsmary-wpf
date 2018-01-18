@@ -1173,11 +1173,12 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
-
+                #region 直接授信MARKER天期報表
+                //直接授信MARKER天期報表
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
                     break;
-
+                #endregion
 
                 default:
                     //PrintTest("Error Param");
