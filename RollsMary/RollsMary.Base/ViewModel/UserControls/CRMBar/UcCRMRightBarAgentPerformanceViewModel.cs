@@ -247,6 +247,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
                     _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault() ?? "AGENT";
+                    if (_AgentTypeAp == "")
+                        _AgentTypeAp = "AGENT";
                     HighDepositCreditVis =
                         _rtn.wData.Select(x => x.wIsHighDepositCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
                     SeniorAcVis =

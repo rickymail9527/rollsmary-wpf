@@ -13798,7 +13798,7 @@
     <value>海外記錄</value>
   </data>
   <data name="typeFOREIGNTRANLST_Core" xml:space="preserve">
-    <value>海外SMS管理</value>
+    <value>海外團出碼管理</value>
   </data>
   <data name="typeFOREIGN_Core" xml:space="preserve">
     <value>海外</value>
@@ -25162,7 +25162,6 @@
   <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
     <value>沒有銷售產品, 不可更改為- 完成</value>
   </data>
-  <value>實名</value>
   <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>
   </data>
@@ -25195,6 +25194,9 @@
     <value>開戶問卷調查結果報表</value>
   </data>
   <data name="txtMDChartSpecialIdentity" xml:space="preserve">
-  <value>特殊性質比例圖</value>
-</data>
+    <value>特殊性質比例圖</value>
+  </data>
+  <data name="global_msgInputCurrCodeError" xml:space="preserve">
+    <value>輸入貨幣與出碼要求不相符</value>
+  </data>
 </root>

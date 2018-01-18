@@ -5200,6 +5200,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸入貨幣與出碼要求不相符.
+        /// </summary>
+        public static string global_msgInputCurrCodeError {
+            get {
+                return ResourceManager.GetString("global_msgInputCurrCodeError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 這個月份利息已計數.
         /// </summary>
         public static string global_msgInterestIsDividend {
@@ -52523,7 +52532,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外SMS管理.
+        ///   Looks up a localized string similar to 海外團出碼管理.
         /// </summary>
         public static string typeFOREIGNTRANLST_Core {
             get {

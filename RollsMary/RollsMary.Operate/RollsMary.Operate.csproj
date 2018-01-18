@@ -437,6 +437,12 @@
     <None Include="Service References\OperateDbService\OperateDbService15.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\OperateDbService\OperateDbService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\OperateDbService\OperateDbService2.xsd">
       <SubType>Designer</SubType>
     </None>
