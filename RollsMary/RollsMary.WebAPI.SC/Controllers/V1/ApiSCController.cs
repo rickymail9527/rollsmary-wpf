@@ -325,6 +325,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             } catch (Exception) {
                                 _rp.wIVRPassword = "";
                             }
+                        } else if (_systemCode == "SUN" && new string[] { "IVR_RESET" }.Contains(_actionName)) {
+                            _rp.wIVRPassword = "";
                         } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
@@ -1389,7 +1391,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy                            
+                            wUpdBy = hdr.wUpdBy
                         });
 
                         List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
