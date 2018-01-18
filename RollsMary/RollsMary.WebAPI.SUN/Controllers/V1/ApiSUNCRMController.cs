@@ -2193,7 +2193,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string _rtnStr = string.Empty;
             if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
                 pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
-                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount, s.wCurrCode));
+                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount / __amtBase, s.wCurrCode));
                 });
 
                 _rtnStr = "," + string.Join(",", _totalSavingAmount);
