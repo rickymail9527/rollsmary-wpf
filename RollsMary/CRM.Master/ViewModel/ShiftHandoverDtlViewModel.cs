@@ -220,6 +220,9 @@ namespace CRM.Master.ViewModel {
                     ShowResultData.wShiftDt = _shiftHandoverResult.wShiftDt;
                     ShowResultData.wDepartment = _shiftHandoverResult.wDepartment;
                     Department = _shiftHandoverResult.wDepartment;
+                    if (DepartmentLst?.Count > 0 && Department != null) {
+                        SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
+                    }
                     ShowResultData.wShiftRid = _shiftHandoverResult.wShiftRid;
                     ShowResultData.wCounterRid = _shiftHandoverResult.wCounterRid;
                     ShowResultData.wStatus = _shiftHandoverResult.wStatus;
@@ -247,9 +250,7 @@ namespace CRM.Master.ViewModel {
                 }
                 UcUpdatedbyVM.IsShow = false;
             }
-            if (DepartmentLst != null && DepartmentLst.Count > 0 && Department != null) {
-                SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
-            }
+
             if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && ShowResultData.wCounterRid > 0) {
                 SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == ShowResultData.wCounterRid.ToString()).FirstOrDefault();
             }
