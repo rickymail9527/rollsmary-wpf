@@ -417,22 +417,22 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                    new Uri(
                        "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
             };
-            string _guid = ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoGuid;
+            //string _guid = ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoGuid;
 
-            if (((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM == null) {
-                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
-                    pSizeType = 'M',
-                    pGuid = _guid
+            //if (((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM == null) {
+            //    GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+            //        pSizeType = 'M',
+            //        pGuid = _guid
 
-                });
-                if (_PhotoRp.wRecordCount > 0) {
+            //    });
+            //    if (_PhotoRp.wRecordCount > 0) {
 
-                    ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+            //        ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
 
-                }
+            //    }
 
-            }
-
+            //}
+            ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImage;
         }
     }
 }

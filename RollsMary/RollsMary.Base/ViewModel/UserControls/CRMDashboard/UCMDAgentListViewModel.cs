@@ -425,20 +425,20 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             };
             string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoGuid;
 
-            if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null) {
-                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
-                    pSizeType = 'M',
-                    pGuid = _guid
+            //if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null) {
+            //    GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+            //        pSizeType = 'M',
+            //        pGuid = _guid
 
-                });
-                if (_PhotoRp.wRecordCount > 0) {
+            //    });
+            //    if (_PhotoRp.wRecordCount > 0) {
 
-                    ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+            //        ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
 
-                }
+            //    }
 
-            }
-
+            //}
+            ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImage;
         }
     }
 }
