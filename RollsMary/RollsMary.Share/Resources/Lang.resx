@@ -25060,4 +25060,10 @@
   <data name="global_txtAgentAccountType_S02" xml:space="preserve">
     <value>非凡股東</value>
   </data>
+  <data name="action_ACCTYPE_type" xml:space="preserve">
+    <value>戶口級別修改</value>
+  </data>
+  <data name="txtChangeLevel" xml:space="preserve">
+    <value>平級</value>
+  </data>
 </root>

@@ -88,6 +88,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口級別修改.
+        /// </summary>
+        public static string action_ACCTYPE_type {
+            get {
+                return ResourceManager.GetString("action_ACCTYPE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string action_APPROVEDATA_type {
@@ -19760,6 +19769,15 @@ namespace RollsMary.Share.Resources {
         public static string txtChangedCheckInRecord {
             get {
                 return ResourceManager.GetString("txtChangedCheckInRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 平級.
+        /// </summary>
+        public static string txtChangeLevel {
+            get {
+                return ResourceManager.GetString("txtChangeLevel", resourceCulture);
             }
         }
         

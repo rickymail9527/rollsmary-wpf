@@ -380,6 +380,7 @@
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranV2LstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCardInfo_MDDListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCommentSituationByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentContactByAgentCodeInRp.cs" />

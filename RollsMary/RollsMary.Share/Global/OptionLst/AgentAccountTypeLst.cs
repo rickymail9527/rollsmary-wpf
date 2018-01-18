@@ -29,19 +29,28 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstImage.Add(new Option() { Key = "5", Title = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
             __lstImage.Add(new Option() { Key = "6", Title = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
             __lstImage.Add(new Option() { Key = "7", Title = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "G01", Title = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "G02", Title = "/RollsMary.Share;Component/Resources/images/Card_2-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "G03", Title = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "G04", Title = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "A01", Title = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "A02", Title = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "A03", Title = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "S01", Title = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __lstImage.Add(new Option() { Key = "S02", Title = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
 
 
-            __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01 });
-            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02 });
-            __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03 });
-            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04 });
+            __gamblerslst.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Icon = "/RollsMary.Share;Component/Resources/images/Card_1-gradient_s.png" });
+            __gamblerslst.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Icon = "/RollsMary.Share;Component/Resources/images/Card_2-gradient_s.png" });
+            __gamblerslst.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Icon = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __gamblerslst.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Icon = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
 
-            __agentlst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01 });
-            __agentlst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02 });
-            __agentlst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03 });
+            __agentlst.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01, Icon = "/RollsMary.Share;Component/Resources/images/Card_5-gradient_s.png" });
+            __agentlst.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02, Icon = "/RollsMary.Share;Component/Resources/images/Card_6-gradient_s.png" });
+            __agentlst.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03, Icon = "/RollsMary.Share;Component/Resources/images/Card_7-gradient_s.png" });
 
-            __sharelst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01 });
-            __sharelst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02 });
+            __sharelst.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Icon = "/RollsMary.Share;Component/Resources/images/Card_3-gradient_s.png" });
+            __sharelst.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Icon = "/RollsMary.Share;Component/Resources/images/Card_4-gradient_s.png" });
 
             _lstAll.AddRange(__lst);
             _lstAll.AddRange(__gamblerslst);
