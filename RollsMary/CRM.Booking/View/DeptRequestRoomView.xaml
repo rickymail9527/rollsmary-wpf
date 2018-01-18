@@ -100,13 +100,15 @@
 
             <Grid Margin="20,18">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <ScrollViewer
-                HorizontalScrollBarVisibility="Disabled"
-                BorderBrush="#FFD4D4D4"
-                BorderThickness="1" Background="White" Padding="20">
+                    HorizontalScrollBarVisibility="Disabled"
+                    BorderBrush="#FFD4D4D4"
+                    BorderThickness="1"
+                    Background="White"
+                    Padding="20">
                     <DockPanel Grid.Row="0">
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                             <Button
@@ -172,7 +174,7 @@
                                 SelectedItem="{Binding SelectedDept}">
                                 <ListBox.Resources>
                                     <Style TargetType="{x:Type ListBox}">
-                                        <Setter Property="IsTabStop" Value="True" />
+                                        <Setter Property="IsTabStop" Value="False" />
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="{x:Type ListBox}">
@@ -189,7 +191,7 @@
                                         </Setter>
                                     </Style>
                                     <Style TargetType="{x:Type ListBoxItem}">
-                                        <Setter Property="IsTabStop" Value="True" />
+                                        <Setter Property="IsTabStop" Value="False" />
                                         <Setter Property="Width" Value="90" />
                                         <Setter Property="Height" Value="26" />
                                         <Setter Property="BorderBrush" Value="{x:Null}" />
@@ -242,11 +244,6 @@
                                 <ColumnDefinition Width="16" />
                                 <ColumnDefinition Width="10*" />
                             </Grid.ColumnDefinitions>
-                            <!--  RoomRequestSummary  -->
-                            <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
-                            <StackPanel Grid.Column="0">
-                                <local:RoomRequestSummaryView x:Name="RoomRequestSummary" DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}" />
-                            </StackPanel>
                             <!--  Calendar  -->
                             <StackPanel Grid.Column="2">
                                 <local:CalendarView
@@ -254,14 +251,25 @@
                                     DataContext="{Binding CalendarVM, Mode=OneWay}"
                                     IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
                             </StackPanel>
+                            <!--  RoomRequestSummary  -->
+                            <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
+                            <StackPanel Grid.Column="0">
+                                <local:RoomRequestSummaryView x:Name="RoomRequestSummary" DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}" 
+                                                              Height="{Binding ElementName=Calendar, Path=ActualHeight}"/>
+                            </StackPanel>
                         </Grid>
                         <DockPanel Margin="0,20,0,0">
                             <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" />
                         </DockPanel>
                     </DockPanel>
                 </ScrollViewer>
-                <ScrollBar Grid.Row="1" Orientation="Horizontal" ViewportSize="{Binding ElementName=RoomRequest, Path=ViewportWidth, Mode=OneWay}" Minimum="0" Maximum="{Binding ElementName=RoomRequest, Path=ScrollableWidth, Mode=OneWay}"
-                           Value="{Binding ElementName=RoomRequest, Path=HorizontalOffset, Mode=TwoWay}"/>
+                <ScrollBar
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    ViewportSize="{Binding ElementName=RoomRequest, Path=ViewportWidth, Mode=OneWay}"
+                    Minimum="0"
+                    Maximum="{Binding ElementName=RoomRequest, Path=ScrollableWidth, Mode=OneWay}"
+                    Value="{Binding ElementName=RoomRequest, Path=HorizontalOffset, Mode=TwoWay}" />
             </Grid>
         </DockPanel>
     </Grid>

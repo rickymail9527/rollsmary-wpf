@@ -11,6 +11,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : MvvmObserver {
@@ -18,6 +19,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private string __deptCd;
         private BackgroundWorker __bgWorker;
         private IBookingRepository __bookingRepositoty;
+
+        private CalendarMode __displayMode = CalendarMode.Month;
+        public CalendarMode DisplayMode {
+            get { return __displayMode; }
+            set { this.SetValue(ref __displayMode, value); }
+        }
 
         private DateTime __sysDate;
         public DateTime SystemDate {
@@ -43,8 +50,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __yearMonth, value.Date); }
         }
 
-        private ReadOnlyObservableCollection<CalendarModel> __dates;
-        public ReadOnlyObservableCollection<CalendarModel> Dates {
+        private int? __selectedYearOrMonth;
+        public int? SelectedYearOrMonth {
+            get { return __selectedYearOrMonth; }
+            set { this.SetValue(ref __selectedYearOrMonth, value); }
+        }
+
+        private ObservableCollection<int> __yearOrMonths;
+        public ObservableCollection<int> YearOrMonths {
+            get { return __yearOrMonths ?? (__yearOrMonths = new ObservableCollection<int>(new int[12])); }
+        }
+
+        private ObservableCollection<CalendarModel> __dates;
+        public ObservableCollection<CalendarModel> Dates {
             get { return __dates; }
             private set { this.SetValue(ref __dates, value); }
         }
@@ -74,6 +92,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public Option SelectedRegigon {
             get { return __selectedRegion; }
             private set { this.SetValue(ref __selectedRegion, value); }
+        }
+
+        private ICommand __changeYearOrMonthCommand;
+        public ICommand ChangeYearOrDecadeCommand {
+            get {
+                return __changeYearOrMonthCommand ?? (__changeYearOrMonthCommand = new Command<int>(yearOrMonth => {
+                    switch (this.DisplayMode) {
+                        case CalendarMode.Decade:
+                            this.YearMonth = new DateTime(yearOrMonth, 1, 1);
+                            this.DisplayMode = CalendarMode.Year;
+                            this.UpdateCalendar(this.YearMonth, CalendarMode.Year);
+                            break;
+                        case CalendarMode.Year:
+                            this.YearMonth = new DateTime(this.YearMonth.Year, yearOrMonth, 1);
+                            this.DisplayMode = CalendarMode.Month;
+                            this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+                            this.LoadData();
+                            break;
+                        default:
+                            break;
+                    }
+                }));
+            }
         }
 
         public CalendarViewModel() : this(DateTime.Today.Year, DateTime.Today.Month) { }
@@ -108,11 +149,30 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.SelectedRegigon = region;
         }
 
-        public void AddMonths(int months) {
-            if (!__isUpdating) {
-                this.YearMonth = this.YearMonth.AddMonths(months);
-                this.UpdateCalendar(this.YearMonth);
-                this.LoadData();
+        public void ChangeDisplayMode() {
+            var _displayModel = this.DisplayMode + 1;
+            if (Enum.IsDefined(typeof(CalendarMode), _displayModel)) {
+                this.DisplayMode = _displayModel;
+                this.UpdateCalendar(this.YearMonth, _displayModel);
+            }
+        }
+
+        public void AddYearMonths(int value) {
+            switch (this.DisplayMode) {
+                case CalendarMode.Month:
+                    if (!__isUpdating) {
+                        this.YearMonth = this.YearMonth.AddMonths(value);
+                        this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+                        this.LoadData();
+                    }
+                    break;
+                case CalendarMode.Year:
+                    this.YearMonth = this.YearMonth.AddYears(value);
+                    this.UpdateCalendar(this.YearMonth, CalendarMode.Year);
+                    break;
+                case CalendarMode.Decade:
+                    this.UpdateCalendar(new DateTime(value > 0 ? this.YearOrMonths.Last() : this.YearOrMonths.First(), 1, 1), CalendarMode.Decade);
+                    break;
             }
         }
 
@@ -120,7 +180,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (this.SelectedScheduleDate != null && (this.SelectedScheduleDate.Date.Year != this.YearMonth.Year || this.SelectedScheduleDate.Date.Month != this.YearMonth.Month)) {
                 if (!__isUpdating) {
                     this.YearMonth = new DateTime(this.SelectedScheduleDate.Date.Year, this.SelectedScheduleDate.Date.Month, 1);
-                    this.UpdateCalendar(this.YearMonth);
+                    this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
                     this.LoadData();
                 }
             }
@@ -135,28 +195,79 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             if (!__isUpdating) {
                 this.YearMonth = new DateTime(year, month, 1);
-                this.UpdateCalendar(this.YearMonth);
+                this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
             }
         }
 
-        private void UpdateCalendar(DateTime yearMonth) {
+        private void UpdateCalendar(DateTime yearMonth, CalendarMode displayMode) {
+            switch (displayMode) {
+                case CalendarMode.Month:
+                    this.UpdateMonth(yearMonth);
+                    break;
+                case CalendarMode.Year:
+                    this.UpdateYear();
+                    break;
+                case CalendarMode.Decade:
+                    this.UpdateDecade(yearMonth);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private void UpdateDecade(DateTime yearMonth) {
+            var startYear = yearMonth.AddYears(-(yearMonth.Year % 10 + 1));
+            for (int i = 0; i < this.YearOrMonths.Count; i++)
+                this.YearOrMonths[i] = startYear.AddYears(i).Year;
+
+            this.SelectedYearOrMonth = this.YearOrMonths.IndexOf(this.SystemDate.Year);
+        }
+
+        private void UpdateYear() {
+            for (int i = 0; i < this.YearOrMonths.Count; i++)
+                this.YearOrMonths[i] = i + 1;
+
+            this.SelectedYearOrMonth = this.YearOrMonths.IndexOf(this.SystemDate.Year == this.YearMonth.Year ? this.SystemDate.Month : -1);
+        }
+
+        private void UpdateMonth(DateTime yearMonth) {
             __isUpdating = true;
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
-            var startDateTime = dt.AddDays(-(int)dt.DayOfWeek);
+            var startDate = dt.AddDays(-(int)dt.DayOfWeek);
             // 顯示6周的數據（一個月最多可能出現6周，一般是5周）
+            var endDate = startDate.AddDays(41);
+            // 第6周的第一天是否在同一個月
+            if (endDate.AddDays(-7).Month != dt.Month) {
+                endDate = endDate.AddDays(-7);
+                dateTimes = new DateTime[35];
+            }
+
             for (int i = 0; i < dateTimes.Length; i++) {
-                dateTimes[i] = startDateTime.AddDays(i);
+                dateTimes[i] = startDate.AddDays(i);
             }
 
             // 此處要用update的方式，否則界面更新時看起來會一閃閃
             if (this.Dates?.Count > 0) {
-                for (int i = 0; i < 6 * 7; i++) {
-                    this.Dates[i].YearMonth = yearMonth;
-                    this.Dates[i].Date = dateTimes[i].Date;
+                while (this.Dates.Count > dateTimes.Length) {
+                    this.Dates.RemoveAt(this.Dates.Count - 1);
+                }
+
+                for (int i = 0; i < dateTimes.Length; i++) {
+                    if (i < this.Dates.Count) {
+                        this.Dates[i].YearMonth = yearMonth;
+                        this.Dates[i].Date = dateTimes[i].Date;
+
+                        this.Dates[i].SpecialDay.Clear();
+                        this.Dates[i].Schedule.AllotmentRoomAmt = 0;
+                        this.Dates[i].Schedule.RequestRoomAmt = 0;
+                        this.Dates[i].Schedule.CompletedRoomAmt = 0;
+                    } else {
+                        this.Dates.Add(new CalendarModel(yearMonth) { Date = dateTimes[i].Date });
+                    }
                 }
             } else {
-                this.Dates = new ReadOnlyObservableCollection<CalendarModel>(new ObservableCollection<CalendarModel>(dateTimes.Select(date => new CalendarModel(yearMonth) { Date = date.Date })));
+                this.Dates = new ObservableCollection<CalendarModel>(dateTimes.Select(date => new CalendarModel(yearMonth) { Date = date.Date }));
             }
 
             if (this.SelectedDate == null)
@@ -227,7 +338,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (result != null) {
                         item.Schedule.AllotmentRoomAmt = result.wAllotmentQty;
                         item.Schedule.RequestRoomAmt = result.wRequestCount;
-                        item.Schedule.ProvidedRoomAmt = result.wCompleteCount;
+                        item.Schedule.CompletedRoomAmt = result.wCompleteCount;
                     }
                 });
             }

@@ -205,7 +205,6 @@
                                             Width="32"
                                             Height="32"
                                             HorizontalContentAlignment="Stretch"
-                                            IsTabStop="True"
                                             Background="Transparent">
                                             <Button.Style>
                                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
@@ -333,7 +332,6 @@
                                                 Margin="2"
                                                 Panel.ZIndex="1"
                                                 Background="Transparent"
-                                                IsTabStop="True"
                                                 Style="{StaticResource StandardButtonStyle}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
@@ -749,7 +747,7 @@
                                         <ListBox.Resources>
                                             <Style TargetType="{x:Type ListBox}">
                                                 <Setter Property="Focusable" Value="False" />
-                                                <Setter Property="IsTabStop" Value="True" />
+                                                <Setter Property="IsTabStop" Value="False" />
                                                 <Setter Property="Template">
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBox}">

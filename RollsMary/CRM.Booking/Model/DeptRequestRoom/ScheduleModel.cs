@@ -14,10 +14,10 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __requestRoomAmt, value); }
         }
 
-        private int __providedRoomAmt;
-        public int ProvidedRoomAmt {
-            get { return __providedRoomAmt; }
-            set { this.SetValue(ref __providedRoomAmt, value); }
+        private int __competedRoomAmt;
+        public int CompletedRoomAmt {
+            get { return __competedRoomAmt; }
+            set { this.SetValue(ref __competedRoomAmt, value); }
         }
     }
 }

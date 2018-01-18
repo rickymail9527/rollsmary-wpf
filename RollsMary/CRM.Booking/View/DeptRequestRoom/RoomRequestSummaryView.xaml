@@ -104,7 +104,7 @@
                 </Run>
             </TextBlock>
         </DockPanel>
-        <DockPanel Height="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=SummaryListHeight, Mode=OneWay}">
+        <DockPanel MinHeight="500">
             <DockPanel.Style>
                 <Style TargetType="{x:Type DockPanel}">
                     <Setter Property="Visibility" Value="Visible" />

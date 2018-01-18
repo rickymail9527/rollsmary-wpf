@@ -1,6 +1,7 @@
 ﻿using Microstar.Navigator.MvvmSharp;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CRM.Booking.Model {
     public class CalendarModel : MvvmObserver {
@@ -41,7 +42,16 @@ namespace CRM.Booking.Model {
 
         private ObservableCollection<SpecialDayModel> __specialDay;
         public ObservableCollection<SpecialDayModel> SpecialDay {
-            get { return __specialDay ?? (__specialDay = new ObservableCollection<SpecialDayModel>()); }
+            get {
+                if (__specialDay == null) {
+                    __specialDay = new ObservableCollection<SpecialDayModel>();
+                    __specialDay.CollectionChanged += (sender, e) => this.NotifyPropertyChanged(nameof(this.SpecialDayTitle));
+                }
+
+                return __specialDay;
+            }
         }
+
+        public string SpecialDayTitle => string.Join("\n", this.SpecialDay.Skip(2).Select(item => item.Title));
     }
 }
