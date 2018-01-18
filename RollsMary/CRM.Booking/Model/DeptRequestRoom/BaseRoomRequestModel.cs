@@ -31,7 +31,7 @@ namespace CRM.Booking.Model {
 
                     var _repository = new BookingRepository();
                     var _rp = _repository.GetHotelRoom(_rt);
-                    if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
+                    if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                         __hoteRoomlLst = _rp.wLst;
                     } else {
                         __hoteRoomlLst = null;
@@ -39,9 +39,10 @@ namespace CRM.Booking.Model {
                 } catch { }
             }
 
-            var _hoteRoomlLst = new ObservableCollection<Option>(__hoteRoomlLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
+            if (__hoteRoomlLst?.Length > 0)
+                return new ObservableCollection<Option>(__hoteRoomlLst.Where(item => item.wHotelRid == pHotelRid).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
 
-            return _hoteRoomlLst;
+            return new ObservableCollection<Option>();
         }
         #endregion
     }

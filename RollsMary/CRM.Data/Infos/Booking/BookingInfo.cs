@@ -5598,7 +5598,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomRequestSummaryLst(pRt.pDeptCode, pRt.pHotelRid, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetRoomRequestSummaryLst(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelRid, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -5708,7 +5708,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRoomCalendarSummary(pRt.pDept, pRt.pHotelRid, pRt.pStartDate, pRt.pEndDate).ToList();
+                    list = dc.GetDeptRoomCalendarSummary(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelRid, pRt.pStartDate, pRt.pEndDate).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {

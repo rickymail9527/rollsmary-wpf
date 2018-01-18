@@ -1613,7 +1613,7 @@ namespace CRM.Share.ViewModel.UserControls {
                 CompareStringAndString(_oldStrValues.pAsstBookerEmail, wAsstBookerEmail) ||
                 CompareStringAndString(_oldStrValues.pOwnerAuthTelephone, wOwnerAuthTelephone) ||
                 CompareStringAndString(_oldStrValues.pStaffTelephone, wStaffTelephone) ||
-                CompareStringAndString(_oldStrValues.pDepositAmt.ToString(), wDepositAmt.ToString()) ||
+                (_oldStrValues.pDepositAmt != wDepositAmt) ||
                 _oldStrValues.pStaffFollwedRid != wStaffFollwedRid ||
                 _oldStrValues.pEventCodeRid != wEventCodeRid ||
                 CompareLongAndString(_oldStrValues.pDebitCounterRid, string.IsNullOrEmpty(wDebitStrCounter) ? "-1" : wDebitStrCounter) ||

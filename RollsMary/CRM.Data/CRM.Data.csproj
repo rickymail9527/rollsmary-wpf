@@ -287,6 +287,7 @@
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEventCodeListRt.cs" />
     <Compile Include="RequestModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Marketing\SetCorpEventImportRt.cs" />

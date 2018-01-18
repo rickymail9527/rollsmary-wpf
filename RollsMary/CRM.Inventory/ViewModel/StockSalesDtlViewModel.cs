@@ -1363,6 +1363,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedCancelReasonCd = string.Empty;
                 SelectedPaymentMethod = StockSalesResultData.wPaymentMethod;
 
+                SelectedDepartment = DepartmentLst.Where(q => q.Key == "FRONT").FirstOrDefault();
 
 
                 /*

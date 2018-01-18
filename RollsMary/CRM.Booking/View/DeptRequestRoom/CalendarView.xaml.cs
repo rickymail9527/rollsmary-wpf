@@ -15,11 +15,5 @@ namespace CRM.Booking.View.DeptRequestRoom {
             get { return (bool)this.GetValue(IsCalendarVisibleProperty); }
             set { this.SetValue(IsCalendarVisibleProperty, value); }
         }
-
-        public static readonly DependencyProperty CalendarHeightProperty = DependencyProperty.Register("CalendarHeight", typeof(double), typeof(CalendarView), new FrameworkPropertyMetadata(640.0));
-        public double CalendarHeight {
-            get { return (double)this.GetValue(CalendarHeightProperty); }
-            set { this.SetValue(CalendarHeightProperty, value); }
-        }
     }
 }

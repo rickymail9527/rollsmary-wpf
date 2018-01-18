@@ -3,16 +3,15 @@ using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
-using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : MvvmObserver {
@@ -20,6 +19,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private string __deptCd;
         private BackgroundWorker __bgWorker;
         private IBookingRepository __bookingRepositoty;
+
+        private CalendarMode __displayMode = CalendarMode.Month;
+        public CalendarMode DisplayMode {
+            get { return __displayMode; }
+            set { this.SetValue(ref __displayMode, value); }
+        }
 
         private DateTime __sysDate;
         public DateTime SystemDate {
@@ -45,8 +50,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __yearMonth, value.Date); }
         }
 
-        private ReadOnlyObservableCollection<CalendarModel> __dates;
-        public ReadOnlyObservableCollection<CalendarModel> Dates {
+        private int? __selectedYearOrMonth;
+        public int? SelectedYearOrMonth {
+            get { return __selectedYearOrMonth; }
+            set { this.SetValue(ref __selectedYearOrMonth, value); }
+        }
+
+        private ObservableCollection<int> __yearOrMonths;
+        public ObservableCollection<int> YearOrMonths {
+            get { return __yearOrMonths ?? (__yearOrMonths = new ObservableCollection<int>(new int[12])); }
+        }
+
+        private ObservableCollection<CalendarModel> __dates;
+        public ObservableCollection<CalendarModel> Dates {
             get { return __dates; }
             private set { this.SetValue(ref __dates, value); }
         }
@@ -69,7 +85,36 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private Option __selectedHotel;
         public Option SelectedHotel {
             get { return __selectedHotel; }
-            set { this.SetValue(ref __selectedHotel, value); }
+            private set { this.SetValue(ref __selectedHotel, value); }
+        }
+
+        private Option __selectedRegion;
+        public Option SelectedRegigon {
+            get { return __selectedRegion; }
+            private set { this.SetValue(ref __selectedRegion, value); }
+        }
+
+        private ICommand __changeYearOrMonthCommand;
+        public ICommand ChangeYearOrDecadeCommand {
+            get {
+                return __changeYearOrMonthCommand ?? (__changeYearOrMonthCommand = new Command<int>(yearOrMonth => {
+                    switch (this.DisplayMode) {
+                        case CalendarMode.Decade:
+                            this.YearMonth = new DateTime(yearOrMonth, 1, 1);
+                            this.DisplayMode = CalendarMode.Year;
+                            this.UpdateCalendar(this.YearMonth, CalendarMode.Year);
+                            break;
+                        case CalendarMode.Year:
+                            this.YearMonth = new DateTime(this.YearMonth.Year, yearOrMonth, 1);
+                            this.DisplayMode = CalendarMode.Month;
+                            this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+                            this.LoadData();
+                            break;
+                        default:
+                            break;
+                    }
+                }));
+            }
         }
 
         public CalendarViewModel() : this(DateTime.Today.Year, DateTime.Today.Month) { }
@@ -86,7 +131,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
-            this.LoadData();
+            //this.LoadData();
         }
 
         public void SetRequestDepartment(string deptCd) {
@@ -100,11 +145,34 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void AddMonths(int months) {
-            if (!__isUpdating) {
-                this.YearMonth = this.YearMonth.AddMonths(months);
-                this.UpdateCalendar(this.YearMonth);
-                this.LoadData();
+        public void SetHotelRegion(Option region) {
+            this.SelectedRegigon = region;
+        }
+
+        public void ChangeDisplayMode() {
+            var _displayModel = this.DisplayMode + 1;
+            if (Enum.IsDefined(typeof(CalendarMode), _displayModel)) {
+                this.DisplayMode = _displayModel;
+                this.UpdateCalendar(this.YearMonth, _displayModel);
+            }
+        }
+
+        public void AddYearMonths(int value) {
+            switch (this.DisplayMode) {
+                case CalendarMode.Month:
+                    if (!__isUpdating) {
+                        this.YearMonth = this.YearMonth.AddMonths(value);
+                        this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+                        this.LoadData();
+                    }
+                    break;
+                case CalendarMode.Year:
+                    this.YearMonth = this.YearMonth.AddYears(value);
+                    this.UpdateCalendar(this.YearMonth, CalendarMode.Year);
+                    break;
+                case CalendarMode.Decade:
+                    this.UpdateCalendar(new DateTime(value > 0 ? this.YearOrMonths.Last() : this.YearOrMonths.First(), 1, 1), CalendarMode.Decade);
+                    break;
             }
         }
 
@@ -112,7 +180,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (this.SelectedScheduleDate != null && (this.SelectedScheduleDate.Date.Year != this.YearMonth.Year || this.SelectedScheduleDate.Date.Month != this.YearMonth.Month)) {
                 if (!__isUpdating) {
                     this.YearMonth = new DateTime(this.SelectedScheduleDate.Date.Year, this.SelectedScheduleDate.Date.Month, 1);
-                    this.UpdateCalendar(this.YearMonth);
+                    this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
                     this.LoadData();
                 }
             }
@@ -127,28 +195,79 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             if (!__isUpdating) {
                 this.YearMonth = new DateTime(year, month, 1);
-                this.UpdateCalendar(this.YearMonth);
+                this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
             }
         }
 
-        private void UpdateCalendar(DateTime yearMonth) {
+        private void UpdateCalendar(DateTime yearMonth, CalendarMode displayMode) {
+            switch (displayMode) {
+                case CalendarMode.Month:
+                    this.UpdateMonth(yearMonth);
+                    break;
+                case CalendarMode.Year:
+                    this.UpdateYear();
+                    break;
+                case CalendarMode.Decade:
+                    this.UpdateDecade(yearMonth);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private void UpdateDecade(DateTime yearMonth) {
+            var startYear = yearMonth.AddYears(-(yearMonth.Year % 10 + 1));
+            for (int i = 0; i < this.YearOrMonths.Count; i++)
+                this.YearOrMonths[i] = startYear.AddYears(i).Year;
+
+            this.SelectedYearOrMonth = this.YearOrMonths.IndexOf(this.SystemDate.Year);
+        }
+
+        private void UpdateYear() {
+            for (int i = 0; i < this.YearOrMonths.Count; i++)
+                this.YearOrMonths[i] = i + 1;
+
+            this.SelectedYearOrMonth = this.YearOrMonths.IndexOf(this.SystemDate.Year == this.YearMonth.Year ? this.SystemDate.Month : -1);
+        }
+
+        private void UpdateMonth(DateTime yearMonth) {
             __isUpdating = true;
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
-            var startDateTime = dt.AddDays(-(int)dt.DayOfWeek);
+            var startDate = dt.AddDays(-(int)dt.DayOfWeek);
             // 顯示6周的數據（一個月最多可能出現6周，一般是5周）
+            var endDate = startDate.AddDays(41);
+            // 第6周的第一天是否在同一個月
+            if (endDate.AddDays(-7).Month != dt.Month) {
+                endDate = endDate.AddDays(-7);
+                dateTimes = new DateTime[35];
+            }
+
             for (int i = 0; i < dateTimes.Length; i++) {
-                dateTimes[i] = startDateTime.AddDays(i);
+                dateTimes[i] = startDate.AddDays(i);
             }
 
             // 此處要用update的方式，否則界面更新時看起來會一閃閃
             if (this.Dates?.Count > 0) {
-                for (int i = 0; i < 6 * 7; i++) {
-                    this.Dates[i].YearMonth = yearMonth;
-                    this.Dates[i].Date = dateTimes[i].Date;
+                while (this.Dates.Count > dateTimes.Length) {
+                    this.Dates.RemoveAt(this.Dates.Count - 1);
+                }
+
+                for (int i = 0; i < dateTimes.Length; i++) {
+                    if (i < this.Dates.Count) {
+                        this.Dates[i].YearMonth = yearMonth;
+                        this.Dates[i].Date = dateTimes[i].Date;
+
+                        this.Dates[i].SpecialDay.Clear();
+                        this.Dates[i].Schedule.AllotmentRoomAmt = 0;
+                        this.Dates[i].Schedule.RequestRoomAmt = 0;
+                        this.Dates[i].Schedule.CompletedRoomAmt = 0;
+                    } else {
+                        this.Dates.Add(new CalendarModel(yearMonth) { Date = dateTimes[i].Date });
+                    }
                 }
             } else {
-                this.Dates = new ReadOnlyObservableCollection<CalendarModel>(new ObservableCollection<CalendarModel>(dateTimes.Select(date => new CalendarModel(yearMonth) { Date = date.Date })));
+                this.Dates = new ObservableCollection<CalendarModel>(dateTimes.Select(date => new CalendarModel(yearMonth) { Date = date.Date }));
             }
 
             if (this.SelectedDate == null)
@@ -166,13 +285,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
-                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.SelectedHotel?.KeyID),
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotel?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
                         () => _eventLstForCalendar = this.LoadEventLstForCalendar()
                         );
                 },
                 () => {
                     this.LoadCalendarSummaryCallback(_calendarSummaryRp);
-                    this.LoadGetEventLstForCalendarCallback(_eventLstForCalendar);
+                    this.LoadEventLstForCalendarCallback(_eventLstForCalendar);
                 },
                 e => {
 
@@ -188,43 +307,40 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return this.__bookingRepositoty.GetEventLstForCalendar(_rt);
         }
 
-        private void LoadGetEventLstForCalendarCallback(GetEventLstForCalendarRp rp) {
-            this.Dates.Foreach(dates => dates.SpecialDay.Clear());
-            if (rp.wLst != null && rp.wLst.Count() > 0) {
-                foreach (var item in this.Dates) {
-                    List<SpecialDayModel> lst = rp.wLst.Where(result => result.wStartDate.Date <= item.Date && item.Date <= result.wEndDate.Date).Select(group => new SpecialDayModel { Color = group.wColorRGB, Date = item.Date, Title = group.wName }).ToList();
-                    item.SpecialDay.AddRange(lst);
-                }
+        private void LoadEventLstForCalendarCallback(GetEventLstForCalendarRp rp) {
+            if (rp?.wLst?.Length > 0) {
+                this.Dates.Foreach(item => {
+                    var lst = rp.wLst.Where(result => item.Date >= result.wStartDate.Date && item.Date <= result.wEndDate.Date);
+                    item.SpecialDay.Clear();
+                    item.SpecialDay.AddRange(lst.Select(result => new SpecialDayModel { Date = item.Date, Title = result.wName, Color = result.wColorRGB }));
+                });
+            } else {
+                this.Dates.Foreach(item => item.SpecialDay.Clear());
             }
         }
 
-        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(long? hotelRid) {
+        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, long? pHotelRid, DateTime pStartDate, DateTime pEndDate) {
             var _rt = new GetDeptRoomCalendarSummaryRt {
-                pDept = this.__deptCd ?? (LoginInfo.wDept != "Room" ? "DEVELOP" : "ROOM"),
-                pHotelRid = hotelRid ?? -1,
-                pStartDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[0].Date : DateTime.Now.Date,
-                pEndDate = this.Dates != null && this.Dates.Count > 0 ? this.Dates[this.Dates.Count() - 1].Date : DateTime.Now.Date,
+                pDeptCd = pDeptCd,
+                pRegionCd = pRegionCd,
+                pHotelRid = pHotelRid,
+                pStartDate = pStartDate,
+                pEndDate = pEndDate
             };
+
             return this.__bookingRepositoty.GetDeptRoomCalendarSummary(_rt);
         }
 
         private void LoadCalendarSummaryCallback(GetDeptRoomCalendarSummaryRp rp) {
-            if (rp != null && rp.wLst.Count() > 0) {
-                foreach (var item in this.Dates) {
-                    //清空原來的數據
-                    item.Schedule.AllotmentRoomAmt = 0;
-                    item.Schedule.RequestRoomAmt = 0;
-                    item.Schedule.ProvidedRoomAmt = 0;
-                    //item.SpecialDay.Clear();
-
-                    foreach (var result in rp.wLst) {
-                        if (item.Date == result.wDate) {
-                            item.Schedule.AllotmentRoomAmt += result.wAllotmentQty ?? 0;
-                            item.Schedule.RequestRoomAmt += result.wRequestCount;
-                            item.Schedule.ProvidedRoomAmt += result.wCompletedCount;
-                        }
+            if (rp?.wLst?.Length > 0) {
+                this.Dates.Foreach(item => {
+                    var result = rp.wLst.FirstOrDefault(x => x.wDate == item.Date);
+                    if (result != null) {
+                        item.Schedule.AllotmentRoomAmt = result.wAllotmentQty;
+                        item.Schedule.RequestRoomAmt = result.wRequestCount;
+                        item.Schedule.CompletedRoomAmt = result.wCompleteCount;
                     }
-                }
+                });
             }
         }
     }

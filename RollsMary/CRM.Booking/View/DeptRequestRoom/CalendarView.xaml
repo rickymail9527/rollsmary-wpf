@@ -10,6 +10,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     d:DesignHeight="700"
     d:DesignWidth="1000"
     mc:Ignorable="d">
@@ -23,6 +24,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
             <CollectionViewSource x:Key="CalendarDays" Source="{Binding Dates, Mode=OneWay, IsAsync=True}">
                 <CollectionViewSource.GroupDescriptions>
                     <PropertyGroupDescription PropertyName="Date.DayOfWeek" />
@@ -34,6 +36,8 @@
 
             <sys:Int32 x:Key="Int_-1">-1</sys:Int32>
             <sys:Int32 x:Key="Int_1">1</sys:Int32>
+
+            <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
 
             <Style
                 x:Key="CalendarSwitchButtonStyle"
@@ -98,7 +102,7 @@
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction
-                                MethodName="AddMonths"
+                                MethodName="AddYearMonths"
                                 Parameter="{StaticResource Int_-1}"
                                 TargetObject="{Binding}" />
                         </i:EventTrigger>
@@ -125,23 +129,77 @@
                         <RotateTransform Angle="90" />
                     </Button.LayoutTransform>
                 </Button>
-                <TextBlock
-                    Width="128"
-                    Padding="16,0"
-                    VerticalAlignment="Center"
-                    FontSize="16"
-                    Foreground="#FF3A3F4B"
-                    TextAlignment="Center">
-                    <Run Text="{Binding YearMonth.Year, Mode=OneWay}" />
-                    <Run Text="{x:Static lang:Lang.txtYear}" />
-                    <Run Text="{Binding YearMonth.Month, Mode=OneWay}" />
-                    <Run Text="{x:Static lang:Lang.txtMonth}" />
-                </TextBlock>
+                <Button>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:CallMethodAction MethodName="ChangeDisplayMode" TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Content">
+                                <Setter.Value>
+                                    <TextBlock
+                                        Width="128"
+                                        Padding="16,0"
+                                        VerticalAlignment="Center"
+                                        FontSize="16"
+                                        Foreground="#FF3A3F4B"
+                                        TextAlignment="Center">
+                                        <Run Text="{Binding YearMonth.Year, Mode=OneWay}" />
+                                        <Run Text="{x:Static lang:Lang.txtYear}" />
+                                        <Run Text="{Binding YearMonth.Month, Mode=OneWay}" />
+                                        <Run Text="{x:Static lang:Lang.txtMonth}" />
+                                    </TextBlock>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DisplayMode}" Value="2">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding DisplayMode}" Value="1">
+                                    <Setter Property="Content">
+                                        <Setter.Value>
+                                            <TextBlock
+                                                Width="128"
+                                                Padding="16,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="16"
+                                                Foreground="#FF3A3F4B"
+                                                TextAlignment="Center">
+                                                <Run Text="{Binding YearMonth.Year, Mode=OneWay}" />
+                                                <Run Text="{x:Static lang:Lang.txtYear}" />
+                                            </TextBlock>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding DisplayMode}" Value="2">
+                                    <Setter Property="Content">
+                                        <Setter.Value>
+                                            <TextBlock
+                                                Width="128"
+                                                Padding="16,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="16"
+                                                Foreground="#FF3A3F4B"
+                                                TextAlignment="Center">
+                                                <Run Text="{Binding YearOrMonths[0], Mode=OneWay}" />
+                                                <Run Text=" - " />
+                                                <Run Text="{Binding YearOrMonths[11], Mode=OneWay}" />
+                                            </TextBlock>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button Name="NextMonthButton" Style="{StaticResource CalendarSwitchButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction
-                                MethodName="AddMonths"
+                                MethodName="AddYearMonths"
                                 Parameter="{StaticResource Int_1}"
                                 TargetObject="{Binding}" />
                         </i:EventTrigger>
@@ -170,17 +228,22 @@
                 </Button>
             </StackPanel>
         </Grid>
-        <DockPanel Height="{Binding RelativeSource={RelativeSource AncestorType=local:CalendarView}, Path=CalendarHeight, Mode=OneWay}">
-            <DockPanel.Style>
-                <Style TargetType="{x:Type DockPanel}">
+        <Grid Background="#FFFAFAFA">
+            <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
                     <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Height" Value="500" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding ElementName=DropDownButton, Path=IsChecked}" Value="False">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding Dates.Count}" Value="42">
+                            <Setter Property="Height" Value="600" />
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </DockPanel.Style>
+            </Grid.Style>
+            <!--  日  -->
             <ListBox ItemsSource="{Binding Source={StaticResource CalendarDays}}" SelectedItem="{Binding SelectedScheduleDate, Mode=TwoWay}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="SelectionChanged">
@@ -203,40 +266,38 @@
                 <ListBox.Resources>
                     <Style TargetType="{x:Type ListBox}">
                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                        <Setter Property="Background" Value="#FFFAFAFA" />
+                        <Setter Property="IsTabStop" Value="False" />
                         <Setter Property="BorderBrush" Value="#FF8F8F8F" />
                         <Setter Property="BorderThickness" Value="0" />
                         <Setter Property="Padding" Value="0" />
+                        <Setter Property="AlternationCount" Value="7" />
+                        <Setter Property="Visibility" Value="Hidden" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type ListBox}">
-                                    <Grid Background="{TemplateBinding Background}">
-                                        <Border
-                                            Height="48"
-                                            VerticalAlignment="Top"
-                                            Background="#FFEFF9FF"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="0,0,0,1"
-                                            SnapsToDevicePixels="True" />
-                                        <ItemsPresenter Grid.RowSpan="2" />
-                                    </Grid>
+                                    <ItemsPresenter />
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
                         <Setter Property="ItemsPanel">
                             <Setter.Value>
                                 <ItemsPanelTemplate>
-                                    <UniformGrid
-                                        Columns="1"
-                                        Rows="6"
-                                        VirtualizingPanel.IsVirtualizing="True"
-                                        VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
+                                    <UniformGrid Columns="1" />
                                 </ItemsPanelTemplate>
                             </Setter.Value>
                         </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DisplayMode}" Value="0">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
                     </Style>
                     <Style TargetType="{x:Type GroupItem}">
                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Background" Value="#FFEFF9FF" />
+                        <Setter Property="BorderBrush" Value="#FF8F8F8F" />
+                        <Setter Property="BorderThickness" Value="0,0,1,0" />
+                        <Setter Property="SnapsToDevicePixels" Value="True" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type GroupItem}">
@@ -244,6 +305,9 @@
                                         <Border
                                             Height="48"
                                             DockPanel.Dock="Top"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="0,0,0,1"
                                             SnapsToDevicePixels="True">
                                             <TextBlock
                                                 x:Name="WeekDayText"
@@ -281,280 +345,323 @@
                                                 </TextBlock.Style>
                                             </TextBlock>
                                         </Border>
+                                        <Rectangle
+                                            DockPanel.Dock="Right"
+                                            Fill="{TemplateBinding BorderBrush}"
+                                            Width="1"
+                                            SnapsToDevicePixels="True" />
                                         <ItemsPresenter />
                                     </DockPanel>
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="ItemsControl.AlternationIndex" Value="6">
+                                <Setter Property="BorderThickness" Value="0" />
+                            </Trigger>
+                        </Style.Triggers>
                     </Style>
                     <Style TargetType="{x:Type ListBoxItem}">
                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                         <Setter Property="BorderBrush" Value="#FF8F8F8F" />
-                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                     <Border
+                                        x:Name="templateBorder"
                                         Background="{TemplateBinding Background}"
                                         BorderBrush="{TemplateBinding BorderBrush}"
                                         BorderThickness="{TemplateBinding BorderThickness}"
                                         SnapsToDevicePixels="True">
-                                        <Grid>
-                                            <DockPanel Margin="10,5">
-                                                <UniformGrid
-                                                    Columns="3"
-                                                    DataContext="{Binding Schedule}"
-                                                    DockPanel.Dock="Bottom"
-                                                    Rows="1">
-                                                    <Label
-                                                        x:Name="AllotmentRoomLabel"
-                                                        Background="{StaticResource Faded_Gray}"
-                                                        Content="{x:Static lang:Lang.txtAllotment}"
-                                                        Style="{StaticResource EventLabelStyle}"
-                                                        Tag="{Binding AllotmentRoomAmt}" />
-                                                    <Label
-                                                        x:Name="RequestRoomLabel"
-                                                        Content="{x:Static lang:Lang.txtRequest}"
-                                                        Style="{StaticResource EventLabelStyle}"
-                                                        Tag="{Binding RequestRoomAmt}">
-                                                        <i:Interaction.Triggers>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding RequestRoomAmt}"
-                                                                                Operator="LessThanOrEqual"
-                                                                                RightOperand="{Binding AllotmentRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=RequestRoomLabel}"
-                                                                    Value="{StaticResource Faded_Orange}" />
-                                                            </i:EventTrigger>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding RequestRoomAmt}"
-                                                                                Operator="GreaterThan"
-                                                                                RightOperand="{Binding AllotmentRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=RequestRoomLabel}"
-                                                                    Value="{StaticResource Faded_Red}" />
-                                                            </i:EventTrigger>
-                                                            <ei:DataTrigger
-                                                                Binding="{Binding RequestRoomAmt}"
-                                                                Comparison="LessThanOrEqual"
-                                                                Value="{Binding AllotmentRoomAmt}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=RequestRoomLabel}"
-                                                                    Value="{StaticResource Faded_Orange}" />
-                                                            </ei:DataTrigger>
-                                                            <ei:DataTrigger
-                                                                Binding="{Binding RequestRoomAmt}"
-                                                                Comparison="GreaterThan"
-                                                                Value="{Binding AllotmentRoomAmt}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=RequestRoomLabel}"
-                                                                    Value="{StaticResource Faded_Red}" />
-                                                            </ei:DataTrigger>
-                                                        </i:Interaction.Triggers>
-                                                    </Label>
-                                                    <Label
-                                                        x:Name="ProvidedRoomLabel"
-                                                        Content="{x:Static lang:Lang.txtCompleted}"
-                                                        Style="{StaticResource EventLabelStyle}"
-                                                        Tag="{Binding ProvidedRoomAmt}">
-                                                        <i:Interaction.Triggers>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding ProvidedRoomAmt}"
-                                                                                Operator="LessThan"
-                                                                                RightOperand="{Binding RequestRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=ProvidedRoomLabel}"
-                                                                    Value="{StaticResource Faded_Blue}" />
-                                                            </i:EventTrigger>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding ProvidedRoomAmt}"
-                                                                                Operator="Equal"
-                                                                                RightOperand="{Binding RequestRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=ProvidedRoomLabel}"
-                                                                    Value="{StaticResource Faded_Green}" />
-                                                            </i:EventTrigger>
-                                                            <ei:DataTrigger
-                                                                Binding="{Binding ProvidedRoomAmt}"
-                                                                Comparison="LessThan"
-                                                                Value="{Binding RequestRoomAmt}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=ProvidedRoomLabel}"
-                                                                    Value="{StaticResource Faded_Blue}" />
-                                                            </ei:DataTrigger>
-                                                            <ei:DataTrigger
-                                                                Binding="{Binding ProvidedRoomAmt}"
-                                                                Comparison="Equal"
-                                                                Value="{Binding RequestRoomAmt}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Background"
-                                                                    TargetObject="{Binding ElementName=ProvidedRoomLabel}"
-                                                                    Value="{StaticResource Faded_Green}" />
-                                                            </ei:DataTrigger>
-                                                        </i:Interaction.Triggers>
-                                                    </Label>
-                                                </UniformGrid>
-                                                <Border
-                                                    x:Name="CalendarDayBackground"
-                                                    Width="22"
-                                                    Height="22"
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Top"
-                                                    CornerRadius="11"
-                                                    DockPanel.Dock="Left">
-                                                    <i:Interaction.Triggers>
-                                                        <ei:DataTrigger Binding="{Binding Date}" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                            <ei:ChangePropertyAction
-                                                                PropertyName="Background"
-                                                                TargetObject="{Binding ElementName=CalendarDayBackground}"
-                                                                Value="#FF17B4A9" />
-                                                        </ei:DataTrigger>
-                                                        <ei:DataTrigger
-                                                            Binding="{Binding Date}"
-                                                            Comparison="NotEqual"
-                                                            Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                            <ei:ChangePropertyAction
-                                                                PropertyName="Background"
-                                                                TargetObject="{Binding ElementName=CalendarDayBackground}"
-                                                                Value="{x:Null}" />
-                                                        </ei:DataTrigger>
-                                                    </i:Interaction.Triggers>
-                                                    <TextBlock
-                                                        x:Name="CalendarDayText"
-                                                        HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center"
-                                                        FontSize="14"
-                                                        Text="{Binding Date.Day}">
-                                                        <i:Interaction.Triggers>
-                                                            <ei:DataTrigger Binding="{Binding Date}" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Foreground"
-                                                                    TargetObject="{Binding ElementName=CalendarDayText}"
-                                                                    Value="White" />
-                                                            </ei:DataTrigger>
-                                                            <ei:DataTrigger
-                                                                Binding="{Binding Date}"
-                                                                Comparison="NotEqual"
-                                                                Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                                <ei:ChangePropertyAction
-                                                                    PropertyName="Foreground"
-                                                                    TargetObject="{Binding ElementName=CalendarDayText}"
-                                                                    Value="#FF475F77" />
-                                                            </ei:DataTrigger>
-                                                        </i:Interaction.Triggers>
-                                                    </TextBlock>
-                                                </Border>
-                                                <ListBox
-                                                    DockPanel.Dock="Right"
-                                                    IsEnabled="False"
-                                                    ItemsSource="{Binding SpecialDay, Mode=OneWay, IsAsync=True}">
-                                                    <ListBox.Resources>
-                                                        <Style TargetType="{x:Type ListBox}">
-                                                            <Setter Property="Template">
-                                                                <Setter.Value>
-                                                                    <ControlTemplate TargetType="{x:Type ListBox}">
-                                                                        <ItemsPresenter />
-                                                                    </ControlTemplate>
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                            <Setter Property="ItemsPanel">
-                                                                <Setter.Value>
-                                                                    <ItemsPanelTemplate>
-                                                                        <WrapPanel VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
-                                                                    </ItemsPanelTemplate>
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                        </Style>
-                                                        <Style TargetType="{x:Type ListBoxItem}">
-                                                            <Setter Property="Template">
-                                                                <Setter.Value>
-                                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                                        <Border
-                                                                            Background="{Binding Color}"
-                                                                            CornerRadius="8"
-                                                                            SnapsToDevicePixels="True">
-                                                                            <TextBlock
-                                                                                Padding="12,2,8,2"
-                                                                                HorizontalAlignment="Center"
-                                                                                FontSize="12"
-                                                                                Foreground="White"
-                                                                                Style="{x:Null}"
-                                                                                Text="{Binding Title}"
-                                                                                TextWrapping="Wrap" />
-                                                                        </Border>
-                                                                    </ControlTemplate>
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                        </Style>
-                                                    </ListBox.Resources>
-                                                </ListBox>
-                                            </DockPanel>
-                                            <Rectangle x:Name="MaskRectangle">
+                                        <i:Interaction.Triggers>
+                                            <ei:DataTrigger
+                                                Binding="{Binding Date.Month}"
+                                                Comparison="Equal"
+                                                Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding ElementName=templateBorder}"
+                                                    PropertyName="Opacity"
+                                                    Value="1" />
+                                            </ei:DataTrigger>
+                                            <ei:DataTrigger
+                                                Binding="{Binding Date.Month}"
+                                                Comparison="NotEqual"
+                                                Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                <ei:ChangePropertyAction
+                                                    TargetObject="{Binding ElementName=templateBorder}"
+                                                    PropertyName="Opacity"
+                                                    Value="0.5" />
+                                            </ei:DataTrigger>
+                                        </i:Interaction.Triggers>
+                                        <Grid Margin="10,5,8,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="26" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="26" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <Rectangle
+                                                x:Name="CalendarDayBackground"
+                                                RadiusX="13"
+                                                RadiusY="13">
                                                 <i:Interaction.Triggers>
-                                                    <ei:DataTrigger
-                                                        Binding="{Binding Date.Month}"
-                                                        Comparison="Equal"
-                                                        Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                    <ei:DataTrigger Binding="{Binding Date}" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                                         <ei:ChangePropertyAction
+                                                            TargetObject="{Binding ElementName=CalendarDayBackground}"
                                                             PropertyName="Fill"
-                                                            TargetObject="{Binding ElementName=MaskRectangle}"
-                                                            Value="{x:Null}" />
+                                                            Value="#FF17B4A9" />
                                                     </ei:DataTrigger>
                                                     <ei:DataTrigger
-                                                        Binding="{Binding Date.Month}"
+                                                        Binding="{Binding Date}"
                                                         Comparison="NotEqual"
-                                                        Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                        Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                                         <ei:ChangePropertyAction
+                                                            TargetObject="{Binding ElementName=CalendarDayBackground}"
                                                             PropertyName="Fill"
-                                                            TargetObject="{Binding ElementName=MaskRectangle}"
-                                                            Value="#8AF8F8F8" />
+                                                            Value="{x:Null}" />
                                                     </ei:DataTrigger>
                                                 </i:Interaction.Triggers>
                                             </Rectangle>
+                                            <TextBlock
+                                                x:Name="CalendarDayText"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="14"
+                                                FontWeight="Medium"
+                                                Text="{Binding Date.Day}">
+                                                <i:Interaction.Triggers>
+                                                    <ei:DataTrigger Binding="{Binding Date}" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                        <ei:ChangePropertyAction
+                                                            PropertyName="Foreground"
+                                                            TargetObject="{Binding ElementName=CalendarDayText}"
+                                                            Value="White" />
+                                                        <ei:ChangePropertyAction
+                                                            PropertyName="FontWeight"
+                                                            TargetObject="{Binding ElementName=CalendarDayText}"
+                                                            Value="Bold" />
+                                                    </ei:DataTrigger>
+                                                    <ei:DataTrigger
+                                                        Binding="{Binding Date}"
+                                                        Comparison="NotEqual"
+                                                        Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                                        <ei:ChangePropertyAction
+                                                            PropertyName="Foreground"
+                                                            TargetObject="{Binding ElementName=CalendarDayText}"
+                                                            Value="#FF475F77" />
+                                                        <ei:ChangePropertyAction
+                                                            PropertyName="FontWeight"
+                                                            TargetObject="{Binding ElementName=CalendarDayText}"
+                                                            Value="Medium" />
+                                                    </ei:DataTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBlock>
+                                            <Border
+                                                Grid.Column="1"
+                                                CornerRadius="9"
+                                                VerticalAlignment="Center"
+                                                Margin="3,0"
+                                                Padding="2"
+                                                ToolTip="{Binding Title}"
+                                                Background="{Binding Color}"
+                                                DataContext="{Binding SpecialDay[0], Mode=OneWay}">
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="12"
+                                                    Foreground="White"
+                                                    Style="{x:Null}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    Text="{Binding Title}" />
+                                            </Border>
+                                            <Border
+                                                Grid.Column="2"
+                                                CornerRadius="9"
+                                                VerticalAlignment="Center"
+                                                Margin="3,0"
+                                                Padding="2"
+                                                Background="{Binding Color}"
+                                                ToolTip="{Binding Title}"
+                                                DataContext="{Binding SpecialDay[1], Mode=OneWay}">
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="12"
+                                                    Foreground="White"
+                                                    Style="{x:Null}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    Text="{Binding Title}" />
+                                            </Border>
+                                            <TextBlock
+                                                x:Name="PART_MoreEventInfo"
+                                                Grid.Column="3"
+                                                FontSize="12"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Foreground="{StaticResource Faded_Red}"
+                                                ToolTip="{Binding SpecialDayTitle}"
+                                                Text="{Binding SpecialDay.Count, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=2, StringFormat=+{0}}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <!-- SpecialDay.Count > 2才顯示， StringFormat結果：+、+0、+-1、+-2-->
+                                                        <Style.Triggers>
+                                                            <Trigger Property="Text" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                            <Trigger Property="Text" Value="+">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                            <Trigger Property="Text" Value="+0">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                            <Trigger Property="Text" Value="+-1">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                            <Trigger Property="Text" Value="+-2">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <UniformGrid
+                                                Grid.Row="1"
+                                                Grid.ColumnSpan="4"
+                                                Columns="3"
+                                                Rows="1"
+                                                VerticalAlignment="Center"
+                                                DataContext="{Binding Schedule}">
+                                                <Label
+                                                    x:Name="AllotmentRoomLabel"
+                                                    Background="{StaticResource Faded_Gray}"
+                                                    Content="{x:Static lang:Lang.txtAllotment}"
+                                                    Style="{StaticResource EventLabelStyle}"
+                                                    Tag="{Binding AllotmentRoomAmt}" />
+                                                <Label
+                                                    x:Name="RequestRoomLabel"
+                                                    Content="{x:Static lang:Lang.txtRequest}"
+                                                    Style="{StaticResource EventLabelStyle}"
+                                                    Tag="{Binding RequestRoomAmt}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Loaded">
+                                                            <i:Interaction.Behaviors>
+                                                                <ei:ConditionBehavior>
+                                                                    <ei:ConditionalExpression>
+                                                                        <ei:ComparisonCondition
+                                                                            LeftOperand="{Binding RequestRoomAmt}"
+                                                                            Operator="LessThanOrEqual"
+                                                                            RightOperand="{Binding AllotmentRoomAmt}" />
+                                                                    </ei:ConditionalExpression>
+                                                                </ei:ConditionBehavior>
+                                                            </i:Interaction.Behaviors>
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=RequestRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Orange}" />
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Loaded">
+                                                            <i:Interaction.Behaviors>
+                                                                <ei:ConditionBehavior>
+                                                                    <ei:ConditionalExpression>
+                                                                        <ei:ComparisonCondition
+                                                                            LeftOperand="{Binding RequestRoomAmt}"
+                                                                            Operator="GreaterThan"
+                                                                            RightOperand="{Binding AllotmentRoomAmt}" />
+                                                                    </ei:ConditionalExpression>
+                                                                </ei:ConditionBehavior>
+                                                            </i:Interaction.Behaviors>
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=RequestRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Red}" />
+                                                        </i:EventTrigger>
+                                                        <ei:DataTrigger
+                                                            Binding="{Binding RequestRoomAmt}"
+                                                            Comparison="LessThanOrEqual"
+                                                            Value="{Binding AllotmentRoomAmt}">
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=RequestRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Orange}" />
+                                                        </ei:DataTrigger>
+                                                        <ei:DataTrigger
+                                                            Binding="{Binding RequestRoomAmt}"
+                                                            Comparison="GreaterThan"
+                                                            Value="{Binding AllotmentRoomAmt}">
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=RequestRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Red}" />
+                                                        </ei:DataTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </Label>
+                                                <Label
+                                                    x:Name="CompletedRoomLabel"
+                                                    Content="{x:Static lang:Lang.txtCompleted}"
+                                                    Style="{StaticResource EventLabelStyle}"
+                                                    Tag="{Binding CompletedRoomAmt}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Loaded">
+                                                            <i:Interaction.Behaviors>
+                                                                <ei:ConditionBehavior>
+                                                                    <ei:ConditionalExpression>
+                                                                        <ei:ComparisonCondition
+                                                                            LeftOperand="{Binding CompletedRoomAmt}"
+                                                                            Operator="LessThan"
+                                                                            RightOperand="{Binding RequestRoomAmt}" />
+                                                                    </ei:ConditionalExpression>
+                                                                </ei:ConditionBehavior>
+                                                            </i:Interaction.Behaviors>
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=CompletedRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Blue}" />
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Loaded">
+                                                            <i:Interaction.Behaviors>
+                                                                <ei:ConditionBehavior>
+                                                                    <ei:ConditionalExpression>
+                                                                        <ei:ComparisonCondition
+                                                                            LeftOperand="{Binding CompletedRoomAmt}"
+                                                                            Operator="Equal"
+                                                                            RightOperand="{Binding RequestRoomAmt}" />
+                                                                    </ei:ConditionalExpression>
+                                                                </ei:ConditionBehavior>
+                                                            </i:Interaction.Behaviors>
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=CompletedRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Green}" />
+                                                        </i:EventTrigger>
+                                                        <ei:DataTrigger
+                                                            Binding="{Binding CompletedRoomAmt}"
+                                                            Comparison="LessThan"
+                                                            Value="{Binding RequestRoomAmt}">
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=CompletedRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Blue}" />
+                                                        </ei:DataTrigger>
+                                                        <ei:DataTrigger
+                                                            Binding="{Binding CompletedRoomAmt}"
+                                                            Comparison="Equal"
+                                                            Value="{Binding RequestRoomAmt}">
+                                                            <ei:ChangePropertyAction
+                                                                TargetObject="{Binding ElementName=CompletedRoomLabel}"
+                                                                PropertyName="Background"
+                                                                Value="{StaticResource Faded_Green}" />
+                                                        </ei:DataTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </Label>
+                                            </UniformGrid>
                                         </Grid>
                                     </Border>
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding Date.DayOfWeek}" Value="6">
-                                <Setter Property="BorderThickness" Value="0,0,0,1" />
-                            </DataTrigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter Property="Background" Value="#FFB6C7DA" />
                             </Trigger>
@@ -562,6 +669,122 @@
                     </Style>
                 </ListBox.Resources>
             </ListBox>
-        </DockPanel>
+            <!--  年、月  -->
+            <ListBox ItemsSource="{Binding YearOrMonths, Mode=OneWay, IsAsync=True}" SelectedIndex="{Binding SelectedYearOrMonth, Mode=OneWay}">
+                <ListBox.Resources>
+                    <Style TargetType="{x:Type ListBox}">
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="IsTabStop" Value="False" />
+                        <Setter Property="Background" Value="#FFFAFAFA" />
+                        <Setter Property="BorderBrush" Value="#FF8F8F8F" />
+                        <Setter Property="BorderThickness" Value="0,1,0,0" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="SnapsToDevicePixels" Value="True" />
+                        <Setter Property="AlternationCount" Value="4" />
+                        <Setter Property="Visibility" Value="Hidden" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBox}">
+                                    <Border
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        ClipToBounds="True">
+                                        <ItemsPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="ItemsPanel">
+                            <Setter.Value>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid
+                                        Columns="4"
+                                        Rows="3"
+                                        VirtualizingPanel.IsVirtualizing="True"
+                                        VirtualizingPanel.IsVirtualizingWhenGrouping="True" />
+                                </ItemsPanelTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding DisplayMode}" Value="1">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding DisplayMode}" Value="2">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderBrush" Value="#FF8F8F8F" />
+                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                        <Setter Property="Foreground" Value="#FF3A3F4B" />
+                        <Setter Property="SnapsToDevicePixels" Value="True" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                        <Button
+                                            Background="{TemplateBinding Background}"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            Width="64"
+                                            Height="64"
+                                            Command="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.ChangeYearOrDecadeCommand}"
+                                            CommandParameter="{Binding}">
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                    <Setter Property="Content">
+                                                        <Setter.Value>
+                                                            <TextBlock>
+                                                                <TextBlock Text="{Binding}" />
+                                                                <Run Text="{x:Static lang:Lang.txtMonth}" />
+                                                            </TextBlock>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                                <Border CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}" Background="{TemplateBinding Background}">
+                                                                    <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.DisplayMode}" Value="2">
+                                                            <Setter Property="Content">
+                                                                <Setter.Value>
+                                                                    <TextBlock Text="{Binding}" />
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="ItemsControl.AlternationIndex" Value="3">
+                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#FF17B4A9" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFBEE2F8" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.Resources>
+            </ListBox>
+        </Grid>
     </DockPanel>
 </UserControl>

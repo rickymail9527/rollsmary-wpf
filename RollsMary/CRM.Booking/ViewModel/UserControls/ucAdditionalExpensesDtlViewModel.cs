@@ -1161,8 +1161,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AdditionalExpensesModel != null &&
                 AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
                 UcStrCounterAndAccountVM != null &&
-                !UcStrCounterAndAccountVM.CheckChange() &&
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0 &&
+                AdditionalExpensesModel.pAdditionalExpensesServiceCounter?.wDebitAccount == UcStrCounterAndAccountVM.wDebitAccount &&
+                AdditionalExpensesModel.pAdditionalExpensesServiceCounter?.wDebitStrCounter == UcStrCounterAndAccountVM.wDebitStrCounter) {
 
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid,
@@ -1911,8 +1912,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         }
                     }
                 }
-                if (!string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
-                    if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0) {
+                if (UcTravelPackageVM.SelectedEventCode == null && !string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
+                    if (UcTravelPackageVM.EventCodeLst?.Count > 0) {
                         if (UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
                             ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
                             return false;

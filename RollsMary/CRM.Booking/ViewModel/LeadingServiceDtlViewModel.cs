@@ -1500,8 +1500,9 @@ namespace CRM.Booking.ViewModel {
         private async void AddCashTransfer() {
             if (__oldLeadingResult.wPaymentMethod == PaymentMethod &&
                 UcStrCounterAndAccountVM != null &&
-                !UcStrCounterAndAccountVM.CheckChange() &&
-                BookingResultData.RowID > 0) {
+                BookingResultData.RowID > 0 &&
+                BookingResultData?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
+                BookingResultData?.wDebitCounterRid == UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = BookingResultData.RowID,
                     wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
@@ -1657,8 +1658,8 @@ namespace CRM.Booking.ViewModel {
                 }
             }
 
-            if (!string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
-                if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0) {
+            if (UcTravelPackageVM.SelectedEventCode == null && !string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
+                if (UcTravelPackageVM.EventCodeLst?.Count > 0) {
                     if (UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
                         return false;

@@ -639,5 +639,19 @@ namespace CRM.Marketing.Service {
             return _rtn;
         }
         #endregion
+
+        #region 活動代碼
+        public GetEventCodeListRp GetEventCodeList(GetEventCodeListRt Rt) {
+            GetEventCodeListRp _rtn = new GetEventCodeListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetEventCodeList(Rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
     }
 }

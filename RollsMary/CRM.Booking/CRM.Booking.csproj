@@ -113,17 +113,17 @@
     <Compile Include="Helper\ValidatorUtil.cs" />
     <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
-    <Compile Include="Model\BaseRoomRequestModel.cs" />
-    <Compile Include="Model\CalendarModel.cs" />
-    <Compile Include="Model\DeptModel.cs" />
-    <Compile Include="Model\FilterModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\BaseRoomRequestModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\DeptModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
-    <Compile Include="Model\RollingModel.cs" />
-    <Compile Include="Model\RoomRequestModel.cs" />
-    <Compile Include="Model\RoomRequestSummaryModel.cs" />
-    <Compile Include="Model\RoomResponseModel.cs" />
-    <Compile Include="Model\ScheduleModel.cs" />
-    <Compile Include="Model\SpecialDayModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\RoomRequestSummaryModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\RoomResponseModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\ScheduleModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\SpecialDayModel.cs" />
     <Compile Include="Model\UcAirTicketRouteModel.cs" />
     <Compile Include="Model\UcPassengerInfoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -1136,6 +1136,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferInAgentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetCashTransferLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1176,6 +1179,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetEventCalendarSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetEventLstForCalendarRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GeteVoucherRp.datasource">

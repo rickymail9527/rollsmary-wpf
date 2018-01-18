@@ -1977,6 +1977,9 @@ namespace CRM.Booking.ViewModel {
                     await this.ReloadBookingData(_rp.wBookingId);
 
                     await this.SendSMS(_rp.wBookingId);
+
+                    var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(_rp.wBookingId));
+                    this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), ex.Message));
@@ -2466,8 +2469,9 @@ namespace CRM.Booking.ViewModel {
 
         private async void AddCashTransfer() {
             if (__setAirTicketResultOldData.wPaymentMethod == PaymentMethod &&
-                !UcStrCounterAndAccountVM?.CheckChange() == true &&
-                ActionBookingAirTicketResultData.pBookingResult.RowID > 0) {
+                ActionBookingAirTicketResultData.pBookingResult.RowID > 0 &&
+                BookingResultData?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
+                BookingResultData?.wDebitCounterRid == UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = ActionBookingAirTicketResultData.pBookingResult.RowID,
                     wDebitAgentCodeIn = ActionBookingAirTicketResultData.pBookingResult.wDebitAgentCodeIn,
@@ -3134,7 +3138,7 @@ namespace CRM.Booking.ViewModel {
             UpdateBookingByPassengerActions();
         }
 
-        private void EditAdditonalExpenseDetails(object pRecord) {
+        private async void EditAdditonalExpenseDetails(object pRecord) {
             AdditionalExpensesDetails result = pRecord as AdditionalExpensesDetails;
 
             ModelBase _param = new ModelBase() { bData = new GetAdditionalExpenseResult(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
@@ -3142,7 +3146,10 @@ namespace CRM.Booking.ViewModel {
             _param.bRowID = result.wBookingRefRid;
             _param.bMsg = "Air Ticket";
             CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.UPDATE, true, false);
-            LoadAdditionalExpenseData(BookingResultData.RowID);
+            this.IsBusy = true;
+            var _rp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingResultData.RowID));
+            this.LoadAdditionalExpenseDataCallback(_rp);
+            this.IsBusy = false;
         }
 
         private async void EditCashTransfer(object pRecord) {
@@ -4449,8 +4456,8 @@ namespace CRM.Booking.ViewModel {
                 }
             }
             //活動代碼
-            if (!string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
-                if (UcTravelPackageVM.EventCodeLst != null && UcTravelPackageVM.EventCodeLst.Count > 0) {
+            if (UcTravelPackageVM.SelectedEventCode == null && !string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {
+                if (UcTravelPackageVM.EventCodeLst?.Count > 0) {
                     if (UcTravelPackageVM.EventCodeLst.Where(obj => obj.Title.ToString() == UcTravelPackageVM.EventCodeText.ToString()).FirstOrDefault() == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgEventCodeError));
                         return false;

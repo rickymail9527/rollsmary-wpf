@@ -5,8 +5,6 @@ using System.Collections.ObjectModel;
 
 namespace CRM.Booking.Model {
     public class FilterModel : MvvmObserver {
-
-
         public FilterModel(FilterType filterType) {
             this.FilterType = filterType;
         }

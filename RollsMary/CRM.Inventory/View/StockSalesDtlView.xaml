@@ -398,7 +398,7 @@
                                                 </StackPanel>
                                             </StackPanel>
                                         </StackPanel>
-                                        <StackPanel IsEnabled="{Binding IsEnable_SetB}" Orientation="Vertical">
+                                        <StackPanel Orientation="Vertical">
                                             <StackPanel Margin="9,0,0,5" Orientation="Horizontal">
                                                 <!--  Department  -->
                                                 <TextBlock
@@ -414,7 +414,7 @@
                                                     HorizontalAlignment="Left"
                                                     CharacterCasing="Upper"
                                                     DisplayMember="Title"
-                                                    IsEnabled="{Binding IsDeptReqEnable}"
+                                                    IsEnabled="True"
                                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                     MaxLength="50"
                                                     Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
@@ -469,7 +469,7 @@
                                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wSalesTotalPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable_SetB}">
                                                 <!--  消費額  -->
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
                                                     <TextBlock Width="340" Style="{StaticResource LabelStyle}" />
@@ -480,7 +480,8 @@
                                             <StackPanel
                                                 Margin="20,0,0,5"
                                                 Orientation="Horizontal"
-                                                Visibility="Collapsed">
+                                                Visibility="Collapsed"
+                                                IsEnabled="{Binding IsEnable_SetB}">
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSalesStatus}" />
                                                 <ComboBox
                                                     DisplayMemberPath="Title"
@@ -492,7 +493,8 @@
                                             <StackPanel
                                                 Margin="20,0,0,5"
                                                 Orientation="Horizontal"
-                                                Visibility="Collapsed">
+                                                Visibility="Collapsed"
+                                                IsEnabled="{Binding IsEnable_SetB}">
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                                                 <ComboBox
                                                     DisplayMemberPath="Title"

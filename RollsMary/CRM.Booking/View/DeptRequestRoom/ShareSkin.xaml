@@ -126,7 +126,8 @@
     </Style>
 
     <Style x:Key="StandardButtonStyle" TargetType="{x:Type Button}">
-        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="White" />
@@ -149,7 +150,7 @@
     </Style>
 
     <Style x:Key="StandardRadioButtonStyle" TargetType="{x:Type RadioButton}">
-        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Width" Value="90" />
         <Setter Property="Height" Value="26" />
         <Setter Property="BorderBrush" Value="{x:Null}" />
@@ -207,7 +208,7 @@
         x:Key="DropDownToggleButtonStyle"
         BasedOn="{StaticResource StandardToggleButtonStyle}"
         TargetType="{x:Type ToggleButton}">
-        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -240,7 +241,7 @@
                 <Setter Property="OverridesDefaultStyle" Value="true" />
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Focusable" Value="false" />
-                <Setter Property="IsTabStop" Value="false" />
+                <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type RepeatButton}">
@@ -266,7 +267,7 @@
                 <ControlTemplate TargetType="{x:Type ScrollBar}">
                     <ControlTemplate.Resources>
                         <Style TargetType="{x:Type Thumb}">
-                            <Setter Property="IsTabStop" Value="True" />
+                            <Setter Property="IsTabStop" Value="False" />
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type Thumb}">
@@ -316,7 +317,7 @@
                         <ControlTemplate TargetType="{x:Type ScrollBar}">
                             <ControlTemplate.Resources>
                                 <Style TargetType="{x:Type Thumb}">
-                                    <Setter Property="IsTabStop" Value="True" />
+                                    <Setter Property="IsTabStop" Value="False" />
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="{x:Type Thumb}">

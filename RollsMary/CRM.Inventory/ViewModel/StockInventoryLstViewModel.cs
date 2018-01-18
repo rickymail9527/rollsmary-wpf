@@ -504,8 +504,8 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = true;
             try {
                 var list = this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
+                StockInventorySummaryLstData.Clear();
                 if (list?.Any() == true) {
-                    StockInventorySummaryLstData.Clear();
                     foreach (var item in list)
                         StockInventorySummaryLstData.Add(item);
 
@@ -632,7 +632,6 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         private void GetFilterResult(bool pIsInit) {
-            __spvm.UcList4VM.SelectedValue = "A";
             __lotNoKey = "";
             __itemKey = "";
             __warehouseKey = "";

@@ -4,7 +4,7 @@
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom">
     <Style x:Key="{x:Type local:PageNavigator}" TargetType="{x:Type local:PageNavigator}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Background" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="BorderThickness" Value="0" />
@@ -38,7 +38,7 @@
                         </Style>
                         <Style x:Key="PageNavigatorButtonStyle" TargetType="{x:Type Button}">
                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                            <Setter Property="IsTabStop" Value="True" />
+                            <Setter Property="IsTabStop" Value="False" />
                             <Setter Property="Background" Value="Transparent" />
                             <Setter Property="BorderBrush" Value="{x:Null}" />
                             <Setter Property="BorderThickness" Value="0" />
