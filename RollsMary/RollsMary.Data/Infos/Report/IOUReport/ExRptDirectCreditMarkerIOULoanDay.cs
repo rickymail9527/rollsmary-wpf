@@ -63,10 +63,12 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["K" + _startRow].Value = FormatAmount(item.wAmount);
                     _ws.Cells["L" + _startRow].Value = FormatAmount(item.wPendingAmount);
                     _ws.Cells["M" + _startRow].Value = FormatAmount(item.wWinLossAmtHKD);
-                    _ws.Cells["N" + _startRow].Value = item.wOrgCreditDay;
-                    _ws.Cells["O" + _startRow].Value = item.wNewCreditDay;
-                    _ws.Cells["P" + _startRow].Value = item.wIsUpdate == 'Y' ? Lang.txtYes : Lang.txtNo;
-                    _ws.Cells["Q" + _startRow].Value = item.wIsCertification == 'Y' ? Lang.txtYes : Lang.global_txtNo;
+                    _ws.Cells["N" + _startRow].Value = item.wBPlayRefNo;
+                    _ws.Cells["O" + _startRow].Value = FormatAmount(item.wBPlayRatio);
+                    _ws.Cells["P" + _startRow].Value = item.wOrgCreditDay;
+                    _ws.Cells["Q" + _startRow].Value = item.wNewCreditDay;
+                    _ws.Cells["R" + _startRow].Value = item.wIsUpdate == 'Y' ? Lang.txtYes : Lang.txtNo;
+                    _ws.Cells["S" + _startRow].Value = item.wIsCertification == 'Y' ? Lang.txtYes : Lang.global_txtNo;
 
 
 

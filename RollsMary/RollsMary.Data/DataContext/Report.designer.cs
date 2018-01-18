@@ -147120,6 +147120,10 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private System.Nullable<decimal> _wWinLossAmt;
 		
+		private string _wBPlayRefNo;
+		
+		private System.Nullable<decimal> _wBPlayRatio;
+		
 		public GetIOUNewCreditDayUpdateHistoryResult()
 		{
 		}
@@ -147408,6 +147412,38 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wWinLossAmt != value))
 				{
 					this._wWinLossAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRefNo", DbType="VarChar(20)")]
+		public string wBPlayRefNo
+		{
+			get
+			{
+				return this._wBPlayRefNo;
+			}
+			set
+			{
+				if ((this._wBPlayRefNo != value))
+				{
+					this._wBPlayRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBPlayRatio
+		{
+			get
+			{
+				return this._wBPlayRatio;
+			}
+			set
+			{
+				if ((this._wBPlayRatio != value))
+				{
+					this._wBPlayRatio = value;
 				}
 			}
 		}
