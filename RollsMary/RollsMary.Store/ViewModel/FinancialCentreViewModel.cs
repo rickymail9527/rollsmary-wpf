@@ -3368,7 +3368,7 @@ namespace RollsMary.Store.ViewModel {
                                 }
 
                                 //用其他貨幣回月RATE M 單
-                                if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode) {
+                                if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode && FinancialTranType != "CHIPI") {
 
                                     pTM.wWithStore = 'Y';
                                     pTM.wDiffCurrRtnMRate = 'Y';
@@ -5729,7 +5729,7 @@ namespace RollsMary.Store.ViewModel {
                 if (Repayment_Full_Data != null) {
 
                     if (Repayment_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
-                        return AreaType == "O" ? true : false;
+                        return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
                     } else {
                         if (ChipRtnRateType != "D") {
                             ChipRtnRateType = "D";

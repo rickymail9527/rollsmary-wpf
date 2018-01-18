@@ -74035,7 +74035,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 總凍結柴金額.
+        ///   Looks up a localized string similar to 總凍結柴本金金額.
         /// </summary>
         public static string wTTLMaxIOUHoldAmt {
             get {

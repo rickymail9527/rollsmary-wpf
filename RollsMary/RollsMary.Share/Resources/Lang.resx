@@ -20593,7 +20593,7 @@
     <value>利息金額(萬)</value>
   </data>
   <data name="wTTLMaxIOUHoldAmt" xml:space="preserve">
-    <value>總凍結柴金額</value>
+    <value>總凍結柴本金金額</value>
   </data>
   <data name="wTTLPendingAmount" xml:space="preserve">
     <value>總倘欠(萬)</value>
