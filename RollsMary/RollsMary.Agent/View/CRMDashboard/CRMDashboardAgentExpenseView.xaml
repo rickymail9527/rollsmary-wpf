@@ -1,0 +1,685 @@
+﻿
+<base:BaseCore
+    x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentExpenseView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:bs="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    d:DesignHeight="2000"
+    d:DesignWidth="1500"
+    mc:Ignorable="d ignore">
+    <base:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="PointsStatusBusyCtrl" />
+        <uc:UcBusyCtrl x:Key="AgentExpenseBusyCtrl" />
+        <uc:UcBusyCtrl x:Key="AgentExpenseResultBusyCtrl" />
+        <uc:UcBusyCtrl x:Key="MemberCardBusyCtrl" />
+        <converter:DecimalMoneyConverter x:Key="DecimalMoneyConverter" />
+        <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        <Style x:Key="TypeCircleStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="50" />
+            <Setter Property="Width" Value="50" />
+            <Setter Property="Height" Value="50" />
+            <Setter Property="Margin" Value="10,5,10,5" />
+            <Setter Property="Background" Value="#68c2f9" />
+        </Style>
+
+        <Style x:Key="TypeTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+    </base:BaseCore.Resources>
+
+    <DockPanel>
+
+
+        <StackPanel>
+            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                <DockPanel LastChildFill="False">
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        DockPanel.Dock="Left"
+                        Orientation="Horizontal">
+
+                        <TextBlock
+                            Margin="10,0,40,0"
+                            Cursor="Hand"
+                            Style="{StaticResource TextStyle_CRMDashboardSubHeader}"
+                            Text="{x:Static lang:Lang.txtPointsStatus}" />
+
+
+                    </StackPanel>
+                </DockPanel>
+
+            </Border>
+
+            <!--<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">-->
+            <StackPanel>
+
+                <!--  積分概況  -->
+                <StackPanel b:AdornerBehaviour.Control="{StaticResource PointsStatusBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsPointsStatusBusy}">
+                    <StackPanel
+                        Margin="0,5,0,10"
+                        Orientation="Horizontal"
+                        Visibility="{Binding VisHiddenIsBShowType}">
+                        <StackPanel.Resources>
+                            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="CornerRadius" Value="3" />
+                                <Setter Property="Padding" Value="3" />
+                                <Setter Property="Margin" Value="2,0" />
+                            </Style>
+                        </StackPanel.Resources>
+
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtUpLvlExpCreditAmt}" />
+                        <b:TextBoxEx
+                            MinWidth="100"
+                            IsEnabled="False"
+                            MaxLength="30"
+                            MinTextValue="0"
+                            Text="{Binding AgentgentExpCreditData.wExpCreditAmt, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                            Visibility="{Binding IsShowUpLvlExpCreditAmt, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                        <!--  停止消費  -->
+                        <Border
+                            Margin="5,6,0,2"
+                            VerticalAlignment="Top"
+                            Visibility="{Binding Path=AgentgentExpCreditData.wStopExp, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#E51400" />
+                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtExpenseTerminated}" />
+                        </Border>
+
+                        <!--  消費自動轉帳  -->
+                        <Border
+                            Margin="5,6,0,2"
+                            VerticalAlignment="Top"
+                            Visibility="{Binding Path=AgentgentExpCreditData.wExpAutoPay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#E51400" />
+                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtExpAutoTransfer}" />
+                        </Border>
+
+                        <!--  消費無限額  -->
+                        <Border
+                            Margin="5,6,0,2"
+                            VerticalAlignment="Top"
+                            Visibility="{Binding IsShowExpUnlimitedCredit, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#E51400" />
+                                    <GradientStop Offset="0.5" Color="#D61300" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="{x:Static lang:Lang.txtExpUnlimitedCredit}" />
+                        </Border>
+                        <!--  消費擔保  -->
+                        <Button
+                            Width="80"
+                            Margin="10,0,10,0"
+                            Background="#3F48CC"
+                            Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}"
+                            Content="{Binding btnDLAgentExpCredit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                    <Binding Source="PopupDLAgentExpCredit" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                    </StackPanel>
+                    <AdornerDecorator>
+                        <StackPanel>
+                            <!--<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" >-->
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <uc:UcCRMCreditDescView DataContext="{Binding UcCreditDescVM}" />
+
+                            </ScrollViewer>
+
+                            <!--</ScrollViewer>-->
+                        </StackPanel>
+                    </AdornerDecorator>
+                </StackPanel>
+
+                <!--  消費總類  -->
+                <!--  txtExpenseType  -->
+                <Border Margin="0,30,0,0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                    <TextBlock
+                        Margin="10,0,40,0"
+                        Style="{StaticResource TextStyle_CRMDashboardSubHeader}"
+                        Text="{x:Static lang:Lang.txtExpenseType}" />
+                </Border>
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Grid HorizontalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TypeCircleStyle}">
+                            <TextBlock Style="{StaticResource TypeTextStyle}" Text="{x:Static lang:Lang.txtEat}" />
+                            <Border.ToolTip>
+                                <b:ListViewEx
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding DINE_ExpList}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wNum}" Header="{x:Static lang:Lang.txtPosition}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wShopName}" Header="{x:Static lang:Lang.wShopName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalCount}" Header="{x:Static lang:Lang.global_txtTotalCount}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount}" Header="{x:Static lang:Lang.global_txtTotalExpAmount}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border.ToolTip>
+                        </Border>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            FontSize="14"
+                            Style="{StaticResource TextStyle_Path}"
+                            Text="{Binding wEatAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding ShowAgentExpDtlCommand}"
+                                    CommandParameter="DINE"
+                                    MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TypeCircleStyle}">
+                            <TextBlock Style="{StaticResource TypeTextStyle}" Text="{x:Static lang:Lang.txtLive}" />
+                            <Border.ToolTip>
+                                <b:ListViewEx
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding STAY_ExpList}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wNum}" Header="{x:Static lang:Lang.txtPosition}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRoomNo}" Header="{x:Static lang:Lang.wRoomNo}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wExpTypeCode}" Header="{x:Static lang:Lang.wExpTypeCode}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalCount}" Header="{x:Static lang:Lang.global_txtTotalCount}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount}" Header="{x:Static lang:Lang.global_txtTotalExpAmount}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border.ToolTip>
+                        </Border>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            FontSize="14"
+                            Style="{StaticResource TextStyle_Path}"
+                            Text="{Binding wLiveAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding ShowAgentExpDtlCommand}"
+                                    CommandParameter="STAY"
+                                    MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="4"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TypeCircleStyle}">
+                            <TextBlock Style="{StaticResource TypeTextStyle}" Text="{x:Static lang:Lang.txtWalk}" />
+                            <Border.ToolTip>
+                                <b:ListViewEx
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding TRAVEL_ExpList}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wNum}" Header="{x:Static lang:Lang.txtPosition}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirport}" Header="{x:Static lang:Lang.wDepartureAirport}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirport}" Header="{x:Static lang:Lang.wArrivalAirport}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalCount}" Header="{x:Static lang:Lang.global_txtTotalCount}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount}" Header="{x:Static lang:Lang.global_txtTotalExpAmount}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border.ToolTip>
+                        </Border>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            FontSize="14"
+                            Style="{StaticResource TextStyle_Path}"
+                            Text="{Binding wWalkAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding ShowAgentExpDtlCommand}"
+                                    CommandParameter="TRAVEL"
+                                    MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="6"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TypeCircleStyle}">
+                            <TextBlock Style="{StaticResource TypeTextStyle}" Text="{x:Static lang:Lang.txtShopping}" />
+                            <Border.ToolTip>
+                                <b:ListViewEx
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding SHOPPING_ExpList}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wNum}" Header="{x:Static lang:Lang.txtPosition}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wShopName}" Header="{x:Static lang:Lang.wShopName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalCount}" Header="{x:Static lang:Lang.global_txtTotalCount}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount}" Header="{x:Static lang:Lang.global_txtTotalExpAmount}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border.ToolTip>
+                        </Border>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="7"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            FontSize="14"
+                            Style="{StaticResource TextStyle_Path}"
+                            Text="{Binding wShoppingAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding ShowAgentExpDtlCommand}"
+                                    CommandParameter="SHOPPING"
+                                    MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="8"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TypeCircleStyle}">
+                            <TextBlock Style="{StaticResource TypeTextStyle}" Text="{x:Static lang:Lang.txtFun}" />
+                            <Border.ToolTip>
+                                <b:ListViewEx
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding ENTERTAINMENT_ExpList}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Visible">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wNum}" Header="{x:Static lang:Lang.txtPosition}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wShopName}" Header="{x:Static lang:Lang.wShopName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalCount}" Header="{x:Static lang:Lang.global_txtTotalCount}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmount}" Header="{x:Static lang:Lang.global_txtTotalExpAmount}" />
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </Border.ToolTip>
+                        </Border>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="9"
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            FontSize="14"
+                            Style="{StaticResource TextStyle_Path}"
+                            Text="{Binding wFunAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}">
+                            <TextBlock.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding ShowAgentExpDtlCommand}"
+                                    CommandParameter="ENTERTAINMENT"
+                                    MouseAction="LeftClick" />
+                            </TextBlock.InputBindings>
+                        </TextBlock>
+                    </Grid>
+
+                </StackPanel>
+                <!--  消費記錄  -->
+
+
+                <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                    <DockPanel LastChildFill="False">
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            DockPanel.Dock="Left"
+                            Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Text="{x:Static lang:Lang.txtExpenseRecord}" />
+                        </StackPanel>
+
+                        <Button
+                            Command="{Binding ShowAgentExpenseFilterCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource ButtonStyle_Filter_CRM}" />
+                    </DockPanel>
+                </Border>
+
+                <StackPanel b:AdornerBehaviour.Control="{StaticResource AgentExpenseBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsShowAgentExpenseBusy}">
+
+                    <Border
+                        Height="auto"
+                        Style="{StaticResource CRMDashboardBorderStyle_Filter}"
+                        Visibility="{Binding IsShowAgentExpenseFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <!--<b:ListBoxEx Grid.Column="0" Grid.Row="0" ItemsSource="{x:Static opt:ExpCategoryOptLst.OptionsAll}"
+                                         DisplayMemberPath="Title" SelectedValuePath="Key"
+                                         SelectedValue="{Binding FilterExpCategory,Mode=TwoWay}"  ScrollViewer.VerticalScrollBarVisibility="Hidden">
+                            </b:ListBoxEx>-->
+
+                            <ComboBox
+                                Margin="20,0,0,0"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:ExpCategoryOptLst.OptionsAll}"
+                                SelectedValue="{Binding FilterExpCategory}"
+                                SelectedValuePath="Key" />
+
+
+                            <StackPanel Margin="2,2,2,0" Orientation="Horizontal">
+                                <uc:UcDateView DataContext="{Binding UcDateVM}" />
+                                <Button
+                                    MinWidth="25"
+                                    Margin="0,0,0,0"
+                                    Command="{Binding SearchExpenseCommand}"
+                                    IsEnabled="{Binding IsSearchEnable}">
+                                    <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel>
+                        <!--<Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Visibility="Visible">
+                            <TextBlock x:Name="tbTotalAmount" Text="{x:Static lang:Lang.global_txtTotalAmount}" FontWeight="Bold" HorizontalAlignment="Left" FontSize="12" />
+                            <TextBlock x:Name="tbTotExp" Text="{x:Static lang:Lang.mExpense}" HorizontalAlignment="Left" FontSize="12" />
+                            <TextBlock x:Name="tbTotExpVal" Text="{Binding TotalAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" FontWeight="Bold" HorizontalAlignment="Left" FontSize="12" Foreground="Brown" Margin="5,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"  >
+                            <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}"/>
+                            <TextBlock Text="{Binding Path=UcPagerVM.RecordCount}" VerticalAlignment="Center" Margin="10,0,10,0" />
+                        </StackPanel>
+                    </Grid>-->
+                        <b:ListViewEx
+                            x:Name="lvExpTran"
+                            b:AdornerBehaviour.Control="{StaticResource AgentExpenseResultBusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsAgentExpenseResultBusy}"
+                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                            ItemsSource="{Binding AgentExpenseList}"
+                            ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectionMode="Single">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvExpTran}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <b:ListViewEx.View>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                    <!--<GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>-->
+                                    <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wInputDate}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wInvoiceDateTime_CRM, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wExpenseDate}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wComp}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wCName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCustName}" Header="{x:Static lang:Lang.wCustName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherNo}" Header="{x:Static lang:Lang.wVoucherNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomNo}" Header="{x:Static lang:Lang.wRoomNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wExpTypeCode}" Header="{x:Static lang:Lang.wExpTypeCode}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wExpDesc}" Header="{x:Static lang:Lang.wExpDesc}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUnit}" Header="{x:Static lang:Lang.wUnit}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCurCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wPrice}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wOrgExpDesc}" Header="{x:Static lang:Lang.txtPayWay}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAmountActual_CRM, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wAmountActual_CRM}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wExpAmount}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomExpAmt, Converter={StaticResource DecimalMoneyConverter}, ConverterParameter=N2}" Header="{x:Static lang:Lang.wRoomExpAmt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomBookDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wRoomBookDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomCheckInDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wRoomCheckInDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomDeptDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wRoomDeptDt}" />
+                                    <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wRoomCfmCode}" Header="{x:Static lang:Lang.wRoomCfmCode}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wVoucherDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wVoucherDt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wExtUpdBy}" Header="{x:Static lang:Lang.txtOwner}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom">
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                            <uc:UcPagerView
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                DataContext="{Binding UcPagerVM}" />
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </StackPanel>
+            <!--</ScrollViewer>-->
+            <!--  會員卡  -->
+
+            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                <DockPanel LastChildFill="False">
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        DockPanel.Dock="Left"
+                        Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Text="{x:Static lang:Lang.txtMemberCard}" />
+                    </StackPanel>
+
+                    <Button
+                        Command="{Binding ShowAgentCardFilterCommand}"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource ButtonStyle_Filter_CRM}" />
+                </DockPanel>
+            </Border>
+
+            <Border
+                Height="auto"
+                Style="{StaticResource CRMDashboardBorderStyle_Filter}"
+                Visibility="{Binding IsShowAgentCardFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel
+                    Margin="5,5,5,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <!--<uc:UcDateView DataContext="{Binding UcMCardDateVM}" />-->
+                    <!--<Button MinWidth="25" Margin="5,0,0,0" Command="{Binding SearchAgentCardCommand}">
+                                <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" Width="18" />
+                            </Button>-->
+
+                    <base:SearchPanelV2View HorizontalAlignment="Center" DataContext="{Binding SearchPanelV2VM}" />
+
+                    <Button
+                        x:Name="btnSearch"
+                        MinWidth="24"
+                        Margin="50,0,0,0"
+                        Padding="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Command="{Binding SearchAgentCardCommand}"
+                        Cursor="Hand"
+                        IsEnabled="{Binding wIsEnabled}">
+                        <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                    </Button>
+
+                </StackPanel>
+            </Border>
+            <AdornerDecorator Margin="0,0,0,0">
+                <StackPanel Orientation="Vertical">
+
+                    <StackPanel b:AdornerBehaviour.Control="{StaticResource MemberCardBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsMemberCardBusy}">
+                        <b:ListViewEx
+                            x:Name="lvAgentSummaryAgentCard"
+                            MaxHeight="500"
+                            b:GridViewSort.DataDetails="AGENTCRMDASHBOARD|GetAgentCardInfo"
+                            b:GridViewSort.DataSort="True"
+                            b:GridViewSort.PagerObj="{Binding ElementName=pvAgentCard}"
+                            ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
+                            ItemsSource="{Binding AgentCardInfoDataList}"
+                            Tag="GetAgentCardInfoResult">
+                            <b:ListViewEx.View>
+                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_CRM}">
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCardNo}" Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wFullCName}" Header="{x:Static lang:Lang.global_txtCName}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.global_txtTel}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wIdNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Int}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+
+
+                                                <TextBlock
+                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding wCardExpAmt_Int, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopGetExpTranByAgentCage_Int" />
+                                                                    <Binding Source="I" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Ext}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+
+                                                <TextBlock
+                                                    Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                    Style="{StaticResource TextStyle_Path}"
+                                                    Text="{Binding wCardExpAmt_Ext, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding Source="PopGetExpTranByAgentCage_Ext" />
+                                                                    <Binding Source="E" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtCreditAmt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTempCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtTempCreditAmt}" />
+                                    <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.global_txtRemark}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtCardType}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCardGroup}" Header="{x:Static lang:Lang.wAgentCardType}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                            <uc:UcPagerView
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                DataContext="{Binding AgentCard_UcPagerVM}" />
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </AdornerDecorator>
+
+        </StackPanel>
+
+
+
+
+
+
+
+
+    </DockPanel>
+</base:BaseCore>

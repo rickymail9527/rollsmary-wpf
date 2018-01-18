@@ -1,0 +1,560 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.AccountDataAnalysisView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucCRM="clr-namespace:RollsMary.Base.View.CRMDashboard;assembly=RollsMary.Base"
+    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="AchieveBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="CheckInBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="ContectBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="MarkerBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="RollingRankBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="WinRankBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="LossRankBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="AccountStructureCtrl" />
+
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+            <converter:Amount10kConvertor x:Key="Amount10kConvertor" />
+            <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
+                <Setter Property="Margin" Value="0,3,3,3" />
+                <Setter Property="BorderBrush" Value="DarkGray" />
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
+            <Style x:Key="ButtonStyle_ShowDetail" TargetType="Button">
+                <Setter Property="Width" Value="25" />
+
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="border" Background="Transparent">
+                                <Image
+                                    Width="11"
+                                    Height="6"
+                                    Source="/RollsMary.Share;Component/Resources/images/white_down_arr_11x6.png" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Cursor" Value="Hand" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style
+                x:Key="BorderStyle_Header_Summary"
+                BasedOn="{StaticResource BorderStyle_Header}"
+                TargetType="Border">
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top" Visibility="{Binding VisMainChart}">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSIS_Core}" />
+        </StackPanel>
+        <StackPanel
+            HorizontalAlignment="Left"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal"
+            Visibility="{Binding VisTracking}">
+            <TextBlock
+                Cursor="Hand"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSIS_Core}"
+                TextDecorations="Underline">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                        <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="MAINCHART" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </TextBlock>
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text=" &gt; " />
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATATRACKING_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <ScrollViewer
+                b:AutoScroll.ScrollToPosition="{Binding ScrollToPosition}"
+                HorizontalScrollBarVisibility="Auto"
+                VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel>
+                        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+                    </StackPanel>
+
+                    <!--  Top  -->
+                    <AdornerDecorator>
+                        <StackPanel
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            Orientation="Vertical">
+                            <ucChart:UcMDChartTopInfoView DataContext="{Binding UcMDChartTopInfoVM}" />
+
+                        </StackPanel>
+                    </AdornerDecorator>
+
+                    <AdornerDecorator>
+                        <StackPanel Visibility="{Binding VisTeamDetailLst}">
+                            <uc:UcTeamMemberListView DataContext="{Binding UcTeamMemberListVM}" />
+                        </StackPanel>
+
+                    </AdornerDecorator>
+
+                    <!--  Main Chart  -->
+                    <StackPanel Visibility="{Binding VisMainChart}">
+                        <!--  戶口結構Title  -->
+                        <StackPanel>
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.txtAccountStructure}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+                        </StackPanel>
+                        <AdornerDecorator>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                b:AdornerBehaviour.Control="{StaticResource AccountStructureCtrl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsAccountStructureBusy}"
+                                Orientation="Horizontal">
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAccountMainStructureVM}" />
+                            </StackPanel>
+                        </AdornerDecorator>
+                        <!--  業績Title  -->
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel>
+                                    <TextBlock
+                                        Margin="3,20,0,0"
+                                        FontSize="19"
+                                        FontWeight="Bold"
+                                        Foreground="#5789D1"
+                                        Text="{x:Static lang:Lang.txtAchievements}" />
+
+                                </StackPanel>
+                                <StackPanel Margin="1730,20,0,0">
+                                    <ListBox
+                                        x:Name="lbTypeOptionLst"
+                                        ItemsSource="{Binding TypeOptionLst}"
+                                        SelectedIndex="0"
+                                        SelectedValuePath="Key">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding TypeChangedCommand}" CommandParameter="{Binding SelectedValue, ElementName=lbTypeOptionLst}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel IsItemsHost="True" Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                                    Margin="0,0,0,5"
+                                                    Padding="3"
+                                                    FontSize="14"
+                                                    Text="{Binding Path=Title}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+                        </StackPanel>
+                        <!--
+                            業績 Line1
+                            1.1 地區分佈   Pie
+                            1.2 產品分佈  Pie
+                            1.3 現金及借貸業績比例  Pie
+                            1.4 海外團出團次數 Bar
+                        -->
+                        <AdornerDecorator>
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource AchieveBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsAchieveBusy}">
+                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieProductVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieRollingCashVM}" />
+                                    <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarForeignTourVM}" />
+                                </StackPanel>
+
+                                <!--
+                                    業績Line2
+                                    2.1 澳門產品分佈 pie   AreaMacauProduct
+                                    2.2 馬尼拉產品分佈 pie   AreaManilaProduct
+                                    2.3 海外廳轉碼分佈 pie   AreaForeign
+                                    2.4 海外廳產品分佈   pie  AreaForeignProduct
+                                -->
+
+                                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaMacauProductVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaManilaProductVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaForeignVM}" />
+                                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaForeignProductVM}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </AdornerDecorator>
+                        <!--  入場Title  -->
+                        <StackPanel Margin="10">
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.txtCheckIn}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+
+                        </StackPanel>
+                        <!--  入場 Line3  -->
+                        <AdornerDecorator>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                b:AdornerBehaviour.Control="{StaticResource CheckInBusyCtrl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsCheckInBusy}"
+                                Orientation="Horizontal">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="450" />
+                                        <ColumnDefinition Width="450" />
+                                        <ColumnDefinition Width="450" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="440" />
+                                        <RowDefinition Height="440" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCurYearMthPlaceInVM}" />
+                                    </StackPanel>
+
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCreditPlaceInVM}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCashAndMarkerPlaceInVM}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaTripTypePlaceInVM}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaPlaceInGiftVM}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Row="1"
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Center">
+                                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaPlaceInRecordVM}" />
+                                    </StackPanel>
+                                </Grid>
+
+                            </StackPanel>
+                        </AdornerDecorator>
+                        <!--  接觸Title  -->
+                        <StackPanel Margin="10">
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.txtContect}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+
+                        </StackPanel>
+                        <!--  接觸 Line4  -->
+                        <AdornerDecorator>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                b:AdornerBehaviour.Control="{StaticResource ContectBusyCtrl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsContectBusy}"
+                                Orientation="Horizontal">
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaContactAgentCntVM}" />
+                                <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaContactTypeAgentCntVM}" />
+                                <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYBarContactTypeCntVM}" />
+                                <StackPanel Margin="20,0,0,0">
+                                    <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYBarAgentComplaintCntVM}" />
+                                </StackPanel>
+
+                            </StackPanel>
+                        </AdornerDecorator>
+                        <!--  借貸Title  -->
+                        <StackPanel Margin="10">
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.global_optCashType_IOU}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28*" />
+                                    <ColumnDefinition Width="79*" />
+                                    <ColumnDefinition Width="1443*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="3"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+
+                        </StackPanel>
+                        <!--  借貸  Line5  -->
+                        <AdornerDecorator>
+                            <StackPanel
+                                HorizontalAlignment="Left"
+                                b:AdornerBehaviour.Control="{StaticResource MarkerBusyCtrl}"
+                                b:AdornerBehaviour.ShowAdorner="{Binding IsMarkerBusy}"
+                                Orientation="Horizontal">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <ucChart:UcChartPieView
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        DataContext="{Binding UcChartPieAreaCreditVM}" />
+                                    <ucChart:UcChartPieView
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        DataContext="{Binding UcChartPieAreaOverdueVM}" />
+                                    <ucChart:UcChartPieView
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        DataContext="{Binding UcChartPieAreaDayPassVM}" />
+                                    <ucChart:UcChartPieView
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        DataContext="{Binding UcChartPieAreaRollingRatioVM}" />
+                                    <ucChart:UcChartXYStackedBarView
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        DataContext="{Binding UcChartXYBarNewCreditAgentCntVM}" />
+
+                                </Grid>
+
+
+                            </StackPanel>
+                        </AdornerDecorator>
+
+                        <!--  排名Title  -->
+                        <StackPanel Margin="10">
+                            <TextBlock
+                                Margin="3,0,0,0"
+                                FontSize="19"
+                                FontWeight="Bold"
+                                Foreground="#5789D1"
+                                Text="{x:Static lang:Lang.txtRank}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Height="2"
+                                    Margin="0,10"
+                                    Fill="#84A8DD" />
+                            </Grid>
+
+                        </StackPanel>
+                        <!--  排名  Line6  -->
+                        <StackPanel>
+                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                <AdornerDecorator>
+                                    <StackPanel b:AdornerBehaviour.Control="{StaticResource RollingRankBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsRollingRankBusy}">
+                                        <ucChart:UcChartXYRankBarView DataContext="{Binding UcChartXYRollingBarVM}" />
+                                    </StackPanel>
+                                </AdornerDecorator>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                <AdornerDecorator>
+                                    <StackPanel b:AdornerBehaviour.Control="{StaticResource WinRankBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsWinLossRankBusy}">
+                                        <ucChart:UcChartXYRankBarView DataContext="{Binding UcChartXYWinBarVM}" />
+                                    </StackPanel>
+                                </AdornerDecorator>
+                                <AdornerDecorator>
+                                    <StackPanel b:AdornerBehaviour.Control="{StaticResource LossRankBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsWinLossRankBusy}">
+                                        <ucChart:UcChartXYRankBarView DataContext="{Binding UcChartXYLossBarVM}" />
+                                    </StackPanel>
+                                </AdornerDecorator>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border
+                        Margin="0,5,3,10"
+                        Style="{StaticResource BorderStyle_Header_Summary}"
+                        Visibility="{Binding VisTracking}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="MAINCHART" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                Command="{Binding ShowPage_Command}"
+                                CommandParameter="MAINCHART"
+                                Style="{StaticResource ButtonStyle_ShowDetail}" />
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSIS_Core}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!--  Tracking  -->
+                    <StackPanel Visibility="{Binding VisTracking}">
+                        <ucCRM:UCMDAgentListView DataContext="{Binding UCMDAgentListVM}" />
+                    </StackPanel>
+
+                    <Border
+                        Margin="0,5,3,10"
+                        Style="{StaticResource BorderStyle_Header_Summary}"
+                        Visibility="{Binding VisTracking}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="NEWASSIGN" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                Command="{Binding ShowPage_Command}"
+                                CommandParameter="NEWASSIGN"
+                                Style="{StaticResource ButtonStyle_ShowDetail}" />
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtMDNewAssignList}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Visibility="{Binding VisNewAssignLst}">
+                        <ucCRM:UCMDNewAssignListView DataContext="{Binding UCMDNewAssignListVM}" />
+                    </StackPanel>
+
+                    <Border
+                        Margin="0,5,3,10"
+                        Style="{StaticResource BorderStyle_Header_Summary}"
+                        Visibility="{Binding VisTracking}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="TRANSFER" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Button
+                                Command="{Binding ShowPage_Command}"
+                                CommandParameter="TRANSFER"
+                                Style="{StaticResource ButtonStyle_ShowDetail}" />
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtMDTransferList}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Visibility="{Binding VisTransferLst}">
+                        <ucCRM:UCMDTransferListView DataContext="{Binding UCMDTransferListVM}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding VisTracking}">
+                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
