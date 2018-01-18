@@ -2077,7 +2077,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.23 GetAgetnListForSMS
 
-        [HttpPost] //1.23 GetAgetnListForSMS
+        [HttpPost, HttpGet] //1.23 GetAgetnListForSMS
         public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL") {
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
 
@@ -2510,8 +2510,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        #region 1.25 GetAgentSavingHistory
-        [HttpPost, HttpGet] //1.25GetAgentSavingHistory
+        #region 1.26 GetAgentSavingHistory
+        [HttpPost] //1.26 GetAgentSavingHistory
         public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein) {
 
             AgentSavingHistoryModel _rtn = new AgentSavingHistoryModel();
@@ -2531,7 +2531,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _webApiInfo.SUNCRM_GetAgentSavingHistory(agent_codein, ref __errMsg);
+                    _list = _webApiInfo.SUNCRM_GetAgentSavingHistory(agent_codein, null, ref __errMsg);
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";

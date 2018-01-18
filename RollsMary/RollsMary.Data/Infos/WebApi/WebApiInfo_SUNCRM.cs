@@ -737,7 +737,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-               
+
         public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_LabelResult>();
             try {
@@ -757,7 +757,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMS_CreditResult> SUNCRM_GetAgentListForSMS_Credit(string pType,string pSearchKeyword,ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMS_CreditResult> SUNCRM_GetAgentListForSMS_Credit(string pType, string pSearchKeyword, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_CreditResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_CreditResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
@@ -831,13 +831,13 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-        public List<SUNCRM_GetAgentSavingHistoryResult> SUNCRM_GetAgentSavingHistory(string pAgentCodeIn, ref string pMsg) {
+        public List<SUNCRM_GetAgentSavingHistoryResult> SUNCRM_GetAgentSavingHistory(string pAgentCodeIn, int? pTop, ref string pMsg) {
             List<SUNCRM_GetAgentSavingHistoryResult> _rtnList = new List<SUNCRM_GetAgentSavingHistoryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentSavingHistory(pAgentCodeIn).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentSavingHistory(pAgentCodeIn, pTop).ToList();
                     pMsg = "OK";
 
                 }
