@@ -103,7 +103,7 @@
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
                                     Provider="{StaticResource ResourceKey=HotelSuggestionProvider}"
-                                    Text=""
+                                    Text="{Binding HotelName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>
                                         <Binding

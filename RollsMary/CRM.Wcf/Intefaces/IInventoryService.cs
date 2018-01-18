@@ -247,6 +247,11 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionInventoryStockAdjustment")]
+        ActionInventoryStockAdjustmentRp ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetStockSalesDtl")]
         SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt);
 

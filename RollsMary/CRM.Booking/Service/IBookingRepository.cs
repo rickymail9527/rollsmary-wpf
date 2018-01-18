@@ -128,7 +128,7 @@ namespace CRM.Booking.Service {
 
         Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt getAdditionalExpensesRt);
 
-        Task<GetAdditionalExpenseLstRp> GetAdditionalExpenseLstAsync(GetAdditionalExpenseRt getAdditionalExpensesRt);
+        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseRt getAdditionalExpensesRt);
 
         ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long bookingId, ActionType pType);
 
@@ -220,7 +220,7 @@ namespace CRM.Booking.Service {
 
         SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType pType);
 
-        Task<GetCasinoByPersonRp> GetCasinoByPersonAsync(GetCasinoByPersonRt GetCasinoByPersonRt);
+        GetCasinoByPersonRp GetCasinoByPerson(GetCasinoByPersonRt pRt);
 
         #endregion PersonTravelDoc
 
@@ -234,11 +234,13 @@ namespace CRM.Booking.Service {
 
         ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
 
-        Task<GetBookingAirTicketLstRp> GetBookingAirTicketLstAsync(GetBookingAirTicketLstRt getBookingAirTicketRt);
+        GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt);
 
-        Task<GetAirTicketPassengerLstRp> GetAirTicketPassengerLstAsync(GetAirTicketPassengerLstRt pRt);
+        GetAirTicketPassengerLstRp GetAirTicketPassengerLst(GetAirTicketPassengerLstRt pRt);
 
         Task<GetPassengerTravelDocsRp> GetPassengerTravelDocsAsync(GetPassengerTravelDocRt pGetPassengerTravelDocRt);
+
+        GetPassengerTravelDocsRp GetPassengerTravelDocs(GetPassengerTravelDocRt pGetPassengerTravelDocRt);
 
         #endregion Air Ticket
 
@@ -297,6 +299,8 @@ namespace CRM.Booking.Service {
         #region BookingFerry
 
         Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pGetBookingFerryRt);
+
+        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt);
 
         Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt);
 
@@ -451,7 +455,13 @@ namespace CRM.Booking.Service {
         GetHotelDailyCheckInRecordByRoombookingIdRp GetHotelDailyCheckInRecordByRoombookingId(GetHotelDailyCheckInRecordByRoombookingIdRt prt);
 
         GetHotelListRp GetHotelList(GetHotelListRt prt);
+        Task<GetRoomBookingLstRp> GetRoomBookingLstAsync(GetRoomBookingLstRt GetRoomBookingLstRt);
 
+        GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt GetRoomBookingLstRt);
+
+        GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt);
+
+        void CheckRoomKeyPasscode(ref string pKeyPasscode);
         #endregion RoomBookingDetails
 
         #region Hote Booking
@@ -577,6 +587,7 @@ namespace CRM.Booking.Service {
         ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
 
         Task<GetBookingVisaLstRp> GetBookingVisaLstResultAsync(GetBookingVisaRt pRt);
+        GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt);
 
         #region VisaCollection
 
@@ -712,6 +723,9 @@ namespace CRM.Booking.Service {
 
         ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
 
+        GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt);
+
+        GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt);
         Task<GetCashTransferRp> GetCashTransferAsync(GetCashTransferRt pRt);
 
         Task<GetCashTransferLstRp> GetCashTransferLstAsync(GetCashTransferLstRt pRt);
@@ -731,6 +745,9 @@ namespace CRM.Booking.Service {
         Task<GetCashTransferLst_UserControlRp> GetCashTransferLst_UserControlAsync(GetCashTransferLst_UserControlRt pRt);
 
         Task<GetCashTransferByBookingRp> GetCashTransferByBookingAsync(GetCashTransferByBookingRt pRt);
+        GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt);
+        Task<GetCashTransferCageDtlRp> GetCashTransferCageDtlAsync(GetCashTransferCageDtlRt pRt);
+        GetCashTransferInAgentLstRp GetCashTransferInAgentLst();
         #endregion Cash Transfer
 
         #region TravelPackageTypeLst
@@ -745,6 +762,30 @@ namespace CRM.Booking.Service {
 
         GetSpaListRp GetSpaList(GetSpaListRt pGetSpaListRt);
 
+        #endregion
+
+        #region 部門酒店訂房管理     
+        GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt);
+
+        SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
+
+        SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt);
+
+        GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt);
+
+        GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
+
+        GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
+
+        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+
+        GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
+
+        GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
+
+        GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt);
         #endregion
     }
 }

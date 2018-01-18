@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -319,11 +320,13 @@ namespace CRM.Master.ViewModel {
         });
 
                 SetHotelRt rt = new SetHotelRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 SetHotelRp _rp = __repository.SetHotel(rt, ParamIn.bActionType);
                 if (_rp.msg == "OK") {
+                    Common.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
                     Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));
@@ -364,6 +367,7 @@ namespace CRM.Master.ViewModel {
                         wIsBase = '0',
                     });
                 SetHotelRt rt = new SetHotelRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotel(rt, ActionType.DELETE);

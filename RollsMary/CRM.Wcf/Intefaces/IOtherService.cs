@@ -20,7 +20,7 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCasinoCard")]
         SetCasinoCardRp SetCasinoCard(SetCasinoCardRt pRt, ActionType type);
-        
+
         #endregion
 
         #region 戶口跟進組別管理
@@ -104,6 +104,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetAdvice")]
         SetAdviceRp SetAdvice(SetAdviceRt pRt, ActionType type);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptAdvice")]
+        GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
         #endregion
 
         #region 積分買賣管理
@@ -171,6 +176,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCompByUserRid")]
         GetCompByUserRidRp GetCompByUserRid(GetCompByUserRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptComplaint")]
+        GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt);
         #endregion
 
         #region Agent Auth list

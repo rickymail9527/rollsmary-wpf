@@ -29,14 +29,14 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, string pUsrId, ref string pMsg) {
             List<SUNCRM_GetAgentCodeInResult> _rtnList = new List<SUNCRM_GetAgentCodeInResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode, pUsrId).ToList();
                     pMsg = "OK";
 
                 }
@@ -233,6 +233,25 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SUNCRM_GetAgentGamingProducts", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentRollingDtlResult> SUNCRM_GetAgentRollingDtl(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentRollingDtlResult> _rtnList = new List<SUNCRM_GetAgentRollingDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentRollingDtl(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentRollingDtl", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
@@ -606,6 +625,26 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<SUNCRM_GetAgentActivityDateResult> SUNCRM_GetAgentActivityDate(string pAgentCodeIn, DateTime pDate, ref int? pErrCode, ref string pMsg) {
+            List<SUNCRM_GetAgentActivityDateResult> _rtnList = new List<SUNCRM_GetAgentActivityDateResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    _rtnList = _dc.SUNCRM_GetAgentActivityDate(pAgentCodeIn, pDate, ref pErrCode, ref pMsg).ToList();
+
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentActivityDate", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public SUNCRM_GetIsAgentFollowResult SUNCRM_GetIsAgentFollow(string pADAccount, string pAgentCodeIn, ref string pMsg) {
             SUNCRM_GetIsAgentFollowResult _rtn = new SUNCRM_GetIsAgentFollowResult();
             try {
@@ -621,6 +660,158 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public List<SUNCRM_GetAgentCreditHistoryResult> SUNCRM_GetAgentCreditHistory(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentCreditHistoryResult> _rtnList = new List<SUNCRM_GetAgentCreditHistoryResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentCreditHistoryPresetResult> SUNCRM_GetAgentCreditHistoryPreset(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentCreditHistoryPresetResult> _rtnList = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentCreditHistoryPreset(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditHistoryPreset", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMSResult> _rtnList = new List<SUNCRM_GetAgentListForSMSResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMS_FollowResult> SUNCRM_GetAgentListForSMS_Follow(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMS_FollowResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_FollowResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Follow", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, ref string pMsg) {
+            List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_LabelResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentListForSMS_Label", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public SUNCRM_GetAgentCreditV2Result SUNCRM_GetAgentCreditV2(string pAgentCodeIn, ref string pMsg) {
+            SUNCRM_GetAgentCreditV2Result _rtn = new SUNCRM_GetAgentCreditV2Result();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtn = _dc.SUNCRM_GetAgentCreditV2(pAgentCodeIn).FirstOrDefault();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SUNCRM_GetAgentCreditV2MthDtlResult> SUNCRM_GetAgentCreditV2MthDtl(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentCreditV2MthDtlResult> _rtn = new List<SUNCRM_GetAgentCreditV2MthDtlResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+
+                    pMsg = "";
+                    _rtn = _dc.SUNCRM_GetAgentCreditV2MthDtl(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentCreditV2MthDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SUNCRM_GetAgentPerformanceV2Result> SUNCRM_GetAgentPerformanceV2(string pAgentCodeIn, ref string pMsg) {
+            List<SUNCRM_GetAgentPerformanceV2Result> _rtnList = new List<SUNCRM_GetAgentPerformanceV2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentPerformanceV2(pAgentCodeIn).ToList();
+                    pMsg = "OK";
+
+                }
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentPerformanceV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 }

@@ -7,99 +7,80 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel Margin="0,0,0,5" Visibility="{Binding IsVisAddMode}">
-                    <DockPanel DockPanel.Dock="Top">
-                        <Button
-                            Margin="13,0"
-                            VerticalAlignment="Center"
-                            Command="{Binding AddDocumentCmd}"
-                            DockPanel.Dock="Right"
-                            IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
-                            Style="{StaticResource GridAddButton}">
-                            <TextBlock Style="{DynamicResource FontAwesome}">
-                                <Run Text="&#xf055;" />
-                                <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
-                            </TextBlock>
-                        </Button>
-                        <TextBlock
-                            Margin="0,5"
-                            FontWeight="Bold"
-                            Style="{StaticResource TextStyle_Data}"
-                            Text="{x:Static lang:Lang.txtContactTranDocument}" />
-                    </DockPanel>
-                    <Border
-                        Margin="0,4,0,4"
-                        BorderBrush="Black"
-                        BorderThickness="1"
-                        DockPanel.Dock="Top" />
-                    <b:ListViewEx
-                        x:Name="lvDocument"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Stretch"
-                        ItemsSource="{Binding DocumentLstResultData}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        SelectedItem="{Binding DocumentLstResult, Mode=TwoWay}"
-                        SelectionMode="Single"
-                        Tag="EventDocumentLstData"
-                        Visibility="{Binding IsVisAddMode}">
-                        <b:ListViewEx.View>
-                            <GridView>
-
-                                <GridViewColumn Header="">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button
-                                                    Command="{Binding Path=DataContext.DownloadDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Down}" />
-
-                                                <Button
-                                                    Command="{Binding Path=DataContext.EditDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
-
-                                                <Button
-                                                    Command="{Binding Path=DataContext.DeleteDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wDocName}" Header="{x:Static lang:Lang.wName}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Border Padding="3">
-                                                <TextBlock
-                                                    MinWidth="100"
-                                                    MaxWidth="260"
-                                                    Style="{StaticResource TextStyle_Data}"
-                                                    Text="{Binding wDesc}"
-                                                    TextWrapping="Wrap" />
-                                            </Border>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
-                            </GridView>
-                        </b:ListViewEx.View>
-                    </b:ListViewEx>
-                </DockPanel>
-            </DockPanel>
-        </AdornerDecorator>
+    <DockPanel Visibility="{Binding IsVisAddMode}">
+        <DockPanel DockPanel.Dock="Top">
+            <Button
+                Margin="13,0"
+                VerticalAlignment="Center"
+                Command="{Binding AddDocumentCmd}"
+                DockPanel.Dock="Right"
+                IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
+                Style="{StaticResource GridAddButton}">
+                <TextBlock Style="{StaticResource FontAwesome}">
+                    <Run Text="&#xf055;" />
+                    <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
+                </TextBlock>
+            </Button>
+            <TextBlock
+                Margin="0,5"
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{x:Static lang:Lang.txtContactTranDocument}" />
+        </DockPanel>
+        <Rectangle
+            Height="2"
+            Margin="0,4"
+            DockPanel.Dock="Top"
+            Fill="Black" />
+        <b:ListViewEx
+            x:Name="lvDocument"
+            ItemsSource="{Binding DocumentLstResultData, Mode=OneWay, IsAsync=True}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectedItem="{Binding DocumentLstResult, Mode=TwoWay}"
+            SelectionMode="Single"
+            Tag="EventDocumentLstData"
+            Visibility="{Binding IsVisAddMode}">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn Header="">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Command="{Binding Path=DataContext.DownloadDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Down}" />
+                                    <Button
+                                        Command="{Binding Path=DataContext.EditDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    <Button
+                                        Command="{Binding Path=DataContext.DeleteDocumentCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wDocName}" Header="{x:Static lang:Lang.wName}" />
+                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    MinWidth="100"
+                                    MaxWidth="260"
+                                    Padding="3"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding wDesc}"
+                                    TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
     </DockPanel>
 </local:BaseCore>

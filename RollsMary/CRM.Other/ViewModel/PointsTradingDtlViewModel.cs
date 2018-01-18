@@ -223,7 +223,7 @@ namespace CRM.Other.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -363,7 +363,8 @@ namespace CRM.Other.ViewModel {
                 GetPointsTradingRt _rt = new GetPointsTradingRt() {
                     pRowID = pRowID,
                     pLangCd = LoginInfo.wUsrSysLang,
-                    pStatus = 'A'
+                    pStatus = 'A',
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPointsTradingRp _u = await _repository.GetPointsTradingAsync(_rt);
                 if (_u.msg == "OK") {
@@ -405,7 +406,8 @@ namespace CRM.Other.ViewModel {
                             pLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetPointsTradingRemarksLstRp _u = await _repository.GetPointsTradingRemarksLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -437,7 +439,8 @@ namespace CRM.Other.ViewModel {
                             pLangCd = LoginInfo.wUsrSysLang,
                             pStatus = 'A',
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetPointsTradingHistoryLstRp _u = await _repository.GetPointsTradingHistoryLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -513,6 +516,7 @@ namespace CRM.Other.ViewModel {
                 SetPointsTradingRt _rt = new SetPointsTradingRt();
                 GetPointsTradingResult[] _lst = new GetPointsTradingResult[1];
                 _lst[0] = PointsTradingResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetPointsTradingRp _rp = _repository.SetPointsTrading(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

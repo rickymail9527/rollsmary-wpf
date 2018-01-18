@@ -1544,6 +1544,8 @@ namespace RollsMary.Data.DataContext.CRMWebApiContext
 		
 		private long _wUpdBy;
 		
+		private string _wRefNo;
+		
 		public SC_GetComplaintResult()
 		{
 		}
@@ -1864,6 +1866,22 @@ namespace RollsMary.Data.DataContext.CRMWebApiContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
 				}
 			}
 		}

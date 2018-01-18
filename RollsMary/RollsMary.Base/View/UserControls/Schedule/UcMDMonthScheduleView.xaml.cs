@@ -1,4 +1,4 @@
-﻿using RollsMary.Base.Model;
+﻿using RollsMary.Base.ViewModel.UserControls;
 using System;
 using System.Windows.Controls;
 
@@ -25,15 +25,30 @@ namespace RollsMary.Base.View.UserControls {
         }
 
         private void schedulerControl1_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e) {
+            var _vm = this.DataContext as UcMDMonthScheduleViewModel;
+            if (_vm != null) {
+                _vm.IsDateDicClear = false;
+                _vm.SelectionColor = "#FFFFFF";
+
+            }
+        }
+
+        private void schedulerControl1_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e) {
             if (sender != null && sender is DevExpress.Xpf.Scheduler.SchedulerControl) {
                 DevExpress.Xpf.Scheduler.SchedulerControl schl = (DevExpress.Xpf.Scheduler.SchedulerControl)sender;
                 if (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval != null) {
-                    DateTime _dt = (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval).Start;
-                    MDMthSchedulerSelectionChangedMessage _message = new MDMthSchedulerSelectionChangedMessage() { wStartDate = _dt };
-                    GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
+                    DateTime _startDt = (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval).Start;
+                    DateTime _endDt = (((DevExpress.Xpf.Scheduler.SchedulerControl)sender).SelectedInterval).End.AddDays(-1);
+                    var _vm = this.DataContext as UcMDMonthScheduleViewModel;
+                    if (_vm != null) {
+                        if (_startDt.ToShortDateString() == _endDt.ToShortDateString()) {
+                            _vm.LoadSelectionChanged(_startDt, Guid.NewGuid());
+                        } else {
+                            _vm.CancleMultiSelected();
+                        }
+                    }
                 }
             }
-
         }
     }
 }

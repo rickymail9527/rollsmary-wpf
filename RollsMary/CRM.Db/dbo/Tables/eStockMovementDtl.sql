@@ -9,8 +9,8 @@
     [wCrtBy]            BIGINT          NOT NULL,
     [wUpdDt]            DATETIME2 (7)   NOT NULL,
     [wUpdBy]            BIGINT          NOT NULL,
-    [wSalesType]        VARCHAR (30)    CONSTRAINT [DF_eStockMovementDtl_wSalesType] DEFAULT ('NORMAL') NOT NULL,
-    [wAgentCodeIn]      VARCHAR (14)    CONSTRAINT [DF_eStockMovementDtl_wAgentCodeIn] DEFAULT ('') NOT NULL,
+    [wSalesType]        VARCHAR (30)    NOT NULL,
+    [wAgentCodeIn]      VARCHAR (14)    NOT NULL,
     CONSTRAINT [PK_eStockMovementDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 

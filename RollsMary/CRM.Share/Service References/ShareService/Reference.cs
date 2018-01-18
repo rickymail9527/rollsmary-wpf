@@ -39,12 +39,14 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetPassengerDetailListByType_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsrLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRestaurantSettingByName_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDeptFollowUser_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUnqualifiedLstRt))]
@@ -53,9 +55,10 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryColumn_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryFilterLst_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingDetails_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoute_ShareRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1311,6 +1314,45 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsrLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetTaskSheetUsrLstRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTaskSheetRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCode {
+            get {
+                return this.pCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCodeField, value) != true)) {
+                    this.pCodeField = value;
+                    this.RaisePropertyChanged("pCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTaskSheetRid {
+            get {
+                return this.pTaskSheetRidField;
+            }
+            set {
+                if ((this.pTaskSheetRidField.Equals(value) != true)) {
+                    this.pTaskSheetRidField = value;
+                    this.RaisePropertyChanged("pTaskSheetRid");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRestaurantSettingByName_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetRestaurantSettingByName_ShareRt : CRM.Share.ShareService.BaseListRt {
@@ -1490,6 +1532,29 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.pSmsTypeField, value) != true)) {
                     this.pSmsTypeField = value;
                     this.RaisePropertyChanged("pSmsType");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSSendToSunPeopleRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSSendToSunPeopleRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReqAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReqAgentCodeIn {
+            get {
+                return this.pReqAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pReqAgentCodeInField, value) != true)) {
+                    this.pReqAgentCodeInField = value;
+                    this.RaisePropertyChanged("pReqAgentCodeIn");
                 }
             }
         }
@@ -1953,6 +2018,61 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomQueryLstByTargetGroup_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetCustomQueryLstByTargetGroup_ShareRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pQueryCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTargetGroupTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTargetGroupTableRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pQueryCategory {
+            get {
+                return this.pQueryCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pQueryCategoryField, value) != true)) {
+                    this.pQueryCategoryField = value;
+                    this.RaisePropertyChanged("pQueryCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTargetGroupTable {
+            get {
+                return this.pTargetGroupTableField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTargetGroupTableField, value) != true)) {
+                    this.pTargetGroupTableField = value;
+                    this.RaisePropertyChanged("pTargetGroupTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTargetGroupTableRid {
+            get {
+                return this.pTargetGroupTableRidField;
+            }
+            set {
+                if ((this.pTargetGroupTableRidField.Equals(value) != true)) {
+                    this.pTargetGroupTableRidField = value;
+                    this.RaisePropertyChanged("pTargetGroupTableRid");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBookingRelatedExpTranLstRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetBookingRelatedExpTranLstRt : CRM.Share.ShareService.BaseListRt {
@@ -2047,390 +2167,38 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingDetails_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRid_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingDetails_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetRoomBookingRefNoByRid_ShareRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pBookerTelField;
+        private System.Nullable<long> pBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pBookingStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pCheckInDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pConfirmNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pDebitAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pDebitCounterRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pFollowUpDeptCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGetKeyMethodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGetKeyPasscodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> pHasClientGetKeyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pHotelBookingRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pHotelRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pNoteField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pOrderNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pReceiptNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRequestAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRequestDeptCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRoomBookingRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRoomNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRoomRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRoomSerialNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSortField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTravelPkgRidField;
+        private System.Nullable<long> pBookingRoomRidField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pBookerTel {
+        public System.Nullable<long> pBookingRid {
             get {
-                return this.pBookerTelField;
+                return this.pBookingRidField;
             }
             set {
-                if ((object.ReferenceEquals(this.pBookerTelField, value) != true)) {
-                    this.pBookerTelField = value;
-                    this.RaisePropertyChanged("pBookerTel");
+                if ((this.pBookingRidField.Equals(value) != true)) {
+                    this.pBookingRidField = value;
+                    this.RaisePropertyChanged("pBookingRid");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pBookingStatus {
+        public System.Nullable<long> pBookingRoomRid {
             get {
-                return this.pBookingStatusField;
+                return this.pBookingRoomRidField;
             }
             set {
-                if ((object.ReferenceEquals(this.pBookingStatusField, value) != true)) {
-                    this.pBookingStatusField = value;
-                    this.RaisePropertyChanged("pBookingStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pCheckInDate {
-            get {
-                return this.pCheckInDateField;
-            }
-            set {
-                if ((this.pCheckInDateField.Equals(value) != true)) {
-                    this.pCheckInDateField = value;
-                    this.RaisePropertyChanged("pCheckInDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pConfirmNo {
-            get {
-                return this.pConfirmNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pConfirmNoField, value) != true)) {
-                    this.pConfirmNoField = value;
-                    this.RaisePropertyChanged("pConfirmNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pDate {
-            get {
-                return this.pDateField;
-            }
-            set {
-                if ((this.pDateField.Equals(value) != true)) {
-                    this.pDateField = value;
-                    this.RaisePropertyChanged("pDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pDebitAgentCodeIn {
-            get {
-                return this.pDebitAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pDebitAgentCodeInField, value) != true)) {
-                    this.pDebitAgentCodeInField = value;
-                    this.RaisePropertyChanged("pDebitAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pDebitCounterRid {
-            get {
-                return this.pDebitCounterRidField;
-            }
-            set {
-                if ((this.pDebitCounterRidField.Equals(value) != true)) {
-                    this.pDebitCounterRidField = value;
-                    this.RaisePropertyChanged("pDebitCounterRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pFollowUpDeptCd {
-            get {
-                return this.pFollowUpDeptCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pFollowUpDeptCdField, value) != true)) {
-                    this.pFollowUpDeptCdField = value;
-                    this.RaisePropertyChanged("pFollowUpDeptCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGetKeyMethod {
-            get {
-                return this.pGetKeyMethodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGetKeyMethodField, value) != true)) {
-                    this.pGetKeyMethodField = value;
-                    this.RaisePropertyChanged("pGetKeyMethod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGetKeyPasscode {
-            get {
-                return this.pGetKeyPasscodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGetKeyPasscodeField, value) != true)) {
-                    this.pGetKeyPasscodeField = value;
-                    this.RaisePropertyChanged("pGetKeyPasscode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> pHasClientGetKey {
-            get {
-                return this.pHasClientGetKeyField;
-            }
-            set {
-                if ((this.pHasClientGetKeyField.Equals(value) != true)) {
-                    this.pHasClientGetKeyField = value;
-                    this.RaisePropertyChanged("pHasClientGetKey");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pHotelBookingRID {
-            get {
-                return this.pHotelBookingRIDField;
-            }
-            set {
-                if ((this.pHotelBookingRIDField.Equals(value) != true)) {
-                    this.pHotelBookingRIDField = value;
-                    this.RaisePropertyChanged("pHotelBookingRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pHotelRid {
-            get {
-                return this.pHotelRidField;
-            }
-            set {
-                if ((this.pHotelRidField.Equals(value) != true)) {
-                    this.pHotelRidField = value;
-                    this.RaisePropertyChanged("pHotelRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pNote {
-            get {
-                return this.pNoteField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pNoteField, value) != true)) {
-                    this.pNoteField = value;
-                    this.RaisePropertyChanged("pNote");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pOrderNo {
-            get {
-                return this.pOrderNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pOrderNoField, value) != true)) {
-                    this.pOrderNoField = value;
-                    this.RaisePropertyChanged("pOrderNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pReceiptNo {
-            get {
-                return this.pReceiptNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pReceiptNoField, value) != true)) {
-                    this.pReceiptNoField = value;
-                    this.RaisePropertyChanged("pReceiptNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRequestAgentCodeIn {
-            get {
-                return this.pRequestAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRequestAgentCodeInField, value) != true)) {
-                    this.pRequestAgentCodeInField = value;
-                    this.RaisePropertyChanged("pRequestAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRequestDeptCd {
-            get {
-                return this.pRequestDeptCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRequestDeptCdField, value) != true)) {
-                    this.pRequestDeptCdField = value;
-                    this.RaisePropertyChanged("pRequestDeptCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRoomBookingRID {
-            get {
-                return this.pRoomBookingRIDField;
-            }
-            set {
-                if ((this.pRoomBookingRIDField.Equals(value) != true)) {
-                    this.pRoomBookingRIDField = value;
-                    this.RaisePropertyChanged("pRoomBookingRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRoomNo {
-            get {
-                return this.pRoomNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRoomNoField, value) != true)) {
-                    this.pRoomNoField = value;
-                    this.RaisePropertyChanged("pRoomNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRoomRid {
-            get {
-                return this.pRoomRidField;
-            }
-            set {
-                if ((this.pRoomRidField.Equals(value) != true)) {
-                    this.pRoomRidField = value;
-                    this.RaisePropertyChanged("pRoomRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRoomSerialNo {
-            get {
-                return this.pRoomSerialNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRoomSerialNoField, value) != true)) {
-                    this.pRoomSerialNoField = value;
-                    this.RaisePropertyChanged("pRoomSerialNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSort {
-            get {
-                return this.pSortField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pSortField, value) != true)) {
-                    this.pSortField = value;
-                    this.RaisePropertyChanged("pSort");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTravelPkgRid {
-            get {
-                return this.pTravelPkgRidField;
-            }
-            set {
-                if ((this.pTravelPkgRidField.Equals(value) != true)) {
-                    this.pTravelPkgRidField = value;
-                    this.RaisePropertyChanged("pTravelPkgRid");
+                if ((this.pBookingRoomRidField.Equals(value) != true)) {
+                    this.pBookingRoomRidField = value;
+                    this.RaisePropertyChanged("pBookingRoomRid");
                 }
             }
         }
@@ -3112,6 +2880,272 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.pDepartmentCodeField, value) != true)) {
                     this.pDepartmentCodeField = value;
                     this.RaisePropertyChanged("pDepartmentCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetUsr_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class SetTaskSheetUsr_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetTaskSheetUsrLstResult[] pDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetTaskSheetUsrLstResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsrLstResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class GetTaskSheetUsrLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCrtByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTaskSheetRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUsrRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCrtByName {
+            get {
+                return this.wCrtByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
+                    this.wCrtByNameField = value;
+                    this.RaisePropertyChanged("wCrtByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCd {
+            get {
+                return this.wDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCdField, value) != true)) {
+                    this.wDeptCdField = value;
+                    this.RaisePropertyChanged("wDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTaskSheetRid {
+            get {
+                return this.wTaskSheetRidField;
+            }
+            set {
+                if ((this.wTaskSheetRidField.Equals(value) != true)) {
+                    this.wTaskSheetRidField = value;
+                    this.RaisePropertyChanged("wTaskSheetRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrName {
+            get {
+                return this.wUsrNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrNameField, value) != true)) {
+                    this.wUsrNameField = value;
+                    this.RaisePropertyChanged("wUsrName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUsrRid {
+            get {
+                return this.wUsrRidField;
+            }
+            set {
+                if ((this.wUsrRidField.Equals(value) != true)) {
+                    this.wUsrRidField = value;
+                    this.RaisePropertyChanged("wUsrRid");
                 }
             }
         }
@@ -4791,12 +4825,15 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetType_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsr_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsrLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDeptFollowUser_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRp))]
@@ -4812,7 +4849,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingDetails_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoute_ShareRp))]
@@ -5035,12 +5072,15 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetLst_Base_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetTypeLst_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetType_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsr_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTaskSheetUsrLstRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDeptFollowUser_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetTravelPackageList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSHistory_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRp))]
@@ -5056,7 +5096,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingDetails_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoute_ShareRp))]
@@ -5702,6 +5742,52 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsr_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetTaskSheetUsr_ShareRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.SetTaskSheetUsrResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.SetTaskSheetUsrResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTaskSheetUsrLstRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetTaskSheetUsrLstRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetTaskSheetUsrLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetTaskSheetUsrLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRestaurantSettingByName_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetRestaurantSettingByName_ShareRp : CRM.Share.ShareService.BaseListRp {
@@ -5826,6 +5912,29 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Share.ShareService.GetAgentSMSPreferenceResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSSendToSunPeopleRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSSendToSunPeopleRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetSMSSendToSunPeopleResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetSMSSendToSunPeopleResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -6185,15 +6294,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingDetails_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRid_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingDetails_ShareRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetRoomBookingRefNoByRid_ShareRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Share.ShareService.GetRoomBookingDetails_ShareResult[] wLstField;
+        private CRM.Share.ShareService.GetRoomBookingRefNoByRidResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Share.ShareService.GetRoomBookingDetails_ShareResult[] wLst {
+        public CRM.Share.ShareService.GetRoomBookingRefNoByRidResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -11072,7 +11181,13 @@ namespace CRM.Share.ShareService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPrivateTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -11137,6 +11252,19 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDept {
+            get {
+                return this.wDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptField, value) != true)) {
+                    this.wDeptField = value;
+                    this.RaisePropertyChanged("wDept");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wPrivateTel {
             get {
                 return this.wPrivateTelField;
@@ -11145,6 +11273,19 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.wPrivateTelField, value) != true)) {
                     this.wPrivateTelField = value;
                     this.RaisePropertyChanged("wPrivateTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
                 }
             }
         }
@@ -14689,6 +14830,195 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTaskSheetUsrResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class SetTaskSheetUsrResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTaskSheetRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUsrRidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCd {
+            get {
+                return this.wDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCdField, value) != true)) {
+                    this.wDeptCdField = value;
+                    this.RaisePropertyChanged("wDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTaskSheetRid {
+            get {
+                return this.wTaskSheetRidField;
+            }
+            set {
+                if ((this.wTaskSheetRidField.Equals(value) != true)) {
+                    this.wTaskSheetRidField = value;
+                    this.RaisePropertyChanged("wTaskSheetRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUsrRid {
+            get {
+                return this.wUsrRidField;
+            }
+            set {
+                if ((this.wUsrRidField.Equals(value) != true)) {
+                    this.wUsrRidField = value;
+                    this.RaisePropertyChanged("wUsrRid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRestaurantSettingByName_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
     public partial class GetRestaurantSettingByName_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -15615,6 +15945,51 @@ namespace CRM.Share.ShareService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSMSSendToSunPeopleResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class GetSMSSendToSunPeopleResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wADAccountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wADAccount {
+            get {
+                return this.wADAccountField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wADAccountField, value) != true)) {
+                    this.wADAccountField = value;
+                    this.RaisePropertyChanged("wADAccount");
                 }
             }
         }
@@ -17880,285 +18255,21 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingDetails_ShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRidResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingDetails_ShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRoomBookingRefNoByRidResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<bool> IsExtensionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wActualTotalAmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wAdditionalFeeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wAllotmentGroupRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAllotmentNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wApprovalAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAssBookerTelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAsstBookerField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAsstBookerEmailField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wBedTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wBedTypeCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wBookingStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wCallCustomerField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wCancelByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wCancelDebitDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wCancelDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCancelReasonCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCashReceiptNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCashTransferReceiptNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wClientField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wConfirmationNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCounterRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCreatedByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCurrencyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wDayOfStayField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wDebitCounterRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wDeptFollwedCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wDisplayAgencyHotelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wEndtDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wEventCodeRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGetKeyMethodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGetKeyMethodCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGetKeyPasscodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wHasClientGetKeyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wHasStaffGetKeyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wHotelBookingRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wHotelNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wHotelRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wHotelRoomNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wHotelRoomRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIncludeBreakfastField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsBaseField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsCleaningField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsConnectedRoomField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsConsignedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wNoteRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wOrderNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wOtherReasonField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wOwnerAuthTelephoneField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPaymentMethodField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wPaymentMethodCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wQuickCollectKeyField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wReGetKeyDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wReceiptNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
+        private long wBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wReqCounterRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wReqDepartmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wReqUserRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRequestNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wRequestRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRoomBoookingStatusNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRoomExpenseStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wRoomNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wRoomSMSSentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wSameFloorField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wSeqNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wSmsCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wStaffFollwedRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wStaffTelephoneField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wStartDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalAmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalCostField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wTravelAgencyRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wTravelPkgRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUnqualifiedRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wUseAgencyAllotmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wUseExtraAllotmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wUseMemberCardField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wUseUpAllotmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wVoucherNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wWarmReminderSMSField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -18167,19 +18278,6 @@ namespace CRM.Share.ShareService {
             }
             set {
                 this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<bool> IsExtension {
-            get {
-                return this.IsExtensionField;
-            }
-            set {
-                if ((this.IsExtensionField.Equals(value) != true)) {
-                    this.IsExtensionField = value;
-                    this.RaisePropertyChanged("IsExtension");
-                }
             }
         }
         
@@ -18197,742 +18295,14 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wActualTotalAmount {
+        public long wBookingRid {
             get {
-                return this.wActualTotalAmountField;
+                return this.wBookingRidField;
             }
             set {
-                if ((this.wActualTotalAmountField.Equals(value) != true)) {
-                    this.wActualTotalAmountField = value;
-                    this.RaisePropertyChanged("wActualTotalAmount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wAdditionalFee {
-            get {
-                return this.wAdditionalFeeField;
-            }
-            set {
-                if ((this.wAdditionalFeeField.Equals(value) != true)) {
-                    this.wAdditionalFeeField = value;
-                    this.RaisePropertyChanged("wAdditionalFee");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wAllotmentGroupRid {
-            get {
-                return this.wAllotmentGroupRidField;
-            }
-            set {
-                if ((this.wAllotmentGroupRidField.Equals(value) != true)) {
-                    this.wAllotmentGroupRidField = value;
-                    this.RaisePropertyChanged("wAllotmentGroupRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAllotmentName {
-            get {
-                return this.wAllotmentNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAllotmentNameField, value) != true)) {
-                    this.wAllotmentNameField = value;
-                    this.RaisePropertyChanged("wAllotmentName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wApprovalAgentCodeIn {
-            get {
-                return this.wApprovalAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wApprovalAgentCodeInField, value) != true)) {
-                    this.wApprovalAgentCodeInField = value;
-                    this.RaisePropertyChanged("wApprovalAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAssBookerTel {
-            get {
-                return this.wAssBookerTelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAssBookerTelField, value) != true)) {
-                    this.wAssBookerTelField = value;
-                    this.RaisePropertyChanged("wAssBookerTel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAsstBooker {
-            get {
-                return this.wAsstBookerField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAsstBookerField, value) != true)) {
-                    this.wAsstBookerField = value;
-                    this.RaisePropertyChanged("wAsstBooker");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAsstBookerEmail {
-            get {
-                return this.wAsstBookerEmailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAsstBookerEmailField, value) != true)) {
-                    this.wAsstBookerEmailField = value;
-                    this.RaisePropertyChanged("wAsstBookerEmail");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wBedType {
-            get {
-                return this.wBedTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wBedTypeField, value) != true)) {
-                    this.wBedTypeField = value;
-                    this.RaisePropertyChanged("wBedType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wBedTypeCode {
-            get {
-                return this.wBedTypeCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wBedTypeCodeField, value) != true)) {
-                    this.wBedTypeCodeField = value;
-                    this.RaisePropertyChanged("wBedTypeCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wBookingStatus {
-            get {
-                return this.wBookingStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wBookingStatusField, value) != true)) {
-                    this.wBookingStatusField = value;
-                    this.RaisePropertyChanged("wBookingStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wCallCustomer {
-            get {
-                return this.wCallCustomerField;
-            }
-            set {
-                if ((this.wCallCustomerField.Equals(value) != true)) {
-                    this.wCallCustomerField = value;
-                    this.RaisePropertyChanged("wCallCustomer");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wCancelBy {
-            get {
-                return this.wCancelByField;
-            }
-            set {
-                if ((this.wCancelByField.Equals(value) != true)) {
-                    this.wCancelByField = value;
-                    this.RaisePropertyChanged("wCancelBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wCancelDebitDt {
-            get {
-                return this.wCancelDebitDtField;
-            }
-            set {
-                if ((this.wCancelDebitDtField.Equals(value) != true)) {
-                    this.wCancelDebitDtField = value;
-                    this.RaisePropertyChanged("wCancelDebitDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wCancelDt {
-            get {
-                return this.wCancelDtField;
-            }
-            set {
-                if ((this.wCancelDtField.Equals(value) != true)) {
-                    this.wCancelDtField = value;
-                    this.RaisePropertyChanged("wCancelDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCancelReasonCd {
-            get {
-                return this.wCancelReasonCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCancelReasonCdField, value) != true)) {
-                    this.wCancelReasonCdField = value;
-                    this.RaisePropertyChanged("wCancelReasonCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCashReceiptNo {
-            get {
-                return this.wCashReceiptNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCashReceiptNoField, value) != true)) {
-                    this.wCashReceiptNoField = value;
-                    this.RaisePropertyChanged("wCashReceiptNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCashTransferReceiptNo {
-            get {
-                return this.wCashTransferReceiptNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCashTransferReceiptNoField, value) != true)) {
-                    this.wCashTransferReceiptNoField = value;
-                    this.RaisePropertyChanged("wCashTransferReceiptNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wClient {
-            get {
-                return this.wClientField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wClientField, value) != true)) {
-                    this.wClientField = value;
-                    this.RaisePropertyChanged("wClient");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wConfirmationNo {
-            get {
-                return this.wConfirmationNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wConfirmationNoField, value) != true)) {
-                    this.wConfirmationNoField = value;
-                    this.RaisePropertyChanged("wConfirmationNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCounterRid {
-            get {
-                return this.wCounterRidField;
-            }
-            set {
-                if ((this.wCounterRidField.Equals(value) != true)) {
-                    this.wCounterRidField = value;
-                    this.RaisePropertyChanged("wCounterRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCreatedByCName {
-            get {
-                return this.wCreatedByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCreatedByCNameField, value) != true)) {
-                    this.wCreatedByCNameField = value;
-                    this.RaisePropertyChanged("wCreatedByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCurrCode {
-            get {
-                return this.wCurrCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
-                    this.wCurrCodeField = value;
-                    this.RaisePropertyChanged("wCurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCurrency {
-            get {
-                return this.wCurrencyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCurrencyField, value) != true)) {
-                    this.wCurrencyField = value;
-                    this.RaisePropertyChanged("wCurrency");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wDayOfStay {
-            get {
-                return this.wDayOfStayField;
-            }
-            set {
-                if ((this.wDayOfStayField.Equals(value) != true)) {
-                    this.wDayOfStayField = value;
-                    this.RaisePropertyChanged("wDayOfStay");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wDebitCounterRid {
-            get {
-                return this.wDebitCounterRidField;
-            }
-            set {
-                if ((this.wDebitCounterRidField.Equals(value) != true)) {
-                    this.wDebitCounterRidField = value;
-                    this.RaisePropertyChanged("wDebitCounterRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wDeptFollwedCd {
-            get {
-                return this.wDeptFollwedCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wDeptFollwedCdField, value) != true)) {
-                    this.wDeptFollwedCdField = value;
-                    this.RaisePropertyChanged("wDeptFollwedCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wDisplayAgencyHotel {
-            get {
-                return this.wDisplayAgencyHotelField;
-            }
-            set {
-                if ((this.wDisplayAgencyHotelField.Equals(value) != true)) {
-                    this.wDisplayAgencyHotelField = value;
-                    this.RaisePropertyChanged("wDisplayAgencyHotel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wEndtDate {
-            get {
-                return this.wEndtDateField;
-            }
-            set {
-                if ((this.wEndtDateField.Equals(value) != true)) {
-                    this.wEndtDateField = value;
-                    this.RaisePropertyChanged("wEndtDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wEventCodeRid {
-            get {
-                return this.wEventCodeRidField;
-            }
-            set {
-                if ((this.wEventCodeRidField.Equals(value) != true)) {
-                    this.wEventCodeRidField = value;
-                    this.RaisePropertyChanged("wEventCodeRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGetKeyMethod {
-            get {
-                return this.wGetKeyMethodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGetKeyMethodField, value) != true)) {
-                    this.wGetKeyMethodField = value;
-                    this.RaisePropertyChanged("wGetKeyMethod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGetKeyMethodCode {
-            get {
-                return this.wGetKeyMethodCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGetKeyMethodCodeField, value) != true)) {
-                    this.wGetKeyMethodCodeField = value;
-                    this.RaisePropertyChanged("wGetKeyMethodCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGetKeyPasscode {
-            get {
-                return this.wGetKeyPasscodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wGetKeyPasscodeField, value) != true)) {
-                    this.wGetKeyPasscodeField = value;
-                    this.RaisePropertyChanged("wGetKeyPasscode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wHasClientGetKey {
-            get {
-                return this.wHasClientGetKeyField;
-            }
-            set {
-                if ((this.wHasClientGetKeyField.Equals(value) != true)) {
-                    this.wHasClientGetKeyField = value;
-                    this.RaisePropertyChanged("wHasClientGetKey");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wHasStaffGetKey {
-            get {
-                return this.wHasStaffGetKeyField;
-            }
-            set {
-                if ((this.wHasStaffGetKeyField.Equals(value) != true)) {
-                    this.wHasStaffGetKeyField = value;
-                    this.RaisePropertyChanged("wHasStaffGetKey");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wHotelBookingRid {
-            get {
-                return this.wHotelBookingRidField;
-            }
-            set {
-                if ((this.wHotelBookingRidField.Equals(value) != true)) {
-                    this.wHotelBookingRidField = value;
-                    this.RaisePropertyChanged("wHotelBookingRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wHotelName {
-            get {
-                return this.wHotelNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wHotelNameField, value) != true)) {
-                    this.wHotelNameField = value;
-                    this.RaisePropertyChanged("wHotelName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wHotelRid {
-            get {
-                return this.wHotelRidField;
-            }
-            set {
-                if ((this.wHotelRidField.Equals(value) != true)) {
-                    this.wHotelRidField = value;
-                    this.RaisePropertyChanged("wHotelRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wHotelRoomName {
-            get {
-                return this.wHotelRoomNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wHotelRoomNameField, value) != true)) {
-                    this.wHotelRoomNameField = value;
-                    this.RaisePropertyChanged("wHotelRoomName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wHotelRoomRid {
-            get {
-                return this.wHotelRoomRidField;
-            }
-            set {
-                if ((this.wHotelRoomRidField.Equals(value) != true)) {
-                    this.wHotelRoomRidField = value;
-                    this.RaisePropertyChanged("wHotelRoomRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIncludeBreakfast {
-            get {
-                return this.wIncludeBreakfastField;
-            }
-            set {
-                if ((this.wIncludeBreakfastField.Equals(value) != true)) {
-                    this.wIncludeBreakfastField = value;
-                    this.RaisePropertyChanged("wIncludeBreakfast");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsBase {
-            get {
-                return this.wIsBaseField;
-            }
-            set {
-                if ((this.wIsBaseField.Equals(value) != true)) {
-                    this.wIsBaseField = value;
-                    this.RaisePropertyChanged("wIsBase");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsCleaning {
-            get {
-                return this.wIsCleaningField;
-            }
-            set {
-                if ((this.wIsCleaningField.Equals(value) != true)) {
-                    this.wIsCleaningField = value;
-                    this.RaisePropertyChanged("wIsCleaning");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsConnectedRoom {
-            get {
-                return this.wIsConnectedRoomField;
-            }
-            set {
-                if ((this.wIsConnectedRoomField.Equals(value) != true)) {
-                    this.wIsConnectedRoomField = value;
-                    this.RaisePropertyChanged("wIsConnectedRoom");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsConsigned {
-            get {
-                return this.wIsConsignedField;
-            }
-            set {
-                if ((this.wIsConsignedField.Equals(value) != true)) {
-                    this.wIsConsignedField = value;
-                    this.RaisePropertyChanged("wIsConsigned");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wNoteRemark {
-            get {
-                return this.wNoteRemarkField;
-            }
-            set {
-                if ((this.wNoteRemarkField.Equals(value) != true)) {
-                    this.wNoteRemarkField = value;
-                    this.RaisePropertyChanged("wNoteRemark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wOrderNo {
-            get {
-                return this.wOrderNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wOrderNoField, value) != true)) {
-                    this.wOrderNoField = value;
-                    this.RaisePropertyChanged("wOrderNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wOtherReason {
-            get {
-                return this.wOtherReasonField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wOtherReasonField, value) != true)) {
-                    this.wOtherReasonField = value;
-                    this.RaisePropertyChanged("wOtherReason");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wOwnerAuthTelephone {
-            get {
-                return this.wOwnerAuthTelephoneField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wOwnerAuthTelephoneField, value) != true)) {
-                    this.wOwnerAuthTelephoneField = value;
-                    this.RaisePropertyChanged("wOwnerAuthTelephone");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPaymentMethod {
-            get {
-                return this.wPaymentMethodField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPaymentMethodField, value) != true)) {
-                    this.wPaymentMethodField = value;
-                    this.RaisePropertyChanged("wPaymentMethod");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wPaymentMethodCode {
-            get {
-                return this.wPaymentMethodCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wPaymentMethodCodeField, value) != true)) {
-                    this.wPaymentMethodCodeField = value;
-                    this.RaisePropertyChanged("wPaymentMethodCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wQuickCollectKey {
-            get {
-                return this.wQuickCollectKeyField;
-            }
-            set {
-                if ((this.wQuickCollectKeyField.Equals(value) != true)) {
-                    this.wQuickCollectKeyField = value;
-                    this.RaisePropertyChanged("wQuickCollectKey");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wReGetKeyDate {
-            get {
-                return this.wReGetKeyDateField;
-            }
-            set {
-                if ((this.wReGetKeyDateField.Equals(value) != true)) {
-                    this.wReGetKeyDateField = value;
-                    this.RaisePropertyChanged("wReGetKeyDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wReceiptNo {
-            get {
-                return this.wReceiptNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wReceiptNoField, value) != true)) {
-                    this.wReceiptNoField = value;
-                    this.RaisePropertyChanged("wReceiptNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRecordCount {
-            get {
-                return this.wRecordCountField;
-            }
-            set {
-                if ((this.wRecordCountField.Equals(value) != true)) {
-                    this.wRecordCountField = value;
-                    this.RaisePropertyChanged("wRecordCount");
+                if ((this.wBookingRidField.Equals(value) != true)) {
+                    this.wBookingRidField = value;
+                    this.RaisePropertyChanged("wBookingRid");
                 }
             }
         }
@@ -18946,409 +18316,6 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
                     this.wRefNoField = value;
                     this.RaisePropertyChanged("wRefNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRemark {
-            get {
-                return this.wRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
-                    this.wRemarkField = value;
-                    this.RaisePropertyChanged("wRemark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wReqCounterRid {
-            get {
-                return this.wReqCounterRidField;
-            }
-            set {
-                if ((this.wReqCounterRidField.Equals(value) != true)) {
-                    this.wReqCounterRidField = value;
-                    this.RaisePropertyChanged("wReqCounterRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wReqDepartment {
-            get {
-                return this.wReqDepartmentField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wReqDepartmentField, value) != true)) {
-                    this.wReqDepartmentField = value;
-                    this.RaisePropertyChanged("wReqDepartment");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wReqUserRid {
-            get {
-                return this.wReqUserRidField;
-            }
-            set {
-                if ((this.wReqUserRidField.Equals(value) != true)) {
-                    this.wReqUserRidField = value;
-                    this.RaisePropertyChanged("wReqUserRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRequestNo {
-            get {
-                return this.wRequestNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRequestNoField, value) != true)) {
-                    this.wRequestNoField = value;
-                    this.RaisePropertyChanged("wRequestNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wRequestRid {
-            get {
-                return this.wRequestRidField;
-            }
-            set {
-                if ((this.wRequestRidField.Equals(value) != true)) {
-                    this.wRequestRidField = value;
-                    this.RaisePropertyChanged("wRequestRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRoomBoookingStatusName {
-            get {
-                return this.wRoomBoookingStatusNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRoomBoookingStatusNameField, value) != true)) {
-                    this.wRoomBoookingStatusNameField = value;
-                    this.RaisePropertyChanged("wRoomBoookingStatusName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRoomExpenseState {
-            get {
-                return this.wRoomExpenseStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRoomExpenseStateField, value) != true)) {
-                    this.wRoomExpenseStateField = value;
-                    this.RaisePropertyChanged("wRoomExpenseState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wRoomNo {
-            get {
-                return this.wRoomNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wRoomNoField, value) != true)) {
-                    this.wRoomNoField = value;
-                    this.RaisePropertyChanged("wRoomNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wRoomSMSSent {
-            get {
-                return this.wRoomSMSSentField;
-            }
-            set {
-                if ((this.wRoomSMSSentField.Equals(value) != true)) {
-                    this.wRoomSMSSentField = value;
-                    this.RaisePropertyChanged("wRoomSMSSent");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wSameFloor {
-            get {
-                return this.wSameFloorField;
-            }
-            set {
-                if ((this.wSameFloorField.Equals(value) != true)) {
-                    this.wSameFloorField = value;
-                    this.RaisePropertyChanged("wSameFloor");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wSeqNo {
-            get {
-                return this.wSeqNoField;
-            }
-            set {
-                if ((this.wSeqNoField.Equals(value) != true)) {
-                    this.wSeqNoField = value;
-                    this.RaisePropertyChanged("wSeqNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wSmsCount {
-            get {
-                return this.wSmsCountField;
-            }
-            set {
-                if ((this.wSmsCountField.Equals(value) != true)) {
-                    this.wSmsCountField = value;
-                    this.RaisePropertyChanged("wSmsCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wStaffFollwedRid {
-            get {
-                return this.wStaffFollwedRidField;
-            }
-            set {
-                if ((this.wStaffFollwedRidField.Equals(value) != true)) {
-                    this.wStaffFollwedRidField = value;
-                    this.RaisePropertyChanged("wStaffFollwedRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wStaffTelephone {
-            get {
-                return this.wStaffTelephoneField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wStaffTelephoneField, value) != true)) {
-                    this.wStaffTelephoneField = value;
-                    this.RaisePropertyChanged("wStaffTelephone");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wStartDate {
-            get {
-                return this.wStartDateField;
-            }
-            set {
-                if ((this.wStartDateField.Equals(value) != true)) {
-                    this.wStartDateField = value;
-                    this.RaisePropertyChanged("wStartDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
-            get {
-                return this.wStatusField;
-            }
-            set {
-                if ((this.wStatusField.Equals(value) != true)) {
-                    this.wStatusField = value;
-                    this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalAmount {
-            get {
-                return this.wTotalAmountField;
-            }
-            set {
-                if ((this.wTotalAmountField.Equals(value) != true)) {
-                    this.wTotalAmountField = value;
-                    this.RaisePropertyChanged("wTotalAmount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalCost {
-            get {
-                return this.wTotalCostField;
-            }
-            set {
-                if ((this.wTotalCostField.Equals(value) != true)) {
-                    this.wTotalCostField = value;
-                    this.RaisePropertyChanged("wTotalCost");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wTravelAgencyRid {
-            get {
-                return this.wTravelAgencyRidField;
-            }
-            set {
-                if ((this.wTravelAgencyRidField.Equals(value) != true)) {
-                    this.wTravelAgencyRidField = value;
-                    this.RaisePropertyChanged("wTravelAgencyRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wTravelPkgRid {
-            get {
-                return this.wTravelPkgRidField;
-            }
-            set {
-                if ((this.wTravelPkgRidField.Equals(value) != true)) {
-                    this.wTravelPkgRidField = value;
-                    this.RaisePropertyChanged("wTravelPkgRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUnqualifiedRid {
-            get {
-                return this.wUnqualifiedRidField;
-            }
-            set {
-                if ((this.wUnqualifiedRidField.Equals(value) != true)) {
-                    this.wUnqualifiedRidField = value;
-                    this.RaisePropertyChanged("wUnqualifiedRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpdByCName {
-            get {
-                return this.wUpdByCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
-                    this.wUpdByCNameField = value;
-                    this.RaisePropertyChanged("wUpdByCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wUseAgencyAllotment {
-            get {
-                return this.wUseAgencyAllotmentField;
-            }
-            set {
-                if ((this.wUseAgencyAllotmentField.Equals(value) != true)) {
-                    this.wUseAgencyAllotmentField = value;
-                    this.RaisePropertyChanged("wUseAgencyAllotment");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wUseExtraAllotment {
-            get {
-                return this.wUseExtraAllotmentField;
-            }
-            set {
-                if ((this.wUseExtraAllotmentField.Equals(value) != true)) {
-                    this.wUseExtraAllotmentField = value;
-                    this.RaisePropertyChanged("wUseExtraAllotment");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wUseMemberCard {
-            get {
-                return this.wUseMemberCardField;
-            }
-            set {
-                if ((this.wUseMemberCardField.Equals(value) != true)) {
-                    this.wUseMemberCardField = value;
-                    this.RaisePropertyChanged("wUseMemberCard");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wUseUpAllotment {
-            get {
-                return this.wUseUpAllotmentField;
-            }
-            set {
-                if ((this.wUseUpAllotmentField.Equals(value) != true)) {
-                    this.wUseUpAllotmentField = value;
-                    this.RaisePropertyChanged("wUseUpAllotment");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wVoucherNo {
-            get {
-                return this.wVoucherNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wVoucherNoField, value) != true)) {
-                    this.wVoucherNoField = value;
-                    this.RaisePropertyChanged("wVoucherNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wWarmReminderSMS {
-            get {
-                return this.wWarmReminderSMSField;
-            }
-            set {
-                if ((this.wWarmReminderSMSField.Equals(value) != true)) {
-                    this.wWarmReminderSMSField = value;
-                    this.RaisePropertyChanged("wWarmReminderSMS");
                 }
             }
         }
@@ -20343,83 +19310,6 @@ namespace CRM.Share.ShareService {
         }
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomQueryLstByTargetGroup_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
-    [System.SerializableAttribute()]
-    public partial class GetCustomQueryLstByTargetGroup_ShareRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pQueryCategoryField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTargetGroupTableField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTargetGroupTableRidField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pQueryCategory {
-            get {
-                return this.pQueryCategoryField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pQueryCategoryField, value) != true)) {
-                    this.pQueryCategoryField = value;
-                    this.RaisePropertyChanged("pQueryCategory");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTargetGroupTable {
-            get {
-                return this.pTargetGroupTableField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTargetGroupTableField, value) != true)) {
-                    this.pTargetGroupTableField = value;
-                    this.RaisePropertyChanged("pTargetGroupTable");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTargetGroupTableRid {
-            get {
-                return this.pTargetGroupTableRidField;
-            }
-            set {
-                if ((this.pTargetGroupTableRidField.Equals(value) != true)) {
-                    this.pTargetGroupTableRidField = value;
-                    this.RaisePropertyChanged("pTargetGroupTableRid");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ShareService.IShareService")]
     public interface IShareService {
@@ -20606,6 +19496,18 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetType", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetTypeResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetType_ShareRp> GetTaskSheetTypeAsync(CRM.Share.ShareService.GetTaskSheetType_ShareRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheetUsr", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetUsrResponse")]
+        CRM.Share.ShareService.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/SetTaskSheetUsr", ReplyAction="http://tempuri.org/IShareService/SetTaskSheetUsrResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsr_ShareRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetUsrLst", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetUsrLstResponse")]
+        CRM.Share.ShareService.GetTaskSheetUsrLstRp GetTaskSheetUsrLst(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetTaskSheetUsrLst", ReplyAction="http://tempuri.org/IShareService/GetTaskSheetUsrLstResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsrLstRp> GetTaskSheetUsrLstAsync(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRestaurantSettingByName", ReplyAction="http://tempuri.org/IShareService/GetRestaurantSettingByNameResponse")]
         CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp GetRestaurantSettingByName(CRM.Share.ShareService.GetRestaurantSettingByName_ShareRt pRt);
         
@@ -20641,6 +19543,12 @@ namespace CRM.Share.ShareService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentSMSPreference", ReplyAction="http://tempuri.org/IShareService/GetAgentSMSPreferenceResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentSMSPreferenceRp> GetAgentSMSPreferenceAsync(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSSendToSunPeople", ReplyAction="http://tempuri.org/IShareService/GetSMSSendToSunPeopleResponse")]
+        CRM.Share.ShareService.GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(CRM.Share.ShareService.GetSMSSendToSunPeopleRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSSendToSunPeople", ReplyAction="http://tempuri.org/IShareService/GetSMSSendToSunPeopleResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSSendToSunPeopleRp> GetSMSSendToSunPeopleAsync(CRM.Share.ShareService.GetSMSSendToSunPeopleRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetEventCodeList", ReplyAction="http://tempuri.org/IShareService/GetEventCodeListResponse")]
         CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt);
@@ -20750,11 +19658,11 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetBooking", ReplyAction="http://tempuri.org/IShareService/GetBookingResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetBooking_ShareRp> GetBookingAsync(CRM.Share.ShareService.GetBooking_ShareRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingDetails", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingDetailsResponse")]
-        CRM.Share.ShareService.GetRoomBookingDetails_ShareRp GetRoomBookingDetails(CRM.Share.ShareService.GetRoomBookingDetails_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoByRid", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoByRidResponse")]
+        CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingDetails", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingDetailsResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingDetails_ShareRp> GetRoomBookingDetailsAsync(CRM.Share.ShareService.GetRoomBookingDetails_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoByRid", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoByRidResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp> GetRoomBookingRefNoByRidAsync(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestByRid", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestByRidResponse")]
         CRM.Share.ShareService.GetHotelRequestByRid_ShareRp GetHotelRequestByRid(CRM.Share.ShareService.GetHotelRequestByRid_ShareRt prt);
@@ -21036,6 +19944,22 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetTaskSheetTypeAsync(pRt);
         }
         
+        public CRM.Share.ShareService.GetTaskSheetUsr_ShareRp SetTaskSheetUsr(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+            return base.Channel.SetTaskSheetUsr(pRt, type);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsr_ShareRp> SetTaskSheetUsrAsync(CRM.Share.ShareService.SetTaskSheetUsr_ShareRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
+            return base.Channel.SetTaskSheetUsrAsync(pRt, type);
+        }
+        
+        public CRM.Share.ShareService.GetTaskSheetUsrLstRp GetTaskSheetUsrLst(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt) {
+            return base.Channel.GetTaskSheetUsrLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetTaskSheetUsrLstRp> GetTaskSheetUsrLstAsync(CRM.Share.ShareService.GetTaskSheetUsrLstRt pRt) {
+            return base.Channel.GetTaskSheetUsrLstAsync(pRt);
+        }
+        
         public CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp GetRestaurantSettingByName(CRM.Share.ShareService.GetRestaurantSettingByName_ShareRt pRt) {
             return base.Channel.GetRestaurantSettingByName(pRt);
         }
@@ -21082,6 +20006,14 @@ namespace CRM.Share.ShareService {
         
         public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentSMSPreferenceRp> GetAgentSMSPreferenceAsync(CRM.Share.ShareService.GetAgentSMSPreferenceRt pRt) {
             return base.Channel.GetAgentSMSPreferenceAsync(pRt);
+        }
+        
+        public CRM.Share.ShareService.GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(CRM.Share.ShareService.GetSMSSendToSunPeopleRt pRt) {
+            return base.Channel.GetSMSSendToSunPeople(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSSendToSunPeopleRp> GetSMSSendToSunPeopleAsync(CRM.Share.ShareService.GetSMSSendToSunPeopleRt pRt) {
+            return base.Channel.GetSMSSendToSunPeopleAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt) {
@@ -21228,12 +20160,12 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetBookingAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetRoomBookingDetails_ShareRp GetRoomBookingDetails(CRM.Share.ShareService.GetRoomBookingDetails_ShareRt pRt) {
-            return base.Channel.GetRoomBookingDetails(pRt);
+        public CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt) {
+            return base.Channel.GetRoomBookingRefNoByRid(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingDetails_ShareRp> GetRoomBookingDetailsAsync(CRM.Share.ShareService.GetRoomBookingDetails_ShareRt pRt) {
-            return base.Channel.GetRoomBookingDetailsAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp> GetRoomBookingRefNoByRidAsync(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt) {
+            return base.Channel.GetRoomBookingRefNoByRidAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetHotelRequestByRid_ShareRp GetHotelRequestByRid(CRM.Share.ShareService.GetHotelRequestByRid_ShareRt prt) {

@@ -93,7 +93,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Rectangle Width="20" Height="{Binding BarHeight}" HorizontalAlignment="Center" Margin="5,0,0,0" Fill="{Binding BarColor}">
+                            <Rectangle Width="20" Height="{Binding BarHeight}" HorizontalAlignment="Center" Margin="5,0,0,0" Fill="{Binding BarColor}" VerticalAlignment="Bottom">
                             </Rectangle>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

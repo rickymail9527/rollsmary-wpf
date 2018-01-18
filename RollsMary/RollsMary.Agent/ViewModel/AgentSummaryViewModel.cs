@@ -261,6 +261,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowTelNoCommand = new RelayCommand(OnShowTelNoCommand);
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
+            Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -311,6 +312,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAddressCommand { get; private set; }
 
         public RelayCommand ShowIVRStatusCommand { get; private set; }
+
+        public RelayCommand Agent_SelectionChangedCommand { get; private set; }
         private ICommand __RemarkHisListCommand;
 
         public ICommand RemarkHisListCommand {
@@ -424,6 +427,16 @@ namespace RollsMary.Agent.ViewModel {
                     __dialCommand = new RelayCommand<object>((param) => OnDialCommand(param));
                 }
                 return __dialCommand;
+            }
+        }
+
+        private ICommand __AgentAuth_SelectionChangedCommand;
+        public ICommand AgentAuth_SelectionChangedCommand {
+            get {
+                if (__AgentAuth_SelectionChangedCommand == null) {
+                    __AgentAuth_SelectionChangedCommand = new RelayCommand<GetAgentSummary_AgentAuthResult>((param) => AgentAuth_SelectionChanged(param));
+                }
+                return __AgentAuth_SelectionChangedCommand;
             }
         }
         #endregion commands
@@ -2133,7 +2146,17 @@ namespace RollsMary.Agent.ViewModel {
 
                 this.IsBusy = true;
                 //Get agent general info
-                GetAgentSummaryRp _agentSummaryRp = await __repository.GetAgentSummary(GetAgentSummaryRt);
+
+                var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
+                var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
+                    pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
+                    pType = ""
+                });
+
+                await Task.WhenAll(_Task_agentSummaryRp, _Task_agentAuthRp);
+
+                GetAgentSummaryRp _agentSummaryRp = await _Task_agentSummaryRp;
+                GetAgentAuthByCodeInRp _agentAuthRp = await _Task_agentAuthRp;
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
@@ -2159,10 +2182,7 @@ namespace RollsMary.Agent.ViewModel {
                         Load_LookUp();
                         Load_AgentTypeRatioV2(_rtn.wAgentCodeIn);
 
-                        GetAgentAuthByCodeInRp _agentAuthRp = await __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
-                            pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
-                            pType = ""
-                        });
+
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //Update IVR User
@@ -3416,6 +3436,29 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
+
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = obj.RowID;
+            UcAgentIDVM.wRefRID = obj.RowID;
+            UcAgentPassportVM.wRefRID = obj.RowID;
+            UcAgentApplicationVM.wRefRID = obj.RowID;
+            UcAgentSignatureVM.wRefRID = obj.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
+        public async void OnAgent_SelectionChanged() {
+            IsBusy = true;
+            UcAgentPhotoVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentIDVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentPassportVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentApplicationVM.wRefRID = AgentSummaryData.RowID;
+            UcAgentSignatureVM.wRefRID = AgentSummaryData.RowID;
+            UcPhotoVM = UcAgentIDVM;
+            IsBusy = false;
+        }
+
         private void EditAuthData(object pRecord) {
             var obj = (GetAgentSummary_AgentAuthResult)pRecord;
             string _helpKey = "EditAgent";
@@ -3625,7 +3668,7 @@ namespace RollsMary.Agent.ViewModel {
                         MemoryStream _ms = new MemoryStream();
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
-                        if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
+                        if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
                             BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
 
                             _ms = new MemoryStream();
@@ -3641,10 +3684,12 @@ namespace RollsMary.Agent.ViewModel {
                             var writer = new BinaryWriter(stream);
                             writer.Write(_ms.ToArray());
                         }
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
                     } catch (Exception ex) {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + ex.Message);
                     }
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 }
             }
         }
@@ -4522,6 +4567,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wDnAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wDnAgentCName") };
             GridViewColumn _Col_wBorrower = new GridViewColumn { Header = Lang.global_txtBorrower, DisplayMemberBinding = new Binding("wBorrower") };
+            GridViewColumn _Col_wRealCustName = new GridViewColumn { Header = Lang.txtHasRealCustName, DisplayMemberBinding = new Binding("wRealCustName") };
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
 
@@ -4621,11 +4667,11 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wOutstanding_V2_NS = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_NSettle") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstanding_V2_Store = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmount = new GridViewColumn { Header = Lang.wHoldIOUAmount_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstanding = new GridViewColumn { Header = Lang.wHoldIOUOutstanding_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUAmountDiff = new GridViewColumn { Header = Lang.wHoldIOUAmountDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUAmountDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wHoldIOUOutstandingDiff = new GridViewColumn { Header = Lang.wHoldIOUOutstandingDiff_10K_V2, DisplayMemberBinding = new Binding("wHoldIOUOutstandingDiff") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //Type
             GridViewColumn _Col_wIOUType = new GridViewColumn { Header = Lang.global_txtTypeCode, DisplayMemberBinding = new Binding("wIOUType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.IOUTypeLst.Options } };
@@ -7271,6 +7317,7 @@ namespace RollsMary.Agent.ViewModel {
             GridColumn _Dev_Col_wAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wAgentCName") };
             GridColumn _Dev_Col_wDnAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wDnAgentCName") };
             GridColumn _Dev_Col_wBorrower = new GridColumn { Header = Lang.global_txtBorrower, Binding = new Binding("wBorrower") };
+            GridColumn _Dev_Col_wRealCustName = new GridColumn { Header = Lang.txtHasRealCustName, Binding = new Binding("wRealCustName") };
             GridColumn _Dev_Col_wCreditDay = new GridColumn { Header = Lang.txtNumOfDay, Binding = new Binding("wCreditDay") };
             GridColumn _Dev_Col_wDaysPassed = new GridColumn { Header = Lang.wDaysPassed, Binding = new Binding("wDaysPassed") };
 
@@ -7504,6 +7551,7 @@ namespace RollsMary.Agent.ViewModel {
                     _DevGridCol.Add(_Dev_Col_wAgentCName);
                     _DevGridCol.Add(_Dev_Col_wCheckOutDateTime);
                     _DevGridCol.Add(_Dev_Col_wBorrower);
+                    _DevGridCol.Add(_Dev_Col_wRealCustName);
                     _DevGridCol.Add(_Dev_Col_wRefNo);
                     _DevGridCol.Add(_Dev_Col_wAmount);
                     _DevGridCol.Add(_Dev_Col_wOutstanding);
@@ -7522,6 +7570,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);

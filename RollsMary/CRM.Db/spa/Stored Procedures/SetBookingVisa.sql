@@ -29,9 +29,9 @@ AS
             @sSeqNo INT           = 0;                 
                               
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );     
-		
+        
         SET @sBeginTranCount = @@trancount;            
-		
+        
         SET @sCageCodeIn = ( SELECT TOP 1
                                     c.wCageCodeIn
                              FROM   dbo.eBooking b
@@ -51,91 +51,91 @@ AS
      WITH (                        
      RowId BIGINT,        
      wBookingRid BIGINT,  
-	 wOrderNo NVARCHAR(50),      
-	 wApplyDt DATETIME2,
-	 wPlaceOfIssue VARCHAR(6),
-	 wCurrCode VARCHAR(6),
-	 wPaymentMethod VARCHAR(10),
-	 wExpAmt DECIMAL(18,4),
-	 wTotalAmt DECIMAL(18,4),
+     wOrderNo NVARCHAR(50),      
+     wApplyDt DATETIME2,
+     wPlaceOfIssue VARCHAR(6),
+     wCurrCode VARCHAR(6),
+     wPaymentMethod VARCHAR(10),
+     wExpAmt DECIMAL(18,4),
+     wTotalAmt DECIMAL(18,4),
      wBookingStatus VARCHAR(5),
-	 wUnqualifiedRid BIGINT,        
+     wUnqualifiedRid BIGINT,        
      wCrtDt DATETIME2,        
      wCrtBy BIGINT,        
      wUpdDt DATETIME2,        
      wUpdBy BIGINT,
-	 wReceiptNo NVARCHAR(50),
-	 wTravelAgencyRid BIGINT,
-	 wQuantity INT,
-	 --wUnitPrice NUMERIC(18,4),
-	 wCost NUMERIC(18,4),
-	 wAdditionalExp NUMERIC(18,4),
-	 wRemark NVARCHAR(500),
-	 wUseBlackCard CHAR(1),
-	 wReasonCd VARCHAR(30),
-	 wIsReceived CHAR(1)
+     wReceiptNo NVARCHAR(50),
+     wTravelAgencyRid BIGINT,
+     wQuantity INT,
+     --wUnitPrice NUMERIC(18,4),
+     wCost NUMERIC(18,4),
+     wAdditionalExp NUMERIC(18,4),
+     wRemark NVARCHAR(500),
+     wUseBlackCard CHAR(1),
+     wReasonCd VARCHAR(30),
+     wIsReceived CHAR(1)
         );                        
-		-- Aloha bad method, say need to update here
+        -- Aloha bad method, say need to update here
         UPDATE  #sDataSet_SetBookingVisa
         SET     wBookingRid = @pBookingRid
         WHERE   wBookingRid <= 0;
 /*
-	--- Visa Application Required Field Validation Start
-	DECLARE @errorMsg varchar(max);	
-	IF  @pActionType IN ('I', 'U') BEGIN
-			select  @errorMsg = case 
-							when RTRIM(ISNULL(ebh.wOrderNo,'')) = '' then 'Order No is Missing' 						
-							when RTRIM(ISNULL(ebh.wPaymentMethod,'')) = '' then 'Payment Method is missing'	
-							when RTRIM(ISNULL(ebh.wBookingStatus,'')) = '' then 'Booking Status is missing'	
-							when ebh.wTravelAgencyRid <= 0 then 'Supplier is missing'										  					 
-					end
-		from #sDataSet_SetBookingVisa ebh
-	END
-	IF @errorMsg <> ''
-		throw 50001, @errorMsg, 1;
-	--- Visa Application Required Field Validation end
+    --- Visa Application Required Field Validation Start
+    DECLARE @errorMsg varchar(max);	
+    IF  @pActionType IN ('I', 'U') BEGIN
+            select  @errorMsg = case 
+                            when RTRIM(ISNULL(ebh.wOrderNo,'')) = '' then 'Order No is Missing' 						
+                            when RTRIM(ISNULL(ebh.wPaymentMethod,'')) = '' then 'Payment Method is missing'	
+                            when RTRIM(ISNULL(ebh.wBookingStatus,'')) = '' then 'Booking Status is missing'	
+                            when ebh.wTravelAgencyRid <= 0 then 'Supplier is missing'										  					 
+                    end
+        from #sDataSet_SetBookingVisa ebh
+    END
+    IF @errorMsg <> ''
+        throw 50001, @errorMsg, 1;
+    --- Visa Application Required Field Validation end
 
 
-	 --  Visa Application Status Management update Field Validation Start
-		 IF  @pActionType = 'U' BEGIN
-			 select  @errorMsg = case 								 
-								  when eb.wPaymentMethod<>sb.wPaymentMethod and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  								 
-								  when eb.wTotalAmt<>sb.wTotalAmt and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated total amount when booking status is '+lup.wTitle  								 
-								  when eb.wExpAmt<>sb.wExpAmt and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated expense amount when booking status is '+lup.wTitle  								 
-								  when eb.wQuantity<>sb.wQuantity and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated quantity when booking status is '+lup.wTitle  								 
-								  when eb.wCost<>sb.wCost and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated cost when booking status is '+lup.wTitle  								 
-								  when eb.wAdditionalExp<>sb.wAdditionalExp and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated additional expense amount when booking status is '+lup.wTitle  								 
-								  When eb.wBookingStatus in ('RF','CL','UQ') AND  eb.wBookingStatus <> sb.wBookingStatus then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
-								  When eb.wBookingStatus in ('C') AND  sb.wBookingStatus in ('P','CL','UQ') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
-								  When eb.wBookingStatus in ('P') AND  sb.wBookingStatus in ('RF','CO') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus								  
-							end
-			from eBookingVisa eb inner join
-			   #sDataSet_SetBookingVisa sb on eb.wBookingRid=sb.wBookingRid 
-			   INNER JOIN mLookUp lup On lup.wCode = eb.wBookingStatus AND lup.wType = 'VISA_APPLICATION_STATUS' and lup.wlangCd='en-GB'			
-		END
-		ELSE IF @pActionType = 'D' BEGIN
-			select  @errorMsg = case 								  
-								  When sb.wBookingStatus <> ('P') then 'Booking can not be deleted if it not "In-Progress"' 
-							end
-			from eBookingHeli eb inner join
-			   #sDataSet_SetBookingVisa sb on eb.wBookingRid=sb.wBookingRid			   
-		END
+     --  Visa Application Status Management update Field Validation Start
+         IF  @pActionType = 'U' BEGIN
+             select  @errorMsg = case 								 
+                                  when eb.wPaymentMethod<>sb.wPaymentMethod and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated PaymentMethod when booking status is '+lup.wTitle  								 
+                                  when eb.wTotalAmt<>sb.wTotalAmt and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated total amount when booking status is '+lup.wTitle  								 
+                                  when eb.wExpAmt<>sb.wExpAmt and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated expense amount when booking status is '+lup.wTitle  								 
+                                  when eb.wQuantity<>sb.wQuantity and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated quantity when booking status is '+lup.wTitle  								 
+                                  when eb.wCost<>sb.wCost and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated cost when booking status is '+lup.wTitle  								 
+                                  when eb.wAdditionalExp<>sb.wAdditionalExp and eb.wBookingStatus IN ('C','CL','UQ','CO','RF')  then 'Can not be updated additional expense amount when booking status is '+lup.wTitle  								 
+                                  When eb.wBookingStatus in ('RF','CL','UQ') AND  eb.wBookingStatus <> sb.wBookingStatus then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
+                                  When eb.wBookingStatus in ('C') AND  sb.wBookingStatus in ('P','CL','UQ') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus
+                                  When eb.wBookingStatus in ('P') AND  sb.wBookingStatus in ('RF','CO') then lup.wTitle + ' status can not be changed to status code ' + sb.wBookingStatus								  
+                            end
+            from eBookingVisa eb inner join
+               #sDataSet_SetBookingVisa sb on eb.wBookingRid=sb.wBookingRid 
+               INNER JOIN mLookUp lup On lup.wCode = eb.wBookingStatus AND lup.wType = 'VISA_APPLICATION_STATUS' and lup.wlangCd='en-GB'			
+        END
+        ELSE IF @pActionType = 'D' BEGIN
+            select  @errorMsg = case 								  
+                                  When sb.wBookingStatus <> ('P') then 'Booking can not be deleted if it not "In-Progress"' 
+                            end
+            from eBookingHeli eb inner join
+               #sDataSet_SetBookingVisa sb on eb.wBookingRid=sb.wBookingRid			   
+        END
 
-		IF @errorMsg <> ''
-				throw 50001, @errorMsg, 1;
-		--  Visa Application Status Management update Field Validation end
+        IF @errorMsg <> ''
+                throw 50001, @errorMsg, 1;
+        --  Visa Application Status Management update Field Validation end
 */
 
         BEGIN TRY
-		    -- Try to make the transaction scope as small as possible to reduce locking
+            -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;				  
 
-			---------------------------------------------------------------------------------------------
-			-- Sync Expense to rollsmary
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Sync Expense to rollsmary
+            ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
             FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
             SET @vDateUsingCRM = ( SELECT TOP 1
@@ -188,18 +188,18 @@ AS
                             AND ISNULL(bf.wBookingStatus, 'P') != 'C'
                             OR tmp.wBookingStatus = 'RF'
                             AND ISNULL(bf.wBookingStatus, 'P') != 'RF';
-				
-				-- Check is already Mth end or not	
+                
+                -- Check is already Mth end or not	
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetBookingVisa tmp
-                                WHERE   wYearMth < @vMthEndYearMth )
+                                WHERE   wYearMth <= @vMthEndYearMth )
                         BEGIN
                             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
                             THROW 50001, @pErrMsg, 1;
                         END;
 
                     IF @vNow >= @vDateUsingCRM
-				-- Changed Status To CONFIRM, ADD expense tran
+                -- Changed Status To CONFIRM, ADD expense tran
                         SET @vXMLInsertExp = ( SELECT   RowID = 0 ,
                                                         wCompNo = sc.wRollexCompNo ,
                                                         wCageCodeIn = c.wCageCodeIn ,
@@ -278,8 +278,8 @@ AS
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
                                                         wProductDetail = '',
-														wBookingRid = tmp.wBookingRid,
-														wBookingStatus = tmp.wBookingStatus
+                                                        wBookingRid = tmp.wBookingRid,
+                                                        wBookingStatus = tmp.wBookingStatus
                                                FROM     #sDataSet_SetBookingVisa tmp
                                                         LEFT JOIN dbo.eBookingVisa bh ON tmp.wBookingRid = bh.wBookingRid
                                                                                          AND bh.wStatus = 'A'
@@ -301,15 +301,15 @@ AS
                                                XML RAW('Record') ,
                                                    ROOT('DataSet')
                                              );
-				
+                
                     IF @vXMLInsertExp != ''
                         BEGIN
-							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
-								@pActionType = 'I', -- char(1)
-								@pMainCompNo = @pMainCompNo, -- int
-								@pNonceToken = @pNonceToken, -- varchar(64)
-								@pErrCode = @vErrCode OUTPUT, -- int
-								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
+                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+                                @pActionType = 'I', -- char(1)
+                                @pMainCompNo = @pMainCompNo, -- int
+                                @pNonceToken = @pNonceToken, -- varchar(64)
+                                @pErrCode = @vErrCode OUTPUT, -- int
+                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
 
                             IF @vErrCode != 0
                                 BEGIN
@@ -318,20 +318,20 @@ AS
                                 END;
                         END;
                 END;
-			---------------------------------------------------------------------------------------------
-			-- End Sync Expense
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- End Sync Expense
+            ---------------------------------------------------------------------------------------------
 
-			---------------------------------------------------------------------------------------------
-			-- Add eGift record
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Add eGift record
+            ---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT 1
                         FROM #sDataSet_SetBookingVisa tmp
                         INNER JOIN dbo.eBookingVisa bv ON tmp.wBookingRid = bv.wBookingRid
                         WHERE ((tmp.wBookingStatus = 'C' AND ISNULL(bv.wBookingStatus, 'P') != 'C')
                                OR (tmp.wBookingStatus = 'RF' AND ISNULL(bv.wBookingStatus, 'P') != 'RF')
                                OR (tmp.wBookingStatus = 'C' AND bv.wBookingStatus = 'C')
-							   OR (tmp.wBookingStatus = 'RF' AND bv.wBookingStatus = 'RF'))
+                               OR (tmp.wBookingStatus = 'RF' AND bv.wBookingStatus = 'RF'))
                            AND tmp.wPaymentMethod = 'GC' )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
@@ -339,8 +339,8 @@ AS
                                                 'eBooking' AS wRefTableName ,
                                                 tmp.wBookingRid AS wRefTableRid ,
                                                 tmp.wBookingStatus AS wOriActionType ,
-                                                --b.wReqCounterRid AS wReqCounterRid ,
-												b.wDebitCounterRid AS wReqCounterRid ,
+                                                b.wDebitCounterRid AS wDebitCounterRid ,
+                                                b.wReqCounterRid AS wReqCounterRid ,
                                                 sc.wRollexCompNo AS wCompNo ,
                                                 @sCageCodeIn AS wCageCodeIn ,
                                                 b.wReqDepartment AS wReqDeptCd ,
@@ -383,9 +383,9 @@ AS
                         @pErrCode = 0, -- int
                         @pErrMsg = N''; -- nvarchar(200)     
                 END;               
-				---------------------------------------------------------------------------------------------
-				-- End Add eGift record
-				---------------------------------------------------------------------------------------------
+                ---------------------------------------------------------------------------------------------
+                -- End Add eGift record
+                ---------------------------------------------------------------------------------------------
 
             IF @pActionType = 'I'
                 BEGIN                        
@@ -425,7 +425,7 @@ AS
                               wReceiptNo ,
                               wTravelAgencyRid ,
                               wQuantity ,
-		--wUnitPrice,
+        --wUnitPrice,
                               wCost ,
                               wAdditionalExp ,
                               wRemark ,
@@ -449,7 +449,7 @@ AS
                                     s.wReceiptNo ,
                                     s.wTravelAgencyRid ,
                                     s.wQuantity ,
-		--s.wUnitPrice,
+        --s.wUnitPrice,
                                     s.wCost ,
                                     s.wAdditionalExp ,
                                     s.wRemark ,
@@ -462,7 +462,7 @@ AS
             ELSE
                 IF @pActionType = 'U'
                     BEGIN 
-		          
+                  
                         UPDATE  bv
                         SET     bv.wOrderNo = tmp.wOrderNo ,
                                 bv.wApplyDt = tmp.wApplyDt ,
@@ -478,7 +478,7 @@ AS
                                 bv.[wReceiptNo] = tmp.wReceiptNo ,
                                 bv.[wTravelAgencyRid] = tmp.wTravelAgencyRid ,
                                 bv.[wQuantity] = tmp.wQuantity ,
-		--bv.[wUnitPrice]=tmp.wUnitPrice,
+        --bv.[wUnitPrice]=tmp.wUnitPrice,
                                 bv.[wCost] = tmp.wCost ,
                                 bv.[wAdditionalExp] = tmp.wAdditionalExp ,
                                 bv.[wRemark] = tmp.wRemark ,
@@ -492,21 +492,21 @@ AS
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN 
-			
+            
                             DECLARE @BookingRid BIGINT = ( SELECT TOP 1
                                                                     wBookingRid
                                                            FROM     #sDataSet_SetBookingVisa
                                                          );
-			--UPDATE PSD
-			--SET PSD.wPassengerBookingStatus= (CASE WHEN (PSD.wPassengerBookingStatus='C' OR PSD.wPassengerBookingStatus='RF') THEN 'RF'
-			--											  WHEN (PSD.wPassengerBookingStatus='P' OR PSD.wPassengerBookingStatus='UQ') THEN 'CL'
-			--											  ELSE 'CL'
-			--											  END),					
-			--	PSD.wUpdDt=dbo.fnUTC8Now(),
-			--	PSD.wUpdBy=tmp.wUpdBy
-			--FROM dbo.ePassengerDetails PSD
-			--INNER JOIN #sDataSet_SetBookingVisa tmp ON PSD.wBookingRid = tmp.wBookingRid AND PSD.wStatus='A' AND PSD.wPassengerBookingStatus IN ('P','C');
-					                    
+            --UPDATE PSD
+            --SET PSD.wPassengerBookingStatus= (CASE WHEN (PSD.wPassengerBookingStatus='C' OR PSD.wPassengerBookingStatus='RF') THEN 'RF'
+            --											  WHEN (PSD.wPassengerBookingStatus='P' OR PSD.wPassengerBookingStatus='UQ') THEN 'CL'
+            --											  ELSE 'CL'
+            --											  END),					
+            --	PSD.wUpdDt=dbo.fnUTC8Now(),
+            --	PSD.wUpdBy=tmp.wUpdBy
+            --FROM dbo.ePassengerDetails PSD
+            --INNER JOIN #sDataSet_SetBookingVisa tmp ON PSD.wBookingRid = tmp.wBookingRid AND PSD.wStatus='A' AND PSD.wPassengerBookingStatus IN ('P','C');
+                                        
                             UPDATE  ePassengerDetails
                             SET     wPassengerBookingStatus = 'DL' ,
                                     wStatus = 'T'
@@ -525,9 +525,9 @@ AS
                             
                         END;                    
 
-			---------------------------------------------------------------------------------------------
-			-- SetActionAffectedTableLog
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- SetActionAffectedTableLog
+            ---------------------------------------------------------------------------------------------
             SET @sActionAffectedXML = ( SELECT  wActionSp = OBJECT_NAME(@@PROCID) ,
                                                 wActionType = @pActionType ,
                                                 wNonceToken = @pNonceToken ,
@@ -548,7 +548,7 @@ AS
                 BEGIN
                     COMMIT;
                 END;    
-	  -- Return RowID affected
+      -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowId
                 FROM    #sDataSet_SetBookingVisa;			           
@@ -562,18 +562,18 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	        
+            
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -586,7 +586,7 @@ AS
         END CATCH;			        
                                       
         EXEC sp_xml_removedocument @sDocHandle;  
-	   
+       
         IF OBJECT_ID('tempdb..#sDataSet_SetBookingVisa') IS NOT NULL
             DROP TABLE #sDataSet_SetBookingVisa;                     
     END;

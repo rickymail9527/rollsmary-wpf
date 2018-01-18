@@ -94,7 +94,8 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestAttend}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAttendedPercent, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.wAttendedPercent}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />

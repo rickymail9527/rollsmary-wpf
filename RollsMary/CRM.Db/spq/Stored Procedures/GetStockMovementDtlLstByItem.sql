@@ -18,7 +18,7 @@ AS
                   AS ( SELECT   smd.RowID ,
                                 smd.wStockMovementRid ,
                                 smd.wSalesType ,
-								smd.wAgentCodeIn , 
+                                smd.wAgentCodeIn ,
                                 sm.wOutWarehouseRid ,
                                 CASE WHEN @pLang = 'en-gb' THEN w_o.wEName
                                      ELSE w_o.wCName
@@ -44,7 +44,7 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                smd.wStatus ,
+                                sm.wStatus ,
                                 'N' AS RecordState
                        FROM     dbo.eStockMovementDtl smd
                                 LEFT JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
@@ -57,6 +57,7 @@ AS
                                   OR sm.wOutWarehouseRid = @pWarehouseRid
                                 )
                                 AND smd.wItemRid = @pItemRid
+                                AND smd.wStatus = 'A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)

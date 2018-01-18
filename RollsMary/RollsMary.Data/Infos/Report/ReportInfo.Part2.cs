@@ -954,7 +954,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetDocumentByCategoryTypeResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum).ToList();
+                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, "O", pPageSize, pPageNum).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1227,6 +1227,99 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetRptGamblingIOUResult> GetRptGamblingIOU(DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
+            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn) {
+            List<GetRptGamblingIOUResult> _rtnList = new List<GetRptGamblingIOUResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptGamblingIOU(pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptGamblingIOU", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptRollingNationLogResult> GetRptRollingNationLog(string pCompNo, string pCageCodeIn, DateTime pFDate, DateTime pTDate, string pUsrID) {
+            List<GetRptRollingNationLogResult> _rtnList = new List<GetRptRollingNationLogResult>();
+            try {
+
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptRollingNationLog(_XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pUsrID).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptRollingNationLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptEasyBetRollingResult> GetRptEasyBetRolling(string pAgentCodeIn, string pYearMth) {
+            try {
+                List<GetRptEasyBetRollingResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptEasyBetRolling(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptEasyBetRollingSumByCageResult> GetRptEasyBetRollingSumByCage(string pAgentCodeIn, string pYearMth) {
+            try {
+                List<GetRptEasyBetRollingSumByCageResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptEasyBetRollingSumByCage(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayCommissionSummaryResult> GetBPlayCommissionSummary(string pYearMth, string pAgentCodeIn, string pTryRun) {
+            try {
+                List<GetBPlayCommissionSummaryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetBPlayCommissionSummary(pYearMth, pAgentCodeIn, pTryRun).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptAccQueFormDataSumResult> GetRptAccQueFormDataSum(DateTime? pFromDate, DateTime? pToDate, int? pVersion, string pCompNo, string pQ1Ans,
+            string pQ2Ans, string pQ3Ans, string pQ4Ans, string pQ5Ans) {
+            try {
+                List<GetRptAccQueFormDataSumResult> _return = null;
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAccQueFormDataSum(_XMLCompNo, pFromDate, pToDate, pVersion, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pDate) {
+            try {
+                List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

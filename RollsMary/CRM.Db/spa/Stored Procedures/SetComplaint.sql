@@ -105,7 +105,7 @@ AS
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eComplaint', '', 'N', '', 'Y', 's')
-								RowID, wTranDt, wRefNo, wAgentCodeIn, wComplainantName, wPersonRid, wComplainantNickname, wComplainantTitle, wComplainantTel, wType, wChannel, wReceivedBy, wReceivedDeptCd, wReceivedLocation, wComplainBy, wComplainDeptCd, wComplainLocation, wComplainCompNo, wContent, wComplaintStatus, wCancelRemark, wStatus, dbo.fnUTC8Now(), wCrtBy, dbo.fnUTC8Now(), wUpdBy
+								RowID, wTranDt, wRefNo, wAgentCodeIn, wComplainantName, wPersonRid, wComplainantNickname, wComplainantTitle, wComplainantTel, wType, wChannel, wReceivedBy, wReceivedDeptCd, wReceivedLocation, wComplainBy, wComplainDeptCd, wComplainLocation, wComplainCompNo, wContent, wComplaintStatus, wCancelRemark, wStatus, dbo.fnUTC8Now(), wUpdBy, dbo.fnUTC8Now(), wUpdBy
                             FROM    
 								#sDataSet_SetComplaint s;
                 END;

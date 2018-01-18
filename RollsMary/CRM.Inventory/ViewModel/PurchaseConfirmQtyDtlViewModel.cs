@@ -133,7 +133,8 @@ namespace CRM.Inventory.ViewModel {
                     pStatus = 'A',
                     pPageNum = 1,
                     pPageSize = 9999,
-                    pLang = LoginInfo.wUsrSysLang
+                    pLang = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPurchaseDtlLstRp _u = _repository.GetPurchaseDtlLst(_rt);
                 if (_u.msg == "OK") {

@@ -26,6 +26,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
+                <providers:DepartureSuggestionProvider x:Key="DepartmentSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -70,6 +71,29 @@
             <DockPanel IsEnabled="{Binding IsActive}">
                 <DockPanel Margin="10,0,10,10" DockPanel.Dock="Top">
                     <DockPanel DockPanel.Dock="Left">
+                        <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                            <TextBlock Width="160" Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.wDept}" />
+                            </TextBlock>
+                            <editors:AutoCompleteTextBox
+                                Width="220"
+                                Height="26"
+                                CharacterCasing="Upper"
+                                DisplayMember="Title"
+                                ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                MaxLength="50"
+                                Provider="{StaticResource DepartmentSuggestionProvider}"
+                                Text="{Binding DepartmentName, Mode=TwoWay}"
+                                Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
+                                <editors:AutoCompleteTextBox.SelectedItem>
+                                    <Binding
+                                        Mode="TwoWay"
+                                        Path="SelectedDepartment"
+                                        UpdateSourceTrigger="PropertyChanged"
+                                        ValidatesOnDataErrors="True" />
+                                </editors:AutoCompleteTextBox.SelectedItem>
+                            </editors:AutoCompleteTextBox>
+                        </StackPanel>
                         <StackPanel
                             DockPanel.Dock="Top"
                             IsEnabled="{Binding IsActive}"
@@ -90,7 +114,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=HotelSuggestionProvider}"
-                                Text=""
+                                Text="{Binding HotelName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding
@@ -118,7 +142,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{Binding HotelroomProvider}"
-                                Text=""
+                                Text="{Binding RoomName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding

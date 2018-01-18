@@ -126,6 +126,14 @@ namespace CRM.Master.ViewModel {
 
             }
         }
+        private string __expenseTypeName;
+        public string ExpenseTypeName {
+            get { return __expenseTypeName; }
+            set {
+                Set(() => ExpenseTypeName, ref __expenseTypeName, value);
+            }
+        }
+
         private Option __selectedExpenseType;
         public Option SelectedExpenseType {
             get {
@@ -238,6 +246,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //消費類型
+            if (SelectedExpenseType == null) {
+                if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && ExpenseTypeLst != null && ExpenseTypeLst.Count > 0) {
+                    if (ExpenseTypeLst.Where(obj => obj.Title == ExpenseTypeName).ToList().Count == 0) {
+                        ExpenseTypeName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
+                        return false;
+                    } else {
+                        SelectedExpenseType = ExpenseTypeLst.Where(dl => dl.Title == ExpenseTypeName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ExpenseTypeName) && (ExpenseTypeLst == null || ExpenseTypeLst.Count == 0)) {
+                    ExpenseTypeName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wExpenseType)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ExpenseSubtypeResultData.wCode) || ExpenseSubtypeResultData.wCode.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wExpenseSubtype, " " + Lang.wCode)));
                 return false;
@@ -292,6 +316,7 @@ namespace CRM.Master.ViewModel {
 
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
                 SetExpenseSubtypeRp _rp = new SetExpenseSubtypeRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -338,6 +363,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'A'
                     });
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetExpenseSubtype(rt, ActionType.DELETE);
@@ -379,7 +405,7 @@ namespace CRM.Master.ViewModel {
         private void LoadExpenseTypeData() {
             IsBusy = true;
             try {
-                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ' });
+                GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>(_u.wLst.OrderBy(q => q.wCode));
                     ObservableCollection<Option> expenseTypeLst = new ObservableCollection<Option>();

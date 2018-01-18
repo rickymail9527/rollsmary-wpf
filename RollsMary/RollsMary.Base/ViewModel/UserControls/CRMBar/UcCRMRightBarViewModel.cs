@@ -1,4 +1,5 @@
-﻿using RollsMary.Base.Model.Messages;
+﻿using RollsMary.Base.Model;
+using RollsMary.Base.Model.Messages;
 using RollsMary.Share.Global;
 using System.Linq;
 using System.Threading;
@@ -22,6 +23,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private string __wAuthAgentCodeIn = null;
 
         private string __AgentType = "";
+
+        private AuthorizedModel __pAuthorized = null;
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         #endregion private properties
@@ -67,6 +70,37 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 return __UcCRMBarAgentScheduleViewModel;
             }
         }
+
+        private UcCRMBarAgentScheduleV2ViewModel __UcCRMBarAgentScheduleV2ViewModel;
+        public UcCRMBarAgentScheduleV2ViewModel UcCRMBarAgentScheduleV2ViewModel {
+            get {
+                if (__UcCRMBarAgentScheduleV2ViewModel == null) {
+                    __UcCRMBarAgentScheduleV2ViewModel = new UcCRMBarAgentScheduleV2ViewModel();
+                }
+                return __UcCRMBarAgentScheduleV2ViewModel;
+            }
+        }
+
+        private UcCRMBarAgentCreditCommisionViewModel __UcCRMBarAgentCreditCommisionViewModel;
+        public UcCRMBarAgentCreditCommisionViewModel UcCRMBarAgentCreditCommisionViewModel {
+            get {
+                if (__UcCRMBarAgentCreditCommisionViewModel == null) {
+                    __UcCRMBarAgentCreditCommisionViewModel = new UcCRMBarAgentCreditCommisionViewModel();
+                }
+                return __UcCRMBarAgentCreditCommisionViewModel;
+            }
+        }
+
+        private UcCRMRightBarAgentPerformanceViewModel __UcCRMRightBarAgentPerformanceViewModel;
+        public UcCRMRightBarAgentPerformanceViewModel UcCRMRightBarAgentPerformanceViewModel {
+            get {
+                if (__UcCRMRightBarAgentPerformanceViewModel == null) {
+                    __UcCRMRightBarAgentPerformanceViewModel = new UcCRMRightBarAgentPerformanceViewModel();
+                }
+                return __UcCRMRightBarAgentPerformanceViewModel;
+            }
+        }
+
 
         private UcCRMBarAgentCommentViewModel __UcCRMBarAgentCommentRequestViewModel;
         public UcCRMBarAgentCommentViewModel UcCRMBarAgentCommentRequestViewModel {
@@ -154,10 +188,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (_crmBarV2_On == "N")
                 return;
 
+
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentFavoriteVIPHotelViewModel.GetAgentFavoriteVIPHotel(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentScheduleViewModel.GetAgentAgentSchedule(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentScheduleV2ViewModel.LoadData(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCreditCommisionViewModel.GetAgentCredit(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMRightBarAgentPerformanceViewModel.LoadData(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentRequestViewModel.GetAgentComment(pAgentCodeIn, "R"); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCommentComplainViewModel.GetAgentComment(pAgentCodeIn, "C"); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentMeetUpViewModel.GetAgentMeetUp(pAgentCodeIn); });
@@ -166,7 +204,52 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         }
 
+        public void UpdatePageAgentCodeIn(string pPageAgentCodeIn) {
+            __PageAgentCodeIn = pPageAgentCodeIn;
+            UcCRMBarAgentLastActivityViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCheckinActivitiesViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentFavoriteVIPHotelViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentScheduleViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCommentRequestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentExpensesRecordViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCommentComplainViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentPreferenceAndInterestViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentMeetUpViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMRightBarAgentPerformanceViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentCreditCommisionViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
+            UcCRMBarAgentScheduleV2ViewModel.__PageAgentCodeIn = __PageAgentCodeIn;
 
+        }
+
+        public void UpdateAuthorized(AuthorizedModel pAuthorized) {
+            UcCRMBarAgentLastActivityViewModel.UcSubHeaderLastCheckinVM.IsShowSub = false;
+            UcCRMBarAgentCheckinActivitiesViewModel.IsShowSub = false;
+            UcCRMBarAgentFavoriteVIPHotelViewModel.IsShowTab = false;
+            UcCRMBarAgentScheduleViewModel.IsShowTab = false;
+            UcCRMBarAgentCommentRequestViewModel.IsShowTab = false;
+            UcCRMBarAgentExpensesRecordViewModel.IsShowTab = pAuthorized == null ? false : true;
+            UcCRMBarAgentCommentComplainViewModel.IsShowTab = pAuthorized == null ? false : true;
+            UcCRMBarAgentPreferenceAndInterestViewModel.IsShowTab = false;
+            UcCRMBarAgentMeetUpViewModel.IsShowTab = false;
+            UcCRMRightBarAgentPerformanceViewModel.IsShowTab = false;
+            UcCRMBarAgentCreditCommisionViewModel.IsShowTab = false;
+            UcCRMBarAgentScheduleV2ViewModel.IsShowTab = pAuthorized == null ? false : true;
+
+            UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentScheduleViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentExpensesRecordViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentPreferenceAndInterestViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentMeetUpViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMRightBarAgentPerformanceViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentCreditCommisionViewModel.UpdateAuthorized(pAuthorized);
+            UcCRMBarAgentScheduleV2ViewModel.UpdateAuthorized(pAuthorized);
+
+            __pAuthorized = pAuthorized;
+        }
         #endregion
 
         #region "private functions"
@@ -182,6 +265,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMBarAgentCheckinActivitiesViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentFavoriteVIPHotelViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentScheduleViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentScheduleV2ViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMBarAgentCreditCommisionViewModel.UpdateAuthorized(pMessage.pAuthorized);
+            UcCRMRightBarAgentPerformanceViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentCommentRequestViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentExpensesRecordViewModel.UpdateAuthorized(pMessage.pAuthorized);
             UcCRMBarAgentCommentComplainViewModel.UpdateAuthorized(pMessage.pAuthorized);

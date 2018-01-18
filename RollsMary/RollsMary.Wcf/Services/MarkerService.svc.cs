@@ -1221,5 +1221,34 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SetIOUTranRoveRefNoRp SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt) {
+            SetIOUTranRoveRefNoRp _rp = new SetIOUTranRoveRefNoRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _info.SetIOUTranRoveRefNo(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetIOUTranForRoveRefNoRp GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt) {
+            GetIOUTranForRoveRefNoRp _rp = new GetIOUTranForRoveRefNoRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetIOUTranForRoveRefNo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

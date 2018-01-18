@@ -105,7 +105,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=GiftDepartureSuggestionProvider}"
-                        Text=""
+                        Text="{Binding DepartureName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -216,6 +216,16 @@
                         TextWrapping="Wrap"
                         VerticalScrollBarVisibility="Visible" />
                 </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.wContactTranStatus}" />
+                    </TextBlock>
+                    <ComboBox
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding ContactTranStatusLst}"
+                        SelectedValue="{Binding ContactTranResultData.wContactStatus}"
+                        SelectedValuePath="Key" />
+                </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"
                     IsEnabled="False"
@@ -239,7 +249,7 @@
                                 DockPanel.Dock="Right"
                                 IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
                                 Style="{StaticResource GridAddButton}">
-                                <TextBlock Style="{DynamicResource FontAwesome}">
+                                <TextBlock Style="{StaticResource FontAwesome}">
                                     <Run Text="&#xf055;" />
                                     <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                                 </TextBlock>
@@ -302,7 +312,7 @@
                                 DockPanel.Dock="Right"
                                 IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
                                 Style="{StaticResource GridAddButton}">
-                                <TextBlock Style="{DynamicResource FontAwesome}">
+                                <TextBlock Style="{StaticResource FontAwesome}">
                                     <Run Text="&#xf055;" />
                                     <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                                 </TextBlock>
@@ -378,7 +388,7 @@
                                 DockPanel.Dock="Right"
                                 IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
                                 Style="{StaticResource GridAddButton}">
-                                <TextBlock Style="{DynamicResource FontAwesome}">
+                                <TextBlock Style="{StaticResource FontAwesome}">
                                     <Run Text="&#xf055;" />
                                     <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                                 </TextBlock>

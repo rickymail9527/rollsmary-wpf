@@ -113,6 +113,20 @@ namespace CRM.Booking.ViewModel {
                 Set(() => Reason, ref __wReason, value);
             }
         }
+        private string __serviceCounterName;
+        public string ServiceCounterName {
+            get { return this.__serviceCounterName; }
+            set {
+                Set(() => ServiceCounterName, ref __serviceCounterName, value);
+            }
+        }
+        private string __routeName;
+        public string RouteName {
+            get { return this.__routeName; }
+            set {
+                Set(() => RouteName, ref __routeName, value);
+            }
+        }
 
         private int __wFirstTicketNo;
         public int FirstTicketNo {
@@ -302,12 +316,14 @@ namespace CRM.Booking.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (IsAddMode) {
                 if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wCounterCName) || AllotmentsofFerryRecordResultData.wCounterCName.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.msgServiceCounterError)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wTicketTypeCode) || AllotmentsofFerryRecordResultData.wTicketTypeCode.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wTicketType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.txtFerryTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wFerryClassCode) || AllotmentsofFerryRecordResultData.wFerryClassCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wFerryClass)));
@@ -331,7 +347,41 @@ namespace CRM.Booking.ViewModel {
             }
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //場館
+            if (SelectedServiceCounter == null) {
+                if (!string.IsNullOrWhiteSpace(ServiceCounterName) && StrCounterLst != null && StrCounterLst.Count > 0) {
+                    if (StrCounterLst.Where(obj => obj.Title == ServiceCounterName).ToList().Count == 0) {
+                        ServiceCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
+                        return false;
+                    } else {
+                        SelectedServiceCounter = StrCounterLst.Where(dl => dl.Title == ServiceCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceCounterName) && (StrCounterLst == null || StrCounterLst.Count == 0)) {
+                    ServiceCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgServiceCounterError);
+                    return false;
+                }
+            }
+            //航線
+            if (SelectedRoute == null) {
+                if (!string.IsNullOrWhiteSpace(RouteName) && RouteLst != null && RouteLst.Count > 0) {
+                    if (RouteLst.Where(obj => obj.Title == RouteName).ToList().Count == 0) {
+                        RouteName = string.Empty;
+                        ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                        return false;
+                    } else {
+                        SelectedRoute = RouteLst.Where(dl => dl.Title == RouteName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RouteName) && (RouteLst == null || RouteLst.Count == 0)) {
+                    RouteName = string.Empty;
+                    ShowMessage(DialogType.Warning, Lang.msgRouteError);
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 List<SetAllotmentsofFerryRecordResult> list = new List<SetAllotmentsofFerryRecordResult>();
@@ -355,7 +405,7 @@ namespace CRM.Booking.ViewModel {
                              wUpdBy = base.UpdateUserRid ?? 0,
                              wUpdDt = DateTime.Now,
                              wInitialsTkt = string.IsNullOrEmpty(FirstAlphabetoftheTktAllotment) ? string.Empty : FirstAlphabetoftheTktAllotment,
-                             wTicketNum=i,
+                             wTicketNum = i,
                          });
                 }
 
@@ -363,6 +413,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 SetAllotmentsofFerryRecordRp _u = __repository.SetAllotmentsofFerryRecord(rt, ParamIn.bActionType);
                 if (_u.msg == "OK") {
                     Run_CloseCommand();
@@ -406,6 +457,7 @@ namespace CRM.Booking.ViewModel {
                 SetAllotmentsofFerryRecordRt rt = new SetAllotmentsofFerryRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE);
                 if (__repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE).msg.Equals("OK")) {
                     base.Run_DelCommand();
@@ -468,7 +520,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)
@@ -499,7 +551,8 @@ namespace CRM.Booking.ViewModel {
             //船票訂務  RefNo like 'F%'
             var request = new GetBookingFerryRt() {
                 pBookingRefRid = (long)(ParamIn.bData as GetAllotmentsofFerryRecordResult).wBookingRid,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             var response = await this.bookingRepository.GetBookingFerryAsync(request);
             this.TryShowRelatedView(response.msg, response.wLst?.FirstOrDefault(), response.wLst?.FirstOrDefault()?.wBookingRid, typeof(BookingFerryDtlView));

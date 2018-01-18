@@ -102,6 +102,10 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
+    <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
+    <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentMeetUpTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentRelationTypeLst.cs" />
@@ -122,9 +126,12 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartPlaceInColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartRollingColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowRecordTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureSelectTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartSelectTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartTeamAnalysisColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartWinLossColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDFilterTypeLst.cs" />
+    <Compile Include="Global\OptionLst\PlaceSMSStatusOpt.cs" />
     <Compile Include="Global\OptionLst\ProductTypeLst.cs" />
     <Compile Include="Global\OptionLst\SwitchedCommOptLst.cs" />
     <Compile Include="Global\OptionLst\MeetUpReasonOptLst.cs" />
@@ -148,6 +155,10 @@
     <Compile Include="Global\OptionLst\CreidtControlContactsV2ShowInterestLst.cs" />
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -576,6 +587,7 @@
     <Compile Include="Helper\Converters\StatusStrConverter.cs" />
     <Compile Include="Helper\Converters\StatusSymbolConverter.cs" />
     <Compile Include="Helper\Converters\SumValue10KNoLangConverter.cs" />
+    <Compile Include="Helper\Converters\TeamTargetTypeToVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ValueDataSummaryPeriodConverter.cs" />
     <Compile Include="Helper\Converters\ValueToDivisorConverter.cs" />
     <Compile Include="Helper\Converters\UnmatchedStrToZeroConverter.cs" />
@@ -664,6 +676,7 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -768,6 +781,7 @@
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
@@ -1336,6 +1350,43 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\iconContact.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Car.png" />
+    <Resource Include="Resources\Images\Calendar_Complaints.png" />
+    <Resource Include="Resources\Images\Calendar_Contact.png" />
+    <Resource Include="Resources\Images\Calendar_Flight.png" />
+    <Resource Include="Resources\Images\Calendar_Gift.png" />
+    <Resource Include="Resources\Images\Calendar_Hotel.png" />
+    <Resource Include="Resources\Images\Calendar_In.png" />
+    <Resource Include="Resources\Images\Calendar_On.png" />
+    <Resource Include="Resources\Images\Calendar_OnFloor.png" />
+    <Resource Include="Resources\Images\Calendar_Other.png" />
+    <Resource Include="Resources\Images\Calendar_Out.png" />
+    <Resource Include="Resources\Images\Calendar_Phone.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_PastTime.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_InFloor.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Left.png" />
+    <Resource Include="Resources\Images\Calendar_Right.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\CRMBarCredit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\CRMBarPerformance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Calendar_Address.png" />
+    <Resource Include="Resources\Images\Calendar_Filter.png" />
+    <Resource Include="Resources\Images\Calendar_OtherV2.png" />
+    <Resource Include="Resources\Images\Calendar_Today.png" />
+    <Resource Include="Resources\Images\Calendar_Transport.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

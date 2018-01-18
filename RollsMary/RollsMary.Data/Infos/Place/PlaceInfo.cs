@@ -8,11 +8,14 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
+using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Web;
 using System.Xml;
@@ -2283,7 +2286,7 @@ namespace RollsMary.Data.Infos.Place {
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
                     string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
 
-                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName, pRt.pStatus).OrderBy(q => q.wPlaceCount).ThenByDescending(q => q.wUpdDt).ThenBy(q => q.RowID).ThenBy(q => q.wSort1).ThenBy(q => q.wSort2).ThenBy(q => q.wSort3).ToList();
+                    _rtnList = _dc.GetRollTranInForPlaceByCageV2(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pCustomerName, pRt.pStatus, pRt.pSMSStatus).OrderBy(q => q.wPlaceCount).ThenByDescending(q => q.wUpdDt).ThenBy(q => q.RowID).ThenBy(q => q.wSort1).ThenBy(q => q.wSort2).ThenBy(q => q.wSort3).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2339,7 +2342,7 @@ namespace RollsMary.Data.Infos.Place {
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
                     string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
 
-                    _rtnList = _dc.GetRollTranPlaceAgentPhoto(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID).ToList();
+                    _rtnList = _dc.GetRollTranPlaceAgentPhoto(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2459,7 +2462,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2486,6 +2489,198 @@ namespace RollsMary.Data.Infos.Place {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetAgentTypeRatioResult> GetAgentTypeRatio(GetAgentTypeRatioRt pRt, ref string pMsg) {
+            List<GetAgentTypeRatioResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentTypeRatio(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAgent_ByKeyResult GetAgent_ByKey(GetAgentByKeyRt pRt, ref string pMsg) {
+            GetAgent_ByKeyResult _rtn = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgent_ByKey(String.IsNullOrWhiteSpace(pRt.AgentCodeIn) ? (pRt.RowID ?? -1).ToString() : pRt.AgentCodeIn).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAgent_ByKeyResult SetAgent(SetAgentRt pRt, ref int? pErrCode, ref string pMsg, bool isSyncFromQLine = false) {
+            try {
+                if (pRt.bActionType == 'I') {
+                    return InsertMAgent(pRt, ref pErrCode, ref pMsg);
+                } else {
+                    return UpdateMAgent(pRt, ref pErrCode, ref pMsg);
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAgent_ByKeyResult InsertMAgent(SetAgentRt pRt, ref int? pErrCode, ref string pMsg) {
+            return ForInsertMAgent(pRt, ref pErrCode, ref pMsg, false);
+        }
+
+        public GetAgent_ByKeyResult ForInsertMAgent(SetAgentRt pRt, ref int? __errorCode, ref string __errMsg, bool isSyncFromQLine = false) {
+            using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<GetAgent_ByKeyResult>(pRt.pAgentLstData).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                XElement pXML_UsrSMSTel = null;
+                string _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserResult>(pRt.pUsrSMSTelData).InnerXml;
+                pXML_UsrSMSTel = XElement.Parse(_pXMLStr_UsrSMSTel);
+
+                XElement pXML_UsrSMSGroupSet = null;
+                string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
+                pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
+
+                var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
+
+                var obj = _dc.SetAgentInsert("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet).FirstOrDefault();
+                agentCodeIn = (obj == null) ? string.Empty : obj.wAgentCodeIn;
+
+                var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+
+
+                if (AcsUtils.IsOutputMessageOK(__errMsg, __errorCode)) {
+                    __errMsg = "OK";
+                }
+
+                return row;
+            }
+        }
+
+        public GetAgent_ByKeyResult UpdateMAgent(SetAgentRt pRt, ref int? pErrCode, ref string pMsg) {
+            return ForUpdateMAgent(pRt, ref pErrCode, ref pMsg, false);
+        }
+
+        public GetAgent_ByKeyResult ForUpdateMAgent(SetAgentRt pRt, ref int? __errorCode, ref string __errMsg, bool isSyncFromQLine = false) {
+            using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                var currentmAgent = pRt.pAgentLstData[0];
+                bool _isQLine = (currentmAgent.wLineGrp == "Q") ? true : false;
+                bool _terminable = false;
+                if (_isQLine) {
+                    Dictionary<string, string> _parameters = new Dictionary<string, string>()
+                            {
+                               {"apiName","CheckAgentTerminable"},
+                               {"suncityAgentCodeIn", currentmAgent.wAgentCodeIn}
+                           };
+                    string _response = PostDataImmediately("CaliApiURL", _parameters);
+                    _terminable = (_response.Contains("true")) ? true : false;
+                }
+
+                // Check the record exist if exist can't terminate
+                if (currentmAgent.wType != "AUTH" && currentmAgent.wStatus == 'T') {
+                    var _anyTran = _dc.GetAgentAnyTran(currentmAgent.wAgentCodeIn, "N").FirstOrDefault();
+                    //判斷Operate部分是否使用RollsMary_Operate
+                    if (IsOperateNewDbFlow()) {
+                        WS_OPDB.OPDB_GetValue_GetAgentAnyTranRt _valueRt = new WS_OPDB.OPDB_GetValue_GetAgentAnyTranRt() { pAgentCodeIn = currentmAgent.wAgentCodeIn };
+                        WS_OPDB.OperateDbSoapClient _ops = new WS_OPDB.OperateDbSoapClient();
+                        int _valueResult = _ops.OPDB_GetValue_GetAgentAnyTran(_valueRt, ref __errMsg);
+                        if (__errMsg == "OK") {
+                            _anyTran.wOtherCnt = _valueResult;
+                        }
+                    }
+                    if (_anyTran.wChipTranCnt != 0 || _anyTran.wExpTranCnt != 0 || _anyTran.wIOUTranCnt != 0 || _anyTran.wRollTranCnt != 0 ||
+                        _anyTran.wDownAgentCnt != 0 || _anyTran.wOtherCnt != 0 || (_terminable == false && _isQLine)) {
+                        throw new Exception(Lang.global_msgAgentHasTran);
+                    }
+                }
+
+                XElement pXML = null;
+                string _pXMLStr = Transform.ToXML<GetAgent_ByKeyResult>(pRt.pAgentLstData).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                XElement pXML_UsrSMSTel = null;
+                string _pXMLStr_UsrSMSTel = Transform.ToXML<GetUsrSMSTel_ByUserResult>(pRt.pUsrSMSTelData).InnerXml;
+                pXML_UsrSMSTel = XElement.Parse(_pXMLStr_UsrSMSTel);
+
+                XElement pXML_UsrSMSGroupSet = null;
+                string _pXMLStr_UsrSMSGroupSet = Transform.ToXML<GetUsrSMSGroupSetResult>(pRt.pUsrSMSGroupSetData).InnerXml;
+                pXML_UsrSMSGroupSet = XElement.Parse(_pXMLStr_UsrSMSGroupSet);
+
+                var agentCodeIn = pRt.pAgentLstData[0].wAgentCodeIn;
+                bool _success = _dc.SetAgentUpdate("", ref __errorCode, ref __errMsg, pRt.bMainCompNo, pRt.bActionType.ToString(), pXML, true, pXML_UsrSMSTel, pXML_UsrSMSGroupSet) >= 0;
+                if (!_success) {
+                    int? _ErrorLogCode = 0;
+                    string _ErrorMsg = "";
+                    _dc.WriteErrorLog(pRt.bMainCompNo, pRt.bMainCompNo, "MAgentUpdate", __errMsg, ref _ErrorLogCode, ref _ErrorMsg);
+                }
+
+
+                if (__errorCode == 0) {
+                    __errMsg = "OK";
+                }
+
+                var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+
+                return row;
+            }
+        }
+
+        public string PostDataImmediately(string pEndPointKey, Dictionary<string, string> pParameters) {
+            string _endPoint = AcsUtils.GetWebConfigValue(pEndPointKey);
+            string _responseStr = string.Empty;
+            var populatedEndPoint = CreateFormattedPostRequest(pParameters);
+            byte[] bytes = Encoding.UTF8.GetBytes(populatedEndPoint);
+            int _timeout = 5000;
+
+            try {
+                HttpWebRequest _request = CreateWebRequest(_endPoint, bytes.Length);
+                _request.Timeout = _timeout;
+                if (_endPoint.StartsWith("https")) {
+                    ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                    _request.ProtocolVersion = HttpVersion.Version10;
+                }
+                using (var requestStream = _request.GetRequestStream()) {
+                    requestStream.Write(bytes, 0, bytes.Length);
+                }
+
+                HttpWebResponse _response = (HttpWebResponse)_request.GetResponse();
+                _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+            } catch (Exception ex) {
+                _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
+            }
+
+            return _responseStr;
+        }
+
+        private HttpWebRequest CreateWebRequest(string endPoint, Int32 contentLength) {
+            var request = (HttpWebRequest)WebRequest.Create(endPoint);
+
+            request.Method = "POST";
+            request.ContentLength = contentLength;
+            request.ContentType = "application/x-www-form-urlencoded";
+            request.KeepAlive = true;
+            request.Timeout = 5000;
+
+            return request;
+        }
+
+
 
         public List<GetCustWinLossDtl_DraftResult> GetCustWinLossDtl_Draft(GetCustWinLossDtl_DraftRt pRt, ref string pMsg) {
             List<GetCustWinLossDtl_DraftResult> _rtnList = null;
@@ -2564,6 +2759,60 @@ namespace RollsMary.Data.Infos.Place {
                 }
                 pMsg = "";
                 return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentAuthByCodeInResult> GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt, ref string pMsg) {
+            List<GetAgentAuthByCodeInResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetAgentAuthByCodeIn(pRt.pAgentCodeIn, pRt.pType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDocumentByGuidResult> GetDocumentByGuid(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt, ref string pMsg) {
+
+            int? _errCode = 0;
+            string _errMessage = "";
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.WriteErrorLog(pRt.pMainCompNo, pRt.pCompNo, pRt.pFormID, pRt.pError, ref _errCode, ref _errMessage);
+
+                }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

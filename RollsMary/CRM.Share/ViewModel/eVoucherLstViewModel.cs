@@ -178,7 +178,8 @@ namespace CRM.Share.ViewModel {
                     bPageNum = __UcPagerVM.PageNum,
                     bLangCd = LoginInfo.wUsrSysLang,
                     pFromVoucherRefNo = __spvm.UcIntRangeVM2.wFmInt == null ? 0 : __spvm.UcIntRangeVM2.wFmInt,
-                    pToVoucherRefNo = __spvm.UcIntRangeVM2.wToInt == null ? 0 : __spvm.UcIntRangeVM2.wToInt
+                    pToVoucherRefNo = __spvm.UcIntRangeVM2.wToInt == null ? 0 : __spvm.UcIntRangeVM2.wToInt,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg == "OK") {

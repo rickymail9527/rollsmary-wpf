@@ -29,7 +29,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace RollsMary.Rolling.ViewModel {
-    public class CounterRollingViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class CounterRollingViewModel : ViewModelBase {
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             //if (_UcPagerVM != null) {
@@ -56,7 +56,6 @@ namespace RollsMary.Rolling.ViewModel {
 
         private RollingRepository __repository = new RollingRepository();
         private long? __UpdateAuthRid;
-        private long? __UpdateUsrRid;
         private bool __skipCheckAddCapital = false;
         private GetCounterRollingRollTranResult __pRecord = null;
         private bool __isSaveRolling = false;
@@ -102,7 +101,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
-            int __curCompNo;
+            //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
                 IsFlow = false;
@@ -355,8 +354,8 @@ namespace RollsMary.Rolling.ViewModel {
                         __UcWriteTempCardVM.wCardCode = selectedRollTran.wCardCode;
                         __UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                         __UcWriteTempCardVM.wCName = selectedRollTran.wCName;
-                        if (UcAgentVM.AgentData != null)
-                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+                        if (UcAgentVM.AgentFurtherData != null)
+                            __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
                     }
                     wOperateRefNo = selectedRollTran.wOperateRefNo;
                     wForeignRefNo = selectedRollTran.wForeignRefNo;
@@ -473,8 +472,6 @@ namespace RollsMary.Rolling.ViewModel {
                     __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
                     __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
                     __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                    __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
-
                 }
 
                 _ProvinceCode_Org = "";
@@ -517,6 +514,10 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log Agent : ", UcAgentVM.wAgentCode, " ", UcAgentVM.wCardCode) +
                     "\r\n"
                     );
+            }
+
+            if (e.PropertyName == "AgentFurtherData") {
+                __UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
             }
 
             if (e.PropertyName == "wIsEnabled") {

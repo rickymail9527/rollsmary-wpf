@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Configuration;
 using System.Security.Cryptography.X509Certificates;
 
-namespace Acs.Gz.ServiceModel.Configuration
-{
+namespace Acs.Gz.ServiceModel.Configuration {
     public class ServiceElement : ConfigurationElement
     {
         /// <summary>

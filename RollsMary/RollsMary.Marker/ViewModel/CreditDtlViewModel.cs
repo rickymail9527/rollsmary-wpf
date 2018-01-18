@@ -71,7 +71,7 @@ namespace RollsMary.Marker.ViewModel {
 
 
         #region Data Binding
-        string _currCodeAvailable = "HKD,CNY,PHP";
+        string _currCodeAvailable = "HKD,CNY,PHP,AUD,KRW,TWD";
         private List<Option> __currCodeResult;
         public List<Option> CurrCodeResult {
             get { return Share.Global.OptionLst.CurrCodeLst.Options.Where(q => _currCodeAvailable.Contains(q.Key)).ToList(); }

@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetStockInventorySummaryLst]
+﻿CREATE PROCEDURE [spq].[GetStockInventorySummaryLst]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pCategoryRid BIGINT ,
@@ -12,7 +11,7 @@ CREATE PROCEDURE [spq].[GetStockInventorySummaryLst]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 
@@ -20,7 +19,7 @@ AS
 
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = LOWER(ISNULL(@pLang, ''));    
-	
+    
         WITH    cteData
                   AS ( SELECT   si_t.RowID ,
                                 si_t.wWarehouseRid ,
@@ -88,6 +87,6 @@ AS
                     cteCount c
             ORDER BY d.wWarehouseRid DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
+    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

@@ -325,6 +325,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             } catch (Exception) {
                                 _rp.wIVRPassword = "";
                             }
+                        } else if (_systemCode == "SUN" && new string[] { "IVR_RESET" }.Contains(_actionName)) {
+                            _rp.wIVRPassword = "";
                         } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
@@ -461,6 +463,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         switch (_rtn.wMsgNo) {
                             case 9999:
                             case 999:
+                                _rtn.wMsg = "RequestID Fail";
                                 _rtn.wMsgNo = 10016004;
                                 break;
                         }
@@ -779,6 +782,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                                     Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
                                     _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
                                     break;
                                 case "SUN":
 
@@ -797,6 +803,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                     _Sunpostrt.Tel = _OtherrequestQueryData.tel;
 
                                     _IVRInfo.SetIVRAction(_Sunpostrt);
+
+                                    _rtn.wMsgNo = __errNo ?? 0;
+                                    _rtn.wMsg = __errMsg;
 
                                     break;
                                 default:
@@ -1372,6 +1381,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wType = hdr.wType,
                             wChannel = hdr.wChannel,
                             wReceivedBy = hdr.wReceivedBy,
+                            wRefNo = hdr.wRefNo,
                             wReceivedDeptCd = hdr.wReceivedDeptCd,
                             wReceivedLocation = hdr.wReceivedLocation,
                             wComplaintBy = hdr.wComplainBy,

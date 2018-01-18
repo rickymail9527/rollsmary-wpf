@@ -125,8 +125,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = __statusKey,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pLangcd = LoginInfo.wUsrSysLang
-
+                    pLangcd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTravelPackageTypeRp _u = await __repository.GetTravelPackageTypeAsync(_rt);
                 if (_u.msg == "OK") {
@@ -225,6 +225,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetTravelPackageTypeRt rt = new SetTravelPackageTypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

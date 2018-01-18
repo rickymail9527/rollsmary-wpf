@@ -170,7 +170,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetStockAdjustmentItemRt _rt = new GetStockAdjustmentItemRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockAdjustmentItemRp _u = _repository.GetStockAdjustmentItem(_rt);
                 if (_u.msg == "OK") {
@@ -238,6 +239,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = StockAdjustmentItemResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetStockAdjustmentItemRp _rp = _repository.SetStockAdjustmentItem(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -295,7 +297,7 @@ namespace CRM.Inventory.ViewModel {
                         _lst.Add(new Option { Title = result.wLotNo.Substring(7), Key = result.RowID.ToString() });
                 }*/
 
-                GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(new GetStockInventoryLstRt() { pWarehouseRid = CurrentWarehouseRid, pItemRid = CurrentItemRid, pCategoryRid = 0, pAgentCodeIn = "", pLang = "zh-TW", pStatus = ' ', pLotNo = "", pPageNum = 1, pPageSize = int.MaxValue });
+                GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(new GetStockInventoryLstRt() { pWarehouseRid = CurrentWarehouseRid, pItemRid = CurrentItemRid, pCategoryRid = 0, pAgentCodeIn = "", pLang = "zh-TW", pStatus = ' ', pLotNo = "", pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetStockInventoryLstResult result in _rp.wLst.Where(s => s.wQty > 0).ToList()) {
                         _lst.Add(new Option { Title = result.wLotNo + "/" + result.wBatchNo, Key = result.wPurchaseRid.ToString() });
@@ -304,7 +306,7 @@ namespace CRM.Inventory.ViewModel {
 
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     if (!_lst.Where(s => s.Key == StockAdjustmentItemResultData.wPurchaseRid.ToString()).Any()) {
-                        GetPurchaseRp _PurchaseRp = _repository.GetPurchase(new GetPurchaseRt() { pRowID = StockAdjustmentItemResultData.wPurchaseRid });
+                        GetPurchaseRp _PurchaseRp = _repository.GetPurchase(new GetPurchaseRt() { pRowID = StockAdjustmentItemResultData.wPurchaseRid, bIp = LoginInfo.wCurrentIp });
                         if (_PurchaseRp != null) {
                             GetPurchaseResult _rec = _PurchaseRp.wLst.FirstOrDefault();
                             _lst.Add(new Option { Title = _rec.wLotNo + "/" + _rec.wBatchNo, Key = _rec.RowID.ToString() });

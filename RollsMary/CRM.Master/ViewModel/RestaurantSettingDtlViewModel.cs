@@ -40,7 +40,6 @@ namespace CRM.Master.ViewModel {
             get { return __setRestaurantSettingResultData; }
             set {
                 Set(() => SetRestaurantSettingResultData, ref __setRestaurantSettingResultData, value);
-                RaisePropertyChanged("SetRestaurantSettingResultData");
             }
         }
 
@@ -49,7 +48,6 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
 
@@ -58,7 +56,6 @@ namespace CRM.Master.ViewModel {
             get { return this._statusLst; }
             set {
                 Set(() => StatusLst, ref _statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -69,17 +66,21 @@ namespace CRM.Master.ViewModel {
             }
             set {
                 Set(() => HotelText, ref __hotelText, value);
-                RaisePropertyChanged("HotelText");
             }
         }
-
+        private string __regionName;
+        public string RegionName {
+            get { return __regionName; }
+            set {
+                Set(() => RegionName, ref __regionName, value);
+            }
+        }
         #region Property
         private ObservableCollection<Option> __levelList;
         public ObservableCollection<Option> LevelList {
             get { return this.__levelList; }
             set {
                 Set(() => LevelList, ref __levelList, value);
-                RaisePropertyChanged("LevelList");
             }
         }
 
@@ -88,7 +89,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__createdByName; }
             set {
                 Set(() => CreatedByName, ref __createdByName, value);
-                RaisePropertyChanged("CreatedByName");
             }
         }
 
@@ -97,7 +97,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__hotelList; }
             set {
                 Set(() => HotelList, ref __hotelList, value);
-                RaisePropertyChanged("HotelList");
             }
         }
 
@@ -106,7 +105,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__regionList; }
             set {
                 Set(() => RegionList, ref __regionList, value);
-                RaisePropertyChanged("RegionList");
             }
         }
 
@@ -120,7 +118,6 @@ namespace CRM.Master.ViewModel {
                 if (SetRestaurantSettingResultData != null) {
                     SetRestaurantSettingResultData.wRegion = value != null ? value.Key : string.Empty;
                 }
-                RaisePropertyChanged("SelectedRegion");
             }
         }
 
@@ -162,7 +159,6 @@ namespace CRM.Master.ViewModel {
                 Set(() => Address, ref __address, value);
                 if (value != null)
                     MapAddressToGoolgeMap();
-                RaisePropertyChanged("Address");
             }
         }
 
@@ -171,7 +167,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__mapType; }
             set {
                 Set(() => MapType, ref __mapType, value);
-                RaisePropertyChanged("MapType");
             }
         }
 
@@ -341,6 +336,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(_restaurantSettingResult);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -402,6 +398,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(SetRestaurantSettingResultData);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -419,6 +416,38 @@ namespace CRM.Master.ViewModel {
         }
 
         private bool ValidateBooking() {
+            //地區
+            if (SelectedRegion == null) {
+                if (!string.IsNullOrWhiteSpace(RegionName) && RegionList != null && RegionList.Count > 0) {
+                    if (RegionList.Where(obj => obj.Title == RegionName).ToList().Count == 0) {
+                        RegionName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                        return false;
+                    } else {
+                        SelectedRegion = RegionList.Where(dl => dl.Title == RegionName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RegionName) && (RegionList == null || RegionList.Count == 0)) {
+                    RegionName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRegion)));
+                    return false;
+                }
+            }
+            //酒店
+            if (SelectedHotel == null) {
+                if (!string.IsNullOrWhiteSpace(HotelText) && HotelList != null && HotelList.Count > 0) {
+                    if (HotelList.Where(obj => obj.Title == HotelText).ToList().Count == 0) {
+                        HotelText = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
+                        return false;
+                    } else {
+                        SelectedHotel = HotelList.Where(dl => dl.Title == HotelText).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelText) && (HotelList == null || HotelList.Count == 0)) {
+                    HotelText = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotel)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(SetRestaurantSettingResultData.wName) || SetRestaurantSettingResultData.wName.Trim() == "") {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRestaurant, " " + Lang.wName)));
                 return false;
@@ -426,14 +455,7 @@ namespace CRM.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRestaurant, " " + Lang.wRegion)));
                 return false;
             }
-            if (!string.IsNullOrEmpty(HotelText)) {
-                if (HotelList != null && HotelList.Count > 0) {
-                    if (HotelList.Where(obj => obj.Title.ToString() == HotelText.ToString()).FirstOrDefault() == null) {
-                        ShowMessage(DialogType.Caution, string.Format(Lang.msgHotelNameError));
-                        return false;
-                    }
-                }
-            }
+
             SetSettingRestaurantDatailObject();
             return true;
         }
@@ -477,7 +499,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 99999
+                bPageSize = 99999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = __repository.GetHotel(_rt);
 

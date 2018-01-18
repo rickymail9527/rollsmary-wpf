@@ -20,7 +20,8 @@ AS
                                 sad_t.wTotalCostHKD ,
                                 sad_t.wItemRid ,
                                 sad_t.wItemQty ,
-                                sad_t.wStatus ,
+                                --sad_t.wStatus ,
+                                sad.wStatus,
                                 sad_t.wCrtDt ,
                                 sad_t.wCrtBy ,
                                 CASE WHEN @pLang = 'en-gb' THEN u_c.wName
@@ -33,6 +34,7 @@ AS
                                 END AS wUpdByName ,
                                 'N' AS RecordState
                        FROM     dbo.eStockAdjustmentDtl sad_t
+                                INNER JOIN dbo.eStockAdjustment sad ON sad.RowID=sad_t.wStockAdjustmentRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = sad_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = sad_t.wUpdBy
                        WHERE    sad_t.wStockAdjustmentRid = @pStockAdjustmentRid

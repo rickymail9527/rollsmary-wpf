@@ -40,7 +40,7 @@ AS
         INTO    #sDataSet_SetPurchaseDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wPurchaseRid BIGINT, wCurrCode VARCHAR(3), wCurrRate NUMERIC(12,6), wUnitCost NUMERIC(18,4), wQty INT, wStockInQty INT, wItemRid BIGINT, wInWarehouseRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wPurchaseRid BIGINT, wCurrCode VARCHAR(3), wCurrRate NUMERIC(12,6), wUnitCost NUMERIC(18,4), wQty INT, wStockInQty INT, wItemRid BIGINT, wInWarehouseRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1),wValidDate datetime2(7));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
@@ -93,7 +93,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wValidDate
                             )
                             SELECT  RowID ,
                                     wPurchaseRid ,
@@ -107,7 +108,8 @@ AS
                                     @sNow ,
                                     wCrtBy ,
                                     @sNow ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    wValidDate
                             FROM    #sDataSet_SetPurchaseDtl
                             WHERE   RecordState = 'I';
                 END;
@@ -126,7 +128,8 @@ AS
                             wItemRid = tmp.wItemRid ,
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wValidDate = tmp.wValidDate
                     FROM    [dbo].[ePurchaseDtl] pd_t
                             INNER JOIN #sDataSet_SetPurchaseDtl tmp ON pd_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

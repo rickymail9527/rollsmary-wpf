@@ -142,9 +142,9 @@ AS
 					)
 				
 				-- Check is already Mth end or not	
-				IF EXISTS(SELECT 1 FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth < @vMthEndYearMth) BEGIN
+				IF EXISTS(SELECT 1 FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth <= @vMthEndYearMth) BEGIN
 					DECLARE @vMaxYearMth VARCHAR(30) = '';
-					SELECT @vMaxYearMth = MAX(tmp.wYearMth) FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth < @vMthEndYearMth;
+					SELECT @vMaxYearMth = MAX(tmp.wYearMth) FROM #sDataSet_SetAdditionalExpense tmp WHERE tmp.wYearMth <= @vMthEndYearMth;
 
 					SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that. Expense contains Period: ', @vMaxYearMth);
 					THROW 50001, @pErrMsg, 1;
@@ -199,7 +199,7 @@ AS
 				)
 				
 				IF @vXMLInsertExp != '' BEGIN
-					EXEC spa.SetCrmExpTran
+					EXEC spa.SetCrmExpTran 
 						@pXML = @vXMLInsertExp, -- xml
 						@pActionType = 'I', -- char(1)
 					    @pMainCompNo = @pMainCompNo, -- int

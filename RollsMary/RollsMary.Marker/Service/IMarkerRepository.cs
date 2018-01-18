@@ -128,5 +128,9 @@ namespace RollsMary.Marker.Service {
         Task<SetCreditTranPresetRp> SetCreditTranPreset(SetCreditTranPresetRt pRt);
         GetTelebetTranDtlRp GetTelebetTranDtl(GetTelebetTranDtlRt pRt);
         SetTelebetTranDtlRp SetTelebetTranDtl(GetTelebetTranDtlResult pData, char pActionType);
+
+        Task<SetIOUTranRoveRefNoRp> SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt);
+
+        Task<GetIOUTranForRoveRefNoRp> GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt);
     }
 }

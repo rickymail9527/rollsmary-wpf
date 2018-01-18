@@ -18,7 +18,9 @@ using System.Reflection;
 using System.Resources;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.ServiceModel;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web;
 using System.Windows;
@@ -1222,11 +1224,11 @@ namespace RollsMary.Share {
             return ms.ToArray();
         }
 
-        public static byte[] ResampleJPG(byte[] jpgByteAry) {
+        public static byte[] ResampleJPG(byte[] jpgByteAry, double maxSize = ConstantString.IMAGERESOLUTION) {
             byte[] _rtn = jpgByteAry;
             // Format is automatically detected though can be changed.
             ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
-            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size(2000, 2000));
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxSize, (int)maxSize));
             _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Max;
             _sizeLayer.Upscale = false;
 
@@ -1324,6 +1326,28 @@ namespace RollsMary.Share {
             return new QRCode(qrCodeData);
         }
 
+        public static string GetLocalIPAddress() {
+            string _IPv4Pattern = @"\A(25[0-5]|2[0-4]\d|[0-1]?\d?\d)(\.(25[0-5]|2[0-4]\d|[0-1]?\d?\d)){3}\z";
+            // prefer local are connection ip first
+            var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
+
+            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(RollsMary.Share.Resources.Lang.txtLocalAreaNetwork));
+            if (_localAreaNetworkLst.Any()) {
+                _niLst = _localAreaNetworkLst.ToList();
+            }
+
+            foreach (var i in _niLst) {
+                foreach (var a in i.GetIPProperties().UnicastAddresses) {
+                    if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
+                        return a.Address.ToString();
+                    }
+
+                }
+            }
+
+            throw new Exception("No network adapters with an IPv4 address in the system!");
+        }
+
         private static readonly Dummy _dummy = new Dummy();
 
         private class Dummy : DependencyObject {
@@ -1360,6 +1384,11 @@ namespace RollsMary.Share {
 
             startDateTime = datetime.AddDays(-Convert.ToInt32(datetime.DayOfWeek));
             endDateTime = startDateTime.AddDays(6 - Convert.ToInt32(startDateTime.DayOfWeek));
+        }
+
+        public static void ConfigureCustomBinding<T>(ClientBase<T> client) where T : class {
+            client.ClientCredentials.UserName.UserName = SysInfo.WCF_USERNAME;
+            client.ClientCredentials.UserName.Password = SysInfo.WCF_PASSWORD;
         }
     }
 }

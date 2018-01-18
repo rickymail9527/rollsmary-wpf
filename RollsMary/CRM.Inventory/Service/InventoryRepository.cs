@@ -1,18 +1,20 @@
 ﻿using CRM.Inventory.InventoryService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Inventory.Service {
     public class InventoryRepository : IInventoryRepository {
         private InventoryServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             InventoryServiceClient _client = new InventoryServiceClient(_certBaseBinding, ConnectionSet.CRM_InventoryEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<InventoryService.IInventoryService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<InventoryService.IInventoryService>.Configure(_client);
+            //InventoryServiceClient _client = new InventoryServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IInventoryService>(_client);
             return _client;
         }
 
@@ -585,6 +587,17 @@ namespace CRM.Inventory.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.ActionInventoryStockMovement(ActionInventoryStockMovementRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public ActionInventoryStockAdjustmentRp ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt ActionInventoryStockAdjustmentRt) {
+            ActionInventoryStockAdjustmentRp _rtn = new ActionInventoryStockAdjustmentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

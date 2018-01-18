@@ -84,6 +84,10 @@ namespace CRM.Booking.Model {
         public bool IsVisibleDeleteBtn { get; set; }
         public bool IsEnableReturnBtn { get; set; }
 
+        public string DepartureAirportName { get; set; }
+        public string ArrivalAirportName { get; set; }
+        public string AirlineName { get; set; }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void NotifyPropertyChanged(string propertyName) {

@@ -3,6 +3,7 @@ CREATE PROCEDURE [spa].[ActionCashTransfer]
     (
       @pXMLCashTransfer XML ,
       @pXMLCashTransferDtl XML ,
+      @pXMLTransferCentre XML ,
       @pMainCompNo INT ,
       @pMainCageCodeIn VARCHAR(14) ,
       @pMainCounter VARCHAR(2) ,
@@ -23,7 +24,6 @@ AS
         DECLARE @sBeginTranCount INT = 0;
 
 	   --SELECT Count(*) as wRecordCount From eCashTransfer
-
         SET @sBeginTranCount = @@TRANCOUNT;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
@@ -35,7 +35,7 @@ AS
                 END;
 
             IF @pXMLCashTransfer IS NOT NULL
-                EXEC [spa].[SetCashTransfer] @pXMLCashTransfer, @pMainCompNo,
+                EXEC [spa].[SetCashTransfer] @pXMLCashTransfer, @pXMLTransferCentre, @pMainCompNo,
                     @pMainCageCodeIn, @pMainCounter, @pCompNo, @pCageCodeIn,
                     @pAuthBy, @pType, @pRemark, 0, @pNonceToken, 'N',
                     @pCashTransferRid OUTPUT, @pErrCode OUTPUT,
@@ -54,6 +54,7 @@ AS
                 END;
 	   
             RETURN;		
+            
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
@@ -88,5 +89,4 @@ AS
             EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
                 @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
-
     END;

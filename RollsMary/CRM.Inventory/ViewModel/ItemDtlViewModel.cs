@@ -140,11 +140,11 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
-        private string _SelectedCategory;
-        public string SelectedCategory {
-            get { return this._SelectedCategory; }
+        private string _SelectedCategoryId;
+        public string SelectedCategoryId {
+            get { return this._SelectedCategoryId; }
             set {
-                Set(() => SelectedCategory, ref _SelectedCategory, value);
+                Set(() => SelectedCategoryId, ref _SelectedCategoryId, value);
             }
         }
 
@@ -252,7 +252,23 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("GetItemSerialResultData");
             }
         }
-
+        private Option _selectedCategory;
+        public Option SelectedCategory {
+            get { return this._selectedCategory; }
+            set {
+                Set(() => SelectedCategory, ref _selectedCategory, value);
+                SelectedCategoryId = value != null ? value.Key : "";
+            }
+        }
+        private string _itemCategoryName;
+        public string ItemCategoryName {
+            get { return _itemCategoryName; }
+            set { Set(() => ItemCategoryName, ref _itemCategoryName, value); }
+        }
+        private Provider.ItemCategorySuggestionProvider __itemCategoryProvider;
+        public Provider.ItemCategorySuggestionProvider ItemCategoryProvider {
+            get { return __itemCategoryProvider ?? (__itemCategoryProvider = new Provider.ItemCategorySuggestionProvider()); }
+        }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.ITEMDTL;
@@ -268,8 +284,8 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
             //Set_CommandEnable(CommandLst.SaveCommand, true);
 
-            SelectedCategory = "";
-            SelectedCurrency = "";
+            SelectedCategoryId = "";
+            SelectedCurrency = "HKD";
             IsVisEditMode = Visibility.Collapsed;
             ItemResultData = new GetItemResult {
                 wCName = "",
@@ -302,13 +318,18 @@ namespace CRM.Inventory.ViewModel {
             LoadCategory();
             LoadCurrency();
             LoadStatus();
+            this.ItemCategoryProvider.LoadData();
+            if (CategoryLst != null && CategoryLst.Count > 0 && !string.IsNullOrEmpty(SelectedCategoryId)) {
+                SelectedCategory = CategoryLst.FirstOrDefault(obj => obj.Key == SelectedCategoryId);
+            }
             base.Preload();
         }
 
         private void LoadItem(long pRowID) {
             try {
                 GetItemRt _rt = new GetItemRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemRp _u = _repository.GetItem(_rt);
                 if (_u.msg == "OK") {
@@ -316,7 +337,7 @@ namespace CRM.Inventory.ViewModel {
                         GetItemResult[] _lst = _u.wLst;
                         ItemResultData = _lst.FirstOrDefault();
                         ItemRid = _lst.FirstOrDefault().RowID;
-                        SelectedCategory = ItemResultData.wCategoryRid.ToString();
+                        SelectedCategoryId = ItemResultData.wCategoryRid.ToString();
                         SelectedCurrency = ItemResultData.wCurrCode;
                         SelectedStatus = ItemResultData.wStatus.ToString();
                         IsSerialItem = ItemResultData.wIsSerialItem == 'Y' ? true : false;
@@ -340,13 +361,29 @@ namespace CRM.Inventory.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //類別
+            if (SelectedCategory == null) {
+                if (!string.IsNullOrWhiteSpace(ItemCategoryName) && CategoryLst != null && CategoryLst.Count > 0) {
+                    if (CategoryLst.Count(obj => obj.Title == ItemCategoryName) == 0) {
+                        ItemCategoryName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtCategory)));
+                        return false;
+                    } else {
+                        SelectedCategory = CategoryLst.FirstOrDefault(dl => dl.Title == ItemCategoryName);
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ItemCategoryName) && (CategoryLst == null || CategoryLst.Count == 0)) {
+                    ItemCategoryName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtCategory)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(ItemResultData.wCName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtChinsesName)));
                 return false;
             } else if (string.IsNullOrEmpty(ItemResultData.wEName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtEnglishName)));
                 return false;
-            } else if (string.IsNullOrEmpty(SelectedCategory)) {
+            } else if (string.IsNullOrEmpty(SelectedCategoryId)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtCategory)));
                 return false;
             } else if (string.IsNullOrEmpty(SelectedCurrency)) {
@@ -380,7 +417,7 @@ namespace CRM.Inventory.ViewModel {
         private bool SaveResults() {
             try {
                 ItemResultData.RowID = ItemRid;
-                ItemResultData.wCategoryRid = Convert.ToInt64(SelectedCategory);
+                ItemResultData.wCategoryRid = Convert.ToInt64(SelectedCategoryId);
                 ItemResultData.wCurrCode = SelectedCurrency;
                 ItemResultData.wIsSerialItem = IsSerialItem ? 'Y' : 'N';
                 ItemResultData.wStatus = Convert.ToChar(SelectedStatus);
@@ -392,6 +429,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = ItemResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetItemRp _rp = _repository.SetItem(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -448,9 +486,9 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999 });
+                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategory) ? "0" : SelectedCategory)).ToList())
+                    foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategoryId) ? "0" : SelectedCategoryId)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
                 CategoryLst = _lst;
@@ -495,7 +533,8 @@ namespace CRM.Inventory.ViewModel {
                     pPurchaseRid = 0,
                     pStatus = 'A',
                     pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemSerialLstByItemRp _u = await _repository.GetItemSerialLstByItemAsync(_rt);
                 if (_u.msg == "OK") {
@@ -524,6 +563,7 @@ namespace CRM.Inventory.ViewModel {
                     GetItemSerialRt _rt = new GetItemSerialRt();
                     _rt.pRowID = result.RowID;
                     _rt.pLang = LoginInfo.wUsrSysLang;
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     GetItemSerialRp _u = _repository.GetItemSerial(_rt);
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
@@ -536,6 +576,7 @@ namespace CRM.Inventory.ViewModel {
                             _dtlLst[0] = ItemSerialResultData;
                             _setRt.pLst = _dtlLst;
                             _setRt.bMainCompNo = LoginInfo.wCompMainNo;
+                            _setRt.bIp = LoginInfo.wCurrentIp;
                             SetItemSerialRp _setRp = _repository.SetItemSerial(_setRt);
                             if (!_setRp.msg.Equals("OK")) {
                                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Serail Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
@@ -575,7 +616,7 @@ namespace CRM.Inventory.ViewModel {
                 return true;
             else if (SelectedStatus != __oldItemResultData.wStatus.ToString())
                 return true;
-            else if (SelectedCategory != __oldItemResultData.wCategoryRid.ToString())
+            else if (SelectedCategoryId != __oldItemResultData.wCategoryRid.ToString())
                 return true;
             else if (SelectedCurrency != __oldItemResultData.wCurrCode)
                 return true;

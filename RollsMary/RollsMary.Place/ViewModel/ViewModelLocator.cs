@@ -58,6 +58,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
                 SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
+                SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
 
             } else {
@@ -87,6 +88,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
                 SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
+                SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
 
             }
@@ -249,6 +251,13 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
+        public static PlaceV2ViewModel PlaceV2(string pKey) {
+            string _key = Func.Get_RealKey<PlaceV2ViewModel>(pKey);
+            PlaceV2ViewModel _vm = ServiceLocator.Current.GetInstance<PlaceV2ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static PopUpCustomerAddTravelModel PopUpCustomerAddTravel(string pKey) {
             string _key = Func.Get_RealKey<PopUpCustomerAddTravelModel>(pKey);
             PopUpCustomerAddTravelModel _vm = ServiceLocator.Current.GetInstance<PopUpCustomerAddTravelModel>(_key);
@@ -297,6 +306,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<PlaceCustDtlViewModelV2>();
             SimpleIoc.Default.Unregister<PopUpCustomerAddTravelModel>();
             SimpleIoc.Default.Unregister<PlaceManagementViewModel>();
+            SimpleIoc.Default.Unregister<PlaceV2ViewModel>();
             SimpleIoc.Default.Unregister<UcCaptialRollDtlViewModel>();
         }
     }

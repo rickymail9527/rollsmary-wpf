@@ -277,7 +277,7 @@ namespace RollsMary.Store.ViewModel {
 
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
-                            wRemark = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
+                            wRemark = "";
                             wBPlayRefNo = ((FinancialCentreModel)ParamIn).wBPlayRefNo;
                             _BPlayRefRowID = ((FinancialCentreModel)ParamIn).wBPlayRowID;
 
@@ -2142,6 +2142,7 @@ namespace RollsMary.Store.ViewModel {
              //* 10. 存單提款額 = Amount
              //* 11. 還款額不能大過 Amount
              //* 12. 暫存未取 = Amount
+             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
 
              //* 66. ZZS1 不能用綜合提存月息
 
@@ -2253,6 +2254,23 @@ namespace RollsMary.Store.ViewModel {
                 if (wTotalWithDraw_IOUStore != Math.Round(UcAmountVM.wAmount) + Math.Round(UcAmountVM.wAmount_Win)) {
                     ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.global_txtIOUStore));
                     return false;
+                }
+            }
+
+            //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB"
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                if (AreaType == "O") {
+                    if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
+                        return false;
+                    }
+                } else {
+                    if (UcAmountVM.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
+                        return false;
+                    }
                 }
             }
 
@@ -3350,7 +3368,7 @@ namespace RollsMary.Store.ViewModel {
                                 }
 
                                 //用其他貨幣回月RATE M 單
-                                if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode) {
+                                if (ChipRtnRateType == "M" && UcAmountVM.wCurrCode != "HKD" && UcAmountVM.wCurrCode != UcAmountVM_To.wCurrCode && FinancialTranType != "CHIPI") {
 
                                     pTM.wWithStore = 'Y';
                                     pTM.wDiffCurrRtnMRate = 'Y';
@@ -4197,6 +4215,17 @@ namespace RollsMary.Store.ViewModel {
             } else {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             }
+
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+                var _radioText = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
+
+                wSysRemark = string.Concat(
+                                               _radioText,
+                                               !string.IsNullOrEmpty(_radioText) && !string.IsNullOrEmpty(wSysRemark) ? Environment.NewLine : String.Empty,
+                                                wSysRemark
+                                          );
+            }
+
             wSysRemark_Org = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
         }
 
@@ -5368,10 +5397,11 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void Reset_ExchangeRate() {
-
+            UcAmountVM_To.IsMonthRate = false;
             if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null) {
                 if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
                     wExchangeFxRate = 1;
+                    UcAmountVM_To.IsMonthRate = true;
                     UcAmountVM_To.wFxRate = 0;
                 } else if (UcAmountVM.wCurrCode == "HKD") {
                     wExchangeFxRate = 1 / ChipRtnRate;
@@ -5499,7 +5529,7 @@ namespace RollsMary.Store.ViewModel {
                 _rtn = TransferAgent_Data.Sum(q => q.wAmount);
             }
 
-            if (AreaType == "L") {
+            if (AreaType != "O") {
                 UcAmountVM.wAmount = _rtn;
             } else {
                 UcAmountVM_To.wAmount_Win = _rtn;
@@ -5699,7 +5729,7 @@ namespace RollsMary.Store.ViewModel {
                 if (Repayment_Full_Data != null) {
 
                     if (Repayment_Full_Data.Where(q => q.wRateType == 'M').Count() > 0) {
-                        return AreaType == "O" ? true : false;
+                        return AreaType == "O" || FinancialTranType == "CHIPI" ? true : false;
                     } else {
                         if (ChipRtnRateType != "D") {
                             ChipRtnRateType = "D";

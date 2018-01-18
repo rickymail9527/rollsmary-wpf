@@ -40,7 +40,7 @@ AS
         INTO    #sDataSet_SetStockMovementDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wStockMovementRid BIGINT, wSalesType VARCHAR(30), wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+         RowID BIGINT, wStockMovementRid BIGINT, wSalesType VARCHAR(30), wAgentCodeIn VARCHAR(14), wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	             
             IF NOT EXISTS ( SELECT  1
                             FROM    dbo.eStockInventory si
@@ -91,6 +91,7 @@ AS
                             ( RowID ,
                               wStockMovementRid ,
                               wSalesType ,
+                              wAgentCodeIn ,
                               wTotalCostHKD ,
                               wItemRid ,
                               wItemQty ,
@@ -103,6 +104,7 @@ AS
                             SELECT  RowID ,
                                     wStockMovementRid ,
                                     wSalesType ,
+                                    wAgentCodeIn ,
                                     wTotalCostHKD ,
                                     wItemRid ,
                                     wItemQty ,
@@ -122,6 +124,7 @@ AS
                     UPDATE  smd_t
                     SET     wStockMovementRid = tmp.wStockMovementRid ,
                             wSalesType = tmp.wSalesType ,
+                            wAgentCodeIn = tmp.wAgentCodeIn ,
                             wTotalCostHKD = tmp.wTotalCostHKD ,
                             wItemRid = tmp.wItemRid ,
                             wItemQty = tmp.wItemQty ,

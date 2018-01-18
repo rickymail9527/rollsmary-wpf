@@ -431,5 +431,54 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMD_AgentLocationDataAnalysisRp> GetMD_AgentLocationDataAnalysis(GetMD_AgentLocationDataAnalysisRt pRt) {
+            GetMD_AgentLocationDataAnalysisRp _rtn = new GetMD_AgentLocationDataAnalysisRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentLocationDataAnalysisAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentLocationDataAnalysisDtlRp> GetMD_AgentLocationDataAnalysisDtl(GetMD_AgentLocationDataAnalysisDtlRt pRt) {
+            GetMD_AgentLocationDataAnalysisDtlRp _rtn = new GetMD_AgentLocationDataAnalysisDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentLocationDataAnalysisDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetMDAgentFollowMovementDtl_ImportRp> GetMDAgentFollowMovementDtl_ImportAsync(GetMDAgentFollowMovementDtl_ImportRt pRt) {
+            GetMDAgentFollowMovementDtl_ImportRp _rtn = new GetMDAgentFollowMovementDtl_ImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDAgentFollowMovementDtl_ImportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentSpecialIdentityDataAnalysisRp> GetMD_AgentSpecialIdentityDataAnalysisAsync() {
+            GetMD_AgentSpecialIdentityDataAnalysisRp _rtn = new GetMD_AgentSpecialIdentityDataAnalysisRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentSpecialIdentityDataAnalysisAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
