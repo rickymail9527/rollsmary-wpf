@@ -1590,6 +1590,8 @@ namespace CRM.Booking.ViewModel {
                 UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsEditMode = true;
                 UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
                 UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
+                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitAccount = BookingResultData.wDebitAgentCodeIn;
+                UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitStrCounter = BookingResultData.wDebitCounterRid.ToString();
                 await UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,

@@ -2160,8 +2160,9 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingHelicopterResultData != null &&
                 ActionBookingHelicopterResultData.pBookingResult != null &&
                 UcStrCounterAndAccountVM != null &&
-                !UcStrCounterAndAccountVM.CheckChange() &&
-                ActionBookingHelicopterResultData.pBookingResult.RowID > 0) {
+                ActionBookingHelicopterResultData.pBookingResult.RowID > 0 &&
+                BookingResultData?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
+                BookingResultData?.wDebitCounterRid == UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = ActionBookingHelicopterResultData.pBookingResult.RowID,
                     wDebitAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,

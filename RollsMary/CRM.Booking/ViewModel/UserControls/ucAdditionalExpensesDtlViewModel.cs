@@ -1161,8 +1161,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AdditionalExpensesModel != null &&
                 AdditionalExpensesModel.pAdditionalExpensesDetails != null &&
                 UcStrCounterAndAccountVM != null &&
-                !UcStrCounterAndAccountVM.CheckChange() &&
-                AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0) {
+                AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid > 0 &&
+                AdditionalExpensesModel.pAdditionalExpensesServiceCounter?.wDebitAccount == UcStrCounterAndAccountVM.wDebitAccount &&
+                AdditionalExpensesModel.pAdditionalExpensesServiceCounter?.wDebitStrCounter == UcStrCounterAndAccountVM.wDebitStrCounter) {
 
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = AdditionalExpensesModel.pAdditionalExpensesDetails.wBookingRefRid,
