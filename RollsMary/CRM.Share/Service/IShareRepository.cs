@@ -213,6 +213,8 @@ namespace CRM.Share.Service {
 
         #region Agent SMS Preference 
         GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
+
+        GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
         #endregion
 
         #region Event Code
@@ -278,10 +280,7 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking Related Expenses Transaction
-
-        //GetBookingRelatedExpTranLst_ShareRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLst_ShareRt pRt);
-        Task<GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(GetBookingRelatedExpTranLstRt pRt);
-
+        GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt);
         #endregion
 
         #region Booking

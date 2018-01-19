@@ -1,0 +1,219 @@
+﻿<rolls:BaseCore
+    x:Class="CRM.Booking.View.DeptRequestRoomView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:rolls="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:util="clr-namespace:CRM.Booking.Helper"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d"
+    FontSize="14"
+    Background="White"
+    SnapsToDevicePixels="True"
+    TextOptions.TextRenderingMode="ClearType">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <util:DeptRequestRoomHelpViewActivator x:Key="DeptRequestRoomHelpViewActivator" />
+
+            <BitmapImage x:Key="Sun_Logo" UriSource="/CRM.Booking;component/Resources/sun-logo.png" />
+            <BitmapImage x:Key="Updated_Icon" UriSource="/CRM.Booking;component/Resources/updated-icon.png" />
+
+            <LinearGradientBrush x:Key="TitleBrush" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#FF347BCC" />
+                <GradientStop Color="#FF2CA4DE" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Name="RootGrid" Margin="10,10,0,0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel
+                Height="64"
+                VerticalAlignment="Top"
+                Panel.ZIndex="1">
+                <DockPanel
+                    LastChildFill="False"
+                    Height="32"
+                    Margin="6,0,26,0">
+                    <Button
+                        Width="90"
+                        Height="26"
+                        Background="#FF00448B"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource StandardButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:CallMethodAction MethodName="RefreshDataButton_Click" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Image
+                                Width="16"
+                                Height="16"
+                                RenderOptions.BitmapScalingMode="HighQuality"
+                                Source="{StaticResource Updated_Icon}"
+                                Stretch="Uniform" />
+                            <TextBlock Padding="5,0" Text="{x:Static lang:Lang.txtUpdateTitle}" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Width="90"
+                        Height="26"
+                        Background="#FF2CA2DD"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource StandardButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction
+                                    MethodName="Add"
+                                    Parameter="{Binding Converter={StaticResource DeptRequestRoomHelpViewActivator}}"
+                                    TargetObject="{Binding ElementName=RootGrid, Path=Children}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <StackPanel Orientation="Horizontal">
+                            <Border
+                                Width="16"
+                                Height="16"
+                                BorderBrush="White"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <TextBlock
+                                    Padding="1,0,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    Text="?" />
+                            </Border>
+                            <TextBlock Padding="16,0" Text="{x:Static lang:Lang.txtHelpTitle}" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource StandardButtonStyle}"
+                        Visibility="Hidden" />
+                    <ListBox
+                        DockPanel.Dock="Right"
+                        ItemsSource="{Binding DeptLst, Mode=OneWay, IsAsync=True}"
+                        SelectedItem="{Binding SelectedDept}">
+                        <ListBox.Resources>
+                            <Style TargetType="{x:Type ListBox}">
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListBox}">
+                                            <ItemsPresenter />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="ItemsPanel">
+                                    <Setter.Value>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                            <Style TargetType="{x:Type ListBoxItem}">
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Width" Value="90" />
+                                <Setter Property="Height" Value="26" />
+                                <Setter Property="BorderBrush" Value="{x:Null}" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="Margin" Value="2,0" />
+                                <Setter Property="Background" Value="#FF838383" />
+                                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                            <Border
+                                                Padding="{TemplateBinding Padding}"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="3">
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding DeptName, Mode=OneWay}" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FF347BCC" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.Resources>
+                    </ListBox>
+                    <TextBlock
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="#FF347BCC"
+                        VerticalAlignment="Center"
+                        Text="{x:Static lang:Lang.txtDeptRoomRequestTitle}" />
+                </DockPanel>
+                <Rectangle
+                    Height="2"
+                    Margin="0,15,27,15"
+                    Fill="#FF347BCC" />
+            </StackPanel>
+            <ScrollViewer
+                HorizontalScrollBarVisibility="Disabled"
+                Padding="0,64,10,0"
+                Background="{x:Null}"
+                Panel.ZIndex="0">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="7*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="10*" />
+                        </Grid.ColumnDefinitions>
+                        <!--  Calendar  -->
+                        <StackPanel Grid.Column="2">
+                            <local:CalendarView
+                                x:Name="Calendar"
+                                DataContext="{Binding CalendarVM, Mode=OneWay}"
+                                IsCalendarVisible="{Binding ElementName=RoomRequestSummary, Path=IsSummaryListVisible, Mode=TwoWay}" />
+                        </StackPanel>
+                        <!--  RoomRequestSummary  -->
+                        <!--  DataContext Binding不能设置IsAsync=True，否则触发不到VM的Loaded事件  -->
+                        <StackPanel Grid.Column="0">
+                            <local:RoomRequestSummaryView
+                                x:Name="RoomRequestSummary"
+                                DataContext="{Binding RoomRequestSummaryVM, Mode=OneWay}"
+                                Height="{Binding ElementName=Calendar, Path=ActualHeight}" />
+                        </StackPanel>
+                    </Grid>
+                    <DockPanel Margin="0,16,0,0">
+                        <local:RoomRequestView x:Name="RoomRequest" DataContext="{Binding RoomRequestVM, Mode=OneWay}" />
+                    </DockPanel>
+                </DockPanel>
+            </ScrollViewer>
+            <ScrollBar
+                Grid.Row="1"
+                Orientation="Horizontal"
+                ViewportSize="{Binding ElementName=RoomRequest, Path=ViewportWidth, Mode=OneWay}"
+                Minimum="0"
+                Maximum="{Binding ElementName=RoomRequest, Path=ScrollableWidth, Mode=OneWay}"
+                Value="{Binding ElementName=RoomRequest, Path=HorizontalOffset, Mode=TwoWay}" />
+        </Grid>
+    </Grid>
+</rolls:BaseCore>

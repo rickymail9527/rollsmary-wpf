@@ -196,6 +196,18 @@ namespace RollsMary.Base.ViewModel {
 
         public string ConfigFuncfionCd = "";
 
+        private bool _IsFilterEnabled = true;
+        public bool IsFilterEnabled {
+            get { return _IsFilterEnabled; }
+            set { Set(() => IsFilterEnabled, ref _IsFilterEnabled, value); }
+        }
+
+        private Visibility _VisFilterBtn = Visibility.Collapsed;
+        public Visibility VisFilterBtn {
+            get { return _VisFilterBtn; }
+            set { Set(() => VisFilterBtn, ref _VisFilterBtn, value); }
+        }
+
         private Visibility _VisAdv = Visibility.Collapsed;
         public Visibility VisAdv {
             get { return _VisAdv; }

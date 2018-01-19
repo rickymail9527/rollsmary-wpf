@@ -369,6 +369,46 @@ namespace RollsMary.Marketing.Helpers {
                         Lang.txtMDChartTeamAgentRatio, _allRatio);
                     _barDataList.Add(GetNewChartXYBar(_item.wGroupAgentCnt ?? 0, _barDesc, _argumentDesc, _item.wThirdGroupName));
                 }
+            } else if (pDataList is List<GetMD_AgentSpecialIdentityDataAnalysisResult>) {
+                List<GetMD_AgentSpecialIdentityDataAnalysisResult> _tmpDataList = pDataList as List<GetMD_AgentSpecialIdentityDataAnalysisResult>;
+                int _totalAgentCnt = (int)_tmpDataList.Sum(s => s.wActive_Cnt + s.wInactive_Cnt + s.wBlacklist_Cnt);
+
+                foreach (GetMD_AgentSpecialIdentityDataAnalysisResult _item in _tmpDataList) {
+                    string _barDesc = string.Empty;
+                    int _sumOfAgent = 0;
+                    decimal _ratio;
+                    decimal _allRatio;
+
+                    _sumOfAgent = (int)(_item.wActive_Cnt + _item.wInactive_Cnt + _item.wBlacklist_Cnt);
+                    _allRatio = _totalAgentCnt == 0 ? 0 : (decimal)_sumOfAgent / _totalAgentCnt;
+
+                    //Active
+                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_item.wActive_Cnt / _sumOfAgent;
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
+                        Lang.typeStatus_A, _item.wActive_Cnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _sumOfAgent,
+                        Lang.txtMDChartTeamAgentRatio, _allRatio);
+                    _barDataList.Add(GetNewChartXYBar(_item.wActive_Cnt ?? 0, _barDesc, _item.wLabelTitle, Lang.typeStatus_A));
+
+                    //Inactive
+                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_item.wInactive_Cnt / _sumOfAgent;
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
+                        Lang.typeStatus_I, _item.wInactive_Cnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _sumOfAgent,
+                        Lang.txtMDChartTeamAgentRatio, _allRatio);
+                    _barDataList.Add(GetNewChartXYBar(_item.wInactive_Cnt ?? 0, _barDesc, _item.wLabelTitle, Lang.typeStatus_I));
+
+                    //Bad Debt (Blacklist)
+                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_item.wBlacklist_Cnt / _sumOfAgent;
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
+                        Lang.txtBadDebt, _item.wBlacklist_Cnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _sumOfAgent,
+                        Lang.txtMDChartTeamAgentRatio, _allRatio);
+                    _barDataList.Add(GetNewChartXYBar(_item.wBlacklist_Cnt ?? 0, _barDesc, _item.wLabelTitle, Lang.txtBadDebt));
+                };
             }
 
             return _barDataList;

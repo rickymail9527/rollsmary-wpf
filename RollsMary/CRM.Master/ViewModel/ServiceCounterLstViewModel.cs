@@ -251,7 +251,8 @@ namespace CRM.Master.ViewModel {
                     pName = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
                     pStatus = string.IsNullOrWhiteSpace(__statusKey3) ? ' ' : __statusKey3.ToCharArray()[0],
                     bPageNum = __ucPagerVM.PageNum,
-                    bPageSize = __ucPagerVM.PageSize
+                    bPageSize = __ucPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterRp _u = await __repository.GetServiceCounterAsync(_rt);
                 if (_u.msg == "OK") {
@@ -350,6 +351,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -375,7 +377,8 @@ namespace CRM.Master.ViewModel {
 
         private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
             GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
-                wSeriverCounterRid = pStrCounterId
+                wSeriverCounterRid = pStrCounterId,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();

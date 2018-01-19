@@ -147,7 +147,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetDocumentByCategoryTypeResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetDocumentByCategoryType(pRt.pRefRID, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -490,17 +490,46 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<SetDocumentResult> SetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
+            bool _result = true;
+            var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
+                Share.Global.Func.GenGuid("DOC") :
+                pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+            pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                using (var tx = new TransactionScope()) {
+                    using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        XElement pXML = null;
+                        string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                        _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                        _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
+
+                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                        if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I') {
+                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 750);
+                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'M');
+                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
+
+                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 75);
+                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'S');
+                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
+                        }
+
+                        if (_result) {
+                            pMsg = "OK";
+                            tx.Complete();
+                        }
+
+                    }
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
+
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -2056,11 +2085,11 @@ namespace RollsMary.Data.Infos.Base {
 
 
 
-        public List<GetAgentSummaryPhotoResult> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt, ref string pMsg) {
+        public List<GetAgentSummaryPhotoResult> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt, ref string pMsg) {
             List<GetAgentSummaryPhotoResult> _rtnList = null;
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummaryPhoto(pRt.RowID).ToList();
+                    _rtnList = _dc.GetAgentSummaryPhoto(pRt.RowID, pRt.pSizeType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2184,7 +2213,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2201,7 +2230,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentNewAssignList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentNewAssignList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2218,7 +2247,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentTransferList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetMDAgentTransferList_MDD(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
@@ -2325,7 +2354,7 @@ namespace RollsMary.Data.Infos.Base {
                     XElement XML = null;
                     string _pStrXML = Transform.ToXML<GetDocumentLstByRefRIDResult>(pRt.pRefRIDLst).InnerXml;
                     XML = XElement.Parse(_pStrXML);
-                    _rtnList = _dc.GetDocumentLstByRefRID(XML, pRt.pCategory, pRt.pType, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetDocumentLstByRefRID(XML, pRt.pCategory, pRt.pType, pRt.pSizeType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2374,7 +2403,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2398,6 +2427,24 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCheckIVR", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDocumentByGuidResult> GetDocumentByGuid(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

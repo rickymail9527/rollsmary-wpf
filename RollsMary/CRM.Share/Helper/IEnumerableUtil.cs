@@ -1,19 +1,35 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CRM {
     public static class IEnumerableUtil {
-        public static void Foreach<T>(this IEnumerable<T> source, Action<T> action) {
-            if (source != null) {
+        public static IEnumerable<TSource> Foreach<TSource>(this IEnumerable<TSource> source, Action<TSource> action) {
+            if (source != null && action != null) {
                 foreach (var item in source)
-                    action?.Invoke(item);
+                    action.Invoke(item);
             }
+
+            return source;
         }
 
-        public static long TryStrToLong(this string t) {
-            long _long;
-            long.TryParse(t, out _long);
-            return _long;
+        public static ICollection<TSource> AddRange<TSource>(this Collection<TSource> source, IEnumerable<TSource> collection) {
+            if (source != null && collection != null) {
+                foreach (var item in collection)
+                    source.Add(item);
+            }
+
+            return source;
+        }
+
+        public static IEnumerable<TSource> Remove<TSource>(this Collection<TSource> source, Func<TSource, bool> predicate) {
+            if (source != null && predicate != null) {
+                foreach (var item in source.Where(predicate).ToArray())
+                    source.Remove(item);
+            }
+
+            return source;
         }
     }
 }

@@ -133,6 +133,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -405,8 +406,9 @@ namespace CRM.Inventory.ViewModel {
         private void LoadDepartment() {
             IsBusy = true;
             try {
-                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                DepartmentLst = new ObservableCollection<Option>();
                 DepartmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
+                DepartmentLst.AddRange(new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept));
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -604,7 +606,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wOutStockDt,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
@@ -614,7 +616,7 @@ namespace CRM.Inventory.ViewModel {
                             pParentPanel = ParentPanel.NormalPanel,
                             pDatePeriod_txtDatePeriod = Lang.wInStockDt,
                             pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = true
+                            pDatePeriod_IsShowTime = false
                         });
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {

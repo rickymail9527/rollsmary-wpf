@@ -104,7 +104,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
                 if (_isValid) {
-                    _list = _webApiInfo.SUNCRM_GetAgentCodeIn(agent_query_key, ref __errMsg);
+                    _list = _webApiInfo.SUNCRM_GetAgentCodeIn(agent_query_key, user_id, ref __errMsg);
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
@@ -115,7 +115,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentCodeIn = _m.wAgentCodeIn,
                             wAgentCode_Display = _m.wAgentCode_Display,
                             wCName = _m.wCName,
-                            wMDBOSS_CName = _m.wMDBOSS_CName
+                            wMDBOSS_CName = _m.wMDBOSS_CName,
+                            wIsResponsibleAgent = _m.wIsResponsibleAgent
                         });
 
                     }
@@ -713,127 +714,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return lst;
         }
-
-        [HttpPost]//1.7 GetAgentGamingProductsV2
-        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
-
-            GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
-            List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
-
-            _rtn.Code = SuccessCode;
-            _rtn.Message = Success;
-
-            bool _isValid = true;
-            try {
-                //checking parameters
-                if (String.IsNullOrEmpty(agent_codein)) {
-                    _rtn.Code = ErrorCode;
-                    _rtn.Message = "Missing parameter: agent_codein; ";
-                    _isValid = false;
-                }
-
-                if (_isValid) {
-                    _list = _webApiInfo.SUNCRM_GetAgentRollingDtl(agent_codein, ref __errMsg);
-                    if (_list == null || _list.Count() == 0) {
-                        _rtn.Code = ErrorCode;
-                        _rtn.Message = ", Record Not Found";
-                    }
-
-                    _rtn.wHasAustralia = 'N';
-                    _rtn.wHasForeign = 'N'; ;
-                    _rtn.wHasKorea = 'N';
-                    _rtn.wHasMacau = 'N';
-                    _rtn.wHasManila = 'N';
-                    _rtn.wHasVietnam = 'N';
-                    _rtn.wHasCNY = 'N';
-
-                    if (_list.Where(s => s.wLocation == "australia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasAustralia = 'Y';
-                    if (_list.Where(s => s.wLocation == "foreign" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasForeign = 'Y';
-                    if (_list.Where(s => s.wLocation == "korea" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasKorea = 'Y';
-                    if (_list.Where(s => s.wLocation == "macau" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasMacau = 'Y';
-                    if (_list.Where(s => s.wLocation == "manila" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasManila = 'Y';
-                    if (_list.Where(s => s.wLocation == "vietnam" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
-                        _rtn.wHasVietnam = 'Y';
-                    if (_list.Where(s => ((s.wHasCNY ?? 'N') == 'Y')).Any())
-                        _rtn.wHasCNY = 'Y';
-
-                    _rtn.wLastSixMonthsProductDetail = GetLastSixMonthsProductDetail(_list.Where(s => s.wYearMth != "").ToList());
-                    _rtn.wPastProductDetail = GetPastProductDetail(_list.Where(s => s.wYearMth == "").ToList());
-                    //_rtn.wPastProductDetail = Getproduct_detail_dataset(agent_codein);
-
-                }
-
-            } catch (Exception ex) {
-                _rtn.Code = ErrorCode;
-                _rtn.Message = ex.Message;
-            }
-
-            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETGAMINGPRODUCTSV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
-                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
-            return _rtn;
-        }
-
-        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
-            string msg = "";
-            List<lastSixMonthsProductDetail> lst = new List<lastSixMonthsProductDetail>();
-
-            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
-
-                lst.Add(new lastSixMonthsProductDetail() {
-                    wLocation = _m.wLocation,
-                    wYear = _m.wYearMth.Substring(0, 4),
-                    wMonth = _m.wYearMth.Substring(4, 2),
-                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
-                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
-                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
-                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
-                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
-                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
-                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
-                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
-                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
-                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
-                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
-                });
-            }
-
-
-            return lst;
-        }
-
-        public List<pastProductDetail> GetPastProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
-            string msg = "";
-            List<pastProductDetail> lst = new List<pastProductDetail>();
-
-            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
-
-                lst.Add(new pastProductDetail() {
-                    wLocation = _m.wLocation,
-                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
-                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
-                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
-                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
-                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
-                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
-                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
-                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
-                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
-                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
-                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
-                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
-                });
-            }
-
-
-            return lst;
-        }
-
         #endregion GetAgentGamingProducts
 
         #region 1.8 GetAgentExpenses
@@ -1353,7 +1233,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 lst.Add(new comment_list() {
                     wStatus = _m.wStatus,
                     wContent = _m.wContent,
-                    wCrtBy = _m.wCrtBy,
+                    wCrtBy = _m.wCrtCName,
                     wCrtDt = _m.wCrtDt,
                     wSubject = _m.wSubject,
                     wType = _m.wType,
@@ -2077,8 +1957,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #region 1.23 GetAgetnListForSMS
 
-        [HttpPost, HttpGet] //1.23 GetAgetnListForSMS
-        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL") {
+
+        [HttpPost] //1.23 GetAgetnListForSMS
+        public AgentListForSMSModel GetAgentListForSMS(string token, string user_id, string searchKeyword, string type = "DETAIL", string isAllowWildcardSearch = "Y") {
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
 
             _rtn.Code = SuccessCode;
@@ -2105,24 +1986,35 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    if (type == "CREDIT" || type == "SAVING") {
+                    if (type == "CREDIT") {
 
-                        var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, ref __errMsg);
+                        var _agentListForSMS_Credit = _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg);
                         if (_agentListForSMS_Credit == null) {
                             _rtn.Code = ErrorCode;
                             _rtn.Message = ", Record Not Found";
                         }
-                        if (type == "CREDIT") {
-                            _rtn = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit);
-                        } else {
-                            _rtn = GetAgentListForSMSModel_SAVING(searchKeyword, _agentListForSMS_Credit);
+                        _rtn.wProfile = GetAgentListForSMSModel_CREDIT(searchKeyword, _agentListForSMS_Credit).wProfile;
+
+
+                    } else if (type == "SAVING") {
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task__SUNCRM_GetAgentListForSMS_Credit = new Task<List<SUNCRM_GetAgentListForSMS_CreditResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Credit(type, searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+
+                        task_SUNCRM_GetAgentListForSMS.Start();
+                        task__SUNCRM_GetAgentListForSMS_Credit.Start();
+                        Task.WhenAll(task_SUNCRM_GetAgentListForSMS, task__SUNCRM_GetAgentListForSMS_Credit);
+                        if (task_SUNCRM_GetAgentListForSMS.Result == null || task_SUNCRM_GetAgentListForSMS.Result.Count() == 0) {
+                            _rtn.Code = ErrorCode;
+                            _rtn.Message = ", Record Not Found";
                         }
+
+                        _rtn.wProfile = GetAgentListForSMSModel_SAVING(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task__SUNCRM_GetAgentListForSMS_Credit.Result).wProfile;
 
 
                     } else {
-                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, ref __errMsg));
-                        var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, ref __errMsg));
-                        var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS = new Task<List<SUNCRM_GetAgentListForSMSResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Follow = new Task<List<SUNCRM_GetAgentListForSMS_FollowResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Follow(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
+                        var task_SUNCRM_GetAgentListForSMS_Label = new Task<List<SUNCRM_GetAgentListForSMS_LabelResult>>(() => _webApiInfo.SUNCRM_GetAgentListForSMS_Label(searchKeyword, user_id, isAllowWildcardSearch, ref __errMsg));
 
                         task_SUNCRM_GetAgentListForSMS.Start();
                         task_SUNCRM_GetAgentListForSMS_Follow.Start();
@@ -2134,7 +2026,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rtn.Message = ", Record Not Found";
                         }
 
-                        _rtn = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result);
+                        _rtn.wProfile = GetAgentListForSMSModel(searchKeyword, task_SUNCRM_GetAgentListForSMS.Result, task_SUNCRM_GetAgentListForSMS_Follow.Result, task_SUNCRM_GetAgentListForSMS_Label.Result).wProfile;
                     }
 
 
@@ -2187,7 +2079,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
-            string _amtFmt = "{0} HKD" + Lang.txt10K;
+            string _amtFmt = "{0:####.####} HKD" + Lang.txt10K;
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
             pListAgentListForSMS_Credit.ForEach(s => {
@@ -2222,17 +2114,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
+        public AgentListForSMSModel GetAgentListForSMSModel_SAVING(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMSResult> pListSUNCRM_GetAgentListForSMS, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
-            pListAgentListForSMS_Credit.ForEach(s => {
+            pListSUNCRM_GetAgentListForSMS.ForEach(s => {
                 AgentListForSMS_SAVINGCommentModel _commentObj = new AgentListForSMS_SAVINGCommentModel {
-                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCodeIn_Display, s.wAgentCodeIn),
+                    wAgentCode_Display = string.Format(_fmt1, s.wAgentCode_Display, s.wAgentCodeIn),
                     wCName = string.IsNullOrEmpty(s.wNickName) ? s.wCName : string.Format(_fmt2, s.wCName, s.wNickName),
                     wMDBOSS_CName = string.IsNullOrEmpty(s.wMDBOSS_CName) ? null : string.IsNullOrEmpty(s.wMDBOSS_NickName) ? s.wMDBOSS_CName : string.Format(_fmt2, s.wMDBOSS_CName, s.wMDBOSS_NickName),
-                    wTotalSavingAmount = string.Format("{0}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+                    wTotalSavingAmount = GetAgentListForSMSTotalSavingAmount(s.wAgentCodeIn, pListAgentListForSMS_Credit)
                 };
                 string _comment = JsonConvert.SerializeObject(_commentObj, Newtonsoft.Json.Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
                 _comment = _comment.Replace("\"", "").Replace("{", "").Replace("}", "").Replace(",", Environment.NewLine);
@@ -2245,7 +2137,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             });
             return _rtn;
         }
-
         public string GetAgentListForSMSLabel(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_LabelResult> pListSUNCRM_GetAgentListForSMS_Label) {
             string _labelStr = string.Empty;
 
@@ -2289,6 +2180,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 });
 
                 _rtnStr = "," + string.Join(",", _followUser);
+            }
+
+
+            return _rtnStr;
+        }
+
+        public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
+            //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
+            string _fmt1 = "{0:####.####} {1}" + Lang.txt10K;
+            List<string> _totalSavingAmount = new List<string>();
+            string _rtnStr = string.Empty;
+            if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
+                pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
+                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount / __amtBase, s.wCurrCode));
+                });
+
+                _rtnStr = "," + string.Join(",", _totalSavingAmount);
+            } else {
+                _rtnStr = "0 HKD" + Lang.txt10K;
             }
 
 
@@ -2471,7 +2381,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                     wMonth = _rolling.wMonth,
                                     wRollingAmountHKD = _rolling.wRollingAmountHKD ?? 0,
                                     wCheckInCount = _rolling.wCheckInCount ?? 0,
-                                    wAvgCheckInAmountHKD = _rolling.wAvgCheckInAmountHKD ?? 0,
+                                    wTotalCheckInAmountHKD = _rolling.wTotalCheckInAmountHKD ?? 0,
                                     wHighestCheckInAmountHKD = _rolling.wHighestCheckInAmountHKD ?? 0,
                                     wWinLossAmountHKD = _rolling.wCreditWinLossAmountHKD ?? 0
                                 });
@@ -2509,6 +2419,129 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
         #endregion
+
+        #region GetAgentGamingProductsV2
+        [HttpPost]//1.26 GetAgentGamingProductsV2
+        public GetAgentGamingProductsV2Model GetAgentGamingProductsV2(string token, string user_id, string agent_codein) {
+
+            GetAgentGamingProductsV2Model _rtn = new GetAgentGamingProductsV2Model();
+            List<SUNCRM_GetAgentRollingDtlResult> _list = new List<SUNCRM_GetAgentRollingDtlResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    _list = _webApiInfo.SUNCRM_GetAgentRollingDtl(agent_codein, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+                    _rtn.wHasAustralia = 'N';
+                    _rtn.wHasForeign = 'N';
+                    _rtn.wHasKorea = 'N';
+                    _rtn.wHasMacau = 'N';
+                    _rtn.wHasManila = 'N';
+                    _rtn.wHasVietnam = 'N';
+                    _rtn.wHasCNY = 'N';
+
+                    if (_list.Where(s => s.wLocation == "australia" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasAustralia = 'Y';
+                    if (_list.Where(s => s.wLocation == "foreign" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasForeign = 'Y';
+                    if (_list.Where(s => s.wLocation == "korea" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasKorea = 'Y';
+                    if (_list.Where(s => s.wLocation == "macau" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasMacau = 'Y';
+                    if (_list.Where(s => s.wLocation == "manila" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasManila = 'Y';
+                    if (_list.Where(s => s.wLocation == "vietnam" && ((s.wHasRolling ?? 'N') == 'Y')).Any())
+                        _rtn.wHasVietnam = 'Y';
+                    if (_list.Where(s => ((s.wHasCNY ?? 'N') == 'Y')).Any())
+                        _rtn.wHasCNY = 'Y';
+
+                    _rtn.wLastSixMonthsProductDetail = GetLastSixMonthsProductDetail(_list.Where(s => s.wYearMth != "").ToList());
+                    _rtn.wPastProductDetail = GetPastProductDetail(_list.Where(s => s.wYearMth == "").ToList());
+                    //_rtn.wPastProductDetail = Getproduct_detail_dataset(agent_codein);
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETGAMINGPRODUCTSV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        public List<lastSixMonthsProductDetail> GetLastSixMonthsProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
+            string msg = "";
+            List<lastSixMonthsProductDetail> lst = new List<lastSixMonthsProductDetail>();
+
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
+
+                lst.Add(new lastSixMonthsProductDetail() {
+                    wLocation = _m.wLocation,
+                    wYear = _m.wYearMth.Substring(0, 4),
+                    wMonth = _m.wYearMth.Substring(4, 2),
+                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
+                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
+                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
+                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
+                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
+                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
+                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
+                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
+                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
+                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
+                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
+                });
+            }
+
+
+            return lst;
+        }
+
+        public List<pastProductDetail> GetPastProductDetail(List<SUNCRM_GetAgentRollingDtlResult> rst) {
+            string msg = "";
+            List<pastProductDetail> lst = new List<pastProductDetail>();
+
+            foreach (SUNCRM_GetAgentRollingDtlResult _m in rst) {
+
+                lst.Add(new pastProductDetail() {
+                    wLocation = _m.wLocation,
+                    wRollingAHKD = _m.wRollingAPlayHKD ?? 0,
+                    wRollingOperationAHKD = _m.wOperateAPlayHKD ?? 0,
+                    wRollingTelebetAHKD = _m.wTelAPlayHKD ?? 0,
+                    wRollingBHKD = _m.wRollingBPlayHKD ?? 0,
+                    wRollingOperationBHKD = _m.wOperateBPlayHKD ?? 0,
+                    wRollingTelebetBHKD = _m.wTelBPlayHKD ?? 0,
+                    wRollingACNY = _m.wRollingAPlayCNY ?? 0,
+                    wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
+                    wRollingTelebetACNY = _m.wTelBPlayHKD ?? 0,
+                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
+                    wRollingTelebetBCNY = _m.wTelBPlayHKD ?? 0
+                });
+            }
+
+
+            return lst;
+        }
+
+        #endregion GetAgentGamingProductsV2
 
         #region 1.26 GetAgentSavingHistory
         [HttpPost] //1.26 GetAgentSavingHistory

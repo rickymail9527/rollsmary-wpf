@@ -19,6 +19,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         private static List<Option> __lstColor = new List<Option>();
         private static List<Option> __lstTeamColor = new List<Option>();
         private static List<Option> __lstLocationColor = new List<Option>();
+        private static List<Option> __lstSpecialIdentityColor = new List<Option>();
 
         static MDChartTeamAnalysisColorOptLst() {
             __lstColor.Add(new Option() { Key = "1", Title = "#838383", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#838383")), wDescr = "838383 灰" });
@@ -29,6 +30,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColor.Add(new Option() { Key = "6", Title = "#F56023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#F56023")), wDescr = "F56023 紅橘" });
 
             __lstTeamColor = __lstColor.GetRange(0, 2);
+            __lstSpecialIdentityColor = __lstColor.GetRange(0, 3);
 
             __lstLocationColor = __lstColor;
         }
@@ -38,5 +40,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         public static List<Option> OptionsTeamColor { get { return __lstTeamColor; } }
 
         public static List<Option> OptionsLocationColor { get { return __lstLocationColor; } }
+
+        public static List<Option> OptionsSpecialIdentityColor { get { return __lstSpecialIdentityColor; } }
     }
 }

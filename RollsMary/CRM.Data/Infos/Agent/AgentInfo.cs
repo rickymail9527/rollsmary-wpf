@@ -20,7 +20,7 @@ namespace CRM.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetDownlineSettings(pRt.pwAgentCodeIn, pRt.pwForDownline, pRt.pwUplineSettingType, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetDownlineSettings(pRt.pAgentCodeIn, pRt.pForDownline, pRt.pUplineSettingType, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -117,13 +117,13 @@ namespace CRM.Data.Infos.Agent {
             }
         }
 
-        private static XmlDocument ToXML(ActionAccountRelationshipsAnalysisSubRt pTransferModel) {
+        private static XmlDocument ToXML(ActionAccountRelationshipsAnalysisSubResult pTransferModel) {
 
             XmlDocument _xdoc = new XmlDocument();
             XmlNode _rootNode = _xdoc.CreateElement("DataSet");
             _xdoc.AppendChild(_rootNode);
             try {
-                Set_SubAttribute<ActionAccountRelationshipsAnalysisSubRt>(pTransferModel, "ActionAccountRelationshipsAnalysisResult", _xdoc, _rootNode);
+                Set_SubAttribute<ActionAccountRelationshipsAnalysisSubResult>(pTransferModel, "ActionAccountRelationshipsAnalysisResult", _xdoc, _rootNode);
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);
                 return _xdoc;
             } catch (Exception ex) {

@@ -220,6 +220,9 @@ namespace CRM.Master.ViewModel {
                     ShowResultData.wShiftDt = _shiftHandoverResult.wShiftDt;
                     ShowResultData.wDepartment = _shiftHandoverResult.wDepartment;
                     Department = _shiftHandoverResult.wDepartment;
+                    if (DepartmentLst?.Count > 0 && Department != null) {
+                        SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
+                    }
                     ShowResultData.wShiftRid = _shiftHandoverResult.wShiftRid;
                     ShowResultData.wCounterRid = _shiftHandoverResult.wCounterRid;
                     ShowResultData.wStatus = _shiftHandoverResult.wStatus;
@@ -247,9 +250,7 @@ namespace CRM.Master.ViewModel {
                 }
                 UcUpdatedbyVM.IsShow = false;
             }
-            if (DepartmentLst != null && DepartmentLst.Count > 0 && Department != null) {
-                SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
-            }
+
             if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && ShowResultData.wCounterRid > 0) {
                 SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == ShowResultData.wCounterRid.ToString()).FirstOrDefault();
             }
@@ -274,7 +275,7 @@ namespace CRM.Master.ViewModel {
         }
         private void LoadShift(string Dept) {
             List<Option> ShiftList = new List<Option>();
-            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept });
+            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept, bIp = LoginInfo.wCurrentIp });
             ShiftList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
@@ -375,6 +376,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
                 SetShiftHandoverDetailsRp rp = new SetShiftHandoverDetailsRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

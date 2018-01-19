@@ -13,7 +13,7 @@ namespace RollsMary.Data.Infos.Enquiry {
             try {
                 using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
                     _rtnList = _dc.GetEnquiryTranLog(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, pRt.pDataCode, pRt.pOperation,
-                            pRt.pLogDesc, pRt.pAgentCodeIn, pRt.pUpdBy, pRt.pFromDate, pRt.pToDate, pRt.bSort,
+                            pRt.pLogDesc, pRt.pAgentCodeIn, pRt.pUpdBy, pRt.pFromDate, pRt.pToDate, pRt.pIsForeignGrp, pRt.bSort,
                             pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";

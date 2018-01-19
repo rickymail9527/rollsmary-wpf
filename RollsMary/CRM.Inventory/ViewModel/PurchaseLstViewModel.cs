@@ -133,7 +133,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
-
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -321,7 +321,7 @@ namespace CRM.Inventory.ViewModel {
             var list = this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
             if (list?.Any() == true) {
                 PurchaseLstData = new ObservableCollection<GetPurchaseLstResult>(list);
-                PurchaseLstData.Foreach(fe => fe.wIsAllowDel = ((fe.wStatus != 'A' || !WarehouseLstResultByLoginData.Where(q => q.RowID == fe.wInWarehouseRid).Any()) ? false : true));
+                PurchaseLstData.Foreach(item => item.wIsAllowDel = ((item.wStatus != 'A' || item.wPurchaseStatus == "COMPLETE" || !WarehouseLstResultByLoginData.Where(q => q.RowID == item.wInWarehouseRid).Any()) ? false : true));
                 __UcPagerVM.RecordCount = PurchaseLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 if (__spvm != null) {
                     __spvm.ShowShortSearchPanel();
@@ -501,8 +501,9 @@ namespace CRM.Inventory.ViewModel {
         private void LoadDepartment() {
             IsBusy = true;
             try {
-                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
+                DepartmentLst = new ObservableCollection<Option>();
                 DepartmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
+                DepartmentLst.AddRange(new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept));
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {

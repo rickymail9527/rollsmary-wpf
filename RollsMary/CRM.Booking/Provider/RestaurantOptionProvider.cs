@@ -20,7 +20,8 @@ namespace CRM.Booking.Provider {
                 pStatus = "A",
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<GetRestaurantSettings_BookingResult> _restaurantTypeList = _restaurantRp.wLst.ToList();
@@ -32,9 +33,15 @@ namespace CRM.Booking.Provider {
             RestaurantTypeList = _restaurantList.OrderBy(ob => ob.Key);
         }
 
+        public RestaurantOptionProvider(IEnumerable<GetRestaurantSettings_BookingResult> _restaurantLst) {
+            if (_restaurantLst?.Count() > 0) {
+                RestaurantTypeList = _restaurantLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key);
+            }
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return RestaurantTypeList;
-            return RestaurantTypeList
+            return RestaurantTypeList?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }

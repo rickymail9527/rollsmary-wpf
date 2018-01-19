@@ -1595,6 +1595,18 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private bool Before_Save() {
+            if (ParamIn is MarkerModel) {
+                if (((MarkerModel)ParamIn).bFlowCd != null) {
+                    if (((MarkerModel)ParamIn).bFlowCd == "Telebet" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB"
+                    || ((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB_V2"
+                    || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") {
+                        if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
+                            return false;
+                        }
+                    }
+                }
+            }
             if (!Validation()) return false;
 
             return true;

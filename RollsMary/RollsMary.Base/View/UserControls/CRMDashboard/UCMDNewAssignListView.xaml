@@ -243,25 +243,25 @@
                                                     <RowDefinition Height="*" />
                                                 </Grid.RowDefinitions>
 
-                                                <Ellipse
-                                                    Grid.Row="0"
-                                                    Grid.Column="0"
-                                                    Width="35"
-                                                    Height="35"
-                                                    StrokeThickness="2">
+                                                <Ellipse Width="35" Height="35"  StrokeThickness="2" Grid.Column="0" Grid.Row="0">
+                                                    <i:Interaction.Triggers>
+
+                                                        <i:EventTrigger EventName="MouseEnter">
+
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+
+                                                        </i:EventTrigger>
+
+                                                    </i:Interaction.Triggers>
                                                     <Ellipse.Stroke>
-                                                        <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
+                                                        <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}"/>
                                                     </Ellipse.Stroke>
                                                     <Ellipse.Fill>
                                                         <ImageBrush ImageSource="{Binding wPhotoImage}" />
                                                     </Ellipse.Fill>
                                                     <Ellipse.ToolTip>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Image
-                                                                MaxWidth="1300"
-                                                                HorizontalAlignment="Center"
-                                                                VerticalAlignment="Center"
-                                                                Source="{Binding wPhotoImage}" />
+                                                            <Image Source="{Binding wPhotoImageSizeM}" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="1300"/>
                                                         </StackPanel>
                                                     </Ellipse.ToolTip>
                                                 </Ellipse>

@@ -577,7 +577,8 @@ namespace CRM.Share.ViewModel {
                     pStatus = 'A',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTaskSheetTypeLst_ShareRp _u = __repository.GetTaskSheetTypeLst(_rt);
                 ObservableCollection<Option> _taskTypeList = new ObservableCollection<Option>();
@@ -618,7 +619,8 @@ namespace CRM.Share.ViewModel {
                         pStatus = 'A',
                         bLangCd = LoginInfo.wUsrSysLang,
                         bPageNum = 1,
-                        bPageSize = 999
+                        bPageSize = 999,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     GetTaskSheetTypeLst_ShareRp _u = __repository.GetTaskSheetTypeLst(_rt);
                     ObservableCollection<Option> _taskTypeList = new ObservableCollection<Option>();
@@ -674,7 +676,8 @@ namespace CRM.Share.ViewModel {
         private async void LoadTaskSheet(long pRowID) {
             try {
                 GetTaskSheet_ShareRt request = new GetTaskSheet_ShareRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTaskSheet_ShareRp response = await __repository.GetTaskSheetAsync(request);
                 if (response.msg == "OK") {
@@ -734,6 +737,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
                     TaskSheetResultData.wHasDoc = 'N';
                     SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     List<GetTaskSheetResult> lst = ParamIn.bData as List<GetTaskSheetResult>;
                     GetTaskSheetResult[] _lst = new GetTaskSheetResult[lst.Count()];
@@ -770,6 +774,7 @@ namespace CRM.Share.ViewModel {
                     TaskSheetResultData.wRelateAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
 
                     SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
                     TaskSheetResultData.wHasDoc = 'N';
@@ -919,9 +924,11 @@ namespace CRM.Share.ViewModel {
         public void RemoveTaskSheetFollowStaff(object pRecord) {
             try {
                 var result = __repository.SetTaskSheetUsr(new SetTaskSheetUsr_ShareRt() {
+                    bIp = LoginInfo.wCurrentIp,
                     pData = new[] { new GetTaskSheetUsrLstResult {
                         RowID=(pRecord as GetTaskSheetUsrLstResult).RowID,
-                        wStatus=(pRecord as GetTaskSheetUsrLstResult).wStatus
+                        wStatus=(pRecord as GetTaskSheetUsrLstResult).wStatus,
+
             }},
                     bActionType = 'D',
                     bMainCompNo = LoginInfo.wCompMainNo
@@ -948,6 +955,7 @@ namespace CRM.Share.ViewModel {
             GetTaskSheetUsrLstRt _rt = new GetTaskSheetUsrLstRt() {
                 pTaskSheetRid = wTaskSheetRid,
                 bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetTaskSheetUsrLstRp _u = __repository.GetTaskSheetUsrLst(_rt);
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {

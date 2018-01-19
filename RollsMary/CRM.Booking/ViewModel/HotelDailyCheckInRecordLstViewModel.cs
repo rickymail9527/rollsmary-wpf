@@ -336,7 +336,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -422,7 +423,8 @@ namespace CRM.Booking.ViewModel {
                 pIsLoadBaseHotel = '1',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = __repository.GetHotelList(request);
@@ -440,7 +442,8 @@ namespace CRM.Booking.ViewModel {
                 pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = 999,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = __repository.GetHotelRoom(request);
@@ -474,7 +477,8 @@ namespace CRM.Booking.ViewModel {
                     pStatus = ' ',
                     bPageNum = 1,
                     bPageSize = 999,
-                    pwHotelRid = Convert.ToInt64(__spvm.UcList1VM.Key)
+                    pwHotelRid = Convert.ToInt64(__spvm.UcList1VM.Key),
+                    bIp = LoginInfo.wCurrentIp
                 };
                 var response = __repository.GetRoomAllotmentNoServiceCounter(_rt);
 

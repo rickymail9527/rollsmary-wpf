@@ -97,8 +97,8 @@ AS
                                      FROM   @vData_BookingStatus
                                    );
         SET @pOrderNo = NULLIF(@pOrderNo, '');
-        SET @pFromDt = ISNULL(@pFromDt, '0001-01-01');
-        SET @pToDt = ISNULL(@pToDt, '9999-12-31');  
+        SET @pFromDt = ISNULL(CAST(@pFromDt AS DATE), '0001-01-01');
+        SET @pToDt = ISNULL(CAST(@pToDt AS DATE), '9999-12-31');  
         SET @pHotelRid = ISNULL(@pHotelRid, 0);
         SET @pDebitAgentCodeIn = NULLIF(@pDebitAgentCodeIn, '');
         SET @pReqAgentCodeIn = NULLIF(@pReqAgentCodeIn, '');
@@ -110,11 +110,7 @@ AS
         SET @pGetKeyMethod = NULLIF(@pGetKeyMethod, '');
         SET @pHasClientGetKey = NULLIF(@pHasClientGetKey, ' ');
         SET @pGetKeyPasscode = NULLIF(@pGetKeyPasscode, '');
-        IF @pCheckOutDt IS NOT NULL
-            BEGIN
-                SET @pFromDt = @pCheckOutDt;                                    
-                SET @pToDt = DATEADD(dd, 1, @pCheckOutDt);                                  
-            END;
+        SET @pCheckOutDt = CAST(@pCheckOutDt AS DATE);
         SET @pRefNo = NULLIF(@pRefNo, '');
         SET @pConfirmationNo = NULLIF(@pConfirmationNo, '');
         SET @pHasStaffGetKey = NULLIF(@pHasStaffGetKey, ' ');
@@ -388,12 +384,13 @@ AS
                                 LEFT JOIN cteHotelChange chc ON chc.wRoomBookingRid = ebr.RowID
                                 LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
                        WHERE    ( @pOrderNo IS NULL OR @pOrderNo = ebr.wOrderNo )
-                                AND ( @pCheckOutDt IS NOT NULL 
-									OR (ebr.wStartDate <= @pToDt  AND ebr.wEndtDate > @pFromDt)
-                                    )
-                                AND ( @pCheckOutDt IS NULL
-                                     OR (ebr.wStartDate BETWEEN @pFromDt AND @pToDt)
-                                    )
+                                AND ((@pCheckOutDt IS NULL
+                                      AND ((ebr.wStartDate BETWEEN @pFromDt AND @pToDt)
+                                            OR (ebr.wEndtDate >= @pFromDt AND ebr.wEndtDate < @pToDt)
+                                            OR ( @pFromDt BETWEEN ebr.wStartDate AND ebr.wEndtDate AND @pToDt >= ebr.wStartDate AND @pToDt < ebr.wEndtDate )
+                                          )
+                                     )
+                                    OR (@pCheckOutDt IS NOT NULL AND ebr.wEndtDate = @pCheckOutDt))
                                 AND ( @pHotelRid <= 0 OR @pHotelRid = ebr.wHotelRid)
                                 AND ( @pDebitAgentCodeIn IS NULL OR @pDebitAgentCodeIn = eb.wDebitAgentCodeIn)
                                 AND ( @pReqAgentCodeIn IS NULL OR @pReqAgentCodeIn = eb.wReqAgentCodeIn)

@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Resources;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.ServiceModel;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -1223,11 +1224,11 @@ namespace RollsMary.Share {
             return ms.ToArray();
         }
 
-        public static byte[] ResampleJPG(byte[] jpgByteAry) {
+        public static byte[] ResampleJPG(byte[] jpgByteAry, double maxSize = ConstantString.IMAGERESOLUTION) {
             byte[] _rtn = jpgByteAry;
             // Format is automatically detected though can be changed.
             ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
-            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)ConstantString.IMAGERESOLUTION, (int)ConstantString.IMAGERESOLUTION));
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxSize, (int)maxSize));
             _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Max;
             _sizeLayer.Upscale = false;
 
@@ -1383,6 +1384,11 @@ namespace RollsMary.Share {
 
             startDateTime = datetime.AddDays(-Convert.ToInt32(datetime.DayOfWeek));
             endDateTime = startDateTime.AddDays(6 - Convert.ToInt32(startDateTime.DayOfWeek));
+        }
+
+        public static void ConfigureCustomBinding<T>(ClientBase<T> client) where T : class {
+            client.ClientCredentials.UserName.UserName = SysInfo.WCF_USERNAME;
+            client.ClientCredentials.UserName.Password = SysInfo.WCF_PASSWORD;
         }
     }
 }

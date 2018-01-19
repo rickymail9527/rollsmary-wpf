@@ -29,14 +29,14 @@ namespace RollsMary.Data.Infos.WebApi {
             }
             return _rtnList;
         }
-        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentCodeInResult> SUNCRM_GetAgentCodeIn(string pAgentCode, string pUsrId, ref string pMsg) {
             List<SUNCRM_GetAgentCodeInResult> _rtnList = new List<SUNCRM_GetAgentCodeInResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode, pUsrId).ToList();
                     pMsg = "OK";
 
                 }
@@ -700,14 +700,14 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode,string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMSResult> _rtnList = new List<SUNCRM_GetAgentListForSMSResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS(pAgentCode, pUsrId, pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
 
                 }
@@ -719,14 +719,14 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMS_FollowResult> SUNCRM_GetAgentListForSMS_Follow(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMS_FollowResult> SUNCRM_GetAgentListForSMS_Follow(string pAgentCode, string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_FollowResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_FollowResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode,pUsrId,pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
 
                 }
@@ -738,14 +738,14 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMS_LabelResult> SUNCRM_GetAgentListForSMS_Label(string pAgentCode, string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_LabelResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_LabelResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode,pUsrId,pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
 
                 }
@@ -757,13 +757,13 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMS_CreditResult> SUNCRM_GetAgentListForSMS_Credit(string pType, string pSearchKeyword, ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMS_CreditResult> SUNCRM_GetAgentListForSMS_Credit(string pType, string pSearchKeyword, string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMS_CreditResult> _rtnList = new List<SUNCRM_GetAgentListForSMS_CreditResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Credit(pType, pSearchKeyword).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Credit(pType, pSearchKeyword,pUsrId,pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
                 }
 

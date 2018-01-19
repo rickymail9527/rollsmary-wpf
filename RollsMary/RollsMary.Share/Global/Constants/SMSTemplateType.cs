@@ -237,5 +237,7 @@
 
         //轉碼日結(集團股東)
         public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
+
+        public const string SMS_AGENTTRAN = "SMS_AGENTTRAN";
     }
 }

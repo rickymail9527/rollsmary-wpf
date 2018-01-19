@@ -394,6 +394,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 開戶問卷調查結果報表(RACCQUEFORMSUM)
+                case "RACCQUEFORMSUM":
+                    _rpt = new ExRptAccQueFormDataSum(__valCollect);
+                    break;
+                #endregion
+
                 #region 
 
                 // 身份重計報表                           --ok
@@ -1167,6 +1173,12 @@ namespace RollsMary.Data.Infos {
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
+
+                case "RMARKERIOULOANDAYRPT":
+                    _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
+                    break;
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

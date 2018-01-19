@@ -122,7 +122,7 @@ AS
                                       FOR
                                         XML PATH('')
                                       ), 1, 1, '') AS wExpiryDateInDoc ,
-                                STUFF(( SELECT  ', ' + CASE WHEN mptd.wRefRID > 0 THEN 'Y'
+                                STUFF(( SELECT  ', ' + CASE WHEN (SELECT COUNT(1) FROM [CRM_Doc].[dbo].[eDocument] doc WHERE doc.wRefRID = mptd.ROWID) > 0 THEN 'Y'
                                                             ELSE 'N'
                                                        END
                                         FROM    mPersonTravelDoc mptd

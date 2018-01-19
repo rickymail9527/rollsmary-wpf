@@ -413,6 +413,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 SetAllotmentsofFerryRecordRp _u = __repository.SetAllotmentsofFerryRecord(rt, ParamIn.bActionType);
                 if (_u.msg == "OK") {
                     Run_CloseCommand();
@@ -456,6 +457,7 @@ namespace CRM.Booking.ViewModel {
                 SetAllotmentsofFerryRecordRt rt = new SetAllotmentsofFerryRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE);
                 if (__repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE).msg.Equals("OK")) {
                     base.Run_DelCommand();
@@ -518,7 +520,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)
@@ -549,7 +551,8 @@ namespace CRM.Booking.ViewModel {
             //船票訂務  RefNo like 'F%'
             var request = new GetBookingFerryRt() {
                 pBookingRefRid = (long)(ParamIn.bData as GetAllotmentsofFerryRecordResult).wBookingRid,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             var response = await this.bookingRepository.GetBookingFerryAsync(request);
             this.TryShowRelatedView(response.msg, response.wLst?.FirstOrDefault(), response.wLst?.FirstOrDefault()?.wBookingRid, typeof(BookingFerryDtlView));

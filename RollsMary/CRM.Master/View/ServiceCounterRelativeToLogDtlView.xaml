@@ -83,14 +83,14 @@
             </DockPanel>
         </StackPanel>
         <AdornerDecorator>
-            <DockPanel IsEnabled="{Binding IsActive}">
+            <DockPanel>
                 <StackPanel Orientation="Vertical">
                     <!--  Row 3  -->
                     <StackPanel Margin="0,0,0,0" Orientation="Vertical">
 
                         <!--  Details  -->
-                        <StackPanel MinWidth="50" Orientation="Horizontal">
-                            <StackPanel Orientation="Vertical">
+                        <StackPanel MinWidth="50" Orientation="Vertical">
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Vertical">
                                 <StackPanel
                                     Margin="0,0,0,5"
                                     IsEnabled="False"
@@ -265,28 +265,26 @@
                                     </TextBlock>
                                     <CheckBox IsChecked="{Binding ServiceCounterLogData.wIsImportantEvent, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" RenderTransformOrigin="7.125,0.494" />
                                 </StackPanel>
-                                <StackPanel
-                                    Margin="0,0,0,5"
-                                    IsEnabled="{Binding IsShow}"
-                                    Orientation="Horizontal">
-                                    <TextBlock
-                                        Width="100"
-                                        Height="31"
-                                        Style="{StaticResource LabelStyle}">
-                                        <Run Text="{x:Static lang:Lang.wContent}" />
-                                    </TextBlock>
-                                    <TextBox
-                                        Grid.ColumnSpan="3"
-                                        Width="358"
-                                        Height="113"
-                                        Margin="2,1,10,2"
-                                        HorizontalAlignment="Left"
-                                        AcceptsReturn="True"
-                                        Style="{StaticResource TextBoxMultiple}"
-                                        Text="{Binding ServiceCounterLogData.wContent, Mode=TwoWay}"
-                                        TextWrapping="Wrap"
-                                        VerticalScrollBarVisibility="Visible" />
-                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                    Width="100"
+                                    Height="31"
+                                    Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.wContent}" />
+                                </TextBlock>
+                                <TextBox
+                                    Grid.ColumnSpan="3"
+                                    Width="358"
+                                    Height="113"
+                                    Margin="2,1,10,2"
+                                    HorizontalAlignment="Left"
+                                    AcceptsReturn="True"
+                                    IsReadOnly="{Binding IsContentEnable}"
+                                    Style="{StaticResource TextBoxMultiple}"
+                                    Text="{Binding ServiceCounterLogData.wContent, Mode=TwoWay}"
+                                    TextWrapping="Wrap"
+                                    VerticalScrollBarVisibility="Visible" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>

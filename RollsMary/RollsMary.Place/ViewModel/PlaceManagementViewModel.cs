@@ -41,7 +41,7 @@ namespace RollsMary.Place.ViewModel {
             _UcStatusVM.Cleanup();
             _UcSMSStatusVM.Cleanup();
 
-
+            _SelectedPlayType = "";
 
 
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
@@ -210,7 +210,7 @@ namespace RollsMary.Place.ViewModel {
             set {
                 Set(() => SelectedPlayType, ref _SelectedPlayType, value);
 
-                OnSearch();
+                //OnSearch();
             }
         }
 
@@ -1062,17 +1062,17 @@ namespace RollsMary.Place.ViewModel {
                             foreach (var item in _u_Cage.wLst) {
 
                                 if (GetRollTranPlaceAgentPhotoLst.Any(x => x.wAgentCodeIn == item.wAgentCodeIn)) {
-                                    item.wPhotoImage = LoadImage(GetRollTranPlaceAgentPhotoLst
-                                      .Where(x => x.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wFileData, true);
+                                    item.wPhotoImageSizeS = LoadImage(GetRollTranPlaceAgentPhotoLst
+                                      .Where(x => x.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wFileData, true, item.wAgentCodeIn);
 
                                 } else {
-                                    item.wPhotoImage = wDefaultPhoto;
+                                    item.wPhotoImageSizeS = wDefaultPhoto;
                                 }
 
                             }
                         } else {
                             (from p in _u_Cage.wLst select p).ToList()
-                                                               .ForEach(x => x.wPhotoImage = wDefaultPhoto);
+                                                               .ForEach(x => x.wPhotoImageSizeS = wDefaultPhoto);
                         }
 
                         SetCustomerList(_u_Cage);
@@ -1290,15 +1290,13 @@ namespace RollsMary.Place.ViewModel {
             return _rtn;
         }
 
-        private BitmapImage LoadImage(Binary imageBin, bool IsUseWaterMark) {
-            BitmapImage wPhoto;
-            var defaultImage = new Image {
-                Source = new BitmapImage(
-                    new Uri("pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
-            };
-            byte[] imageData = imageBin.Bytes;
+        private BitmapImage LoadImage(Binary imageBin, bool IsUseWaterMark, string pAgentCodeIn) {
+            BitmapImage wPhoto = wDefaultPhoto;
 
             try {
+
+                byte[] imageData = imageBin.Bytes;
+
                 if (IsUseWaterMark) {
                     var _image = new BitmapImage();
 
@@ -1319,6 +1317,11 @@ namespace RollsMary.Place.ViewModel {
 
                     wPhoto = _image;
                 } else {
+                    var defaultImage = new Image {
+                        Source = new BitmapImage(
+                            new Uri(
+                                "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+                    };
                     wPhoto = defaultImage.Source as BitmapImage;
 
                     if (imageBin != null) {
@@ -1338,8 +1341,16 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                 }
-            } catch (Exception e) {
-                wPhoto = defaultImage.Source as BitmapImage;
+            } catch (Exception ex) {
+
+                __repository.Add_ErrorLog(new Add_ErrorLogRt {
+                    pCompNo = -1,
+                    pMainCompNo = LoginInfo.wCompMainNo,
+                    pFormID = Share.Global.Constants.ViewModelCode.PLACEV2,
+                    pError = "Function Name: 'LoadImage', wAgentCodeIn: " + pAgentCodeIn + ", " + ex.Message
+                });
+
+
             }
 
             return wPhoto;
@@ -1371,11 +1382,7 @@ namespace RollsMary.Place.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
-                UpdateCRMBarAuthorized();
-
-                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pParam.bAgentCodeIn); }).Start();
-            } else if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
+            if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
 
                 Run_SearchCommand();
 
@@ -1973,9 +1980,9 @@ namespace RollsMary.Place.ViewModel {
 
             if (((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
-                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true);
+                    ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData, true, ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn);
                 } else {
 
                     ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wMDBossPhotoImage = defaultImage.Source as BitmapImage;
@@ -2045,8 +2052,7 @@ namespace RollsMary.Place.ViewModel {
             __selectedAgentCodeIn = ((CustomerDataItem)pData).GetRollTranInForPlaceByCageV2Data.wAgentCodeIn;
 
             if (ShowCRMRightBar == true) {
-                UcCRMRightBarVM.UpdateAuthorized(null);
-                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                UcCRMRightBarVM.UpdateAuthorized(Authorized);
                 LoadCRMBAR(__selectedAgentCodeIn);
             }
         }
@@ -2061,11 +2067,10 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private void LoadCRMBAR(string pAgentCodeIn) {
-
             if (__crmBarV2_OnOff) {
-                __PageAgentCodeIn = __selectedAgentCodeIn;
-                string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
-                Check_ActionCodeProcess("VIEW", new ModelBase() { bAgentCodeIn = pAgentCodeIn }, _crmBarFunctionCd, null);
+                UpdateCRMBarAuthorized();
+
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn); }).Start();
 
             }
 
@@ -2077,12 +2082,9 @@ namespace RollsMary.Place.ViewModel {
             //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
 
             if (ShowCRMRightBar == true) {
-                UcCRMRightBarVM.UpdateAuthorized(null);
-                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
                 LoadCRMBAR(__selectedAgentCodeIn);
             }
         }
-
     }
 
 

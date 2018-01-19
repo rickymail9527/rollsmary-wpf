@@ -103,7 +103,7 @@ namespace CRM.Marketing.ViewModel {
             __receivedKey = Convert.ToChar(__spvm.UcList5VM.Key);
             __statusKey = __spvm.UcList6VM.Key;
 
-
+            __UcPagerVM.PageNum = 1;
 
             LoadData();
             base.Run_SearchCommand();
@@ -241,7 +241,8 @@ namespace CRM.Marketing.ViewModel {
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum
+                    bPageNum = UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetGiftLstRp _u = await __repository.GetGiftLstAsync(_rt);
@@ -484,12 +485,12 @@ namespace CRM.Marketing.ViewModel {
                          pVisibility = true,
                          pParentPanel = ParentPanel.NormalPanel,
                          pUcList_ItemListName = Lang.txtGiftReason,
-                         pUcList_ItemList =  GiftReasonLst.ToList(),
+                         pUcList_ItemList = GiftReasonLst.ToList(),
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                          pUcList_ShowType = UcListShowType.ComboBox
                      });
 
-                    
+
                     __spvm.SearchPanelModel.Add(
                    new SearchPanelModel {
                        pControl = SearchControl.UcList5,

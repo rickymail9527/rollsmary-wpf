@@ -55,7 +55,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __startedPINUpdate = false;
         private bool __startedPINReset = false;
 
-        private bool __NeedForceUpdateIVRPwd_Check = false; //OP#14145, 1月1日密碼認證長度必須為6-10位
+        private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
 
         /// <summary>

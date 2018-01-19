@@ -93,7 +93,7 @@
 
     </Style>
 
-    <Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}">
+    <!--<Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
@@ -133,7 +133,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
 
 
-    </Style>
+    </Style>-->
 
     <Style x:Key="DataGridRow_MD" TargetType="{x:Type DataGridRow}">
         <!--<Setter Property="Background" Value="#ffffff" />-->
@@ -245,4 +245,44 @@
         </Style.Triggers>
 
     </Style>
+    <Style x:Key="DataGridColumnHeader_MD_Filter" TargetType="{x:Type DataGridColumnHeader}" >
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+                    <Border
+                                                  Background="#EFF9FF"
+                                                  BorderBrush="#EFF9FF"
+                                                  BorderThickness="0,0,0,0">
+                     
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{DynamicResource FontAwesome}" Foreground="Black" FontSize="14" Margin="0,0,2,0" Cursor="Hand" VerticalAlignment="Bottom">
+                                                                <Run Text="&#xf0dc;"/>
+                                </TextBlock>
+
+                                <TextBlock
+                                                          x:Name="ContentHeader"
+                                                          Width="{TemplateBinding Width}"
+                                                          Padding="5,5,5,0"
+                                                          VerticalAlignment="Bottom"
+                                                          Style="{DynamicResource FontAwesome}"
+                                                          Text="{TemplateBinding Content}"
+                                                          TextAlignment="Center" Cursor="Hand"/>
+                            </StackPanel>
+                        
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Foreground" Value="#272c2d" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Height" Value="50" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+
+
+    </Style>
+
+
 </ResourceDictionary>
