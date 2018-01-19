@@ -2079,7 +2079,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public AgentListForSMSModel GetAgentListForSMSModel_CREDIT(string pSearchKeyWord, List<SUNCRM_GetAgentListForSMS_CreditResult> pListAgentListForSMS_Credit) {
             const string _fmt1 = "[{0}](rollsmary://{1})";
             const string _fmt2 = "{0}({1})";
-            string _amtFmt = "{0:####.####} HKD" + Lang.txt10K;
+            string _amtFmt = "{0:###0.####} HKD" + Lang.txt10K;
             AgentListForSMSModel _rtn = new AgentListForSMSModel();
             _rtn.wProfile = new List<AgentListForSMSProfileModel>();
             pListAgentListForSMS_Credit.ForEach(s => {
@@ -2188,7 +2188,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
             //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
-            string _fmt1 = "{0:####.####} {1}" + Lang.txt10K;
+            string _fmt1 = "{0:###0.####} {1}" + Lang.txt10K;
             List<string> _totalSavingAmount = new List<string>();
             string _rtnStr = string.Empty;
             if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
@@ -2197,9 +2197,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 });
 
                 _rtnStr = "," + string.Join(",", _totalSavingAmount);
-            } else {
-                _rtnStr = "0 HKD" + Lang.txt10K;
             }
+            //else {
+            //    _rtnStr = "0 HKD" + Lang.txt10K;
+            //}
 
 
             return _rtnStr;
