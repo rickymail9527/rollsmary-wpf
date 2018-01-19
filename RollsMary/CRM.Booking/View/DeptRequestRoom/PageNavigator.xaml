@@ -162,7 +162,7 @@
                                 Padding="2"
                                 BorderBrush="{Binding PageNavigatorBrush, RelativeSource={RelativeSource TemplatedParent}}"
                                 BorderThickness="1"
-                                CornerRadius="4"
+                                CornerRadius="3"
                                 DockPanel.Dock="Left"
                                 SnapsToDevicePixels="True">
                                 <TextBox

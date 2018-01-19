@@ -25016,19 +25016,19 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床房型</value>
+    <value>大床&#13;房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床房型</value>
+    <value>雙床&#13;房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間數量</value>
+    <value>房間&#13;數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住天數</value>
+    <value>入住&#13;天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25054,14 +25054,17 @@
   <data name="txtRequestNoTitle" xml:space="preserve">
     <value>需求編號</value>
   </data>
+  <data name="txtFollowByDeptTitle" xml:space="preserve">
+    <value>跟進部門</value>
+  </data>
   <data name="txtFollowByTitle" xml:space="preserve">
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後修改人</value>
+    <value>最後&#13;修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後修改日期</value>
+    <value>最後&#13;修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -25071,6 +25074,9 @@
   </data>
   <data name="txtDateTitle" xml:space="preserve">
     <value>日期</value>
+  </data>
+  <data name="txtYearMonthFormat" xml:space="preserve">
+    <value>yyyy年MM月</value>
   </data>
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>

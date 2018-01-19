@@ -196,10 +196,10 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __deptFollowedCd, value); }
         }
 
-        private long? __staffFollowRid;
-        public long? StaffFollowRid {
-            get { return __staffFollowRid; }
-            set { this.SetValue(ref __staffFollowRid, value); }
+        private long? __staffFollowedRid;
+        public long? StaffFollowedRid {
+            get { return __staffFollowedRid; }
+            set { this.SetValue(ref __staffFollowedRid, value); }
         }
 
         private string __requestStatus;

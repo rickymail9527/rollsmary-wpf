@@ -167,15 +167,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.LoadData(filter);
         }
 
-
-        public async void GetAgentIdentity(RoomRequestModel<RoomResponseViewModel> roomRequest, string inputText) {
-            var agentData = await Task.Factory.StartNew(() => this.LoadAgentIdentity(inputText));
-            roomRequest.AgentCodeIn = agentData?.wAgentCodeIn;
-            roomRequest.AgentCode_Display = agentData?.wAgentCode_Display;
-            roomRequest.AgentCName = agentData?.wCName;
-            roomRequest.AgentIdentity = agentData?.wAgentCodeIn == null ? null : agentData?.wAgentIdentity;
-        }
-
         public void CreateRoomRequest() {
             this.RoomRequestLst.Insert(0, new RoomRequestModel<RoomResponseViewModel> { IsEdit = true });
         }
@@ -244,7 +235,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> LoadStatusData() {
             var _statusLst = new ObservableCollection<Option>();
             if (SysInfo.mCRMDBLookup?.Count > 0)
-                _statusLst.AddRange(SysInfo.mCRMDBLookup.Where(item => item.wType == "DEPTRESPONSEROOM_STATUS").Select(item => new Option { Key = item.wCode, Title = item.wCode + " - " + item.wTitle }));
+                _statusLst.AddRange(SysInfo.mCRMDBLookup.Where(item => item.wType == "DEPTRESPONSEROOM_STATUS").Select(item => new Option { Key = item.wCode, Title = item.wTitle }));
 
             return _statusLst;
         }
@@ -261,17 +252,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private ObservableCollection<Option> LoadHotelRoomData() {
             return BaseRoomRequestModel.GetHotelRoomLst();
-        }
-
-        private GetAgentIdentityResult LoadAgentIdentity(string pAgentCode) {
-            if (string.IsNullOrWhiteSpace(pAgentCode)) return null;
-
-            var _rt = new GetAgentIdentityRt {
-                pAgentCode = pAgentCode
-            };
-
-            var _rp = this.__repositoty.GetAgentIdentity(_rt);
-            return _rp?.wLst?.FirstOrDefault();
         }
 
         private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pageNum, int pageSize, string filter) {
@@ -364,7 +344,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wRequestNo = pActionType == 'I' ? "" : pRoomRequest.RequestNo,
                 wRespFlag = 'Y',
                 wDeptFollowedCode = "",
-                wStaffFollowedRid = pRoomRequest.StaffFollowRid.GetValueOrDefault(0),
+                wStaffFollowedRid = pRoomRequest.StaffFollowedRid.GetValueOrDefault(0),
                 wStatus = pActionType == 'I' ? "A" : pRoomRequest.Status,
                 wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : pRoomRequest.CrtByRid,
                 wCrtDt = pActionType == 'I' ? DateTime.Now : pRoomRequest.CrtDt,
@@ -391,7 +371,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 _roomReq.CheckInDate = pResult.wStartDate;
                 _roomReq.CheckOutDate = pResult.wEndDate;
                 _roomReq.DeptFollowedCd = pResult.wDeptFollowedCode;
-                _roomReq.StaffFollowRid = pResult.wStaffFollowedRid;
+                _roomReq.StaffFollowedRid = pResult.wStaffFollowedRid;
                 _roomReq.Remark = pResult.wRemark;
                 _roomReq.RequestDeptCd = pResult.wRequestDepartment;
                 _roomReq.CrtByRid = pResult.wCrtBy;
@@ -426,7 +406,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 pRoomReq.CheckInDate = pResult.wStartDate;
                 pRoomReq.CheckOutDate = pResult.wEndDate;
                 pRoomReq.DeptFollowedCd = pResult.wDeptFollowedCode;
-                pRoomReq.StaffFollowRid = pResult.wStaffFollowedRid;
+                pRoomReq.StaffFollowedRid = pResult.wStaffFollowedRid;
                 pRoomReq.Remark = pResult.wRemark;
                 pRoomReq.RequestDeptCd = pResult.wRequestDepartment;
                 pRoomReq.CrtByRid = pResult.wCrtBy;

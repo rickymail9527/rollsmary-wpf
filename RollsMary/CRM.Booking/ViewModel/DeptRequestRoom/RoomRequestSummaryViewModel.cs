@@ -190,6 +190,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.RoomRequestSummaryLst.Clear();
 
             if (rp?.wLst?.Any() == true) {
+                // 全部酒店
                 var _allHotelLst = rp.wLst.Where(item => item.wHotelRid <= 0).ToList();
 
                 var lst = rp.wLst.Where(item => item.wHotelRid > 0).GroupBy(item => new { item.wHotelRid, item.wHotelName }).Select(group => new RoomRequestSummaryModel {
@@ -202,6 +203,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     }))
                 }).ToList();
 
+                // 把【全部酒店】Record放在第一行
                 if (_allHotelLst.Count > 0) {
                     lst.Insert(0, new RoomRequestSummaryModel {
                         Title = _allHotelLst.First().wHotelName,
@@ -211,8 +213,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     });
                 }
 
-
                 this.RoomRequestSummaryLst.AddRange(lst);
+                // 加載完數據，默認全部收起
+                this.IsExpandedAll = false;
             }
         }
 
@@ -224,6 +227,5 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.PageVM.PageNum = 0;
             }
         }
-
     }
 }

@@ -369,32 +369,31 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                     <Border
-                                        x:Name="templateBorder"
                                         Background="{TemplateBinding Background}"
                                         BorderBrush="{TemplateBinding BorderBrush}"
                                         BorderThickness="{TemplateBinding BorderThickness}"
                                         SnapsToDevicePixels="True">
-                                        <i:Interaction.Triggers>
-                                            <ei:DataTrigger
+                                        <Grid x:Name="PART_RootGrid" Margin="10,5,8,5">
+                                            <i:Interaction.Triggers>
+                                                <ei:DataTrigger
                                                 Binding="{Binding Date.Month}"
                                                 Comparison="Equal"
                                                 Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                <ei:ChangePropertyAction
-                                                    TargetObject="{Binding ElementName=templateBorder}"
+                                                    <ei:ChangePropertyAction
+                                                    TargetObject="{Binding ElementName=PART_RootGrid}"
                                                     PropertyName="Opacity"
                                                     Value="1" />
-                                            </ei:DataTrigger>
-                                            <ei:DataTrigger
+                                                </ei:DataTrigger>
+                                                <ei:DataTrigger
                                                 Binding="{Binding Date.Month}"
                                                 Comparison="NotEqual"
                                                 Value="{Binding DataContext.YearMonth.Month, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                                <ei:ChangePropertyAction
-                                                    TargetObject="{Binding ElementName=templateBorder}"
+                                                    <ei:ChangePropertyAction
+                                                    TargetObject="{Binding ElementName=PART_RootGrid}"
                                                     PropertyName="Opacity"
                                                     Value="0.5" />
-                                            </ei:DataTrigger>
-                                        </i:Interaction.Triggers>
-                                        <Grid Margin="10,5,8,5">
+                                                </ei:DataTrigger>
+                                            </i:Interaction.Triggers>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="26" />
                                                 <ColumnDefinition Width="*" />

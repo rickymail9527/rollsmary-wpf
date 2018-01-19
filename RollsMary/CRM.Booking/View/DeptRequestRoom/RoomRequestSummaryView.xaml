@@ -228,7 +228,7 @@
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsExpanded}" Value="True" />
                                                                             <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Level}" Value="0" />
-                                                                            <Condition Binding="{Binding HotelRoomLst, Mode=OneWay}" Value="{x:Null}" />
+                                                                            <Condition Binding="{Binding RoomRequestSummaryLst, Mode=OneWay}" Value="{x:Null}" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Margin" Value="0" />
                                                                     </MultiDataTrigger>
@@ -236,7 +236,7 @@
                                                                         <MultiDataTrigger.Conditions>
                                                                             <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsExpanded}" Value="True" />
                                                                             <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Level}" Value="0" />
-                                                                            <Condition Binding="{Binding HotelRoomLst.Count, Mode=OneWay}" Value="0" />
+                                                                            <Condition Binding="{Binding RoomRequestSummaryLst.Count, Mode=OneWay}" Value="0" />
                                                                         </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Margin" Value="0" />
                                                                     </MultiDataTrigger>
@@ -254,6 +254,9 @@
                                                 HorizontalAlignment="Left"
                                                 IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}">
                                                 <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <ei:ChangePropertyAction PropertyName="IsSelected" Value="True" TargetObject="{Binding RelativeSource={RelativeSource TemplatedParent}}"/>
+                                                    </i:EventTrigger>
                                                     <i:EventTrigger EventName="Checked">
                                                         <ei:CallMethodAction MethodName="ExpandedButton_Checked" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=TreeListView}, Path=DataContext}" />
                                                     </i:EventTrigger>
