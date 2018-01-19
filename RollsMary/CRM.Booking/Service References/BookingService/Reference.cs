@@ -49690,6 +49690,9 @@ namespace CRM.Booking.BookingService {
         private string wDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptFollwedCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDestCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -50042,6 +50045,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.wDeptCdField, value) != true)) {
                     this.wDeptCdField = value;
                     this.RaisePropertyChanged("wDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptFollwedCd {
+            get {
+                return this.wDeptFollwedCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptFollwedCdField, value) != true)) {
+                    this.wDeptFollwedCdField = value;
+                    this.RaisePropertyChanged("wDeptFollwedCd");
                 }
             }
         }
@@ -59461,6 +59477,9 @@ namespace CRM.Booking.BookingService {
         private decimal wDepositAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptFollwedCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wEndtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -59740,6 +59759,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepositAmtField.Equals(value) != true)) {
                     this.wDepositAmtField = value;
                     this.RaisePropertyChanged("wDepositAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptFollwedCd {
+            get {
+                return this.wDeptFollwedCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptFollwedCdField, value) != true)) {
+                    this.wDeptFollwedCdField = value;
+                    this.RaisePropertyChanged("wDeptFollwedCd");
                 }
             }
         }
