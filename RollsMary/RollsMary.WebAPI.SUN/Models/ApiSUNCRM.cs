@@ -1460,6 +1460,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wFollowUsr { get; set; }
     }
 
+
     public class AgentListForSMS_CREDITCommentModel {
         [JsonProperty(PropertyName = "帳戶編號")]
         public string wAgentCode_Display { get; set; }
@@ -1523,6 +1524,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "結餘")]
         public string wTotalSavingAmount { get; set; }
     }
+
     #region "AgentPerformanceV2Model"
     public class AgentPerformanceV2Model : SUNApiResponseBase {
         [JsonProperty(PropertyName = "thisMonthWinLossRatio")]
@@ -1740,5 +1742,51 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "rollingAndCreditRatio")]
         public decimal wRollingAndCreditRatio { get; set; }
     }
+    public class AgentSavingHistoryModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        public AgentSavingHistoryModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentSavingHistoryList {
+        [JsonProperty(PropertyName = "rownum")]
+        public int? wRowNum { get; set; }
+
+        [JsonProperty(PropertyName = "datetime")]
+        public DateTime? wDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+        [JsonProperty(PropertyName = "relateAccount")]
+        public string wRelateAccount { get; set; }
+
+        [JsonProperty(PropertyName = "balanceDetail")]
+        public List<BalanceDetailModel> wBalanceDetailList { get; set; }
+    }
+    public class BalanceDetailModel {
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+    }
+
 }
 
