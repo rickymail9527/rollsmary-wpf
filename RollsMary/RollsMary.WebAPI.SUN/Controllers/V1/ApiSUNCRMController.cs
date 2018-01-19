@@ -2188,12 +2188,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public string GetAgentListForSMSTotalSavingAmount(string pAgentCodeIn, List<SUNCRM_GetAgentListForSMS_CreditResult> pListSUNCRM_GetAgentListForSMS_Credit) {
             //string.Format("{0:####.####}{1}{2}", s.wTotalSavingAmount / __amtBase, s.wCurrCode, Lang.txt10K)
-            string _fmt1 = "{0:###0.####} {1}" + Lang.txt10K;
+            string _fmt1 = "{0:###0.####}";
+            string _fmt2 = "{0}{1}" + Lang.txt10K;
             List<string> _totalSavingAmount = new List<string>();
             string _rtnStr = string.Empty;
             if (pListSUNCRM_GetAgentListForSMS_Credit != null && pListSUNCRM_GetAgentListForSMS_Credit.Count > 0) {
                 pListSUNCRM_GetAgentListForSMS_Credit.Where(s => s.wAgentCodeIn == pAgentCodeIn).ToList().ForEach(s => {
-                    _totalSavingAmount.Add(string.Format(_fmt1, s.wTotalSavingAmount / __amtBase, s.wCurrCode));
+                    string _amtStr = string.Format(_fmt1, s.wTotalSavingAmount / __amtBase);
+                    if (_amtStr != "0.0000" && _amtStr != "0") {
+                        _totalSavingAmount.Add(string.Format(_fmt2, _amtStr, s.wCurrCode));
+                    }
+
                 });
 
                 _rtnStr = "," + string.Join(",", _totalSavingAmount);
@@ -2416,7 +2421,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GetAgentPerformanceV2", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
-   , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+    , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
             return _rtn;
         }
         #endregion
