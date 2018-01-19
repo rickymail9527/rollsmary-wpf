@@ -2286,6 +2286,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wMonthEndExpiredMarkerAmountHKD = _dtl.wMonthEndExpiredMarkerAmountHKD ?? 0,
                                 wMonthEndNonExpiredMarkerAmountHKD = _dtl.wMonthEndNonExpiredMarkerAmountHKD ?? 0,
                                 wReturnMarkerAmountHKD = _dtl.wReturnMarkerAmountHKD ?? 0,
+                                wCashReturnMarkerAmountHKD = _dtl.wCashReturnMarkerAmountHKD ?? 0,
                                 wExpiredCount = _dtl.wExpiredCount ?? 0,
                                 wRollingAndCreditRatio = _dtl.wRollingAndCreditRatio ?? 0,
                             });
@@ -2543,8 +2544,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion GetAgentGamingProductsV2
 
-        #region 1.26 GetAgentSavingHistory
-        [HttpPost] //1.26 GetAgentSavingHistory
+        #region 1.27 GetAgentSavingHistory
+        [HttpPost] //1.27 GetAgentSavingHistory
         public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein) {
 
             AgentSavingHistoryModel _rtn = new AgentSavingHistoryModel();

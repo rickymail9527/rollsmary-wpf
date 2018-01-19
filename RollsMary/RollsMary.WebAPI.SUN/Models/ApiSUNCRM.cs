@@ -1736,6 +1736,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "returnMarkerAmountHKD")]
         public decimal wReturnMarkerAmountHKD { get; set; }
 
+        [JsonProperty(PropertyName = "cashReturnMarkerAmountHKD")]
+        public decimal wCashReturnMarkerAmountHKD { get; set; }
+
         [JsonProperty(PropertyName = "expiredCount")]
         public decimal wExpiredCount { get; set; }
 
