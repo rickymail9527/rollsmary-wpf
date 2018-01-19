@@ -1747,6 +1747,13 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
 
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
         [JsonProperty(PropertyName = "savingDetailRecord")]
         public List<AgentSavingHistoryList> wLst { get; set; }
 

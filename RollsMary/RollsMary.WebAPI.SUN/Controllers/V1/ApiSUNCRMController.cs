@@ -2578,6 +2578,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                     _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wFreezeAmtHKD = GetAgentSavingHistory_TotalAmount("wFreezeAmtHKD", _list);
+                    _rtn.wStoreCashChipHKD = GetAgentSavingHistory_TotalAmount("wStoreCashChipHKD", _list);
                     _rtn.wLst = GetAgentSavingHistorydataset(_list);
 
                 }
@@ -2621,6 +2623,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             return _rtnLst;
+        }
+
+        private decimal GetAgentSavingHistory_TotalAmount(string pType, List<SUNCRM_GetAgentSavingHistoryResult> list) {
+            SUNCRM_GetAgentSavingHistoryResult _result = list.Where(s => s.wRecordType == pType).FirstOrDefault();
+            return (_result == null) ? 0 : (_result.wAmount ?? 0);
         }
 
         #endregion
