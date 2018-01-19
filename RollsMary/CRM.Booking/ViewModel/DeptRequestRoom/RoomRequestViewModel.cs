@@ -24,6 +24,32 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private BackgroundWorker __bgWorker;
         private RoomRequestModel<RoomResponseViewModel> __editRoomRequest;
 
+        private PageNavigatorViewModel __pageVM;
+        public PageNavigatorViewModel PageVM {
+            get {
+                if (__pageVM == null) {
+                    __pageVM = new PageNavigatorViewModel { PageSize = 15 };
+                    __pageVM.PropertyChanged += (sender, e) => {
+                        switch (e.PropertyName) {
+                            case nameof(__pageVM.PageNum):
+                                this.LoadData();
+                                break;
+                            default:
+                                break;
+                        }
+                    };
+
+                }
+                return __pageVM;
+            }
+        }
+
+        private bool __canShowBusyCtrl = true;
+        public bool CanShowBusyCtrl {
+            get { return __canShowBusyCtrl; }
+            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        }
+
         private bool __isExpandedAll;
         public bool IsExpandedAll {
             get { return __isExpandedAll; }
@@ -62,7 +88,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void OnLoaded(object sender, RoutedEventArgs e) {
             this.InitialDefaultFilter();
 
-            this.LoadData();
+            this.PageVM.PageNum = 1;
         }
 
         public void SetDepartment(string deptCd) {
@@ -162,9 +188,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
-            string filter = string.Join("&", this.FilterLst.Select(item => item.ToString()));
-
-            this.LoadData(filter);
+            this.PageVM.PageNum = 1;
         }
 
         public void CreateRoomRequest() {
@@ -194,11 +218,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.FilterLst.Add(new FilterModel(FilterType.Date) { Title = Lang.txtDateTitle, IsManual = false, StringFormat = "wCheckInDate={0}" });
         }
 
-        private void LoadData(string filter = null) {
+        public void LoadData() {
+            string filter = string.Join("&", this.FilterLst.Select(item => item.ToString()));
+
+            this.LoadData(filter);
+        }
+
+        private void LoadData(string filter) {
             ObservableCollection<Option> _statusLst = null;
             ObservableCollection<Option> _hotelLst = null;
             ObservableCollection<Option> _hotelRoomLst = null;
             GetDeptRequestRoomLstRp _rp = null;
+
+            this.IsBusy = true;
 
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
@@ -206,16 +238,22 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         () => _statusLst = this.__isInitial ? this.LoadStatusData() : null,
                         () => _hotelLst = this.__isInitial ? this.LoadHotelData() : null,
                         () => _hotelRoomLst = this.__isInitial ? this.LoadHotelRoomData() : null,
-                        () => _rp = this.LoadDeptRequestRoom(1, 999, filter)
+                        () => _rp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filter)
                     ),
                 () => {
                     this.LoadStatusDataCallback(_statusLst, this.__isInitial);
                     this.LoadHotelDataCallback(_hotelLst, this.__isInitial);
                     this.LoadDeptRequestRoomCallback(_rp);
+                    this.SetPage(_rp);
 
                     this.__isInitial = false;
+                    this.IsBusy = false;
                 },
-                e => { }
+                e => {
+                    this.IsBusy = false;
+
+                    ShowMessage(DialogType.Error, e.Message);
+                }
             );
         }
 
@@ -254,11 +292,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return BaseRoomRequestModel.GetHotelRoomLst();
         }
 
-        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pageNum, int pageSize, string filter) {
+        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string filter) {
             try {
                 var _rt = new GetDeptRequestRoomLstRt {
-                    bPageNum = pageNum,
-                    bPageSize = pageSize
+                    bPageNum = pPageNum > 0 ? pPageNum : 1,
+                    bPageSize = pPageSize > 0 ? pPageSize : 15
                 };
 
                 if (!string.IsNullOrWhiteSpace(filter)) {
@@ -292,6 +330,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room Lst", rp.msg));
                 }
+            }
+        }
+
+        private void SetPage(GetDeptRequestRoomLstRp rp) {
+            if (rp?.wLst?.Length > 0) {
+                this.PageVM.TotalRecord = rp.wLst.First().wRecordCount ?? 0;
+            } else {
+                this.PageVM.TotalRecord = 0;
+                this.PageVM.PageNum = 0;
             }
         }
 

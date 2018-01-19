@@ -10,6 +10,17 @@ using System.Windows;
 
 namespace CRM.Booking.ViewModels {
     public class DeptRequestRoomViewModel : MvvmObserver {
+        private bool __showBusyCtrl;
+        public bool ShowBusyCtrl {
+            get { return __showBusyCtrl; }
+            set {
+                __showBusyCtrl = value;
+                this.CalendarVM.CanShowBusyCtrl = !value;
+                this.RoomRequestSummaryVM.CanShowBusyCtrl = !value;
+                this.RoomRequestVM.CanShowBusyCtrl = !value;
+            }
+        }
+
         private CalendarViewModel __calendarVM;
         public CalendarViewModel CalendarVM {
             get {
@@ -19,6 +30,9 @@ namespace CRM.Booking.ViewModels {
                         switch (e.PropertyName) {
                             case nameof(__calendarVM.SelectedDate):
                                 this.RoomRequestSummaryVM.SetRequestDate(__calendarVM.SelectedDate ?? DateTime.Now);
+                                break;
+                            case nameof(__calendarVM.IsBusy):
+                                this.SetIsBusy();
                                 break;
                             default:
                                 break;
@@ -43,6 +57,9 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestSummaryVM.SelectedRegion):
                                 this.CalendarVM.SetHotelRegion(__roomRequestSummaryVM.SelectedRegion);
                                 break;
+                            case nameof(__roomRequestSummaryVM.IsBusy):
+                                this.SetIsBusy();
+                                break;
                             default:
                                 break;
                         }
@@ -60,6 +77,9 @@ namespace CRM.Booking.ViewModels {
                     __roomRequestVM = new RoomRequestViewModel();
                     __roomRequestVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__roomRequestVM.IsBusy):
+                                this.SetIsBusy();
+                                break;
                             default:
                                 break;
                         }
@@ -98,10 +118,26 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
+        public DeptRequestRoomViewModel() {
+            this.ShowBusyCtrl = true;
+            this.IsBusy = true;
+        }
+
         #region Events
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
-            this.RoomRequestSummaryVM.LoadData();
+            this.ShowBusyCtrl = true;
+            this.IsBusy = true;
+
             this.CalendarVM.LoadData();
+            this.RoomRequestSummaryVM.LoadData();
+            this.RoomRequestVM.LoadData();
+        }
+
+        private void SetIsBusy() {
+            if (this.ShowBusyCtrl) {
+                this.IsBusy = CalendarVM.IsBusy || RoomRequestSummaryVM.IsBusy || RoomRequestVM.IsBusy;
+                this.ShowBusyCtrl = this.IsBusy;
+            }
         }
         #endregion
     }

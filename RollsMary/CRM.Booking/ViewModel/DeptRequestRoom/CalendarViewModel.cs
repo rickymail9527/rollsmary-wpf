@@ -3,6 +3,7 @@ using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
@@ -14,11 +15,18 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public sealed class CalendarViewModel : MvvmObserver {
+    public sealed class CalendarViewModel : RollsMary.Base.ViewModel.MvvmObserver {
         private bool __isUpdating;
+        private bool __isInitial = true;
         private string __deptCd;
         private BackgroundWorker __bgWorker;
         private IBookingRepository __bookingRepositoty;
+
+        private bool __canShowBusyCtrl = true;
+        public bool CanShowBusyCtrl {
+            get { return __canShowBusyCtrl; }
+            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        }
 
         private CalendarMode __displayMode = CalendarMode.Month;
         public CalendarMode DisplayMode {
@@ -131,7 +139,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
-            //this.LoadData();
+
         }
 
         public void SetRequestDepartment(string deptCd) {
@@ -141,6 +149,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void SetRequestHotel(Option hotel) {
             if (this.SelectedHotel != hotel) {
                 this.SelectedHotel = hotel;
+                // 首次加載
                 this.LoadData();
             }
         }
@@ -281,20 +290,28 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void LoadData() {
             GetDeptRoomCalendarSummaryRp _calendarSummaryRp = null;
             GetEventLstForCalendarRp _eventLstForCalendar = null;
+
+            this.IsBusy = true;
+
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
                         () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotel?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
                         () => _eventLstForCalendar = this.LoadEventLstForCalendar()
-                        );
+                    );
                 },
                 () => {
                     this.LoadCalendarSummaryCallback(_calendarSummaryRp);
                     this.LoadEventLstForCalendarCallback(_eventLstForCalendar);
+
+                    this.__isInitial = false;
+                    this.IsBusy = false;
                 },
                 e => {
+                    this.IsBusy = false;
 
+                    ShowMessage(DialogType.Error, e.Message);
                 });
         }
 
