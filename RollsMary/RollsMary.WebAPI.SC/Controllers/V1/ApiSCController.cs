@@ -326,7 +326,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 _rp.wIVRPassword = "";
                             }
                         } else if (_systemCode == "SUN" && new string[] { "IVR_RESET" }.Contains(_actionName)) {
-                            _rp.wIVRPassword = "";
+                            _rp.wIVRPassword = _rp.wIVRPasswordNew;
                         } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
