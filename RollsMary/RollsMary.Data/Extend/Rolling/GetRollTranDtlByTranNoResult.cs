@@ -12,5 +12,14 @@ namespace RollsMary.Data.DataContext.RollingContext {
             }
             set { _wPassShowTypeCheck = value; }
         }
+
+
+        private char _wIsSkipNation = 'N';
+        public char wIsSkipNation {
+            get {
+                return _wIsSkipNation;
+            }
+            set { _wIsSkipNation = value; }
+        }
     }
 }
