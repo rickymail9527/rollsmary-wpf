@@ -1657,13 +1657,13 @@ namespace RollsMary.WebAPI.SUN.Models {
     #endregion
 
     public class AgentCreditV2Model : SUNApiResponseBase {
-        [JsonProperty(PropertyName = "agent_codein")]
+        [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "iouContractNo")]
         public string wIOUContractNo { get; set; }
 
-        [JsonProperty(PropertyName = "commission_condition_tags")]
+        [JsonProperty(PropertyName = "commissionConditionTags")]
         public commission_condition_tags wCommission_condition_tags { get; set; }
 
         [JsonProperty(PropertyName = "lastMonthTotalRollingAmountHKD")]
@@ -1744,7 +1744,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     public class AgentSavingHistoryModel : SUNApiResponseBase {
 
-        [JsonProperty(PropertyName = "agent_codein")]
+        [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "savingAmountHKD")]
