@@ -681,6 +681,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+
             if (SelectedServiceCounter == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtInCounterRidByName)));
                 return false;
@@ -1118,6 +1119,7 @@ namespace CRM.Booking.ViewModel {
             pTM.wWithStore = 'Y';
             pTM.wWinFirst = 'Y';
             pTM.wType = "CRMTRAN";
+            pTM.wCRMSkipIVR = IsByPass ? 'Y' : 'N';
 
             if (wTotalWithDraw > 0) {
                 foreach (GetAgentChipsByCage_CRMResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {

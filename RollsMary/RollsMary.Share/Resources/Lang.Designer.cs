@@ -5200,6 +5200,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸入貨幣與出碼要求不相符.
+        /// </summary>
+        public static string global_msgInputCurrCodeError {
+            get {
+                return ResourceManager.GetString("global_msgInputCurrCodeError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 這個月份利息已計數.
         /// </summary>
         public static string global_msgInterestIsDividend {
@@ -35853,6 +35862,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進中&amp;待處理.
+        /// </summary>
+        public static string txtProgressOrUntreated {
+            get {
+                return ResourceManager.GetString("txtProgressOrUntreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佔比例.
         /// </summary>
         public static string txtProportion {
@@ -52550,7 +52568,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 海外SMS管理.
+        ///   Looks up a localized string similar to 海外團出碼管理.
         /// </summary>
         public static string typeFOREIGNTRANLST_Core {
             get {
@@ -74053,7 +74071,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 總凍結柴金額.
+        ///   Looks up a localized string similar to 總凍結柴本金金額.
         /// </summary>
         public static string wTTLMaxIOUHoldAmt {
             get {

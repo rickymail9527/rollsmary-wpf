@@ -8635,7 +8635,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnLst;
         }
 
-        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+        public WS_OPDB.OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(WS_OPDB.OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
             WS_OPDB.OPAPI_GetInvoiceInfoResult _rtn = null;
             try {
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
@@ -8649,7 +8649,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
-        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt,ref string pMsg) {
+        public bool OPAPI_SetCustImage(WS_OPDB.OPAPI_SetCustImageRt pRt, ref string pMsg) {
             bool _rtn = false;
             try {
                 WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
@@ -8663,7 +8663,100 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
+        public List<GetVLineAgentLoanResult> GetVLineAgentLoan(GetVLineAgentLoanRt pRt, ref string pMsg) {
+            List<GetVLineAgentLoanResult> _rtnList = new List<GetVLineAgentLoanResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentLoan(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentLoan", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public List<GetVLineAgentRollingResult> GetVLineAgentRolling(GetVLineAgentRollingRt pRt, ref string pMsg) {
+            List<GetVLineAgentRollingResult> _rtnList = new List<GetVLineAgentRollingResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentRolling(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentRolling", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public List<GetVLineAgentExpenseResult> GetVLineAgentExpense(GetVLineAgentExpenseRt pRt, ref string pMsg) {
+            List<GetVLineAgentExpenseResult> _rtnList = new List<GetVLineAgentExpenseResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentExpense(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo, pRt.pExpTypeCode).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentExpense", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentDepositCardResult> GetVLineAgentDepositCard(GetVLineAgentDepositCardRt pRt, ref string pMsg) {
+            List<GetVLineAgentDepositCardResult> _rtnList = new List<GetVLineAgentDepositCardResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentDepositCard(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentDepositCard", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentDepositReceiptResult> GetVLineAgentDepositReceipt(GetVLineAgentDepositReceiptRt pRt, ref string pMsg) {
+            List<GetVLineAgentDepositReceiptResult> _rtnList = new List<GetVLineAgentDepositReceiptResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentDepositReceipt(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentDepositReceipt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVLineAgentSceneResult> GetVLineAgentScene(GetVLineAgentSceneRt pRt, ref string pMsg) {
+            List<GetVLineAgentSceneResult> _rtnList = new List<GetVLineAgentSceneResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVLineAgentScene(pRt.pAgentCodeIn, pRt.pAgentCode, pRt.pAgentName, pRt.pFromDate, pRt.pToDate, pRt.pYearMonth, pRt.pCompNo).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVLineAgentScene", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -4567,6 +4567,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wAgentCName") };
             GridViewColumn _Col_wDnAgentCName = new GridViewColumn { Header = Lang.global_txtCName, DisplayMemberBinding = new Binding("wDnAgentCName") };
             GridViewColumn _Col_wBorrower = new GridViewColumn { Header = Lang.global_txtBorrower, DisplayMemberBinding = new Binding("wBorrower") };
+            GridViewColumn _Col_wRealCustName = new GridViewColumn { Header = Lang.txtHasRealCustName, DisplayMemberBinding = new Binding("wRealCustName") };
             GridViewColumn _Col_wCreditDay = new GridViewColumn { Header = Lang.txtNumOfDay, DisplayMemberBinding = new Binding("wCreditDay") };
             GridViewColumn _Col_wDaysPassed = new GridViewColumn { Header = Lang.wDaysPassed, DisplayMemberBinding = new Binding("wDaysPassed") };
 
@@ -7316,6 +7317,7 @@ namespace RollsMary.Agent.ViewModel {
             GridColumn _Dev_Col_wAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wAgentCName") };
             GridColumn _Dev_Col_wDnAgentCName = new GridColumn { Header = Lang.global_txtCName, Binding = new Binding("wDnAgentCName") };
             GridColumn _Dev_Col_wBorrower = new GridColumn { Header = Lang.global_txtBorrower, Binding = new Binding("wBorrower") };
+            GridColumn _Dev_Col_wRealCustName = new GridColumn { Header = Lang.txtHasRealCustName, Binding = new Binding("wRealCustName") };
             GridColumn _Dev_Col_wCreditDay = new GridColumn { Header = Lang.txtNumOfDay, Binding = new Binding("wCreditDay") };
             GridColumn _Dev_Col_wDaysPassed = new GridColumn { Header = Lang.wDaysPassed, Binding = new Binding("wDaysPassed") };
 
@@ -7549,6 +7551,7 @@ namespace RollsMary.Agent.ViewModel {
                     _DevGridCol.Add(_Dev_Col_wAgentCName);
                     _DevGridCol.Add(_Dev_Col_wCheckOutDateTime);
                     _DevGridCol.Add(_Dev_Col_wBorrower);
+                    _DevGridCol.Add(_Dev_Col_wRealCustName);
                     _DevGridCol.Add(_Dev_Col_wRefNo);
                     _DevGridCol.Add(_Dev_Col_wAmount);
                     _DevGridCol.Add(_Dev_Col_wOutstanding);
@@ -7567,6 +7570,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCheckOutDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
+                    _GridView.Columns.Add(_Col_wRealCustName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wPendingAmount);
