@@ -24824,29 +24824,29 @@
     <value>沒有</value>
   </data>
   <data name="txtNumberCount" xml:space="preserve">
-<value>數</value>
-</data>
+    <value>數</value>
+  </data>
   <data name="txtTelbetRolling" xml:space="preserve">
-<value>電投轉碼</value>
-</data>
+    <value>電投轉碼</value>
+  </data>
   <data name="txteTelbetRolling" xml:space="preserve">
-<value>好e投轉碼</value>
-</data>
+    <value>好e投轉碼</value>
+  </data>
   <data name="txtIsCertification" xml:space="preserve">
-  <value>實名登記</value>
-</data>
+    <value>實名登記</value>
+  </data>
   <data name="txtIDNo" xml:space="preserve">
-  <value>ID號碼</value>
-</data>
+    <value>ID號碼</value>
+  </data>
   <data name="msgIsCertification" xml:space="preserve">
-  <value>如實名登記, 必須填入ID號碼, 證件類型</value>
-</data>
+    <value>如實名登記, 必須填入ID號碼, 證件類型</value>
+  </data>
   <data name="txtCustomerIDNo" xml:space="preserve">
-  <value>客人ID</value>
-</data>
+    <value>客人ID</value>
+  </data>
   <data name="txtTransferOut" xml:space="preserve">
-    <value>轉出</value>
-</data>
+     <value>轉出</value>
+  </data>
   <data name="txtGreen" xml:space="preserve">
     <value>綠色</value>
   </data>
@@ -24962,35 +24962,35 @@
     <value>已回M總轉碼 (億)</value>
   </data>
   <data name="txtTelbetRolling_10M" xml:space="preserve">
-  <value>電投轉碼 (億)</value>
-</data>
+    <value>電投轉碼 (億)</value>
+  </data>
   <data name="txtForeginRolling_10M" xml:space="preserve">
-  <value>海外廳轉碼 (億)</value>
-</data>
+    <value>海外廳轉碼 (億)</value>
+  </data>
   <data name="txteTelbetRolling_10M" xml:space="preserve">
-  <value>好e投轉碼 (億)</value>
-</data>
+    <value>好e投轉碼 (億)</value>
+  </data>
   <data name="txtRegionAccount" xml:space="preserve">
-  <value>地區使用戶口</value>
-</data>
+    <value>地區使用戶口</value>
+  </data>
   <data name="txtNumberCount" xml:space="preserve">
-  <value>數</value>
-</data>
+    <value>數</value>
+  </data>
   <data name="txtTelbetRolling" xml:space="preserve">
-  <value>電投轉碼</value>
-</data>
+    <value>電投轉碼</value>
+  </data>
   <data name="txteTelbetRolling" xml:space="preserve">
-  <value>好e投轉碼</value>
-</data>
+    <value>好e投轉碼</value>
+  </data>
   <data name="typeRROLLTRANNATIONLOGRPT_Core" xml:space="preserve">
     <value>帳房轉碼省/縣/市報表</value>
- </data>
+  </data>
   <data name="typeRROLLTRANNATIONLOGRPT_Report" xml:space="preserve">
     <value>帳房轉碼省/縣/市報表</value>
- </data>
+  </data>
   <data name="Msg_ImportExistsAgentForWaiting" xml:space="preserve">
     <value>已存在戶口，且回復不為“參加”或狀態不為“有效”，是否繼續匯入</value>
-</data>
+  </data>
   <data name="txtMonth" xml:space="preserve">
     <value>月</value>
   </data>
@@ -25096,6 +25096,9 @@
   <data name="txtRequestNoTitle" xml:space="preserve">
     <value>需求編號</value>
   </data>
+  <data name="txtFollowByDeptTitle" xml:space="preserve">
+    <value>跟進部門</value>
+  </data>
   <data name="txtFollowByTitle" xml:space="preserve">
     <value>跟進人</value>
   </data>
@@ -25113,6 +25116,9 @@
   </data>
   <data name="txtDateTitle" xml:space="preserve">
     <value>日期</value>
+  </data>
+  <data name="txtYearMonthFormat" xml:space="preserve">
+    <value>yyyy年MM月</value>
   </data>
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
@@ -25157,10 +25163,7 @@
     <value>按重置密碼</value>
   </data>
   <data name="global_msgSUNAPPS_INACTIVE" xml:space="preserve">
-  <value>此電話號碼未有登錄apps</value>
-  </data>
-  <data name="msgInvalidData_NoSalesDtl_CompleteStatus" xml:space="preserve">
-    <value>沒有銷售產品, 不可更改為- 完成</value>
+    <value>此電話號碼未有登錄apps</value>
   </data>
   <data name="wHoldIOUAmount_10K_V2" xml:space="preserve">
     <value>凍結柴本金(萬)</value>
@@ -25185,11 +25188,10 @@
   </data>
   <data name="typePLACEMANGEMENT_Core" xml:space="preserve">
     <value>場面V2(舊版)</value>
- </data>
+  </data>
   <data name="txtIsForeginGrp" xml:space="preserve">
     <value>外團操作(是/否)</value>
   </data>
-
   <data name="typeRACCQUEFORMSUM_Report" xml:space="preserve">
     <value>開戶問卷調查結果報表</value>
   </data>
@@ -25201,5 +25203,8 @@
   </data>
   <data name="txtProgressOrUntreated" xml:space="preserve">
     <value>跟進中&amp;待處理</value>
+  </data>
+  <data name="txtLastTakeOffDt" xml:space="preserve">
+    <value>最後一程出發日期/時間</value>
   </data>
 </root>
