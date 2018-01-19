@@ -234,6 +234,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             SUNMD_EditActivityResult _rtn = new SUNMD_EditActivityResult();
 
             List<EditActivityRt> _wLst = new List<EditActivityRt>();
+            pRt.wReminderDt = pRt.wReminder == "N" ? null : pRt.wReminderDt;
             _wLst.Add(pRt);
 
             if (!ModelState.IsValid) {
