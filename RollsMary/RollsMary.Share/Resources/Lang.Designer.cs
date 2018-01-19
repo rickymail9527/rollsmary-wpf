@@ -35844,6 +35844,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進中&amp;待處理.
+        /// </summary>
+        public static string txtProgressOrUntreated {
+            get {
+                return ResourceManager.GetString("txtProgressOrUntreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佔比例.
         /// </summary>
         public static string txtProportion {

@@ -25199,4 +25199,7 @@
   <data name="global_msgInputCurrCodeError" xml:space="preserve">
     <value>輸入貨幣與出碼要求不相符</value>
   </data>
+  <data name="txtProgressOrUntreated" xml:space="preserve">
+    <value>跟進中&amp;待處理</value>
+  </data>
 </root>
