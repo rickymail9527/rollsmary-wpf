@@ -1873,7 +1873,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 // 客戶資料
                 ActionBookingAirTicketResultData.pPassengerDetailsResult = SetPassengerData();
-                if (new[] { "CL", "RF", "UQ" }.Contains(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus)) {
+                if (new[] { "CL", "UQ" }.Contains(ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus)) {
                     ActionBookingAirTicketResultData.pPassengerDetailsResult?.Where(item => item.wStatus == "A").Foreach(item => item.wPassengerBookingStatus = "CL");
                 }
                 // 旅遊旅遊證件

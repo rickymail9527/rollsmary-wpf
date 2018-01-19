@@ -9,7 +9,7 @@ BEGIN
 
     SELECT 
         dr.RowID,
-        re.wRequestNo,
+        dr.wDeptReqRoomRid,
         dr.wHotelRid,
         dr.wRoomRid,
         dr.wBigBedCount,
@@ -30,6 +30,5 @@ BEGIN
     FROM dbo.eDeptRespRoom AS dr 
     LEFT JOIN dbo.mHotel AS h ON dr.wHotelRid = h.RowID 
     LEFT JOIN dbo.mHotelRoom AS r ON dr.wRoomRid = r.RowID
-	LEFT JOIN dbo.eDeptReqRoom AS re ON dr.wDeptReqRoomRid = re.RowID
     WHERE dr.wDeptReqRoomRid = @pDeptReqRoomRid AND dr.wStatus = 'A';
 END;

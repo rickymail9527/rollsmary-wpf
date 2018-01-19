@@ -238,7 +238,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             // 顯示6周的數據（一個月最多可能出現6周，一般是5周）
             var endDate = startDate.AddDays(41);
             // 第6周的第一天是否在同一個月
-            if (endDate.AddDays(-7).Month != dt.Month) {
+            if (endDate.AddDays(-6).Month != dt.Month) {
                 endDate = endDate.AddDays(-7);
                 dateTimes = new DateTime[35];
             }

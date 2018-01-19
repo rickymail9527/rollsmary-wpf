@@ -17,16 +17,14 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarDayButton}">
-                    <Border>
-                        <Border
-                            Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                            Padding="8"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
+                    <Border
+                        Padding="8"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="{TemplateBinding Background}"
+                        Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                        CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -64,27 +62,32 @@
 
     <!--  年、月按钮样式  -->
     <Style x:Key="CalendarButtonStyle" TargetType="{x:Type CalendarButton}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type CalendarButton}">
-                    <Border>
-                        <Border
-                            Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}"
-                            Padding="10"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
+                    <Border
+                        Padding="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="{TemplateBinding Background}"
+                        Height="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}"
+                        CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <!--  不在当月的日期  -->
+            <Trigger Property="IsInactive" Value="True">
+                <Setter Property="Opacity" Value="0.65" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.65" />
+            </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource CalendarButtonMouseOverBackground}" />
                 <Setter Property="Foreground" Value="{StaticResource CalendarButtonMouseOverForeground}" />
@@ -92,13 +95,6 @@
             <Trigger Property="HasSelectedDays" Value="True">
                 <Setter Property="Background" Value="{StaticResource CalendarButtonMouseOverBackground}" />
                 <Setter Property="Foreground" Value="{StaticResource CalendarButtonMouseOverForeground}" />
-            </Trigger>
-            <!--  不在当月的日期  -->
-            <Trigger Property="IsInactive" Value="True">
-                <Setter Property="Opacity" Value="0.65" />
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.65" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -115,8 +111,8 @@
                                 Padding="0,6"
                                 Background="#FFE5E5E5"
                                 FontWeight="Bold"
-                                Text="{Binding StringFormat={}{0}, ConverterCulture=zh-CN}"
-                                TextAlignment="Center" />
+                                TextAlignment="Center"
+                                Text="{Binding StringFormat={}{0}, ConverterCulture=zh-CN}" />
                         </DataTemplate>
                     </ControlTemplate.Resources>
                     <Border
@@ -152,19 +148,22 @@
                                 <Button
                                     x:Name="PART_PreviousButton"
                                     DockPanel.Dock="Left"
-                                    Focusable="False">
+                                    Focusable="False"
+                                    FocusVisualStyle="{x:Null}">
                                     <Path Data="M0,6 L10,0 10,12 Z" Fill="LightGray" />
                                 </Button>
                                 <Button
                                     x:Name="PART_NextButton"
                                     DockPanel.Dock="Right"
-                                    Focusable="False">
+                                    Focusable="False"
+                                    FocusVisualStyle="{x:Null}">
                                     <Path Data="M0,0 V12 L10,6 Z" Fill="LightGray" />
                                 </Button>
                                 <Button
                                     x:Name="PART_HeaderButton"
+                                    FontWeight="Bold"
                                     Focusable="False"
-                                    FontWeight="Bold" />
+                                    FocusVisualStyle="{x:Null}" />
                             </DockPanel>
                             <!--  PART_MonthView  -->
                             <Grid x:Name="PART_MonthView" Grid.Row="1">
@@ -231,10 +230,10 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="IsTodayHighlighted" Value="True" />
-        <Setter Property="util:CalendarUtils.IsReleaseCapture" Value="True" />
         <Setter Property="CalendarDayButtonStyle" Value="{StaticResource CalendarDayButtonStyle}" />
         <Setter Property="CalendarItemStyle" Value="{StaticResource CalendarItemStyle}" />
         <Setter Property="CalendarButtonStyle" Value="{StaticResource CalendarButtonStyle}" />
+        <Setter Property="util:CalendarUtils.IsReleaseCapture" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Calendar}">
@@ -245,123 +244,121 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         FontFamily="{TemplateBinding FontFamily}"
                         FontSize="{TemplateBinding FontSize}"
-                        Style="{TemplateBinding CalendarItemStyle}" />
+                        Style="{TemplateBinding CalendarItemStyle}"
+                        util:CalendarUtils.IsPreviewMouseWheelEnabled="False" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
     <Style x:Key="DatePickerStyle" TargetType="{x:Type DatePicker}">
+        <Style.Resources>
+            <Style TargetType="{x:Type TextBox}">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <ScrollViewer
+                                x:Name="PART_ContentHost"
+                                Focusable="False"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+                                <ScrollViewer.Template>
+                                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                        <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </ControlTemplate>
+                                </ScrollViewer.Template>
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="{x:Type ToggleButton}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="SelectedDateFormat" Value="Short" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="White" />
         <Setter Property="BorderBrush" Value="#FFE0E0E0" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="#FF333333" />
-        <Setter Property="Padding" Value="4" />
+        <Setter Property="Padding" Value="2" />
         <Setter Property="Height" Value="32" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="CalendarStyle" Value="{StaticResource DatePickerCalendarStyle}" />
+        <Setter Property="util:CalendarUtils.AutoSetCursorPosition" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
                     <Border
-                        x:Name="templateRoot"
+                        x:Name="PART_Root"
+                        CornerRadius="3"
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="4"
-                        SnapsToDevicePixels="True">
+                        BorderThickness="{TemplateBinding BorderThickness}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <DatePickerTextBox x:Name="PART_TextBox" FocusVisualStyle="{x:Null}">
-                                <DatePickerTextBox.Template>
-                                    <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
-                                        <Grid>
-                                            <ContentControl
-                                                x:Name="PART_Watermark"
-                                                VerticalAlignment="Center"
-                                                Focusable="False"
-                                                IsHitTestVisible="False"
-                                                Opacity="0" Visibility="Collapsed"/>
-                                            <ScrollViewer
-                                                x:Name="PART_ContentHost"
-                                                HorizontalContentAlignment="Stretch"
-                                                VerticalContentAlignment="Center">
-                                                <ScrollViewer.Template>
-                                                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                                        <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                    </ControlTemplate>
-                                                </ScrollViewer.Template>
-                                            </ScrollViewer>
-                                            <VisualStateManager.VisualStateGroups>
-                                                <VisualStateGroup x:Name="WatermarkStates">
-                                                    <VisualStateGroup.Transitions>
-                                                        <VisualTransition GeneratedDuration="0" />
-                                                    </VisualStateGroup.Transitions>
-                                                    <VisualState x:Name="Unwatermarked" />
-                                                    <VisualState x:Name="Watermarked">
-                                                        <Storyboard>
-                                                            <DoubleAnimation
-                                                                Storyboard.TargetName="PART_Watermark"
-                                                                Storyboard.TargetProperty="Opacity"
-                                                                To="1"
-                                                                Duration="0" />
-                                                        </Storyboard>
-                                                    </VisualState>
-                                                </VisualStateGroup>
-                                            </VisualStateManager.VisualStateGroups>
-                                        </Grid>
-                                    </ControlTemplate>
-                                </DatePickerTextBox.Template>
-                            </DatePickerTextBox>
-                            <Button
+                            <TextBox x:Name="PART_TextBox" Text="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType=DatePicker}, StringFormat='yyyy-MM-dd'}" />
+                            <ToggleButton
                                 x:Name="PART_Button"
                                 Grid.Column="1"
-                                Width="20"
-                                Height="20"
-                                Padding="2"
-                                VerticalAlignment="Center"
-                                DockPanel.Dock="Right"
-                                Focusable="False">
-                                <!-- 此處需要重寫樣式，不知道套用了哪個樣式，顯示異常 -->
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}">
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="{x:Type Button}">
-                                                    <ContentPresenter Margin="{TemplateBinding Padding}"/>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </Button.Style>
+                                Width="16"
+                                Height="16"
+                                Focusable="False"
+                                IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                                 <Image Source="{StaticResource DatePicker-Icon}" Stretch="Uniform" />
-                            </Button>
+                            </ToggleButton>
                             <Popup
                                 x:Name="PART_Popup"
                                 Grid.ColumnSpan="2"
                                 AllowsTransparency="True"
+                                StaysOpen="False"
                                 Placement="Bottom"
-                                PlacementTarget="{Binding ElementName=templateRoot}"
-                                StaysOpen="False" />
+                                PlacementTarget="{Binding ElementName=PART_Root}"
+                                IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropDownOpen}" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="true">
+                        <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
                             <Setter Property="BorderBrush" Value="#FF569DE5" />
                         </Trigger>
-                        <Trigger Property="IsFocused" Value="True">
+                        <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="BorderBrush" Value="#FF569DE5" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="util:CalendarUtils.IsReadOnly" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type DatePicker}">
+                            <Border Background="{TemplateBinding Background}">
+                                <TextBlock VerticalAlignment="Center" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>

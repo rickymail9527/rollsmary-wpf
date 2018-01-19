@@ -6,9 +6,7 @@ namespace CRM.Booking.Helper {
     public static class ItemsControlUtils {
         public static bool GetCanResizeColumn(DependencyObject obj) => (bool)obj.GetValue(ItemsControlUtils.CanResizeColumnProperty);
         public static void SetCanResizeColumn(DependencyObject obj, bool value) => obj.SetValue(ItemsControlUtils.CanResizeColumnProperty, value);
-        public static readonly DependencyProperty CanResizeColumnProperty = DependencyProperty.RegisterAttached("CanResizeColumn", typeof(bool), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(false, (sender, e) => {
-
-        }));
+        public static readonly DependencyProperty CanResizeColumnProperty = DependencyProperty.RegisterAttached("CanResizeColumn", typeof(bool), typeof(ItemsControlUtils));
 
         public static bool GetRaisePreviewMouseWheelEvent(DependencyObject obj) => (bool)obj.GetValue(ItemsControlUtils.RaisePreviewMouseWheelEventProperty);
         public static void SetRaisePreviewMouseWheelEvent(DependencyObject obj, bool value) => obj.SetValue(ItemsControlUtils.RaisePreviewMouseWheelEventProperty, value);
@@ -35,5 +33,33 @@ namespace CRM.Booking.Helper {
                 }
             }
         }
+
+        #region GridViewColumn CellTemplate Margin(system default value [6,0])
+        public static Thickness GetContentMargin(DependencyObject obj) => (Thickness)obj.GetValue(ContentMarginProperty);
+        public static void SetContentMargin(DependencyObject obj, Thickness value) => obj.SetValue(ContentMarginProperty, value);
+        public static readonly DependencyProperty ContentMarginProperty = DependencyProperty.RegisterAttached("ContentMargin", typeof(Thickness), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(new Thickness(6, 0, 6, 0), (sender, e) => {
+            var fe = sender as FrameworkElement;
+            if (fe != null) {
+                if (fe.IsLoaded)
+                    SetMargin(fe, (Thickness)e.NewValue);
+                else
+                    fe.Loaded += (sender0, e0) => SetMargin(fe, (Thickness)e.NewValue);
+            }
+        }));
+
+        private static void SetMargin(FrameworkElement fe, Thickness margin) {
+            if (fe != null) {
+                if (fe is GridViewRowPresenter) {
+                    foreach (var item in LogicalTreeHelper.GetChildren(fe)) {
+                        var cell = item as FrameworkElement;
+                        if (cell != null)
+                            cell.Margin = margin;
+                    }
+                } else {
+                    fe.Margin = margin;
+                }
+            }
+        }
+        #endregion
     }
 }

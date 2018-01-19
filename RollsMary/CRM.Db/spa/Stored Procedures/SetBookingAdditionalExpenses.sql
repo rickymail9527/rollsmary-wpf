@@ -133,15 +133,45 @@ AS
                     wDate			DATE,
                     wShift			CHAR(1);
 
+                    --- gen period start -navin 2018-01-19
+                    DECLARE @zRecCount INT = 0,
+                            @zRuningIndex INT = 1,
+                            @zCompNo INT,
+                            @zDate DATE;
+                    SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY tmp.RowID ) ,
+                           sc.wRollexCompNo AS wCompNo, (CASE tmp.wBookingStatus
+                                            WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                            ELSE b.wDebitDt
+                                        END) AS wDate
+                        INTO #s_Period
+                        FROM #sDataSet_SetAdditionalExpense tmp 
+                             INNER JOIN dbo.eBooking b ON tmp.wBookingRefRid = b.RowID
+                             LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
+                             LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
+                                                                        AND CASE tmp.wBookingStatus
+                                                                              WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                                                              ELSE b.wDebitDt
+                                                                            END BETWEEN sp.wStartDateTime
+                                                                                AND     sp.wEndDateTime
+                            WHERE sp.wPeriodCodeIn IS NULL;
+                                                
+                    SELECT @zRecCount = COUNT(1) FROM #s_Period
+
+                    WHILE @zRuningIndex <= @zRecCount BEGIN
+                         SELECT @zCompNo =  wCompNo, @zDate = CAST(wDate AS date) FROM #s_Period WHERE wRowNum = @zRuningIndex;
+                         IF ISNULL(@zCompNo,0) > 0 AND @zDate IS NOT NULL
+                            BEGIN
+                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+                            END
+                        SET @zCompNo = 0;
+                        SET @zDate = NULL;
+                        SET @zRuningIndex = @zRuningIndex + 1;
+                    END	
+
+                    -- end gen period
                     UPDATE  tmp
-                    SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE tmp.wBookingStatus
-                                                                                                            WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                                                            ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_001')) ,
-                            wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE tmp.wBookingStatus
-                                                                             WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                             ELSE b.wDebitDt
-                                                                           END, 'yyyyMM')) ,
+                    SET     wPeriodCodeIn = sp.wPeriodCodeIn,
+                            wYearMth = sp.wYear + sp.wMonth,
                             wDate = ISNULL(cs.wDate, CAST(CASE tmp.wBookingStatus
                                                             WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                             ELSE b.wDebitDt
@@ -257,8 +287,12 @@ AS
                                                                             END * tmp.wTotalAmt ,
                                                         wCardNo_CRM = '' ,
                                                         wAuthorizer_CRM = aAuth.wCName ,
-                                                        wExpCategory = CASE WHEN est.wExpCat = 'FB'
-                                                                                 OR est.wExpCat = 'DINE' THEN 'DINE'
+                                                        wExpCategory = CASE WHEN ISNULL(est.wExpCat, et.wExpCat) IN ('FB','DINE') THEN 'DINE'
+                                                                            WHEN ISNULL(est.wExpCat, et.wExpCat) = 'HO' THEN 'STAY'
+                                                                            WHEN ISNULL(est.wExpCat, et.wExpCat) = 'TR' THEN 'TRAVEL'
+                                                                            WHEN ISNULL(est.wExpCat, et.wExpCat) = 'SH' THEN 'SHOPPING'
+                                                                            WHEN ISNULL(est.wExpCat, et.wExpCat) = 'EN' THEN 'ENTERTAINMENT'
+                                                                            WHEN ISNULL(est.wExpCat, et.wExpCat) IN ('UN','OTHER') THEN 'OTHER'
                                                                             ELSE ''
                                                                        END ,
                                                         wGuid = '' ,
@@ -276,6 +310,7 @@ AS
                                                         INNER JOIN RollsMary.dbo.mAgent a ON b.wDebitAgentCodeIn = a.wAgentCodeIn
                                                         LEFT JOIN dbo.mExpenseSubtype est ON est.RowID = ae.wExpenseSubtype
                                                                                              AND est.wStatus = 'A'
+                                                        LEFT JOIN dbo.mExpenseType AS et ON ae.wExpenseType = et.RowID AND et.wStatus = 'A'
                                                         LEFT JOIN RollsMary.dbo.mAgent aAuth ON b.wApprovalAgentCodeIn = aAuth.wAgentCodeIn
                                                         LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
                                                         LEFT JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo
@@ -357,7 +392,8 @@ AS
                                               ELSE 'U'
                                               END AS RecordState ,
                                               b.wGiftReasonCd AS wReasonCd ,
-                                              wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                              wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END, -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                              tmp.wCost
                                      FROM  #sDataSet_SetAdditionalExpense tmp
                                      INNER JOIN dbo.eAdditionalExpense ae ON tmp.wBookingRefRid = ae.wBookingRefRid AND ae.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRefRid
@@ -576,4 +612,7 @@ AS
 
         IF OBJECT_ID('tempdb..#sDataSet_SetAdditionalExpense') IS NOT NULL
             DROP TABLE #sDataSet_SetAdditionalExpense;
+
+        IF OBJECT_ID('tempdb..#s_Period') IS NOT NULL
+            DROP TABLE #s_Period;
     END;

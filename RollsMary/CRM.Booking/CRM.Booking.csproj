@@ -271,6 +271,9 @@
     <Compile Include="View\DeptRequestRoomView.xaml.cs">
       <DependentUpon>DeptRequestRoomView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\DeptRequestRoom\AgentTextBox.xaml.cs">
+      <DependentUpon>AgentTextBox.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\DeptRequestRoom\CalendarView.xaml.cs">
       <DependentUpon>CalendarView.xaml</DependentUpon>
     </Compile>
@@ -513,6 +516,10 @@
     <Page Include="View\DeptRequestRoomView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DeptRequestRoom\AgentTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\DeptRequestRoom\Calendar.xaml">
       <Generator>MSBuild:Compile</Generator>

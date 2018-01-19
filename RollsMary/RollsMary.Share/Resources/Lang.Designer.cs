@@ -25382,6 +25382,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進部門.
+        /// </summary>
+        public static string txtFollowByDeptTitle {
+            get {
+                return ResourceManager.GetString("txtFollowByDeptTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跟進人.
         /// </summary>
         public static string txtFollowByTitle {
@@ -29069,6 +29078,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLastSunChatTitle {
             get {
                 return ResourceManager.GetString("txtLastSunChatTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 最後一程出發日期/時間.
+        /// </summary>
+        public static string txtLastTakeOffDt {
+            get {
+                return ResourceManager.GetString("txtLastTakeOffDt", resourceCulture);
             }
         }
         
@@ -47434,6 +47452,15 @@ namespace RollsMary.Share.Resources {
         public static string txtYear {
             get {
                 return ResourceManager.GetString("txtYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to yyyy年MM月.
+        /// </summary>
+        public static string txtYearMonthFormat {
+            get {
+                return ResourceManager.GetString("txtYearMonthFormat", resourceCulture);
             }
         }
         

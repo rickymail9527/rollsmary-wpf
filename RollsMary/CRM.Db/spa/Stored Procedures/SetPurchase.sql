@@ -50,7 +50,7 @@ AS /*
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
         
         SET @sBeginTranCount = @@trancount;
