@@ -89,6 +89,10 @@ AS
                                         INNER JOIN #sDataSet_SetDeptReqRoomDetails temptpy ON tpy.wRequestNo = temptpy.wRequestNo )
                         THROW 50001, 'Request No already exist.', 1;
 
+                    IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeDeptReqRoom') AND type = 'SO') BEGIN
+                        CREATE SEQUENCE seqeDeptReqRoom START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                    END	
+
 					-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetDeptReqRoomDetails
                     SET     RowID = 0;

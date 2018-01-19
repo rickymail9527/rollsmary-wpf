@@ -1,5 +1,5 @@
 ﻿
-CREATE PROCEDURE spq.GetDeptRequestRoomByRowId
+CREATE PROCEDURE [spq].[GetDeptRequestRoomByRowId]
 (
     @pRowId BIGINT
 )
@@ -47,7 +47,7 @@ BEGIN
     LEFT JOIN RollsMary.dbo.mUsr AS uu ON uu.RowID = dr.wUpdBy
     LEFT JOIN ( SELECT rr.wDeptReqRoomRid ,wRepStatus,wUpdBy 
                 FROM dbo.eDeptRespRoom rr 
-				WHERE wUpdDt = ( SELECT MAX(wUpdDt) 
+				WHERE wUpdDt = ( SELECT TOP(1) MAX(wUpdDt) 
                                     FROM dbo.eDeptRespRoom 
                                     WHERE wDeptReqRoomRid = rr.RowID
                                     GROUP BY wDeptReqRoomRid)) AS dp ON dp.wDeptReqRoomRid = dr.RowID

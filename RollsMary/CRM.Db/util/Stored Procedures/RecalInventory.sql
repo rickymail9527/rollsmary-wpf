@@ -26,7 +26,7 @@ AS
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockInventory' ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sBeginTranCount INT = 0 ,
             @sDocHandle INT ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
