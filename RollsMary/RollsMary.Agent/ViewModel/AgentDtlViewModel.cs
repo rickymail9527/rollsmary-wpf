@@ -161,7 +161,6 @@ namespace RollsMary.Agent.ViewModel {
             LoadAgentLangLst();
             LoadCountryLst();
             LoadPlaceOfIssueLst();
-            LoadAgentAccountTypeLst();
             ChangeCreateBTMCardVisibility = Visibility.Collapsed;
             if (param.Key == "EditAgent" && LoginInfo.wIsBTM_Api) {
                 CheckAgentCardExist(param.RowId.ToString());
@@ -2891,6 +2890,7 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 AgentDtlResult.wEliteMember = "";
+                AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
                 LoadLookup();
 
                 IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mSysTableModel>(SysInfo.mSysTable.Where(x => x.wItemCode == "CHK_AGENTCODE_V" && x.wValue == "Y"));
@@ -2941,6 +2941,8 @@ namespace RollsMary.Agent.ViewModel {
                 //load agent
                 LoadAgent(param.RowId, param.UpLvlAgentCodeIn);
             }
+
+
         }
 
         private void AgentDtlResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -3210,6 +3212,7 @@ namespace RollsMary.Agent.ViewModel {
                         LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
                         LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
                         LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
+                        LoadAgentAccountTypeLst();
 
                         LoadLookup();
                         RaisePropertyChanged("btnGenWebPWContent");
@@ -3307,8 +3310,6 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 IsShareAgent = false;
             }
-
-            LoadAgentAccountTypeLst();
         }
 
 
@@ -4739,7 +4740,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAgentType_Agent_SelectionChangedCommand() {
-            if (AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
+            if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
                 LoadAgentAccountTypeLst();
             }
         }
