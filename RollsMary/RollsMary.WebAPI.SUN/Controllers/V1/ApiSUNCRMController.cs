@@ -2543,6 +2543,82 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion GetAgentGamingProductsV2
 
+        #region 1.26 GetAgentSavingHistory
+        [HttpPost] //1.26 GetAgentSavingHistory
+        public AgentSavingHistoryModel GetAgentSavingHistory(string token, string user_id, string agent_codein) {
+
+            AgentSavingHistoryModel _rtn = new AgentSavingHistoryModel();
+            List<SUNCRM_GetAgentSavingHistoryResult> _list = new List<SUNCRM_GetAgentSavingHistoryResult>();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+
+                    _list = _webApiInfo.SUNCRM_GetAgentSavingHistory(agent_codein, 50, ref __errMsg);
+                    if (_list == null || _list.Count() == 0) {
+                        _rtn.Code = ErrorCode;
+                        _rtn.Message = ", Record Not Found";
+                    }
+
+
+                    _rtn.wAgentCodeIn = agent_codein;
+                    _rtn.wLst = GetAgentSavingHistorydataset(_list);
+
+                }
+
+            } catch (Exception ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETSAVINGHISTORY", "VIEW", string.Format(__logStringFormat, _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token
+                , string.IsNullOrEmpty(user_id) ? "--" : user_id, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein));
+            return _rtn;
+        }
+
+        private List<AgentSavingHistoryList> GetAgentSavingHistorydataset(List<SUNCRM_GetAgentSavingHistoryResult> list) {
+
+            List<AgentSavingHistoryList> _rtnLst = new List<AgentSavingHistoryList>();
+            if (list != null && list.Count() > 0) {
+
+                _rtnLst = (from o in list
+                           where o.wRecordType == "RECORD"
+                           select new AgentSavingHistoryList() {
+                               wRowNum = o.wRowNum,
+                               wAmount = o.wAmount,
+                               wCurrencyCode = o.wCurrCode,
+                               wDateTime = o.wCurDateTime,
+                               wRelateAccount = o.wRelateAccount,
+                               wType = o.wType
+                           }).ToList();
+
+                foreach (AgentSavingHistoryList item in _rtnLst) {
+                    item.wBalanceDetailList = (from o in list
+                                               where o.wRecordType == "BALANCE" && o.wRowNum == item.wRowNum
+                                               select new BalanceDetailModel() {
+                                                   wAmount = o.wAmount,
+                                                   wCurrencyCode = o.wCurrCode,
+                                               }).ToList();
+                }
+
+            }
+
+
+            return _rtnLst;
+        }
+
+        #endregion
+
         #region Api Log
         public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPageName, string pActionType, string pActionDesc) {
             string pMsg = string.Empty;
@@ -2570,6 +2646,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 throw ex;
             }
             #endregion
+
+
         }
     }
 }
