@@ -11,7 +11,7 @@ CREATE PROCEDURE [spa].[SetDeptResponseRoom]
 AS
     BEGIN
         SET NOCOUNT ON;
-		--select * from mEvent;
+		--SELECT * from dbo.eDeptRespRoom;
         DECLARE @sThisTableName VARCHAR(50) = 'eDeptRespRoom' ,-- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,

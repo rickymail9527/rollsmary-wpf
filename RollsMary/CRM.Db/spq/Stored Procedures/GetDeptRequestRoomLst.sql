@@ -70,6 +70,7 @@ BEGIN
             AND (@pRequestNo IS NULL OR @pRequestNo = dr.wRequestNo)
             AND (@pRequestSatus IS NULL OR @pRequestSatus = dp.wRepStatus)
             AND (@pCheckInDate IS NULL OR @pCheckInDate BETWEEN dr.wStartDate AND dr.wEndDate)
+            AND dr.wStatus = 'A'
 	),
 	tCount AS (
         SELECT

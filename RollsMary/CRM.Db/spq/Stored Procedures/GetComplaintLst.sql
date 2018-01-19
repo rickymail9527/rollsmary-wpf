@@ -52,7 +52,7 @@ AS
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] a ON a.wAgentCodeIn = c.wAgentCodeIn
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = c.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = c.wCrtBy
-                       WHERE    ( @pRefNo = 0
+                       WHERE    ( @pRefNo = ''
                                   OR c.wRefNo = @pRefNo
                                 )
                                 AND ( @pAgentCodeIn = ''
