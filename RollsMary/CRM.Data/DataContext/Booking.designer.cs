@@ -52301,6 +52301,10 @@ namespace CRM.Data.DataContext.BookingDataContext
 		
 		private string _wIsCompAcc;
 		
+		private string _wAgentCodeByName;
+		
+		private string _wReqAgentCodeByName;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetAirTicketPassengerLstResult()
@@ -53391,6 +53395,38 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wIsCompAcc != value))
 				{
 					this._wIsCompAcc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeByName", DbType="NVarChar(40)")]
+		public string wAgentCodeByName
+		{
+			get
+			{
+				return this._wAgentCodeByName;
+			}
+			set
+			{
+				if ((this._wAgentCodeByName != value))
+				{
+					this._wAgentCodeByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentCodeByName", DbType="NVarChar(40)")]
+		public string wReqAgentCodeByName
+		{
+			get
+			{
+				return this._wReqAgentCodeByName;
+			}
+			set
+			{
+				if ((this._wReqAgentCodeByName != value))
+				{
+					this._wReqAgentCodeByName = value;
 				}
 			}
 		}

@@ -25076,4 +25076,7 @@
   <data name="txtMDChartSpecialIdentity" xml:space="preserve">
   <value>特殊性質比例圖</value>
 </data>
+  <data name="txtLastTakeOffDt" xml:space="preserve">
+    <value>最後一程出發日期/時間</value>
+  </data>
 </root>

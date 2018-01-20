@@ -931,10 +931,10 @@ namespace CRM.Booking.ViewModel {
                         new SearchPanelModel {
                             pName = "pArrivalnTakeOffDt",
                             pControl = SearchControl.Date3,
-                            pSeq = 15,
+                            pSeq = 17,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pDate_DateText = Lang.txtQueryArrivalnTakeOffDt,
+                            pDate_DateText = Lang.txtLastTakeOffDt,
                             pDateIsShowDate = true
                         });
 
@@ -955,7 +955,7 @@ namespace CRM.Booking.ViewModel {
                         new SearchPanelModel {
                             pName = "pArrivalDt",
                             pControl = SearchControl.Date4,
-                            pSeq = 17,
+                            pSeq = 15,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pDate_DateText = Lang.txtQueryArrivalDt,

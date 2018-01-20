@@ -28794,6 +28794,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最後一程出發日期/時間.
+        /// </summary>
+        public static string txtLastTakeOffDt {
+            get {
+                return ResourceManager.GetString("txtLastTakeOffDt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最後更新.
         /// </summary>
         public static string txtLastUpdate {
