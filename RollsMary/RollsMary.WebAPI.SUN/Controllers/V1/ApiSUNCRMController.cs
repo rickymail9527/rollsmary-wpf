@@ -534,6 +534,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        public commission_condition_tags_v2 Getcommission_condition_tags_V2(string pCommCondition) {
+            commission_condition_tags_v2 lst = new commission_condition_tags_v2();
+            lst.wCommCondition = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.Title).FirstOrDefault() ?? "";
+            lst.wbg_color = CommissionConditionTypeLst.Options.Where(w => w.Key == pCommCondition).Select(s => s.wDescr).FirstOrDefault() ?? "";
+            lst.wtxt_color = "FFFFFF";
+
+            return lst;
+
+        }
+
         public List<credit_tags> Getcredit_tags(List<SUNCRM_GetAgentCredit_tagsResult> pRst) {
 
             List<credit_tags> lst = new List<credit_tags>();
@@ -2251,7 +2261,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     } else {
                         _rtn.wAgentCodeIn = _header.wAgentCodein;
                         _rtn.wIOUContractNo = _header.wIOUContractNo;
-                        _rtn.wCommission_condition_tags = Getcommission_condition_tags(_header.wCommissionConditionType);
+                        _rtn.wCommission_condition_tags = Getcommission_condition_tags_V2(_header.wCommissionConditionType);
                         _rtn.wLastMonthTotalRollingAmountHKD = _header.wLastMonthTotalRollingAmountHKD ?? 0;
                         _rtn.wLastMonthAvgCheckInAmountHKD = _header.wLastMonthAvgCheckInAmountHKD ?? 0;
                         _rtn.wTotalCreditAmountHKD = _header.wTotalCreditAmountHKD ?? 0;

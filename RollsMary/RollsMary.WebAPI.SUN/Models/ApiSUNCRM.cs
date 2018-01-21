@@ -336,6 +336,18 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class commission_condition_tags_v2 {
+        [JsonProperty(PropertyName = "name")]
+        public string wCommCondition { get; set; }
+
+        [JsonProperty(PropertyName = "bgColor")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txtColor")]
+        public string wtxt_color { get; set; }
+
+    }
+
     public class credit_tags {
 
         [JsonProperty(PropertyName = "name")]
@@ -1664,7 +1676,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wIOUContractNo { get; set; }
 
         [JsonProperty(PropertyName = "commissionConditionTags")]
-        public commission_condition_tags wCommission_condition_tags { get; set; }
+        public commission_condition_tags_v2 wCommission_condition_tags { get; set; }
 
         [JsonProperty(PropertyName = "lastMonthTotalRollingAmountHKD")]
         public decimal wLastMonthTotalRollingAmountHKD { get; set; }
