@@ -2510,7 +2510,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     wRollingACNY = _m.wRollingAPlayCNY ?? 0,
                     wRollingOperationACNY = _m.wOperateAPlayCNY ?? 0,
                     wRollingTelebetACNY = _m.wTelAPlayCNY ?? 0,
-                    wRollingBCNY = _m.wTelBPlayCNY ?? 0,
+                    wRollingBCNY = _m.wRollingBPlayCNY ?? 0,
                     wRollingOperationBCNY = _m.wOperateBPlayCNY ?? 0,
                     wRollingTelebetBCNY = _m.wTelBPlayCNY ?? 0
                 });
