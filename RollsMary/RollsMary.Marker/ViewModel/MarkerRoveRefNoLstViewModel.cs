@@ -141,8 +141,8 @@ namespace RollsMary.Marker.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
-                    //借貸人   OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pText_Text = Lang.txtBorrower, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    //借款人   OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pText_Text = Lang.wBorrower, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                     //日期， 地區，公司
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
