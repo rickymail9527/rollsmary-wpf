@@ -435,9 +435,10 @@
                                                                 <ControlTemplate TargetType="{x:Type Control}">
                                                                     <ComboBox
                                                                         Background="{TemplateBinding Background}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                                                        DisplayMemberPath="Title"
+                                                                        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                                                         ItemsSource="{Binding ItemLst, Mode=OneWay}"
-                                                                        SelectedItem="{Binding SelectedItem, Mode=TwoWay}" />
+                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"/>
                                                                 </ControlTemplate>
                                                             </Setter.Value>
                                                         </Setter>
@@ -865,14 +866,31 @@
                                                                         <GridViewRowPresenter util:ItemsControlUtils.ContentMargin="2,0" />
                                                                     </Grid>
                                                                     <ControlTemplate.Triggers>
-                                                                        <Trigger Property="IsSelected" Value="True">
+                                                                        <MultiTrigger>
+                                                                            <MultiTrigger.Conditions>
+                                                                                <Condition Property="IsSelected" Value="True"/>
+                                                                                <Condition Property="IsEnabled" Value="True"/>
+                                                                            </MultiTrigger.Conditions>
                                                                             <Setter Property="BorderBrush" Value="#FF347BCC" />
                                                                             <Setter TargetName="BaseLine" Property="Fill" Value="{x:Null}" />
+                                                                        </MultiTrigger>
+                                                                        <Trigger Property="IsEnabled" Value="False">
+                                                                            <Setter TargetName="SelectedRect" Property="Fill" Value="{StaticResource Faded_Red}"/>
+                                                                            <Setter TargetName="SelectedRect" Property="Opacity" Value="0.15"/>
                                                                         </Trigger>
                                                                     </ControlTemplate.Triggers>
                                                                 </ControlTemplate>
                                                             </Setter.Value>
                                                         </Setter>
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                    <Condition Binding="{Binding ResponseStatus}" Value="CL"/>
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="IsEnabled" Value="False"/>
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
                                                     </Style>
                                                 </ListView.Resources>
                                                 <ListView.View>
@@ -1023,11 +1041,38 @@
                                                                     <ComboBox
                                                                         Height="32"
                                                                         MinWidth="72"
-                                                                        Style="{StaticResource LabelCombBoxStyle}"
                                                                         DisplayMemberPath="Title"
                                                                         SelectedValuePath="Key"
                                                                         SelectedValue="{Binding ResponseStatus, Mode=TwoWay}"
-                                                                        ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}" />
+                                                                        ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}" >
+                                                                        <ComboBox.Style>
+                                                                            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
+                                                                                <Style.Triggers>
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P"/>
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Orange}"/>
+                                                                                    </MultiDataTrigger>
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C"/>
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Blue}"/>
+                                                                                    </MultiDataTrigger>
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL"/>
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red}"/>
+                                                                                    </MultiDataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ComboBox.Style>
+                                                                    </ComboBox>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1392,15 +1437,16 @@
                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtAgentIdentityTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border
+                                        <ComboBox
                                             Height="32"
-                                            CornerRadius="3"
-                                            Background="#FF5BAA00">
-                                            <TextBlock
-                                                Foreground="White"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding AgentIdentity, Mode=OneWay}" />
-                                        </Border>
+                                            Foreground="White"
+                                            HorizontalContentAlignment="Center"
+                                            Style="{StaticResource LabelCombBoxStyle}"
+                                            Background="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                            DisplayMemberPath="Title"
+                                            SelectedValuePath="Key"
+                                            SelectedValue="{Binding AgentIdentity}"
+                                            ItemsSource="{Binding DataContext.AgentIdentityLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneWay}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1556,7 +1602,7 @@
                                             DisplayMemberPath="Title"
                                             SelectedValuePath="Key"
                                             SelectedValue="{Binding DeptFollowedCd}"
-                                            ItemsSource="{Binding DeptFollowedLst}" />
+                                            ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext.DeptFollowedLst}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1583,11 +1629,26 @@
                                             Height="32"
                                             IsEnabled="False"
                                             IsEditable="False"
-                                            Style="{StaticResource LabelCombBoxStyle}"
                                             DisplayMemberPath="Title"
                                             SelectedValuePath="Key"
                                             SelectedValue="{Binding RequestStatus, Mode=TwoWay}"
-                                            ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneWay}" />
+                                            ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneWay}">
+                                            <ComboBox.Style>
+                                                <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Orange}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Blue}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL">
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ComboBox.Style>
+                                        </ComboBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1596,7 +1657,9 @@
                                 <GridViewColumnHeader util:ItemsControlUtils.CanResizeColumn="False" Content="{x:Static lang:Lang.txtUpdateByTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Height="32" Text="{Binding UpdByName, Mode=OneWay}" />
+                                        <Border Height="32">
+                                            <TextBlock VerticalAlignment="Center" Text="{Binding UpdByName, Mode=OneWay}" />
+                                        </Border>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

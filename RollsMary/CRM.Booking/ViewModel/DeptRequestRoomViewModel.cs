@@ -1,8 +1,8 @@
-﻿using CRM.Booking.Model;
+﻿using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.ViewModel.DeptRequestRoom;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
-using RollsMary.Share.Resources;
+using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -80,6 +80,10 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestVM.IsBusy):
                                 this.SetIsBusy();
                                 break;
+                            case nameof(__roomRequestVM.EventStartDate):
+                                var startDate = __roomRequestVM.EventStartDate;
+                                this.CalendarVM.SetYearMonth(startDate.Year, startDate.Month, startDate);
+                                break;
                             default:
                                 break;
                         }
@@ -90,30 +94,27 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        private ObservableCollection<DeptModel> __deptLst;
-        public ObservableCollection<DeptModel> DeptLst {
+        private ObservableCollection<Option> __deptLst;
+        public ObservableCollection<Option> DeptLst {
             get {
                 if (__deptLst == null) {
-                    __deptLst = new ObservableCollection<DeptModel> {
-                        new DeptModel { DeptCd = "DEVELOP", DeptName = Lang.txtMDDeptTitle },
-                        new DeptModel { DeptCd = "ROOM", DeptName = Lang.txtCSDeptTitle }
-                    };
+                    __deptLst = RequestRoomDeptLst.Get();
 
-                    this.SelectedDept = __deptLst.FirstOrDefault(item => item.DeptCd == LoginInfo.wDept?.ToUpper()) ?? __deptLst.First();
+                    this.SelectedDept = __deptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? __deptLst.First();
                 }
 
                 return __deptLst;
             }
         }
 
-        private DeptModel __selectedDept;
-        public DeptModel SelectedDept {
+        private Option __selectedDept;
+        public Option SelectedDept {
             get { return __selectedDept; }
             set {
                 if (this.SetValue(ref __selectedDept, value)) {
-                    this.CalendarVM.SetRequestDepartment(value?.DeptCd);
-                    this.RoomRequestVM.SetDepartment(value?.DeptCd);
-                    this.RoomRequestSummaryVM.SetRequestDepartment(value?.DeptCd);
+                    this.CalendarVM.SetRequestDepartment(value?.Key);
+                    this.RoomRequestVM.SetDepartment(value?.Key);
+                    this.RoomRequestSummaryVM.SetRequestDepartment(value?.Key);
                 }
             }
         }

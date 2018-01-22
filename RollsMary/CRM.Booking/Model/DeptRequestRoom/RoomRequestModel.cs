@@ -1,11 +1,20 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using CRM.Share.Global;
+using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Reflection;
 
 namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
+        public RoomRequestModel(string dept) {
+            this.RequestDeptCd = dept;
+            this.DeptFollowedCd = dept;
+        }
+
         private bool __isBusy;
         public bool IsBusy {
             get { return __isBusy; }
@@ -50,6 +59,7 @@ namespace CRM.Booking.Model {
         }
 
         private string __agentCodeIn;
+        [Required(AllowEmptyStrings = false, ErrorMessage = "txtAgentCodeInTitle")]
         public string AgentCodeIn {
             get { return __agentCodeIn; }
             set {
@@ -93,13 +103,15 @@ namespace CRM.Booking.Model {
         }
 
         private long? __hotelRid;
+        [Required(ErrorMessage = "txtHotelNameTitle")]
+        [Range(1, long.MaxValue, ErrorMessage = "txtHotelNameTitle")]
         public long? HotelRid {
             get { return __hotelRid; }
             set {
                 if (__hotelRid != value) {
                     this.SetValue(ref __hotelRid, value);
                     this.HotelRoomLst.Clear();
-                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+                    this.HotelRoomLst.AddRange(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
 
                     // 反射方式給Room Response設置Hotel RowId
                     this.UpdateRoomResponse("HotelRid", value);
@@ -108,6 +120,8 @@ namespace CRM.Booking.Model {
         }
 
         private long? __roomTypeRid;
+        [Required(ErrorMessage = "txtRoomTypeTitle")]
+        [Range(1, long.MaxValue, ErrorMessage = "txtRoomTypeTitle")]
         public long? RoomTypeRid {
             get { return __roomTypeRid; }
             set {
@@ -147,6 +161,7 @@ namespace CRM.Booking.Model {
             }
         }
 
+        [Range(1, int.MaxValue, ErrorMessage = "txtTotalRoomAmtTitle")]
         public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
 
         public int DateOffset => (int)this.CheckOutDate.Date.Subtract(this.CheckInDate.Date).TotalDays;
@@ -193,7 +208,18 @@ namespace CRM.Booking.Model {
         private string __deptFollowedCd;
         public string DeptFollowedCd {
             get { return __deptFollowedCd; }
-            set { this.SetValue(ref __deptFollowedCd, value); }
+            set {
+                if (__deptFollowedCd != value) {
+                    this.SetValue(ref __deptFollowedCd, value);
+                    this.StaffFollowedLst.Clear();
+                    this.StaffFollowedLst.AddRange(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }));
+                }
+            }
+        }
+
+        private ObservableCollection<Option> __staffFollowedLst;
+        public ObservableCollection<Option> StaffFollowedLst {
+            get { return __staffFollowedLst ?? (__staffFollowedLst = new ObservableCollection<Option>()); }
         }
 
         private long? __staffFollowedRid;
@@ -242,7 +268,7 @@ namespace CRM.Booking.Model {
             get { return __roomResponse ?? (__roomResponse = new T()); }
         }
 
-        private void UpdateRoomResponse<T>(string propertyName, T value) {
+        private void UpdateRoomResponse<TValue>(string propertyName, TValue value) {
             // 反射方式給Room Response設置Hotel RowId
             var property = this.RoomResponse.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.SetProperty);
             if (property?.CanWrite == true) {

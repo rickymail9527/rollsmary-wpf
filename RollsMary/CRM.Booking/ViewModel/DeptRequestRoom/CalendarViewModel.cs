@@ -17,7 +17,6 @@ using System.Windows.Input;
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class CalendarViewModel : RollsMary.Base.ViewModel.MvvmObserver {
         private bool __isUpdating;
-        private bool __isInitial = true;
         private string __deptCd;
         private BackgroundWorker __bgWorker;
         private IBookingRepository __bookingRepositoty;
@@ -195,7 +194,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void SetYearMonth(int year, int month) {
+        public void SetYearMonth(int year, int month, DateTime? defaultDate = null) {
             if (year < this.MinYearMonth.Year || year > this.MaxYearMonth.Year)
                 throw new ArgumentOutOfRangeException($"Invalid year which must between {this.MinYearMonth.Year} and {this.MaxYearMonth.Year}.");
 
@@ -204,7 +203,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             if (!__isUpdating) {
                 this.YearMonth = new DateTime(year, month, 1);
+                this.SelectedDate = defaultDate;
                 this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+
+                if (defaultDate != null)
+                    this.LoadData();
             }
         }
 
@@ -305,7 +308,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.LoadCalendarSummaryCallback(_calendarSummaryRp);
                     this.LoadEventLstForCalendarCallback(_eventLstForCalendar);
 
-                    this.__isInitial = false;
                     this.IsBusy = false;
                 },
                 e => {

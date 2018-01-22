@@ -150,7 +150,7 @@
                                                     <TextBlock
                                                         HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
-                                                        Text="{Binding DeptName, Mode=OneWay}" />
+                                                        Text="{Binding Title, Mode=OneWay}" />
                                                 </Border>
                                             </ControlTemplate>
                                         </Setter.Value>

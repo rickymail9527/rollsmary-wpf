@@ -34,7 +34,7 @@ namespace CRM.Booking.Model {
                 if (__hotelRid != value) {
                     this.SetValue(ref __hotelRid, value);
                     this.HotelRoomLst.Clear();
-                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+                    this.HotelRoomLst.AddRange(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
                 }
             }
         }

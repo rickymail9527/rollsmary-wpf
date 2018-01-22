@@ -5,9 +5,12 @@ using System.Collections.ObjectModel;
 
 namespace CRM.Booking.Model {
     public class FilterModel : MvvmObserver {
-        public FilterModel(FilterType filterType) {
+        public FilterModel(string key, FilterType filterType) {
+            this.Name = key;
             this.FilterType = filterType;
         }
+
+        public string Name { get; }
         public FilterType FilterType { get; }
 
         private bool __isManual;

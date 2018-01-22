@@ -165,7 +165,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private ObservableCollection<Option> LoadHotelData() {
-            return BaseViewModel.GetHotelLst(this.SelectedRegion?.Key);
+            return Helper.OptionLst.HotelLst.Get(this.SelectedRegion?.Key);
         }
 
         private void LoadHotelDataCallback(ObservableCollection<Option> hotelLst) {
@@ -174,11 +174,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private ObservableCollection<Option> LoadRegionData() {
-            return BaseViewModel.GetRegionLst();
+            return Helper.OptionLst.RegionLst.Get();
         }
 
-        private void LoadRegionDataCallback(ObservableCollection<Option> regionLst, bool isInitial) {
-            if (isInitial) {
+        private void LoadRegionDataCallback(ObservableCollection<Option> regionLst, bool shouldUpdateLst = false) {
+            if (shouldUpdateLst) {
                 this.RegionLst = regionLst;
                 this.SelectedRegion = RegionLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRegionCd);
             }

@@ -108,14 +108,17 @@
     <Compile Include="Helper\CalendarUtils.cs" />
     <Compile Include="Helper\DeptRequestRoomHelpViewActivator.cs" />
     <Compile Include="Helper\ItemsControlUtils.cs" />
+    <Compile Include="Helper\OptionLst\HotelLst.cs" />
+    <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
+    <Compile Include="Helper\OptionLst\RegionLst.cs" />
+    <Compile Include="Helper\OptionLst\RequestRoomDeptLst.cs" />
+    <Compile Include="Helper\OptionLst\RequestRoomStatusLst.cs" />
     <Compile Include="Helper\RoutedEventHandledAction.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\ValidatorUtil.cs" />
     <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
-    <Compile Include="Model\DeptRequestRoom\BaseRoomRequestModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />
-    <Compile Include="Model\DeptRequestRoom\DeptModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
@@ -182,7 +185,6 @@
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoomViewModel.cs" />
-    <Compile Include="ViewModel\DeptRequestRoom\BaseViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\RoomRequestSummaryViewModel.cs" />

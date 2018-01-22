@@ -6,19 +6,18 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-namespace CRM.Booking.Model {
-    public static class BaseRoomRequestModel {
-        #region 房間類型
+namespace CRM.Booking.Helper.OptionLst {
+    public static class HotelRoomLst {
         private static GetHotelRoom_BookingResult[] __hoteRoomlLst = null;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearHotelRoomLst() {
+        public static void Clear() {
             __hoteRoomlLst = null;
         }
 
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelRoomLst(long pHotelRid = 0) {
+        public static ObservableCollection<Option> Get(long pHotelRid = 0) {
             if (__hoteRoomlLst?.Any() != true) {
                 try {
                     var _rt = new GetHotelRoomRt() {
@@ -44,6 +43,5 @@ namespace CRM.Booking.Model {
 
             return new ObservableCollection<Option>();
         }
-        #endregion
     }
 }
