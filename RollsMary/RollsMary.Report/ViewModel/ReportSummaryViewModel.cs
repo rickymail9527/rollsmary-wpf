@@ -1224,7 +1224,7 @@ namespace RollsMary.Report.ViewModel {
                                         if (UcMthEndFxRateVM == null) {
                                             UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                                                 //HasAllYearMthLst = true,
-                                                wType = MthEndFxRateType.ACCT_WL.ToString(),
+                                                wType = pFunctionCd == "RCOMPWINLOSSROLLINGRPT" ? MthEndFxRateType.MTH_END_SETTLE.ToString() : MthEndFxRateType.ACCT_WL.ToString(),
                                                 wCurrCode = "HKD"
                                             };
                                         }

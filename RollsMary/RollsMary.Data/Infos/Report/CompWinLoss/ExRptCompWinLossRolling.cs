@@ -23,7 +23,7 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            decimal baseAmt = 10000;
+            //decimal baseAmt = 10000;
             //string pAgentName = "";
             string pLocation = "";
             string pLocationName = "";
