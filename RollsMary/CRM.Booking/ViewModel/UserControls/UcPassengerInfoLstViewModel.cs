@@ -65,7 +65,7 @@ namespace CRM.Booking.ViewModel {
                 SetViewModelForPrivatePlane();
                 __passengerType = "PP";
                 IsHeliPassenger = IsVisaPassenger = false;
-                __spvm.SearchPanelModel[0].pUcList_ItemList = new List<Option>(CommonStatusLst);
+                // __spvm.SearchPanelModel[0].pUcList_ItemList = new List<Option>(CommonStatusLst);
                 LoadData();
             } else if (ParamIn != null && ParamIn.bFunctionCd == ViewModelCode.BOOKINGHELIPASSENGERINFOLST) {
                 SetViewModelForHeli();

@@ -234,6 +234,7 @@ namespace CRM.Marketing.ViewModel {
                 GetGiftLstRt _rt = new GetGiftLstRt() {
                     pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
+                    pType = __GiftTypeKey,
                     pDeptCd = __deptCd,
                     pDate = __dateKey ?? Convert.ToDateTime("0001-01-01"),
                     pReasonCd = __reasonCd,

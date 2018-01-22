@@ -476,6 +476,7 @@ namespace CRM.Booking.ViewModel {
                 pLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
+                pStatus = __statusKey,
                 bIp = LoginInfo.wCurrentIp
             };
 
