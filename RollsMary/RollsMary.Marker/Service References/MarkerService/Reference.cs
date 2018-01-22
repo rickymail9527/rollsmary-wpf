@@ -8943,6 +8943,12 @@ namespace RollsMary.Marker.MarkerService {
     public partial class GetIOUTranForRoveRefNoRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBorrowerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8962,6 +8968,26 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBorrower {
+            get {
+                return this.pBorrowerField;
+            }
+            set {
+                this.pBorrowerField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pCageCodeIn {
@@ -38305,7 +38331,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
@@ -38335,7 +38361,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<int> wCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wCreditDayField;
+        private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCurDateTimeField;
@@ -38344,7 +38370,7 @@ namespace RollsMary.Marker.MarkerService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wDateField;
+        private System.Nullable<System.DateTime> wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wOrgDateField;
@@ -38378,7 +38404,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -38508,7 +38534,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wCreditDay {
+        public System.Nullable<int> wCreditDay {
             get {
                 return this.wCreditDayField;
             }
@@ -38547,7 +38573,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wDate {
+        public System.Nullable<System.DateTime> wDate {
             get {
                 return this.wDateField;
             }

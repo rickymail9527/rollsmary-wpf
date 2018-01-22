@@ -1,0 +1,16 @@
+[spq].[GetIOUTranForRoveRefNo]
+
+IF	(SELECT COUNT(0) FROM dbo.mFunctionSort WHERE wFunctionCd='MARKERROVEREFNOLST') = 0 BEGIN
+	INSERT INTO dbo.mFunctionSort
+			( wFunctionCd ,
+			  wDataType ,
+			  wDefaultSort ,
+			  wAvailableSort
+			)
+	VALUES  ( 'MARKERROVEREFNOLST' , -- wFunctionCd - varchar(40)
+			  'IOUTranForRoveRefNoLst' , -- wDataType - varchar(50)
+			  '|wCurDateTime_DESC|' , -- wDefaultSort - varchar(500)
+			  '|wRefNo_DESC|wCurDateTime_DESC|wAgentCode_Display_DESC|wBorrower_DESC|'  -- wAvailableSort - varchar(500)
+
+			)
+END
