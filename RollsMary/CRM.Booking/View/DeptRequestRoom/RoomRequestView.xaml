@@ -32,7 +32,7 @@
             <sys:Boolean x:Key="Boolean_False">False</sys:Boolean>
             <sys:Boolean x:Key="Boolean_True">True</sys:Boolean>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <converter:DateTimeOperationConverter x:Key="DateOffsetConverter" />
+            <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
 
@@ -98,7 +98,27 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="PART_TextBox" Text="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType=DatePicker}, StringFormat='yyyy-MM-dd'}" />
+                                    <DatePickerTextBox x:Name="PART_TextBox" FocusVisualStyle="{x:Null}">
+                                        <DatePickerTextBox.Template>
+                                            <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                                                <Grid>
+                                                    <ContentControl
+                                                        x:Name="PART_Watermark"
+                                                        VerticalAlignment="Center"
+                                                        Focusable="False"
+                                                        IsHitTestVisible="False"
+                                                        Opacity="0" />
+                                                    <ScrollViewer x:Name="PART_ContentHost">
+                                                        <ScrollViewer.Template>
+                                                            <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                                                <ScrollContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                                                            </ControlTemplate>
+                                                        </ScrollViewer.Template>
+                                                    </ScrollViewer>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </DatePickerTextBox.Template>
+                                    </DatePickerTextBox>
                                     <ToggleButton
                                         x:Name="PART_Button"
                                         Grid.Column="1"
@@ -438,7 +458,7 @@
                                                                         DisplayMemberPath="Title"
                                                                         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                                                         ItemsSource="{Binding ItemLst, Mode=OneWay}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"/>
+                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
                                                                 </ControlTemplate>
                                                             </Setter.Value>
                                                         </Setter>
@@ -868,15 +888,15 @@
                                                                     <ControlTemplate.Triggers>
                                                                         <MultiTrigger>
                                                                             <MultiTrigger.Conditions>
-                                                                                <Condition Property="IsSelected" Value="True"/>
-                                                                                <Condition Property="IsEnabled" Value="True"/>
+                                                                                <Condition Property="IsSelected" Value="True" />
+                                                                                <Condition Property="IsEnabled" Value="True" />
                                                                             </MultiTrigger.Conditions>
                                                                             <Setter Property="BorderBrush" Value="#FF347BCC" />
                                                                             <Setter TargetName="BaseLine" Property="Fill" Value="{x:Null}" />
                                                                         </MultiTrigger>
                                                                         <Trigger Property="IsEnabled" Value="False">
-                                                                            <Setter TargetName="SelectedRect" Property="Fill" Value="{StaticResource Faded_Red}"/>
-                                                                            <Setter TargetName="SelectedRect" Property="Opacity" Value="0.15"/>
+                                                                            <Setter TargetName="SelectedRect" Property="Fill" Value="{StaticResource Faded_Red}" />
+                                                                            <Setter TargetName="SelectedRect" Property="Opacity" Value="0.15" />
                                                                         </Trigger>
                                                                     </ControlTemplate.Triggers>
                                                                 </ControlTemplate>
@@ -885,10 +905,10 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding IsEdit}" Value="False"/>
-                                                                    <Condition Binding="{Binding ResponseStatus}" Value="CL"/>
+                                                                    <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                    <Condition Binding="{Binding ResponseStatus}" Value="CL" />
                                                                 </MultiDataTrigger.Conditions>
-                                                                <Setter Property="IsEnabled" Value="False"/>
+                                                                <Setter Property="IsEnabled" Value="False" />
                                                             </MultiDataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -1044,30 +1064,30 @@
                                                                         DisplayMemberPath="Title"
                                                                         SelectedValuePath="Key"
                                                                         SelectedValue="{Binding ResponseStatus, Mode=TwoWay}"
-                                                                        ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}" >
+                                                                        ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}">
                                                                         <ComboBox.Style>
                                                                             <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
                                                                                 <Style.Triggers>
                                                                                     <MultiDataTrigger>
                                                                                         <MultiDataTrigger.Conditions>
-                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
-                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P"/>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P" />
                                                                                         </MultiDataTrigger.Conditions>
-                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Orange}"/>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Orange}" />
                                                                                     </MultiDataTrigger>
                                                                                     <MultiDataTrigger>
                                                                                         <MultiDataTrigger.Conditions>
-                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
-                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C"/>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C" />
                                                                                         </MultiDataTrigger.Conditions>
-                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Blue}"/>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Blue}" />
                                                                                     </MultiDataTrigger>
                                                                                     <MultiDataTrigger>
                                                                                         <MultiDataTrigger.Conditions>
-                                                                                            <Condition Binding="{Binding IsEdit}" Value="False"/>
-                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL"/>
+                                                                                            <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL" />
                                                                                         </MultiDataTrigger.Conditions>
-                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red}"/>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
                                                                                     </MultiDataTrigger>
                                                                                 </Style.Triggers>
                                                                             </Style>
@@ -1245,7 +1265,10 @@
                                                             <i:Interaction.Behaviors>
                                                                 <ei:ConditionBehavior>
                                                                     <ei:ConditionalExpression>
-                                                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=RoomResponseBorder, Path=DataContext}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                        <ei:ComparisonCondition
+                                                                            LeftOperand="{Binding ElementName=RoomResponseBorder, Path=DataContext}"
+                                                                            Operator="NotEqual"
+                                                                            RightOperand="{x:Null}" />
                                                                     </ei:ConditionalExpression>
                                                                 </ei:ConditionBehavior>
                                                             </i:Interaction.Behaviors>
@@ -1637,13 +1660,13 @@
                                                 <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Orange}"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Orange}" />
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Blue}"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Blue}" />
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red}"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

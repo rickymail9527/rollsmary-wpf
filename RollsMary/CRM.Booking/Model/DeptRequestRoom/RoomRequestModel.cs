@@ -164,15 +164,16 @@ namespace CRM.Booking.Model {
         [Range(1, int.MaxValue, ErrorMessage = "txtTotalRoomAmtTitle")]
         public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
 
-        public int DateOffset => (int)this.CheckOutDate.Date.Subtract(this.CheckInDate.Date).TotalDays;
+        public int DateOffset => this.CheckInDate == null || this.CheckOutDate == null ? 0 : (int)this.CheckOutDate?.Subtract(this.CheckInDate.GetValueOrDefault()).TotalDays;
 
         // 入住日期
-        private DateTime __checkInDate = DateTime.Now.Date;
-        public DateTime CheckInDate {
-            get { return __checkInDate.Date; }
+        private DateTime? __checkInDate = DateTime.Now.Date;
+        [Required(ErrorMessage = "txtCheckInDateTitle")]
+        public DateTime? CheckInDate {
+            get { return __checkInDate?.Date; }
             set {
                 if (__checkInDate != value) {
-                    this.SetValue(ref __checkInDate, value.Date);
+                    this.SetValue(ref __checkInDate, value?.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
 
                     this.UpdateRoomResponse("CheckInDate", value);
@@ -181,12 +182,13 @@ namespace CRM.Booking.Model {
         }
 
         // 退房日期
-        private DateTime __checkOutDate = DateTime.Now.Date.AddDays(1);
-        public DateTime CheckOutDate {
-            get { return __checkOutDate.Date; }
+        private DateTime? __checkOutDate = DateTime.Now.Date.AddDays(1);
+        [Required(ErrorMessage = "txtCheckOutDateTitle")]
+        public DateTime? CheckOutDate {
+            get { return __checkOutDate?.Date; }
             set {
                 if (__checkOutDate != value) {
-                    this.SetValue(ref __checkOutDate, value.Date);
+                    this.SetValue(ref __checkOutDate, value?.Date);
                     this.NotifyPropertyChanged(nameof(DateOffset));
 
                     this.UpdateRoomResponse("CheckOutDate", value);
