@@ -18,6 +18,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
@@ -54,6 +55,7 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
@@ -117,6 +119,13 @@ namespace RollsMary.Base.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        public static Popup.PopUpMDCustomerTargetViewModel PopUpMDCustomerTarget(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupListViewModel>(pKey);
+            Popup.PopUpMDCustomerTargetViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpMDCustomerTargetViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static Popup.PopupListViewModel PopupList(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupListViewModel>(pKey);
             Popup.PopupListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupListViewModel>(_key);
@@ -307,6 +316,7 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupIVRStatusViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupIVRViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupListViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopUpMDCustomerTargetViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupSMSPreviewViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupTransferCentreViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupUploadFileViewModel>();

@@ -16,7 +16,7 @@ namespace CRM.Booking.Provider {
             var repository = new BookingRepository();
             ObservableCollection<Option> _routeList = new ObservableCollection<Option>();
             //var _u = repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
-            var _u = Common.mCRMRouteList;
+            var _u = Common.GetRouteLst();
             _routeList.Add(new Option { Title = string.Empty, Key = " " });
             //if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
             if (_u != null && _u.Count > 0) {

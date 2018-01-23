@@ -936,10 +936,10 @@
                         <!--13.日曆  -->
                      <Border Visibility="{Binding IsShowAgentCalendar, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,10,10" BorderBrush="LightGray" BorderThickness="1">
                     <StackPanel
-                        Margin="0,0,0,10"
+                        Margin="5"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl10}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsAgentCalendarBusy}">
-                        <Border Style="{StaticResource CRMDashboardBorderStyle_Header}">
+                        <!--<Border Style="{StaticResource CRMDashboardBorderStyle_Header}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="MouseLeftButtonDown">
                                     <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CRMDASH_AGENTCALENDAR" />
@@ -959,9 +959,56 @@
 
                             </DockPanel>
 
-                        </Border>
+                        </Border>-->
 
-                        <StackPanel Margin="5" Visibility="{Binding IsShowAgentCalendarDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource CRMDashboardBorderStyle_Header}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                                        <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="CRMDASH_AGENTCALENDAR" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+
+                                <DockPanel LastChildFill="False">
+
+                                    <TextBlock DockPanel.Dock="Left"  Style="{StaticResource TextStyle_CRMDashboardHeader}" Text="{x:Static lang:Lang.typeCRMDASH_AGENTCALENDAR_Core}" />
+
+                                    <Button  DockPanel.Dock="Right"
+                                    Command="{Binding ShowDtl_Command}"
+                                    CommandParameter="CRMDASH_AGENTCUSTOMER"
+                                    Width="25">
+                                        <Button.Template>
+                                            <ControlTemplate>
+                                                <Border x:Name="border" Background="Transparent">
+                                                    <Image Width="20" Height="20">
+                                                        <Image.Style>
+                                                            <Style TargetType="{x:Type Image}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsShowAgentCustomerDtl}" Value="True">
+                                                                        <Setter Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-up-arrow-blue.png"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsShowAgentCustomerDtl}" Value="False">
+                                                                        <Setter Property="Source" Value="/RollsMary.Share;Component/Resources/images/CRMBarImage/icn-down-arrow-blue.png"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Image.Style>
+                                                    </Image>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Cursor" Value="Hand" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+
+                                </DockPanel>
+
+
+                            </Border>
+
+                            <StackPanel Margin="5" Visibility="{Binding IsShowAgentCalendarDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource CRMDashboardBorderStyle_Header2}" >
                                 <aduc:CRMDashboardAgentCalendarView DataContext="{Binding CRMDashboardAgentCalendarViewModel}" />
                             </Border>

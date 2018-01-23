@@ -82,6 +82,21 @@
                                 Header="{x:Static lang:Lang.txtQueryRoomName}" />
                             <!--  房間配額名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRoomAllotmentName}" Header="{x:Static lang:Lang.txtQueryRoomAllotmentName}" />
+                            <!--  部門  -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wDepartment}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wDepartment , Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding
+                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    Gesture="LeftDoubleClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <!--  特別日子  -->
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsSpecialDate}">
                                 <GridViewColumn.CellTemplate>

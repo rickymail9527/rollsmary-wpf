@@ -133,7 +133,8 @@ namespace CRM.Inventory.ViewModel {
             try {
 
                 GetVendorRt _rt = new GetVendorRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetVendorRp _u = _repository.GetVendor(_rt);
                 if (_u.msg == "OK") {
@@ -201,6 +202,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = VendorResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetVendorRp _rp = _repository.SetVendor(_rt);
                 if (!_rp.msg.Equals("OK")) {

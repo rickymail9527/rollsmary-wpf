@@ -653,6 +653,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 SetUpdateFerryHelicopterTicketsCostRp _rp = __repository.SetUpdateFerryHelicopterTicketsCost(rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -754,7 +755,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst) {

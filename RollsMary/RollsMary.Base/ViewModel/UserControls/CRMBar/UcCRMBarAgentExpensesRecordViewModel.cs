@@ -170,7 +170,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
 
         public async void GetAgentShoppingRecord(string pAgentCodeIn) {
@@ -188,28 +188,35 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     GetAgentShoppingRecordRp _rtn = await __repository.GetAgentShoppingRecordAsync(_rt);
                     if (_rtn.wData != null) {
                         ObservableCollection<SUNCRM_GetAgentShoppingRecordResult> __AgentShoppingRecordResultLst = new ObservableCollection<SUNCRM_GetAgentShoppingRecordResult>(_rtn.wData);
-                        ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").Select(s => new ShoppingRecordModel() {
-                            wItemName = s.wItemName,
-                            wOrderDateTime = s.wUpdDt,
-                            //wPurchaseOrderNo = s.wPurchaseOrderNo,
-                            wQty = s.wQty,
-                            wStatus = s.wStatus,
-                            wUpdByName = s.wUpdByName,
-                            wUpdDt = s.wUpdDt,
-                            wWarehouseName = s.wWarehouseName
-                        }).ToList();
+                        //ActiveShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").Select(s => new ShoppingRecordModel() {
+                        //    wItemName = s.wItemName,
+                        //    wOrderDateTime = s.wUpdDt,
+                        //    //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                        //    wQty = s.wQty,
+                        //    wStatus = s.wStatus,
+                        //    wUpdByName = s.wUpdByName,
+                        //    wUpdDt = s.wUpdDt,
+                        //    wWarehouseName = s.wWarehouseName
+                        //}).ToList();
+
+
+                        ActiveShoppingRecordList = GetAgentShoppingRecordSet(__AgentShoppingRecordResultLst.Where(s => s.wStatus != "CANCELLED" && s.wStatus != "COMPLETED").ToList());
                         wActiveCount = "(" + ActiveShoppingRecordList.Count + ")";
 
-                        ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").Select(s => new ShoppingRecordModel() {
-                            wItemName = s.wItemName,
-                            wOrderDateTime = s.wUpdDt,
-                            //wPurchaseOrderNo = s.wPurchaseOrderNo,
-                            wQty = s.wQty,
-                            wStatus = s.wStatus,
-                            wUpdByName = s.wUpdByName,
-                            wUpdDt = s.wUpdDt,
-                            wWarehouseName = s.wWarehouseName
-                        }).ToList();
+
+                        //ClosedShoppingRecordList = __AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").Select(s => new ShoppingRecordModel() {
+                        //    wItemName = s.wItemName,
+                        //    wOrderDateTime = s.wUpdDt,
+                        //    //wPurchaseOrderNo = s.wPurchaseOrderNo,
+                        //    wQty = s.wQty,
+                        //    wStatus = s.wStatus,
+                        //    wUpdByName = s.wUpdByName,
+                        //    wUpdDt = s.wUpdDt,
+                        //    wWarehouseName = s.wWarehouseName
+                        //}).ToList();
+
+
+                        ClosedShoppingRecordList = GetAgentShoppingRecordSet(__AgentShoppingRecordResultLst.Where(s => s.wStatus == "CANCELLED" || s.wStatus == "COMPLETED").ToList());
                         wClosedCount = "(" + ClosedShoppingRecordList.Count + ")";
                     }
                 } catch (Exception ex) {
@@ -219,9 +226,56 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 }
             }
         }
+
+        private List<ShoppingRecordModel> GetAgentShoppingRecordSet(List<SUNCRM_GetAgentShoppingRecordResult> rst) {
+            List<ShoppingRecordModel> lst = new List<ShoppingRecordModel>();
+
+            var wMainCatLst = rst.Select
+                (x => new {
+                    x.wPurchaseDateTime, x.wPurchaseLotNo, x.wWarehouseName,
+                    x.wStatus, x.wUpdDt, x.wUpdByName
+                }).Distinct().ToList();
+
+            foreach (var item in wMainCatLst) {
+
+
+                lst.Add(new ShoppingRecordModel {
+
+                    wOrderDateTime = item.wPurchaseDateTime,
+                    wWarehouseName = item.wWarehouseName,
+                    //wPurchaseOrderNo = item.wPurchaseLotNo,
+                    wStatus = item.wStatus,
+                    wUpdByName = item.wUpdByName,
+                    wUpdDt = item.wUpdDt,
+                    wItemName = GetShoppingItemNameList(rst.Where(x => x.wPurchaseLotNo.Equals(item.wPurchaseLotNo)
+                                                                && x.wPurchaseDateTime.Equals(item.wPurchaseDateTime)
+                                                                && x.wWarehouseName.Equals(item.wWarehouseName)
+                                                                && x.wStatus.Equals(item.wStatus)
+                                                                && x.wUpdByName.Equals(item.wUpdByName)
+                                                                && x.wUpdDt.Equals(item.wUpdDt)
+                                                                ).ToList())
+                });
+
+            }
+
+            return lst;
+        }
+
+        private string GetShoppingItemNameList(List<SUNCRM_GetAgentShoppingRecordResult> rst) {
+            string _str = "";
+
+            foreach (var item in rst) {
+                _str += (_str != "" ? " | " : "") + item.wItemName + " X " + item.wQty;
+
+            }
+
+            return _str;
+        }
+
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);

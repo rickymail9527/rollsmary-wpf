@@ -6,6 +6,8 @@ CREATE PROCEDURE [spq].[GetStockSalesLst]
     @pSalesToDt DATETIME2 ,
     @pSalesStatus VARCHAR(30) ,
     @pAgentCodeIn VARCHAR(14) ,
+    @pDepartmentCode VARCHAR(30) ,
+    @pWarehouseRidXML XML ,
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pPageNum INT = 1 ,
@@ -24,17 +26,35 @@ AS
         SET @pSalesToDt = ISNULL(@pSalesToDt, '2099-12-31');   	
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
+        SET @pDepartmentCode = ISNULL(@pDepartmentCode, '');
+
+        DECLARE @vWarehouseRidCount INT;
+        DECLARE @vData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
+	
+        IF CAST(@pWarehouseRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_WarehouseRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pWarehouseRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vWarehouseRidCount = ( SELECT  COUNT(1)
+                                    FROM    @vData_WarehouseRid
+                                  );
 
         WITH    cteSalesAgent
                   AS ( SELECT   DISTINCT
-                                ss.RowID AS wStockSalesRid
+                                ss.RowID AS wStockSalesRid,
+                                @pAgentCodeIn AS wAgentCodeIn
                        FROM     dbo.ePurchase p
                                 RIGHT JOIN dbo.eStockSalesItem ssi ON p.RowID = ssi.wPurchaseRid
-                                                              AND ssi.wStatus = 'A'
+                                                                      AND ssi.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockSalesDtl ssd ON ssd.RowID = ssi.wStockSalesDtlRid
-                                                              AND ssd.wStatus = 'A'
+                                                                     AND ssd.wStatus = 'A'
                                 RIGHT JOIN dbo.eStockSales ss ON ss.RowID = ssd.wStockSalesRid
-                       WHERE     ( @pWarehouseRid = 0
+                       WHERE    ( @pWarehouseRid = 0
                                   OR ss.wOutWarehouseRid = @pWarehouseRid
                                 )
                                 AND ( @pRefNo = ''
@@ -63,14 +83,14 @@ AS
                                 ss_t.wRefNo ,
                                 ss_t.wPaymentMethod ,
                                 ss_t.wSalesDt ,
-								ss_t.wSalesDeptCd ,
-								CASE WHEN @pLang = 'en-gb' THEN d.wEName
+                                ss_t.wSalesDeptCd ,
+                                CASE WHEN @pLang = 'en-gb' THEN d.wEName
                                      ELSE d.wCName
                                 END AS wSalesDeptName ,
-								ss_t.wSalesmanRid ,
-								CASE WHEN @pLang = 'en-gb' THEN u_s.wName
+                                ss_t.wSalesmanRid ,
+                                CASE WHEN @pLang = 'en-gb' THEN u_s.wName
                                      ELSE u_s.wCName
-                                END AS wSalesmanName ,                                
+                                END AS wSalesmanName ,
                                 ss_t.wDebitAgentCodeIn ,
                                 a.wAgentCode_Display AS wDebitAgentCode ,
                                 CASE WHEN @pLang = 'en-gb' THEN a.wEName
@@ -94,16 +114,20 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                ss_t.wDebitCounterRid,
+                                sa.wAgentCodeIn
                        FROM     dbo.eStockSales ss_t
-								LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
+                                LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss_t.wDebitAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = ss_t.wRecipientAgentCodeIn
                                 LEFT JOIN dbo.mWarehouse w ON w.RowID = ss_t.wOutWarehouseRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = ss_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = ss_t.wUpdBy
-								LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss_t.wSalesmanRid
-								LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = ss_t.wSalesDeptCd AND d.wUserLineGrp='' 
+                                LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss_t.wSalesmanRid
+                                LEFT JOIN RollsMary.dbo.mDepartment d ON d.wCode = ss_t.wSalesDeptCd
+                                                                         AND d.wUserLineGrp = ''
+                                LEFT JOIN @vData_WarehouseRid v ON v.SelectionItem = ss_t.wOutWarehouseRid
                        WHERE    ( @pWarehouseRid = 0
                                   OR ss_t.wOutWarehouseRid = @pWarehouseRid
                                 )
@@ -119,6 +143,12 @@ AS
                                 AND ( @pStatus = ' '
                                       OR ss_t.wStatus = @pStatus
                                     )
+                                AND ( @pDepartmentCode = ''
+                                      OR w.wDepartmentCode = @pDepartmentCode
+                                    )
+                                AND ( @vWarehouseRidCount <= 0
+                                      OR v.SelectionItem IS NOT NULL
+                                    )
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -128,6 +158,7 @@ AS
                     c.wRecordCount
             FROM    cteData d ,
                     cteCount c
+            WHERE @pAgentCodeIn = '' OR d.wAgentCodeIn=@pAgentCodeIn
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
 	FETCH NEXT @pPageSize ROWS ONLY

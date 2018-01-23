@@ -73,7 +73,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -350,7 +350,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"

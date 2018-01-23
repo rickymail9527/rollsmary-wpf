@@ -622,7 +622,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 foreach (var item in UsrSMSTel_ByUser) {
                     var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
-                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode });
+                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
                     }
 
                     PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
@@ -641,14 +641,15 @@ namespace RollsMary.TeleBet.ViewModel {
         private void Cal_UsrSMSTel_ByUser() {
 
             var _GroupQuery = from p in UcTelVM.TelData
-                              group p by new { p.wDialCode, p.wTel } into g
+                              group p by new { p.wDialCode, p.wTel, p.wCountryCode } into g
                               select new {
                                   wDialCode = g.Key.wDialCode,
-                                  wTel = g.Key.wTel
+                                  wTel = g.Key.wTel,
+                                  wCountryCode = g.Key.wCountryCode
                               };
 
             foreach (var item in UsrSMSTel_ByUser.ToList()) {
-                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel).Any()) {
+                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel && q.wCountryCode == item.wCountryCode).Any()) {
                     UsrSMSTel_ByUser.Remove(item);
                 }
             }
@@ -657,20 +658,20 @@ namespace RollsMary.TeleBet.ViewModel {
 
             PropertyInfo _propInfo_wDialCode = typeof(SMSTelModel).GetProperty("wDialCode");
             PropertyInfo _propInfo_wTel = typeof(SMSTelModel).GetProperty("wTel");
-
+            PropertyInfo _propInfo_wCountryCode = typeof(SMSTelModel).GetProperty("wCountryCode");
             foreach (var item in UcTelVM.TelData) {
                 string _wDialCode = _propInfo_wDialCode.GetValue(item);
                 string _wTel = _propInfo_wTel.GetValue(item);
-
+                string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
                 foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_"))) {
-                    var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name);
+                    var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode);
                     char _itemvalue = prop.GetValue(item);
                     if (_query.Any()) {
                         if (_itemvalue == 'T') {
                             UsrSMSTel_ByUser.Remove(_query.FirstOrDefault());
                         }
                     } else if (_itemvalue == 'A') {
-                        UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUser_TelbResult() { wCustomerRid = CustomerResult.RowID, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = "CUST" });
+                        UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUser_TelbResult() { wCustomerRid = CustomerResult.RowID, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = "CUST", wCountryCode = _wCountryCode });
                     }
                 }
 
@@ -680,7 +681,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void OnAddSMSTelCommand() {
-            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", SMS_GRP_TELEBET = 'A' });
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", SMS_GRP_TELEBET = 'A', wCountryCode = "CHN" });
         }
 
         private void SendTelbSMS(string pType, long pCustomerRid) {

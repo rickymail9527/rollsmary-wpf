@@ -181,6 +181,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string STR_RATE_FORMAT = "#,##0.######";
         public const string STR_NUM_FORMAT = "{0:#,###.####}";
         public const string STR_AMT_FORMAT = "#,##0.####";
+        public const string STR_AMT_FORMAT_SMSBillion = "#,##0.########";
         public const string STR_AMT_FORMAT_SMS = "{0:#,##0.####}";
         public const string STR_AMT_FORMAT_SHORT = "#,##0.##";//short
         public const string STR_AMT_FORMAT_TWO = "#,##0.00";//two digit

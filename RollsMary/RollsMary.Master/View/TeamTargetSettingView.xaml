@@ -26,6 +26,10 @@
                 <converter:TeamTargetTypeToVisibilityConverter />
                 <converter:InverseBoolToVisibilityConverter />
             </converter:CRMConverterGroup>
+            <converter:CRMConverterGroup x:Key="BoolToVisibilityConverterKeyRatio">
+                <converter:TeamTargetTypeRatioToVisibilityConverter />
+                <converter:BoolToVisibilityConverter />
+            </converter:CRMConverterGroup>
         </DockPanel.Resources>
         <TextBlock
             DockPanel.Dock="Top"
@@ -88,12 +92,13 @@
                                                 Text="{Binding wTarget, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             <TextBlock Text="{x:Static lang:Lang.txt10K}" />
                                         </StackPanel>
-                                        <StackPanel Visibility="{Binding wType, Converter={StaticResource InverseBoolToVisibilityConverterKey}}">
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding wType, Converter={StaticResource InverseBoolToVisibilityConverterKey}}">
                                             <TextBox
                                                 Name="txtTarget"
                                                 PreviewTextInput="NumberValidationTextBox"
                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                 Text="{Binding wTarget}" />
+                                            <TextBlock Text="%"  Visibility="{Binding wType, Converter={StaticResource BoolToVisibilityConverterKeyRatio}}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>

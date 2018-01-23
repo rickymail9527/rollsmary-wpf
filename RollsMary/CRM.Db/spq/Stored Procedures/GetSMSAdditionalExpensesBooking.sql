@@ -13,7 +13,7 @@ AS
             BEGIN
                 SELECT TOP 1
                        -- @pBookingRid = ae.wBookingRid
-					    @pBookingRid = ae.wBookingRefRid
+                        @pBookingRid = ae.wBookingRefRid
                 FROM    CRM.dbo.eAdditionalExpense ae
                         INNER JOIN CRM.dbo.eActionAffectedTableLog aatl ON aatl.wRefTableName = 'eAdditionalExpense'
                                                                            AND aatl.wNonceToken = @pGuid
@@ -31,6 +31,7 @@ AS
                 ae.wBookingRid ,
                 ae.wRoomBookingRid ,
                 ae.wExpenseType ,
+                et.wCode AS wExpenseTypeCode ,
                 et.wName AS wExpenseTypeName ,
                 ae.wExpenseSubtype ,
                 est.wName AS wExpenseSubtypeName ,
@@ -53,6 +54,13 @@ AS
                 b.wDebitCustomerRid ,
                 b.wReqDepartment ,
                 b.wReqUserRid ,
+                CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                 ELSE u_req.wCName
+                                                            END
+                     ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                               ELSE u_crt.wCName
+                          END
+                END AS wReqByName ,
                 b.wAsstBooker ,
                 b.wAssBookerTel ,
                 b.wDebitDt ,
@@ -88,7 +96,12 @@ AS
                 CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                      ELSE u.wCName
                 END AS wUpdByName ,
-                scc.wTel AS wServiceCounterTel ,
+                --scc.wTel AS wServiceCounterTel ,
+                ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                   ELSE ''
+                                                              END
+                       ELSE scc.wTel
+                  END ) AS wServiceCounterTel ,
                 sc_debit.wSMSName AS wServiceCounterName
         FROM    dbo.eAdditionalExpense ae
                 INNER JOIN dbo.mExpenseType et ON et.RowID = ae.wExpenseType
@@ -106,6 +119,7 @@ AS
                 LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                 AND scc.wContactType = 'CSSMS'
                 LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
-		WHERE   ae.wBookingRefRid = @pBookingRid;
+                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
+        WHERE   ae.wBookingRefRid = @pBookingRid;
         --WHERE   ae.wBookingRid = @pBookingRid;
     END;

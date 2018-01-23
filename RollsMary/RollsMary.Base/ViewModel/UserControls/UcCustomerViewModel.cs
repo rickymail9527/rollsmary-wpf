@@ -35,6 +35,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string __wAgentCodeIn = "";
         private long? __wCustomerRID = null;
 
+
         private Service.BaseRepository __repository = new Service.BaseRepository();
         #endregion private properties
 
@@ -207,10 +208,36 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public string wIDNo {
             get {
-                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Any()) {
-                    return CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).FirstOrDefault().wIDNo;
+                var _crid = wCustomerRID;
+
+                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == _crid).Any()) {
+                    return CustomerDataFullLst.Where(q => q.RowID == _crid).FirstOrDefault().wIDNo;
                 } else {
                     return "";
+                }
+            }
+        }
+
+        public string wIDType {
+            get {
+                var _crid = wCustomerRID;
+
+                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == _crid).Any()) {
+                    return CustomerDataFullLst.Where(q => q.RowID == _crid).FirstOrDefault().wIDType;
+                } else {
+                    return "";
+                }
+            }
+        }
+
+        public char? wIsCertification {
+            get {
+                var _crid = wCustomerRID;
+
+                if (CustomerDataFullLst != null && CustomerDataFullLst.Where(q => q.RowID == _crid).Any()) {
+                    return CustomerDataFullLst.Where(q => q.RowID == _crid).FirstOrDefault().wIsCertification;
+                } else {
+                    return 'N';
                 }
             }
         }

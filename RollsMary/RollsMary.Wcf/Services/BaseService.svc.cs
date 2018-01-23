@@ -11,7 +11,6 @@ using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
 using System;
-using System.Data.Linq;
 using System.ServiceModel;
 
 
@@ -2012,6 +2011,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentMeetUpV2Rp GetAgentMeetUpV2(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentMeetUpV2Rp _rp = new GetAgentMeetUpV2Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentMeetUpV2(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentPreferenceAndInterestRp GetAgentPreferenceAndInterest(GetAgentCRMBarByKeyRt pRt) {
             GetAgentPreferenceAndInterestRp _rp = new GetAgentPreferenceAndInterestRp();
 
@@ -2289,7 +2305,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rp = new GetAgentSummaryPhotoRp();
 
             string _msg = String.Empty;
@@ -2301,14 +2317,6 @@ namespace RollsMary.Wcf.Services {
 
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
-                byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetAgentSummaryPhotoResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
 
             } catch (Exception _ex) {
 
@@ -2629,6 +2637,21 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.wLst = null;
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rp = new GetDocumentByGuidRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetDocumentByGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             return _rp;
         }

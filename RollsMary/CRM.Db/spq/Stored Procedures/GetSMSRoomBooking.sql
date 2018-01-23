@@ -82,6 +82,13 @@ AS
                     b.wDebitCustomerRid ,
                     b.wReqDepartment ,
                     b.wReqUserRid ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                   ELSE u_crt.wCName
+                              END
+                    END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
                     b.wDebitDt ,
@@ -114,14 +121,22 @@ AS
                     u.wName AS wUpdByEName ,
                     u.wCName AS wUpdByCName ,
                     ISNULL(c.wName, '') AS wClientName ,
-                    scc.wTel AS wServiceCounterTel ,
+                    --scc.wTel AS wServiceCounterTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName ,
                     h.wSmsRemark ,
-                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount
+                    ISNULL(cg.wTotalAmt, 0) AS wChargeAmount ,
+                    ( ISNULL(hc.wAmountChange, 0) * -1 ) AS wAmountChange
             FROM    eBookingRoom br
-                    INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID
-                    --INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
+                    INNER JOIN eBookingHotel bh ON br.wHotelBookingRid = bh.RowID                    
+					--INNER JOIN eBooking b ON bh.wBookingRid = b.RowID
                     INNER JOIN eBooking b ON br.wBookingRid = b.RowID
+                    LEFT JOIN dbo.eHotelChange hc ON hc.wRoomBookingRid = br.RowID
+                                                     AND hc.wAction = 'RF'
                     LEFT JOIN mHotelRoom hr ON hr.RowID = br.wHotelRoomRid
                     LEFT JOIN mHotel h ON h.RowID = hr.wHotelRid
                     LEFT JOIN mHotel h_ag ON h_ag.RowID = br.wHotelRid
@@ -136,5 +151,6 @@ AS
                     LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                     AND scc.wContactType = 'CSSMS'
                     LEFT JOIN cteAdditionExpensesData cg ON cg.wRoomBookingRid = br.RowID
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
             WHERE   br.RowID = @pBookingRoomRowID;
     END;

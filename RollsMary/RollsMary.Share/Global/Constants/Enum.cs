@@ -1939,7 +1939,125 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 45.目標預約戶比例
         /// </summary>
-        TargetBookingAgentRatio
+        TargetBookingAgentRatio,
+        GroupTotalRolling,
+        /// <summary>
+        /// 47.總批M戶口
+        /// </summary>
+        TotalMarkerAgentCnt,
+        /// <summary>
+        /// 48.A+B數戶口
+        /// </summary>
+        TotalRolling_AandBAgentCnt,
+        /// <summary>
+        /// 49.好e投戶口
+        /// </summary>
+        TotalRolling_TelebetCnt,
+        /// <summary>
+        /// 50.集團總轉碼戶口
+        /// </summary>
+        GroupTotalRollingCnt,
+        /// <summary>
+        /// 51.營運轉碼戶口
+        /// </summary>
+        TotalRollingOperateCnt,
+
+        /// <summary>
+        /// 52.人民幣轉碼戶口
+        /// </summary>
+        TotalRollingCNYCnt,
+        /// <summary>
+        /// 51.好e投轉碼
+        /// </summary>
+        TotalRolling_Telebet,
+        /// <summary>
+        /// 52.電投戶口
+        /// </summary>
+        Product_Rolling_TelCnt,
+        /// <summary>
+        /// 53.電投轉碼
+        /// </summary>
+        Product_Rolling_Tel,
+        /// <summary>
+        /// 54.澳門
+        /// </summary
+        Area_MacauCnt,
+        /// <summary>
+        /// 55.韓國
+        /// </summary>
+        Area_KoreaCnt,
+        /// <summary>
+        /// 56.澳洲
+        /// </summary>
+        Area_AustraliaCnt,
+        /// <summary>
+        /// 57.菲律賓
+        /// </summary>
+        Area_PhilippinesCnt,
+        /// <summary>
+        /// 58.越南
+        /// </summary>
+        Area_VietnamCnt,
+        /// <summary>
+        /// 59.目標集團總轉碼數戶口
+        /// </summary>
+        TargetRollingAgentCnt,
+        /// <summary>
+        /// 60.目標總批M戶口
+        /// </summary>
+        TargetMarkerAgentCnt,
+        /// <summary>
+        /// 61.目標營運戶口
+        /// </summary>
+        TargetOperateAgentCnt,
+        /// <summary>
+        /// 62.目標人民幣戶口
+        /// </summary>
+        TargetCNYAgentCnt,
+        /// <summary>
+        /// 63.目標A+B數戶口
+        /// </summary>
+        TargetAandBAgentCnt,
+        /// <summary>
+        /// 64.目標電投戶口
+        /// </summary>
+        TargetTotalRollingTelAgentCnt,
+        /// <summary>
+        /// 65.目標好e投戶口
+        /// </summary>
+        TargetTotalTelebetAgentCnt,
+        /// <summary>
+        /// 66.目標集團總轉碼
+        /// </summary>
+        TargetTotalRolling,
+        /// <summary>
+        /// 67.目標電投轉碼
+        /// </summary>
+        TargetTotalRollingTel,
+        /// <summary>
+        /// 68.目標好e投轉碼
+        /// </summary>
+        TargetTotalRollingTelebet,
+        /// <summary>
+        /// 69.目標澳門
+        /// </summary>
+        TargetAreaMacau,
+        /// <summary>
+        /// 70.目標菲律賓
+        /// </summary>
+        TargetAreaPhilippines,
+        /// <summary>
+        /// 71.目標韓國
+        /// </summary>
+        TargetAreaKorea,
+        /// <summary>
+        /// 72.目標越南
+        /// </summary>
+        TargetAreaVietnam,
+        /// <summary>
+        /// 73.目標澳洲
+        /// </summary>
+        TargetAreaAustralia
     }
 
     /// <summary>
@@ -1980,7 +2098,8 @@ namespace RollsMary.Share.Global.Constants {
     public enum MDChartTeamAnalsyisGroupType {
         Team,
         TeamMember,
-        Location
+        Location,
+        SpecialIdentity
     }
 
     /// <summary>

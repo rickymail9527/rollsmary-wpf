@@ -102,6 +102,9 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
+    <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentMeetUpTypeLst.cs" />
@@ -153,7 +156,10 @@
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -671,6 +677,7 @@
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
+    <Compile Include="Models\AgentFollowImportModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -775,6 +782,7 @@
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />

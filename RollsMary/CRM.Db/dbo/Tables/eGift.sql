@@ -26,8 +26,14 @@
     [wUpdDt]                DATETIME2 (7)   NOT NULL,
     [wUpdBy]                BIGINT          NOT NULL,
     [wReasonCd]             VARCHAR (30)    CONSTRAINT [DF_eGift_wReasonCd] DEFAULT ('') NOT NULL,
+    [wDebitCounterRid]      BIGINT          NOT NULL,
+    [wCost]                 NUMERIC (18, 4) NULL,
     CONSTRAINT [PK_eGift] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
 
 
 
@@ -54,4 +60,8 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Correspondi
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Corresponding RowID of the booking record', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eGift', @level2type = N'COLUMN', @level2name = N'wRefBookingRid';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'扣數櫃台', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eGift', @level2type = N'COLUMN', @level2name = N'wDebitCounterRid';
 

@@ -218,5 +218,135 @@
         /// 43.目標預約戶比例
         /// </summary>
         public int TargetBookingAgentRatio { get; set; }
+
+        /// <summary>
+        /// 44.集團總轉碼
+        /// </summary>
+        public decimal GroupTotalRolling { get; set; }
+
+        /// <summary>
+        /// 45.總批M戶口
+        /// </summary>
+        public int TotalMarkerAgentCnt { get; set; }
+
+        /// <summary>
+        /// 46.A+B數戶口
+        /// </summary>
+        public int TotalRolling_AandBAgentCnt { get; set; }
+
+        /// <summary>
+        /// 47.好e投戶口
+        /// </summary>
+        public int TotalRolling_TelebetCnt { get; set; }
+
+        /// <summary>
+        /// 48.集團總轉碼戶口
+        /// </summary>
+        public int GroupTotalRollingCnt { get; set; }
+
+        /// <summary>
+        /// 48.營運轉碼戶口
+        /// </summary>
+        public int TotalRollingOperateCnt { get; set; }
+
+        /// <summary>
+        /// 49.人民幣轉碼戶口
+        /// </summary>
+        public int TotalRollingCNYCnt { get; set; }
+
+        /// <summary>
+        /// 50.好e投轉碼
+        /// </summary>
+        public decimal TotalRolling_Telebet { get; set; }
+
+        /// <summary>
+        /// 51.電投戶口
+        /// </summary>
+        public int Product_Rolling_TelCnt { get; set; }
+
+        /// <summary>
+        /// 52.電投轉碼
+        /// </summary>
+        public decimal Product_Rolling_Tel { get; set; }
+        /// <summary>
+        /// 53.澳門
+        /// </summary>
+        public int Area_MacauCnt { get; set; }
+        /// <summary>
+        /// 54.韓國
+        /// </summary>
+        public int Area_KoreaCnt { get; set; }
+        /// <summary>
+        /// 55.澳洲
+        /// </summary>
+        public int Area_AustraliaCnt { get; set; }
+        /// <summary>
+        /// 56.菲律賓
+        /// </summary>
+        public int Area_PhilippinesCnt { get; set; }
+        /// <summary>
+        /// 57.越南
+        /// </summary>
+        public int Area_VietnamCnt { get; set; }
+        /// <summary>
+        /// 58.目標集團總轉碼數戶口
+        /// </summary>
+        public int TargetRollingAgentCnt { get; set; }
+        /// <summary>
+        /// 59.目標總批M戶口
+        /// </summary>
+        public int TargetMarkerAgentCnt { get; set; }
+        /// <summary>
+        /// 60.目標營運戶口
+        /// </summary>
+        public int TargetOperateAgentCnt { get; set; }
+        /// <summary>
+        /// 61.目標人民幣戶口
+        /// </summary>
+        public int TargetCNYAgentCnt { get; set; }
+        /// <summary>
+        /// 62.目標A+B數戶口
+        /// </summary>
+        public int TargetAandBAgentCnt { get; set; }
+        /// <summary>
+        /// 63.目標電投戶口
+        /// </summary>
+        public int TargetTotalRollingTelAgentCnt { get; set; }
+        /// <summary>
+        /// 64.目標好e投戶口
+        /// </summary>
+        public int TargetTotalTelebetAgentCnt { get; set; }
+        /// <summary>
+        /// 65.目標集團總轉碼
+        /// </summary>
+        public decimal TargetTotalRolling { get; set; }
+        /// <summary>
+        /// 66.目標電投轉碼
+        /// </summary>
+        public decimal TargetTotalRollingTel { get; set; }
+        /// <summary>
+        /// 67.目標好e投轉碼
+        /// </summary>
+        public decimal TargetTotalRollingTelebet { get; set; }
+        /// <summary>
+        /// 68.目標澳門
+        /// </summary>
+        public int TargetAreaMacau { get; set; }
+        /// <summary>
+        /// 69.目標菲律賓
+        /// </summary>
+        public int TargetAreaPhilippines { get; set; }
+        /// <summary>
+        /// 70.目標韓國
+        /// </summary>
+        public int TargetAreaKorea { get; set; }
+        /// <summary>
+        /// 71.目標越南
+        /// </summary>
+        public int TargetAreaVietnam { get; set; }
+        /// <summary>
+        /// 72.目標澳洲
+        /// </summary>
+        public int TargetAreaAustralia { get; set; }
     }
 }

@@ -32,17 +32,17 @@ AS
 
             IF @pXMLBooking IS NOT NULL
                 EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
-	
+    
             IF @pXMLBookingRestaurant IS NOT NULL
                 EXEC [spa].[SetBookingRestaurant] @pXMLBookingRestaurant, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingRestaurantId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-	
-			--【Calendar】-->【Mary】
-			IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
-				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'RESTAURANT';
-			END;	
+    
+            --【Calendar】-->【Mary】
+            IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'RESTAURANT';
+            END;	
 
             SET @pBookingRidOut = @pBookingRid;
-	
+    
             SELECT TOP 1
                     @pRefNo = wRefNo
             FROM    dbo.eBooking
@@ -80,7 +80,7 @@ AS
                       OR @xstate = -1
                     )
                 BEGIN
-		-- transaction created within this sp
+        -- transaction created within this sp
                     ROLLBACK;
                 END;
 

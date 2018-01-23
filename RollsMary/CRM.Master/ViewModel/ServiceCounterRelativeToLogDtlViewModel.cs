@@ -147,6 +147,11 @@ namespace CRM.Master.ViewModel {
             get { return _isShow; }
             set { Set(() => IsShow, ref _isShow, value); }
         }
+        private bool _isContentEnable;
+        public bool IsContentEnable {
+            get { return _isContentEnable; }
+            set { Set(() => IsContentEnable, ref _isContentEnable, value); }
+        }
         private string _serviceCounterNo;
         public string ServiceCounterNo {
             get { return _serviceCounterNo; }
@@ -193,6 +198,7 @@ namespace CRM.Master.ViewModel {
             get { return this.__isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
+                IsContentEnable = !value;
             }
         }
         #endregion
@@ -312,6 +318,7 @@ namespace CRM.Master.ViewModel {
         private void EditServiceCounterLog() {
             try {
                 var result = __repository.SetCounterLog(new SetCounterLogRt() {
+                    bIp = LoginInfo.wCurrentIp,
                     pLst = new[] { new GetCounterLogResult {
                     RowID = ServiceCounterLogData.RowID,
                     wCompNo = ServiceCounterLogData.wCompNo ?? 0,
@@ -342,6 +349,7 @@ namespace CRM.Master.ViewModel {
             try {
 
                 var result = __repository.SetCounterLog(new SetCounterLogRt() {
+                    bIp = LoginInfo.wCurrentIp,
                     pLst = new[] { new GetCounterLogResult {
                     wCompNo = ServiceCounterLogData.wCompNo ?? 0,
                     wDeptCd = LoginInfo.wDept,
@@ -375,8 +383,8 @@ namespace CRM.Master.ViewModel {
                 pAgentCodeIn = wAgentCodeIn.ToString(),
                 pCName = "",
                 bPageSize = 999,
-                bPageNum = 1
-
+                bPageNum = 1,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonAuthByAgentCodeInRp _u = await __repository.GetPersonAuthByAgentCodeInAsync(_rt);
@@ -478,7 +486,8 @@ namespace CRM.Master.ViewModel {
                     pCompNo = LoginInfo.wCompNo,
                     pLocation = LoginInfo.wLocation,
                     pUserRid = LoginInfo.wUserRid,
-                    pIncludeTerminate = ""
+                    pIncludeTerminate = "",
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAgentByAgentCodeUCRp _rtn = __Repository.GetAgentByAgentCodeUC(_rt);
                 if (_rtn.mAgentData != null) {

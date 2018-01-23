@@ -375,7 +375,7 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
                             Visibility="{Binding IsVisGuestLst}">
-                            <TextBlock Style="{DynamicResource FontAwesome}">
+                            <TextBlock Style="{StaticResource FontAwesome}">
                                 <Run Text="&#xf055;" />
                                 <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                             </TextBlock>

@@ -75,6 +75,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private string _wIOUContractNo;
+        public string wIOUContractNo {
+            get { return _wIOUContractNo; }
+            set {
+                Set(() => wIOUContractNo, ref _wIOUContractNo, value);
+            }
+        }
 
         private bool __IsShowTab = false;
         public bool IsShowTab { get { return __IsShowTab; } set { Set(() => IsShowTab, ref __IsShowTab, value); } }
@@ -94,12 +101,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            //FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    //__Authorized = Authorized;
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -141,6 +148,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     IsShowTab = !IsShowTab;
                     if (IsShowTab) {
                         GetAgentCredit(wAgentCodeIn);
+                        GetIOUContractNo(wAgentCodeIn);
                     }
                     break;
 
@@ -156,6 +164,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             //GetAgentAgentSchedule(pAgentCodeIn);
         }
 
+        public async void GetIOUContractNo(string pAgentCodeIn) {
+            GetAgentProfileRp _rtn = await __repository.GetAgentProfileAsync(new GetAgentCRMBarByKeyRt {
+                AgentCodeIn = pAgentCodeIn
+            });
+
+            if (_rtn.wData != null) {
+                wIOUContractNo = _rtn.wData.wIOUContractNo;
+            }
+        }
 
         public async void GetAgentCredit(string pAgentCodeIn) {
             if (wAgentCodeIn != pAgentCodeIn)

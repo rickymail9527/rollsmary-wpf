@@ -8,7 +8,6 @@ using GemBox.Spreadsheet;
 using Microsoft.Win32;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
-using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -39,7 +38,7 @@ namespace CRM.Marketing.ViewModel {
         /// </summary>
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            __spvm.Cleanup();
+            SearchPanelVM.Cleanup();
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PromotionSMSAgentLstViewModel>(TypeKey);
@@ -47,86 +46,115 @@ namespace CRM.Marketing.ViewModel {
         }
 
         #region Private Property
-        private BaseRepository __baseRepository = new BaseRepository();
         private IMarketingRepository __repository;
-        private string __accountType = "";
-        private string __agentCodeIn = "";
-        private string __manualAgentCodeIn = "";
-        private string __agentType = "";
-        private DataList<GetPromotionSMSAgentLstResult> __promotionSMSAgentData;
-        private DataList<PromotionSMSAgentLstResultHolder> __promotionSMSAgentDataHolder;
-        private decimal __rollingAmountOver = 0;
-        private Int32 __rollingMthCnt = 0;
-        private DateTime __wDate;
-        private string __wMessage;
-        private bool __isAllSelected;
-        private DataList<Option> __tabButtonLst;
+        // 是否從Excel手動導入戶口
         private bool isAgentCodeImportFromExcel;
         #endregion Private Property
 
-        #region Public Property
-        public PromotionSMSAgentLstViewModel(IMarketingRepository pRepository) {
-            __repository = pRepository;
+        #region PROPERTY
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    var __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                }
+
+                return __searchPanelVM;
+            }
+            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
         }
 
+        private UcAgentListViewModel __ucAgentListVM;
+        public UcAgentListViewModel UcAgentListVM {
+            get {
+                if (__ucAgentListVM == null) {
+                    __ucAgentListVM = new UcAgentListViewModel();
+
+                    //AgentList must be initialized first because of Property Changed notification
+                    __ucAgentListVM.AgentList = new ObservableCollection<GetAgentByAgentCodeResult>();
+
+                    //Remove original event Handler
+                    __ucAgentListVM.PropertyChanged -= OnAgentListChanged;
+
+                    //UcAgentListVM is given an event handler but only used to give its child, AgentList another event handler.
+                    __ucAgentListVM.PropertyChanged += OnAgentListChanged;
+                }
+
+                return __ucAgentListVM;
+            }
+        }
+
+        private string __accountType = string.Empty;
         public string AccountType {
             get { return __accountType; }
             set { Set(() => AccountType, ref __accountType, value); }
         }
 
+        private string __agentCodeIn = string.Empty;
         public string AgentCodeIn {
             get { return __agentCodeIn; }
             set { Set(() => AgentCodeIn, ref __agentCodeIn, value); }
         }
 
+        private string __manualAgentCodeIn = string.Empty;
+        public string ManualAgentCodeIn {
+            get { return __manualAgentCodeIn; }
+            set { Set(() => ManualAgentCodeIn, ref __manualAgentCodeIn, value); }
+        }
+
+        private string __agentType = string.Empty;
         public string AgentType {
             get { return __agentType; }
             set { Set(() => AgentType, ref __agentType, value); }
         }
 
+        private bool __isAllSelected;
         public bool IsAllSelected {
             get { return __isAllSelected; }
             set { Set(() => IsAllSelected, ref __isAllSelected, value); }
         }
 
-        public DataList<GetPromotionSMSAgentLstResult> PromotionSMSAgentData {
-            get { return __promotionSMSAgentData; }
-            set { Set(() => PromotionSMSAgentData, ref __promotionSMSAgentData, value); }
-        }
-
-        public DataList<PromotionSMSAgentLstResultHolder> PromotionSMSAgentDataHolder {
-            get { return __promotionSMSAgentDataHolder; }
-            set { Set(() => PromotionSMSAgentDataHolder, ref __promotionSMSAgentDataHolder, value); }
-        }
-
+        private decimal __rollingAmountOver;
         public decimal RollingAmountOver {
             get { return __rollingAmountOver; }
             set { Set(() => RollingAmountOver, ref __rollingAmountOver, value); }
         }
 
-        public Int32 RollingMthCnt {
+        private int __rollingMthCnt;
+        public int RollingMthCnt {
             get { return __rollingMthCnt; }
             set { Set(() => RollingMthCnt, ref __rollingMthCnt, value); }
         }
 
-        public DateTime WDate {
-            get { return __wDate; }
-            set { Set(() => WDate, ref __wDate, value); }
+        // 發送日期
+        private DateTime? __wDate;
+        public DateTime? wDate {
+            get { return __wDate ?? (__wDate = DateTime.Now.Date); }
+            set { Set(() => wDate, ref __wDate, value); }
         }
 
-        public string WMessage {
+        // 發送時間段： HH: {00 / 15 / 30 / 45}
+        private DateTime? __wTime;
+        public DateTime? wTime {
+            get { return __wTime ?? (__wTime = DateTime.MinValue.AddHours(DateTime.Now.Hour).AddMinutes((DateTime.Now.Minute / 15 + 1) * 15)); } // 比當前時間所在時刻（Minute / 15）多一刻鐘（1刻鐘 = 15分鐘），例如：CurrMinute = 10, (10 / 15 + 1) * 15 = 15 
+            set { Set(() => wTime, ref __wTime, value); }
+        }
+
+        // 發送日期時間
+        private DateTime SendDateTime => this.wDate.Value.Date.AddHours(this.wTime.Value.Hour).AddMinutes(this.wTime.Value.Minute);
+
+        private string __wMessage = string.Empty;
+        public string wMessage {
             get { return __wMessage; }
-            set { Set(() => WMessage, ref __wMessage, value); }
+            set { Set(() => wMessage, ref __wMessage, value); }
         }
 
+        private DataList<Option> __tabButtonLst;
         public DataList<Option> TabButtonLst {
             get { return __tabButtonLst; }
             set { Set(() => TabButtonLst, ref __tabButtonLst, value); }
-        }
-
-        public string ManualAgentCodeIn {
-            get { return __manualAgentCodeIn; }
-            set { Set(() => ManualAgentCodeIn, ref __manualAgentCodeIn, value); }
         }
 
         private string __dateType;
@@ -188,34 +216,29 @@ namespace CRM.Marketing.ViewModel {
             get { return __excludeLineGrp; }
             set { Set(() => ExcludeLineGrp, ref __excludeLineGrp, value); }
         }
+
+        private ObservableCollection<GetPromotionSMSAgentLstResult> __promotionSMSAgentData;
+        public ObservableCollection<GetPromotionSMSAgentLstResult> PromotionSMSAgentData {
+            get { return __promotionSMSAgentData; }
+            set { Set(() => PromotionSMSAgentData, ref __promotionSMSAgentData, value); }
+        }
+
+        private ObservableCollection<PromotionSMSAgentLstResultHolder> __promotionSMSAgentDataHolder;
+        public ObservableCollection<PromotionSMSAgentLstResultHolder> PromotionSMSAgentDataHolder {
+            get { return __promotionSMSAgentDataHolder; }
+            set { Set(() => PromotionSMSAgentDataHolder, ref __promotionSMSAgentDataHolder, value); }
+        }
         #endregion Public Property
 
-        #region Constructor
-        static PromotionSMSAgentLstViewModel() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
-        }
-        #endregion
-
-        #region Command
+        #region ICOMMAND
         private ICommand __sendSMSCommand;
-        private ICommand __tagButtonCommand;
-
         public ICommand SendSMSCommand {
-            get {
-                if (__sendSMSCommand == null) {
-                    __sendSMSCommand = new RelayCommand<object>((param) => ProcessingSMS(param));
-                }
-                return __sendSMSCommand;
-            }
+            get { return __sendSMSCommand ?? (__sendSMSCommand = new RelayCommand<object>((param) => ProcessingSMS(param))); }
         }
 
+        private ICommand __tagButtonCommand;
         public ICommand TagButtonCommand {
-            get {
-                if (__tagButtonCommand == null) {
-                    __tagButtonCommand = new RelayCommand<object>((param) => AddTag(param));
-                }
-                return __tagButtonCommand;
-            }
+            get { return __tagButtonCommand ?? (__tagButtonCommand = new RelayCommand<object>((param) => AddTag(param))); }
         }
 
         private ICommand __importAgentCommand;
@@ -226,6 +249,244 @@ namespace CRM.Marketing.ViewModel {
         private ICommand __downloadAgentTemplateCommand;
         public ICommand DownloadAgentTemplateCommand {
             get { return __downloadAgentTemplateCommand ?? (__downloadAgentTemplateCommand = new RelayCommand(DownloadAgentTemplate)); }
+        }
+
+        private ICommand __checkAllCommand;
+        public ICommand CheckAllCommand {
+            get { return __checkAllCommand ?? (__checkAllCommand = new RelayCommand(() => CheckAll())); }
+        }
+
+        private ICommand __uncheckAllCommand;
+        public ICommand UncheckAllCommand {
+            get { return __uncheckAllCommand ?? (__uncheckAllCommand = new RelayCommand(() => UncheckAll())); }
+        }
+        #endregion
+
+        #region Constructor
+        static PromotionSMSAgentLstViewModel() {
+            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+        }
+
+        public PromotionSMSAgentLstViewModel(IMarketingRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE FUNCTIONS
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.PROMOTIONSMSAGENTLST;
+            ModuleTitle = "PROMOTIONSMSAGENTLST";
+            TitleName = Lang.typeCRM_PromotionSMSAgentLST_Core;
+
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            PromotionSMSAgentDataHolder = new DataList<PromotionSMSAgentLstResultHolder>();
+            TabButtonLst = PromotionSMSAgentTabButtonLst.Options;
+            SearchPanelVM = GetSearchPanelVM();
+
+            base.Preload();
+        }
+
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
+            UcAgentListVM?.Reset();
+            PromotionSMSAgentDataHolder?.Clear();
+            // 重新獲取當前日期時間
+            wDate = null;
+            wTime = null;
+            wMessage = string.Empty;
+
+            base.Run_ResetCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            DateTime yearMth = $"{SearchPanelVM.UcDateVM?.wYear}-{SearchPanelVM.UcDateVM?.wMonth}-01".TryParse<DateTime>();
+            decimal avgRollingAmt = SearchPanelVM.wText1.TryParse<decimal>();
+            decimal totalRollingAmt = SearchPanelVM.wText2.TryParse<decimal>();
+
+            SetCondition("",
+                         SearchPanelVM.UcAgentCodeVM.wAgentCodeIn ?? "",
+                         0,
+                         0,
+                         SearchPanelVM.UcList3VM?.Key,
+                         SearchPanelVM.UcList4VM?.Key,
+                         SearchPanelVM.UcList1VM?.Key,
+                         SearchPanelVM.UcDateTimePeriodVM?.wFmDate,
+                         SearchPanelVM.UcDateTimePeriodVM?.wToDate,
+                         yearMth,
+                         SearchPanelVM.wCheckBox1?[0],
+                         SearchPanelVM.UcList2VM?.Key,
+                         avgRollingAmt,
+                         totalRollingAmt,
+                         SearchPanelVM.wCheckBox2?[0],
+                         SearchPanelVM.wText3);
+
+            LoadData(false);
+            base.Run_SearchCommand();
+        }
+        #endregion
+
+        #region PRIVATE FUNCTIONS
+        private SearchPanelViewModel GetSearchPanelVM(bool isFilterEnabled = true) {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                SearchPanelModel = new List<SearchPanelModel>(),
+                VisFilterBtn = Visibility.Visible,
+                IsFilterEnabled = isFilterEnabled
+            };
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.AgentCode,
+                    pSeq = 1,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                });
+
+            //有轉碼
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pHasRolling",
+                    pControl = SearchControl.CheckBox1,
+                    pSeq = 2,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pCheckBox_Text = Lang.txtHaveRolling
+                });
+
+            //日期類別
+            _spvm.SearchPanelModel.Add(
+               new SearchPanelModel {
+                   pName = "pDateType",
+                   pControl = SearchControl.UcList1,
+                   pSeq = 3,
+                   pVisibility = false,
+                   pParentPanel = ParentPanel.NormalPanel,
+                   pUcList_ItemList = new List<Option> {
+                               new Option { Key = "", Title = "" },
+                               new Option { Key = "pDatePeriod", Title = Lang.txtDatetime },
+                               new Option { Key = "pDateCycle", Title = Lang.txtYearMth }
+                   },
+                   pUcList_ItemListName = Lang.txtDateType,
+                   pUcList_SelectionMode = SelectionMode.Single,
+                   pUcList_ShowType = UcListShowType.ComboBox
+               });
+
+            // 日期範圍
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDatePeriod",
+                    pControl = SearchControl.DateTimePeriod,
+                    pSeq = 4,
+                    pVisibility = false,
+                    pDatePeriod_txtDatePeriod = string.Empty,
+                    pDatePeriod_IsShowDateShift = false,
+                    pDatePeriod_IsShowTime = false
+                });
+
+            //週期
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDateCycle",
+                    pControl = SearchControl.Date,
+                    pSeq = 5,
+                    pVisibility = false,
+                    pDate_YearMthText = string.Empty,
+                    pDateIsShowYearMth = true,
+                    pDateIsShowDate = false
+                });
+
+            //轉碼數
+            _spvm.SearchPanelModel.Add(
+               new SearchPanelModel {
+                   pName = "pRollingType",
+                   pControl = SearchControl.UcList2,
+                   pSeq = 6,
+                   pVisibility = false,
+                   pParentPanel = ParentPanel.NormalPanel,
+                   pUcList_ItemList = new List<Option> {
+                               new Option { Key = "", Title = "" },
+                               new Option { Key = "pAvgRollingAmt", Title = Lang.txtAvgRolling },
+                               new Option { Key = "pTotalRollingAmt", Title = Lang.txtTotalRolling }
+                   },
+                   pUcList_ItemListName = Lang.global_txtRolling,
+                   pUcList_SelectionMode = SelectionMode.Single,
+                   pUcList_ShowType = UcListShowType.ComboBox
+               });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pAvgRollingAmt",
+                    pControl = SearchControl.Text1,
+                    pSeq = 7,
+                    pVisibility = false,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = string.Empty,
+                    pText_Text_Ext = Lang.global_txtTenk
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pTotalRollingAmt",
+                    pControl = SearchControl.Text2,
+                    pSeq = 8,
+                    pVisibility = false,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = string.Empty,
+                    pText_Text_Ext = Lang.global_txtTenk
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pExcludeExtGrp",
+                    pControl = SearchControl.CheckBox6,
+                    pSeq = 9,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pCheckBox_Text = Lang.txtExcludeExtGrp
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pExcludeLineGrp",
+                    pControl = SearchControl.Text3,
+                    pSeq = 10,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = Lang.txtExcludeLineGrp
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList3,
+                    pSeq = 11,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = AgentTypeOptLst.Options,
+                    pUcList_ItemListName = Lang.txtAgentType
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList4,
+                    pSeq = 12,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = AgentAccountTypeLst.Options,
+                    pUcList_ItemListName = Lang.txtAccount_Type
+                });
+
+            _spvm.UcAgentCodeVM.wAgentCodeText = Lang.txtUpper;
+            _spvm.UcAgentCodeVM.IsPopup = false;
+            _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+
+            _spvm.UcList1VM.PropertyChanged += this.SearchPanel_PropertyChanged;
+            _spvm.UcList2VM.PropertyChanged += this.SearchPanel_PropertyChanged;
+            _spvm.PropertyChanged += this.SearchPanel_PropertyChanged;
+
+            return _spvm;
         }
 
         private void ImportAgent() {
@@ -248,11 +509,8 @@ namespace CRM.Marketing.ViewModel {
                         if (agent.Count > 0) {
                             _rtn = this.__repository.GetPromotionSMSAgentByAgentCodeLst(new GetPromotionSMSAgentByAgentCodeLstRt {
                                 pAgentCode = string.Join(",", agent),
-                                pRollingMthCnt = RollingMthCnt,
-                                pRollingAmountOver = RollingAmountOver,
-                                pAgentType = AgentType,
-                                pAccountType = AccountType,
-                                pLangCd = LoginInfo.wUsrSysLang
+                                pLangCd = LoginInfo.wUsrSysLang,
+                                bIp = LoginInfo.wCurrentIp
                             });
                         }
                     } catch (Exception ex) {
@@ -282,7 +540,12 @@ namespace CRM.Marketing.ViewModel {
                                 wSex = item.wSex,
                                 wSMSTel = item.wSMSTel
                             }));
-                            loadIntoHolder(true);
+
+                            // 如果有非手動添加的，清空
+                            if (PromotionSMSAgentDataHolder?.Any(item => item.wAddManually != true) == true)
+                                PromotionSMSAgentDataHolder.Clear();
+
+                            LoadIntoHolder(true);
                             this.isAgentCodeImportFromExcel = false;
                         } else {
                             ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -302,7 +565,7 @@ namespace CRM.Marketing.ViewModel {
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Title = Lang.txtDownloadTemplate;
             sfd.Filter = "Excel|*.xls;*.xlsx";
-            if (sfd.ShowDialog(Application.Current.MainWindow) == true) {
+            if (sfd.ShowDialog() == true) {
                 var excel = new ExcelFile();
                 //添加一張excel表單
                 var sheet = excel.Worksheets.Add("Sheet1");
@@ -322,131 +585,31 @@ namespace CRM.Marketing.ViewModel {
         }
 
         private void AddTag(object param) {
-            string tag = param as string;
-            WMessage += tag;
-        }
-
-        public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
-        }
-
-        public override void Run_ResetCommand() {
-            if (__spvm != null)
-                __spvm.Reset();
-
-            if (__ucAgentListVM != null)
-                __ucAgentListVM.Reset();
-
-            if (PromotionSMSAgentDataHolder != null)
-                PromotionSMSAgentDataHolder.Clear();
-
-            WDate = DateTime.UtcNow;
-            WMessage = "";
-
-            base.Run_ResetCommand();
-        }
-
-        public override void Run_SearchCommand() {
-            DateTime yearMth = DateTime.Now;
-            DateTime.TryParse($"{__spvm.UcDateVM?.wYear}-{__spvm.UcDateVM?.wMonth}-01", out yearMth);
-            decimal avgRollingAmt = 0;
-            decimal totalRollingAmt = 0;
-            decimal.TryParse(__spvm.wText1, out avgRollingAmt);
-            decimal.TryParse(__spvm.wText2, out totalRollingAmt);
-
-
-            SetCondition("",
-                         __spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
-                         0,
-                         0,
-                         __spvm.UcList3VM?.Key,
-                         __spvm.UcList4VM?.Key,
-                         __spvm.UcList1VM?.Key,
-                         __spvm.UcDateTimePeriodVM?.wFmDate,
-                         __spvm.UcDateTimePeriodVM?.wToDate,
-                         yearMth,
-                         __spvm.wCheckBox1?[0],
-                         __spvm.UcList2VM?.Key,
-                         avgRollingAmt,
-                         totalRollingAmt,
-                         __spvm.wCheckBox2?[0],
-                         __spvm.wText3);
-
-            LoadData(false);
-            base.Run_SearchCommand();
-        }
-
-        public override void Run_SMSCommand() {
-            base.Run_SMSCommand();
-        }
-        #endregion Command
-
-        #region Grid Command
-        private ICommand __checkAllCommand;
-        private ICommand __uncheckAllCommand;
-
-        public ICommand CheckAllCommand {
-            get {
-                if (__checkAllCommand == null) {
-                    __checkAllCommand = new RelayCommand(() => CheckAll());
-                }
-                return __checkAllCommand;
-            }
-        }
-
-        public ICommand UncheckAllCommand {
-            get {
-                if (__uncheckAllCommand == null) {
-                    __uncheckAllCommand = new RelayCommand(() => UncheckAll());
-                }
-                return __uncheckAllCommand;
-            }
+            wMessage += param as string;
         }
 
         private void CheckAll() {
-            PromotionSMSAgentDataHolder.ToList().ForEach(obj => obj.wSelected = true);
+            PromotionSMSAgentDataHolder.Foreach(item => item.wSelected = true);
         }
 
         private void UncheckAll() {
-            PromotionSMSAgentDataHolder.ToList().ForEach(obj => obj.wSelected = false);
-        }
-        #endregion Grid Command
-
-        #region Function
-
-        public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-
-            WMessage = "";
-            WDate = DateTime.UtcNow;
-            PromotionSMSAgentDataHolder = new DataList<PromotionSMSAgentLstResultHolder>();
-            TabButtonLst = PromotionSMSAgentTabButtonLst.Options;
-
-            base.Preload();
-        }
-
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.PROMOTIONSMSAGENTLST;
-            ModuleTitle = "PROMOTIONSMSAGENTLST";
-            TitleName = Lang.typeCRM_PromotionSMSAgentLST_Core;
-            base.Set_ViewModel();
-        }
-
-        private void addPromotionSMSAgentData(string pAgentCodeIn) {
-            SetCondition(pAgentCodeIn);
-            LoadData(true);
+            PromotionSMSAgentDataHolder.Foreach(obj => obj.wSelected = false);
         }
 
         private async void LoadData(bool pAddManually) {
-            IsBusy = true;
             try {
-                GetPromotionSMSAgentLstRt _rt = new GetPromotionSMSAgentLstRt() {
+                this.IsBusy = true;
+
+                // 前后兩次操作方式不一樣，清空舊記錄
+                if (PromotionSMSAgentDataHolder?.Any(item => item.wAddManually != pAddManually) == true)
+                    PromotionSMSAgentDataHolder.Clear();
+
+                if (!pAddManually)
+                    this.UcAgentListVM.AgentList.Clear();
+
+                var _rt = new GetPromotionSMSAgentLstRt() {
                     pManaualAgentCodeIn = ManualAgentCodeIn,
                     pAgentCodeIn = AgentCodeIn,
-                    pRollingMthCnt = RollingMthCnt,
-                    pRollingAmountOver = RollingAmountOver,
                     pAgentType = AgentType,
                     pAccountType = AccountType,
                     pDateType = DateType,
@@ -461,56 +624,57 @@ namespace CRM.Marketing.ViewModel {
                     pExcludeLineGrp = ExcludeLineGrp,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = Int32.MaxValue
+                    bPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetPromotionSMSAgentLstRp _u = await Task.Factory.StartNew(() => __repository.GetPromotionSMSAgentLst(_rt));
+                var _rp = await Task.Factory.StartNew(() => __repository.GetPromotionSMSAgentLst(_rt));
 
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetPromotionSMSAgentLstResult[] _lst = _u.wLst;
-                        PromotionSMSAgentData = new DataList<GetPromotionSMSAgentLstResult>(_lst);
-                        loadIntoHolder(pAddManually);
-
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        PromotionSMSAgentData = new DataList<GetPromotionSMSAgentLstResult>(_rp.wLst);
+                        LoadIntoHolder(pAddManually);
                     } else {
                         PromotionSMSAgentData?.Clear();
                         PromotionSMSAgentDataHolder?.Clear();
 
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                IsBusy = false;
+                this.IsBusy = false;
             }
         }
 
-        private void loadIntoHolder(bool pAddManually) {
+        private void LoadIntoHolder(bool pAddManually) {
             if (!pAddManually)
                 PromotionSMSAgentDataHolder?.Clear();
 
-            PromotionSMSAgentData.ToList().ForEach(obj => {
-                if (!PromotionSMSAgentDataHolder.Where(index => index.wAgentCodeIn == obj.wAgentCodeIn).Any()) {
-                    PromotionSMSAgentLstResultHolder item = new PromotionSMSAgentLstResultHolder(obj);
-                    item.wAddManually = pAddManually;
-                    PromotionSMSAgentDataHolder.Add(item);
-                }
-            });
+            foreach (var item in PromotionSMSAgentData.Where(item => !PromotionSMSAgentDataHolder.Any(index => index.wAgentCodeIn == item.wAgentCodeIn)).ToList()) {
+                var obj = new PromotionSMSAgentLstResultHolder(item);
+                obj.wAddManually = pAddManually;
+                PromotionSMSAgentDataHolder.Add(obj);
+            }
+
             PromotionSMSAgentData.Clear();
         }
 
-        private void removePromotionSMSAgentData(string pAgentCodeIn) {
+        private void AddPromotionSMSAgentData(string pAgentCodeIn) {
+            SetCondition(pManualAgentCodeIn: pAgentCodeIn, pHasRolling: 'N');
+            LoadData(true);
+        }
+
+        private void RemovePromotionSMSAgentData(string pAgentCodeIn) {
             if (PromotionSMSAgentDataHolder == null)
                 return;
 
-            PromotionSMSAgentLstResultHolder _item = PromotionSMSAgentDataHolder.FirstOrDefault(obj => obj.wAgentCodeIn == pAgentCodeIn);
-            if (_item != null) {
+            var _item = PromotionSMSAgentDataHolder.FirstOrDefault(item => item.wAgentCodeIn == pAgentCodeIn);
+            if (_item != null)
                 PromotionSMSAgentDataHolder.Remove(_item);
-            }
         }
 
         private void SetCondition(
@@ -548,208 +712,36 @@ namespace CRM.Marketing.ViewModel {
             ExcludeExtGrp = pExcludeExtGrp;
             ExcludeLineGrp = pExcludeLineGrp;
         }
-        #endregion Function
-
-        #region UC
-        private SearchPanelViewModel __spvm;
-        private UcAgentListViewModel __ucAgentListVM;
-
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.AgentCode,
-                            pSeq = 1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                        });
-
-                    //有轉碼
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pHasRolling",
-                            pControl = SearchControl.CheckBox1,
-                            pSeq = 2,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Text = Lang.txtHaveRolling
-                        });
-
-                    //日期類別
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pName = "pDateType",
-                           pControl = SearchControl.UcList1,
-                           pSeq = 3,
-                           pVisibility = false,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = new List<Option> { new Option { Key = "", Title = "" }, new Option { Key = "pDatePeriod", Title = Lang.txtDatetime }, new Option { Key = "pDateCycle", Title = Lang.txtYearMth } },
-                           pUcList_ItemListName = Lang.txtDateType,
-                           pUcList_SelectionMode = SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
-                    // 日期範圍
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pDatePeriod",
-                            pControl = SearchControl.DateTimePeriod,
-                            pSeq = 4,
-                            pVisibility = false,
-                            pDatePeriod_txtDatePeriod = string.Empty,
-                            pDatePeriod_IsShowDateShift = false,
-                            pDatePeriod_IsShowTime = false
-                        });
-
-                    //週期
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pDateCycle",
-                            pControl = SearchControl.Date,
-                            pSeq = 5,
-                            pVisibility = false,
-                            pDate_YearMthText = string.Empty,
-                            pDateIsShowYearMth = true,
-                            pDateIsShowDate = false
-                        });
-
-                    //轉碼數
-                    __spvm.SearchPanelModel.Add(
-                       new SearchPanelModel {
-                           pName = "pRollingType",
-                           pControl = SearchControl.UcList2,
-                           pSeq = 6,
-                           pVisibility = false,
-                           pParentPanel = ParentPanel.NormalPanel,
-                           pUcList_ItemList = new List<Option> { new Option { Key = "", Title = "" }, new Option { Key = "pAvgRollingAmt", Title = Lang.txtAvgRolling }, new Option { Key = "pTotalRollingAmt", Title = Lang.txtTotalRolling } },
-                           pUcList_ItemListName = Lang.global_txtRolling,
-                           pUcList_SelectionMode = SelectionMode.Single,
-                           pUcList_ShowType = UcListShowType.ComboBox
-                       });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pAvgRollingAmt",
-                            pControl = SearchControl.Text1,
-                            pSeq = 7,
-                            pVisibility = false,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = string.Empty,
-                            pText_Text_Ext = Lang.global_txtTenk
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pTotalRollingAmt",
-                            pControl = SearchControl.Text2,
-                            pSeq = 8,
-                            pVisibility = false,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = string.Empty,
-                            pText_Text_Ext = Lang.global_txtTenk
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pExcludeExtGrp",
-                            pControl = SearchControl.CheckBox6,
-                            pSeq = 9,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Text = Lang.txtExcludeExtGrp
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pExcludeLineGrp",
-                            pControl = SearchControl.Text3,
-                            pSeq = 10,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.txtExcludeLineGrp
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList3,
-                            pSeq = 11,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.AdvPanel,
-                            pUcList_ItemList = AgentTypeOptLst.Options,
-                            pUcList_ItemListName = Lang.txtAgentType
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList4,
-                            pSeq = 12,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.AdvPanel,
-                            pUcList_ItemList = AgentAccountTypeLst.Options,
-                            pUcList_ItemListName = Lang.txtAccount_Type
-                        });
-
-                    __spvm.UcAgentCodeVM.wAgentCodeText = Lang.txtUpper;
-                    __spvm.UcAgentCodeVM.IsPopup = false;
-                    __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
-
-                    __spvm.UcList1VM.PropertyChanged += this.SearchPanel_PropertyChanged;
-                    __spvm.UcList2VM.PropertyChanged += this.SearchPanel_PropertyChanged;
-                    __spvm.PropertyChanged += this.SearchPanel_PropertyChanged;
-                }
-
-                return __spvm;
-            }
-        }
-
-        public UcAgentListViewModel UcAgentListVM {
-            get {
-                if (__ucAgentListVM == null) {
-                    __ucAgentListVM = new UcAgentListViewModel();
-
-                    //AgentList must be initialized first because of Property Changed notification
-                    __ucAgentListVM.AgentList = new ObservableCollection<GetAgentByAgentCodeResult>();
-
-                    //Remove original event Handler
-                    __ucAgentListVM.PropertyChanged -= OnAgentListChanged;
-
-                    //UcAgentListVM is given an event handler but only used to give its child, AgentList another event handler.
-                    __ucAgentListVM.PropertyChanged += OnAgentListChanged;
-                }
-
-                return __ucAgentListVM;
-            }
-        }
 
         private void SearchPanel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            var ucListVM = sender as UcListViewModel;
-            if (ucListVM != null) {
-                var keys = ucListVM.ItemList?.Select(item => item.Key).ToArray();
-                foreach (var item in __spvm.SearchPanelModel.Where(item => keys.Contains(item.pName)))
-                    item.pVisibility = item.pName == ucListVM.SelectedValue;
-            }
-
-            var spvm = sender as SearchPanelViewModel;
-            if (spvm != null) {
-                if (e.PropertyName == "wCheckBox1") {
-                    var keys = new[] { "pDateType", "pDatePeriod", "pDateCycle", "pRollingType", "pAvgRollingAmt", "pTotalRollingAmt" };
-                    foreach (var item in __spvm.SearchPanelModel.Where(item => keys.Contains(item.pName)))
-                        item.pVisibility = spvm.wCheckBox1 == "Y" && (item.pName == "pRollingType" || item.pName == "pDateType" || item.pName == spvm.UcList1VM.SelectedValue || item.pName == spvm.UcList2VM.SelectedValue);
+            if (sender is SearchPanelViewModel && e.PropertyName == "IsFilterEnabled") {
+                SearchPanelVM = GetSearchPanelVM((sender as SearchPanelViewModel).IsFilterEnabled);
+            } else {
+                var ucListVM = sender as UcListViewModel;
+                if (ucListVM != null) {
+                    var keys = ucListVM.ItemList?.Select(item => item.Key).ToArray();
+                    foreach (var item in SearchPanelVM.SearchPanelModel.Where(item => keys.Contains(item.pName)))
+                        item.pVisibility = item.pName == ucListVM.SelectedValue;
                 }
-            }
 
-            // 先刪除屬性監聽再更新layout，否則進入死循環，內存溢出
-            __spvm.UcList1VM.PropertyChanged -= this.SearchPanel_PropertyChanged;
-            __spvm.UcList2VM.PropertyChanged -= this.SearchPanel_PropertyChanged;
-            __spvm.PropertyChanged -= this.SearchPanel_PropertyChanged;
-            __spvm.RefreshLayout();
-            __spvm.UcList1VM.PropertyChanged += this.SearchPanel_PropertyChanged;
-            __spvm.UcList2VM.PropertyChanged += this.SearchPanel_PropertyChanged;
-            __spvm.PropertyChanged += this.SearchPanel_PropertyChanged;
+                var spvm = sender as SearchPanelViewModel;
+                if (spvm != null) {
+                    if (e.PropertyName == "wCheckBox1") {
+                        var keys = new[] { "pDateType", "pDatePeriod", "pDateCycle", "pRollingType", "pAvgRollingAmt", "pTotalRollingAmt" };
+                        foreach (var item in SearchPanelVM.SearchPanelModel.Where(item => keys.Contains(item.pName)))
+                            item.pVisibility = spvm.wCheckBox1 == "Y" && (item.pName == "pRollingType" || item.pName == "pDateType" || item.pName == spvm.UcList1VM.SelectedValue || item.pName == spvm.UcList2VM.SelectedValue);
+                    }
+                }
+
+                // 先刪除屬性監聽再更新layout，否則進入死循環，內存溢出
+                SearchPanelVM.UcList1VM.PropertyChanged -= this.SearchPanel_PropertyChanged;
+                SearchPanelVM.UcList2VM.PropertyChanged -= this.SearchPanel_PropertyChanged;
+                SearchPanelVM.PropertyChanged -= this.SearchPanel_PropertyChanged;
+                SearchPanelVM.RefreshLayout();
+                SearchPanelVM.UcList1VM.PropertyChanged += this.SearchPanel_PropertyChanged;
+                SearchPanelVM.UcList2VM.PropertyChanged += this.SearchPanel_PropertyChanged;
+                SearchPanelVM.PropertyChanged += this.SearchPanel_PropertyChanged;
+            }
         }
 
         /// <summary>
@@ -759,11 +751,11 @@ namespace CRM.Marketing.ViewModel {
         /// <param name="e">UcAgentListVM data</param>
         private void OnAgentListChanged(object sender, PropertyChangedEventArgs e) {
             UcAgentListViewModel _item = sender as UcAgentListViewModel;
-            if (e.PropertyName != "AgentList")
-                return;
-
-            //Occurs when a item in AgentList is inserted, deleted, updated.
-            if (_item != null && _item.AgentList != null) { _item.AgentList.CollectionChanged += OnAgentListCollectionChanged; }
+            if (e.PropertyName == "AgentList") {
+                //Occurs when a item in AgentList is inserted, deleted, updated.
+                if (_item?.AgentList != null)
+                    _item.AgentList.CollectionChanged += OnAgentListCollectionChanged;
+            }
         }
 
         /// <summary>
@@ -778,35 +770,31 @@ namespace CRM.Marketing.ViewModel {
             switch (e.Action) {
                 case NotifyCollectionChangedAction.Add:
                     _item = e.NewItems[0] as GetAgentByAgentCodeResult;
-                    addPromotionSMSAgentData(_item.wAgentCodeIn);
+                    AddPromotionSMSAgentData(_item.wAgentCodeIn);
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
                     _item = e.OldItems[0] as GetAgentByAgentCodeResult;
-                    removePromotionSMSAgentData(_item.wAgentCodeIn);
+                    RemovePromotionSMSAgentData(_item.wAgentCodeIn);
                     break;
 
                 default:
                     break;
             }
         }
-
-        #endregion UC
+        #endregion
 
         #region SMS
         private void CreateMessage(Dictionary<string, string> ptagDict) {
-            DataList<PromotionSMSAgentLstResultHolder> _items = new DataList<PromotionSMSAgentLstResultHolder>(PromotionSMSAgentDataHolder.Where(obj => obj.wSelected == true));
+            var _items = new DataList<PromotionSMSAgentLstResultHolder>(PromotionSMSAgentDataHolder.Where(item => item.wSelected == true));
 
             foreach (PromotionSMSAgentLstResultHolder _item in _items) {
-                _item.wMessage = WMessage;
-                object _tmpItem;
+                _item.wMessage = wMessage;
+                _item.wDate = this.SendDateTime;
 
-                foreach (KeyValuePair<String, String> _tag in ptagDict) {
-                    if (_tag.Value != "") {
-                        _tmpItem = _item.GetType().GetProperty(_tag.Value).GetValue(_item, null);
-                        _item.wMessage = _item.wMessage.Replace(_tag.Key, (_tmpItem ?? "").ToString());
-                        _item.wDate = WDate;
-                    }
+                foreach (var _tag in ptagDict.Where(item => item.Value != "")) {
+                    var _tmpItem = _item.GetType().GetProperty(_tag.Value).GetValue(_item, null);
+                    _item.wMessage = _item.wMessage.Replace(_tag.Key, (_tmpItem ?? "").ToString());
                 }
             }
         }
@@ -822,7 +810,7 @@ namespace CRM.Marketing.ViewModel {
             GridViewColumnCollection _gvColumns = _element.Columns;
             Binding _resultBinding;
             string _tagNoBracket;
-            List<String> _tagKey = ptagDict.Keys.ToList();
+            List<string> _tagKey = ptagDict.Keys.ToList();
 
             try {
                 foreach (string _tag in _tagKey) {
@@ -840,10 +828,10 @@ namespace CRM.Marketing.ViewModel {
         /// Find out all the tags in the message, and assign it as a key to dictionary
         /// </summary>
         /// <returns></returns>
-        private Dictionary<String, String> FindTags() {
+        private Dictionary<string, string> FindTags() {
             Regex _pattern = new Regex(@"\{(.+?)\}");
             // To avoid connected phrase cannot be split
-            string newMessage = WMessage.Replace("}{", "} {");
+            string newMessage = wMessage.Replace("}{", "} {");
             MatchCollection _matchList = _pattern.Matches(newMessage);
             return _matchList.Cast<Match>().Select(match => match.Value.ToString()).ToDictionary(match => match, match => "");
         }
@@ -852,7 +840,7 @@ namespace CRM.Marketing.ViewModel {
             try {
                 DataList<PromotionSMSAgentLstResultHolder> _items = new DataList<PromotionSMSAgentLstResultHolder>(PromotionSMSAgentDataHolder.Where(obj => obj.wSelected == true));
 
-                if (WMessage == "" || WMessage == string.Empty) {
+                if (wMessage == "" || wMessage == string.Empty) {
                     ShowMessage(DialogType.Information, Lang.global_msgNoMessage);
                     return;
                 } else if (_items == null || _items.Count() == 0) {
@@ -860,7 +848,7 @@ namespace CRM.Marketing.ViewModel {
                     return;
                 } else {
                     IsBusy = true;
-                    Dictionary<String, String> _tagDict = FindTags();
+                    Dictionary<string, string> _tagDict = FindTags();
                     FindColumnPath(param, ref _tagDict);
                     CreateMessage(_tagDict);
 

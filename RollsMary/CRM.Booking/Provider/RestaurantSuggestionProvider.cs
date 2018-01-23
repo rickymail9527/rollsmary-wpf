@@ -16,7 +16,7 @@ namespace CRM.Booking.Provider {
         public RestaurantSuggestionProvider() {
             var repository = new BookingRepository();
             ObservableCollection<Option> restaurantLst = new ObservableCollection<Option>();
-            var response = repository.GetRestaurantSetting(new GetRestaurantSettingsRt() { pLangCd = LoginInfo.wUsrSysLang, bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 999, pStatus = "A" });
+            var response = repository.GetRestaurantSetting(new GetRestaurantSettingsRt() { pLangCd = LoginInfo.wUsrSysLang, bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = 999, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             restaurantLst.Add(new Option { Title = string.Empty, Key = " " });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var result in response.wLst) {

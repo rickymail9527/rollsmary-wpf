@@ -56,6 +56,8 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.CRM_STR_ENDPOINT = App.GetWebConfigValue("CRM_EndPointAddress");
             SysInfo.OP_STR_ENDPOINT = App.GetWebConfigValue("OP_EndPointAddress");
 
+            SysInfo.USE_HTTPS = App.GetWebConfigValue("UseHttps") == "true";
+
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
             string _appLang = string.IsNullOrEmpty(App.GetWebConfigValue("AppLang")) ? "zh-TW" : App.GetWebConfigValue("AppLang");
@@ -104,7 +106,7 @@ namespace RollsMary.Core.ViewModel {
                 GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
-            } catch (Exception) {
+            } catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
                 VisErrLogin = Visibility.Visible;
@@ -608,6 +610,9 @@ namespace RollsMary.Core.ViewModel {
             DomainID = Environment.UserName;
 
             LoginInfo.wMachineName = Environment.MachineName;
+            try {
+                LoginInfo.wCurrentIp = Utils.GetLocalIPAddress();
+            } catch { }
             if (!string.IsNullOrEmpty(DomainName) && !string.IsNullOrEmpty(DomainID)) {
                 wUserID = DomainID;
                 isVisUserIDTips = Visibility.Collapsed;

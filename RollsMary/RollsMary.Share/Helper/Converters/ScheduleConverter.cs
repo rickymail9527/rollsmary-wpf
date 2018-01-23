@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.Resources;
+﻿using RollsMary.Share.Global;
+using RollsMary.Share.Resources;
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -20,6 +21,7 @@ namespace RollsMary.Share.Helper.Converters {
                     return null;
                 }
                 string _status = (value ?? "").ToString();
+
                 switch (_status) {
                     case "N":
                         return @"/RollsMary.Share;Component/Resources/images/Marketing/icon_md_person.png";
@@ -30,6 +32,8 @@ namespace RollsMary.Share.Helper.Converters {
                     default:
                         break;
                 }
+
+
                 //BitmapImage image = null;
                 //Dictionary<string, BitmapImage> _imagesTable = SysInfo.MDAgentTripListStatusIconList;
                 //if (_imagesTable.TryGetValue(_status, out image))
@@ -145,6 +149,18 @@ namespace RollsMary.Share.Helper.Converters {
                     return _dt.ToString("dd");
                 }
 
+            } else if (_param == "INTERVALSTART_FGCO") {
+                if (value is DateTime) {
+                    DateTime _dt = (DateTime)value;
+                    DateTime _currDt = new DateTime();
+                    if (SysInfo.UcMDMthSchdleCurrMth != null) {
+                        _currDt = SysInfo.UcMDMthSchdleCurrMth.Value;
+                    }
+                    if (_dt.Month == _currDt.Month) {
+                        return "#000000";
+                    }
+                    return "#A7A3A8";
+                }
             } else if (_param.Contains("_CONTENT")) {
                 if (string.IsNullOrEmpty((value ?? "").ToString())) {
                     return "";

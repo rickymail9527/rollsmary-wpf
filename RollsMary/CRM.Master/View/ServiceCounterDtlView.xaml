@@ -170,7 +170,7 @@
                                     DisplayMember="Title"
                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                     MaxLength="50"
-                                    Provider="{StaticResource ResourceKey=HotelCodeSuggestionProvider}"
+                                    Provider="{Binding HotelLstSuggestionProvider}"
                                     Text="{Binding HotelCodeName, Mode=TwoWay}"
                                     Watermark="">
                                     <editors:AutoCompleteTextBox.SelectedItem>

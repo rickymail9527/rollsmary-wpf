@@ -1,19 +1,23 @@
 ﻿using CRM.Share.ShareService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Share.Service {
     public class ShareRepository : IShareRepository {
 
         private ShareServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ShareServiceClient _client = new ShareServiceClient(_certBaseBinding, ConnectionSet.CRM_ShareEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ShareService.IShareService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<ShareService.IShareService>.Configure(_client);
+
+            //ShareServiceClient _client = new ShareServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IShareService>(_client);
             return _client;
         }
 
@@ -750,6 +754,18 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+
+        public GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt) {
+            GetSMSSendToSunPeopleRp _rtn = new GetSMSSendToSunPeopleRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSSendToSunPeople(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region Event Code
@@ -1016,17 +1032,10 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Booking Related Expenses Transaction
-        public async Task<GetBookingRelatedExpTranLstRp> GetBookingRelatedExpTranLstAsync(GetBookingRelatedExpTranLstRt pRt) {
-            GetBookingRelatedExpTranLstRp _rtn = new GetBookingRelatedExpTranLstRp();
+        public GetBookingRelatedExpTranLstRp GetBookingRelatedExpTranLst(GetBookingRelatedExpTranLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingRelatedExpTranLstAsync(pRt);
-
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
+                return _client.GetBookingRelatedExpTranLst(pRt);
             }
-            return _rtn;
         }
         #endregion
 

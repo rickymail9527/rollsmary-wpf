@@ -643,6 +643,7 @@ namespace RollsMary.Base.ViewModel {
                 if (list == null || list.Count() == 0) {
                     return;
                 }
+
                 //For Task #14060  合併 存錢 & 贏錢 Printout (OP#1325)
                 List<long> _chipRowIdLst = new List<long>();
                 if (list.Where(s => s.wTransferType == "CHIP" && s.wType != "I" && s.wIsInternalTran == 'N' && s.wPrtPage == 1).Count() >= 2) {
@@ -693,9 +694,10 @@ namespace RollsMary.Base.ViewModel {
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                Run_CloseCommand(true);
             }
 
-            Run_CloseCommand(true);
         }
 
         public void GenTransferGuid() {

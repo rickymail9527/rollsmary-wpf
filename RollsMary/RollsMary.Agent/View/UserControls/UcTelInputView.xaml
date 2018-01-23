@@ -50,7 +50,7 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <ComboBox SelectedValue="{Binding wDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                                        <ComboBox SelectedValue="{Binding wCountryCodeAndDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}" />
                                     </StackPanel>
                                 </DataTemplate>

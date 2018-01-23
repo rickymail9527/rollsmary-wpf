@@ -319,7 +319,7 @@ namespace RollsMary.Queue.Infos {
             List<GetDocumentByRefRid_QueueResult> _rtnList = null;
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
@@ -961,6 +961,7 @@ namespace RollsMary.Queue.Infos {
                         List<Share.Models.SMS.ChipTranStoreModel> _ChipTranStoreLst = new List<Share.Models.SMS.ChipTranStoreModel>();
                         SMSTelbAgentDailySumModel _dataHeader = new SMSTelbAgentDailySumModel();
                         SMSEasyBetAgentDailyModel _EasyBetAgentDaily = new SMSEasyBetAgentDailyModel();
+                        SMSAgentTranLogModel _SMSAgentTranLog = new SMSAgentTranLogModel();
                         List<SMSEasyBetAgentDaily_CustModel> _EasyBetCust = new List<SMSEasyBetAgentDaily_CustModel>();
                         SMSAgentFollowUpdModel _agentfollowupd = new SMSAgentFollowUpdModel();
                         SMSGlobalModel _globalModel = new SMSGlobalModel();
@@ -1283,7 +1284,6 @@ namespace RollsMary.Queue.Infos {
                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
                                 }
                                 break;
-
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                                 _EasyBetAgentDaily = _dc.GetEasyBetAgentDailySMSInfo(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDailyModel>()).FirstOrDefault();
                                 _EasyBetCust = _dc.GetEasyBetAgentDailySMSCustLst(pRt.pAgentCodeIn, pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetAgentDaily_CustModel>()).ToList();
@@ -1302,6 +1302,29 @@ namespace RollsMary.Queue.Infos {
                                     _smsRecipientType = RecipientType.AGENT;
                                     _smsDataObj = _EasyBetAgentDaily;
                                 }
+                                break;
+                            case SMSTemplateType.SMS_AGENTTRAN:
+                                _SMSAgentTranLog = _dc.GetSMSAgentTranLog(pRt.pRowID, 'N').Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSAgentTranLogModel>()).FirstOrDefault();
+
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTTRAN;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTTRAN;
+                                _smsType = SMSTemplateType.SMS_AGENTTRAN.ToString();
+
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(_SMSAgentTranLog.wAgentCodeIn).FirstOrDefault();
+                                    _EasyBetAgentDaily.wWrittenLang = _agent.wWrittenLang;
+                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                    _smsEbolaKey = "tranlog";
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                    _smsDataObj = _SMSAgentTranLog;
+                                }
+
+                                if (!string.IsNullOrEmpty(_SMSAgentTranLog.wLineGrp)) {
+                                    ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTRAN.ToString() + "_" + _SMSAgentTranLog.wLineGrp);
+                                } else {
+                                    ManageSMSTypeList.Add(_smsType);
+                                }
+
                                 break;
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                                 #region SMS_AGENT_FOLLOW_UPD
@@ -1435,7 +1458,9 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                                SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
+                            }
                             _telStr = "";
                             foreach (eSMSTelDtl _tel in _SMSTelDtl) {
                                 if (!string.IsNullOrEmpty(_telStr))
@@ -2235,7 +2260,26 @@ namespace RollsMary.Queue.Infos {
                                             _telStr += ", \r\n";
                                         _telStr += _telRecord.wTel;
                                     }
+                                    //2017-12-25 放到下面一起call了
+                                    //SetBeforeProcessSMS(_agentResult, _result.wSMSMsg, _smsMessage, pRt, _SMSTelDtl, SMSTemplateType.SMS_MD_TRIP, __SMSUserType.Agent, false, ref pMsg);
+                                }
 
+                                //版面：OP#15350 2017-12-25
+                                //MD客戶的行程訊息在發送時要轉一份給戶口目前的跟進人 (sunpoeple sms)(要包含所有跟進人, 不分department)
+                                //這個可以看一下[spa].[SetSMSDtl], @pSMSProvider = 'SUNPPL_ID' 這個位置, NAME = mUsr - ADACCOUNT
+                                List<GetMDAgentFollow_TripSMSResult> _GetMDAgentFollow_TripSMSLst = _dc.GetMDAgentFollow_TripSMS(_result.wAgentCodeIn).ToList();
+                                if (_GetMDAgentFollow_TripSMSLst.Count > 0) {
+                                    foreach (GetMDAgentFollow_TripSMSResult _telRecord in _GetMDAgentFollow_TripSMSLst) {
+                                        _SMSTelDtl.Add(new eSMSTelDtl {
+                                            wLang = __Lang.HKG,
+                                            wTelNo = _telRecord.wADAccount,
+                                            wSMSGrp = string.Empty,
+                                            wIsSunPeopleID = 'A'
+                                        });
+                                    }
+                                }
+
+                                if (_GetUsrSMSGroupBySMSTypeLst.Count > 0 || _GetMDAgentFollow_TripSMSLst.Count > 0) {
                                     SetBeforeProcessSMS(_agentResult, _result.wSMSMsg, _smsMessage, pRt, _SMSTelDtl, SMSTemplateType.SMS_MD_TRIP, __SMSUserType.Agent, false, ref pMsg);
                                 }
                             }
@@ -2328,5 +2372,6 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtnList;
         }
+
     }
 }

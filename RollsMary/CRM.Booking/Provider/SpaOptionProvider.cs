@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -16,7 +17,8 @@ namespace CRM.Booking.Provider {
             IBookingRepository _bookingRepository = new BookingRepository();
 
             var _spaRp = _bookingRepository.GetSpaList(new GetSpaListRt() {
-                pStatus = string.Empty
+                pStatus = string.Empty,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<GetSpaListResult> _spaList = _spaRp.wLst.ToList();
@@ -29,9 +31,15 @@ namespace CRM.Booking.Provider {
             SpaTypeList = _spaOptList.OrderBy(ob => ob.Key);
         }
 
+        public SpaOptionProvider(IEnumerable<GetSpaListResult> _spaList) {
+            if (_spaList?.Count() > 0) {
+                SpaTypeList = _spaList.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key);
+            }
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return SpaTypeList;
-            return SpaTypeList
+            return SpaTypeList?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }

@@ -162,6 +162,7 @@ namespace CRM.Share.ViewModel.Popup {
                 }
 
                 SetTaskSheet_ShareRt _rt = new SetTaskSheet_ShareRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 GetTaskSheetResult[] _lst = new GetTaskSheetResult[1];
 

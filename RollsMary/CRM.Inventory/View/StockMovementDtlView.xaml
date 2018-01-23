@@ -64,7 +64,7 @@
             </StackPanel>
         </StackPanel>
         <AdornerDecorator>
-            <DockPanel IsEnabled="{Binding StockMovementResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" IsEnabled="{Binding StockMovementResultData.wStatus, Converter={convert:ComparisonConverter CompareType=Equals}, ConverterParameter='A'}">
                 <DockPanel.Resources>
                     <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 </DockPanel.Resources>
@@ -118,17 +118,17 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnableCtrl}">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="False" Visibility="{Binding IsShowOutUser}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_Out}" />
                                         </StackPanel>
 
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsShowOutUser}" >
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOutStockDt}" />
                                             <TextBox
-                                                IsEnabled="{Binding IsEnableCtrl}" 
+                                                IsEnabled="False" 
                                                 Width="220"
-                                                Margin="5,0,0,0"
+                                                Margin="5,0,0,0"                                              
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding StockMovementResultData.wOutDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                 <i:Interaction.Behaviors>
@@ -183,15 +183,16 @@
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                             </editors:AutoCompleteTextBox>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="False"  Visibility="{Binding IsShowInUser}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInUsr}" />
                                             <uc:UcUserView DataContext="{Binding UcUserVM_In}" />
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding IsShowInUser}">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInStockDt}" />
                                             <TextBox
                                                 Width="220"
                                                 Margin="5,0,0,0"
+                                                IsEnabled="False"
                                                 Style="{StaticResource TextBoxStyle}"
                                                 Text="{Binding StockMovementResultData.wInDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                                 <i:Interaction.Behaviors>
@@ -260,9 +261,7 @@
                                             MinHeight="150"
                                             MaxHeight="200"
                                             HorizontalAlignment="Left"
-                                            VerticalAlignment="Top"
-                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                                            VerticalAlignment="Top"                                          
                                             ItemsSource="{Binding StockMovementDtlLstData}"
                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                             ScrollViewer.VerticalScrollBarVisibility="Visible"

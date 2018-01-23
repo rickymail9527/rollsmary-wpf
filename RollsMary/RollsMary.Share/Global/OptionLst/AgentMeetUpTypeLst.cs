@@ -8,7 +8,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstAll = new List<Option>();
 
         static AgentMeetUpTypeLst() {
-            __lst.Add(new Option() { Key = "MD", Title = Lang.txtAgentMeetUp });
+            __lst.Add(new Option() { Key = "MD_CONTACT", Title = Lang.txtAgentMeetUp });
             __lst.Add(new Option() { Key = "COLD_CALL", Title = Lang.txtCOLD_CALL });
             __lst.Add(new Option() { Key = "COMP", Title = Lang.txtCOMP });
 
