@@ -38331,7 +38331,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
+        private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
@@ -38361,7 +38361,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<int> wCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCreditDayField;
+        private int wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCurDateTimeField;
@@ -38370,7 +38370,7 @@ namespace RollsMary.Marker.MarkerService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wDateField;
+        private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wOrgDateField;
@@ -38404,7 +38404,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> RowID {
+        public long RowID {
             get {
                 return this.RowIDField;
             }
@@ -38534,7 +38534,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCreditDay {
+        public int wCreditDay {
             get {
                 return this.wCreditDayField;
             }
@@ -38573,7 +38573,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wDate {
+        public System.DateTime wDate {
             get {
                 return this.wDateField;
             }

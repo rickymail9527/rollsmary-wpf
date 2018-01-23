@@ -326,10 +326,10 @@ namespace RollsMary.Marker.ViewModel {
 
             string strExtend = string.Format("pReport={0}&pCurDateFrom={1}&pCurDateTo={2}"
                                            + "&pCompNo={3}&pRefNo={4}"
-                                           + "&pCompLocation={5}&pCompLocationGrp={6}&pCageCodeIn={7}&pCompMainNo={8}"
+                                           + "&pCompLocation={5}&pCompLocationGrp={6}&pCageCodeIn={7}&pCompMainNo={8}&pAgentCodeIn={9}&pBorrower={10}"
                                            , "RRPTGAMBLINGIOU", _fmDateStr, _toDateStr, SearchPanelVM.UcCompanyVM.wCompNo
                                            , SearchPanelVM.wText1, SearchPanelVM.UcCompanyVM.wLocation, SearchPanelVM.UcCompanyVM.SelectedLocation != null ? SearchPanelVM.UcCompanyVM.SelectedLocation.wLocationGrp : string.Empty
-                                           , SearchPanelVM.UcCompanyVM.wCageCodeIn, LoginInfo.wCompMainNo);
+                                           , SearchPanelVM.UcCompanyVM.wCageCodeIn, LoginInfo.wCompMainNo, SearchPanelVM.UcAgentCodeVM.wAgentCodeIn, SearchPanelVM.wText2);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
