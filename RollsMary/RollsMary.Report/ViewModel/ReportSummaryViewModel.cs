@@ -1043,10 +1043,12 @@ namespace RollsMary.Report.ViewModel {
                                         string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
                                         string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                                         string[] _reportNotShowAllLocationFilter = new string[1] { "RACCOUNTRATEDIFFREPORT" };
+                                        string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAllLocFilter = !_reportNotShowAllLocationFilter.Contains(pFunctionCd);
-                                        if (UcCompanyVM == null)
+                                        bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
+                                        if (UcCompanyVM == null) { 
 
                                             UcCompanyVM = new UcCompanyViewModel() {
                                                 IsShowComp = false,
@@ -1059,6 +1061,10 @@ namespace RollsMary.Report.ViewModel {
                                                 IsShowPlayType = _showUcCompanyAdvFilter,
                                                 IsShowDoubleIdentity = _showUcCompanyAdvFilter
                                             };
+                                            if (_isLocationSelectedAll) {
+                                                UcCompanyVM.wLocation = "";
+                                            }
+                                        }
                                         IsShowUC_COMP = true;
                                         break;
                                     case ParamType.UC_AGENT:

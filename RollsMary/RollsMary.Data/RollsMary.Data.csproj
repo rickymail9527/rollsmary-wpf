@@ -749,6 +749,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptCustWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDAssist.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDBusiness.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDContactNotes.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />

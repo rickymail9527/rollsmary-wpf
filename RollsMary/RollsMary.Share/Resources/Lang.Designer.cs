@@ -30306,6 +30306,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD戶口接觸綜合記錄.
+        /// </summary>
+        public static string txtMDContactNotesRecord {
+            get {
+                return ResourceManager.GetString("txtMDContactNotesRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 刪.
         /// </summary>
         public static string txtMDDelete {
@@ -56240,6 +56249,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD戶口接觸報表.
+        /// </summary>
+        public static string typeRMDCONTACTNOTESRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRMDCONTACTNOTESRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD殺數報表.
         /// </summary>
         public static string typeRMDWINLOSSRPT_REPORT {
@@ -66246,6 +66264,15 @@ namespace RollsMary.Share.Resources {
         public static string wIncomplianceReason {
             get {
                 return ResourceManager.GetString("wIncomplianceReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場日期.
+        /// </summary>
+        public static string wInDate {
+            get {
+                return ResourceManager.GetString("wInDate", resourceCulture);
             }
         }
         

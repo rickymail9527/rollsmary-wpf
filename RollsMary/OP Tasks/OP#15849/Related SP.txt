@@ -1,0 +1,101 @@
+﻿step 1.insert data to mFunction and mParam
+
+IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'RMDCONTACTNOTESRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+			( wFunctionCd ,
+			  wParentCd ,
+			  wNamespace ,
+			  wActionType ,
+			  wStatus ,
+			  wDllName ,
+			  wSort ,
+			  wChkStaffCard ,
+			  wChkActionCode ,
+			  wChkAuthStaffCard ,
+			  wChkAuthActionCode ,
+			  wChkIVR ,
+			  wIsKeepLog ,
+			  wReqAgentLock ,
+			  wDesc
+			)
+	VALUES  ( 'RMDCONTACTNOTESRPT' , -- wFunctionCd - varchar(40)
+			  'MDWINLOSSRPT' , -- wParentCd - varchar(40)
+			  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+			  'EXPORT' , -- wActionType - varchar(15)
+			  'A' , -- wStatus - char(1)
+			  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+			  1 , -- wSort - int
+			  'Y' , -- wChkStaffCard - char(1)
+			  'N' , -- wChkActionCode - char(1)
+			  'N' , -- wChkAuthStaffCard - char(1)
+			  'N' , -- wChkAuthActionCode - char(1)
+			  'N' , -- wChkIVR - char(1)
+			  'Y' , -- wIsKeepLog - char(1)
+			  'N' , -- wReqAgentLock - char(1)
+			  NULL  -- wDesc - nvarchar(50)
+			),
+			( 'RMDCONTACTNOTESRPT' , -- wFunctionCd - varchar(40)
+			  'MDWINLOSSRPT' , -- wParentCd - varchar(40)
+			  'RollsMary.Report.View.ReportSummaryView' , -- wNamespace - varchar(100)
+			  'REPORT' , -- wActionType - varchar(15)
+			  'A' , -- wStatus - char(1)
+			  'RollsMary.Report.dll' , -- wDllName - varchar(30)
+			  1 , -- wSort - int
+			  'Y' , -- wChkStaffCard - char(1)
+			  'N' , -- wChkActionCode - char(1)
+			  'N' , -- wChkAuthStaffCard - char(1)
+			  'N' , -- wChkAuthActionCode - char(1)
+			  'N' , -- wChkIVR - char(1)
+			  'Y' , -- wIsKeepLog - char(1)
+			  'N' , -- wReqAgentLock - char(1)
+			  NULL  -- wDesc - nvarchar(50)
+			)
+END
+
+IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RMDCONTACTNOTESRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+			( wFunctionCd ,
+			  wParamName ,
+			  wLabelName ,
+			  wParamType ,
+			  wDesc ,
+			  wSourceType ,
+			  wSource ,
+			  wInputValidation ,
+			  wIsNull ,
+			  wInternalRemark ,
+			  wHasAllOption ,
+			  wSort
+			)
+	VALUES  ( 'RMDCONTACTNOTESRPT' , -- wFunctionCd - varchar(40)
+			  'pLocation={0}&pLocationName={1}&pLocationGrp={2}&pCompanies={3}&pCages={10}' , -- wParamName - varchar(200)
+			  'global_txtComp' , -- wLabelName - varchar(50)
+			  'UC_COMP_L' , -- wParamType - varchar(10)
+			  N'' , -- wDesc - nvarchar(50)
+			  NULL , -- wSourceType - varchar(10)
+			  NULL , -- wSource - varchar(100)
+			  NULL , -- wInputValidation - varchar(300)
+			  'N' , -- wIsNull - char(1)
+			  N'地區和公司' , -- wInternalRemark - nvarchar(30)
+			  'N' , -- wHasAllOption - char(1)
+			  1  -- wSort - int
+			),
+			( 'RMDCONTACTNOTESRPT' , -- wFunctionCd - varchar(40)
+			  'pFDate={0}&pTDate={1}' , -- wParamName - varchar(200)
+			  'wInDate' , -- wLabelName - varchar(50)
+			  'UC_DATE_PT' , -- wParamType - varchar(10)
+			  N'' , -- wDesc - nvarchar(50)
+			  NULL , -- wSourceType - varchar(10)
+			  NULL , -- wSource - varchar(100)
+			  NULL , -- wInputValidation - varchar(300)
+			  'N' , -- wIsNull - char(1)
+			  N'入場日期' , -- wInternalRemark - nvarchar(30)
+			  'N' , -- wHasAllOption - char(1)
+			  2  -- wSort - int
+			)
+END
+		
+		
+step 2.  sp:[RollsMary].[spq].[GetRptMDContactNotes]

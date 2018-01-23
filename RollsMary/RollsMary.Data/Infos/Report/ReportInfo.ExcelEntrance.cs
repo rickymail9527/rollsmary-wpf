@@ -700,6 +700,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptMDAssist(__valCollect);
                     break;
 
+                #endregion
+
+                #region MD戶口接觸報表
+
+                case "RMDCONTACTNOTESRPT":
+                    _rpt = new ExRptMDContactNotes(__valCollect);
+                    break;
+
                 #endregion 
 
                 #region EMI
