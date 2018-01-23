@@ -86,13 +86,13 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCName;
                         _ws.Cells["D" + _rowNumStr].Value = item.wBorrower;
-                        _ws.Cells["E" + _rowNumStr].Value = item.wCurDateTime.ToString(ConstantString.STR_DATE_DAY_MONTH_YEAR);
+                        _ws.Cells["E" + _rowNumStr].Value = item.wCurDateTime.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["F" + _rowNumStr].Value = item.wRefNo;
                         _ws.Cells["G" + _rowNumStr].Value = item.wTranType;
                         _ws.Cells["H" + _rowNumStr].Value = item.wAmountHKD / 10000;
                         _ws.Cells["I" + _rowNumStr].Value = item.wRoveRefNo;
                         _ws.Cells["J" + _rowNumStr].Value = item.wRoveUserName;
-                        _ws.Cells["K" + _rowNumStr].Value = (item.wReturnDate == null) ? "" : ((DateTime)item.wReturnDate).ToString(ConstantString.STR_DATE_DAY_MONTH_YEAR);
+                        _ws.Cells["K" + _rowNumStr].Value = (item.wReturnDate == null) ? "" : ((DateTime)item.wReturnDate).ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["L" + _rowNumStr].Value = (item.wReturnRefNo == null) ? "" : item.wReturnRefNo;
                         _ws.Cells["M" + _rowNumStr].Value = (item.wReturnTranType == null) ? "" : item.wReturnTranType;
                         _ws.Cells["N" + _rowNumStr].Value = (item.wReturnAmount == null) ? null : (item.wReturnAmount / 10000 * -1);
