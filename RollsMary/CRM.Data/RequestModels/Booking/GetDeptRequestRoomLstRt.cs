@@ -5,6 +5,8 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetDeptRequestRoomLstRt : BaseListRt {
         [DataMember]
+        public string pDeptCd { get; set; }
+        [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
         public long? pEventRid { get; set; }

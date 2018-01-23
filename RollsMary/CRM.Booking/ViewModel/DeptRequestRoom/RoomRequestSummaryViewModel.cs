@@ -124,7 +124,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #endregion
 
         public void SetRequestDepartment(string deptCd) {
-            this.__deptCd = deptCd;
+            if (deptCd != this.__deptCd) {
+                this.__deptCd = deptCd;
+                if (!this.__isInitial)
+                    this.PageVM.PageNum = 1;
+            }
         }
 
         public void SetRequestDate(DateTime reqDate) {
@@ -134,7 +138,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void LoadData() {
             ObservableCollection<Option> _regionLst = null;
             ObservableCollection<Option> _hoteLst = null;
-            GetRoomRequestSummaryLstRp _roomReqSummaryRp = null;
+            GetDeptRoomRequestSummaryLstRp _roomReqSummaryRp = null;
 
             this.IsBusy = true;
 
@@ -184,8 +188,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetRoomRequestSummaryLstRp LoadRoomRequestSummaryData(string pDeptCd, string pRegionCd, long? pHotelRid, DateTime pDate, int pPageNum, int pPageSize) {
-            var _rt = new GetRoomRequestSummaryLstRt {
+        private GetDeptRoomRequestSummaryLstRp LoadRoomRequestSummaryData(string pDeptCd, string pRegionCd, long? pHotelRid, DateTime pDate, int pPageNum, int pPageSize) {
+            var _rt = new GetDeptRoomRequestSummaryLstRt {
                 pDeptCd = pDeptCd,
                 pRegionCd = pRegionCd,
                 pHotelRid = pHotelRid,
@@ -195,10 +199,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return this.__repository.GetRoomRequestSummaryLst(_rt);
+            return this.__repository.GetDeptRoomRequestSummaryLst(_rt);
         }
 
-        private void LoadHotelRoomDataCallback(GetRoomRequestSummaryLstRp rp) {
+        private void LoadHotelRoomDataCallback(GetDeptRoomRequestSummaryLstRp rp) {
             this.RoomRequestSummaryLst.Clear();
 
             if (rp?.wLst?.Any() == true) {
@@ -231,7 +235,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private void SetPage(GetRoomRequestSummaryLstRp rp) {
+        private void SetPage(GetDeptRoomRequestSummaryLstRp rp) {
             if (rp?.wLst?.Length > 0) {
                 this.PageVM.TotalRecord = rp.wLst.First().wRecordCount ?? 0;
             } else {

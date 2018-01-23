@@ -100,7 +100,7 @@ namespace CRM.Booking.Model {
         }
 
         // 退房日期
-        private DateTime? __checkOutDate = DateTime.Now.Date.AddDays(1);
+        private DateTime? __checkOutDate;
         [Required(ErrorMessage = "txtCheckOutDateTitle")]
         public DateTime? CheckOutDate {
             get { return __checkOutDate?.Date; }

@@ -99,8 +99,6 @@ namespace CRM.Booking.ViewModels {
             get {
                 if (__deptLst == null) {
                     __deptLst = RequestRoomDeptLst.Get();
-
-                    this.SelectedDept = __deptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? __deptLst.First();
                 }
 
                 return __deptLst;
@@ -122,6 +120,8 @@ namespace CRM.Booking.ViewModels {
         public DeptRequestRoomViewModel() {
             this.ShowBusyCtrl = true;
             this.IsBusy = true;
+
+            this.SelectedDept = this.DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? this.DeptLst.First();
         }
 
         #region Events

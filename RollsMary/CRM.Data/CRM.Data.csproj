@@ -264,12 +264,11 @@
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
     <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
-    <Compile Include="RequestModels\Booking\GetEventLstForCalendarRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
-    <Compile Include="RequestModels\Booking\GetRoomRequestSummaryLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomRequestSummaryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetRollingAndWinLossForThreeMonthRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstByHotelRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstRt.cs" />

@@ -5593,17 +5593,17 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region 部門酒店訂房管理
-        public List<GetRoomRequestSummaryLstResult> GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt, ref string pMsg) {
-            List<GetRoomRequestSummaryLstResult> list = null;
+        public List<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt, ref string pMsg) {
+            List<GetDeptRoomRequestSummaryLstResult> list = null;
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomRequestSummaryLst(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelRid, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetDeptRoomRequestSummaryLst(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelRid, pRt.pDate, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetRoomRequestSummaryLst", e);
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRoomRequestSummaryLst", e);
             }
 
             return list;
@@ -5625,7 +5625,7 @@ namespace CRM.Data.Infos.Booking {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("SetDeptRequsetRoom", e);
+                AcsUtils.WriteEvtLog("BookingInfo.SetDeptRequsetRoom", e);
             }
 
             return list;
@@ -5648,7 +5648,7 @@ namespace CRM.Data.Infos.Booking {
                 }
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("SetDeptResponseRoom", e);
+                AcsUtils.WriteEvtLog("BookingInfo.SetDeptResponseRoom", e);
             }
 
             return list;
@@ -5660,12 +5660,12 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRequestRoomLst(pRt.pAgentCodeIn, pRt.pEventRid, pRt.pRequestNo, pRt.pRequestStatus, pRt.pCheckInDate, pRt.bSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    list = dc.GetDeptRequestRoomLst(pRt.pDeptCd, pRt.pAgentCodeIn, pRt.pEventRid, pRt.pRequestNo, pRt.pRequestStatus, pRt.pCheckInDate, pRt.bSort, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRequsetRoomLst", e);
+                AcsUtils.WriteEvtLog("BookingInfo.GetDeptRequestRoomLst", e);
             }
 
             return list;
@@ -5724,7 +5724,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetEventCalendarSummary(pRt.pStartDate, pRt.pEndDate, pRt.pType).ToList();
+                    list = dc.GetEventCalendarSummary(pRt.pDeptCd, pRt.pStartDate, pRt.pEndDate, pRt.pType).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -5766,21 +5766,6 @@ namespace CRM.Data.Infos.Booking {
                 AcsUtils.WriteEvtLog("BookingInfo.GetDeptRequestRoomByRowId", e);
             }
 
-            return list;
-        }
-
-        public List<GetEventLstForCalendarResult> GetEventLstForCalendar(GetEventLstForCalendarRt pRt, ref string pMsg) {
-            List<GetEventLstForCalendarResult> list = null;
-            try {
-                using (var dc = new BookingDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetEventLstForCalendar(pRt.pStartDate, pRt.pEndDate, pRt.pType).ToList();
-                    pMsg = "OK";
-                }
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("BookingInfo.GetEventLstForCalendar", e);
-            }
             return list;
         }
 

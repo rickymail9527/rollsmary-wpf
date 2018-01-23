@@ -903,10 +903,18 @@
                                                             </Setter.Value>
                                                         </Setter>
                                                         <Style.Triggers>
+                                                            <!-- 非編輯狀態下，CL（取消）、RJ（已拒絕），Record Read-Only -->
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
                                                                     <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                     <Condition Binding="{Binding ResponseStatus}" Value="CL" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="IsEnabled" Value="False" />
+                                                            </MultiDataTrigger>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                    <Condition Binding="{Binding ResponseStatus}" Value="RJ" />
                                                                 </MultiDataTrigger.Conditions>
                                                                 <Setter Property="IsEnabled" Value="False" />
                                                             </MultiDataTrigger>
@@ -1248,11 +1256,46 @@
                                                                     <DataTrigger Binding="{Binding IsExpanded}" Value="True">
                                                                         <Setter Property="Margin" Value="48,0,0,0" />
                                                                     </DataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Value="False" />
+                                                                            <Condition Binding="{Binding DataContext.RequestStatus, RelativeSource={RelativeSource TemplatedParent}}" Value="CL" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Opacity" Value="0.15"/>
+                                                                    </MultiDataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Value="False" />
+                                                                            <Condition Binding="{Binding DataContext.RequestStatus, RelativeSource={RelativeSource TemplatedParent}}" Value="RJ" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Opacity" Value="0.15"/>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Rectangle.Style>
                                                     </Rectangle>
-                                                    <GridViewRowPresenter util:ItemsControlUtils.ContentMargin="2,0" />
+                                                    <GridViewRowPresenter x:Name="PART_RowPresenter" util:ItemsControlUtils.ContentMargin="2,0" >
+                                                        <GridViewRowPresenter.Style>
+                                                            <Style TargetType="{x:Type GridViewRowPresenter}">
+                                                                <Style.Triggers>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Value="False" />
+                                                                            <Condition Binding="{Binding DataContext.RequestStatus, RelativeSource={RelativeSource TemplatedParent}}" Value="CL" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="IsEnabled" Value="False"/>
+                                                                    </MultiDataTrigger>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding DataContext.IsEdit, RelativeSource={RelativeSource TemplatedParent}}" Value="False" />
+                                                                            <Condition Binding="{Binding DataContext.RequestStatus, RelativeSource={RelativeSource TemplatedParent}}" Value="RJ" />
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="IsEnabled" Value="False"/>
+                                                                    </MultiDataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </GridViewRowPresenter.Style>
+                                                    </GridViewRowPresenter>
                                                 </Grid>
                                                 <Border
                                                     x:Name="RoomResponseBorder"
@@ -1352,6 +1395,16 @@
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsEditabled}" Value="True" />
                                         <Condition Binding="{Binding IsEdit}" Value="True" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="P"/>
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="Transparent" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                        <Condition Binding="{Binding IsEdit}" Value="True" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="C"/>
                                         <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="Background" Value="Transparent" />
@@ -1359,6 +1412,15 @@
                                 <MultiDataTrigger>
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsEdit}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="P"/>
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="#FFBEE2F8" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEdit}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="C"/>
                                         <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="Background" Value="#FFBEE2F8" />
@@ -1366,9 +1428,32 @@
                                 <MultiDataTrigger>
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsEditabled}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="P"/>
                                         <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="Background" Value="#FFBEE2F8" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEditabled}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="C"/>
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="#FFBEE2F8" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEdit}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="CL"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="{StaticResource Faded_Red}" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEdit}" Value="False" />
+                                        <Condition Binding="{Binding RequestStatus}" Value="CL"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="{StaticResource Faded_Red}" />
                                 </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>

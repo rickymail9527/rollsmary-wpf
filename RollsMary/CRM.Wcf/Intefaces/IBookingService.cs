@@ -1090,8 +1090,8 @@ namespace CRM.Wcf.Interfaces {
         #region 部門酒店訂房管理
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomRequestSummaryLst")]
-        GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRoomRequestSummaryLst")]
+        GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1137,12 +1137,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetDeptRequestRoomByRowId")]
-        GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt);
-
         #endregion
     }
 }

@@ -183,7 +183,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (string.IsNullOrWhiteSpace(pAgentCodeIn)) return null;
 
             var _rt = new GetRollingAndWinLossForThreeMonthRt {
-                pAgentCodeIn = pAgentCodeIn
+                pAgentCodeIn = pAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return this.__repositoty.GetRollingAndWinLossForThreeMonth(_rt);
@@ -209,7 +210,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private async void LoadDeptResponseRoom() {
             var _rt = new GetDeptResponseRoomLstRt {
-                pDeptReqRoomRid = this.DeptRequestRoomRid
+                pDeptReqRoomRid = this.DeptRequestRoomRid,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -237,6 +239,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     pReturnResultSet = 'Y',
                     bActionType = pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp,
                     pSetDeptRespRoomModel = new[] { this.ConvertToSetDeptResponseRoomResult(pRoomResponse, pActionType) }
                 };
 

@@ -114,7 +114,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetDepartment(string deptCd) {
-            this.__deptCd = deptCd;
+            if (deptCd != this.__deptCd) {
+                this.__deptCd = deptCd;
+                if (!this.__isInitial)
+                    this.PageVM.PageNum = 1;
+            }
         }
 
         public ICommand RoomRequestSaveCommand {
@@ -368,6 +372,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string filter) {
             try {
                 var _rt = new GetDeptRequestRoomLstRt {
+                    pDeptCd = this.__deptCd,
                     bPageNum = pPageNum > 0 ? pPageNum : 1,
                     bPageSize = pPageSize > 0 ? pPageSize : 15,
                     bIp = LoginInfo.wCurrentIp
@@ -408,14 +413,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private ObservableCollection<Option> LoadEventData() {
-            var _rt = new GetEventLstForCalendarRt {
+            var _rt = new GetEventCalendarSummaryRt {
+                pDeptCd = this.__deptCd,
                 pStartDate = null,
                 pEndDate = null,
                 pType = "MD",
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = this.__repositoty.GetEventLstForCalendar(_rt);
+            var _rp = this.__repositoty.GetEventCalendarSummary(_rt);
 
             return _rp?.msg == "OK" && _rp.wLst?.Length > 0 ? new ObservableCollection<Option>(_rp.wLst.Select(item => new Option { Key = item.wCode, Title = item.wName, wDescr = $"wStartDate={item.wStartDate}&wEndDate={item.wEndDate}" })) : new ObservableCollection<Option>();
         }
