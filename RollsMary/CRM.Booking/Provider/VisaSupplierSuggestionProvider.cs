@@ -11,28 +11,27 @@ using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class VisaSupplierSuggestionProvider : ISuggestionProvider {
+    public class VisaSupplierSuggestionProvider : ISuggestionProvider {
+        private static IEnumerable<Option> __supplierLst;
 
-        public VisaSupplierSuggestionProvider() {
+        public void LoadData() {
             var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
+            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
             var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
+            if (rsponse?.msg == "OK" && rsponse.wLst?.Length > 0) {
                 foreach (var item in rsponse.wLst)
                     travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
             }
-            SupplierLst = travelAgencyList;
+
+            __supplierLst = travelAgencyList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return SupplierLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __supplierLst;
 
-            return SupplierLst
-                    .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
-                    .ToList();
+            return __supplierLst
+                    ?.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-        public IEnumerable<Option> SupplierLst { get; set; }
     }
 }
