@@ -954,7 +954,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetDocumentByCategoryTypeResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, pPageSize, pPageNum).ToList();
+                    _return = _dc.GetDocumentByCategoryType(pRefID, pCatgory, pType, "O", pPageSize, pPageNum).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1259,8 +1259,8 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-		
-		public List<GetRptEasyBetRollingResult> GetRptEasyBetRolling(string pAgentCodeIn, string pYearMth) {
+
+        public List<GetRptEasyBetRollingResult> GetRptEasyBetRolling(string pAgentCodeIn, string pYearMth) {
             try {
                 List<GetRptEasyBetRollingResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
@@ -1289,6 +1289,32 @@ namespace RollsMary.Data.Infos {
                 List<GetBPlayCommissionSummaryResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetBPlayCommissionSummary(pYearMth, pAgentCodeIn, pTryRun).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptAccQueFormDataSumResult> GetRptAccQueFormDataSum(DateTime? pFromDate, DateTime? pToDate, int? pVersion, string pCompNo, string pQ1Ans,
+            string pQ2Ans, string pQ3Ans, string pQ4Ans, string pQ5Ans) {
+            try {
+                List<GetRptAccQueFormDataSumResult> _return = null;
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAccQueFormDataSum(_XMLCompNo, pFromDate, pToDate, pVersion, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pDate) {
+            try {
+                List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pDate).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

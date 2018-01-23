@@ -17,7 +17,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "WIN_LOSS", Title = Lang.txtWinLoss, wDescr = TeamTargetTypeUnit.TenK.ToString() });
             __lst.Add(new Option() { Key = "CREDIT_TOTAL_ROLLING", Title = Lang.txtCreditAccount + Lang.txtTotalRolling, wDescr = TeamTargetTypeUnit.TenK.ToString() });
             __lst.Add(new Option() { Key = "CASH_TOTAL_ROLLING", Title = Lang.txtCashAccount + Lang.txtTotalRolling, wDescr = TeamTargetTypeUnit.TenK.ToString() });
-            __lst.Add(new Option() { Key = "ROLLING_MULTIPLE", Title = Lang.txttmpRollingMultiple, wDescr = TeamTargetTypeUnit.TenK.ToString() });
+            __lst.Add(new Option() { Key = "ROLLING_MULTIPLE", Title = Lang.txttmpRollingMultiple, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "TOTAL_ROLLING_RETURNM", Title = Lang.txtTotalRollingReturnM, wDescr = TeamTargetTypeUnit.TenK.ToString() });
             __lst.Add(new Option() { Key = "TOTAL_ROLLING_MARKER", Title = Lang.txtTotalRollingMarker, wDescr = TeamTargetTypeUnit.TenK.ToString() });
             __lst.Add(new Option() { Key = "TOTAL_OVERSEA_ROLLING", Title = Lang.txtTotalOverSeaRolling, wDescr = TeamTargetTypeUnit.TenK.ToString() });

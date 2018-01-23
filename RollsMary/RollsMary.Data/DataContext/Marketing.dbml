@@ -523,4 +523,15 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetMD_AgentSpecialIdentityDataAnalysis" Method="GetMD_AgentSpecialIdentityDataAnalysis">
+    <ElementType Name="GetMD_AgentSpecialIdentityDataAnalysisResult">
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBackGroundColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wForeGroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wActive_Cnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wInactive_Cnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBlacklist_Cnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -1595,6 +1595,30 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private bool Before_Save() {
+            if (ParamIn is MarkerModel) {
+                if (((MarkerModel)ParamIn).bFlowCd != null) {
+                    if (((MarkerModel)ParamIn).bFlowCd == "Telebet" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB"
+                    || ((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB_V2"
+                    || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") {
+                        if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
+                            return false;
+                        }
+                        //if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {
+                        //    if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode || (UcAmountVM.wAmount + UcAmountVM.wAmount_Win) != ((MarkerModel)ParamIn).wHoldAmt) {
+                        //        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                        //        return false;
+                        //    }
+                        //} else {
+                        //    if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode || (UcAmountVM.wAmount + UcAmountVM.wAmount_Win) != ((MarkerModel)ParamIn).wAmount) {
+                        //        ShowMessage(DialogType.Caution, Lang.global_msgInputAmountOrCurrCodeError);
+                        //        return false;
+                        //    }
+
+                        //}
+                    }
+                }
+            }
             if (!Validation()) return false;
 
             return true;

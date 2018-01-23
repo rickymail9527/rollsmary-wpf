@@ -552,5 +552,20 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetMD_AgentSpecialIdentityDataAnalysisRp GetMD_AgentSpecialIdentityDataAnalysis() {
+            GetMD_AgentSpecialIdentityDataAnalysisRp _rp = new GetMD_AgentSpecialIdentityDataAnalysisRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentSpecialIdentityDataAnalysis(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

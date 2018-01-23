@@ -65,7 +65,7 @@
                                         <Run
                                             FontSize="25"
                                             Foreground="White"
-                                            Style="{DynamicResource FontAwesome}"
+                                            Style="{StaticResource FontAwesome}"
                                             Text="&#xf05a;" />
                                     </TextBlock.Inlines>
                                 </TextBlock>

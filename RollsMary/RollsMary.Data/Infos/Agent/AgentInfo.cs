@@ -4256,5 +4256,33 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _result;
         }
+
+        public GetDocumentByIdResult GetDocumentById(long pRowID) {
+            GetDocumentByIdResult _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtn = _dc.GetDocumentById(pRowID).FirstOrDefault();
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetDocumentById", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetImagesWithoutThumbResult> GetImagesWithoutThumb() {
+            List<GetImagesWithoutThumbResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetImagesWithoutThumb().ToList();
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetImagesWithoutThumb", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

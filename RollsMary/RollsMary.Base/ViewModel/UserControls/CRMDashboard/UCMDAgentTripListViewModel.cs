@@ -853,7 +853,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
             if (((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((MDAgentTripDataList_Month_MDDModel)pData).wAgentCodeIn });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((MDAgentTripDataList_Month_MDDModel)pData).wAgentCodeIn, pSizeType = 'O' });
                 if (_u.wRecordCount > 0) {
                     ((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {

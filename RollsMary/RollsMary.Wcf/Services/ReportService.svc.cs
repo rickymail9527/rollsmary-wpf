@@ -1,16 +1,15 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
 using RollsMary.Data.Infos;
 using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Report;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
-using RollsMary.Share.Models;
 
 namespace RollsMary.Wcf.Services {
 
@@ -30,8 +29,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.bToken = _info.GenAccessToken(rt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 return _rp;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GenAccessToken", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -45,15 +43,13 @@ namespace RollsMary.Wcf.Services {
                 ReportInfo _ri = new ReportInfo();
                 _rp.pData = _ri.GetExcelReport(rt.wReportToken);
                 _rp.msg = "OK";
-            }
-            catch (RequestException _re) {
+            } catch (RequestException _re) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ExcelExport", _re, _exParam);
                 _rp.msg = _re.Message;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ExcelExport", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -68,15 +64,13 @@ namespace RollsMary.Wcf.Services {
                 ReportInfo _ri = new ReportInfo();
                 _rp.pData = _ri.GetActiveReport(rt.wReportToken);
                 _rp.msg = "OK";
-            }
-            catch (RequestException _re) {
+            } catch (RequestException _re) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ActiveRpt", _re, _exParam);
                 _rp.msg = _re.Message;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ActiveRpt", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -97,16 +91,14 @@ namespace RollsMary.Wcf.Services {
                     _rp.mLst = null;
                 }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            }
-            catch (RequestException _re) {
+            } catch (RequestException _re) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetParamList", _re, _exParam);
                 _rp.msg = _re.Message;
                 _rp.mLst = null;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetParamList", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -128,16 +120,14 @@ namespace RollsMary.Wcf.Services {
                     _rp.mLst = null;
                 }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            }
-            catch (RequestException _re) {
+            } catch (RequestException _re) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 if (string.IsNullOrWhiteSpace(_re.errorLog))
                     _exParam += ",@ip=" + _re.errorLog;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetReportList", _re, _exParam);
                 _rp.msg = _re.Message;
                 _rp.mLst = null;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_GetReportList", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
@@ -220,7 +210,7 @@ namespace RollsMary.Wcf.Services {
             GetCompNameList_ByCompNoListRp _rp = new GetCompNameList_ByCompNoListRp();
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetCompNameList_ByCompNoListResult> _list =  _info.GetCompNameList_ByCompNoList(rt);
+                List<GetCompNameList_ByCompNoListResult> _list = _info.GetCompNameList_ByCompNoList(rt);
                 _rp.mLst = _list;
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "GetCompNameList_ByCompNoList", _ex, string.Empty);

@@ -356,7 +356,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     // Task List
                     List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
-                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
 
                     List<ActivityModel> _activityList = new List<ActivityModel>();
                     foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {

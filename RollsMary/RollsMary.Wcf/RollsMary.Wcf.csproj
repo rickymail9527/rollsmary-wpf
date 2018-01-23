@@ -329,6 +329,8 @@
     <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
     <Content Include="ExcelTemplate\RptRollingNationLog.xlsx" />
     <Content Include="ExcelTemplate\RptRETELEBTROLLINGRPT.xlsx" />
+    <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
+    <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -428,6 +430,8 @@
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranList_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDLAgentExpCreditRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetImagesWithoutThumbRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDocumentByIdRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDocumentByRefRid_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpenseDtl_BFRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpenseDtl_CurrMTHRp.cs" />
@@ -477,6 +481,7 @@
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
     <Compile Include="ResponseModels\Base\GetCheckIVRRp.cs" />
+    <Compile Include="ResponseModels\Base\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentLstByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripDtlList_Month_MDDRp.cs" />
     <Compile Include="ResponseModels\Base\GetMDAgentTripList_Month_MDDRp.cs" />
@@ -846,6 +851,7 @@
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentSpecialIdentityDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
@@ -1009,6 +1015,7 @@
     <Compile Include="ResponseModels\Place\GetAgent_ByKeyRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTran_MDAgentTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossTranLogRp.cs" />
+    <Compile Include="ResponseModels\Place\GetDocumentByGuidRp.cs" />
     <Compile Include="ResponseModels\Place\GetFollowTeamMember_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDBossPhoto_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRollTranNoRp.cs" />
