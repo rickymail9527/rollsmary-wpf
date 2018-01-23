@@ -1,4 +1,6 @@
-﻿step 1.insert data to mFunction and mParam
+﻿1.sp:[RollsMary].[spq].[GetRptMDContactNotes]
+
+2.insert data to mFunction and mParam
 
 IF NOT EXISTS (SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'RMDCONTACTNOTESRPT')
 BEGIN
@@ -97,5 +99,4 @@ BEGIN
 			)
 END
 		
-		
-step 2.  sp:[RollsMary].[spq].[GetRptMDContactNotes]
+
