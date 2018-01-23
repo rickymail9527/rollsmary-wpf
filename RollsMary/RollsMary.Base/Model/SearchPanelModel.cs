@@ -231,6 +231,17 @@ namespace RollsMary.Base.Model {
 
         #endregion
 
+        #region AutoComplete
+        private string _pAutoComplete_Text = string.Empty;
+        public string pAutoComplete_Text { get { return _pAutoComplete_Text; } set { _pAutoComplete_Text = value; } }
+
+        private List<Option> _pautoCompleteProvider;
+        public List<Option> pAutoCompleteProvider {
+            get { return _pautoCompleteProvider; }
+            set { _pautoCompleteProvider = value; }
+        }
+        #endregion
+
         //#region RadioGrp
 
 
@@ -335,7 +346,13 @@ namespace RollsMary.Base.Model {
         UcCustomerID,
 
         UcDepartment,
-        UcPhotoUpload
+        UcPhotoUpload,
+
+        AutoCompleteTextBox1,
+        AutoCompleteTextBox2,
+        AutoCompleteTextBox3
+
+
     }
 
     public enum ParentPanel {

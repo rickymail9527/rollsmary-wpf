@@ -7,40 +7,18 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public static class BaseViewModel {
-
-        #region 地区
-        private static ObservableCollection<Option> __regionLst = null;
-
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearRegionLst() {
-            __regionLst = null;
-        }
-
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetRegionLst() {
-            if (__regionLst?.Any() != true) {
-                __regionLst = SysInfo.mCRMDBLookup?.Count > 0 ? new ObservableCollection<Option>(SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION").Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode })) : null;
-                __regionLst.Insert(0, new Option { Title = string.Empty, Key = string.Empty });
-            }
-
-            return __regionLst;
-        }
-
-        #endregion
-
-        #region 酒店
+namespace CRM.Booking.Helper.OptionLst {
+    public static class HotelLst {
         private static GetHotel_BookingResult[] __hotelLst = null;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearHotelLst() {
+        public static void Clear() {
             __hotelLst = null;
         }
 
         // 線程同步，防止同時多次Call WCF
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelLst(string pRegionCd = null, bool includeAllHotel = true) {
+        public static ObservableCollection<Option> Get(string pRegionCd = null, bool includeAllHotel = true) {
             if (__hotelLst?.Any() != true) {
                 try {
                     var _rt = new GetHotelRt() {
@@ -70,6 +48,5 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             return _hotelLst;
         }
-        #endregion
     }
 }

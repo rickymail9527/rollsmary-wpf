@@ -14,6 +14,7 @@
     xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
     xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    xmlns:editors="http://wpfcontrols.com/"
     d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
                                      Type=design:SearchPanelViewModel}"
     mc:Ignorable="d ignore">
@@ -21,6 +22,11 @@
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
         <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
         <helper:ShortSearchPanelDataTemplateSelector x:Key="ShortSearchPanelDataTemplateSelector" />
+        <DataTemplate x:Key="AutoTemplate">
+            <Grid>
+                <TextBlock Text="{Binding Path=Title}" />
+            </Grid>
+        </DataTemplate>
     </local:BaseCore.Resources>
     <StackPanel>
         <ScrollViewer
@@ -942,6 +948,70 @@
                                                 Visibility="{Binding NVisPhotoUpload}">
                                                 <uc:UcPhotoUploadView DataContext="{Binding UcPhotoUploadVM}" />
                                             </StackPanel>
+                                            <!-- AutoComplete 1->3 -->
+                                            <StackPanel Orientation="Horizontal"  Grid.Row="{Binding SeqwAutoCompleteTB1}" Visibility="{Binding NViswAutoCompleteTB1}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB1}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider1, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB1"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal"  Grid.Row="{Binding SeqwAutoCompleteTB2}" Visibility="{Binding NViswAutoCompleteTB2}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB2}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider2, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB2"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal"  Grid.Row="{Binding SeqwAutoCompleteTB3}" Visibility="{Binding NViswAutoCompleteTB3}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB3}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider3, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB3"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
                                         </Grid>
                                     </StackPanel>
                                     <StackPanel x:Name="AdvPanel" Visibility="{Binding VisAdv}">
@@ -1765,8 +1835,70 @@
                                                 Visibility="{Binding AVisPhotoUpload}">
                                                 <uc:UcPhotoUploadView DataContext="{Binding UcPhotoUploadVM}" />
                                             </StackPanel>
-
-
+                                            <!--  AutoComplete  -->
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding AViswAutoCompleteTB1}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB1}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider1, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB1"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding AViswAutoCompleteTB2}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB2}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider2, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB2"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding AViswAutoCompleteTB3}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{ Binding wAutoCompleteTB3}" />
+                                                <editors:AutoCompleteTextBox
+                                                    Width="220"
+                                                    Height="26"
+                                                    HorizontalAlignment="Left"
+                                                    CharacterCasing="Upper"
+                                                    DisplayMember="Title"                                                   
+                                                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                                    MaxLength="50"
+                                                    Provider="{Binding AutoCompleteProvider3, Mode=OneWay, IsAsync=True}"
+                                                    Watermark="">
+                                                    <editors:AutoCompleteTextBox.SelectedItem>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            Path="SelectedAutoCompleteTB3"
+                                                            UpdateSourceTrigger="PropertyChanged"
+                                                            ValidatesOnDataErrors="True" />
+                                                    </editors:AutoCompleteTextBox.SelectedItem>
+                                                </editors:AutoCompleteTextBox>
+                                            </StackPanel>
                                         </Grid>
                                     </StackPanel>
                                 </StackPanel>

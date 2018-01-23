@@ -144,7 +144,7 @@ namespace CRM.Share.Global {
                 var _repository = new ShareRepository();
                 var _rp = _repository.GetHotel(_rt);
                 if (_rp?.wLst?.Length > 0) {
-                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode, Key = result.wCode, wDescr = result.wRegionCode }));
+                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
                 }
             }
 

@@ -4,8 +4,11 @@ using CRM.Booking.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -72,6 +75,16 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override bool Before_SaveCommand() {
+            var _roomResponse = this.__editRoomResponse;
+            var results = new List<ValidationResult>();
+            if (!Validator.TryValidateObject(_roomResponse, new ValidationContext(_roomResponse, null, null), results, true)) {
+                var propertyName = results.First().ErrorMessage;
+                var propertyValue = typeof(Lang).GetProperty(propertyName).GetValue(null, null);
+
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? propertyName : propertyValue));
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -121,6 +134,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 _roomResponse.IsBusy = false;
             }
         }
+
         #region Events
         public void RoomResponseVisibleChanged(Visibility visibility) {
             this.__isVisible = visibility == Visibility.Visible;
@@ -169,7 +183,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (string.IsNullOrWhiteSpace(pAgentCodeIn)) return null;
 
             var _rt = new GetRollingAndWinLossForThreeMonthRt {
-                pAgentCodeIn = pAgentCodeIn
+                pAgentCodeIn = pAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return this.__repositoty.GetRollingAndWinLossForThreeMonth(_rt);
@@ -195,7 +210,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private async void LoadDeptResponseRoom() {
             var _rt = new GetDeptResponseRoomLstRt {
-                pDeptReqRoomRid = this.DeptRequestRoomRid
+                pDeptReqRoomRid = this.DeptRequestRoomRid,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -223,6 +239,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     pReturnResultSet = 'Y',
                     bActionType = pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp,
                     pSetDeptRespRoomModel = new[] { this.ConvertToSetDeptResponseRoomResult(pRoomResponse, pActionType) }
                 };
 
@@ -242,8 +259,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 wTwinBedCount = pRoomResponse.DoubleBedRoomAmt,
                 wSetRoomCount = pRoomResponse.SuiteRoomAmt,
                 wDayOfStay = pRoomResponse.DateOffset,
-                wStartDate = pRoomResponse.CheckInDate,
-                wEndDate = pRoomResponse.CheckOutDate,
+                wStartDate = pRoomResponse.CheckInDate.GetValueOrDefault(),
+                wEndDate = pRoomResponse.CheckOutDate.GetValueOrDefault(),
                 wRemark = pRoomResponse.Remark,
                 wRepStatus = pRoomResponse.ResponseStatus ?? "P",
                 wStatus = pActionType == 'I' ? "A" : pRoomResponse.Status,

@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using System.Collections;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 namespace CRM.Booking.Helper {
@@ -59,6 +61,41 @@ namespace CRM.Booking.Helper {
                     fe.Margin = margin;
                 }
             }
+        }
+        #endregion
+
+        #region Auto ComboBox Filter
+        private static string GetText(DependencyObject obj) => (string)obj.GetValue(TextProperty);
+        private static void SetText(DependencyObject obj, string value) => obj.SetValue(TextProperty, value);
+        private static readonly DependencyProperty TextProperty = DependencyProperty.RegisterAttached("Text", typeof(string), typeof(ItemsControlUtils), new FrameworkPropertyMetadata((sender, e) => {
+            var itemsControl = sender as ItemsControl;
+            if (itemsControl != null)
+                OnTextChanged(itemsControl, e);
+        }));
+
+        public static IEnumerable GetItemsSource(DependencyObject obj) => (IEnumerable)obj.GetValue(ItemsSourceProperty);
+        public static void SetItemsSource(DependencyObject obj, IEnumerable value) => obj.SetValue(ItemsSourceProperty, value);
+        public static DependencyProperty ItemsSourceProperty = DependencyProperty.RegisterAttached("ItemsSource", typeof(IEnumerable), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(null, (sender, e) => {
+
+        }));
+
+        public static ISuggestionProvider GetProvider(DependencyObject obj) => (ISuggestionProvider)obj.GetValue(ProviderProperty);
+        public static void SetProvider(DependencyObject obj, ISuggestionProvider value) => obj.SetValue(ProviderProperty, value);
+        public static readonly DependencyProperty ProviderProperty = DependencyProperty.RegisterAttached("Provider", typeof(ISuggestionProvider), typeof(ItemsControlUtils));
+
+        private static void OnTextChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) {
+            var control = sender as ItemsControl;
+            (control as IContainItemStorage).Clear();
+            var provider = GetProvider(control);
+            var itemsSource = GetItemsSource(control);
+            if (provider == null)
+                control.ItemsSource = itemsSource;
+            else
+                control.ItemsSource = provider.GetSuggestions(itemsSource, (string)e.NewValue);
+        }
+
+        public interface ISuggestionProvider {
+            IEnumerable GetSuggestions(IEnumerable itemsSource, string filter);
         }
         #endregion
     }

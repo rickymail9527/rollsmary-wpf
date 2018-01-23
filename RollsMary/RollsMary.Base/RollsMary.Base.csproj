@@ -295,6 +295,7 @@
     <Compile Include="Model\TelebetGroupMarkerModel.cs" />
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
+    <Compile Include="Provider\AutoCompleteProvider.cs" />
     <Compile Include="Service References\BaseService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

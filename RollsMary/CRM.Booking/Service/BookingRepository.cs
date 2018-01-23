@@ -3379,9 +3379,9 @@ namespace CRM.Booking.Service {
         #endregion
 
         #region 部門酒店訂房管理
-        public GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt) {
+        public GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetRoomRequestSummaryLst(pRt);
+                return _client.GetDeptRoomRequestSummaryLst(pRt);
             }
         }
 
@@ -3436,11 +3436,6 @@ namespace CRM.Booking.Service {
         public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
             using (var _client = CreateClient()) {
                 return _client.GetDeptRequestRoomByRowId(pRt);
-            }
-        }
-        public GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt) {
-            using (var _client = CreateClient()) {
-                return _client.GetEventLstForCalendar(pRt);
             }
         }
         #endregion

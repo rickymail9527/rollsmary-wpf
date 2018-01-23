@@ -660,6 +660,7 @@ namespace CRM.Booking.ViewModel {
             __followUpDeptCodeKey = null;
             __fromDebitDtKey = null;
             __orderNoKey = null;
+            __serviceTypeKey = null;
             __paymentMethodKey = null;
             __refNoKey = null;
             __reqAgentCodeInKey = null;
@@ -674,6 +675,7 @@ namespace CRM.Booking.ViewModel {
                 __debitAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM2.wAgentCodeIn;
                 __travelAgencyRidKey = long.Parse(__spvm.UcList4VM.Key);
+                __serviceTypeKey = __spvm.UcList5VM.Key;
                 __paymentMethodKey = __spvm.UcList6VM.Key;
                 __orderNoKey = __spvm.wText2;
 

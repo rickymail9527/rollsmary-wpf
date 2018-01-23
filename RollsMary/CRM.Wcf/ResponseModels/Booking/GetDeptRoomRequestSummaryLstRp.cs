@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetEventLstForCalendarRp : BaseListRp {
+    public class GetDeptRoomRequestSummaryLstRp : BaseListRp {
         [DataMember]
-        public List<GetEventLstForCalendarResult> wLst { get; set; }
+        public List<GetDeptRoomRequestSummaryLstResult> wLst { get; set; }
     }
 }

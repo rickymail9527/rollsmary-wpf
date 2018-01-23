@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Globalization;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -71,6 +73,18 @@ namespace CRM.Booking.Helper {
         private static void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
             e.Handled = !GetIsPreviewMouseWheelEnabled(sender as DependencyObject);
         }
+        #endregion
+
+        #region 日期格式
+        public static string GetStringFormat(DependencyObject obj) => (string)obj.GetValue(StringFormatProperty);
+        public static void SetStringFormat(DependencyObject obj, string value) => obj.SetValue(StringFormatProperty, value);
+        public static readonly DependencyProperty StringFormatProperty = DependencyProperty.RegisterAttached("StringFormat", typeof(string), typeof(CalendarUtils), new FrameworkPropertyMetadata((sender, e) => {
+            var newValue = (string)e.NewValue;
+            if (!string.IsNullOrWhiteSpace(newValue)) {
+                Thread.CurrentThread.CurrentCulture = (CultureInfo)Thread.CurrentThread.CurrentCulture.Clone();
+                Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern = newValue;
+            }
+        }));
         #endregion
     }
 }

@@ -300,6 +300,7 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="CalendarStyle" Value="{StaticResource DatePickerCalendarStyle}" />
         <Setter Property="util:CalendarUtils.AutoSetCursorPosition" Value="True" />
+        <Setter Property="util:CalendarUtils.StringFormat" Value="yyyy-MM-dd"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DatePicker}">
@@ -315,7 +316,27 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="PART_TextBox" Text="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType=DatePicker}, StringFormat='yyyy-MM-dd'}" />
+                            <DatePickerTextBox x:Name="PART_TextBox" FocusVisualStyle="{x:Null}">
+                                <DatePickerTextBox.Template>
+                                    <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                                        <Grid>
+                                            <ContentControl
+                                                x:Name="PART_Watermark"
+                                                VerticalAlignment="Center"
+                                                Focusable="False"
+                                                IsHitTestVisible="False"
+                                                Opacity="0" />
+                                            <ScrollViewer x:Name="PART_ContentHost">
+                                                <ScrollViewer.Template>
+                                                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                                        <ScrollContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                                                    </ControlTemplate>
+                                                </ScrollViewer.Template>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </DatePickerTextBox.Template>
+                            </DatePickerTextBox>
                             <ToggleButton
                                 x:Name="PART_Button"
                                 Grid.Column="1"
