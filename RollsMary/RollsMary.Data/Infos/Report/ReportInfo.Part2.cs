@@ -1229,12 +1229,12 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptGamblingIOUResult> GetRptGamblingIOU(string pAgentCodeIn, string pBorrower, DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
-            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn) {
+        public List<GetRptGamblingIOUResult> GetRptGamblingIOU(DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
+            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn, string pAgentCodeIn, string pBorrower) {
             List<GetRptGamblingIOUResult> _rtnList = new List<GetRptGamblingIOUResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptGamblingIOU(pAgentCodeIn, pBorrower, pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn).ToList();
+                    _rtnList = _dc.GetRptGamblingIOU(pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn, pAgentCodeIn, pBorrower).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptGamblingIOU", _ex);

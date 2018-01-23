@@ -48,7 +48,7 @@ namespace RollsMary.Data.Infos.Report {
                 //else if (__wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Any()) {
                 //    pCompaniesStr = __wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).First().wCName;
                 //}
-                List<GetRptGamblingIOUResult> _lst = _info.GetRptGamblingIOU(pAgentCodeIn, pBorrower, pFDate, pTDate, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn);
+                List<GetRptGamblingIOUResult> _lst = _info.GetRptGamblingIOU(pFDate, pTDate, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn, pAgentCodeIn, pBorrower);
                 // IQueryable<vwIOUTran> _lst = __wcf.GetVwIOUTranByCageByFilter(pAllLevelAgentCodeIn, pStatus, pFDate, pTDate, pCompNo, pRefNo, pLineGrp, pIOUType);
                 _lst = _lst.OrderByDescending(q => q.wCurDateTime).ToList();
 

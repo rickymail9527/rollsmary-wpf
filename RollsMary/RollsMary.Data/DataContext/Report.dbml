@@ -10981,8 +10981,6 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetRptGamblingIOU" Method="GetRptGamblingIOU">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pBorrower" Type="System.String" DbType="NVarChar(30)" />
     <Parameter Name="pCurDateFrom" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pCurDateTo" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -10990,6 +10988,8 @@
     <Parameter Name="pCompLocation" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pCompLocationGrp" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pBorrower" Type="System.String" DbType="NVarChar(30)" />
     <ElementType Name="GetRptGamblingIOUResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
