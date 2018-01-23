@@ -2824,26 +2824,26 @@
     <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
     <Parameter Name="pMsg" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
     <ElementType Name="GetIOUTranForRoveRefNoResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
       <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPendingAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wPenaltyRtnAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wBindingType" Type="System.String" DbType="VarChar(8)" CanBeNull="true" />
-      <Column Name="wCreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wBindingType" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="wCreditDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wCheckOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wOrgDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUserName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wRoveRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wRoveRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

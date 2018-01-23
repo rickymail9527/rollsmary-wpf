@@ -40327,7 +40327,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 	public partial class GetIOUTranForRoveRefNoResult
 	{
 		
-		private System.Nullable<long> _RowID;
+		private long _RowID;
 		
 		private string _wCageCName;
 		
@@ -40353,7 +40353,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private string _wBindingType;
 		
-		private System.Nullable<int> _wCreditDay;
+		private int _wCreditDay;
 		
 		private System.Nullable<System.DateTime> _wCheckOutDateTime;
 		
@@ -40363,7 +40363,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		
 		private string _wUserName;
 		
-		private System.Nullable<System.DateTime> _wDate;
+		private System.DateTime _wDate;
 		
 		private string _wRoveRefNo;
 		
@@ -40373,8 +40373,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
 		{
 			get
 			{
@@ -40453,7 +40453,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
 			get
@@ -40469,7 +40469,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBorrower", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBorrower", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
 		public string wBorrower
 		{
 			get
@@ -40485,7 +40485,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
 		public string wCurrCode
 		{
 			get
@@ -40549,7 +40549,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranType", DbType="VarChar(5)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
 		public string wTranType
 		{
 			get
@@ -40565,7 +40565,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBindingType", DbType="VarChar(8)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBindingType", DbType="VarChar(8) NOT NULL", CanBeNull=false)]
 		public string wBindingType
 		{
 			get
@@ -40581,8 +40581,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditDay", DbType="Int")]
-		public System.Nullable<int> wCreditDay
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditDay", DbType="Int NOT NULL")]
+		public int wCreditDay
 		{
 			get
 			{
@@ -40661,8 +40661,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wDate
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
 		{
 			get
 			{
@@ -40677,7 +40677,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoveRefNo", DbType="VarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoveRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wRoveRefNo
 		{
 			get
