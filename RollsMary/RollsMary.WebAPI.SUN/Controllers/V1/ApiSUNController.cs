@@ -4412,5 +4412,36 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         }
+
+        [HttpPost]
+        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    binding_tel = binding_tel.Replace(" ", "");
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _webApiInfo.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg);
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
     }
 }

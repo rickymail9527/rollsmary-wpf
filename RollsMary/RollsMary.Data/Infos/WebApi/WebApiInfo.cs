@@ -8655,7 +8655,21 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnLst;
         }
 
+        public List<SUN_SetBindingSunAppTelResult> SUN_SetBindingSunAppTel(string pAgentCodeIn, string pBindingSunAppTel, ref int? pErrCode, ref string pMsg) {
+            List<SUN_SetBindingSunAppTelResult> _rtnLst = new List<SUN_SetBindingSunAppTelResult>();
 
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnLst = _dc.SUN_SetBindingSunAppTel(pAgentCodeIn, pBindingSunAppTel, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception ex) {
+                pMsg = ex.Message;
+                AcsUtils.WriteEvtLog("SUN_SetBindingSunAppTel", ex);
+                throw new Exception(ex.Message);
+            }
+        }
 
 
 
