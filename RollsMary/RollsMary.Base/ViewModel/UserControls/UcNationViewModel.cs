@@ -635,12 +635,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             SelectedProvince = _tempProvinceLst.FirstOrDefault();
                             KeyPress("Enter,1");
                         } else {
-                            ClearValue(0);
+                            ClearValue(1);
                             if (!string.IsNullOrEmpty(wProvinceName))
                                 ShowMessage(DialogType.Warning, Lang.wProvince + Lang.global_msgInfoNotFound);
                         }
                     } else {
-                        ClearValue(0);
+                        ClearValue(1);
                         ShowMessage(DialogType.Warning, Lang.global_msgInfoPlsChoose + Lang.wCountry);
                     }
                     break;
@@ -654,12 +654,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             SelectedCity = _tempCityLst.FirstOrDefault();
                             KeyPress("Enter,2");
                         } else {
-                            ClearValue(1);
+                            ClearValue(2);
                             if (!string.IsNullOrEmpty(wCityName))
                                 ShowMessage(DialogType.Warning, Lang.wCity + Lang.global_msgInfoNotFound);
                         }
                     } else {
-                        ClearValue(1);
+                        ClearValue(2);
                         ShowMessage(DialogType.Warning, Lang.global_msgInfoPlsChoose + Lang.wProvince);
                     }
                     break;
