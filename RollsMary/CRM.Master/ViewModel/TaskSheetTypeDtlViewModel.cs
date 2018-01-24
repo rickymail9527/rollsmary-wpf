@@ -127,7 +127,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = ' ',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
                 ObservableCollection<Option> _taskSheetTypeList = new ObservableCollection<Option>();
@@ -209,7 +210,8 @@ namespace CRM.Master.ViewModel {
                         pStatus = ' ',
                         bLangCd = LoginInfo.wUsrSysLang,
                         bPageNum = 1,
-                        bPageSize = 999
+                        bPageSize = 999,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
                     if (_u != null && _u.wRecordCount > 0) {
@@ -262,7 +264,7 @@ namespace CRM.Master.ViewModel {
         private void LoadData() {
             this.wIsEnabled = ParamIn.bActionType != ActionType.UPDATE;
 
-            GetTaskSheetTypeRt rt = new GetTaskSheetTypeRt();
+            GetTaskSheetTypeRt rt = new GetTaskSheetTypeRt() { bIp = LoginInfo.wCurrentIp };
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 GetTaskSheetTypeLstResult _taskSheetTypeLstResult = ParamIn.bData as GetTaskSheetTypeLstResult;
                 _oldTaskSheetTypeLstResult = ParamIn.bData as GetTaskSheetTypeLstResult;
@@ -270,7 +272,8 @@ namespace CRM.Master.ViewModel {
                 if (_taskSheetTypeLstResult != null) {
                     GetTaskSheetTypeRt _rt = new GetTaskSheetTypeRt {
                         pDepartmentCode = _taskSheetTypeLstResult.wDepartmentCode,
-                        pCode = _taskSheetTypeLstResult.wCode
+                        pCode = _taskSheetTypeLstResult.wCode,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     GetTaskSheetTypeRp _u = _repository.GetTaskSheetType(_rt);
                     if (_u.msg == "OK") {
@@ -318,7 +321,7 @@ namespace CRM.Master.ViewModel {
                 wStatus = TaskSheetTypeResult.wStatus
             };
 
-            SetTaskSheetTypeRp _rtn = await _repository.SetTaskSheetTypeAsync(new SetTaskSheetTypeRt { pLst = new SetTaskSheetTypeResult[] { _setTaskSheetTypeResult } }, ParamIn.bActionType);
+            SetTaskSheetTypeRp _rtn = await _repository.SetTaskSheetTypeAsync(new SetTaskSheetTypeRt { bIp = LoginInfo.wCurrentIp, pLst = new SetTaskSheetTypeResult[] { _setTaskSheetTypeResult } }, ParamIn.bActionType);
             if (_rtn.msg == "OK") {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 base.Run_CloseCommand();

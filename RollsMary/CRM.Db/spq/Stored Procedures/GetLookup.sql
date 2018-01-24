@@ -14,6 +14,8 @@ AS
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
         SET NOCOUNT ON;
+        IF @@trancount = 0
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
 	
     -- Insert statements for procedure here
         WITH    tResult

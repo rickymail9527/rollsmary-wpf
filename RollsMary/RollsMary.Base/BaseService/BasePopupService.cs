@@ -1,12 +1,15 @@
 ﻿using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Model.Messages;
+using RollsMary.Base.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -57,6 +60,14 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public bool CreatePopup(Type pViewType, string pRtnToken, ModelBase pParam, bool IsPopupButton = false, ActionType pActionType = ActionType.NONE, bool IsPopupAutoLocation = true, bool IsPassAuthorized = true, bool IsPopupFullScreen = false, ScrollBarVisibility pScrollBarVisibility = ScrollBarVisibility.Auto) {
+            if (pViewType == typeof(RollsMary.Base.View.Popup.PopupIVRView)) {
+                if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid) && SysInfo.CiscoIn.IsWaitingIVR)
+                    || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid) && SysInfo.CiscoOut.IsWaitingIVR)) {
+                    ShowMessage(DialogType.Warning, "IVR in progress");
+                    return false;
+                }
+            }
+
             bool _rtnResult = true;
 
             if (pViewType != typeof(View.Popup.PopupActionByView) && pViewType != typeof(View.Popup.PopupUserCardReaderView)) {
@@ -406,14 +417,14 @@ namespace RollsMary.Base.ViewModel {
                 IsPopupAutoLocation = false,
                 pScrollBarVisibility = ScrollBarVisibility.Disabled,
                 IsPopupFullScreen = false,
-                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn}
+                pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
             });
 
         }
 
         public void CreatePopup_List(PopupListModel pListModel) {
-            Messenger.Default.Send(new Model.FunctionMessage {
-                pViewType = typeof(View.Popup.PopupListView),
+            Messenger.Default.Send(new FunctionMessage {
+                pViewType = typeof(PopupListView),
                 pRtnToken = "",
                 pParam = pListModel,
                 pAuthorized = Authorized,
@@ -429,7 +440,7 @@ namespace RollsMary.Base.ViewModel {
             GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = pGuid });
 
             if (_rp.wRecordCount > 0) {
-                CreatePopup(typeof(View.Popup.PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new ObservableCollection<GetTransferAllTranResult>(_rp.wLst), bGuid = pGuid, bType = pType }, true);
+                CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new ObservableCollection<GetTransferAllTranResult>(_rp.wLst), bGuid = pGuid, bType = pType }, true);
 
                 //var _GridView = new GridView();
                 //GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate };
@@ -493,8 +504,8 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public void CreatePopup_DevGrid(PopupDevGridModel pDevGridModel) {
-            Messenger.Default.Send(new Model.FunctionMessage {
-                pViewType = typeof(View.Popup.PopupDevGridView),
+            Messenger.Default.Send(new FunctionMessage {
+                pViewType = typeof(PopupDevGridView),
                 pRtnToken = "",
                 pParam = pDevGridModel,
                 pAuthorized = Authorized,
@@ -508,7 +519,7 @@ namespace RollsMary.Base.ViewModel {
 
         public void CreatePopup_DevTreeList(PopupDevGridModel pDevGridModel) {
             Messenger.Default.Send(new Model.FunctionMessage {
-                pViewType = typeof(View.Popup.PopupDevTreeListView),
+                pViewType = typeof(PopupDevTreeListView),
                 pRtnToken = "",
                 pParam = pDevGridModel,
                 pAuthorized = Authorized,
@@ -524,7 +535,7 @@ namespace RollsMary.Base.ViewModel {
             GetAgentLabelRp _u = _repository.GetAgentLabel(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = "AGENTSUMMARY", pLang = "zh-TW" });
 
             if (_u.wRecordCount > 0 || AgentRemarkList.Length > 0) {
-                CreatePopup(typeof(View.Popup.PopupRemarkView), string.Empty, new ModelBase() { bData = AgentRemarkList, bAgentCodeIn = wAgentCodeIn });
+                CreatePopup(typeof(PopupRemarkView), string.Empty, new ModelBase() { bData = new AgentRemarkPopupMessage() { AgentRemarkHisLst = AgentRemarkList.ToList(), AgentLabelList = _u.wLst.ToList() }, bAgentCodeIn = wAgentCodeIn });
             }
         }
 

@@ -23,6 +23,8 @@ namespace RollsMary.Agent.Service {
 
         GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt);
         Task<GetAgentSummaryRp> GetAgentSummary(GetAgentSummaryRt pRt);
+
+        Task<GetAgentSummary_RollingLvRp> GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt);
         Task<GetAgentFollowGroupDetailRp> GetAgentFollowGroupDetail(string pAgentCodeIn);
         Task<GetAgentByAgentCodeRp> GetAgentByAgentCode(GetAgentByAgentCodeRt pRt);
         Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt);
@@ -314,6 +316,10 @@ namespace RollsMary.Agent.Service {
 
         GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
 
+        Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize);
 
+        Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID);
+
+        Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync();
     }
 }

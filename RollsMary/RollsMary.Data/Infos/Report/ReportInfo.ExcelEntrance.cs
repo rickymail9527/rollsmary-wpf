@@ -394,6 +394,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 開戶問卷調查結果報表(RACCQUEFORMSUM)
+                case "RACCQUEFORMSUM":
+                    _rpt = new ExRptAccQueFormDataSum(__valCollect);
+                    break;
+                #endregion
+
                 #region 
 
                 // 身份重計報表                           --ok
@@ -415,6 +421,10 @@ namespace RollsMary.Data.Infos {
                 // 用戶監察表-->User Enquiry Record Log (enquiry which agent)
                 case "RUSERENQUIRYLOGRPT":
                     _rpt = new ExRptUserEnquiryLog(__valCollect);
+                    break;
+
+                case "RROLLTRANNATIONLOGRPT":
+                    _rpt = new ExRptRollTranNationLog(__valCollect);
                     break;
                 #endregion Grp_Record_Log
 
@@ -1149,6 +1159,25 @@ namespace RollsMary.Data.Infos {
                 case "ExMDShiftUsrTemplate":
                     _rpt = new ExMDShiftUsrTemplate(__valCollect);
                     break;
+
+                #region 博彩信貸日誌
+                case "RRPTGAMBLINGIOU":
+                    _rpt = new ExRptGamblingIOU(__valCollect);
+                    break;
+                #endregion
+
+                #region 場面數修改明細報表(PLACEDTLCHGRPT)
+                // 場面數修改明細報表
+                case "PLACEDTLCHGRPT":
+                    _rpt = new ExRptPlaceDtlChange(__valCollect);
+                    //  _rtnArr = ExportRptFollower(pIsReturnStream);
+                    break;
+                #endregion
+
+                case "RMARKERIOULOANDAYRPT":
+                    _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);
+                    break;
+
 
                 default:
                     //PrintTest("Error Param");

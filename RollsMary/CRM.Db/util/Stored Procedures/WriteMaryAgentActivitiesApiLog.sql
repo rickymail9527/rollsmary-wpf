@@ -7,7 +7,7 @@
 */
 	--@pTableName VARCHAR(30),
     @pBookingRid  BIGINT,
-	@pBookingType VARCHAR(30) --@pBookingType='eGift'時,從wTableName = 'eGift'取值
+	@pBookingType VARCHAR(30) --@pBookingType='eGift'時,從wTableName = 'eGift'取值, @pBookingType='eContactTranParticipant'時,從eContactTranParticipant取值
 )AS
 BEGIN
 	SET NOCOUNT ON;
@@ -36,6 +36,12 @@ BEGIN
 			SELECT @sAgentCodeIn = eb.wReqAgentCodeIn 
 					FROM [CRM].[dbo].[eGift] AS eb 
 					WHERE eb.RowID = @pBookingRid;			
+		END
+		ELSE IF( @pBookingType='eContactTranParticipant')
+		BEGIN
+			SELECT @sAgentCodeIn = ctp.wAgentCodeIn
+				FROM [CRM].[dbo].[eContactTranParticipant] AS ctp
+				WHERE ctp.RowID = @pBookingRid;
 		END
 		ELSE
 		BEGIN
@@ -82,6 +88,10 @@ BEGIN
 								'CRM_TRIP',
 								'5'
 							);
+		END
+		ELSE
+		BEGIN
+			PRINT('[fnIsMDAgent]=false')
 		END
 
 		IF @sBeginTranCount = 0  AND @@trancount > 0

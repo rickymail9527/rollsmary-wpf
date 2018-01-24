@@ -56,6 +56,8 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.CRM_STR_ENDPOINT = App.GetWebConfigValue("CRM_EndPointAddress");
             SysInfo.OP_STR_ENDPOINT = App.GetWebConfigValue("OP_EndPointAddress");
 
+            SysInfo.USE_HTTPS = App.GetWebConfigValue("UseHttps") == "true";
+
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
             string _appLang = string.IsNullOrEmpty(App.GetWebConfigValue("AppLang")) ? "zh-TW" : App.GetWebConfigValue("AppLang");
@@ -104,8 +106,7 @@ namespace RollsMary.Core.ViewModel {
                 GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
-                //GetServiceCounter();
-            } catch (Exception) {
+            } catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
                 VisErrLogin = Visibility.Visible;
@@ -609,6 +610,9 @@ namespace RollsMary.Core.ViewModel {
             DomainID = Environment.UserName;
 
             LoginInfo.wMachineName = Environment.MachineName;
+            try {
+                LoginInfo.wCurrentIp = Utils.GetLocalIPAddress();
+            } catch { }
             if (!string.IsNullOrEmpty(DomainName) && !string.IsNullOrEmpty(DomainID)) {
                 wUserID = DomainID;
                 isVisUserIDTips = Visibility.Collapsed;
@@ -946,17 +950,19 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetServiceCounter() {
-            GetServiceCounterRp _u = __repository.GetServiceCounter();
-            if (_u.msg == "OK") {
-                if (_u.wLst != null) {
-                    _ServiceCounter = _u.wLst.ToList();
-                    BindServiceCounter = _ServiceCounter.Where(q => q.wRollexCompNo == wCompNo).ToList();
-                    SysInfo.mServiceCounter = new List<mServiceCounterModel>();
-                    _u.wLst.ToList().ForEach(e => SysInfo.mServiceCounter.Add(e.CastWithPropertyNames<Share.Models.mServiceCounterModel>()));
+            try {
+                GetServiceCounterRp _u = __repository.GetServiceCounter();
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null) {
+                        _ServiceCounter = _u.wLst.ToList();
+                        BindServiceCounter = _ServiceCounter.Where(q => q.wRollexCompNo == wCompNo).ToList();
+                        SysInfo.mServiceCounter = new List<mServiceCounterModel>();
+                        _u.wLst.ToList().ForEach(e => SysInfo.mServiceCounter.Add(e.CastWithPropertyNames<Share.Models.mServiceCounterModel>()));
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
                 }
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
-            }
+            } catch { }
         }
 
         private void GetLookup() {
@@ -977,16 +983,18 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetCRMDBLookup() {
-            GetCRMDBLookupRp _u = __repository.GetCRMDBLookUp(new GetCRMDBLookupRt() { pLang = LoginInfo.wUsrSysLang });
-            List<mCRMLookupModel> _convertList = new List<mCRMLookupModel>();
-            if (_u.msg == "OK") {
-                if (_u.wLst != null)
-                    _u.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<mCRMLookupModel>()));
-            } else {
-                MessageBox.Show(Lang.global_msgFail + "\n" + _u.msg);
-            }
+            try {
+                GetCRMDBLookupRp _u = __repository.GetCRMDBLookUp(new GetCRMDBLookupRt() { pLang = LoginInfo.wUsrSysLang });
+                List<mCRMLookupModel> _convertList = new List<mCRMLookupModel>();
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null)
+                        _u.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<mCRMLookupModel>()));
+                } else {
+                    MessageBox.Show(Lang.global_msgFail + "\n" + _u.msg);
+                }
 
-            SysInfo.mCRMDBLookup = _convertList;
+                SysInfo.mCRMDBLookup = _convertList;
+            } catch { }
         }
 
         private void GetAccessCode() {

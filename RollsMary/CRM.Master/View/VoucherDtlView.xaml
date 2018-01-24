@@ -85,7 +85,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=SellingCounterSuggestionProvider}"
-                                Text=""
+                                Text="{Binding CounterName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding
@@ -125,7 +125,7 @@
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
                                 Provider="{StaticResource ResourceKey=LineGrpSuggestionProvider}"
-                                Text=""
+                                Text="{Binding LineGrpName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>
                                     <Binding

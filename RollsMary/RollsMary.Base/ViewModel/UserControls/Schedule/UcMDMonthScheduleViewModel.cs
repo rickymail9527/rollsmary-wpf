@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using DevExpress.XtraScheduler;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using System;
 using System.Collections.Generic;
@@ -10,15 +11,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public override void Cleanup() {
 
             base.Cleanup();
-
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
-
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDMonthScheduleViewModel>(TypeKey);
         }
 
         public UcMDMonthScheduleViewModel() {
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<MDMthSchedulerSelectionChangedMessage>(this, OnSelectionChangedMessage);
+
+        }
+
+        public override void Preload() {
+            base.Preload();
         }
 
 
@@ -49,6 +50,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsFrmCalendar, ref _IsFrmCalendar, value); }
         }
 
+        private bool _IsDateDicClear = true;
+        public bool IsDateDicClear {
+            get { return _IsDateDicClear; }
+            set { Set(() => IsDateDicClear, ref _IsDateDicClear, value); }
+        }
+
         private Dictionary<DateTime, int> _DateDic;
 
         public Dictionary<DateTime, int> DateDic {
@@ -75,14 +82,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => SelectionColor, ref _SelectionColor, value);
                 if (_SelectionColor == "#FFFFFF") {
                     SelectionOpacity = 0;
-                    if (_DateDic != null) {
+                    if (_DateDic != null && IsDateDicClear) {
                         _DateDic.Clear();
                     }
+                    IsDateDicClear = true;
                 } else {
                     SelectionOpacity = 0.7;
                 }
             }
         }
+        public string BaseParentTypeKey { get; set; }
 
         private double _SelectionOpacity = 0;
         public double SelectionOpacity {
@@ -90,16 +99,29 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => SelectionOpacity, ref _SelectionOpacity, value); }
         }
 
+        //Used to disable horizontal scroll bar
+        private TimeInterval _limitInterval = new TimeInterval() { Start = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1), End = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddMonths(1).AddDays(-1) };
+        public TimeInterval LimitInterval {
+            get { return _limitInterval; }
+            set { Set(() => LimitInterval, ref _limitInterval, value); }
+        }
 
         #endregion
 
         private void StartChangedMessage() {
             if (!_IsFrmCalendar) {
                 StartTimeChangedSendMessage(true);
+            } else {
+                //Used to disable horizontal scroll bar
+                LimitInterval = new TimeInterval() { Start = StartTime, End = new DateTime(StartTime.Year, StartTime.Month, 1).AddMonths(1).AddDays(-1) };
             }
 
         }
 
+        /// <summary>
+        /// XAML測試用
+        /// </summary>
+        /// <param name="param"></param>
         private void OnTextFocusCommand(object param) {
             if (param != null) {
                 DateTime _dateSelected = new DateTime();
@@ -111,29 +133,31 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 }
 
-                OnSelectionChanged(_dateSelected);
+                OnSelectionChanged(_dateSelected, Guid.NewGuid());
             }
 
 
         }
 
-        private void OnSelectionChanged(DateTime _dt) {
+        private void OnSelectionChanged(DateTime _dt, Guid pGuid) {
             if (DateDic == null) {
                 DateDic = new Dictionary<DateTime, int>();
             }
             if (DateDic.ContainsKey(_dt)) {
                 //已經點擊過一次,需要查詢當月的數據
                 DateDic.Clear();
-                StartTimeChangedSendMessage(false);
                 SelectionColor = "#FFFFFF";
+                StartTimeChangedSendMessage(false);
+
             } else {
                 if (DateDic != null) {
                     DateDic.Clear();
                 }
                 DateDic.Add(_dt, 1);
-                //查詢當天的數據
-                SingleDateSendMessage(_dt);
                 SelectionColor = "#C4D3F1";
+                //查詢當天的數據
+                SingleDateSendMessage(_dt, pGuid);
+
             }
         }
 
@@ -142,18 +166,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
         }
 
-        private void SingleDateSendMessage(DateTime dt) {
-            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt };
+        private void SingleDateSendMessage(DateTime dt, Guid pGuid) {
+            UcMDMonthScheduleSingleDateSelectedMessage _message = new UcMDMonthScheduleSingleDateSelectedMessage() { pCurrDate = dt, pGuid = pGuid, pBaseParentTypeKey = this.BaseParentTypeKey };
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
         }
 
-        private void OnSelectionChangedMessage(MDMthSchedulerSelectionChangedMessage _message) {
-            if (_message != null) {
-                OnSelectionChanged(_message.wStartDate);
+
+        public void LoadSelectionChanged(DateTime _start, Guid pGuid) {
+            OnSelectionChanged(_start, pGuid);
+        }
+
+        public void CancleMultiSelected() {
+            if (DateDic != null) {
+                DateDic.Clear();
             }
-
-
+            SelectionColor = "#FFFFFF";
         }
 
 

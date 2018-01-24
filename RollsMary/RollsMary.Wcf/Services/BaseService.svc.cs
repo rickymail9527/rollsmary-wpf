@@ -11,7 +11,6 @@ using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
 using System;
-using System.Data.Linq;
 using System.ServiceModel;
 
 
@@ -98,6 +97,23 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mAgentData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pRt) {
+            GetAgentFurtherInfoByAgentCodeUCRp _rp = new GetAgentFurtherInfoByAgentCodeUCRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.mAgentFurtherData = _info.GetAgentFurtherInfoByAgentCodeUC(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.mAgentFurtherData = null;
             }
 
             return _rp;
@@ -296,12 +312,12 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
+                //if (_rp.wLst.Count > 0) {
+                //foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //    Binary bin = wResult.wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
+                //}
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -321,10 +337,10 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    Binary bin = _rp.wLst[0].wFileData;
-                    _rp.wByteFileLst.Add(bin.ToArray());
-                }
+                //if (_rp.wLst.Count > 0) {
+                //    Binary bin = _rp.wLst[0].wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -1995,6 +2011,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentMeetUpV2Rp GetAgentMeetUpV2(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentMeetUpV2Rp _rp = new GetAgentMeetUpV2Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentMeetUpV2(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         public GetAgentPreferenceAndInterestRp GetAgentPreferenceAndInterest(GetAgentCRMBarByKeyRt pRt) {
             GetAgentPreferenceAndInterestRp _rp = new GetAgentPreferenceAndInterestRp();
 
@@ -2029,6 +2062,73 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SUNCRM_GetAgentScheduleByDateRp SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt) {
+            SUNCRM_GetAgentScheduleByDateRp _rp = new SUNCRM_GetAgentScheduleByDateRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.SUNCRM_GetAgentScheduleByDate(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public SUNCRM_GetAgentActivityDateRp SUNCRM_GetAgentActivityDate(SUNCRM_GetAgentActivityDateRt pRt) {
+            SUNCRM_GetAgentActivityDateRp _rp = new SUNCRM_GetAgentActivityDateRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.SUNCRM_GetAgentActivityDate(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentPreferenceAndInterestV2_MasterRp GetAgentPreferenceAndInterestV2_Master() {
+            GetAgentPreferenceAndInterestV2_MasterRp _rp = new GetAgentPreferenceAndInterestV2_MasterRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentPreferenceAndInterestV2_Master(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentPreferenceAndInterestV2_DetailsRp _rp = new GetAgentPreferenceAndInterestV2_DetailsRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wData = _info.GetAgentPreferenceAndInterestV2_Details(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
 
         public OnlyMsgRp_Base PostIpad3BO(PostIpad3BORt pRt) {
 
@@ -2205,7 +2305,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public GetAgentSummaryPhotoRp GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rp = new GetAgentSummaryPhotoRp();
 
             string _msg = String.Empty;
@@ -2217,14 +2317,6 @@ namespace RollsMary.Wcf.Services {
 
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
-                byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetAgentSummaryPhotoResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
 
             } catch (Exception _ex) {
 
@@ -2529,6 +2621,37 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.wLst = null;
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+
+        public GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt) {
+            GetCheckIVRRp _rp = new GetCheckIVRRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetCheckIVR(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rp = new GetDocumentByGuidRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetDocumentByGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             return _rp;
         }

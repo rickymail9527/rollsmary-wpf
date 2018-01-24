@@ -12,8 +12,15 @@
     [wUpdDt]       DATETIME2 (7)   NOT NULL,
     [wUpdBy]       BIGINT          NOT NULL,
     [wStockInQty]  INT             CONSTRAINT [DF_ePurchaseDtl_wStockInQty] DEFAULT ((0)) NOT NULL,
+    [wValidDate]   DATETIME2 (7)   NULL,
     CONSTRAINT [PK_ePurchaseDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
+
+
 
 
 

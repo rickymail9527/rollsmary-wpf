@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using WpfControls.Editors;
 
 namespace CRM.Share.Provider {
@@ -11,11 +12,17 @@ namespace CRM.Share.Provider {
     public class ServiceCounterSuggestionProvider : ISuggestionProvider {
 
         public ServiceCounterSuggestionProvider() {
-            List<Option> _serviceCountList = new List<Option>();
-            if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                foreach (mServiceCounterModel result in SysInfo.mServiceCounter.ToList())
-                    _serviceCountList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wName.Trim(), Key = result.RowID.ToString() });
-            }
+            this.LoadData();
+        }
+
+        private async void LoadData() {
+            var _serviceCountList = new List<Option>();
+            await Task.Factory.StartNew(() => {
+                if (SysInfo.mServiceCounter?.Count > 0) {
+                    _serviceCountList.AddRange(SysInfo.mServiceCounter.Select(result => new Option { Title = result.wCode.Trim() + " - " + result.wName.Trim(), Key = result.RowID.ToString() }));
+                }
+            });
+
             ServiceCounterList = _serviceCountList;
         }
 

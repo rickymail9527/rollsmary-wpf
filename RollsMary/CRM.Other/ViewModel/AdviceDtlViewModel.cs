@@ -165,6 +165,13 @@ namespace CRM.Other.ViewModel {
                 Set(() => SelectedAdviceStatus, ref _SelectedAdviceStatus, value);
             }
         }
+        private string _deptCdName;
+        public string DeptCdName {
+            get { return this._deptCdName; }
+            set {
+                Set(() => DeptCdName, ref _deptCdName, value);
+            }
+        }
 
         private long _AdviceRid;
         public long AdviceRid {
@@ -233,7 +240,7 @@ namespace CRM.Other.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -314,7 +321,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetAdviceRt _rt = new GetAdviceRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAdviceRp _u = await _repository.GetAdviceAsync(_rt);
                 if (_u.msg == "OK") {
@@ -360,6 +368,22 @@ namespace CRM.Other.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //收集部門
+            if (SelectedDeptCd == null) {
+                if (!string.IsNullOrWhiteSpace(DeptCdName) && ReceivedDeptCdLst != null && ReceivedDeptCdLst.Count > 0) {
+                    if (ReceivedDeptCdLst.Where(obj => obj.Title == DeptCdName).ToList().Count == 0) {
+                        DeptCdName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCollectDeptCd)));
+                        return false;
+                    } else {
+                        SelectedDeptCd = ReceivedDeptCdLst.Where(dl => dl.Title == DeptCdName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DeptCdName) && (ReceivedDeptCdLst == null || ReceivedDeptCdLst.Count == 0)) {
+                    DeptCdName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wCollectDeptCd)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(AdviceResultData.wAim)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wSubject)));
                 return false;
@@ -407,6 +431,7 @@ namespace CRM.Other.ViewModel {
 
                 SetAdviceRt _rt = new SetAdviceRt();
                 GetAdviceResult[] _lst = new GetAdviceResult[1];
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _lst[0] = AdviceResultData;
                 _rt.pLst = _lst;
                 SetAdviceRp _rp = _repository.SetAdvice(_rt, ParamIn.bActionType);

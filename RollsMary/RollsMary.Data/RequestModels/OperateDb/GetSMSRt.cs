@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using System.Collections.Generic;
 
 namespace RollsMary.Data.RequestModels.OperateDb {
 
@@ -51,5 +50,8 @@ namespace RollsMary.Data.RequestModels.OperateDb {
 
         [DataMember]
         public string pStatus { get; set; }
+
+        [DataMember]
+        public string pRefNo { get; set; }
     }
 }

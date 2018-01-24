@@ -220,7 +220,8 @@ namespace CRM.Master.ViewModel {
             GetRoomAllotmentRt _getRoomAllotmentRt = new GetRoomAllotmentRt() {
                 pStatus = ' ',
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetRoomAllotmentRp roomAllotmentmentLst = __repository.GetRoomAllotment(_getRoomAllotmentRt);
             if (roomAllotmentmentLst.wLst != null && roomAllotmentmentLst.wLst.Any(r => r.wCode == RoomAllotmentResultData.wCode && r.wName == RoomAllotmentResultData.wName && r.RowID != RoomAllotmentResultData.RowID && r.wStatus != 'T')) {
@@ -256,6 +257,7 @@ namespace CRM.Master.ViewModel {
                     actionResult.pServiceCounterAllotmentResult = ServiceCounterResultData.ToArray();
 
                 ActionRoomAllotRt _rt = new ActionRoomAllotRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -342,6 +344,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionRoomAllotRt _rt = new ActionRoomAllotRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -379,7 +382,8 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 GetRoomAllotmentServiceCounterRp _u = await __repository.GetRoomAllotmentServiceCounterAsync(new GetRoomAllotmentServiceCounterRt {
-                    pRoomAllotmentNameRid = lpRoomAllotmentNameRid
+                    pRoomAllotmentNameRid = lpRoomAllotmentNameRid,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {

@@ -467,6 +467,19 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentSummary_RollingLvRp> GetAgentSummary_RollingLv(GetAgentSummary_RollingLvRt pRt) {
+            GetAgentSummary_RollingLvRp _rtn = new GetAgentSummary_RollingLvRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentSummary_RollingLvAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentFollowGroupDetailRp> GetAgentFollowGroupDetail(string pAgentCodeIn) {
             GetAgentFollowGroupDetailRp _rtn = new GetAgentFollowGroupDetailRp();
             using (var _client = CreateClient()) {
@@ -2777,6 +2790,48 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize) {
+            SetDocument_AgentRp _rtn = new SetDocument_AgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (pSetDocumentRt.pDocumentModel.Any()) {
+                        if (pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt != null) {
+                            if (_fileExt.Contains(pSetDocumentRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()))
+                                pSetDocumentRt.pByteFile = Share.Utils.ResampleJPG(pSetDocumentRt.pByteFile, imgSize);
+                        }
+                    }
+                    _rtn = await _client.SetDocument_AgentAsync(pSetDocumentRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
 
+            return _rtn;
+        }
+
+        public async Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID) {
+            GetDocumentByIdRp _rp = new GetDocumentByIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetDocumentByIdAsync(pRowID);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync() {
+            GetImagesWithoutThumbRp _rp = new GetImagesWithoutThumbRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetImagesWithoutThumbAsync();
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

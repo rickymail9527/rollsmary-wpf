@@ -227,7 +227,7 @@
 
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="50,0,0,0" DockPanel.Dock="Left">
-                          
+
                                 <Button
                                         Width="50"
                                         Margin="5,0,0,0"
@@ -242,8 +242,8 @@
                                                 Style="{StaticResource ButtonStyle_Global}"
                                                 ToolTipService.ToolTip="{x:Static lang:Lang.global_btnRefresh}"
                                                 Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    
-                                    
+
+
 
                                     <StackPanel Orientation="Horizontal">
 
@@ -284,7 +284,7 @@
                             </StackPanel>
 
 
-                            
+
 
                             <Button Style="{StaticResource ButtonStyle_PlaceShowCRM}" DockPanel.Dock="Right" Command="{Binding RightBarClickCommand}" Margin="1,0,1,0" />
 
@@ -295,6 +295,11 @@
                             <b:ListBoxEx ItemsSource="{Binding PlaceManagementTypeLst}"  SelectionMode="Single" SelectedIndex="0"
                                  SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding SelectedPlayType}"
                                  ItemContainerStyle="{StaticResource ListBoxItemPlaceTypeStyle}" b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True" DockPanel.Dock="Right" Cursor="Hand">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding DataContext.SearchCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
 
                             </b:ListBoxEx>
 
@@ -328,22 +333,21 @@
                     <Border BorderBrush="#347bcc" BorderThickness="0,0,0,2" Margin="0,5,0,5"></Border>
                 </DockPanel>
 
-                
+
                 <AdornerDecorator>
                     <DockPanel  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" LastChildFill="False">
-                        
-                        <!--<ScrollViewer  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="{Binding ScrollVecEnable}" ScrollViewer.CanContentScroll="True" MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">-->
+
                         <ScrollViewer  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True" MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
                             <DockPanel DockPanel.Dock="Top" LastChildFill="False" >
                                 <ItemsControl ItemsSource="{Binding CustomerLst}" HorizontalAlignment="Left" >
-                                    
+
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <!--<StackPanel Margin="0,0,0,10">-->
                                             <Grid  Margin="0,0,0,10">
-                                               
-                                                
+
+
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*" />
                                                     <RowDefinition Height="*" />
@@ -359,9 +363,9 @@
                                                 </Border>
 
                                                 <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Background="AliceBlue" Grid.Column="0" Grid.Row="1">
-                                                    
+
                                                     <Grid>
-                                                        
+
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="160" />
                                                             <ColumnDefinition Width="120" />
@@ -698,6 +702,7 @@
                                                     </Grid>
                                                 </Border>
 
+
                                                 <!--<ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  MaxHeight="{Binding wMaxHeight}" Grid.Column="0" Grid.Row="2">-->
                                                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                                                           Grid.Column="0" Grid.Row="2">
@@ -707,7 +712,7 @@
                                                                 <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Disabled">
                                                                     <!--<Setter Property="MaxHeight" Value="{Binding Path=ActualHeight, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />-->
                                                                     <!--<Setter Property="VerticalScrollBarVisibility" Value="Disabled" />-->
-                                                                    <Setter Property="MaxHeight" Value="500" />
+                                                                    <Setter Property="MaxHeight" Value="580" />
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Auto">
                                                                     <Setter Property="MaxHeight" Value="250" />
@@ -729,17 +734,17 @@
                                                                                 <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="False">
                                                                                     <Setter Property="BorderThickness" Value="0,0,0,1" />
                                                                                     <Setter Property="BorderBrush" Value="LightGray" />
-                                                                                    
+
                                                                                 </DataTrigger>
                                                                                 <DataTrigger Binding="{Binding GetRollTranInForPlaceByCageV2Data.wIsSelected}" Value="True">
-                                                                                    
+
                                                                                     <Setter Property="BorderThickness" Value="1" />
                                                                                     <Setter Property="BorderBrush">
                                                                                         <Setter.Value>
                                                                                             <DrawingBrush
                                                                                                 TileMode="Tile"
                                                                                                 Viewport="0,0,8,8"
-                                                                                                ViewportUnits="Absolute">       
+                                                                                                ViewportUnits="Absolute">
                                                                                                 <DrawingBrush.Drawing>
                                                                                                     <DrawingGroup>
                                                                                                         <GeometryDrawing Brush="#7cb0ff">
@@ -972,11 +977,11 @@
                                                                                             </Ellipse>
                                                                                             <StackPanel Orientation="Vertical">
                                                                                                 <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wMDBossCName}" />
-                                                                                                <StackPanel Orientation="Horizontal">
-                                                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wMDBossNickName}" />
-                                                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
-                                                                                                </StackPanel>
+                                                                                                
+                                                                                                    
+                                                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path= GetRollTranInForPlaceByCageV2Data.wMDBossNickNameDisplay}" />
+                                                                                                    
+                                                                                                
                                                                                             </StackPanel>
                                                                                         </StackPanel>
 
@@ -1375,13 +1380,13 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                
+
 
                             </DockPanel>
                         </ScrollViewer>
 
 
-                        
+
                         <DockPanel LastChildFill="False" DockPanel.Dock="Right"  HorizontalAlignment="Right" 
                                    Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ScrollViewer  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
@@ -1391,10 +1396,10 @@
 
                     </DockPanel>
                 </AdornerDecorator>
-                
+
             </DockPanel>
 
-            
+
 
         </DockPanel>
     </DockPanel>

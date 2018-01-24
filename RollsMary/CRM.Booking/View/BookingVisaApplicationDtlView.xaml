@@ -10,7 +10,6 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:providers="clr-namespace:CRM.Booking.Provider"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucBooking="clr-namespace:CRM.Booking.View.UserControls"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
@@ -23,9 +22,6 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <providers:PlaceOfIssueLstSuggestionProvider x:Key="PlaceOfIssueLstSuggestionProvider" />
-                <providers:VisaSupplierSuggestionProvider x:Key="SupplierSuggestionProvider" />
-                <providers:VisaTicketCollPointSuggestionProvider x:Key="TCPSuggestionProvider" />
                 <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
                 <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
                 <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
@@ -84,7 +80,7 @@
                                     Command="{Binding CopyOrder}"
                                     ToolTip="{x:Static lang:Lang.global_txtCopy}"
                                     Visibility="{Binding IsShowCopy}">
-                                    <TextBlock Style="{DynamicResource FontAwesome}">
+                                    <TextBlock Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf055;" />
                                         <Run Text="{x:Static lang:Lang.global_txtCopy}" />
                                     </TextBlock>
@@ -134,7 +130,7 @@
                                         Margin="5,0,0,0"
                                         DisplayMemberPath="Title"
                                         IsEditable="True"
-                                        IsEnabled="{Binding IsEnable}"
+                                        IsEnabled="{Binding IsPaymentMethod_DC}"
                                         IsTextSearchEnabled="True"
                                         ItemsSource="{Binding PaymentMethodLst}"
                                         SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
@@ -200,8 +196,8 @@
                                         DisplayMember="Title"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=SupplierSuggestionProvider}"
-                                        Text=""
+                                        Provider="{Binding SupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                                        Text="{Binding SupplierName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -236,8 +232,8 @@
                                         DisplayMember="Title"
                                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                         MaxLength="50"
-                                        Provider="{StaticResource ResourceKey=PlaceOfIssueLstSuggestionProvider}"
-                                        Text=""
+                                        Provider="{Binding PlaceOfIssueSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                                        Text="{Binding PlaceOfIssueName, Mode=TwoWay}"
                                         Watermark="">
                                         <editors:AutoCompleteTextBox.SelectedItem>
                                             <Binding
@@ -353,8 +349,8 @@
                                             IsEnabled="{Binding IsCollPointEnable}"
                                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                             MaxLength="50"
-                                            Provider="{StaticResource ResourceKey=TCPSuggestionProvider}"
-                                            Text=""
+                                            Provider="{Binding TCPSuggestionProvider, Mode=OneWay, IsAsync=True}"
+                                            Text="{Binding CollPointName, Mode=TwoWay}"
                                             Watermark="">
                                             <editors:AutoCompleteTextBox.SelectedItem>
                                                 <Binding
@@ -581,7 +577,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM}"

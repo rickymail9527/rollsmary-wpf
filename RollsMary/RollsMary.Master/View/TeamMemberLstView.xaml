@@ -177,6 +177,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtCRMTeamStatus}" DisplayMemberBinding="{Binding wStatus,Converter={StaticResource StatusConverterKey}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtCRMTeamCrtDate}" DisplayMemberBinding="{Binding wCreateDt,Converter={StaticResource DateTimeConverterKey}}" ></GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtGroup}" DisplayMemberBinding="{Binding wGroupID}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtLocation}" DisplayMemberBinding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" ></GridViewColumn>
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

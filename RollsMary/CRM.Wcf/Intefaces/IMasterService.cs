@@ -485,6 +485,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetWorkLog")]
         GetWorkLogRp GetWorkLog(GetWorkLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptTaskSheet")]
+        GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
         #region GetPersonAuthByAgentCodeIn
@@ -567,8 +572,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingDetails")]
-        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoByRid")]
+        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -579,11 +584,6 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAdditionalExpense")]
         GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBookingAirTicket")]
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -675,6 +675,23 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTravelPackageType")]
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType type);
-        #endregion 
+        #endregion
+
+        #region Event
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEventLst")]
+        GetEventLstRp GetEventLst(GetEventLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEvent")]
+        GetEventRp GetEvent(GetEventRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetEvent")]
+        SetEventRp SetEvent(SetEventRt pRt, ActionType type);
+        #endregion
     }
 }

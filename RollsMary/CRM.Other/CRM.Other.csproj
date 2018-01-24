@@ -210,6 +210,12 @@
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetProcessLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetRptAdviceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OtherService\CRM.Other.OtherService.GetRptComplaintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OtherService\CRM.Other.OtherService.GetUsers_ByDeptRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

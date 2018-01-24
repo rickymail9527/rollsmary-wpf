@@ -1,60 +1,49 @@
-﻿<local:BaseCore x:Class="CRM.Share.View.UserControls.UcUpdatedbyView"
-       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-       xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-       xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-       xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-       xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                </ResourceDictionary.MergedDictionaries>
-                <!--<uc:UcBusyCtrl x:Key="BusyCtrl" />-->
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <convert:CRMDateConverter x:Key="DateConverterKey" />
-                    <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                </DockPanel.Resources>
-                <StackPanel x:Name="LayoutRoot" HorizontalAlignment="Left"
-                            Orientation="Horizontal">
-                    <DockPanel DockPanel.Dock="Left">
-                        <StackPanel Orientation="Vertical" Visibility="{Binding IsShow, Converter={StaticResource VisiblityConverter}}">
-                            <StackPanel Orientation="Vertical" HorizontalAlignment="left">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Width="160">
-                                                <Run Text="{x:Static lang:Lang.wCreatedBy}" />
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding wCreatedByCName}" Style="{StaticResource TextStyle_Data}"  Width="160" />
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock  Style="{StaticResource LabelStyle}" Width="160">
-                                            <Run Text="{x:Static lang:Lang.wCreateDate}" />
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding wCreateDate ,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
-                                    <!--<DatePicker Margin="5,0,5,0"  SelectedDate="{Binding wCreateDate,Mode=TwoWay,Converter={StaticResource DateConverterKey}}" MinWidth="110" Style="{StaticResource DatePickerStyle}" IsEnabled="False" />-->
-                                </StackPanel>
-                                <StackPanel  Orientation="Horizontal">
-                                    <TextBlock  Style="{StaticResource LabelStyle}" Width="160">
-                                           <Run Text="{x:Static lang:Lang.wUpdatedby}" />
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding wUpdByCName}" Style="{StaticResource TextStyle_Data}" />
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}"  Width="160">
-                                            <Run Text="{x:Static lang:Lang.wUpdDate}" />
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding wUpdDt,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
-                                    <!--<DatePicker Margin="5,0,5,0"  SelectedDate="{Binding wUpdDt,Mode=TwoWay,Converter={StaticResource DateConverterKey}}" MinWidth="110" Style="{StaticResource DatePickerStyle}" IsEnabled="False" />-->
-                                </StackPanel>
-                            </StackPanel>
-                        </StackPanel>
-                    </DockPanel>
-                </StackPanel>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+﻿<local:BaseCore
+    x:Class="CRM.Share.View.UserControls.UcUpdatedbyView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base">
+    <local:BaseCore.Resources>
+        <convert:CRMDateConverter x:Key="DateConverterKey" />
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+    </local:BaseCore.Resources>
+    <StackPanel
+        HorizontalAlignment="left"
+        Orientation="Vertical"
+        Visibility="{Binding IsShow, Converter={StaticResource VisiblityConverter}}">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                Width="160"
+                Style="{StaticResource LabelStyle}"
+                Text="{x:Static lang:Lang.wCreatedBy}" />
+            <TextBlock
+                Width="160"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wCreatedByCName}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                Width="160"
+                Style="{StaticResource LabelStyle}"
+                Text="{x:Static lang:Lang.wCreateDate}" />
+            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wCreateDate, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                Width="160"
+                Style="{StaticResource LabelStyle}"
+                Text="{x:Static lang:Lang.wUpdatedby}" />
+            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdByCName}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                Width="160"
+                Style="{StaticResource LabelStyle}"
+                Text="{x:Static lang:Lang.wUpdDate}" />
+            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wUpdDt, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" />
+        </StackPanel>
+    </StackPanel>
 </local:BaseCore>

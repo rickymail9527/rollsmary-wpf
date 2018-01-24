@@ -39,7 +39,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__hotelLst; }
             set {
                 Set(() => HotelLst, ref __hotelLst, value);
-                RaisePropertyChanged("HotelLst");
             }
         }
         private Provider.HotelRoomSuggestionProvider __hotelroomProvider;
@@ -70,7 +69,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__currencyList; }
             set {
                 Set(() => CurrencyList, ref __currencyList, value);
-                RaisePropertyChanged("CurrencyList");
             }
         }
 
@@ -89,7 +87,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__roomId; }
             set {
                 Set(() => RoomId, ref __roomId, value);
-                RaisePropertyChanged("RoomId");
             }
         }
         private bool __isEnableEdit;
@@ -97,7 +94,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__isEnableEdit; }
             set {
                 Set(() => IsEnableEdit, ref __isEnableEdit, value);
-                RaisePropertyChanged("IsEnableEdit");
             }
         }
 
@@ -131,7 +127,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__createdBy; }
             set {
                 Set(() => CreatedBy, ref __createdBy, value);
-                RaisePropertyChanged("CreatedBy");
             }
         }
 
@@ -142,13 +137,18 @@ namespace CRM.Master.ViewModel {
                 Set(() => RoomName, ref __roomName, value);
             }
         }
-
+        private string __hotelName;
+        public string HotelName {
+            get { return this.__hotelName; }
+            set {
+                Set(() => HotelName, ref __hotelName, value);
+            }
+        }
         private bool __isEnableRoom;
         public bool IsEnableRoom {
             get { return this.__isEnableRoom; }
             set {
                 Set(() => IsEnableRoom, ref __isEnableRoom, value);
-                RaisePropertyChanged("IsEnableRoom");
             }
         }
 
@@ -157,7 +157,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__currencyLst; }
             set {
                 Set(() => CurrencyLst, ref __currencyLst, value);
-                RaisePropertyChanged("CurrencyLst");
             }
         }
 
@@ -166,7 +165,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -175,7 +173,6 @@ namespace CRM.Master.ViewModel {
             get { return _HotelRoomPricingResult; }
             set {
                 Set(() => HotelRoomPricingResult, ref _HotelRoomPricingResult, value);
-                RaisePropertyChanged("HotelRoomPricingResult");
             }
         }
 
@@ -195,7 +192,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__wStartDate; }
             set {
                 Set(() => wStartDate, ref __wStartDate, value);
-                RaisePropertyChanged("wStartDate");
             }
         }
         private DateTime? __wEndDate;
@@ -203,7 +199,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__wEndDate; }
             set {
                 Set(() => wEndDate, ref __wEndDate, value);
-                RaisePropertyChanged("wEndDate");
             }
         }
 
@@ -212,7 +207,6 @@ namespace CRM.Master.ViewModel {
             get { return this.__wIsSPeriod; }
             set {
                 Set(() => wIsSPeriod, ref __wIsSPeriod, value);
-                RaisePropertyChanged("wIsSPeriod");
             }
         }
         private bool __isActive;
@@ -220,7 +214,6 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
         private Option __selectedHotel;
@@ -353,8 +346,40 @@ namespace CRM.Master.ViewModel {
             if (!wIsSPeriod) {
                 wEndDate = null;
             }
+            //酒店名稱
+            if (SelectedHotel == null) {
+                if (!string.IsNullOrWhiteSpace(HotelName) && HotelLst != null && HotelLst.Count > 0) {
+                    if (HotelLst.Where(obj => obj.Title == HotelName).ToList().Count == 0) {
+                        HotelName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                        return false;
+                    } else {
+                        SelectedHotel = HotelLst.Where(dl => dl.Title == HotelName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(HotelName) && (HotelLst == null || HotelLst.Count == 0)) {
+                    HotelName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wHotelName)));
+                    return false;
+                }
+            }
+            //房間類型
+            if (SelectedHotelRoom == null) {
+                if (!string.IsNullOrWhiteSpace(RoomName) && RoomLst != null && RoomLst.Count > 0) {
+                    if (RoomLst.Where(obj => obj.Title == RoomName).ToList().Count == 0) {
+                        RoomName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
+                        return false;
+                    } else {
+                        SelectedHotelRoom = RoomLst.Where(dl => dl.Title == RoomName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RoomName) && (RoomLst == null || RoomLst.Count == 0)) {
+                    RoomName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtRoom)));
+                    return false;
+                }
+            }
             if (!(HotelId > 0)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.msgHotelNameError));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wHotelName));
                 return false;
             } else if (!(RoomId > 0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtRoom));
@@ -390,7 +415,8 @@ namespace CRM.Master.ViewModel {
             GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() {
                 pwStatus = ' ',
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRoomPricingRp _u = __repository.GetHotelRoomPricing(_rt);
             if (_u != null && _u.wLst.Length > 0) {
@@ -445,7 +471,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetHotelRoomPricingRt _rt = new SetHotelRoomPricingRt();
-
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = list.ToArray();
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -487,6 +513,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = result.wStatus
                     });
                 SetHotelRoomPricingRt rt = new SetHotelRoomPricingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotelRoomPricing(rt, ActionType.DELETE);
@@ -586,7 +613,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = 'A',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelRoomRp _u = __repository.GetHotelRoom(_rt);
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -611,7 +639,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _u = await __repository.GetHotelAsync(_rt);
 
@@ -628,7 +657,7 @@ namespace CRM.Master.ViewModel {
 
         private void LoadCurrencyDropDown() {
             ObservableCollection<Option> _curencyList = new ObservableCollection<Option>();
-            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt();
+            GetHotelRoomPricingRt _rt = new GetHotelRoomPricingRt() { bIp = LoginInfo.wCurrentIp };
             _curencyList.Add(new Option { Title = string.Empty, Key = "0" });
             CurrencyLst = Helper.Utils.GetLookupList("CURRENCY", false);
         }

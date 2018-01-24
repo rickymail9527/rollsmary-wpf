@@ -1484,8 +1484,44 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt) {
+            GetAgent_ByKeyRp _rp = new GetAgent_ByKeyRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetAgent_ByKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
 
-        
+        public SetAgentRp SetAgent(SetAgentRt pRt) {
+            SetAgentRp _rp = new SetAgentRp();
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.SetAgent(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.wResult = null;
+                if (_ex.Message == _msg) {
+                    _rp.msg = _msg;
+                } else {
+                    _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                }
+            }
+
+            return _rp;
+        }
+
+
+
         public GetFollowTeamMember_ByAgentCodeInRp GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt) {
             GetFollowTeamMember_ByAgentCodeInRp _rp = new GetFollowTeamMember_ByAgentCodeInRp();
             string _msg = string.Empty;
@@ -1514,6 +1550,49 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rp;
+        }
+
+        public GetAgentAuthByCodeInRp GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt) {
+            GetAgentAuthByCodeInRp _rp = new GetAgentAuthByCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentAuthByCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rp = new GetDocumentByGuidRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetDocumentByGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _info.Add_ErrorLog(pRt, ref _msg);
+            } catch (Exception _ex) {
+
+            }
+
         }
 
 

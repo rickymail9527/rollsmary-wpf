@@ -77,7 +77,20 @@ namespace CRM.Master.ViewModel {
                 Set(() => VehicleType, ref _vehicleType, value);
             }
         }
-
+        private string _routeFromName;
+        public string RouteFromName {
+            get { return this._routeFromName; }
+            set {
+                Set(() => RouteFromName, ref _routeFromName, value);
+            }
+        }
+        private string _routeToName;
+        public string RouteToName {
+            get { return this._routeToName; }
+            set {
+                Set(() => RouteToName, ref _routeToName, value);
+            }
+        }
         private bool __isTwoWay;
         public bool IsTwoWay {
             get { return this.__isTwoWay; }
@@ -216,11 +229,43 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //出發地
+            if (SelectedRouteFrom == null) {
+                if (!string.IsNullOrWhiteSpace(RouteFromName) && RouteLst != null && RouteLst.Count > 0) {
+                    if (RouteLst.Where(obj => obj.Title == RouteFromName).ToList().Count == 0) {
+                        RouteFromName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteFrom)));
+                        return false;
+                    } else {
+                        SelectedRouteFrom = RouteLst.Where(dl => dl.Title == RouteFromName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RouteFromName) && (RouteLst == null || RouteLst.Count == 0)) {
+                    RouteFromName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteFrom)));
+                    return false;
+                }
+            }
+            //目的地
+            if (SelectedRouteTo == null) {
+                if (!string.IsNullOrWhiteSpace(RouteToName) && RouteLst != null && RouteLst.Count > 0) {
+                    if (RouteLst.Where(obj => obj.Title == RouteToName).ToList().Count == 0) {
+                        RouteToName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteTo)));
+                        return false;
+                    } else {
+                        SelectedRouteTo = RouteLst.Where(dl => dl.Title == RouteToName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(RouteToName) && (RouteLst == null || RouteLst.Count == 0)) {
+                    RouteToName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wRouteTo)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(RouteResultData.wRouteFrom) || RouteResultData.wRouteFrom.Trim() == "0") {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wRoute, " " + Lang.msgRouteFromError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wRouteFrom)));
                 return false;
             } else if (string.IsNullOrEmpty(RouteResultData.wRouteTo) || RouteResultData.wRouteTo.Trim() == "0") {
-                ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wRoute, " " + Lang.msgRouteToError)));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wRouteTo)));
                 return false;
             } else if (SequenceNo == null || SequenceNo.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoute, " " + Lang.wSeqNo)));
@@ -256,6 +301,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetRouteRt rt = new SetRouteRt();
                 SetRouteRp rp = new SetRouteRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -266,7 +312,7 @@ namespace CRM.Master.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), _msg));
                 } else {
                     //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
-                    Common.mCRMRouteList = null;
+                    Common.ClearRouteLst();
                     Run_CloseCommand();
                 }
 
@@ -305,6 +351,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetRouteRt rt = new SetRouteRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetRoute(rt, ActionType.DELETE);

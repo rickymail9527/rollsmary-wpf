@@ -12,15 +12,14 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "", Title = Lang.global_txtEmptyString });
             __lst.Add(new Option() { Key = "OP", Title = Lang.global_txtOperate });
             __lst.Add(new Option() { Key = "EXOP", Title = Lang.global_txtOperateExternal });
+            __lst.Add(new Option() { Key = "ALLOP", Title = Lang.global_txtOperateAll });
 
-
-            __lstV2.Add(new Option() { Key = "ALLOP", Title = Lang.global_txtOperateAll });
             __lstV2.Add(new Option() { Key = "OP", Title = Lang.global_txtOperate });
             __lstV2.Add(new Option() { Key = "EXOP", Title = Lang.global_txtOperateExternal });
 
         }
 
         public static List<Option> Options { get { return __lst; } }
-        public static List<Option> OptionsV2 { get { return __lst; } }
+        public static List<Option> OptionsV2 { get { return __lstV2; } }
     }
 }

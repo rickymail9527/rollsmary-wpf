@@ -1785,7 +1785,7 @@ namespace RollsMary.Accounting.ViewModel {
 
             if (_actionType == "INSERT" || _actionType == "EDIT" || _actionType == "DELETE" || _actionType == "DELETEVOU") {
                 IsBusy = true;
-                GlVou_ByRowIDResult.wVouYearMth = GlVou_ByRowIDResult.wVouDate == null ? "" : ((DateTime)GlVou_ByRowIDResult.wVouDate).ToString(ConstantString.STR_DATE_YEARMTH);
+
                 if (_actionType == "INSERT")
                     GlVou_ByRowIDResult.wRecordState = 0;
                 else if (_actionType == "EDIT")
@@ -1801,6 +1801,7 @@ namespace RollsMary.Accounting.ViewModel {
                 GlVou_ByRowIDResult.wRemark = Remark;
                 GlVou_ByRowIDResult.wVouDate = VouDate;
                 GlVou_ByRowIDResult.wVouPrefix = SelectedPrefixResult == null ? "" : SelectedPrefixResult.wVouPrefix;
+                GlVou_ByRowIDResult.wVouYearMth = GlVou_ByRowIDResult.wVouDate == null ? "" : ((DateTime)GlVou_ByRowIDResult.wVouDate).ToString(ConstantString.STR_DATE_YEARMTH);
 
                 List<GetVouDtlResult> _gvdLst = new List<GetVouDtlResult>();
                 foreach (GetVouDtlResult _vvd in VouDtlLstResult) {

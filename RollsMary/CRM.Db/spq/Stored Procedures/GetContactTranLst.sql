@@ -2,7 +2,7 @@
 CREATE PROCEDURE [spq].[GetContactTranLst]
   @pDeptCd VARCHAR(15),
   @pCategoryCd	VARCHAR(30),
-  @pStatus CHAR(1),
+  @pContactStatus VARCHAR(30),
   @pFromDateTime DATETIME2,
   @pToDateTime DATETIME2,
   @pLangCd VARCHAR(30),
@@ -20,32 +20,29 @@ AS
 	
     WITH  cteData
             AS ( SELECT ct.RowID,
-						ct.wRefNo,
+                        ct.wRefNo,
                         ct.wContactType,
                         ct.wContactTypeName,
                         ct.wDateFrom,
                         ct.wDateTo,
                         ct.wLocation,
-						ct.wCategoryCd,
+                        ct.wCategoryCd,
                         ct.wContactStatus,
                         ct.wUpdDt,
                         ct.wUpdBy,
-                        CASE WHEN @pLangCd = 'en-GB' THEN u.wName
-                             ELSE u.wCName
-                        END AS wUpdByName
-                 FROM   dbo.eContactTran ct
-                 LEFT JOIN RollsMary.dbo.mUsr u
-                 ON     u.RowID = ct.wUpdBy
-                 WHERE  ( @pDeptCd = ''
-                          OR ct.wDeptCd = @pDeptCd )
-                        AND ( @pStatus = ' '
-                              OR ct.wStatus = @pStatus )
-						AND (@pCategoryCd = '' OR ct.wCategoryCd = @pCategoryCd)
+                        wUpdByName = CASE WHEN @pLangCd = 'en-GB' THEN u.wName ELSE u.wCName END
+                 FROM dbo.eContactTran ct
+                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = ct.wUpdBy
+                 WHERE  ( @pDeptCd = '' OR ct.wDeptCd = @pDeptCd )
+                        AND ( @pContactStatus = '' OR ct.wContactStatus = @pContactStatus )
+                        AND (@pCategoryCd = '' OR ct.wCategoryCd = @pCategoryCd)
                         AND ( ct.wDateTo >= @pFromDateTime )
                         AND ( ct.wDateFrom < DATEADD(DAY, 1, @pToDateTime) )),
-          cteCount
-            AS ( SELECT wRecordCount = COUNT(*)
-                 FROM   cteData)
+          cteCount AS (
+               SELECT wRecordCount = COUNT(*)
+               FROM cteData
+          )
+
       SELECT  d.*,
               c.wRecordCount
       FROM    cteData d,

@@ -265,7 +265,8 @@ namespace CRM.Share.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum
+                    bPageNum = UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetUnqualifiedLstRp _u = await _repository.GetUnqualifiedLstAsync(_rt);
                 if (_u.msg == "OK") {

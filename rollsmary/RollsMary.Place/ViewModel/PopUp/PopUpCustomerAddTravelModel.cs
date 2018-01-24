@@ -188,7 +188,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     wCreateBy=LoginInfo.wUserRid??0,
                     wUpdBy=LoginInfo.wUserRid??0,
                     wLocationGrp=wLocationGrp,
-                    wType=string.Empty,
+                    wType = "WALKIN",//新增trip的時候都算預約，在接觸的時候沒有預約就算WALKIN 
                     wStatus='A',
                     RecordState="I"
                     }

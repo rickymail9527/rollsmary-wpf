@@ -19,5 +19,9 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public long? pTeamRID { get; set; }
+
+        [DataMember]
+        public char pSizeType { get; set; }
+
     }
 }

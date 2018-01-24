@@ -450,9 +450,37 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTran_MDAgentType")]
         GetCustWinLossTran_MDAgentTypeRp GetCustWinLossTran_MDAgentType(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeRatio")]
         GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_ByKey")]
+        GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgent")]
+        SetAgentRp SetAgent(SetAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthByCodeIn")]
+        GetAgentAuthByCodeInRp GetAgentAuthByCodeIn(GetAgentAuthByCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentByGuid")]
+        GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/Add_ErrorLog")]
+        void Add_ErrorLog(Add_ErrorLogRt pRt);
 
     }
 }

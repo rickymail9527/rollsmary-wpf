@@ -133,6 +133,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetHotelDailyCheckInRecordRp _rp = await Task.Factory.StartNew(() => __repository.SetHotelDailyCheckInRecord(_rt, ParamIn.bActionType));
 
@@ -230,51 +231,21 @@ namespace CRM.Booking.ViewModel {
             set { this.Set(() => BookingRefNo, ref __bookingRefNo, value); }
         }
         public async void ShowRelatedBooking() {
-            GetRoomBookingDetailsResult result = new GetRoomBookingDetailsResult();
+            GetRoomBookingLstResult result = new GetRoomBookingLstResult();
             __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
             __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
-            GetRoomBookingDetailsRt request = new GetRoomBookingDetailsRt() {
-                pOrderNo = null,
-                pFromDt = null,
-                pToDt = null,
+            GetRoomBookingLstRt request = new GetRoomBookingLstRt() {
                 pDebitCounterRidXML = __debitCounterRidXMLKeys.ToArray(),
-                pHotelRid = null,
-                pDebitAgentCodeIn = null,
-                pReqAgentCodeIn = null,
-                pReqDeptCode = null,
-                pFollowUpDeptCode = null,
-                pAssBookerTel = null,
-                pRoomRid = null,
-                pRoomNo = null,
-                pGetKeyMethod = null,
-                pHasClientGetKey = null,
-                pGetKeyPasscode = null,
-                pCheckOutDt = null,
-                pHotelBookingRID = null,
                 pRoomBookingRID = HotelDailyCheckInResultData.wRoomBookingRid,
-                pTravelPkgRid = null,
-                pRefNo = null,
                 pCounterRid = LoginInfo.wServiceCounterRid,
-                pConfirmationNo = null,
-                pIsExtension = null,
-                pIsConsigned = null,
-                pCallCustomer = null,
-                pQuickCollectKey = null,
-                pIsCleaning = null,
-                pNoteRemark = null,
-                pWarmReminderSMS = null,
-                pIsConnectedRoom = null,
-                pRoomSMSSent = null,
-                pSameFloor = null,
-                pHasStaffGetKey = null,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = null,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 20
+                bPageSize = 20,
+                bIp = LoginInfo.wCurrentIp
             };
             try {
-                var response = await __repository.GetRoomBookingDetailsAsync(request);
+                var response = await __repository.GetRoomBookingLstAsync(request);
                 if (response.msg == "OK") {
                     if (response.wRecordCount > 0) {
                         result = response.wLst[0];

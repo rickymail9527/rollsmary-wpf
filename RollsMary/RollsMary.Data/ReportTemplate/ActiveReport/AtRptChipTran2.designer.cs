@@ -33,7 +33,6 @@
             this.hDate = new DataDynamics.ActiveReports.Label();
             this.hTime = new DataDynamics.ActiveReports.Label();
             this.hCustomer = new DataDynamics.ActiveReports.Label();
-            this.hRemark = new DataDynamics.ActiveReports.Label();
             this.hDeposit = new DataDynamics.ActiveReports.Label();
             this.pDate = new DataDynamics.ActiveReports.TextBox();
             this.tbPrintDate = new DataDynamics.ActiveReports.Label();
@@ -58,7 +57,6 @@
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.wTranDate = new DataDynamics.ActiveReports.TextBox();
             this.line21 = new DataDynamics.ActiveReports.Line();
-            this.wRemark = new DataDynamics.ActiveReports.TextBox();
             this.wBalAmt = new DataDynamics.ActiveReports.TextBox();
             this.wCRAmt = new DataDynamics.ActiveReports.TextBox();
             this.wUpUserName = new DataDynamics.ActiveReports.TextBox();
@@ -77,7 +75,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.hDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).BeginInit();
@@ -100,7 +97,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintedSite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintedSite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).BeginInit();
@@ -119,7 +115,6 @@
             this.hDate,
             this.hTime,
             this.hCustomer,
-            this.hRemark,
             this.hDeposit,
             this.pDate,
             this.tbPrintDate,
@@ -205,20 +200,7 @@
             this.hCustomer.Style = "font-family: PMingLiU; font-weight: bold; text-align: center";
             this.hCustomer.Text = "客人";
             this.hCustomer.Top = 1.221F;
-            this.hCustomer.Width = 0.9289999F;
-            // 
-            // hRemark
-            // 
-            this.hRemark.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Height = 0.2F;
-            this.hRemark.HyperLink = null;
-            this.hRemark.Left = 6.941F;
-            this.hRemark.Name = "hRemark";
-            this.hRemark.Style = "font-family: PMingLiU; font-weight: bold";
-            this.hRemark.Text = "備註";
-            this.hRemark.Top = 1.221F;
-            this.hRemark.Width = 1.666F;
+            this.hCustomer.Width = 1.096001F;
             // 
             // hDeposit
             // 
@@ -249,7 +231,7 @@
             // 
             this.tbPrintDate.Height = 0.2F;
             this.tbPrintDate.HyperLink = null;
-            this.tbPrintDate.Left = 5.719F;
+            this.tbPrintDate.Left = 4.869F;
             this.tbPrintDate.Name = "tbPrintDate";
             this.tbPrintDate.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.tbPrintDate.Text = "列印日期: ";
@@ -260,7 +242,7 @@
             // 
             this.tbPage.Height = 0.2F;
             this.tbPage.HyperLink = null;
-            this.tbPage.Left = 6.377002F;
+            this.tbPage.Left = 5.527002F;
             this.tbPage.Name = "tbPage";
             this.tbPage.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.tbPage.Text = "頁數: ";
@@ -271,7 +253,7 @@
             // 
             this.reportInfo1.FormatString = "{PageNumber} / {PageCount}";
             this.reportInfo1.Height = 0.2F;
-            this.reportInfo1.Left = 7.119F;
+            this.reportInfo1.Left = 6.269001F;
             this.reportInfo1.MultiLine = false;
             this.reportInfo1.Name = "reportInfo1";
             this.reportInfo1.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
@@ -282,11 +264,11 @@
             // 
             this.reportInfo2.FormatString = "{RunDateTime:yyyy-MM-dd HH:mm}";
             this.reportInfo2.Height = 0.2F;
-            this.reportInfo2.Left = 4.659F;
+            this.reportInfo2.Left = 2.959F;
             this.reportInfo2.MultiLine = false;
             this.reportInfo2.Name = "reportInfo2";
             this.reportInfo2.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
-            this.reportInfo2.Top = 0.394F;
+            this.reportInfo2.Top = 0.524F;
             this.reportInfo2.Visible = false;
             this.reportInfo2.Width = 1.248F;
             // 
@@ -319,12 +301,12 @@
             this.hUpdBy.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.hUpdBy.Height = 0.2F;
             this.hUpdBy.HyperLink = null;
-            this.hUpdBy.Left = 6.168F;
+            this.hUpdBy.Left = 6.335001F;
             this.hUpdBy.Name = "hUpdBy";
             this.hUpdBy.Style = "font-family: PMingLiU; font-weight: bold; text-align: center";
             this.hUpdBy.Text = "經手人";
             this.hUpdBy.Top = 1.221F;
-            this.hUpdBy.Width = 0.7730002F;
+            this.hUpdBy.Width = 1.251F;
             // 
             // hWithdraw
             // 
@@ -436,7 +418,7 @@
             // 
             this.txtPrtDateTime.DataField = "=param:pPrtDateTime";
             this.txtPrtDateTime.Height = 0.2F;
-            this.txtPrtDateTime.Left = 7.119F;
+            this.txtPrtDateTime.Left = 6.269001F;
             this.txtPrtDateTime.Name = "txtPrtDateTime";
             this.txtPrtDateTime.Text = "@pPrtDateTime";
             this.txtPrtDateTime.Top = 0.517F;
@@ -446,7 +428,7 @@
             // 
             this.tbPrintedSite.Height = 0.2F;
             this.tbPrintedSite.HyperLink = null;
-            this.tbPrintedSite.Left = 5.719F;
+            this.tbPrintedSite.Left = 4.869F;
             this.tbPrintedSite.Name = "tbPrintedSite";
             this.tbPrintedSite.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle; ddo-char-set: 1" +
     "";
@@ -458,7 +440,7 @@
             // 
             this.txtPrintedSite.DataField = "=param:pPrtSiteCName";
             this.txtPrintedSite.Height = 0.2F;
-            this.txtPrintedSite.Left = 7.119F;
+            this.txtPrintedSite.Left = 6.269001F;
             this.txtPrintedSite.Name = "txtPrintedSite";
             this.txtPrintedSite.Style = "font-family: PMingLiU";
             this.txtPrintedSite.Text = "@pPrtSiteCName";
@@ -471,7 +453,6 @@
             this.detail.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
             this.wTranDate,
             this.line21,
-            this.wRemark,
             this.wBalAmt,
             this.wCRAmt,
             this.wUpUserName,
@@ -511,17 +492,6 @@
             this.line21.Y1 = 0F;
             this.line21.Y2 = 0.2F;
             // 
-            // wRemark
-            // 
-            this.wRemark.DataField = "wRemark";
-            this.wRemark.Height = 0.2F;
-            this.wRemark.Left = 6.941F;
-            this.wRemark.Name = "wRemark";
-            this.wRemark.Style = "font-family: PMingLiU";
-            this.wRemark.Text = "wRemark";
-            this.wRemark.Top = 0F;
-            this.wRemark.Width = 1.666F;
-            // 
             // wBalAmt
             // 
             this.wBalAmt.DataField = "wBalAmt";
@@ -550,12 +520,12 @@
             // 
             this.wUpUserName.DataField = "wUpUserName";
             this.wUpUserName.Height = 0.2F;
-            this.wUpUserName.Left = 6.168F;
+            this.wUpUserName.Left = 6.335001F;
             this.wUpUserName.Name = "wUpUserName";
             this.wUpUserName.Style = "font-family: PMingLiU; text-align: center";
             this.wUpUserName.Text = "wUpUserName";
             this.wUpUserName.Top = 0F;
-            this.wUpUserName.Width = 0.7730002F;
+            this.wUpUserName.Width = 1.251F;
             // 
             // wDepositor
             // 
@@ -566,7 +536,7 @@
             this.wDepositor.Style = "font-family: PMingLiU; text-align: center";
             this.wDepositor.Text = "wDepositor";
             this.wDepositor.Top = 0F;
-            this.wDepositor.Width = 0.9289999F;
+            this.wDepositor.Width = 1.096001F;
             // 
             // wCompName
             // 
@@ -646,7 +616,7 @@
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 8.607247F;
+            this.PrintWidth = 7.586414F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -665,7 +635,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.hDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).EndInit();
@@ -688,7 +657,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintedSite)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPrintedSite)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).EndInit();
@@ -706,7 +674,6 @@
         private DataDynamics.ActiveReports.Label hDate;
         private DataDynamics.ActiveReports.Label hTime;
         private DataDynamics.ActiveReports.Label hCustomer;
-        private DataDynamics.ActiveReports.Label hRemark;
         private DataDynamics.ActiveReports.Label hDeposit;
         private DataDynamics.ActiveReports.Label tbDate;
         private DataDynamics.ActiveReports.TextBox pDate;
@@ -720,7 +687,6 @@
         private DataDynamics.ActiveReports.TextBox wTranTypeDesc;
         private DataDynamics.ActiveReports.TextBox wCSAmt;
         private DataDynamics.ActiveReports.Line line21;
-        private DataDynamics.ActiveReports.TextBox wRemark;
         private DataDynamics.ActiveReports.Label tbType;
         private DataDynamics.ActiveReports.TextBox pSearchType;
         private DataDynamics.ActiveReports.Label hUpdBy;

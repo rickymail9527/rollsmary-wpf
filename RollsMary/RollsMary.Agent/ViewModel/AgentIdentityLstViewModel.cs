@@ -221,7 +221,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnTypeSelectionChanged(GetAgentIdentityLstResult selection) {
             var _item = DelAgentIdentityLstData.Where(m => m.wType == selection.wType).FirstOrDefault();
 
-            if (_item != null && !__selecting) {
+            if (_item != null && !__selecting && AgentIdentityLstData != null && AgentIdentityLstData.Where(r => r == selection).Count() > 0) {
                 __selecting = true;
                 AgentIdentityLstData.Remove(selection);
                 AgentIdentityLstData.Add(_item);

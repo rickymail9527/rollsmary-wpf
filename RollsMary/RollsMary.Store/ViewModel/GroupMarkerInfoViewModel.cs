@@ -200,7 +200,7 @@ namespace RollsMary.Store.ViewModel {
                 UcWriteTempCardVM.wAgentCode = selectedRollTran.wAgentCode;
                 UcWriteTempCardVM.wCName = selectedRollTran.wCName;
                 if (UcAgentVM.AgentData != null)
-                    UcWriteTempCardVM.wCardNo = UcAgentVM.AgentData.wCardNo;
+                    UcWriteTempCardVM.wCardNo = UcAgentVM.AgentFurtherData.wCardNo;
             }
             //wOperateRefNo = selectedRollTran.wOperateRefNo;
             //wForeignRefNo = selectedRollTran.wForeignRefNo;

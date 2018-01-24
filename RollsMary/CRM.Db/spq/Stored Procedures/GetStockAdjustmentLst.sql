@@ -5,6 +5,8 @@ CREATE PROCEDURE [spq].[GetStockAdjustmentLst]
     @pAdjustToDt DATETIME2 ,
     @pAdjustmentStatus VARCHAR(30) ,
     @pAgentCodeIn VARCHAR(14) ,
+    @pDepartmentCode VARCHAR(30) ,
+    @pWarehouseRidXML XML ,
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pPageNum INT = 1 ,
@@ -23,7 +25,24 @@ AS
         SET @pAdjustToDt = ISNULL(@pAdjustToDt, '2099-12-31');    
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pLang = UPPER(ISNULL(@pLang, ''));
+        SET @pDepartmentCode = ISNULL(@pDepartmentCode, '');
 	
+        DECLARE @vWarehouseRidCount INT;
+        DECLARE @vData_WarehouseRid AS TABLE ( SelectionItem BIGINT );
+	
+        IF CAST(@pWarehouseRidXML AS NVARCHAR(MAX)) != N'<DataSet/>'
+            BEGIN
+                INSERT  INTO @vData_WarehouseRid
+                        ( SelectionItem
+                        )
+                        SELECT  tmp.value('@SelectionItem', 'BIGINT') AS SelectionItem
+                        FROM    @pWarehouseRidXML.nodes('/DataSet/Record') AS T ( tmp );
+            END;
+
+        SET @vWarehouseRidCount = ( SELECT  COUNT(1)
+                                    FROM    @vData_WarehouseRid
+                                  );
+
         WITH    ctePurchase
                   AS ( SELECT   RowID ,
                                 wAgentCodeIn ,
@@ -31,7 +50,7 @@ AS
                        FROM     dbo.ePurchase p
                        WHERE    p.wStatus = 'A'
                      ),
-				 cteAdjustmentAgent
+                cteAdjustmentAgent
                   AS ( SELECT   DISTINCT
                                 sa.RowID AS wStockAdjustmentRid
                        FROM     ctePurchase p
@@ -54,7 +73,7 @@ AS
                                     )
                                 AND ( @pAgentCodeIn = ''
                                       OR p.wAgentCodeIn = @pAgentCodeIn
-                                    )                                
+                                    )
                      ),
                 cteData
                   AS ( SELECT   sa_t.RowID ,
@@ -87,6 +106,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = sa_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = sa_t.wUpdBy
                                 LEFT JOIN dbo.mWarehouse w ON w.RowID = sa_t.wWarehouseRid
+                                LEFT JOIN @vData_WarehouseRid v ON v.SelectionItem = sa_t.wWarehouseRid
                        WHERE    ( @pWarehouseRid = 0
                                   OR sa_t.wWarehouseRid = @pWarehouseRid
                                 )
@@ -98,6 +118,12 @@ AS
                                     )
                                 AND ( @pStatus = ' '
                                       OR sa_t.wStatus = @pStatus
+                                    )
+                                AND ( @pDepartmentCode = ''
+                                      OR w.wDepartmentCode = @pDepartmentCode
+                                    )
+                                AND ( @vWarehouseRidCount <= 0
+                                      OR v.SelectionItem IS NOT NULL
                                     )
                      ),
                 cteCount

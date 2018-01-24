@@ -118,7 +118,8 @@ namespace CRM.Inventory.ViewModel {
             try {
                 GetItemSerialRt _rt = new GetItemSerialRt() {
                     pRowID = pRowID,
-                    pLang = LoginInfo.wUsrSysLang
+                    pLang = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemSerialRp _u = _repository.GetItemSerial(_rt);
                 if (_u.msg == "OK") {
@@ -179,6 +180,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = ItemSerialResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetItemSerialRp _rp = _repository.SetItemSerial(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -215,7 +217,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-       
+
     }
 
 }

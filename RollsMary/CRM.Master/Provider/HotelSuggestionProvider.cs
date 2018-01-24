@@ -16,7 +16,8 @@ namespace CRM.Master.Provider {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             var repository = new MasterRepository();
             var response = repository.GetHotel(request);

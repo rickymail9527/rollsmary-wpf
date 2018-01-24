@@ -10,6 +10,9 @@ namespace CRM.Data.RequestModels.Booking {
         public SetCashTransferResult pCashTransferResult { get; set; }
 
         [DataMember]
+        public TransferModel pTransferModel { get; set; }
+
+        [DataMember]
         public List<SetCashTransferDtlResult> pCashTransferDtlResult { get; set; }
 
         [DataMember]

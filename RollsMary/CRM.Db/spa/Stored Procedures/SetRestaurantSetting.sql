@@ -14,7 +14,7 @@ CREATE PROCEDURE [spa].[SetRestaurantSetting]
 AS         
     BEGIN
 
-		Select * from dbo.[mRestaurant]
+		--Select * from dbo.[mRestaurant]
 
         SET NOCOUNT ON;                      
         DECLARE @sThisTableName VARCHAR(50) = 'mRestaurant' , -- For RowID                      
@@ -57,7 +57,8 @@ AS
 				[wCrtBy] [bigint],
 				[wUpdDt] [datetime2](7),
 				[wUpdBy] [bigint],
-				[wAwards][nvarchar](100)
+				[wAwards][nvarchar](100),
+				[wDressRequire] [nvarchar](500)
         );                      
                       
 		BEGIN TRY
@@ -80,12 +81,9 @@ AS
 							@sRuningIndex <= @sRecCount
 							BEGIN EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 						
-							UPDATE
-							#sDataSet_SetRestaurant
-							SET
-								RowID = @sRowID							
-							WHERE
-								wRowNum = @sRuningIndex;
+							UPDATE #sDataSet_SetRestaurant
+							SET RowID = @sRowID							
+							WHERE wRowNum = @sRuningIndex;
 
 							SET @sRuningIndex = @sRuningIndex + 1;
 						END;
@@ -112,7 +110,8 @@ AS
 							[wCrtBy],
 							[wUpdDt],
 							[wUpdBy],
-							[wAwards]
+							[wAwards],
+							[wDressRequire]
 					 )
 					SELECT
 							s.[RowID],
@@ -135,7 +134,8 @@ AS
 							s.[wCrtBy],
 							dbo.fnUTC8Now(),
 							s.[wUpdBy],
-							s.[wAwards]
+							s.[wAwards],
+							s.[wDressRequire]
 
 					FROM    #sDataSet_SetRestaurant s;  
 				
@@ -164,7 +164,8 @@ AS
 											[wCrtBy] = tmp.[wCrtBy],
 											[wUpdDt] = dbo.fnUTC8Now(),
 											[wUpdBy] = tmp.[wUpdBy],
-											[wAwards] = tmp.[wAwards]
+											[wAwards] = tmp.[wAwards],
+											[wDressRequire]=tmp.[wDressRequire]
 										FROM    dbo.[mRestaurant] AS bpp                  
 												INNER JOIN #sDataSet_SetRestaurant tmp ON bpp.RowID = tmp.RowID                  
 										WHERE   bpp.RowID = tmp.RowID;                  

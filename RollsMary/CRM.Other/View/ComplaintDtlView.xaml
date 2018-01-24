@@ -165,7 +165,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                        Text=""
+                        Text="{Binding ReceivedDepName, Mode=TwoWay}"
                         Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -228,7 +228,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                        Text=""
+                        Text="{Binding ComplainDepName, Mode=TwoWay}"
                         Watermark="{x:Static lang:Lang.txtSelectDepartmentWatermark}">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -297,7 +297,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=ComplainCompNoSuggestionProvider}"
-                        Text=""
+                        Text="{Binding CompNoName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding
@@ -375,7 +375,7 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
                             Visibility="{Binding IsVisGuestLst}">
-                            <TextBlock Style="{DynamicResource FontAwesome}">
+                            <TextBlock Style="{StaticResource FontAwesome}">
                                 <Run Text="&#xf055;" />
                                 <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
                             </TextBlock>

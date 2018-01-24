@@ -204,8 +204,6 @@ namespace RollsMary.Settlement.ViewModel {
         private DataList<GetGroupMarkerSettleDtlResult> __SelectedGroupMarkerSettleDtlData = null;
         public DataList<GetGroupMarkerSettleDtlResult> SelectedGroupMarkerSettleDtlData { get { return __SelectedGroupMarkerSettleDtlData; } set { Set(() => SelectedGroupMarkerSettleDtlData, ref __SelectedGroupMarkerSettleDtlData, value); } }
 
-        private bool IsReGenerate = false;
-
         #region Function
         private async void Load_Data() {
             try {
@@ -343,8 +341,12 @@ namespace RollsMary.Settlement.ViewModel {
 
         public void OnReGenerateCommand() {
 
-            Check_ActionCodeProcess("GENERATE", new ModelBase() { bFunctionCd = ViewModelCode.CAPITALTRANG_SETTLE });
+            if (SearchPanelVM.UcDateVM.wYearMth.Length != 6) { //yyyyMM
+                ShowMessage(DialogType.Caution, Lang.statusPlsSelect + Lang.txtYearMth);
+                return;
+            }
 
+            Check_ActionCodeProcess("GENERATE", new ModelBase() { bFunctionCd = ViewModelCode.CAPITALTRANG_SETTLE });
         }
 
         public async void ReGenerate() {

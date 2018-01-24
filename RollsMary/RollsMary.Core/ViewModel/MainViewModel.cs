@@ -396,13 +396,13 @@ namespace RollsMary.Core.ViewModel {
 
                 if ((e.KeyCode == System.Windows.Forms.Keys.Oem3 && _currentChar != '~') || __inputKeyStr.Contains(_prefix)) {
                     e.Handled = true;
-                }                
+                }
 
                 bool _isStart = __inputKeyStr.Contains(_prefix);//!(__startKeysPayttern.Except(__inputKeyList).Any());
                 bool _isEnd = __inputKeyStr.Contains("``z");//!(__endKeysPattern.Except(__inputKeyList).Any());
 
                 if (_isEnd) {
-                    try {                        
+                    try {
                         string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
 
                         __QRDataResult.Replace("!", "1"); //1
@@ -1857,11 +1857,22 @@ namespace RollsMary.Core.ViewModel {
                         SysInfo.CiscoAppIVR = null;
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
-                        //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶                        
+                        //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶  
+
+                        if (SysInfo.CiscoAppIVR.IsPassReset) {
+                            SysInfo.IVR = new IVRModel();
+                            SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
+                            SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
+                            SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
+                            SysInfo.IVR.wIVRpw = pMessage.PIN;
+                            SysInfo.IVR.wAgentCode_Display = SysInfo.CiscoAppIVR.AgentCode;
+                        }
+
                         SysInfo.CiscoAppIVR = null;
-                    } else if (pMessage.Status == "0007") {   //戶主認証密碼修改成功
+                    } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶
+                        SysInfo.IVR = new IVRModel();
                         SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                         SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                         SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
@@ -2921,7 +2932,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnShowIVRCommand() {
-            if (string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
+            if (SysInfo.IVR == null || string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
                 ShowMessage(DialogType.Information, Lang.msgErrIVRAuthIncorrect);
             } else {
                 ShowMessage(DialogType.Information, string.Concat(Lang.global_CurrentIVR, " ", SysInfo.IVR.wAgentCode_Display, "\r\n", Lang.wIVRAuthDt, " ", SysInfo.IVR.wExpireDateTime));

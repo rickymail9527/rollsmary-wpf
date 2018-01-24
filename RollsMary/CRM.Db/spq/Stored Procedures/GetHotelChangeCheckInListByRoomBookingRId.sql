@@ -69,6 +69,6 @@ AS
                                                  AND LUPDEPT.wLangCd = @pLangCd
                 LEFT JOIN RollsMary.dbo.[mUsr] USR ON USR.RowID = EBK.wReqUserRid
                 LEFT JOIN RollsMary.dbo.[mUsr] mUpdUsr ON [mUpdUsr].RowID = CNG.[wUpdBy]
-        ORDER BY CNG.wUpdDt ASC;
+        ORDER BY CNG.wCrtDt DESC;
 
     END;

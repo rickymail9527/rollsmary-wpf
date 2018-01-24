@@ -48,8 +48,8 @@ AS
                                 INNER JOIN #sData_BookingRoomRid rm ON rm.wRoomBookingRid = br.RowID
                                                                        AND rm.wCheckInDate = br.wStartDate
                        WHERE    hc.wStatus = 'A'
-                                AND hc.wExtent = 'N'
-                                AND hc.wAgencyRoom = 'N'
+                                --AND hc.wExtent = 'N'
+                                --AND hc.wAgencyRoom = 'N'
                                 AND br.wBookingStatus = 'C'
                                 AND br.wStatus = 'A'
                        GROUP BY hc.wRoomBookingRid

@@ -28,6 +28,7 @@ namespace RollsMary.Data.Infos.IVR {
             string _response = "";
             string _url = "";
             string _apiKey = "";
+            string _TelExt_Out = pRt.pTelExt_Out;
 
             string _guid = Guid.NewGuid().ToString();
 
@@ -55,13 +56,22 @@ namespace RollsMary.Data.Infos.IVR {
                 string _msg = "";
                 long? _rsltRID = -1;
 
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
 
+                    /*                    
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
 
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp == "(NEW)" ? pRt.pTelExt_Out.PadLeft(8, '0') : pRt.pTelExt_Out);
+                    }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                 }
@@ -77,7 +87,7 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/clicktodial/register" + "?extension=" + pRt.pTelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+                _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     XElement _XML = null;
@@ -131,6 +141,7 @@ namespace RollsMary.Data.Infos.IVR {
             string _response = "";
             string _url = "";
             string _apiKey = "";
+            string _TelExt_Out = pRt.pTelExt_Out;
 
             string _guid = Guid.NewGuid().ToString();
 
@@ -158,13 +169,20 @@ namespace RollsMary.Data.Infos.IVR {
                 string _msg = "";
                 long? _rsltRID = -1;
 
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
-
+                    /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
 
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp == "(NEW)" ? pRt.pTelExt_Out.PadLeft(8, '0') : pRt.pTelExt_Out);
+                    }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                 }
@@ -182,7 +200,7 @@ namespace RollsMary.Data.Infos.IVR {
             try {
                 _url += "/clicktodial/redial"
                     + "?old_guid=" + pRt.pOldGuid
-                    + "&extension=" + pRt.pTelExt_Out
+                    + "&extension=" + _TelExt_Out
                     + "&countrycode=" + pRt.pCountryCode
                     + "&phonenum=" + pRt.pTel
                     + "&guid=" + _guid.ToString()
@@ -325,11 +343,19 @@ namespace RollsMary.Data.Infos.IVR {
                     }
                 }
 
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
 
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                    }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                 }
@@ -461,11 +487,19 @@ namespace RollsMary.Data.Infos.IVR {
                     }
                 }
 
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
-
+                    
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                    }
 
                     _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                 }

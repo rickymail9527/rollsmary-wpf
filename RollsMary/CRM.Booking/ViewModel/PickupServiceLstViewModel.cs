@@ -73,7 +73,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionBookingResultData; }
             set {
                 Set(() => ActionBookingResultData, ref __actionBookingResultData, value);
-                RaisePropertyChanged("ActionBookingResultData ");
             }
         }
 
@@ -82,7 +81,6 @@ namespace CRM.Booking.ViewModel {
             get { return __actionPickUpBookingResultData; }
             set {
                 Set(() => ActionPickUpBookingResultData, ref __actionPickUpBookingResultData, value);
-                RaisePropertyChanged("ActionPickUpBookingResultData ");
             }
         }
 
@@ -147,7 +145,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -440,7 +437,6 @@ namespace CRM.Booking.ViewModel {
             get { return __visibleCustomQueryColumn; }
             set {
                 Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value);
-                RaisePropertyChanged("VisibleCustomColumn");
             }
         }
 
@@ -580,7 +576,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -663,6 +660,7 @@ namespace CRM.Booking.ViewModel {
             __followUpDeptCodeKey = null;
             __fromDebitDtKey = null;
             __orderNoKey = null;
+            __serviceTypeKey = null;
             __paymentMethodKey = null;
             __refNoKey = null;
             __reqAgentCodeInKey = null;
@@ -677,6 +675,7 @@ namespace CRM.Booking.ViewModel {
                 __debitAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM2.wAgentCodeIn;
                 __travelAgencyRidKey = long.Parse(__spvm.UcList4VM.Key);
+                __serviceTypeKey = __spvm.UcList5VM.Key;
                 __paymentMethodKey = __spvm.UcList6VM.Key;
                 __orderNoKey = __spvm.wText2;
 
@@ -758,7 +757,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst)
@@ -788,7 +787,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -837,6 +836,7 @@ namespace CRM.Booking.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingPickUpRp _rp = __repository.ActionBookingPickUp(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

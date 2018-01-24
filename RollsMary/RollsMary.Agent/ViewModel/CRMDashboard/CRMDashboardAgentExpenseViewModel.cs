@@ -350,8 +350,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             LoadAgentExpCredit();
             LoadPointsStatus();
             LoadExpenseTotal();
+            //OnSearchExpenseCommand();
             //Load_AgentCard();
             //_AgentCard_UcPagerVM.PageNum = 1;
+            LoadAgentExpenseData();
             IsShowPointsStatus = true;
 
         }

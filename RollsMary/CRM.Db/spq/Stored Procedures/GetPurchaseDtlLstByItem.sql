@@ -1,20 +1,20 @@
-﻿
-CREATE PROCEDURE [spq].[GetPurchaseDtlLstByItem]
+﻿CREATE PROCEDURE [spq].[GetPurchaseDtlLstByItem]
     @pWarehouseRid BIGINT ,
     @pPurchaseRid BIGINT ,
-    @pItemRid BIGINT ,
+    @pItemRid BIGINT,
+
     @pLang VARCHAR(10) ,
     @pPageNum INT = 1 ,
     @pPageSize INT = 999
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
         
         SET @pLang = LOWER(ISNULL(@pLang, ''));
-	
+    
         WITH    ctePurchase
                   AS ( SELECT   wLotNo
                        FROM     dbo.ePurchase
@@ -73,7 +73,8 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                pd_t.wStatus AS wStatusDtl
                        FROM     dbo.ePurchaseDtl pd_t
                                 INNER JOIN dbo.ePurchase p_t ON p_t.RowID = pd_t.wPurchaseRid
                                 INNER JOIN dbo.mVendor v ON v.RowID = p_t.wVendorRid
@@ -84,8 +85,8 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = p_t.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
-                       WHERE    p_t.wInWarehouseRid = @pWarehouseRid
-                                --AND p_t.RowID = @pPurchaseRid
+                       WHERE    (@pWarehouseRid = 0 OR p_t.wInWarehouseRid = @pWarehouseRid)
+                                AND ( @pWarehouseRid > 0 OR p_t.RowID = @pPurchaseRid)
                                 AND pd_t.wItemRid = @pItemRid
                      ),
                 cteCount
@@ -98,6 +99,6 @@ AS
                     cteCount c
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
+    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

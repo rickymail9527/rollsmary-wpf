@@ -1,5 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Share;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.WebAPI.SUN.DataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
@@ -233,6 +234,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             SUNMD_EditActivityResult _rtn = new SUNMD_EditActivityResult();
 
             List<EditActivityRt> _wLst = new List<EditActivityRt>();
+            pRt.wReminderDt = pRt.wReminder == "N" ? null : pRt.wReminderDt;
             _wLst.Add(pRt);
 
             if (!ModelState.IsValid) {
@@ -295,6 +297,153 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 1.8 
+        [HttpPost]
+        public JsonResult<GetAgentActivityByDateRp> GetAgentActivityByDate([FromBody] GetAgentActivityByDateRt pRt) {
+            GetAgentActivityByDateRp _rp = new GetAgentActivityByDateRp();
+            _rp.wAgentActivityByDateLst = new List<GetAgentActivityByDateDataModel>();
+            try {
+                List<SUNMD_GetAgentActivityByDateResult> _lstOrg = new List<SUNMD_GetAgentActivityByDateResult>();
+                List<TripRidModel> _tripRidlst = new List<TripRidModel>();
+                List<SUNMD_GetAgentActivityInfoByAgentResult> _agentInfoLst = new List<SUNMD_GetAgentActivityInfoByAgentResult>();
+                List<SUNMD_GetAgentTripLstByRowIDResult> _tripInfolst = new List<SUNMD_GetAgentTripLstByRowIDResult>();
+
+                XElement pXMLAgentCodeIn = null;
+                string _pXMLAgentCodeInStr = Transform.ToXML<AgentModel>(pRt.pAgentList).InnerXml;
+                pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
+
+                //Get Data
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pFromDate, pRt.pToDate).ToList();
+
+                    _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
+
+                    _lstOrg.ForEach(e => _tripRidlst.Add(e.CastWithPropertyNames<TripRidModel>()));
+                    XElement pXMLTripRid = null;
+                    string _pXMLTripRidStr = Transform.ToXML<TripRidModel>(_tripRidlst).InnerXml;
+                    pXMLTripRid = XElement.Parse(_pXMLTripRidStr);
+
+                    _tripInfolst = _dc.SUNMD_GetAgentTripLstByRowID(pXMLTripRid).ToList();
+                }
+
+                //Data Binding
+                foreach (var _agent in pRt.pAgentList) {
+                    GetAgentActivityByDateDataModel _data = new GetAgentActivityByDateDataModel();
+                    SUNMD_GetAgentActivityInfoByAgentResult _agentInfo = new SUNMD_GetAgentActivityInfoByAgentResult();
+                    _agentInfo = _agentInfoLst.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).FirstOrDefault();
+                    _data.wAgentCodeIn = _agentInfo.wAgentCodeIn;
+                    _data.wAgentCode_Display = _agentInfo.wAgentCode_Display;
+                    _data.wAgentCName = _agentInfo.wAgentCName;
+                    _data.wAgentMDBossCName = _agentInfo.wMDBossCName;
+                    _data.wIsOnfloor = _agentInfo.wIsOnFloor;
+
+                    // TripList
+                    List<SUNMD_GetAgentTripLstByRowIDResult> _curAgentTripInfoLst = new List<SUNMD_GetAgentTripLstByRowIDResult>();
+                    _curAgentTripInfoLst = _tripInfolst.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+
+                    List<TripModel> _tripList = new List<TripModel>();
+                    foreach (var _agentTripInfo in _curAgentTripInfoLst) {
+                        _tripList.Add(new TripModel() {
+                            RowID = _agentTripInfo.RowID,
+                            wStartDatetime = _agentTripInfo.wStartDateTime,
+                            wEndDatetime = _agentTripInfo.wEndDateTime,
+                            wTripTitle = _agentTripInfo.wTripTitle,
+                            wTripType = _agentTripInfo.wTripType,
+                            wLocation = _agentTripInfo.wLocation,
+                            wCreateByCName = _agentTripInfo.wCreateByCName
+                        });
+                    }
+                    _data.wTripList = _tripList;
+
+                    // Task List
+                    List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
+
+                    List<ActivityModel> _activityList = new List<ActivityModel>();
+                    foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
+                        List<RegionModel> regionLst = new List<RegionModel>();
+                        string[] _regions = _agentActivityByDate.wRegionCDLstStr.Split(',');
+                        foreach (string region in _regions) {
+                            regionLst.Add(new RegionModel { wRegion = region });
+                        }
+
+                        _activityList.Add(new ActivityModel() {
+                            wActivityRowId = _agentActivityByDate.wActivityRid,
+                            wIsFullControlBySunpeople = _agentActivityByDate.wIsFullControlBySunpeople,
+                            wReminder = _agentActivityByDate.wReminder,
+                            wReminderDt = _agentActivityByDate.wReminderDatetime,
+                            wCategoryType = _agentActivityByDate.wCategoryType,
+                            wCategoryDetailType = _agentActivityByDate.wCategoryDetailType,
+                            wDate = _agentActivityByDate.wDate,
+                            wStartDatetime = _agentActivityByDate.wStartDateTime,
+                            wEndDatetime = _agentActivityByDate.wEndDateTime,
+                            wWholeDay = _agentActivityByDate.wWholeDay,
+                            wRegionList = regionLst,
+                            wCategoryName = _agentActivityByDate.wCategoryName,
+                            wLocationName = _agentActivityByDate.wLocationName,
+                            wShortRemark = _agentActivityByDate.wShortRemark,
+                            wRemark = _agentActivityByDate.wRemark,
+                            wStatus = _agentActivityByDate.wStatus,
+                            wTripRowID = _agentActivityByDate.wTripRid,
+                            wTripName = _agentActivityByDate.wTripTitle
+                        });
+                    }
+
+                    _data.wActivityLst = _activityList;
+
+                    _rp.wAgentActivityByDateLst.Add(_data);
+                }
+            } catch (Exception _ex) {
+            }
+            return Json(_rp);
+        }
+
+        // 1.9
+        [HttpPost]
+        public JsonResult<SetCustomEventRp> SetCustomEvent([FromBody] SetCustomEventRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            long? _rtnActivitiesRid = null;
+            long? _rtnTripRid = null;
+            long? _rtnTripDtlRid = null;
+
+            SetCustomEventRp _rp = new SetCustomEventRp();
+            _rp.result = new SetCustomEventResultModel();
+
+            SUNMD_SetCustomEventResult _rtn = new SUNMD_SetCustomEventResult();
+
+            List<SetCustomEventRt> _wLst = new List<SetCustomEventRt>();
+            _wLst.Add(pRt);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetCustomEventRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetCustomEvent(pXML, ref _rtnActivitiesRid, ref _rtnTripRid, ref _rtnTripDtlRid, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.result.wActivityRowID = _rtnActivitiesRid;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
         //2.1
         [HttpPost]
         public JsonResult<GetCurActiveRollTranRp> GetCurActiveRollTran(GetCurActiveRollTranRt pRt) {
@@ -341,7 +490,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
                     _lst.ForEach(e => _rp.wOlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
 
-                    _rp.wFlst.RemoveAll(i => i.wType == "MD_VISFATOR" || i.wType == "MD_TRANFOLLOW");
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW");
                     _rp.wOlst.RemoveAll(i => i.wType == "MD_SWITCHEDCOMM");
                 }
             } catch (Exception _ex) {
@@ -439,5 +588,475 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        //2.5
+        [HttpPost]
+        public JsonResult<GetAgentDatingByRowIDRp> GetAgentDatingByRowID(GetAgentDatingByRowIDRt pRt) {
+            GetAgentDatingByRowIDRp _rp = new GetAgentDatingByRowIDRp();
+
+            try {
+                SUNMD_GetAgentDatingByRowIDResult _result = new SUNMD_GetAgentDatingByRowIDResult();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.SUNMD_GetAgentDatingByRowID(pRt.pRowID, "zh-TW").FirstOrDefault();
+
+
+                    if (_result != null) {
+                        _rp.wResult = new AgentDatingModel();
+                        _rp.wResult = _result.CastWithPropertyNames<AgentDatingModel>();
+
+                        List<SUNMD_GetAgentDatingTaskSheetLstResult> _ts_result = new List<SUNMD_GetAgentDatingTaskSheetLstResult>();
+                        List<SUNMD_GetAgentDatingParticipantLstResult> _p_result = new List<SUNMD_GetAgentDatingParticipantLstResult>();
+                        List<SUNMD_GetAgentDatingUsrLstResult> _u_result = new List<SUNMD_GetAgentDatingUsrLstResult>();
+
+                        _ts_result = _dc.SUNMD_GetAgentDatingTaskSheetLst(pRt.pRowID, "zh-TW").ToList();
+                        _p_result = _dc.SUNMD_GetAgentDatingParticipantLst(pRt.pRowID, "zh-TW").ToList();
+                        _u_result = _dc.SUNMD_GetAgentDatingUsrLst(pRt.pRowID, "zh-TW").ToList();
+
+                        if (_ts_result.Any()) {
+                            _rp.wResult.wTaskSheetLst = new List<AgentDatingTaskSheetModel>();
+                            _ts_result.ForEach(e => _rp.wResult.wTaskSheetLst.Add(e.CastWithPropertyNames<AgentDatingTaskSheetModel>()));
+
+                            foreach (AgentDatingTaskSheetModel _ts in _rp.wResult.wTaskSheetLst) {
+                                List<SUNMD_GetAgentDatingTaskSheetUsrLstResult> _tsu_result = new List<SUNMD_GetAgentDatingTaskSheetUsrLstResult>();
+                                _tsu_result = _dc.SUNMD_GetAgentDatingTaskSheetUsrLst(_ts.RowID, "zh-TW").ToList();
+
+                                if (_tsu_result.Any()) {
+                                    _ts.wTaskSheetUsrLst = new List<AgentDatingTaskSheetUsrModel>();
+                                    _tsu_result.ForEach(e => _ts.wTaskSheetUsrLst.Add(e.CastWithPropertyNames<AgentDatingTaskSheetUsrModel>()));
+                                }
+                            }
+                        }
+
+                        if (_p_result.Any()) {
+                            _rp.wResult.wParticipantLst = new List<AgentDatingParticipantModel>();
+                            _p_result.ForEach(e => _rp.wResult.wParticipantLst.Add(e.CastWithPropertyNames<AgentDatingParticipantModel>()));
+                        }
+
+                        if (_u_result.Any()) {
+                            _rp.wResult.wUsrLst = new List<AgentDatingUsrModel>();
+                            _u_result.ForEach(e => _rp.wResult.wUsrLst.Add(e.CastWithPropertyNames<AgentDatingUsrModel>()));
+                        }
+                    }
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //2.6
+        [HttpPost]
+        public JsonResult<GetAgentContactByRowIDRp> GetAgentContactByRowID(GetAgentContactByRowIDRt pRt) {
+            GetAgentContactByRowIDRp _rp = new GetAgentContactByRowIDRp();
+
+            try {
+                SUNMD_GetAgentContactByRowIDResult _result = new SUNMD_GetAgentContactByRowIDResult();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _result = _dc.SUNMD_GetAgentContactByRowID(pRt.pRowID).FirstOrDefault();
+                }
+
+                if (_result != null) {
+                    _rp.wResult = new AgentContactModel();
+                    _rp.wResult = _result.CastWithPropertyNames<AgentContactModel>();
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //2.7
+        [HttpPost]
+        public JsonResult<SetAgentDatingProcessRp> SetAgentDatingProcess([FromBody] SetAgentDatingProcessRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+            long? _rtnRid = 0;
+
+            SetAgentDatingProcessRp _rp = new SetAgentDatingProcessRp();
+            _rp.wResult = new SetAgentDatingProcessResultModel();
+
+            SUNMD_SetAgentDatingProcessResult _rtn = new SUNMD_SetAgentDatingProcessResult();
+
+            List<SetAgentDatingRt> _wHeaderLst = new List<SetAgentDatingRt>();
+            _wHeaderLst.Add(pRt.wDatingHeader);
+
+            List<SetAgentDatingParticipantRt> _wParticipantLst = new List<SetAgentDatingParticipantRt>();
+            _wParticipantLst.AddRange(pRt.wDatingParticipantLst);
+
+            List<SetAgentDatingUsrRt> _wUsrLst = new List<SetAgentDatingUsrRt>();
+            _wUsrLst.AddRange(pRt.wDatingUsrLst);
+
+            List<SetAgentDatingTaskSheetRt> _wTaskSheetLst = new List<SetAgentDatingTaskSheetRt>();
+            _wTaskSheetLst.AddRange(pRt.wDatingTaskSheetLst);
+
+            foreach (SetAgentDatingTaskSheetRt _t in _wTaskSheetLst) {
+                string _pTaskSheetUsrLstXML = Transform.ToXML<SetAgentDatingTaskSheetUsrRt>(_t.wTaskSheetUsrLst).InnerXml;
+                _t.wTaskSheetUsrLstXML = XElement.Parse(_pTaskSheetUsrLstXML);
+                _t.wTaskSheetUsrLst = null;
+            }
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pHeaderXML = null;
+                    string _pHeaderXMLStr = Transform.ToXML<SetAgentDatingRt>(_wHeaderLst).InnerXml;
+                    pHeaderXML = XElement.Parse(_pHeaderXMLStr);
+
+                    XElement pUsrXML = null;
+                    string _pUsrXMLStr = Transform.ToXML<SetAgentDatingUsrRt>(_wUsrLst).InnerXml;
+                    pUsrXML = XElement.Parse(_pUsrXMLStr);
+
+                    XElement pParticipantXML = null;
+                    string _pParticipantXMLStr = Transform.ToXML<SetAgentDatingParticipantRt>(_wParticipantLst).InnerXml;
+                    pParticipantXML = XElement.Parse(_pParticipantXMLStr);
+
+                    XElement pTaskSheetXML = null;
+                    string _pTaskSheetXMLStr = Transform.ToXML<SetAgentDatingTaskSheetRt>(_wTaskSheetLst).InnerXml;
+                    pTaskSheetXML = XElement.Parse(_pTaskSheetXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAgentDatingProcess(pHeaderXML, pParticipantXML, pUsrXML, pTaskSheetXML, ref _rtnRid, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtnRid;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.8
+        [HttpPost]
+        public JsonResult<SetAgentContactRp> SetAgentContact([FromBody] SetAgentContactRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetAgentContactRp _rp = new SetAgentContactRp();
+            _rp.wResult = new SetAgentContactResultModel();
+
+            SUNMD_SetAgentContactResult _rtn = new SUNMD_SetAgentContactResult();
+
+            List<SetAgentContactRt> _wLst = new List<SetAgentContactRt>();
+            _wLst.Add(pRt);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetAgentContactRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAgentContact(pXML, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.9
+        [HttpPost]
+        public JsonResult<GetAgentContactDatingOptionListRp> GetAgentContactDatingOptionList() {
+            GetAgentContactDatingOptionListRp _rp = new GetAgentContactDatingOptionListRp();
+
+            try {
+                _rp.wClst = new List<AgentContactDatingOptionModel>();
+                _rp.wDlst = new List<AgentContactDatingOptionModel>();
+
+                //Options from option list
+                //Agent Contact
+                _rp.wClst.AddRange(AgentContactMethodLst.Options.Select(o =>
+                                           new AgentContactDatingOptionModel {
+                                               wType = "CONTACT_METHOD",
+                                               wTitle = o.Title,
+                                               wCode = o.Key
+                                           }).ToList());
+
+                _rp.wClst.AddRange(AgentContactCategoryLst.Options.Select(o =>
+                                           new AgentContactDatingOptionModel {
+                                               wType = "CONTACT_CATEGORY",
+                                               wTitle = o.Title,
+                                               wCode = o.Key
+                                           }).ToList());
+                //Agent Dating
+                _rp.wDlst.AddRange(DepartmentLst.OptionsForRealDept.Select(o =>
+                                           new AgentContactDatingOptionModel {
+                                               wType = "DEPARTMENT",
+                                               wTitle = o.Title,
+                                               wCode = o.Key
+                                           }).ToList());
+
+                _rp.wDlst.AddRange(CRMStatusOptionLst.Options.Select(o =>
+                                           new AgentContactDatingOptionModel {
+                                               wType = "CRM_STATUS",
+                                               wTitle = o.Title,
+                                               wCode = o.Key
+                                           }).ToList());
+
+                List<SUNMD_GetAgentDatingOptionListResult> _lst = new List<SUNMD_GetAgentDatingOptionListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _lst = _dc.SUNMD_GetAgentDatingOptionList("zh-TW").ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wDlst.Add(e.CastWithPropertyNames<AgentContactDatingOptionModel>()));
+
+                    _lst.Where(o => o.wType == "CURR_CODE").ToList().ForEach((e => _rp.wClst.Add(e.CastWithPropertyNames<AgentContactDatingOptionModel>())));
+                }
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //[HttpPost]
+        //public JsonResult<SetAgentDatingRp> SetAgentDating([FromBody] SetAgentDatingRt pRt) {
+        //    string _msg = "";
+        //    int? _errCode = 0;
+
+        //    SetAgentDatingRp _rp = new SetAgentDatingRp();
+        //    _rp.wResult = new SetAgentDatingResultModel();
+
+        //    SUNMD_SetAgentDatingResult _rtn = new SUNMD_SetAgentDatingResult();
+
+        //    List<SetAgentDatingRt> _wLst = new List<SetAgentDatingRt>();
+        //    _wLst.Add(pRt);
+
+        //    if (!ModelState.IsValid) {
+        //        _rp.wCode = 1000;
+        //        _rp.wSuccess = false;
+        //        _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+        //    } else {
+        //        try {
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<SetAgentDatingRt>(_wLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+
+        //            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //                _rtn = _dc.SUNMD_SetAgentDating(pXML, ref _errCode, ref _msg).FirstOrDefault();
+        //            }
+
+        //            _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+        //            _rp.wCode = _errCode ?? 0;
+        //            _rp.wSuccess = _errCode == 0 ? true : false;
+        //            _rp.wMessage = _msg;
+
+        //        } catch (Exception _ex) {
+        //            _rp.wCode = 999;
+        //            _rp.wSuccess = false;
+        //            _rp.wMessage = _ex.Message;
+        //        }
+        //    }
+        //    return Json(_rp);
+        //}
+
+        //[HttpPost]
+        //public JsonResult<SetAgentDatingParticipantRp> SetAgentDatingParticipant([FromBody] SetAgentDatingParticipantRt pRt) {
+        //    string _msg = "";
+        //    int? _errCode = 0;
+
+        //    SetAgentDatingParticipantRp _rp = new SetAgentDatingParticipantRp();
+        //    _rp.wResult = new SetAgentDatingParticipantResultModel();
+
+        //    SUNMD_SetAgentDatingParticipantResult _rtn = new SUNMD_SetAgentDatingParticipantResult();
+
+        //    List<SetAgentDatingParticipantRt> _wLst = new List<SetAgentDatingParticipantRt>();
+        //    _wLst.Add(pRt);
+
+        //    if (!ModelState.IsValid) {
+        //        _rp.wCode = 1000;
+        //        _rp.wSuccess = false;
+        //        _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+        //    } else {
+        //        try {
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<SetAgentDatingParticipantRt>(_wLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+
+        //            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //                _rtn = _dc.SUNMD_SetAgentDatingParticipant(pXML, ref _errCode, ref _msg).FirstOrDefault();
+        //            }
+
+        //            _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+        //            _rp.wCode = _errCode ?? 0;
+        //            _rp.wSuccess = _errCode == 0 ? true : false;
+        //            _rp.wMessage = _msg;
+
+        //        } catch (Exception _ex) {
+        //            _rp.wCode = 999;
+        //            _rp.wSuccess = false;
+        //            _rp.wMessage = _ex.Message;
+        //        }
+        //    }
+        //    return Json(_rp);
+        //}
+
+        //[HttpPost]
+        //public JsonResult<SetAgentDatingUsrRp> SetAgentDatingUsr([FromBody] SetAgentDatingUsrRt pRt) {
+        //    string _msg = "";
+        //    int? _errCode = 0;
+
+        //    SetAgentDatingUsrRp _rp = new SetAgentDatingUsrRp();
+        //    _rp.wResult = new SetAgentDatingUsrResultModel();
+
+        //    SUNMD_SetAgentDatingUsrResult _rtn = new SUNMD_SetAgentDatingUsrResult();
+
+        //    List<SetAgentDatingUsrRt> _wLst = new List<SetAgentDatingUsrRt>();
+        //    _wLst.Add(pRt);
+
+        //    if (!ModelState.IsValid) {
+        //        _rp.wCode = 1000;
+        //        _rp.wSuccess = false;
+        //        _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+        //    } else {
+        //        try {
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<SetAgentDatingUsrRt>(_wLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+
+        //            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //                _rtn = _dc.SUNMD_SetAgentDatingUsr(pXML, ref _errCode, ref _msg).FirstOrDefault();
+        //            }
+
+        //            _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+        //            _rp.wCode = _errCode ?? 0;
+        //            _rp.wSuccess = _errCode == 0 ? true : false;
+        //            _rp.wMessage = _msg;
+
+        //        } catch (Exception _ex) {
+        //            _rp.wCode = 999;
+        //            _rp.wSuccess = false;
+        //            _rp.wMessage = _ex.Message;
+        //        }
+        //    }
+        //    return Json(_rp);
+        //}
+
+        //[HttpPost]
+        //public JsonResult<SetAgentDatingTaskSheetRp> SetAgentDatingTaskSheet([FromBody] SetAgentDatingTaskSheetRt pRt) {
+        //    string _msg = "";
+        //    int? _errCode = 0;
+
+        //    SetAgentDatingTaskSheetRp _rp = new SetAgentDatingTaskSheetRp();
+        //    _rp.wResult = new SetAgentDatingTaskSheetResultModel();
+
+        //    SUNMD_SetAgentDatingTaskSheetResult _rtn = new SUNMD_SetAgentDatingTaskSheetResult();
+
+        //    List<SetAgentDatingTaskSheetRt> _wLst = new List<SetAgentDatingTaskSheetRt>();
+        //    _wLst.Add(pRt);
+
+        //    if (!ModelState.IsValid) {
+        //        _rp.wCode = 1000;
+        //        _rp.wSuccess = false;
+        //        _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+        //    } else {
+        //        try {
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<SetAgentDatingTaskSheetRt>(_wLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+
+        //            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //                _rtn = _dc.SUNMD_SetAgentDatingTaskSheet(pXML, ref _errCode, ref _msg).FirstOrDefault();
+        //            }
+
+        //            _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+        //            _rp.wCode = _errCode ?? 0;
+        //            _rp.wSuccess = _errCode == 0 ? true : false;
+        //            _rp.wMessage = _msg;
+
+        //        } catch (Exception _ex) {
+        //            _rp.wCode = 999;
+        //            _rp.wSuccess = false;
+        //            _rp.wMessage = _ex.Message;
+        //        }
+        //    }
+        //    return Json(_rp);
+        //}
+
+        //[HttpPost]
+        //public JsonResult<SetAgentDatingTaskSheetUsrRp> SetAgentDatingTaskSheetUsr([FromBody] SetAgentDatingTaskSheetUsrRt pRt) {
+        //    string _msg = "";
+        //    int? _errCode = 0;
+
+        //    SetAgentDatingTaskSheetUsrRp _rp = new SetAgentDatingTaskSheetUsrRp();
+        //    _rp.wResult = new SetAgentDatingTaskSheetUsrResultModel();
+
+        //    SUNMD_SetAgentDatingTaskSheetUsrResult _rtn = new SUNMD_SetAgentDatingTaskSheetUsrResult();
+
+        //    List<SetAgentDatingTaskSheetUsrRt> _wLst = new List<SetAgentDatingTaskSheetUsrRt>();
+        //    _wLst.Add(pRt);
+
+        //    if (!ModelState.IsValid) {
+        //        _rp.wCode = 1000;
+        //        _rp.wSuccess = false;
+        //        _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+        //    } else {
+        //        try {
+        //            XElement pXML = null;
+        //            string _pXMLStr = Transform.ToXML<SetAgentDatingTaskSheetUsrRt>(_wLst).InnerXml;
+        //            pXML = XElement.Parse(_pXMLStr);
+
+        //            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //                _rtn = _dc.SUNMD_SetAgentDatingTaskSheetUsr(pXML, ref _errCode, ref _msg).FirstOrDefault();
+        //            }
+
+        //            _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+        //            _rp.wCode = _errCode ?? 0;
+        //            _rp.wSuccess = _errCode == 0 ? true : false;
+        //            _rp.wMessage = _msg;
+
+        //        } catch (Exception _ex) {
+        //            _rp.wCode = 999;
+        //            _rp.wSuccess = false;
+        //            _rp.wMessage = _ex.Message;
+        //        }
+        //    }
+        //    return Json(_rp);
+        //}
+
     }
 }

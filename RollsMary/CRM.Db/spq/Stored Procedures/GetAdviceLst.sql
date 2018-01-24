@@ -1,6 +1,7 @@
 ﻿
 CREATE PROCEDURE [spq].[GetAdviceLst]
     @pAdviceStatus VARCHAR(20) ,
+    @pType VARCHAR(20) ,
     @pDeptCd VARCHAR(15) ,
     @pFromDate DATE ,
     @pToDate DATE ,
@@ -70,6 +71,9 @@ AS
                                 AND ( a.wDate >= @pFromDate )
                                 AND ( a.wDate < @pToDate
                                       AND a.wStatus = @pStatus
+                                    )
+                                AND ( @pType = ''
+                                      OR a.wType = @pType
                                     )
                      ),
                 cteCount

@@ -14,9 +14,9 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        SELECT  ctd.* ,
-                'N' AS RecordState
-        FROM    dbo.eCashTransferDtl ctd; 
+        --SELECT  ctd.* ,
+        --        'N' AS RecordState
+        --FROM    dbo.eCashTransferDtl ctd; 
 
         DECLARE @sThisTableName VARCHAR(50) = 'eCashTransferDtl' ,
             @sBeginTranCount INT = 0 ,

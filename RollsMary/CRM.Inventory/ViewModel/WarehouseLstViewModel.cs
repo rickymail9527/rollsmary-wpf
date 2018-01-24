@@ -13,10 +13,11 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
-using System.Windows.Input;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class WarehouseLstViewModel : ViewModelBase {
@@ -27,7 +28,10 @@ namespace CRM.Inventory.ViewModel {
                 __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 __UcPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+            if (__spvm != null) {
+                __spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+                __spvm.Cleanup();
+            }
             base.Cleanup();
 
             /***************** 一定要加 ************************************/
@@ -40,7 +44,7 @@ namespace CRM.Inventory.ViewModel {
         //private string __nonceGuid = Guid.NewGuid().ToString();
         private string __statusKey = "";
         private string __departmentKey = "";
-
+        private List<MultipleSelection<long>> __warehouseRidXMLKeys;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -72,8 +76,17 @@ namespace CRM.Inventory.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            __spvm.UcList1VM.SelectedValue = "";
+
+
             //__statusKey = "A";
+
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            __spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
+            __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+            __spvm.UcList1VM.SelectedValue = LoginInfo.wDept;
+
+            __departmentKey = LoginInfo.wDept;
             LoadData();
 
             base.Preload();
@@ -97,6 +110,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -180,6 +194,14 @@ namespace CRM.Inventory.ViewModel {
                 RaisePropertyChanged("DepartmentLst");
             }
         }
+
+        private DataList<Option> __warehouseLst;
+        public DataList<Option> WarehouseLst {
+            get { return __warehouseLst; }
+            set {
+                Set(() => WarehouseLst, ref __warehouseLst, value);
+            }
+        }
         #endregion
 
         #region Function
@@ -202,15 +224,20 @@ namespace CRM.Inventory.ViewModel {
 
             this.IsBusy = false;
         }
-        private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {           
+        private async Task<GetWarehouseLstResult[]> LoadData(int pageNum, int pageSize) {
             try {
                 GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
+                    pRowID = 0,
                     pName = string.IsNullOrEmpty(__spvm.wText1) ? "" : __spvm.wText1,
-                    pWarehouseCd = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pCounterRid = 0,
+                    pIsDefault = ' ',
+                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pPageNum = pageNum,
                     pPageSize = pageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseLstRp _u = await __repository.GetWarehouseLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -254,8 +281,31 @@ namespace CRM.Inventory.ViewModel {
         private void LoadDepartment() {
             IsBusy = true;
             try {
-                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
-                DepartmentLst.Add(new Option { Title = "", Key = "" });
+                DepartmentLst = new ObservableCollection<Option>();
+                DepartmentLst.Add(new Option { Title = Lang.txtAll, Key = "" });
+                DepartmentLst.AddRange(new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept));
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+        private void LoadWarehouse(string pDeptCd = "") {
+            IsBusy = true;
+            try {
+                DataList<Option> _warehouseLst = new DataList<Option>();
+                if (!string.IsNullOrEmpty(pDeptCd)) {
+                    GetWarehouseLstRp _rp = __repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = pDeptCd, pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
+                    foreach (GetWarehouseLstResult _result in _rp.wLst.ToList()) {
+                        _warehouseLst.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? _result.wEName : _result.wCName, Key = _result.RowID.ToString() });
+                    }
+                    //if (_warehouseLst != null && _warehouseLst.Count() == 0) {
+                    //    _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+                    // }
+                } else {
+                    _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+                }
+                WarehouseLst = _warehouseLst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -265,9 +315,12 @@ namespace CRM.Inventory.ViewModel {
         private void GetFilterResult(bool pIsInit) {
             __statusKey = "A";
             __departmentKey = "";
+            __warehouseRidXMLKeys = new List<MultipleSelection<long>>();
             if (!pIsInit) {
                 __departmentKey = __spvm.UcList1VM.Key;
                 __statusKey = __spvm.UcList2VM.Key;
+                __spvm.UcList3VM.ItemList.Where(obj => obj.IsSelected == true && obj.Key != "").ToList().ForEach(obj => { __warehouseRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+
             }
         }
         #endregion
@@ -283,6 +336,8 @@ namespace CRM.Inventory.ViewModel {
 
                     LoadStatus();
                     LoadDepartment();
+                    LoadWarehouse();
+
                     __spvm.SearchPanelModel.Add(
                       new SearchPanelModel {
                           pControl = SearchControl.Text1,
@@ -304,17 +359,32 @@ namespace CRM.Inventory.ViewModel {
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                          pUcList_ShowType = UcListShowType.ComboBox
                      });
+
+
                     __spvm.SearchPanelModel.Add(
                    new SearchPanelModel {
-                       pControl = SearchControl.UcList2,
-                       pUcList_ItemListName = Lang.wStatus,
-                       pVisibility = true,
+                       pName = "pWarehouseRidXML",
+                       pControl = SearchControl.UcList3,
                        pSeq = 3,
+                       pVisibility = true,
                        pParentPanel = ParentPanel.NormalPanel,
-                       pUcList_ItemList = StatusLst.ToList(),
-                       pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                       pUcList_ShowType = UcListShowType.ComboBox
+                       pUcList_ItemList = WarehouseLst.ToList(),
+                       pUcList_ItemListName = Lang.txtWarehouse,
+                       pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
+                       pUcList_ShowType = UcListShowType.ListBox
                    });
+
+                    __spvm.SearchPanelModel.Add(
+                 new SearchPanelModel {
+                     pControl = SearchControl.UcList2,
+                     pUcList_ItemListName = Lang.wStatus,
+                     pVisibility = true,
+                     pSeq = 4,
+                     pParentPanel = ParentPanel.NormalPanel,
+                     pUcList_ItemList = StatusLst.ToList(),
+                     pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                     pUcList_ShowType = UcListShowType.ComboBox
+                 });
                 }
                 return __spvm;
             }
@@ -333,6 +403,31 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        #endregion
+
+        #region SPVM
+        private void UcList1VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                /*CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetBookingHeliLstResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+                */
+                //GetFilterResult(false);
+                //if ((sender as UcListViewModel).SelectedValue  "") {
+                LoadWarehouse((sender as UcListViewModel).SelectedValue);
+                __spvm.UcList3VM.ItemList = WarehouseLst.ToList();
+                //}
+                //__UcPagerVM.PageNum = 1;
+                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                __spvm.RefreshLayout();
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
         #endregion
     }
 }

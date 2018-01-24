@@ -238,6 +238,8 @@ namespace CRM.Master.Service {
 
         #region Work Log
         Task<GetWorkLogRp> GetWorkLogAsync(GetWorkLogRt getWorkLogRt);
+
+        GetRptTaskSheetRp GetRptTaskSheet(GetRptTaskSheetRt pRt);
         #endregion
 
         #region Counter Log
@@ -284,17 +286,14 @@ namespace CRM.Master.Service {
         GetBookingRp GetBooking(GetBookingRt pRt);
         Task<GetBookingRp> GetBookingAsync(GetBookingRt pRt);
 
-        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
-        Task<GetRoomBookingDetailsRp> GetRoomBookingDetailsAsync(GetRoomBookingDetailsRt pRt);
+        GetRoomBookingRefNoByRidRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRidRt pRt);
+        Task<GetRoomBookingRefNoByRidRp> GetRoomBookingRefNoByRidAsync(GetRoomBookingRefNoByRidRt pRt);
 
         GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt);
         Task<GetAdditionalExpensesByRowIdRp> GetAdditionalExpensesByRowIdAsync(GetAdditionalExpensesByRowIdRt pRt);
 
         GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt);
         Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt pRt);
-
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt);
-        Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt pRt);
 
         GetCheckInServiceRp GetCheckInService(GetCheckInServiceRt pRt);
         Task<GetCheckInServiceRp> GetCheckInServiceAsync(GetCheckInServiceRt pRt);
@@ -347,6 +346,13 @@ namespace CRM.Master.Service {
         Task<GetTravelPackageTypeRp> GetTravelPackageTypeAsync(GetTravelPackageTypeRt GetSpaDetailRt);
         GetTravelPackageTypeRp GetTravelPackageType(GetTravelPackageTypeRt GetSpaDetailRt);
         SetTravelPackageTypeRp SetTravelPackageType(SetTravelPackageTypeRt pRt, ActionType pType);
+        #endregion
+        #region Event
+        Task<GetEventLstRp> GetEventLstAsync(GetEventLstRt GetSpaDetailRt);
+        GetEventLstRp GetEventLst(GetEventLstRt GetSpaDetailRt);
+        Task<GetEventRp> GetEventAsync(GetEventRt GetSpaDetailRt);
+        GetEventRp GetEvent(GetEventRt GetSpaDetailRt);
+        SetEventRp SetEvent(SetEventRt pRt, ActionType pType);
         #endregion
     }
 }
