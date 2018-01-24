@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ReloadAgentPhoto.aspx.cs" Inherits="RollsMary.Web.Api_For_CRM.ReloadAgentPhoto" %>

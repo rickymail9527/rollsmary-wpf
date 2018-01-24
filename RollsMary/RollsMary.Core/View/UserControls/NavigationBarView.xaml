@@ -1,0 +1,65 @@
+﻿<base:BaseCore x:Class="RollsMary.Core.View.UserControls.NavigationBarView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:ignore="http://www.ignore.com"
+        mc:Ignorable="d ignore"
+        xmlns:design="clr-namespace:RollsMary.Core.ViewModel.Design"
+        d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:NavigationBarViewModel}"
+        d:DesignWidth="1130" d:DesignHeight="28">
+    <base:BaseCore.Resources>
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Height" Value="Auto" />
+            <Setter Property="Background" Value="Transparent" />
+
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListBoxSelected}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="False" />
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="{StaticResource DisabledBrush}" />
+                        <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+    </base:BaseCore.Resources>
+    <DockPanel>
+        <StackPanel Orientation="Horizontal">
+            <Image Source="/RollsMary.Share;Component/Resources/images/blue_home_19x16.png" Width="19" Margin="5,0,0,0" />
+            <b:ListBoxEx Name="NavigationListBox" ItemsSource="{Binding NavigationItemDataList}" SelectedIndex="{Binding LastItemIndex}" ItemContainerStyle="{StaticResource ListBoxItemStyle}" Width="600" 
+                         ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.HorizontalScrollBarVisibility="Hidden">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonUp">
+                        <i:InvokeCommandAction Command="{Binding NavigatePageCommand}"  CommandParameter="{Binding ElementName=NavigationListBox, Path=SelectedItem}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <b:ListBoxEx.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" Width="4" VerticalAlignment="Center" Margin="0,2,5,0" />
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource TextStyle_Path}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </b:ListBoxEx.ItemTemplate>
+            </b:ListBoxEx>
+        </StackPanel>
+    </DockPanel>
+</base:BaseCore>

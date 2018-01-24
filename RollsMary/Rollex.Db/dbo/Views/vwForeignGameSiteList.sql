@@ -1,0 +1,11 @@
+﻿
+
+
+
+CREATE View [dbo].[vwForeignGameSiteList]
+AS
+select RowID, wCode as wGameSiteCode, wTitle as wGameSiteCName, wDescr as wGameSiteEName, wParentCode as wLocation
+	from mLookUp 
+	where 
+		wCode in (SELECT wGameSiteCode FROM mForeignGameSite)
+		AND wtype like '%F_GAMESITE%'

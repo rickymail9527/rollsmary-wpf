@@ -1,0 +1,677 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.HotelBookingRequestAssignView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMDateConverter x:Key="DateConverterKey" />
+                <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+                <Style
+                    x:Key="UnEnabledButtonStyle"
+                    BasedOn="{StaticResource ButtonStyle_Default}"
+                    TargetType="{x:Type Button}">
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="Gray" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+                <Style
+                    x:Key="UnEnabledTextBoxStyle"
+                    BasedOn="{StaticResource TextBoxStyle_Text}"
+                    TargetType="{x:Type TextBox}">
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="Gray" />
+                            <Setter Property="BorderBrush" Value="Gray" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <TextBlock
+            Margin="10,0,0,0"
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.wHotelRequestAssign}" />
+
+        <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+            <StackPanel
+                Margin="0,0,0,5"
+                DockPanel.Dock="Right"
+                Orientation="Horizontal">
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
+                <TextBlock
+                    Margin="5,0,10,0"
+                    Style="{StaticResource TextStyle_Data}"
+                    Text="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wRequestNo}" />
+                <TextBlock Margin="5,0,5,0" Style="{StaticResource TextStyle_Data}">
+                    <Run Text="{Binding RequestNumber}" />
+                </TextBlock>
+                <TextBlock
+                    Margin="7,0,0,0"
+                    Style="{StaticResource LabelStyle}"
+                    TextAlignment="Left"
+                    Visibility="{Binding IsLocked, Converter={StaticResource VisiblityConverter}}">
+                    <Run Foreground="Red" Text="{Binding LockMessage}" />
+                </TextBlock>
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel Margin="10,0,0,0" DockPanel.Dock="Top">
+            <TextBlock
+                DockPanel.Dock="Top"
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{x:Static lang:Lang.wCreateDate}" />
+            <Border
+                Margin="0,4,10,4"
+                VerticalAlignment="Top"
+                BorderBrush="Black"
+                BorderThickness="0,2,0,0"
+                DockPanel.Dock="Top" />
+            <UniformGrid Columns="2" Rows="1">
+                <ucShare:UcUpdatedbyView DataContext="{Binding UcUpdatedbyVM}" />
+                <StackPanel
+                    DockPanel.Dock="Right"
+                    Orientation="Vertical"
+                    Visibility="{Binding IsCancelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel IsEnabled="False" Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelDate}"
+                            Visibility="Visible" />
+                        <DatePicker
+                            Width="220"
+                            SelectedDate="{Binding wCancelDate, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
+                            Style="{StaticResource DatePickerStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.CancelReason}"
+                            Visibility="Visible" />
+                        <ComboBox
+                            Width="220"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{Binding UnQualifiedReasonLst}"
+                            SelectedValue="{Binding wCancelReason, Mode=TwoWay}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsOtherReasonVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            Width="64"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wOtherReason}">
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
+                        <TextBox
+                            Width="220"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wOtherReason}" />
+                    </StackPanel>
+                </StackPanel>
+            </UniformGrid>
+        </DockPanel>
+
+        <AdornerDecorator>
+            <StackPanel
+                x:Name="LayoutRoot"
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
+                <StackPanel.Resources>
+                    <Style x:Key="LabelStyle" TargetType="TextBlock">
+                        <Setter Property="Margin" Value="0,0,5,0" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                        <Setter Property="TextAlignment" Value="Right" />
+                        <Setter Property="Width" Value="160" />
+                        <Setter Property="Padding" Value="5" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+
+                    <Style x:Key="LabelValueStyle" TargetType="TextBlock">
+                        <Setter Property="Margin" Value="0,0,5,0" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                        <Setter Property="TextAlignment" Value="Left" />
+                        <Setter Property="Width" Value="220" />
+                        <Setter Property="Padding" Value="5" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+
+                    <Style x:Key="StackPanelMargin" TargetType="StackPanel">
+                        <Setter Property="Margin" Value="0,2,0,0" />
+                    </Style>
+
+                    <Style
+                        x:Key="TextBoxDerivedStyle"
+                        BasedOn="{StaticResource TextBoxStyle}"
+                        TargetType="TextBox">
+                        <Setter Property="MinWidth" Value="220" />
+                    </Style>
+                </StackPanel.Resources>
+                <DockPanel
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    DockPanel.Dock="Top">
+                    <StackPanel DockPanel.Dock="Top" IsEnabled="False">
+                        <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" />
+                    </StackPanel>
+
+                    <DockPanel Margin="10,10,0,0" DockPanel.Dock="Top">
+                        <TextBlock
+                            HorizontalAlignment="Left"
+                            DockPanel.Dock="Top"
+                            FontWeight="Bold"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.wRequestDetails}"
+                            TextAlignment="Left" />
+                        <Border
+                            Width="auto"
+                            Margin="0,4,10,4"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            DockPanel.Dock="Top" />
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="False"
+                            Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.txtCRMQuantity}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                IsEnabled="{Binding IsEnableCRMQuantity}"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding NumberOfRoom, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wAcceptAgentHotel}" />
+                            </TextBlock>
+                            <CheckBox
+                                Width="220"
+                                IsChecked="{Binding IsAgentHotel, Mode=TwoWay}"
+                                IsEnabled="{Binding IsEnableAcceptAgentHotel}"
+                                Style="{StaticResource CheckBoxTextStyle}" />
+                        </StackPanel>
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="False"
+                            Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wCheckInDate}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                IsEnabled="{Binding IsEnableCheckInDate}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding StartDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <i:Interaction.Behaviors>
+                                    <basebehav:ClickSelectAllBehavior />
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wBedType}" />
+                            </TextBlock>
+                            <ComboBox
+                                Width="220"
+                                DisplayMemberPath="Title"
+                                IsEnabled="{Binding IsEnableBedType}"
+                                ItemsSource="{Binding BedTypeLst}"
+                                SelectedValue="{Binding BedType, Mode=TwoWay}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="False"
+                            Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wCheckOutDate}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                IsEnabled="{Binding IsEnableCheckOutDate}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding EndDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                <i:Interaction.Behaviors>
+                                    <basebehav:ClickSelectAllBehavior />
+                                </i:Interaction.Behaviors>
+                            </TextBox>
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wDayOfStay}" />
+                                <Run Foreground="Red" Text="*" />
+                            </TextBlock>
+                            <TextBox
+                                Width="220"
+                                IsEnabled="{Binding IsEnableDayOfStay}"
+                                IsReadOnly="True"
+                                Style="{StaticResource TextBoxDerivedStyle}"
+                                Text="{Binding DayOfStay,Mode=TwoWay,StringFormat='#,#'.}" />
+                        </StackPanel>
+                        <!--  IsEnabled="{Binding IsEnableAuOtherRemark}"  -->
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="False"
+                            Orientation="Horizontal"
+                            Style="{StaticResource StackPanelMargin}">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wAuOtherRemark}" />
+                            </TextBlock>
+
+                            <TextBox
+                                Width="220"
+                                Height="120"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                AcceptsReturn="True"
+                                IsEnabled="{Binding IsEnable}"
+                                Style="{StaticResource TextBoxMultiple}"
+                                Text="{Binding Remark,Mode=TwoWay,StringFormat='#,#'.}"
+                                TextWrapping="Wrap"
+                                VerticalScrollBarVisibility="Visible" />
+                        </StackPanel>
+
+                        <StackPanel
+                            Margin="0,2,0,0"
+                            DockPanel.Dock="Top"
+                            IsEnabled="{Binding IsEnableQuantityAssigned}"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                VerticalAlignment="Top"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.wHotelRequest}" />
+
+                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                <b:ListViewEx
+                                    x:Name="lvHotelBookingRequestRecord1"
+                                    MaxHeight="150"
+                                    HorizontalAlignment="Stretch"
+                                    b:GridViewSort.DataSort="True"
+                                    ItemsSource="{Binding lvData}"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                    SelectionMode="Single"
+                                    Tag="HotelBookingRequestRecordData1">
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding HotelName}" Header="{x:Static lang:Lang.txtHotelName}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtQuantityAssigned}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <b:TextBoxEx
+                                                                Width="100"
+                                                                MinTextValue="0"
+                                                                Style="{StaticResource UnEnabledTextBoxStyle}"
+                                                                Text="{Binding AssignedQty}"
+                                                                Visibility="{Binding IsVisible, Converter={StaticResource VisiblityConverter}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button
+                                                                Width="80"
+                                                                Margin="5"
+                                                                Command="{Binding Path=DataContext.AssignRemarkCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                CommandParameter="{Binding}"
+                                                                Content="{x:Static lang:Lang.wAssignRemark}"
+                                                                Style="{StaticResource UnEnabledButtonStyle}" />
+                                                            <TextBlock Text="   " />
+                                                            <Button
+                                                                Width="80"
+                                                                Margin="5"
+                                                                Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                CommandParameter="{Binding}"
+                                                                Content="{x:Static lang:Lang.txtQueryIsRejected}"
+                                                                IsEnabled="{Binding isEnabledReject}"
+                                                                Style="{StaticResource UnEnabledButtonStyle}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel
+                            DockPanel.Dock="Top"
+                            IsEnabled="{Binding IsEnableHotelBookingNo}"
+                            Orientation="Horizontal"
+                            Style="{StaticResource StackPanelMargin}"
+                            Visibility="{Binding IsLinkVisible, Converter={StaticResource VisiblityConverter}}">
+                            <TextBlock VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.txtHotelBookingNo}" />
+                            </TextBlock>
+                            <StackPanel Margin="0,4,0,0">
+                                <ItemsControl Width="220" ItemsSource="{Binding GetHotelBookingsByRequestRidResult}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <TextBlock
+                                                    Width="220"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource TextStyle_Data}">
+                                                    <Hyperlink Command="{Binding Path=DataContext.OpenHotelBooking, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" CommandParameter="{Binding}">
+                                                        <TextBlock
+                                                            Margin="0"
+                                                            Text="{Binding wRefNo}"
+                                                            TextAlignment="Left" />
+                                                    </Hyperlink>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            Margin="0,4,0,10"
+                            DockPanel.Dock="Top"
+                            IsEnabled="{Binding IsEnableAssignedRoomBookingDetails}"
+                            Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
+                                <Run Text="{x:Static lang:Lang.wResult}" />
+                            </TextBlock>
+                            <TreeListView
+                                AlternationCount="2"
+                                BorderBrush="{StaticResource Brush_GripperBorder_ListView}"
+                                BorderThickness="1"
+                                HierarchicalIndent="20"
+                                ItemsSource="{Binding AssignedRoomResult}">
+                                <TreeListView.Resources>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+
+                                    <Style TargetType="{x:Type TreeListViewItem}">
+                                        <Setter Property="BorderBrush" Value="{StaticResource Brush_GripperBorder_ListView}" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Setter Property="Foreground" Value="{StaticResource Brush_Data_Text}" />
+                                        <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type TreeListViewItem}">
+                                                    <StackPanel>
+                                                        <Border
+                                                            x:Name="border"
+                                                            Padding="{TemplateBinding Padding}"
+                                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            SnapsToDevicePixels="True">
+                                                            <GridViewRowPresenter
+                                                                x:Name="PART_Header"
+                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                                Content="{TemplateBinding Header}" />
+                                                        </Border>
+                                                        <ItemsPresenter x:Name="ItemsHost" />
+                                                    </StackPanel>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsExpanded" Value="False">
+                                                            <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                        <Trigger SourceName="border" Property="ItemsControl.IsMouseOver" Value="True">
+                                                            <Setter Property="Control.BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="true">
+                                                <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItemSelected}" />
+                                                <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListViewItemSelected}" />
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=TreeListViewItem}}" Value="{x:Null}">
+                                                <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TreeListView.Resources>
+                                <TreeListView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding AssignedRoomResult}" />
+                                </TreeListView.ItemTemplate>
+                                <TreeListView.View>
+                                    <GridViewColumn Width="120" Header="{x:Static lang:Lang.wServiceCounter}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <ToggleButton
+                                                        Name="Expander"
+                                                        ClickMode="Press"
+                                                        IsChecked="{Binding Path=IsExpanded, RelativeSource={RelativeSource AncestorType={x:Type TreeListViewItem}}}"
+                                                        Margin.Left="{Binding Path=Indent, RelativeSource={RelativeSource AncestorType={x:Type TreeListViewItem}}}">
+                                                        <ToggleButton.Style>
+                                                            <Style TargetType="{x:Type ToggleButton}">
+                                                                <Setter Property="Width" Value="19" />
+                                                                <Setter Property="Height" Value="13" />
+                                                                <Setter Property="Focusable" Value="False" />
+                                                                <Setter Property="Template">
+                                                                    <Setter.Value>
+                                                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                                            <Border
+                                                                                Width="19"
+                                                                                Height="13"
+                                                                                Background="Transparent">
+                                                                                <Border
+                                                                                    Width="9"
+                                                                                    Height="9"
+                                                                                    BorderBrush="#FF7898B5"
+                                                                                    BorderThickness="1"
+                                                                                    CornerRadius="1"
+                                                                                    SnapsToDevicePixels="true">
+                                                                                    <Border.Background>
+                                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                                            <LinearGradientBrush.GradientStops>
+                                                                                                <GradientStop Offset=".2" Color="White" />
+                                                                                                <GradientStop Offset="1" Color="#FFC0B7A6" />
+                                                                                            </LinearGradientBrush.GradientStops>
+                                                                                        </LinearGradientBrush>
+                                                                                    </Border.Background>
+                                                                                    <Path
+                                                                                        x:Name="ExpandPath"
+                                                                                        Margin="1,1,1,1"
+                                                                                        Data="M 0 2 L 0 3 L 2 3 L 2 5 L 3 5 L 3 3 L 5 3 L 5 2 L 3 2 L 3 0 L 2 0 L 2 2 Z"
+                                                                                        Fill="Black" />
+                                                                                </Border>
+                                                                            </Border>
+                                                                            <ControlTemplate.Triggers>
+                                                                                <Trigger Property="IsChecked" Value="True">
+                                                                                    <Setter TargetName="ExpandPath" Property="Data" Value="M 0 2 L 0 3 L 5 3 L 5 2 Z" />
+                                                                                </Trigger>
+                                                                            </ControlTemplate.Triggers>
+                                                                        </ControlTemplate>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </Style>
+                                                        </ToggleButton.Style>
+                                                    </ToggleButton>
+                                                    <TextBlock VerticalAlignment="Center" Text="{Binding ServiceCounterName}" />
+                                                </StackPanel>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=HasItems, RelativeSource={RelativeSource AncestorType={x:Type TreeListViewItem}}}" Value="False">
+                                                        <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding HotelName}" Header="{x:Static lang:Lang.wHotelName}" />
+                                    <GridViewColumn>
+                                        <GridViewColumn.Header>
+                                            <TextBlock>
+                                                <Run Text="{x:Static lang:Lang.wQuantityApproved}" />
+                                                /<Run Text="{x:Static lang:Lang.wQuantityConfirmed}" />
+                                            </TextBlock>
+                                        </GridViewColumn.Header>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding QtyApproved}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding QtyConfirmed}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                    <Run Text="{Binding QtyApproved}" />
+                                                    /<Run Text="{Binding QtyConfirmed}" />
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtBookingRefNo}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock VerticalAlignment="Center" Style="{StaticResource LabelStyle}">
+                                                    <Hyperlink Command="{Binding Path=DataContext.OpenHotelRequestRelatedBooking, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeListView}}}" CommandParameter="{Binding}">
+                                                        <Run Text="{Binding RefNo}" />
+                                                    </Hyperlink>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding Status, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ROOM_BOOKING_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding IsRejected, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.wRejected}" />
+                                    <GridViewColumn
+                                        Width="320"
+                                        DisplayMemberBinding="{Binding Remark}"
+                                        Header="{x:Static lang:Lang.wAssignRemark}" />
+                                </TreeListView.View>
+                            </TreeListView>
+                        </StackPanel>
+                        <!--  派房備註列表  -->
+                        <StackPanel>
+                            <DockPanel DockPanel.Dock="Top">
+                                <TextBlock
+                                    Margin="0,5,5,0"
+                                    DockPanel.Dock="Left"
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wAssignRemark}" />
+                            </DockPanel>
+                            <Border
+                                Margin="0,4,0,4"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                DockPanel.Dock="Top" />
+                            <b:ListViewEx
+                                x:Name="lvTaskSheetLst"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                ItemsSource="{Binding AssignRoomTaskSheetLst}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                SelectionMode="Single"
+                                Tag="TaskSheetLstDataList">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn>
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button IsEnabled="{Binding CanBeEdited}" Style="{StaticResource ButtonStyle_ListView_Edit}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="Click">
+                                                                    <i:CallMethodAction
+                                                                        MethodName="EditAssignRoomRemark"
+                                                                        Parameter="{Binding}"
+                                                                        TargetObject="{Binding Path=DataContext, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </Button>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
+                                        <!--<GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wDepartment}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />-->
+                                        <GridViewColumn DisplayMemberBinding="{Binding wServiceCounterName}" Header="{x:Static lang:Lang.wServiceCounter}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wHotelName}" Header="{x:Static lang:Lang.wHotel}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTaskTypeTitle}" Header="{x:Static lang:Lang.wTaskType}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wSubTaskTypeTitle}" Header="{x:Static lang:Lang.wSubTaskType}" />
+                                        <GridViewColumn CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" Header="{x:Static lang:Lang.txtRequestAccount}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTaskSheetStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='TASKSHEET_STATUS'}" Header="{x:Static lang:Lang.wTaskSheetStatus}" />
+                                        <GridViewColumn Width="100" Header="{x:Static lang:Lang.wContent}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wContent}" TextTrimming="CharacterEllipsis" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRemark}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding wRemark}" TextTrimming="CharacterEllipsis" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wIsInhouse}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox
+                                                        HorizontalAlignment="Center"
+                                                        IsChecked="{Binding wIsInhouse, Converter={StaticResource CheckBoxValConverter}}"
+                                                        IsEnabled="False" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                        </StackPanel>
+                    </DockPanel>
+                </DockPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
