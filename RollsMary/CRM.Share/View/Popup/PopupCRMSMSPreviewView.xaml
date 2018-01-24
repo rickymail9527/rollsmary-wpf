@@ -1,0 +1,131 @@
+﻿<local:BaseCore x:Class="CRM.Share.View.Popup.PopupCRMSMSPreviewView"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls"
+        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+    <Grid>
+        <Grid.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            </ResourceDictionary>
+        </Grid.Resources>
+        <StackPanel Orientation="Vertical">
+            <AdornerDecorator>
+                <DockPanel>
+                    <DockPanel.Resources>
+                        <convert:CRMDateConverter x:Key="DateConverterKey" />
+                        <convert:CRMSMSStatusConverter x:Key="SMSStatusConverterKey" />
+                    </DockPanel.Resources>
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Stretch"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                        <ucShare:UcCRMAgentListView DataContext="{Binding UcAgentListVM}" Visibility="Collapsed" />
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal" Margin="0,10,5,20">
+                                <Border BorderBrush="Gray" BorderThickness="1" DockPanel.Dock="Top" Padding="0,0,0,2" Margin="10,0,2,0">
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left"  Margin="0,0,0,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Background="#0C6ED3">
+                                            <TextBlock Text="{x:Static lang:Lang.txtOption}" Style="{StaticResource TextStyle_Data}" Foreground="White" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,5,5" HorizontalAlignment="Left">
+                                            <TextBlock Width="100" Text="{x:Static lang:Lang.txtExtraNumber}" Style="{StaticResource LabelStyle}"/>
+                                            <TextBox x:Name="tbExtraNumber" MinWidth="200" Text="{Binding wExtraNumber,Mode=TwoWay}"/>
+                                        </StackPanel>
+                                       <!-- <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Margin="120,0,2,0" Text="{x:Static lang:Lang.global_msgInfoTelFormat}" Foreground="Red" />
+                                        </StackPanel>-->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,5,0" HorizontalAlignment="Left">
+                                            <TextBlock Width="100" Text="{x:Static lang:Lang.txtPresetSMSTelNo}" Style="{StaticResource LabelStyle}"/>
+                                            <TextBox MinWidth="200"  Text="{Binding wExtraTelNo,Mode=TwoWay}"/>
+                                        </StackPanel>
+                                        <StackPanel  Orientation="Horizontal" Margin="0,0,5,10" HorizontalAlignment="Left">
+                                            <TextBlock Margin="120,0,2,0" Text="{x:Static lang:Lang.global_msgInfoTelFormat}" Foreground="Red" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSTemplateType}" Style="{StaticResource LabelStyle}" Margin="8,0,5,10"/>
+                                            <ComboBox Margin="2,0,2,0" ItemsSource="{Binding TemplateTypeLst}" SelectedValue="{Binding SelectedTemplateType, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="True" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSLang}" Style="{StaticResource LabelStyle}" Margin="8,0,5,10"/>
+                                            <ComboBox Margin="2,0,2,0" ItemsSource="{Binding LangLst}" SelectedValue="{Binding SelectedLang, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="True" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,10,10" HorizontalAlignment="Right">
+                                            <Button x:Name="btnLangConvert" Content="{Binding LangConvertContent}" Command="{Binding LangConvertCommand}" Margin="100,10,0,0" />
+                                            <Button x:Name="btnPreview" Content="{x:Static lang:Lang.global_btnPreview}" Command="{Binding PreviewCommand}" IsEnabled="{Binding IsPreviewEnable}" Margin="10,10,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,15,10,10" HorizontalAlignment="Center" Visibility="{Binding IsVisWarningMsg}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSCRMWarning}" Style="{StaticResource TextStyle_Data}" Foreground="Red" FontSize="16" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                </Border>
+                                <Border BorderBrush="Gray" BorderThickness="1" DockPanel.Dock="Top" Padding="0,0,0,2" Margin="10,0,2,0">
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Vertical">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Background="#0C6ED3">
+                                                <TextBlock Text="{x:Static lang:Lang.txtSMSContent}" Style="{StaticResource TextStyle_Data}" Foreground="White" />
+                                            </StackPanel>
+                                            <StackPanel Orientation="Vertical" HorizontalAlignment="Left"  Margin="5,0,5,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBox AcceptsReturn="True" Text="{Binding wMessage,Mode=TwoWay}" Style="{StaticResource TextContentStyle}" Width="250" Height="250" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <!--<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,10,10">
+                                                    <Button x:Name="btnSend" Content="{x:Static lang:Lang.global_btnSend}" Command="{Binding SendCommand}" IsEnabled="{Binding IsSendEnable}" Margin="10,0,0,0" />
+                                                    <Button x:Name="btnCancel" Content="{x:Static lang:Lang.global_btnCancel}"  Command="{Binding CancelCommand}" Margin="10,0,0,0" />
+                                                </StackPanel>-->
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border BorderBrush="Gray" BorderThickness="1" DockPanel.Dock="Top"  Padding="0,0,0,2" Margin="10,0,2,0">
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Background="#0C6ED3">
+                                            <TextBlock Text="{x:Static lang:Lang.txtSMSHistory}" VerticalAlignment="Top" HorizontalAlignment="Stretch" Style="{StaticResource TextStyle_Data}" Foreground="White" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical" Margin="5,0,5,10">
+                                            <StackPanel Orientation="Horizontal">
+                                                <b:ListViewEx x:Name="lvHistory" ItemsSource="{Binding SMSHistoryData}"
+                                          SelectionMode="Single" Tag="HistoryLstData" SelectedItem="{Binding SMSHistoryRec, Mode=TwoWay}"
+                                          Height="250"
+                                          FontSize="12"
+                                          ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                          VerticalAlignment="Stretch" HorizontalAlignment="Left">
+                                                    <b:ListViewEx.View>
+                                                        <GridView>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtSMSRecipient}" DisplayMemberBinding="{Binding wTel}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wSMSSendDateTime}" DisplayMemberBinding="{Binding wSendDateTime, Converter={StaticResource DateConverterKey},
+                                                                            ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" />
+                                                            <GridViewColumn Header="{x:Static lang:Lang.txtSMSContent}">
+                                                                <GridViewColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <TextBlock Text="{Binding wMessage}" Style="{StaticResource TextStyle_Data}"
+                                                                                TextWrapping="Wrap" MinWidth="50" MaxWidth="260" FontSize="12" />
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </GridViewColumn.CellTemplate>
+                                                            </GridViewColumn>
+                                                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource SMSStatusConverterKey}}" />
+                                                        </GridView>
+                                                    </b:ListViewEx.View>
+                                                </b:ListViewEx>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </AdornerDecorator>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

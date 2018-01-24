@@ -1,0 +1,26 @@
+﻿using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.CreditControl {
+
+    [DataContract]
+    public class GetCapitalTranDtl_ByCompRt : BaseListRt {
+
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public char? pType { get; set; }
+
+        [DataMember]
+        public char? pStatus { get; set; }
+
+        [DataMember]
+        public int? pCompNo { get; set; }
+
+        [DataMember]
+        public string pCageCodeIn { get; set; }
+
+        [DataMember]
+        public string pCurrCode { get; set; }
+    }
+}

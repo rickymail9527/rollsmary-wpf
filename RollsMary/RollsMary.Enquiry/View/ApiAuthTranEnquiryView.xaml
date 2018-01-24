@@ -1,0 +1,102 @@
+﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.ApiAuthTranEnquiryView"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyUnderCtrl" />
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeAPIAUTHTRANENQUIRY_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Left">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="{x:Static lang:Lang.txtApiAuthTran}" FontWeight="Bold" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+            <AdornerDecorator>
+                <!--Main(Upper)-->
+                <b:ListViewEx x:Name="ApiAuthTran" Tag="GetAgentListResult" ItemsSource="{Binding ApiAuthTranResult}"
+                              SelectionMode="Single"  SelectedItem="{Binding SelectApiAuthTranResult,Mode=TwoWay}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=ApiAuthTran}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
+                                                    Header="{x:Static lang:Lang.wCName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAuthCName}" 
+                                                    Header="{x:Static lang:Lang.global_txtAuthActionCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                                    Header="{x:Static lang:Lang.wDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SUNAPPTranStatusList.Options}}" 
+                                                    Header="{x:Static lang:Lang.wStatus }"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wFailCnt}" 
+                                                    Header="{x:Static lang:Lang.wFailCnt}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wIVRFailCnt}" 
+                                                    Header="{x:Static lang:Lang.wIVRFailCnt}"/>
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+        <DockPanel  DockPanel.Dock="Left">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="{x:Static lang:Lang.txtApiAuthTranDtl}" FontWeight="Bold" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView DataContext="{Binding UcDtlPagerVM}" HorizontalAlignment="Right"  
+                                        Visibility="{Binding Path=SelectedIndex, ElementName=TranDtl, Converter={converters:ComparisonConverter CompareType=LT,IsInverse=True}, ConverterParameter=0, FallbackValue=Collapsed}"></uc:UcPagerView>
+            </StackPanel>
+            <AdornerDecorator>
+                <!--sub-->
+                <b:ListViewEx x:Name="TranDtl"  ItemsSource="{Binding SelectApiAuthTranDtlResult}"
+                              SelectionMode="Single" VerticalAlignment="Stretch"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsUnderBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyUnderCtrl}">
+                    <b:ListViewEx.View>
+                        <GridView>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtStartTime}" DisplayMemberBinding="{Binding wStartDateTime}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wDesc}" DisplayMemberBinding="{Binding wQueryStr}" />
+
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+
+
+    </DockPanel>
+</local:BaseCore>
+

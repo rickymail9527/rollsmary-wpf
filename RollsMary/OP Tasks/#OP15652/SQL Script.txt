@@ -1,0 +1,4 @@
+alter table
+mDepartment
+add wDeptCode_CRM varchar(15) not null default ''
+

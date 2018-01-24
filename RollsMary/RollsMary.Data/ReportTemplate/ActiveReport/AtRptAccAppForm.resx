@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="label53.Text" xml:space="preserve">
+    <value>1.	從太陽城博彩中介一人有限公司(以下稱「太陽城」)的每月佣金支付日（即每月5號）起計算的90日內，客戶得在任何時間要支付佣金。
+Sun City Gaming Promotion Company Limited (hereinafter referred to as “Sun City”) Commission issuance will be issued on the 5th day of each month, withdrawal can be requested at any time within 90 days of such commission issuance date. 
+2.	佣金必須由戶主本人持有效的身份證明文件(或)由其指定之獲授權人持有效身份證明文件才可提取。此外，在戶主預先同意的情況下，亦可以電話認證(按程序提供戶主密碼及證件資料)的方式提取佣金。
+Commission may only be collected in person by the Account Holder/Authorized Representative with a suitable proof of effective identification document. Or in cases that a prior consent from the Account Holder has been given, it may also be collected by verifying the Account Holder’s identity via telephone (password and identification details on phone).
+3.	透過電話方式領取佣金時，戶主須致電到「太陽城」貴賓廳賬房進行電話認證程序，從而要求把指定金額的佣金存入所指出的有效的太陽城戶口內。
+For the commission withdrawal via telephone, Account Holder is required to call in Sun City’s Cage to process account verification, then deposit such commission into his/her effective Sun City account.
+4.	自佣金支付日（即每月5號）起計算，超過90日但未逾180日之未領取佣金，戶主須於太陽城辦公時間內（11:00-19:00）致電「太陽城」貴賓廳賬房進行領取佣金程序。
+Those commissions（made on the 5th of each month）,which have not been redeemed more than 90 days but not more than 180 days, withdrawals can only be processed by call in Sun City’s Cage via telephone during office hours (from 11:00 to 19:00) .
+5.	如未被領取的佣金已存放超過180日，則視客人為無條件地放棄全數的佣金；自此，「太陽城」將有權自行處置，且客戶在任何情況下不得異議。
+All unredeemed commission after a period of 180 days will be considered as given up all the rights to redeem such commission. Since then, such commission will be forfeited by Sun City and no objection or appeal shall be entertained in any circumstance.
+6.	客戶同意所有支取記錄以「太陽城」系統內的記錄爲凖，客戶不得異議。
+You agree that Sun City system records shall always prevail in case of any inconsistency, no objection or appeal shall be entertained. 
+7.	客戶同意，「太陽城」保留隨時修改此開戶條款及細則之權利，而所作之修改不須作出任何事先或事後之通知，客戶應不時自行向「太陽城」了解最更新的條款及細則。
+You agree that , Sun City reserves the right to amend the Terms &amp; Conditions of this agreement without prior notice, you are responsible to refer to the Sun City and to check whether if there are an updated Terms &amp; Conditions of this agreement.
+8.	客戶同意當其遺失密碼、密碼被盜用或在任何未能妥善處理/使用戶口或電話認證的情況下，而導致戶口的密碼被客戶或獲受權人以外的其他人使用，所引致的任何損失，均由客戶自行承擔。在任何情況下，客戶免除太陽城須負責支付任何款項、賠償或對客戶作出補償的責任。
+You agreed and to exempt any responsibility of Sun City to compensate or indemnify the User or his/her authorized representative in any circumstance, especially in the event that the User/authorized representative loses the password, the password has been stolen, or in any way it is mishandled and as a result the User’s password is used by any other person than the User.
+9.	每當客戶的證件有任何更新，須在最短的時間內通知「太陽城」；如客戶未能遵守本條款的規定，則因此造成的損失由客戶自行承擔。「太陽城」將不會承擔有關責任。
+Upon any renewal of members’ passport or any other identification document, please notify Sun City immediately; Member should bear his/her own risk if he/she fails to comply this clause. Sun City will not bear any liability in relation thereto.
+10.	如有任何爭議，「太陽城」保留最終決定權。
+In case of any dispute, the decision of Sun City is final.
+
+優惠Benefits
+11.	在永利/永利皇宮之太陽城貴賓會內獲取之津貼須獨立使用，該等津貼一般為永久性累積 (但「太陽城」對津貼的有效期不承擔任何保證之責任)，且餘下的津貼亦不作現金回收；在其餘娛樂場之太陽城貴賓會內獲取的津貼可共通使用，有效期為津貼生成當日至下個自然月最後一天早上08:00，到期的津貼得以現金回收(股東7折,代理5折)。
+The allowance earned from Sun City VIP Club in Wynn/Wynn Palace can only be used at respective Wynn properties, such allowance shall accrue indefinitely (generally) and cannot be converted to cash. (Sun City will not assume any risk or liability on the valid date of the remaining portion or any variation of the allowance policy of Wynn)
+Allowance from Sun City VIP Clubs (except from Wynn properties)can be used across all Sun City clubs, allowance is valid for spending from the day of generation to the last day (before 08:00 am) of the following calendar month, the remaining balance can be converted to cash at the rate of 70% for Shareholder and 50% for Agent.
+
+收集個人資料及同意處理聲明Personal Data Collection and Procession Consent Statement
+12.	客戶聲明申請表上的所有資料均屬實和正確，並明確同意「太陽城」收集和處理其個人資料，以及知悉有關個人資料可能會根據法律規定交給政府部門及司法當局。根據法律規定，客戶可向太陽城要求查閱及更正其個人資料。
+The applicant hereby declares that all information on the application form is true and correct and gives his/her consent to Sun City to collect and process his/her personal data. Data may be given to government departments and judicial authorities in accordance with legal provisions. In accordance with the law, patrons are entitled to access and rectify his personal data.
+
+戶口獲授權人Account Authorized Representatives
+13.	在任何情況下，客戶(戶主) 擁有戶口的使用權限都不會被改變。
+Under no circumstances, the authority of Account Holder is unchangeable.
+14.	本人已知悉及明白所有有關增加獲授權人之權利、責任及風險，同時確定有關獲授權人的權利，在此明確同意獲授權人在執行被授權的事務時，無須另行得到户主同意而進行。另外，凡涉及戶主及獲授權人之間的利益構成，均與太陽城集團無關。
+I acknowledge and understand all rights, responsibilities and risks in associated with designating Authorized Representatives to the account. Upon signing this confirmation, any action by the Authorized Representative under enough authorized power does not need further consent from the Account Holder before Sun City performs the request from the Authorized Representative. Sun City will not take any responsibility for any agreement between the Account Holder and their Authorized Representative.
+
+15.	本人已詳閱並同意上述所有條款及細則、優惠及聲明，在簽署及提交本申請表時，即表示已毫無保留地同意和接受上述所有的內容和約束。
+I have fully read and understood all the above-mentioned terms and conditions, benefits and declaration set out in this application form. By signing and delivering this application form, I hereby unreservedly signify my agreement to be bound by all these Terms &amp; Conditions above-mentioned.
+</value>
+  </data>
+  <metadata name="$this.ScriptEditorPositionForUndo" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>0, 0</value>
+  </metadata>
+  <metadata name="$this.ScriptEditorPositionForRedo" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>0, 0</value>
+  </metadata>
+  <metadata name="$this.TrayLargeIcon" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+</root>

@@ -1,0 +1,1068 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{049D3021-53CF-40A3-972F-45D04A02F19B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CRM.Master</RootNamespace>
+    <AssemblyName>CRM.Master</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FontAwesome.WPF">
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.4.6389.17691, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helper\OptionLst\RoomAllotmentNameDeptLst.cs" />
+    <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
+    <Compile Include="Model\TeamMemberTransaction.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\HotelRoomSuggestionProvider.cs" />
+    <Compile Include="Provider\CitySuggestionProvider.cs" />
+    <Compile Include="Provider\DepartureSuggestionProvider.cs" />
+    <Compile Include="Provider\HotelCodeSuggestionProvider.cs" />
+    <Compile Include="Provider\PersonTraveIssueAtSuggestionProvider.cs" />
+    <Compile Include="Provider\RouteHeliRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
+    <Compile Include="Provider\TypeRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\RouteFerryRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\ExpenseTypeRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\RollexCompRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\LineGrpSuggestionProvider.cs" />
+    <Compile Include="Provider\EvenCodeRegionSuggestionProvider.cs" />
+    <Compile Include="Provider\SellingCounterSuggestionProvider.cs" />
+    <Compile Include="Provider\HotelSuggestionProvider.cs" />
+    <Compile Include="Provider\NationalitySuggestionProvider.cs" />
+    <Compile Include="Provider\RegionMasterSuggestionProvider.cs" />
+    <Compile Include="Service References\MasterService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="Service\IMasterRepository.cs" />
+    <Compile Include="ViewModel\EventDtlViewModel.cs" />
+    <Compile Include="ViewModel\EventLstViewModel.cs" />
+    <Compile Include="ViewModel\TravelPackageTypeLstViewModel.cs" />
+    <Compile Include="ViewModel\TravelPackageTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\EventCodeDtlViewModel.cs" />
+    <Compile Include="ViewModel\EventCodeLstViewModel.cs" />
+    <Compile Include="ViewModel\RestaurantSettingDtlViewModel.cs" />
+    <Compile Include="ViewModel\RestaurantSettingLstViewModel.cs" />
+    <Compile Include="ViewModel\CRMLookUpDtlViewModel.cs" />
+    <Compile Include="ViewModel\AirportLstViewModel.cs" />
+    <Compile Include="ViewModel\AirportDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpenseSubTypeLstViewModel.cs" />
+    <Compile Include="ViewModel\HotelRoomNameSettingDtlViewModel.cs" />
+    <Compile Include="ViewModel\HotelRoomNameSettingLstViewModel.cs" />
+    <Compile Include="ViewModel\HotelSettingDtlViewModel.cs" />
+    <Compile Include="ViewModel\HotelSettingLstViewModel.cs" />
+    <Compile Include="ViewModel\PreferenceTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\CasinoCardDtlViewModel.cs" />
+    <Compile Include="ViewModel\RelationShipDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentNameDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentNameLstViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentQtyWithDtlMappingViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentQuantityDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentQuantityLstViewModel.cs" />
+    <Compile Include="ViewModel\RoomAllotmentStrCounterDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomSellingPriceAndCostDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoomSellingPriceAndCostLstViewModel.cs" />
+    <Compile Include="ViewModel\RouteHeliDtlViewModel.cs" />
+    <Compile Include="ViewModel\RouteHeliLstViewModel.cs" />
+    <Compile Include="ViewModel\RouteTicketDtlViewModel.cs" />
+    <Compile Include="ViewModel\RouteTicketLstViewModel.cs" />
+    <Compile Include="ViewModel\PersonTravelDocDtlViewModel.cs" />
+    <Compile Include="ViewModel\PersonDtlViewModel.cs" />
+    <Compile Include="ViewModel\PersonLstViewModel.cs" />
+    <Compile Include="ViewModel\PersonTravelDocLstViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentTeamDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpenseSubtypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\ServiceCounterLogBookDtlViewModel.cs" />
+    <Compile Include="ViewModel\ServiceCounterLogBookLstViewModel.cs" />
+    <Compile Include="ViewModel\ServiceCounterRelativeToLogDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShiftHandoverDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShiftHandoverLstViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\TaskSheetTypeLstViewModel.cs" />
+    <Compile Include="ViewModel\ShiftDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShiftLstViewModel.cs" />
+    <Compile Include="ViewModel\ShowTicketDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShowTicketLstViewModel.cs" />
+    <Compile Include="ViewModel\ShowTicketPriceDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpaSettingsDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpaSettingsLstViewModel.cs" />
+    <Compile Include="ViewModel\TicketCollectionPointDtlViewModel.cs" />
+    <Compile Include="ViewModel\TravelAgencyDtlViewModel.cs" />
+    <Compile Include="ViewModel\TicketCollectionPointLstViewModel.cs" />
+    <Compile Include="ViewModel\TravelAgencyLstViewModel.cs" />
+    <Compile Include="ViewModel\RouteFerryDtlViewModel.cs" />
+    <Compile Include="ViewModel\RouteFerryLstViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentTeamLstViewModel.cs" />
+    <Compile Include="ViewModel\CRMLookUpLstViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="ViewModel\ServiceCounterDtlViewModel.cs" />
+    <Compile Include="ViewModel\VoucherDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpenseTypeLstViewModel.cs" />
+    <Compile Include="ViewModel\ExpenseTypeDtlViewModel.cs" />
+    <Compile Include="ViewModel\ServiceCounterContactDtlViewModel.cs" />
+    <Compile Include="ViewModel\ServiceCounterLstViewModel.cs" />
+    <Compile Include="ViewModel\VoucherLstViewModel.cs" />
+    <Compile Include="ViewModel\WorkLogLstViewModel.cs" />
+    <Compile Include="View\EventDtlView.xaml.cs">
+      <DependentUpon>EventDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventLstView.xaml.cs">
+      <DependentUpon>EventLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TravelPackageTypeLstView.xaml.cs">
+      <DependentUpon>TravelPackageTypeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TravelPackageTypeDtlView.xaml.cs">
+      <DependentUpon>TravelPackageTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventCodeDtlView.xaml.cs">
+      <DependentUpon>EventCodeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventCodeLstView.xaml.cs">
+      <DependentUpon>EventCodeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RestaurantSettingDtlView.xaml.cs">
+      <DependentUpon>RestaurantSettingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RestaurantSettingLstView.xaml.cs">
+      <DependentUpon>RestaurantSettingLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CRMLookUpDtlView.xaml.cs">
+      <DependentUpon>CRMLookUpDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AirportLstView.xaml.cs">
+      <DependentUpon>AirportLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AirportDtlView.xaml.cs">
+      <DependentUpon>AirportDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpenseSubTypeLstView.xaml.cs">
+      <DependentUpon>ExpenseSubTypeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\HotelRoomNameSettingDtlView.xaml.cs">
+      <DependentUpon>HotelRoomNameSettingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\HotelRoomNameSettingLstView.xaml.cs">
+      <DependentUpon>HotelRoomNameSettingLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\HotelSettingDtlView.xaml.cs">
+      <DependentUpon>HotelSettingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\HotelSettingLstView.xaml.cs">
+      <DependentUpon>HotelSettingLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CasinoCardDtlView.xaml.cs">
+      <DependentUpon>CasinoCardDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PreferenceTypeDtlView.xaml.cs">
+      <DependentUpon>PreferenceTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RelationShipDtlView.xaml.cs">
+      <DependentUpon>RelationShipDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentNameDtlView.xaml.cs">
+      <DependentUpon>RoomAllotmentNameDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentNameLstView.xaml.cs">
+      <DependentUpon>RoomAllotmentNameLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentQtyWithDtlMappingView.xaml.cs">
+      <DependentUpon>RoomAllotmentQtyWithDtlMappingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentQuantityDtlView.xaml.cs">
+      <DependentUpon>RoomAllotmentQuantityDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentQuantityLstView.xaml.cs">
+      <DependentUpon>RoomAllotmentQuantityLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomAllotmentStrCounterDtlView.xaml.cs">
+      <DependentUpon>RoomAllotmentStrCounterDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomSellingPriceAndCostDtlView.xaml.cs">
+      <DependentUpon>RoomSellingPriceAndCostDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoomSellingPriceAndCostLstView.xaml.cs">
+      <DependentUpon>RoomSellingPriceAndCostLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteHeliDtlView.xaml.cs">
+      <DependentUpon>RouteHeliDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteHeliLstView.xaml.cs">
+      <DependentUpon>RouteHeliLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteTicketDtlView.xaml.cs">
+      <DependentUpon>RouteTicketDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteTicketLstView.xaml.cs">
+      <DependentUpon>RouteTicketLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpenseSubtypeDtlView.xaml.cs">
+      <DependentUpon>ExpenseSubtypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PersonTravelDocDtlView.xaml.cs">
+      <DependentUpon>PersonTravelDocDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PersonDtlView.xaml.cs">
+      <DependentUpon>PersonDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PersonTravelDocLstView.xaml.cs">
+      <DependentUpon>PersonTravelDocLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PersonLstView.xaml.cs">
+      <DependentUpon>PersonLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentTeamLstView.xaml.cs">
+      <DependentUpon>DepartmentTeamLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentTeamDtlView.xaml.cs">
+      <DependentUpon>DepartmentTeamDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterLogBookDtlView.xaml.cs">
+      <DependentUpon>ServiceCounterLogBookDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterLogBookLstView.xaml.cs">
+      <DependentUpon>ServiceCounterLogBookLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterRelativeToLogDtlView.xaml.cs">
+      <DependentUpon>ServiceCounterRelativeToLogDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftHandoverDtlView.xaml.cs">
+      <DependentUpon>ShiftHandoverDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftHandoverLstView.xaml.cs">
+      <DependentUpon>ShiftHandoverLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetTypeDtlView.xaml.cs">
+      <DependentUpon>TaskSheetTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TaskSheetTypeLstView.xaml.cs">
+      <DependentUpon>TaskSheetTypeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftDtlView.xaml.cs">
+      <DependentUpon>ShiftDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftLstView.xaml.cs">
+      <DependentUpon>ShiftLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShowTicketDtlView.xaml.cs">
+      <DependentUpon>ShowTicketDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShowTicketLstView.xaml.cs">
+      <DependentUpon>ShowTicketLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShowTicketPriceDtlView.xaml.cs">
+      <DependentUpon>ShowTicketPriceDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpaSettingsDtlView.xaml.cs">
+      <DependentUpon>SpaSettingsDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpaSettingsLstView.xaml.cs">
+      <DependentUpon>SpaSettingsLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TicketCollectionPointDtlView.xaml.cs">
+      <DependentUpon>TicketCollectionPointDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TravelAgencyDtlView.xaml.cs">
+      <DependentUpon>TravelAgencyDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TicketCollectionPointLstView.xaml.cs">
+      <DependentUpon>TicketCollectionPointLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TravelAgencyLstView.xaml.cs">
+      <DependentUpon>TravelAgencyLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteFerryDtlView.xaml.cs">
+      <DependentUpon>RouteFerryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RouteFerryLstView.xaml.cs">
+      <DependentUpon>RouteFerryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CRMLookUpLstView.xaml.cs">
+      <DependentUpon>CRMLookUpLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpenseTypeLstView.xaml.cs">
+      <DependentUpon>ExpenseTypeLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpenseTypeDtlView.xaml.cs">
+      <DependentUpon>ExpenseTypeDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterContactDtlView.xaml.cs">
+      <DependentUpon>ServiceCounterContactDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterDtlView.xaml.cs">
+      <DependentUpon>ServiceCounterDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VoucherDtlView.xaml.cs">
+      <DependentUpon>VoucherDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceCounterLstView.xaml.cs">
+      <DependentUpon>ServiceCounterLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VoucherLstView.xaml.cs">
+      <DependentUpon>VoucherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\WorkLogLstView.xaml.cs">
+      <DependentUpon>WorkLogLstView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\EventDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EventLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TravelPackageTypeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TravelPackageTypeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EventCodeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EventCodeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RestaurantSettingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RestaurantSettingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CRMLookUpDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpenseSubtypeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpenseSubTypeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CasinoCardDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PreferenceTypeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RelationShipDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomSellingPriceAndCostDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomSellingPriceAndCostLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\HotelRoomNameSettingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\HotelRoomNameSettingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\HotelSettingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\HotelSettingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PersonTravelDocDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PersonDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PersonTravelDocLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AirportLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AirportDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentNameDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentNameLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentQtyWithDtlMappingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentQuantityDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentQuantityLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoomAllotmentStrCounterDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RouteHeliDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RouteHeliLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RouteTicketDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RouteTicketLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RouteFerryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PersonLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DepartmentTeamLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DepartmentTeamDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ServiceCounterLogBookDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ServiceCounterLogBookLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ServiceCounterRelativeToLogDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShiftHandoverDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftHandoverLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TaskSheetTypeDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TaskSheetTypeLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShiftDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShiftLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShowTicketDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShowTicketLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShowTicketPriceDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpaSettingsDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpaSettingsLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TicketCollectionPointDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TravelAgencyDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TicketCollectionPointLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TravelAgencyLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RouteFerryLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CRMLookUpLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpenseTypeLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpenseTypeDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ServiceCounterContactDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ServiceCounterDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\VoucherDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ServiceCounterLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\VoucherLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\WorkLogLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionAllotHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionClientSettingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionRoomAllotRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.ActionStrCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAdditionalExpensesByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAgentAuthList_ByAgentCodeInForPassengerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAirportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetAllotmentHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingFerryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHeliRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingHotelByBookingRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingLeadingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingPickUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingPrivatePlaneRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingRestaurantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingShowTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTourGuideRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingTravelPackageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetBookingVisaRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCheckInServiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetCmpLineGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetComplaintRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetDepartmentTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetDocumentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetEventRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseSubtypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetExpenseTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelBookingRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRequestDtlByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomPricingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookupByLangCdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetLookupTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetNonTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonAuthByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonAuthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonMemberCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonPreferenceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonRelationshipRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPersonTravelDocRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPreferenceSubtypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetPreferenceTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRestaurantSettingByNameRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRestaurantSettingsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomAllotmentServiceCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRoomBookingRefNoByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRouteTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetRptTaskSheetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterLogDtRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterLogLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetServiceCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftHandoverRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShiftPeriodByDepartmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetShowTicketPriceByShowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetSpaDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTaskSheetTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTicketCollectionPointRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelAgencyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetTravelPackageTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetVoucherRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.GetWorkLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetAirportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetCounterLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetDepartmentTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetEventCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetEventRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetExpenseSubtypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetExpenseTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetHotelRoomPricingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetHotelRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetHotelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetLookUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetParentChildRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetPassportIssuedCountryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetPersonTravelDocRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRestaurantSettingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRouteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetRouteTicketRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServerCounterLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetServiceCounterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShiftHandoverDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShowDetailsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetShowTicketPriceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetSpaDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTaskSheetTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTeamMemberRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTicketCollectionPointRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTravelAgencyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetTravelPackageTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\CRM.Master.MasterService.SetVoucherRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\MasterService.wsdl" />
+    <None Include="Service References\MasterService\MasterService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.Share\CRM.Share.csproj">
+      <Project>{87098ceb-7031-4009-b15c-97f1e3640d3c}</Project>
+      <Name>CRM.Share</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MasterService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\MasterService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
