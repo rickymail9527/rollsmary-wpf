@@ -506,6 +506,8 @@ namespace CRM.Inventory.ViewModel {
             IsEnableTopSection = true;
             isReadOnly = false;
             _currentDeptCd = "";
+            UcAgentVM.IsPopup = false;
+            UcAgentVM.IsShowAgentRemark = false;
 
             IsShowOutUser = Visibility.Collapsed;
             IsShowInUser = Visibility.Collapsed;
