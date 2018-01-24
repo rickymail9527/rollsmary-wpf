@@ -42450,6 +42450,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 短訊櫃台名稱.
+        /// </summary>
+        public static string txtSMSCounterName {
+            get {
+                return ResourceManager.GetString("txtSMSCounterName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提示: 本戶已設定不接收此類型SMS..
         /// </summary>
         public static string txtSMSCRMWarning {

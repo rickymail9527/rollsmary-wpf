@@ -25171,4 +25171,7 @@
   <data name="txtServiceDpt" xml:space="preserve">
     <value>服務部</value>
   </data>
+  <data name="txtSMSCounterName" xml:space="preserve">
+    <value>短訊櫃台名稱</value>
+  </data>
 </root>

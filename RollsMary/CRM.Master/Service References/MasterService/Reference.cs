@@ -32823,6 +32823,9 @@ namespace CRM.Master.MasterService {
         private int wRollexCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSMSNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33073,6 +33076,19 @@ namespace CRM.Master.MasterService {
                 if ((this.wRollexCompNoField.Equals(value) != true)) {
                     this.wRollexCompNoField = value;
                     this.RaisePropertyChanged("wRollexCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSMSName {
+            get {
+                return this.wSMSNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSMSNameField, value) != true)) {
+                    this.wSMSNameField = value;
+                    this.RaisePropertyChanged("wSMSName");
                 }
             }
         }
