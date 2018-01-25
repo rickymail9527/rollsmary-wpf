@@ -2036,9 +2036,9 @@ namespace CRM.Booking.ViewModel {
             if (!UCDebitDateVM.ValidateCancelStatus(BookingPickUpResultData.wBookingStatus, Lang.typePICKUPSERVICE_Core)) {
                 return false;
             }
-            if (BookingPickUpResultData.wDepartDt != null && BookingPickUpResultData.wArrivalDt != null && BookingPickUpResultData.wDepartDt > BookingPickUpResultData.wArrivalDt) {
-                BookingPickUpResultData.wArrivalDt = BookingPickUpResultData.wDepartDt;
-            }
+            //if (BookingPickUpResultData.wDepartDt != null && BookingPickUpResultData.wArrivalDt != null && BookingPickUpResultData.wDepartDt > BookingPickUpResultData.wArrivalDt) {
+            //    BookingPickUpResultData.wArrivalDt = BookingPickUpResultData.wDepartDt;
+            //}
             if (string.IsNullOrEmpty(BookingPickUpResultData.wServiceType)) {
                 BookingPickUpResultData.wServiceType = string.Empty;
             }
