@@ -78,8 +78,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Preload() {
-            if (LoginInfo.wUserId == "admin10")
-                VisResizeBtn = Visibility.Visible;
+            //if (LoginInfo.wUserId == "admin10")
+            VisResizeBtn = Visibility.Visible;
 
             Run_Base_Command(CommandLst.SearchCommand);
 
@@ -243,6 +243,7 @@ namespace RollsMary.Agent.ViewModel {
                                 rp = null;
                             }
                         });
+
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -396,11 +397,11 @@ namespace RollsMary.Agent.ViewModel {
                 } else {
                     /* remove if the async task is fail */
                     _finishedImgID.Remove(rtn.RowID.ToString());
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + orgRtn.msg);
+                    ShowMessage(DialogType.Error, rtn.RowID.ToString() + "\n" + Lang.global_msgFail + "\n" + rptLst[0].msg + "\n" + rptLst[1].msg + "\n" + rptLst[2].msg);
                 }
 
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+                ShowMessage(DialogType.Error, rtn.RowID.ToString() + "\n" + Lang.global_msgError + "\n" + _ex.Message);
             }
         }
 

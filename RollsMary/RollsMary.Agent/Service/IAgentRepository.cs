@@ -318,6 +318,8 @@ namespace RollsMary.Agent.Service {
 
         Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize);
 
+        SetDocument_AgentRp SetDocumentTmp(SetDocument_AgentRt pSetDocumentRt, double imgSize);
+
         Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID);
 
         Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync();
