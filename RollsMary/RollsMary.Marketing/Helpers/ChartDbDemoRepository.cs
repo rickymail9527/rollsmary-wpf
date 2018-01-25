@@ -17,6 +17,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "澳門",
+                wGroupCode = "MACAU",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 80,
                 wGroupOtherCnt = 0,
@@ -29,6 +30,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "海外團",
+                wGroupCode = "FOREIGN",
                 wGroupPercent = (decimal)0.06,
                 wGroupAgentCnt = 10,
                 wGroupOtherCnt = 0,
@@ -40,6 +42,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "越南",
+                wGroupCode = "VIETNAM",
                 wGroupPercent = (decimal)0.05,
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -51,6 +54,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "澳洲",
+                wGroupCode = "AUSTRALIA",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 24,
                 wGroupOtherCnt = 0,
@@ -62,6 +66,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "韓國",
+                wGroupCode = "Korea",
                 wGroupPercent = (decimal)0.16,
                 wGroupAgentCnt = 60,
                 wGroupOtherCnt = 0,
@@ -73,6 +78,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "菲律賓",
+                wGroupCode = "Philippines",
                 wGroupPercent = (decimal)0.20,
                 wGroupAgentCnt = 62,
                 wGroupOtherCnt = 0,
@@ -148,6 +154,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "RollingCashAndMarker",
                 wGroupName = "現金",
+                wGroupCode = "RollingCashAndMarker_Cash",
                 wGroupPercent = (decimal)0.40,
                 wGroupAgentCnt = 16,
                 wGroupOtherCnt = 0,
@@ -158,6 +165,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "RollingCashAndMarker",
+                wGroupCode = "RollingCashAndMarker_Marker",
                 wGroupName = "借貸",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 23,
@@ -312,6 +320,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_A",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -323,6 +332,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -333,6 +343,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -343,6 +354,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_B",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
                 wGroupOtherCnt = 0,
@@ -353,6 +365,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -368,6 +381,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_Tel",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -379,6 +393,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -389,6 +404,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -398,6 +414,7 @@ namespace RollsMary.Marketing.Data {
             });
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
+                wGroupCode = "AreaManilaProduct_Rolling_B",
                 wGroupType = "AreaManilaProduct",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
@@ -409,6 +426,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -423,6 +441,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Korea",
                 wGroupName = "韓國",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -434,6 +453,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Vietnam",
                 wGroupName = "越南",
                 wGroupAgentCnt = 6,
                 wGroupOtherCnt = 0,
@@ -444,6 +464,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Aust",
                 wGroupName = "澳洲",
                 wGroupAgentCnt = 6,
                 wGroupOtherCnt = 0,
@@ -458,6 +479,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_Tel",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -469,6 +491,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -479,6 +502,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -489,6 +513,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_B",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
                 wGroupOtherCnt = 0,
@@ -499,6 +524,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -1936,6 +1962,539 @@ namespace RollsMary.Marketing.Data {
                 wGroupAgentCnt = 100,
                 wGroupAmtHKD = 50 * TenK
             });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Top",
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRollingOperate",
+                wGroupName = "營運",
+                wGroupAgentCnt = 10,
+                wGroupAmtHKD = 10 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Top",
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRollingCNY",
+                wGroupName = "人民幣",
+                wGroupAgentCnt = 10,
+                wGroupAmtHKD = 10 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Top",
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRollingCash",
+                wGroupName = "現金",
+                wGroupAgentCnt = 10,
+                wGroupAmtHKD = 10 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Top",
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRollingMarker",
+                wGroupName = "借貸",
+                wGroupAgentCnt = 10,
+                wGroupAmtHKD = 10 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Top",
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRollingTelebet",
+                wGroupName = "電投",
+                wGroupAgentCnt = 10,
+                wGroupAmtHKD = 10 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "New_Credit",
+                wGroupType = "New_Credit",
+                wGroupCode = "New_Credit_NoCredit",
+                wGroupName = "無批額",
+                wGroupAgentCnt = 0,
+                wGroupAmtHKD = 0 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "New_Credit",
+                wGroupType = "New_Credit",
+                wGroupCode = "New_Credit_YesCredit",
+                wGroupName = "有批額",
+                wGroupAgentCnt = 0,
+                wGroupAmtHKD = 0 * TenK
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "New_Credit",
+                wGroupType = "New_Credit",
+                wGroupCode = "New_Credit_NewCreditAgent",
+                wGroupName = "本月新增批額戶",
+                wGroupAgentCnt = 0,
+                wGroupAmtHKD = 0 * TenK
+            });
+
+
+
+            #region 戶口結構V2-->戶口主結構V2
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "有效無批額",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "有效有批額-活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "有效有批額-不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 7,
+                wGroupOtherCnt = 33,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 12
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "特批有批額-活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "特批有批額-不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "特批無批額-活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Active",
+                wGroupName = "特批無批額-不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Inactive",
+                wGroupName = "6個月以上無轉碼",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Inactive",
+                wGroupName = "不活躍-欠M",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Summary",
+                wGroupName = "有效",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Summary",
+                wGroupName = "壞賬",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Summary",
+                wGroupName = "不活躍",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AgentChangeV2",
+                wGroupType = "AgentChangeV2",
+                wGroupName = "現有戶口",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AgentChangeV2",
+                wGroupType = "AgentChangeV2",
+                wGroupName = "新增戶口",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AgentChangeV2",
+                wGroupType = "AgentChangeV2",
+                wGroupName = "流失戶口",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "澳門",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "菲律賓",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "韓國",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "澳洲",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "越南",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupName = "海外",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationMacau",
+                wGroupName = "澳門未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationMacau",
+                wGroupName = "澳門有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationPhilippines",
+                wGroupName = "菲律賓未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationPhilippines",
+                wGroupName = "菲律賓有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationKorea",
+                wGroupName = "韓國未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationKorea",
+                wGroupName = "韓國有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationAustralia",
+                wGroupName = "澳洲未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationAustralia",
+                wGroupName = "澳洲有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationVietnam",
+                wGroupName = "越南未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationVietnam",
+                wGroupName = "越南有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationForeign",
+                wGroupName = "海外未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationForeign",
+                wGroupName = "海外有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            #endregion
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "NoOfDays",
+                wGroupType = "NoOfDays",
+                wGroupName = "未入場",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "NoOfDays",
+                wGroupType = "NoOfDays",
+                wGroupName = "1天",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "NoOfDays",
+                wGroupType = "NoOfDays",
+                wGroupName = "2天",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "NoOfDays",
+                wGroupType = "NoOfDays",
+                wGroupName = "3天或以上",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Ratio",
+                wGroupType = "WorkingStatus",
+                wGroupName = "有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Ratio",
+                wGroupType = "WorkingStatus",
+                wGroupName = "未開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Appointment",
+                wGroupType = "Appointment",
+                wGroupName = "有效預約次數",
+                wGroupCode = "Valid",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Appointment",
+                wGroupType = "Appointment",
+                wGroupName = "無效預約次數",
+                wGroupCode = "InValid",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            return _lst;
             return _lst;
         }
 
@@ -2012,6 +2571,8 @@ namespace RollsMary.Marketing.Data {
                 wWinLossRank = 8
             });
 
+
+
             return _lst;
         }
 
@@ -2070,5 +2631,7 @@ namespace RollsMary.Marketing.Data {
 
             return _lst;
         }
+
+
     }
 }

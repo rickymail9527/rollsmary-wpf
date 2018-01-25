@@ -355,6 +355,7 @@
     <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V2Result.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\Base\GetIVRAuthPersonResult.cs" />
+    <Compile Include="Extend\Base\GetMDAgentList_MDDResult_V2.cs" />
     <Compile Include="Extend\Base\GetMDAgentList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentNewAssignList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentTransferList_MDDResult.cs" />
@@ -707,6 +708,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptOutstandingCommission.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSalarySettlementLst.cs" />
@@ -1567,6 +1569,7 @@
     <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetCheckIVRRt.cs" />
+    <Compile Include="RequestModels\Base\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripDtlList_Month_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripList_Month_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripList_MonthSchedule_MDDRt.cs" />
@@ -1882,6 +1885,8 @@
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_AccountStructureRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
@@ -1964,11 +1969,14 @@
     <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
+    <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />

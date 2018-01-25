@@ -2803,6 +2803,23 @@ namespace RollsMary.Data.Infos.Place {
         }
 
 
+        public List<GetAgentFollowMD_ByAgentCodeInResult> GetAgentFollowMD_ByAgentCodeIn(GetAgentFollowMD_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentFollowMD_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollowMD_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFollowMD_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
         public void Add_ErrorLog(Add_ErrorLogRt pRt, ref string pMsg) {
 

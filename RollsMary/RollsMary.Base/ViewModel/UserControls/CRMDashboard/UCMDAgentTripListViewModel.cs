@@ -253,6 +253,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
 
+        private Visibility __visTitle = Visibility.Collapsed;
+        public Visibility VisTitle { get { return __visTitle; } set { Set(() => VisTitle, ref __visTitle, value); } }
+
         private SearchPanelV2ViewModel __spV2;
         public SearchPanelV2ViewModel SearchPanelVM {
             get {

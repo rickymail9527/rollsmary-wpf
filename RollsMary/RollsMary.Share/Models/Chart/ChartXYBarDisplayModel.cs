@@ -17,5 +17,9 @@
         /// =wGroupType + wGroupCode,用于Click傳參數
         /// </summary>
         public string wGroupTypeCode { get; set; }
+        /// <summary>
+        /// Agent List string
+        /// </summary>
+        public string wGroupAgentList { get; set; }
     }
 }

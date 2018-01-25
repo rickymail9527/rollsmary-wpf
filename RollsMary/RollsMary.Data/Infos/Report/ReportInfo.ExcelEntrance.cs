@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
+using RollsMary.Data.Infos.Report.MarketingReport;
 using RollsMary.Data.Infos.Report.OtherReport;
 using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
@@ -685,7 +686,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region MD - 殺數報表 
                 // MD - 殺數報表 RMDWINLOSSRPT
                 case "RMDBUSINESSRPT":
@@ -693,13 +693,18 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region MD 助理業績報表
 
                 case "RMDASSISTRPT":
                     _rpt = new ExRptMDAssist(__valCollect);
                     break;
 
+                #endregion
+
+                #region MD Member KPI
+                case "RMDKPIRPT":
+                    _rpt = new ExRptMDMemberKpi(__valCollect);
+                    break;
                 #endregion
 
                 #region MD戶口接觸報表

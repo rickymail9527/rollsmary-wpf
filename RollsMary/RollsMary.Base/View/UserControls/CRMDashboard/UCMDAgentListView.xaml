@@ -72,11 +72,13 @@
                             Style="{StaticResource TextStyle_CRMDashboardListHeader}"
                             Text="{Binding Title}" />
                         <Button
+                            Visibility="{Binding VisDetailButton}"
                             Margin="10,0,10,0"
                             Command="{Binding ShowDetailsCommand}"
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Detail_CRM}" />
                         <Button
+                            Visibility="{Binding VisSearchButton}"                            
                             Margin="10,0,10,0"
                             Command="{Binding VisSearchPanelCommand}"
                             DockPanel.Dock="Right"

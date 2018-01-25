@@ -38,6 +38,7 @@
         public const string POPUPAGENTCONTACTLIST = "POPUPAGENTCONTACTLIST";
         public const string UCMDAGENTTRIPLIST = "UCMDAGENTTRIPLIST";
         public const string POPUPTEAMMEMBERLIST = "POPUPTEAMMEMBERLIST";
+        public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
 
         //Place
         public const string PLACE = "PLACE";
@@ -916,6 +917,19 @@
         public const string AGENTMDLST = "AGENTMDLST";
         public const string MD_ACCOUNTDATAANALYSIS = "MD_ACCOUNTDATAANALYSIS";
         public const string MD_ACCOUNTDATATRACKING = "MD_ACCOUNTDATATRACKING";
+        public const string MD_ACCOUNTDATAANALYSISV2 = "MD_ACCOUNTDATAANALYSISV2";
+        public const string UCMDCHARTACCOUNTSTRUCTURE = "UCMDCHARTACCOUNTSTRUCTURE";
+        public const string UCMDCHARTACHIEVE = "UCMDCHARTACHIEVE";
+        public const string UCMDCHARTAGENT = "UCMDCHARTAGENT";
+        public const string UCMDCHARTMARKER = "UCMDCHARTMARKER";
+        public const string UCMDCHARTLOCATION = "UCMDCHARTLOCATION";
+        public const string UCMDCHARTPLACEIN = "UCMDCHARTPLACEIN";
+        public const string UCMDCHARTCONTACT = "UCMDCHARTCONTACT";
+        public const string UCMDCHARTNOOFDAYS = "UCMDCHARTNOOFDAYS";
+        public const string UCMDCHARTRATIO = "UCMDCHARTRATIO";
+        public const string UCMDCHARTPRODUCT = "UCMDCHARTPRODUCT";
+        public const string UCMDCHARTCREDIT = "UCMDCHARTCREDIT";
+        public const string UCMDAPPOINTMENT = "UCMDAPPOINTMENT";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

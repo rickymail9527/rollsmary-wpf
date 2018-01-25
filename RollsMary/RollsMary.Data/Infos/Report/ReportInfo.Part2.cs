@@ -1337,5 +1337,50 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptMDKPIResult> GetMDMemberKpi(long? pUsrRid, string pYearMth, string pLineGrp, string pRole, long? pTeamRID) {
+            try {
+                List<GetRptMDKPIResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDKPI(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID).ToList();
+                }
+                return _return;
+            } catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public List<GetTeamMemberList_MarketingResult> GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt, ref string pMsg) {
+            List<GetTeamMemberList_MarketingResult> _rtnList = null;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetTeamMemberList_Marketing(pRt.pTeamRid, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberList_Marketing", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTeamListByUsrIdResult> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt, ref string pMsg) {
+            List<GetTeamListByUsrIdResult> _rtnLst = null;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetTeamListByUsrId(pRt.pUsrId).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamListByUsrId", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

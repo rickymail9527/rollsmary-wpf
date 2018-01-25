@@ -1326,7 +1326,11 @@ namespace RollsMary.Place.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
-            if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
+            if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
+                UpdateCRMBarAuthorized();
+
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pParam.bAgentCodeIn); }).Start();
+            } else if (pActionType == "SEARCH" && pFunctionCd == "PLACEV2") {
 
                 Run_SearchCommand();
 
@@ -2008,8 +2012,9 @@ namespace RollsMary.Place.ViewModel {
                 __selectedAgentCodeIn = SelectedRollTranInForPlaceByCageV2.wAgentCodeIn;
 
                 if (ShowCRMRightBar == true) {
-                    UcCRMRightBarVM.UpdateAuthorized(Authorized);
-                    LoadCRMBAR(SelectedRollTranInForPlaceByCageV2.wAgentCodeIn);
+                    UcCRMRightBarVM.UpdateAuthorized(null);
+                    UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
+                    LoadCRMBAR(__selectedAgentCodeIn);
                 }
             } else {
                 __selectedAgentCodeIn = "";
@@ -2027,9 +2032,9 @@ namespace RollsMary.Place.ViewModel {
 
         private void LoadCRMBAR(string pAgentCodeIn) {
             if (__crmBarV2_OnOff) {
-                UpdateCRMBarAuthorized();
-
-                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(pAgentCodeIn); }).Start();
+                __PageAgentCodeIn = __selectedAgentCodeIn;
+                string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+                Check_ActionCodeProcess("VIEW", new ModelBase() { bAgentCodeIn = pAgentCodeIn }, _crmBarFunctionCd, null);
 
             }
 
@@ -2041,6 +2046,8 @@ namespace RollsMary.Place.ViewModel {
             //wMaxWidth = ShowCRMRightBar ? 1050 : 1500;
 
             if (ShowCRMRightBar == true) {
+                UcCRMRightBarVM.UpdateAuthorized(null);
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__selectedAgentCodeIn);
                 LoadCRMBAR(__selectedAgentCodeIn);
             }
         }

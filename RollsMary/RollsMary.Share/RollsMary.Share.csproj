@@ -102,6 +102,12 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartLocationColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureV2ColorOptLst .cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartAgentChangeColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartProductColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
@@ -681,6 +687,8 @@
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
+    <Compile Include="Models\Chart\ChartStepLineDisplayModel.cs" />
+    <Compile Include="Models\Chart\ChartStepLineModel.cs" />
     <Compile Include="Models\Chart\ChartXYBarDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartXYBarModel.cs" />
     <Compile Include="Models\Chart\ChartXYRankBarDisplayModel.cs" />
@@ -1388,6 +1396,10 @@
     <Resource Include="Resources\Images\Calendar_OtherV2.png" />
     <Resource Include="Resources\Images\Calendar_Today.png" />
     <Resource Include="Resources\Images\Calendar_Transport.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_rating_bg.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

@@ -1,5 +1,7 @@
 ﻿using RollsMary.Marketing.Data;
 using RollsMary.Marketing.MarketingService;
+using RollsMary.Marketing.Model;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.Chart;
@@ -13,24 +15,63 @@ namespace RollsMary.Marketing.Helpers {
     public class ChartDbUtil {
         public static List<ChartPieModel> GetChartPieDataList<T>(List<T> pDataList, MDChartGroupType pGroupType = MDChartGroupType.ForeignTourCnt, MDChartGroupPercentBy pPercentBy = MDChartGroupPercentBy.GroupAgentCnt, bool pIsNotDataLoadDefaultData = false) {
             bool _isHadData = true;
+            bool _isV2 = false;
             decimal _totalValue = 0;
+            decimal _percentValue = 0;
+            string _pointName = string.Empty;
+            string _agentList = string.Empty;
+            Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>> _summaryList;
+
+
             List<ChartPieModel> _pieList = new List<ChartPieModel>();
 
             if (pDataList == null || pDataList.Count() == 0) {
                 _isHadData = false;
             }
 
-            if (pDataList is List<GetMD_AgentDataAnalysisResult>) {
-                List<GetMD_AgentDataAnalysisResult> _dataList = (pDataList as List<GetMD_AgentDataAnalysisResult>).Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
-                if (pGroupType == MDChartGroupType.AccountMainStructure_Summary)
-                    _dataList = (pDataList as List<GetMD_AgentDataAnalysisResult>).Where(p => p.wGroupType == MDChartGroupType.AccountMainStructure.ToString()).OrderBy(p => p.wSeqNo).ToList();
+            if (pDataList is List<GetMD_AgentDataAnalysisResult> || pDataList is List<GetMD_AgentDataAnalysisV2Result>) {
+                List<GetMD_AgentDataAnalysisV2Result> _dataList = new List<GetMD_AgentDataAnalysisV2Result>();
+                _isV2 = pDataList is List<GetMD_AgentDataAnalysisV2Result>;
+                MDChartGroupType _tmpGroupType = pGroupType;
+
+                //AccountStructure Type Change
+                if (pGroupType == MDChartGroupType.AccountMainStructure_Summary || pGroupType == MDChartGroupType.AccountMainStructureV2_Summary || pGroupType == MDChartGroupType.AccountMainStructureV2_Active || pGroupType == MDChartGroupType.AccountMainStructureV2_Inactive) {
+                    pGroupType = MDChartGroupType.AccountMainStructure;
+                }
+
+                //Location Type Change
+                if (pGroupType == MDChartGroupType.LocationSummary || pGroupType == MDChartGroupType.LocationMacau || pGroupType == MDChartGroupType.LocationPhilippines || pGroupType == MDChartGroupType.LocationKorea || pGroupType == MDChartGroupType.LocationAustralia || pGroupType == MDChartGroupType.LocationVietnam || pGroupType == MDChartGroupType.LocationForeign
+                    || pGroupType == MDChartGroupType.WorkingStatus || pGroupType == MDChartGroupType.WorkingStatusActive || pGroupType == MDChartGroupType.WorkingStatusInactive
+                    ) {
+                    pGroupType = MDChartGroupType.Location;
+                }
+
+
+
+                if (pGroupType == MDChartGroupType.TotalRollingCNY || pGroupType == MDChartGroupType.TotalRollingOperate || pGroupType == MDChartGroupType.TotalRollingTelebet
+                    ) {
+                    pGroupType = MDChartGroupType.TotalRolling;
+                }
+
+
+
+                if (_isV2)
+                    _dataList = (pDataList as List<GetMD_AgentDataAnalysisV2Result>).Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+                else {
+                    pDataList.ForEach(p => _dataList.Add(p.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
+                    _dataList = _dataList.Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+                }
+
                 if (_dataList == null || _dataList.Count() == 0 || (_dataList.Where(r => r.wGroupAgentCnt != 0).Count() <= 0 && _dataList.Where(r => r.wGroupAmtHKD != 0).Count() <= 0)) {
                     _isHadData = false;
                 }
 
+                pGroupType = _tmpGroupType;
+
                 if (!_isHadData) {
                     if (pIsNotDataLoadDefaultData) {
-                        _dataList = ChartDbDemoRepository.GetMD_AgentDataAnalysis().Where(p => p.wGroupType == pGroupType.ToString()).OrderByDescending(p => p.wOrder).ToList();
+                        _dataList = new List<GetMD_AgentDataAnalysisV2Result>();
+                        ChartDbDemoRepository.GetMD_AgentDataAnalysis().Where(p => p.wGroupType == pGroupType.ToString()).OrderByDescending(p => p.wOrder).ToList().ForEach(p => _dataList.Add(p.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
                         foreach (var item in _dataList) {
                             item.wGroupAgentCnt = 0;
                             item.wGroupAmtHKD = 0;
@@ -79,7 +120,8 @@ namespace RollsMary.Marketing.Helpers {
                             wPointName = t.wGroupName,
                             wSubDesc = (pPercentBy == MDChartGroupPercentBy.GroupAgentCnt) ? (string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : ((pPercentBy == MDChartGroupPercentBy.GroupAgentCnt) ? t.wGroupAgentCnt : t.wGroupAmtHKD) / _totalValue, t.wGroupAgentCnt, Lang.wGroupAgentCnt))
                             : (string.Format("{0}({1})", Func.GetValueByBase(t.wGroupAmtHKD).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txtTenk)),
-                            wGroupTypeCode = (t.wGroupCode ?? "").ToUpper()
+                            wGroupTypeCode = pGroupType + "_" + (t.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = _isV2 ? t.wGroupAgentList : string.Empty
                         }));
                         break;
                     /*
@@ -102,13 +144,25 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.ContactTypeAgentCnt:
                     case MDChartGroupType.AccountMainStructure:
                     case MDChartGroupType.AllAccount:
+                    case MDChartGroupType.AccountMainStructureV2_Active:
+                    case MDChartGroupType.AccountMainStructureV2_Inactive:
+                    case MDChartGroupType.AgentChange:
+                    case MDChartGroupType.LocationMacau:
+                    case MDChartGroupType.LocationPhilippines:
+                    case MDChartGroupType.LocationKorea:
+                    case MDChartGroupType.LocationAustralia:
+                    case MDChartGroupType.LocationVietnam:
+                    case MDChartGroupType.LocationForeign:
+                    case MDChartGroupType.NoOfDays:
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
                         _dataList.ForEach(t => _pieList.Add(new ChartPieModel() {
                             wPercent = (_totalValue == 0) ? (1 / (decimal)_dataList.Count()) : ((t.wGroupAgentCnt ?? 0) / _totalValue),
                             wPointName = t.wGroupName,
-                            wSubDesc = string.Format("{0:P0},{1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
-                            wGroupTypeCode = (t.wGroupCode ?? "").ToUpper()
-
+                            wSubDesc = string.Format("{0:P0}, {1}{2}, {3}{4}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt,
+                               t.wGroupAmtHKD > 0 ? (t.wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) : "0", Lang.txt10K
+                            ),
+                            wGroupTypeCode = pGroupType + "_" + (t.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = _isV2 ? (t.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
 
@@ -120,41 +174,273 @@ namespace RollsMary.Marketing.Helpers {
                             wPointFirstName = Regex.Split(t.wGroupName, ",").FirstOrDefault(),
                             wPointSecondName = Regex.Split(t.wGroupName, ",").Count() > 1 ? Regex.Split(t.wGroupName, ",").LastOrDefault() : null,
                             wSubDesc = string.Format("{0:P0},{1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
-                            wGroupTypeCode = (t.wGroupCode ?? "").ToUpper()
+                            wGroupAgentList = _isV2 ? (t.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
                     case MDChartGroupType.AccountMainStructure_Summary:
-                        decimal _activeValue = 0;
-                        decimal _blackListValue = 0;
-                        decimal _inActiveValue = 0;
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        foreach (MDChartAccounStructureSummaryType _item in Enum.GetValues(typeof(MDChartAccounStructureSummaryType))) {
+                            _summaryList.Add(_item.ToString(), new List<GetMD_AgentDataAnalysisV2Result>());
+                        }
+
+                        _summaryList[MDChartAccounStructureSummaryType.Active.ToString()] = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Active" || s.wGroupCode == "Account_Main_Structure_Credit" || s.wGroupCode == "Account_Main_Structure_Boss_Special").ToList();
+                        _summaryList[MDChartAccounStructureSummaryType.BlackList.ToString()] = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_BlackList").ToList();
+                        _summaryList[MDChartAccounStructureSummaryType.Inactive.ToString()] = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Inactive" || s.wGroupCode == "Account_Main_Structure_Inactive_NoReturn" || s.wGroupCode == "Account_Main_Structure_Inactive_StopM").ToList();
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+
+                                switch ((MDChartAccounStructureSummaryType)Enum.Parse(typeof(MDChartAccounStructureSummaryType), Key)) {
+                                    case MDChartAccounStructureSummaryType.Active:
+                                        _pointName = Lang.typeStatus_A;
+                                        break;
+                                    case MDChartAccounStructureSummaryType.BlackList:
+                                        _pointName = Lang.txtBadDebt;
+                                        break;
+                                    case MDChartAccounStructureSummaryType.Inactive:
+                                        _pointName = Lang.typeStatus_I;
+                                        break;
+                                }
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : _percentValue / _totalValue, _percentValue, Lang.wGroupAgentCnt),
+                                    wGroupTypeCode = "Account_Main_Structure_SummaryV2_" + Key
+                                });
+                            }
+                        }
+
+                        break;
+                    case MDChartGroupType.AccountMainStructureV2_Summary:
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        foreach (MDChartAccounStructureSummaryType _item in Enum.GetValues(typeof(MDChartAccounStructureSummaryType))) {
+                            _summaryList.Add(_item.ToString(), new List<GetMD_AgentDataAnalysisV2Result>());
+                        }
+
+                        _summaryList[MDChartAccounStructureSummaryType.Active.ToString()] = _dataList.Where(s => s.wGroupCode == "Active_NoCredit" || s.wGroupCode == "Credit_Active" || s.wGroupCode == "Credit_InActive" || s.wGroupCode == "Boss_Special_Credit_Active" || s.wGroupCode == "Boss_Special_Credit_InActive" || s.wGroupCode == "Boss_Special_NoCredit_Active" || s.wGroupCode == "Boss_Special_NoCredit_InActive").ToList();
+                        _summaryList[MDChartAccounStructureSummaryType.BlackList.ToString()] = _dataList.Where(s => s.wGroupCode == "BlackList").ToList();
+                        _summaryList[MDChartAccounStructureSummaryType.Inactive.ToString()] = _dataList.Where(s => s.wGroupCode == "Inactive" || s.wGroupCode == "Inactive_NoReturn").ToList();
 
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
-                        _activeValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Active" || s.wGroupCode == "Account_Main_Structure_Credit" || s.wGroupCode == "Account_Main_Structure_Boss_Special").Sum(s => s.wGroupAgentCnt ?? 0);
-                        _blackListValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_BlackList").Sum(s => s.wGroupAgentCnt ?? 0);
-                        _inActiveValue = _dataList.Where(s => s.wGroupCode == "Account_Main_Structure_Inactive" || s.wGroupCode == "Account_Main_Structure_Inactive_NoReturn" || s.wGroupCode == "Account_Main_Structure_Inactive_StopM").Sum(s => s.wGroupAgentCnt ?? 0);
 
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
-                        _pieList.Add(new ChartPieModel() {
-                            wPercent = (_totalValue == 0) ? 1 : _activeValue,
-                            wPointName = Lang.typeStatus_A,
-                            wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _activeValue / _totalValue, _activeValue, Lang.wGroupAgentCnt),
-                            wGroupTypeCode = "Account_Main_Structure_Summary_Active"
-                        });
+                                switch ((MDChartAccounStructureSummaryType)Enum.Parse(typeof(MDChartAccounStructureSummaryType), Key)) {
+                                    case MDChartAccounStructureSummaryType.Active:
+                                        _pointName = Lang.typeStatus_A;
+                                        break;
+                                    case MDChartAccounStructureSummaryType.BlackList:
+                                        _pointName = Lang.txtBadDebt;
+                                        break;
+                                    case MDChartAccounStructureSummaryType.Inactive:
+                                        _pointName = Lang.typeStatus_I;
+                                        break;
+                                }
 
-                        _pieList.Add(new ChartPieModel() {
-                            wPercent = (_totalValue == 0) ? 1 : _blackListValue,
-                            wPointName = Lang.txtBadDebt,
-                            wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _blackListValue / _totalValue, _blackListValue, Lang.wGroupAgentCnt),
-                            wGroupTypeCode = "Account_Main_Structure_Summary_BlackList"
-                        });
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : _percentValue / _totalValue, _percentValue, Lang.wGroupAgentCnt),
+                                    wGroupTypeCode = "Account_Main_Structure_SummaryV2_" + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
 
-                        _pieList.Add(new ChartPieModel() {
-                            wPercent = (_totalValue == 0) ? 1 : _inActiveValue,
-                            wPointName = Lang.typeStatus_I,
-                            wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : _inActiveValue / _totalValue, _inActiveValue, Lang.wGroupAgentCnt),
-                            wGroupTypeCode = "Account_Main_Structure_Summary_Inactive"
-                        });
                         break;
+                    case MDChartGroupType.LocationSummary:
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+
+                        foreach (MDChartLocationSummaryType _item in Enum.GetValues(typeof(MDChartLocationSummaryType))) {
+                            if (_item != MDChartLocationSummaryType.None)
+                                _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                _pointName = Utils.GetLangByKey("txt" + Key);
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : _percentValue / _totalValue, _percentValue, Lang.wGroupAgentCnt),
+                                    wGroupTypeCode = MDChartGroupType.Location.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
+
+                    case MDChartGroupType.WorkingStatus:
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+
+                        foreach (MDChartWorkingStatusType _item in Enum.GetValues(typeof(MDChartWorkingStatusType))) {
+                            // if (_item != MDChartLocationSummaryType.None)
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                _pointName = Utils.GetLangByKey("txt" + Key);
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : _percentValue / _totalValue, _percentValue, Lang.wGroupAgentCnt),
+                                    wGroupTypeCode = MDChartGroupType.WorkingStatus.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
+                    case MDChartGroupType.TotalRolling:
+
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0) + _dataList.Sum(s => s.wGroupOtherCnt ?? 0);
+
+                        foreach (MDChartProductSpreadType _item in Enum.GetValues(typeof(MDChartProductSpreadType))) {
+                            // if (_item != MDChartLocationSummaryType.None)
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0) + _summaryList[Key].Sum(s => s.wGroupOtherCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = _agentList + "," + _summaryList[Key].Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                _pointName = Utils.GetLangByKey("txt" + Key);
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : _percentValue / _totalValue, _percentValue, Lang.wGroupAgentCnt),
+                                    wGroupTypeCode = MDChartGroupType.TotalRolling.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
+
+                    //case MDChartGroupType.TotalRollingCash:
+                    case MDChartGroupType.TotalRollingCNY:
+                    //case MDChartGroupType.TotalRollingMarker:
+                    case MDChartGroupType.TotalRollingOperate:
+                    case MDChartGroupType.TotalRollingTelebet:
+
+                        _totalValue = _dataList.FirstOrDefault().wGroupAgentCnt ?? 0 + _dataList.FirstOrDefault().wGroupOtherCnt ?? 0;
+
+                        _percentValue = (_totalValue == 0) ? 1 : _dataList.FirstOrDefault().wGroupAgentCnt ?? 0;
+                        _agentList = _dataList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                        _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                        _pieList.Add(new ChartPieModel() {
+                            wPercent = _percentValue,
+                            wPointName = Lang.txtInUsed,
+                            wSubDesc = string.Format("{0}{1}, {2:P0}, {3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
+                            wGroupTypeCode = pGroupType + "_" + "USED",
+                            wGroupAgentList = _agentList
+                        });
+
+                        _percentValue = (_totalValue == 0) ? 1 : _dataList.FirstOrDefault().wGroupOtherCnt ?? 0;
+                        _agentList = _dataList.Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                        _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                        _pieList.Add(new ChartPieModel() {
+                            wPercent = _percentValue,
+                            wPointName = Lang.txtNotUsed,
+                            wSubDesc = string.Format("{0}{1}, {2:P0}, {3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
+                            wGroupTypeCode = pGroupType + "_" + "NOTUSE",
+                            wGroupAgentList = _agentList
+                        });
+
+
+                        break;
+
+                    case MDChartGroupType.New_Credit:
+
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+
+                        foreach (MDChartNewCreditType _item in Enum.GetValues(typeof(MDChartNewCreditType))) {
+                            // if (_item != MDChartLocationSummaryType.None)
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                _pointName = Utils.GetLangByKey("txt" + Key);
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0}{1}, {2} {3:P0}", _percentValue, Lang.wGroupAgentCnt,
+                                                                                        (Key == "NoCredit") ? (_percentValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10K + " , " : "",
+                                                                                        (_totalValue == 0) ? 0 : _percentValue / _totalValue),
+                                    wGroupTypeCode = MDChartGroupType.New_Credit.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
+                    case MDChartGroupType.Appointment:
+
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
+
+                        foreach (MDChartAppiontmentType _item in Enum.GetValues(typeof(MDChartAppiontmentType))) {
+                            // if (_item != MDChartLocationSummaryType.None)
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                _pointName = Utils.GetLangByKey("txt" + Key);
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0}{1}, {2}{3}, {4:P0}", _dataList.Where(x => x.wGroupCode.Contains(Key)).FirstOrDefault().wGroupAmtHKD, Lang.txtTimes,
+                                                                                        _percentValue, Lang.wGroupAgentCnt,
+                                                                                        (_totalValue == 0) ? 0 : _percentValue / _totalValue),
+                                    wGroupTypeCode = MDChartGroupType.Appointment.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
+
+
+
                     default:
                         switch (pPercentBy) {
                             case MDChartGroupPercentBy.GroupAgentCnt:
@@ -170,9 +456,10 @@ namespace RollsMary.Marketing.Helpers {
                         _dataList.ForEach(t => _pieList.Add(new ChartPieModel() {
                             wPercent = (_totalValue == 0) ? 1 : ((pPercentBy == MDChartGroupPercentBy.GroupAgentCnt) ? (t.wGroupAgentCnt ?? 0) : (t.wGroupAmtHKD ?? 0)),
                             wPointName = t.wGroupName,
-                            wSubDesc = string.Format("{0:P0} , {1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
+                            wSubDesc = string.Format("{0:P0}, {1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
                             wLastDesc = string.Format("{0}({1})", Func.GetValueByBase(t.wGroupAmtHKD).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txtTenk),
-                            wGroupTypeCode = (t.wGroupCode ?? "").ToUpper()
+                            wGroupTypeCode = (t.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = _isV2 ? (t.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
                 }
@@ -205,15 +492,22 @@ namespace RollsMary.Marketing.Helpers {
         }
 
         public static List<ChartXYBarModel> GetXYBarDataList<T>(List<T> pDataList, MDChartGroupType pGroupType = MDChartGroupType.ForeignTourCnt, bool pIsBar2 = false) {
+            bool _isV2 = false;
             List<ChartXYBarModel> _barDataList = new List<ChartXYBarModel>();
 
             if (pDataList == null || pDataList.Count() == 0) {
                 return _barDataList;
             }
 
-            if (pDataList is List<GetMD_AgentDataAnalysisResult>) {
-
-                List<GetMD_AgentDataAnalysisResult> _dataList = (pDataList as List<GetMD_AgentDataAnalysisResult>).Where(p => p.wGroupType == pGroupType.ToString()).OrderByDescending(p => p.wSeqNo).ToList();
+            if (pDataList is List<GetMD_AgentDataAnalysisResult> || pDataList is List<GetMD_AgentDataAnalysisV2Result>) {
+                List<GetMD_AgentDataAnalysisV2Result> _dataList = new List<GetMD_AgentDataAnalysisV2Result>();
+                _isV2 = pDataList is List<GetMD_AgentDataAnalysisV2Result>;
+                if (_isV2)
+                    _dataList = (pDataList as List<GetMD_AgentDataAnalysisV2Result>).Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+                else {
+                    pDataList.ForEach(p => _dataList.Add(p.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
+                    _dataList = _dataList.Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+                }
                 if (_dataList == null || _dataList.Count() == 0) {
                     return _barDataList;
                 }
@@ -224,7 +518,8 @@ namespace RollsMary.Marketing.Helpers {
                             wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
                             wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
                             wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
                     case MDChartGroupType.DemandAndComplaint:
@@ -250,7 +545,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5案
                                 wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_NotYet, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Solution),  //e.g.5未 ，2案
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         } else {
                             //bar2
@@ -258,7 +554,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5案
                                 wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_NotYet, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Solution),  //e.g.5未 ，2案
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         }
                         break;
@@ -268,7 +565,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5需
                                 wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         } else {
                             //bar2
@@ -276,7 +574,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5需
                                 wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_Complain, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_Request),  //e.g.5投 ，2需
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         }
                         break;
@@ -286,7 +585,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupOtherCnt ?? 0 - s.wGroupAgentCnt ?? 0, //e.g.5戶
                                 wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         } else {
                             //bar2
@@ -294,7 +594,8 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5戶
                                 wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
-                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper()
+                                wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                             }));
                         }
                         break;
@@ -475,6 +776,27 @@ namespace RollsMary.Marketing.Helpers {
             return _ChartRotation;
         }
 
+        public static List<ChartStepLineModel> GetChartStepLineDataList<T>(List<T> pDataList, MDChartGroupType pGroupType = MDChartGroupType.ForeignTourCnt) {
+            List<ChartStepLineModel> _lineList = new List<ChartStepLineModel>();
+            List<GetMD_AgentDataAnalysisV2Result> _dataList = new List<GetMD_AgentDataAnalysisV2Result>();
+
+            _dataList = (pDataList as List<GetMD_AgentDataAnalysisV2Result>).Where(p => p.wGroupType == pGroupType.ToString()).OrderBy(p => p.wSeqNo).ToList();
+
+            if (_dataList == null || _dataList.Count > 0)
+                return _lineList;
+
+            switch (pGroupType) {
+                case MDChartGroupType.DaysTrend:
+                    _dataList.ForEach(t => _lineList.Add(new ChartStepLineModel() {
+                        wGroupTypeCode = t.wGroupCode,
+                        wLineValue = (int)(t.wGroupAgentCnt ?? 0)
+                    }));
+                    break;
+            }
+
+            return _lineList;
+        }
+
         private static ChartXYBarModel GetNewChartXYBar(int pBarValue, string pBarDesc, string pArgumentDesc, string pGroupTypeCode) {
             return new ChartXYBarModel() {
                 wBarValue = pBarValue,
@@ -482,6 +804,11 @@ namespace RollsMary.Marketing.Helpers {
                 wArgumentDesc = pArgumentDesc,
                 wGroupTypeCode = pGroupTypeCode
             };
+        }
+
+        private static List<GetMD_AgentDataAnalysisResult> ConvertV2ModelToGetMD_AgentDataAnalysis<T>(List<T> pDataList) {
+            List<GetMD_AgentDataAnalysisResult> _rtnList = new List<GetMD_AgentDataAnalysisResult>();
+            return _rtnList;
         }
     }
 }
