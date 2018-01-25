@@ -90,7 +90,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             #region 入場天數
             __lst.Add(new Option() { Key = "KPI_AVG_AGENT_INPLACE", Title = Lang.txtTeamTargetType_KPI_Avg_Agent_InPlace, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_DAY_TREND_TARGET", Title = Lang.txtTeamTargetType_KPI_DAY_TREND_TARGET, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_DAY_TREND_TARGET", Title = Lang.txtTeamTargetType_KPI_DAY_TREND_TARGET, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_INPLACE_RATIO_T1", Title = Lang.txtTeamTargetType_KPI_InPlace_Ratio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_INPLACE_RATIO_T2", Title = Lang.txtTeamTargetType_KPI_InPlace_Ratio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_INPLACE_RATIO_T3", Title = Lang.txtTeamTargetType_KPI_InPlace_Ratio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
@@ -117,6 +117,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "KPI_MARKER_RTN_RATIO_T6", Title = Lang.txtTeamTargetType_KPI_Marker_Rtn_Ratio + "T6", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
             __lst.Add(new Option() { Key = "KPI_MARKER_RTN_RATIO_T7", Title = Lang.txtTeamTargetType_KPI_Marker_Rtn_Ratio + "T7", wDescr = TeamTargetTypeUnit.Ratio.ToString() });
 
+            __lst.Add(new Option() { Key = "KPI_MARKER_RTN_RATIO_PERIOD_TARGET", Title = Lang.txtTeamTargetType_KPI_Marker_Rtn_Ratio + Lang.global_txtYearMth + Lang.txtTarget, wDescr = TeamTargetTypeUnit.Ratio.ToString() });
+
             //新批額
             __lst.Add(new Option() { Key = "KPI_NEW_MARKER_AGENT", Title = Lang.txtTeamTargetType_KPI_New_Marker_Agent, wDescr = TeamTargetTypeUnit.Person.ToString() });
 
@@ -141,11 +143,11 @@ namespace RollsMary.Share.Global.OptionLst {
 
             #region 得分層級
 
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T1", Title = Lang.txtTeamTargetType_Below_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T2", Title = Lang.txtTeamTargetType_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = Lang.txtTeamTargetType_Above_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = Lang.txtTeamTargetType_Perfect, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = Lang.txtTeamTargetType_Max, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T1", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Below_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T2", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Above_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Perfect), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Max), wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
             #endregion

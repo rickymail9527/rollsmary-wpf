@@ -25298,7 +25298,7 @@
     <value>目標50%</value>
   </data>
   <data name="txtTeamTargetType_KPI_DAY_TREND_TARGET" xml:space="preserve">
-    <value>戶口入場走勢目標數</value>
+    <value>KPI戶口入場走勢目標數</value>
   </data>
   <data name="txtAppointment" xml:space="preserve">
   <value>預約</value>

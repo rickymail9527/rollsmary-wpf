@@ -44610,7 +44610,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口入場走勢目標數.
+        ///   Looks up a localized string similar to KPI戶口入場走勢目標數.
         /// </summary>
         public static string txtTeamTargetType_KPI_DAY_TREND_TARGET {
             get {
