@@ -2043,13 +2043,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetDeptResponseRoomLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomCalendarSummary")]
-		public ISingleResult<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRegionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pHotelRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pStartDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pRegionCd, pHotelRid, pStartDate, pEndDate);
-			return ((ISingleResult<GetDeptRoomCalendarSummaryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomRequestSummaryLst")]
 		public ISingleResult<GetDeptRoomRequestSummaryLstResult> GetDeptRoomRequestSummaryLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRegionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pHotelRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -2062,6 +2055,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pStartDate, pEndDate, pType);
 			return ((ISingleResult<GetEventCalendarSummaryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomCalendarSummary")]
+		public ISingleResult<GetDeptRoomCalendarSummaryResult> GetDeptRoomCalendarSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRegionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pHotelRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pStartDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pRegionCd, pHotelRid, pStartDate, pEndDate);
+			return ((ISingleResult<GetDeptRoomCalendarSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6118,7 +6118,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -6432,7 +6432,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -68012,7 +68012,7 @@ namespace CRM.Data.DataContext.BookingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -87827,86 +87827,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetDeptRoomCalendarSummaryResult
-	{
-		
-		private System.Nullable<System.DateTime> _wDate;
-		
-		private int _wAllotmentQty;
-		
-		private int _wRequestCount;
-		
-		private int _wCompleteCount;
-		
-		public GetDeptRoomCalendarSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllotmentQty", DbType="Int NOT NULL")]
-		public int wAllotmentQty
-		{
-			get
-			{
-				return this._wAllotmentQty;
-			}
-			set
-			{
-				if ((this._wAllotmentQty != value))
-				{
-					this._wAllotmentQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestCount", DbType="Int NOT NULL")]
-		public int wRequestCount
-		{
-			get
-			{
-				return this._wRequestCount;
-			}
-			set
-			{
-				if ((this._wRequestCount != value))
-				{
-					this._wRequestCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompleteCount", DbType="Int NOT NULL")]
-		public int wCompleteCount
-		{
-			get
-			{
-				return this._wCompleteCount;
-			}
-			set
-			{
-				if ((this._wCompleteCount != value))
-				{
-					this._wCompleteCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetDeptRoomRequestSummaryLstResult
 	{
 		
@@ -88242,6 +88162,86 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wColorRGB != value))
 				{
 					this._wColorRGB = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptRoomCalendarSummaryResult
+	{
+		
+		private System.Nullable<System.DateTime> _wDate;
+		
+		private System.Nullable<int> _wAllotmentQty;
+		
+		private System.Nullable<int> _wRequestCount;
+		
+		private System.Nullable<int> _wCompleteCount;
+		
+		public GetDeptRoomCalendarSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllotmentQty", DbType="Int")]
+		public System.Nullable<int> wAllotmentQty
+		{
+			get
+			{
+				return this._wAllotmentQty;
+			}
+			set
+			{
+				if ((this._wAllotmentQty != value))
+				{
+					this._wAllotmentQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestCount", DbType="Int")]
+		public System.Nullable<int> wRequestCount
+		{
+			get
+			{
+				return this._wRequestCount;
+			}
+			set
+			{
+				if ((this._wRequestCount != value))
+				{
+					this._wRequestCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompleteCount", DbType="Int")]
+		public System.Nullable<int> wCompleteCount
+		{
+			get
+			{
+				return this._wCompleteCount;
+			}
+			set
+			{
+				if ((this._wCompleteCount != value))
+				{
+					this._wCompleteCount = value;
 				}
 			}
 		}

@@ -6903,19 +6903,6 @@
       <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetDeptRoomCalendarSummary" Method="GetDeptRoomCalendarSummary">
-    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStartDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
-    <ElementType Name="GetDeptRoomCalendarSummaryResult">
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCompleteCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetDeptRoomRequestSummaryLst" Method="GetDeptRoomRequestSummaryLst">
     <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
@@ -6950,6 +6937,19 @@
       <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
       <Column Name="wColorRGB" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetDeptRoomCalendarSummary" Method="GetDeptRoomCalendarSummary">
+    <Parameter Name="pDeptCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pRegionCd" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pHotelRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="GetDeptRoomCalendarSummaryResult">
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAllotmentQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRequestCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompleteCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
