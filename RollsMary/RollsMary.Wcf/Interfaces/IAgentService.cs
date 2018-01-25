@@ -1061,5 +1061,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetImagesWithoutThumb")]
         GetImagesWithoutThumbRp GetImagesWithoutThumb();
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_ExpTran_ByExpCategory")]
+        GetAgentSummary_ExpTran_ByExpCategoryRp GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt);
     }
 }

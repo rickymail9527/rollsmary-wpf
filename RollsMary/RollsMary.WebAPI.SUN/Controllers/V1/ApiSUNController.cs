@@ -4333,7 +4333,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 SUN_GetAgentResult _resultLst = _webApiInfo.SUN_GetAgent(_rt, ref __errMsg).FirstOrDefault();
                 if (_resultLst != null) {
 
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName;
+                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName +"|" + string.Empty + "|" + _resultLst.wMemberCardNo;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');

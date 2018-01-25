@@ -4314,5 +4314,19 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _rtnList;
         }
+		
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
+            List<GetAgentSummary_ExpTran_ByExpCategoryResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentSummary_ExpTran_ByExpCategory(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pExpCategory, pRt.pTopNum).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentSummary_ExpTran_ByExpCategory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
     }
 }

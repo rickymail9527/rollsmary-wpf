@@ -10,6 +10,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel.CRMDashboard {
@@ -83,6 +85,17 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     _searchAgentCardCommand = new RelayCommand(() => OnSearchAgentCardCommand());
                 }
                 return _searchAgentCardCommand;
+            }
+        }
+
+        private ICommand _ShowAgentExpDtlCommand;
+
+        public ICommand ShowAgentExpDtlCommand {
+            get {
+                if (_ShowAgentExpDtlCommand == null) {
+                    _ShowAgentExpDtlCommand = new RelayCommand<string>((param) => OnShowAgentExpDtlCommand(param));
+                }
+                return _ShowAgentExpDtlCommand;
             }
         }
         #endregion commands
@@ -236,6 +249,25 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> ExpList { get { return _ExpList; } set { Set(() => ExpList, ref _ExpList, value); } }
+
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _DINE_ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> DINE_ExpList { get { return _DINE_ExpList; } set { Set(() => DINE_ExpList, ref _DINE_ExpList, value); } }
+
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _STAY_ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> STAY_ExpList { get { return _STAY_ExpList; } set { Set(() => STAY_ExpList, ref _STAY_ExpList, value); } }
+
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _TRAVEL_ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> TRAVEL_ExpList { get { return _TRAVEL_ExpList; } set { Set(() => TRAVEL_ExpList, ref _TRAVEL_ExpList, value); } }
+
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _SHOPPING_ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> SHOPPING_ExpList { get { return _SHOPPING_ExpList; } set { Set(() => SHOPPING_ExpList, ref _SHOPPING_ExpList, value); } }
+
+        private List<GetAgentSummary_ExpTran_ByExpCategoryResult> _ENTERTAINMENT_ExpList;
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> ENTERTAINMENT_ExpList { get { return _ENTERTAINMENT_ExpList; } set { Set(() => ENTERTAINMENT_ExpList, ref _ENTERTAINMENT_ExpList, value); } }
+
+
         private UcDateViewModel _UcDateVM;
         public UcDateViewModel UcDateVM {
             get {
@@ -355,7 +387,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             //_AgentCard_UcPagerVM.PageNum = 1;
             LoadAgentExpenseData();
             IsShowPointsStatus = true;
-
+            LoadAgentSummary_ExpTranData(string.Empty, 5);
         }
 
         private async void Load_AgentCard() {
@@ -403,6 +435,12 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            //switch (pFunctionCd) {
+            //    case ViewModelCode.CRMDASH_POPUPAGENTEXPENSE:
+            //        CreatePopup(typeof(View.Popup.PopupAgentExpensesListView).Module.Name, typeof(View.Popup.PopupAgentExpensesListView).FullName, "CRMDASH_POPUPAGENTEXPENSE", pParam, true, pParam.bActionType, false);
+            //        break;
+            //}
+
             //switch (pFunctionCd) {
             //    case ViewModelCode.AGENTLST:
             //        CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
@@ -576,7 +614,6 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-
         #endregion public functions
 
         #region private functions
@@ -741,12 +778,119 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
+        private async void LoadAgentSummary_ExpTranData(string ExpCategory, int? topNum) {
+            try {
+                //IsAgentExpenseBusy = true;
+                ExpList = new List<GetAgentSummary_ExpTran_ByExpCategoryResult>();
+                GetAgentSummary_ExpTran_ByExpCategoryRp _Rp = await __repository.GetAgentSummary_ExpTran_ByExpCategoryAsync(new GetAgentSummary_ExpTran_ByExpCategoryRt() {
+                    pAgentCodeIn = AgentCodeIn,
+                    pExpCategory = ExpCategory,
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pTopNum = topNum
+                });
+
+                if (_Rp.msg == "OK") {
+                    if (topNum > 0) {
+                        DINE_ExpList = _Rp.wLst.Where(r => r.wExpCategory == "DINE").ToList();
+                        STAY_ExpList = _Rp.wLst.Where(r => r.wExpCategory == "STAY").ToList();
+                        TRAVEL_ExpList = _Rp.wLst.Where(r => r.wExpCategory == "TRAVEL").ToList();
+                        SHOPPING_ExpList = _Rp.wLst.Where(r => r.wExpCategory == "SHOPPING").ToList();
+                        ENTERTAINMENT_ExpList = _Rp.wLst.Where(r => r.wExpCategory == "ENTERTAINMENT").ToList();
+                    } else {
+                        ExpList = _Rp.wLst.ToList();
+
+                        CreatePopup_List(new Base.Model.PopupListModel() {
+                            pView = GetBindingGridView(ExpCategory),
+                            pDataSet = new List<object>(ExpList),
+                            pTitle = Lang.txtDetailInfo
+                        });
+
+                    }
+
+                } else {
+
+                    if (topNum > 0) {
+                        if (DINE_ExpList != null) {
+                            DINE_ExpList.Clear();
+                        }
+                        if (STAY_ExpList != null) {
+                            STAY_ExpList.Clear();
+                        }
+                        if (TRAVEL_ExpList != null) {
+                            TRAVEL_ExpList.Clear();
+                        }
+                        if (SHOPPING_ExpList != null) {
+                            SHOPPING_ExpList.Clear();
+                        }
+                        if (ENTERTAINMENT_ExpList != null) {
+                            ENTERTAINMENT_ExpList.Clear();
+                        }
+                    } else {
+                        if (ExpList != null) {
+                            ExpList.Clear();
+                        }
+                    }
+
+                    ShowMessage(DialogType.Error, Lang.global_msgNoRecord + "\n" + _Rp.msg);
+                }
+            } finally {
+                // IsAgentExpenseBusy = false;
+            }
+        }
+
+        private void OnShowAgentExpDtlCommand(string param) {
+            LoadAgentSummary_ExpTranData(param, null);
+        }
 
 
+        private GridView GetBindingGridView(string type) {
+            GridView _GridView = new GridView();
+            GridViewColumn _Col_wNum = new GridViewColumn { Header = Lang.txtPosition, DisplayMemberBinding = new Binding("wNum") };
+            _GridView.Columns.Add(_Col_wNum);
+
+            switch (type) {
+                case "DINE":
+                case "SHOPPING":
+                case "ENTERTAINMENT":
+                    GridViewColumn _Col_wShopName = new GridViewColumn { Header = Lang.wShopName, DisplayMemberBinding = new Binding("wShopName") };
+                    _GridView.Columns.Add(_Col_wShopName);
+                    break;
+                case "STAY":
+                    GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.global_txtComp, DisplayMemberBinding = new Binding("wCompCName") };
+                    _GridView.Columns.Add(_Col_wCompCName);
+
+                    GridViewColumn _Col_wRom = new GridViewColumn { Header = Lang.wRoomNo, DisplayMemberBinding = new Binding("wRoomNo") };
+                    _GridView.Columns.Add(_Col_wRom);
+
+                    GridViewColumn _Col_wExpTypeCode = new GridViewColumn { Header = Lang.wExpTypeCode, DisplayMemberBinding = new Binding("wExpTypeCode") };
+                    _GridView.Columns.Add(_Col_wExpTypeCode);
+
+                    break;
+                case "TRAVEL":
+                    GridViewColumn _Col_wDepartureAirport = new GridViewColumn { Header = Lang.wDepartureAirport, DisplayMemberBinding = new Binding("wDepartureAirport") };
+                    _GridView.Columns.Add(_Col_wDepartureAirport);
+
+                    GridViewColumn _Col_wArrivalAirport = new GridViewColumn { Header = Lang.wArrivalAirport, DisplayMemberBinding = new Binding("wArrivalAirport") };
+                    _GridView.Columns.Add(_Col_wArrivalAirport);
+                    break;
+                default:
+                    break;
+            }
+
+            GridViewColumn _Col_wTtlCount = new GridViewColumn { Header = Lang.global_txtTotalCount, DisplayMemberBinding = new Binding("wTotalCount") };
+            _GridView.Columns.Add(_Col_wTtlCount);
+
+            GridViewColumn _Col_wTtlAmount = new GridViewColumn { Header = Lang.global_txtTotalExpAmount, DisplayMemberBinding = new Binding("wTotalAmount") };
+            _GridView.Columns.Add(_Col_wTtlAmount);
+
+            return _GridView;
+        }
 
 
 
         #endregion
 
     }
+
+
 }

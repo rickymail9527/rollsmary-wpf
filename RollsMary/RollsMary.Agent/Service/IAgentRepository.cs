@@ -321,5 +321,7 @@ namespace RollsMary.Agent.Service {
         Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID);
 
         Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync();
+		
+		Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt);
     }
 }

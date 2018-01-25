@@ -429,6 +429,7 @@
     <Compile Include="ResponseModels\Agent\GetCustomerBalChipTranDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustomerChipTranInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranList_MDDRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRp.cs" />
     <Compile Include="ResponseModels\Agent\GetCustWinLossTranLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetDLAgentExpCreditRp.cs" />
     <Compile Include="ResponseModels\Agent\GetImagesWithoutThumbRp.cs" />

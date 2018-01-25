@@ -1550,6 +1550,7 @@
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
     <Compile Include="RequestModels\Agent\SetCRMAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustomerMemberClubRt.cs" />

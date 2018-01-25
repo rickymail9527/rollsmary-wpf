@@ -25219,4 +25219,13 @@
   <data name="txtMDContactNotesRecord" xml:space="preserve">
     <value>MD戶口接觸綜合記錄</value>
   </data>
+  <data name="global_txtTotalCount" xml:space="preserve">
+    <value>總次數</value>
+  </data>
+  <data name="global_txtTotalExpAmount" xml:space="preserve">
+    <value>總消費金額</value>
+  </data>
+  <data name="txtPosition" xml:space="preserve">
+    <value>名次</value>
+  </data>
 </root>

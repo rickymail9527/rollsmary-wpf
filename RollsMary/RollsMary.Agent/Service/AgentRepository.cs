@@ -2833,5 +2833,18 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+		
+		public async Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
+            GetAgentSummary_ExpTran_ByExpCategoryRp _rp = new GetAgentSummary_ExpTran_ByExpCategoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentSummary_ExpTran_ByExpCategoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
     }
 }
