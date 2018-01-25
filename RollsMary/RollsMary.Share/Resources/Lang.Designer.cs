@@ -10051,11 +10051,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總次數.
+        /// </summary>
+        public static string global_txtTotalCount {
+            get {
+                return ResourceManager.GetString("global_txtTotalCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總信貸額.
         /// </summary>
         public static string global_txtTotalCredit {
             get {
                 return ResourceManager.GetString("global_txtTotalCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總消費金額.
+        /// </summary>
+        public static string global_txtTotalExpAmount {
+            get {
+                return ResourceManager.GetString("global_txtTotalExpAmount", resourceCulture);
             }
         }
         
@@ -35426,6 +35444,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPopupSMSPreview {
             get {
                 return ResourceManager.GetString("txtPopupSMSPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 名次.
+        /// </summary>
+        public static string txtPosition {
+            get {
+                return ResourceManager.GetString("txtPosition", resourceCulture);
             }
         }
         
