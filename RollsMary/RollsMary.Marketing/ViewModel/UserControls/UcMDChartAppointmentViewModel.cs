@@ -5,6 +5,7 @@ using RollsMary.Marketing.Helpers;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Model;
 using RollsMary.Marketing.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models.Chart;

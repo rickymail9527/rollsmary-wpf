@@ -807,8 +807,10 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void UCMDAgentListVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "SelectedDataSetAgent" && __selectedAgentCodeIn != UCMDAgentListVM.SelectedDataSetAgent.wAgentCodeIn) {
-                OnLoadCRMBar();
+            if (UCMDAgentListVM.SelectedDataSetAgent != null) {
+                if (e.PropertyName == "SelectedDataSetAgent" && __selectedAgentCodeIn != UCMDAgentListVM.SelectedDataSetAgent.wAgentCodeIn) {
+                    OnLoadCRMBar();
+                }
             }
         }
 
