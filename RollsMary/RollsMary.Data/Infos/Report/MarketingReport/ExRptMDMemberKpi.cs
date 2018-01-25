@@ -30,7 +30,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                int _rowNum = 1;
+                int _rowNum = 2;
 
                 foreach (var item in _memKpiLst) {
                     _ws.Cells["A" + _rowNum].Value = item.wUsrName;

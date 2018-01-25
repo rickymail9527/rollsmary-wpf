@@ -84,7 +84,7 @@ INSERT INTO [dbo].[mParam]
            ,[wSort])
      VALUES
            ('RMDKPIRPT'
-           ,'pUsrRid={0}&pYearMth{1}&pLineGrp={2}&pRole={3}&pTeamRID={4}'
+           ,'pUsrRid={0}&pYearMth={1}&pRole={2}&pTeamRID={3}'
            ,''
            ,'UC_SEARCH'
            ,NULL
