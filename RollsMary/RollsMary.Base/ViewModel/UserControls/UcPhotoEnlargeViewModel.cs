@@ -584,18 +584,18 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                     bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
 
-
-
                     //_myImage.Width = 128;
                     //_myImage.Stretch = Stretch.Uniform;
                     _myImage.Source = bitmap;
-                    _myPanel.Children.Add(_myImage);
-
-                    _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
-                    _myPanel.Arrange(new Rect(new Point(0, 0), _myPanel.DesiredSize));
-
-                    _dialog.PrintVisual(_myPanel, "Print Image");
+                } else {
+                    _myImage.Source = wPhoto;
                 }
+                _myPanel.Children.Add(_myImage);
+
+                _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
+                _myPanel.Arrange(new Rect(new Point(0, 0), _myPanel.DesiredSize));
+
+                _dialog.PrintVisual(_myPanel, "Print Image");
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
             }
@@ -614,6 +614,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //MemoryStream _ms = new MemoryStream();
                 //JpegBitmapEncoder encoder = new JpegBitmapEncoder();
 
+                MemoryStream _ms = new MemoryStream();
+                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
 
                 GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
                     pSizeType = 'O',
@@ -627,35 +629,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                     bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
 
-                    MemoryStream _ms = new MemoryStream();
-                    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-
                     encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                    encoder.Save(_ms);
-
-                    using (var stream = dialog.OpenFile()) {
-                        var writer = new BinaryWriter(stream);
-                        writer.Write(_ms.ToArray());
-                    }
-
+                } else {
+                    encoder.Frames.Add(BitmapFrame.Create(wPhoto));
                 }
 
+                encoder.Save(_ms);
 
-                //encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                //encoder.Save(_ms);
-
-                //using (var stream = dialog.OpenFile()) {
-                //    var writer = new BinaryWriter(stream);
-                //    writer.Write(_ms.ToArray());
-                //}
-
-
-
+                using (var stream = dialog.OpenFile()) {
+                    var writer = new BinaryWriter(stream);
+                    writer.Write(_ms.ToArray());
+                }
             }
         }
-
-
-
 
         private void OnCloseCommand() {
 
