@@ -1230,11 +1230,11 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptGamblingIOUResult> GetRptGamblingIOU(DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
-            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn) {
+            string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn, string pAgentCodeIn, string pBorrower) {
             List<GetRptGamblingIOUResult> _rtnList = new List<GetRptGamblingIOUResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptGamblingIOU(pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn).ToList();
+                    _rtnList = _dc.GetRptGamblingIOU(pCurDateFrom, pCurDateTo, pCompNo, pRefNo, pCompLocation, pCompLocationGrp, pCageCodeIn, pAgentCodeIn, pBorrower).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptGamblingIOU", _ex);
@@ -1315,6 +1315,22 @@ namespace RollsMary.Data.Infos {
                 List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDContactNotesResult> GetRptMDContactNotes(string pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate, string pLineGrp) {
+            try {
+                List<GetRptMDContactNotesResult> _return = null;
+
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
+
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDContactNotes(_XMLCompNo, _XMLCageCodeIn, pFromDate, pToDate, pLineGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

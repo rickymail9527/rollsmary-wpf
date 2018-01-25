@@ -1409,7 +1409,7 @@ namespace RollsMary.Data.Infos.Marker {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetIOUTranForRoveRefNo(pRt.pCurDateFrom, pRt.pCurDateTo, pRt.pCompNo, pRt.pRefNo, pRt.pCompLocation, pRt.pCompLocationGrp,
-                            pRt.pCageCodeIn, pRt.bPageNum, pRt.bPageSize, ref pMsg).ToList();
+                            pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pBorrower, pRt.bPageNum, pRt.bPageSize, pRt.bSort, ref pMsg).ToList();
                 }
                 pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 return _rtnList;

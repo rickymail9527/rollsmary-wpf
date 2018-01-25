@@ -43,6 +43,7 @@ namespace RollsMary.Core.ViewModel {
 
         //private Service.CoreRepository _repository = new Service.CoreRepository();
         private string __enableRegisterCore = "";
+        private string __telSysPrefixCode = "";
 
         private bool __autoUpdateOn = true;
 
@@ -425,7 +426,7 @@ namespace RollsMary.Core.ViewModel {
             get { return __ciscoTelExtIn; }
             set {
                 Set(() => CiscoTelExtIn, ref __ciscoTelExtIn, value);
-                LoginInfo.TelExt = value;
+                LoginInfo.TelExt = (string.IsNullOrEmpty(value) ? value : __telSysPrefixCode + value);
             }
         }
 
@@ -443,7 +444,7 @@ namespace RollsMary.Core.ViewModel {
                 }
 
                 if (_extOut > 0)
-                    LoginInfo.wExt = _extOut;
+                    LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString());
             }
         }
 
@@ -904,6 +905,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDepartment();
                 GetRollCombo(pCompNo);
                 GetFunctionSort();
+                GetTelSysysPrefixCode();
                 LoginInfo.wIsCounter = wIsCounter;
                 if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
@@ -1000,6 +1002,16 @@ namespace RollsMary.Core.ViewModel {
         private void GetAccessCode() {
             if (SysInfo.mSysTable.Where(s => s.wItemCode == "ACCESS_CODE").Any())
                 __enableRegisterCore = SysInfo.mSysTable.Where(s => s.wItemCode == "ACCESS_CODE").FirstOrDefault().wValue;
+        }
+
+        private void GetTelSysysPrefixCode() {
+            if (SysInfo.mSysTable.Where(s => s.wItemCode == "CISCO_CLICK_TO_CALL_URL" && wCompNo == LoginInfo.wCompMainNo).Any()) {
+                __telSysPrefixCode = SysInfo.mSysTable.Where(s => s.wItemCode == "CISCO_CLICK_TO_CALL_URL" && s.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wLocationGrp).FirstOrDefault() ?? "";
+                __telSysPrefixCode = __telSysPrefixCode.Replace("[PREFIX]", "").Trim();
+            }
+            // assign one more time (Add __telSysPrefixCode to LoginInfo.wExt & LoginInfo.wTelExt)            
+            CiscoTelExtIn = CiscoTelExtIn;
+            CiscoTelExtOut = CiscoTelExtOut;
         }
 
         private async void GetDeviceIdentityMapping() {
