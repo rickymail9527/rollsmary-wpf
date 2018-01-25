@@ -17,6 +17,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "澳門",
+                wGroupCode = "MACAU",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 80,
                 wGroupOtherCnt = 0,
@@ -29,6 +30,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "海外團",
+                wGroupCode = "FOREIGN",
                 wGroupPercent = (decimal)0.06,
                 wGroupAgentCnt = 10,
                 wGroupOtherCnt = 0,
@@ -40,6 +42,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "越南",
+                wGroupCode = "VIETNAM",
                 wGroupPercent = (decimal)0.05,
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -51,6 +54,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "澳洲",
+                wGroupCode = "AUSTRALIA",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 24,
                 wGroupOtherCnt = 0,
@@ -62,6 +66,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "韓國",
+                wGroupCode = "Korea",
                 wGroupPercent = (decimal)0.16,
                 wGroupAgentCnt = 60,
                 wGroupOtherCnt = 0,
@@ -73,6 +78,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "Area",
                 wGroupName = "菲律賓",
+                wGroupCode = "Philippines",
                 wGroupPercent = (decimal)0.20,
                 wGroupAgentCnt = 62,
                 wGroupOtherCnt = 0,
@@ -148,6 +154,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Achieve",
                 wGroupType = "RollingCashAndMarker",
                 wGroupName = "現金",
+                wGroupCode = "RollingCashAndMarker_Cash",
                 wGroupPercent = (decimal)0.40,
                 wGroupAgentCnt = 16,
                 wGroupOtherCnt = 0,
@@ -158,6 +165,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "RollingCashAndMarker",
+                wGroupCode = "RollingCashAndMarker_Marker",
                 wGroupName = "借貸",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 23,
@@ -312,6 +320,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_A",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -323,6 +332,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -333,6 +343,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -343,6 +354,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_B",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
                 wGroupOtherCnt = 0,
@@ -353,6 +365,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaMacauProduct",
+                wGroupCode = "AreaMacauProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -368,6 +381,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_Tel",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -379,6 +393,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -389,6 +404,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -398,6 +414,7 @@ namespace RollsMary.Marketing.Data {
             });
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
+                wGroupCode = "AreaManilaProduct_Rolling_B",
                 wGroupType = "AreaManilaProduct",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
@@ -409,6 +426,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaManilaProduct",
+                wGroupCode = "AreaManilaProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,
@@ -423,6 +441,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Korea",
                 wGroupName = "韓國",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -434,6 +453,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Vietnam",
                 wGroupName = "越南",
                 wGroupAgentCnt = 6,
                 wGroupOtherCnt = 0,
@@ -444,6 +464,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOversea",
+                wGroupCode = "AreaOversea_Aust",
                 wGroupName = "澳洲",
                 wGroupAgentCnt = 6,
                 wGroupOtherCnt = 0,
@@ -458,6 +479,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_Tel",
                 wGroupName = "電投",
                 wGroupAgentCnt = 2,
                 wGroupOtherCnt = 0,
@@ -469,6 +491,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_Operate",
                 wGroupName = "營運",
                 wGroupAgentCnt = 13,
                 wGroupOtherCnt = 0,
@@ -479,6 +502,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_CNY",
                 wGroupName = "人民幣",
                 wGroupAgentCnt = 8,
                 wGroupOtherCnt = 0,
@@ -489,6 +513,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_B",
                 wGroupName = "B數",
                 wGroupAgentCnt = 5,
                 wGroupOtherCnt = 0,
@@ -499,6 +524,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "AreaOverseaProduct",
+                wGroupCode = "AreaOverseaProduct_Rolling_A",
                 wGroupName = "A數",
                 wGroupAgentCnt = 12,
                 wGroupOtherCnt = 0,

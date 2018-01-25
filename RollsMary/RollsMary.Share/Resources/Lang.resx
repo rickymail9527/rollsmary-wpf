@@ -25315,4 +25315,7 @@
   <data name="txtRole_SR_Manager2_Team" xml:space="preserve">
     <value>Senior Manager 2</value>
   </data>
+  <data name="txtInValid" xml:space="preserve">
+  <value>無效預約</value>
+  </data>
 </root>

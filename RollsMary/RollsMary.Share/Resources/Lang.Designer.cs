@@ -28020,6 +28020,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 無效預約.
+        /// </summary>
+        public static string txtInValid {
+            get {
+                return ResourceManager.GetString("txtInValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯率數字(乘/除).
         /// </summary>
         public static string txtInvalidFxRate {

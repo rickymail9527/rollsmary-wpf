@@ -499,7 +499,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             Run_Base_Command(CommandLst.SearchCommand);
             LoadRegisterData();
-
+            ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
             base.Preload();
         }
@@ -529,7 +529,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private async void LoadChartData() {
             LoadCRMBAR(__PageAgentCodeIn);
-            ShowCRMRightBar = true;
+
         }
 
         private void LoadTopInfoData() {
@@ -1046,7 +1046,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
                 default:
-                    _rtn = wGroupTypeCode;
+                    _rtn = Lang.txtMDAgentList;
                     break;
 
             }

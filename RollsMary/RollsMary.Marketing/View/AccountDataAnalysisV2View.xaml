@@ -23,19 +23,20 @@
         <!--  SearchPanelView  -->
         <DockPanel DockPanel.Dock="Top">
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSISV2_Core}" />
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader_MD}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSISV2_Core}" />
                 <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
             </StackPanel>
         </DockPanel>
 
         <!--  Top  -->
-        <DockPanel HorizontalAlignment="Stretch" DockPanel.Dock="Top">
+
+        <ScrollViewer HorizontalAlignment="Stretch" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
             <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
-        </DockPanel>
+        </ScrollViewer>
 
         <!--  Display Control Bar  -->
         <DockPanel
-            Margin="0,10,0,0"
+            Margin="0,5,0,0"
             HorizontalAlignment="Stretch"
             DockPanel.Dock="Top">
             <StackPanel
@@ -44,7 +45,7 @@
                 Orientation="Horizontal">
                 <TextBlock
                     Cursor="Hand"
-                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
                     Text="{x:Static lang:Lang.txtKPI}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="MouseLeftButtonDown">
@@ -53,12 +54,12 @@
                     </i:Interaction.Triggers>
                 </TextBlock>
                 <TextBlock
-                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
                     Text=" &gt; "
                     Visibility="{Binding VisFirstPage, Converter={StaticResource BoolToVisibilityConverter}}" />
                 <TextBlock
                     Cursor="Hand"
-                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
                     Text="{Binding FirstPageName}"
                     Visibility="{Binding VisFirstPage, Converter={StaticResource BoolToVisibilityConverter}}">
                     <i:Interaction.Triggers>
@@ -68,12 +69,12 @@
                     </i:Interaction.Triggers>
                 </TextBlock>
                 <TextBlock
-                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
                     Text=" &gt; "
                     Visibility="{Binding VisSecondPage, Converter={StaticResource BoolToVisibilityConverter}}" />
                 <TextBlock
                     Cursor="Hand"
-                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
                     Text="{Binding SecondPageName}"
                     Visibility="{Binding VisSecondPage, Converter={StaticResource BoolToVisibilityConverter}}">
                     <i:Interaction.Triggers>
@@ -112,48 +113,26 @@
                 Margin="0,10"
                 Fill="#84A8DD" />
         </DockPanel>
+        <!--  CRM Bar  -->
+        <ScrollViewer
+                    HorizontalAlignment="Right"
+                    DockPanel.Dock="Right"
+                    HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Auto"
+                    
+                    Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}"
+                >
 
+            <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Right" DataContext="{Binding UcCRMRightBarVM}" />
+        </ScrollViewer>
         <!--  Content  -->
-
-        <AdornerDecorator>
-            <DockPanel DockPanel.Dock="Top">
-                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                    <!--<DockPanel Margin="0,10,0,0">-->
-
-                    <!--<DockPanel
-                    Margin="0,10,0,0"
-                    HorizontalAlignment="Stretch"
-                    DockPanel.Dock="Top">
-                    <Border
-                        Height="Auto"
-                        Style="{StaticResource CRMDashboardBorderStyle_Filter}"
-                        Visibility="{Binding VisSearchPanel}">
-                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <local:SearchPanelV2View HorizontalAlignment="Center" DataContext="{Binding SearchPanelVM}" />
-
-                            <Button
-                                MinWidth="24"
-                                Margin="50,0,0,0"
-                                Padding="2"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Command="{Binding SearchLstCommand}"
-                                Cursor="Hand"
-                                IsEnabled="{Binding wIsEnabled}">
-                                <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
-                            </Button>
-                        </StackPanel>
-                    </Border>
-                </DockPanel>-->
-
-                    <DockPanel DockPanel.Dock="Top">
-                        <DockPanel
-                            HorizontalAlignment="Left"
-                            DockPanel.Dock="Left"
-                            LastChildFill="False">
+        <AdornerDecorator DockPanel.Dock="Left">
+            <!--<DockPanel DockPanel.Dock="Top">-->
+              <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"  DockPanel.Dock="Left" >
+                
 
                             <!--  Main Chart & Tracking  -->
-                            <StackPanel DockPanel.Dock="Top" Visibility="{Binding VisChart, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Visibility="{Binding VisChart, Converter={StaticResource BoolToVisibilityConverter}}">
 
                                 <StackPanel Visibility="{Binding IsShowChart, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAccountStructure, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -194,46 +173,32 @@
                                     </StackPanel>
                                 </StackPanel>
 
-                                <StackPanel HorizontalAlignment="Stretch">
-                                    <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
-                                </StackPanel>
-
-                            </StackPanel>
+                                
+                                <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
 
                             <!--  Trip UC  -->
-                            <StackPanel DockPanel.Dock="Top" Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                                <ScrollViewer
+
+                            <ScrollViewer Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}"
                                     HorizontalScrollBarVisibility="Auto"
                                     VerticalScrollBarVisibility="Auto"
-                                    Visibility="{Binding VisAgentList}">
-                                    <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
-                                </ScrollViewer>
-                            </StackPanel>
-                        </DockPanel>
+                                    >
+                                <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
+                            </ScrollViewer>
 
 
+                        </StackPanel>
 
-                    </DockPanel>
-
-
-                    <!--</DockPanel>-->
-                </ScrollViewer>
-                <!--  CRM Bar  -->
-                <DockPanel
-                    HorizontalAlignment="Right"
-                    DockPanel.Dock="Right"
-                    LastChildFill="True"
-                    Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <ScrollViewer
-                        HorizontalAlignment="Right"
-                        DockPanel.Dock="Right"
-                        HorizontalScrollBarVisibility="Auto"
-                        VerticalScrollBarVisibility="Auto">
-                        <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Right" DataContext="{Binding UcCRMRightBarVM}" />
-                    </ScrollViewer>
-                </DockPanel>
-            </DockPanel>
+                          
+                            
+                   
+              </ScrollViewer>
         </AdornerDecorator>
+        
+
+
+        
+        
+       
 
 
 

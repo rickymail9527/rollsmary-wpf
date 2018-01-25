@@ -359,7 +359,7 @@
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
     <Style x:Key="TextStyle_MDChart_TopRankFieldName" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontSize" Value="16" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="FontWeight" Value="Bold" />
@@ -408,7 +408,7 @@
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
     <Style x:Key="TextStyle_MDChart_TopFieldValue_Max" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="TextAlignment" Value="Left" />

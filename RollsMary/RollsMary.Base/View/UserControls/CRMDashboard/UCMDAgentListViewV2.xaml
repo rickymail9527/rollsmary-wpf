@@ -123,7 +123,7 @@
                             <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         </StackPanel>
                         <DataGrid
-                            MaxWidth="1500"
+                            
                             Height="500"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Stretch"
@@ -137,7 +137,7 @@
                             CanUserSortColumns="False"
                             CellStyle="{StaticResource DataGridCell_MD}"
                             ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD}"
-                            FrozenColumnCount="18"
+                            
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD}"

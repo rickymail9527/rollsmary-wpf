@@ -87,7 +87,7 @@
                     <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                 </StackPanel>
                 <StackPanel
-                    Margin="0,20,0,0"
+                    Margin="0,5,0,0"
                     HorizontalAlignment="Left"
                     Orientation="Horizontal">
                     <!--<Image Source="../Resources/CustTop1.png" />-->
@@ -129,6 +129,25 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
+
+                        <!--<Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            
+                            Width="110"
+                            Margin="1"
+                            Style="{StaticResource BorderStyle_MDChart_TopAgent}">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wShareRate}" />
+                            </StackPanel>
+                            <Border.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding SelectGroupTabCommand}"
+                                    CommandParameter="TRIP"
+                                    MouseAction="LeftClick" />
+                            </Border.InputBindings>
+                        </Border>-->
+
                         <Border
                             Grid.Row="1"
                             Grid.Column="0"
@@ -231,7 +250,7 @@
                     <StackPanel>
                         <Border
                             Width="100"
-                            Height="78"
+                            Height="66"
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_TopNewCnt}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -250,7 +269,7 @@
                         </Border>
                         <Border
                             Width="100"
-                            Height="78"
+                            Height="66"
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_TopOffCnt}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -269,7 +288,7 @@
                         </Border>
                         <Border
                             Width="100"
-                            Height="78"
+                            Height="66"
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_LostCnt}">
                             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -641,7 +660,7 @@
                     </Grid>
                     <Border
                         Width="240"
-                        Height="236"
+                        Height="200"
                         Style="{StaticResource BorderStyle_MDChart_MainAchieve}">
                         <!--  業績  -->
                         <Grid>
@@ -736,7 +755,7 @@
 
                     <Border
                         Width="240"
-                        Height="236"
+                        Height="200"
                         Style="{StaticResource BorderStyle_MDChart_MainPlaceIn}">
                         <!--  入場  -->
                         <Grid>
@@ -805,7 +824,7 @@
                     </Border>
                     <Border
                         Width="240"
-                        Height="236"
+                        Height="200"
                         Style="{StaticResource BorderStyle_MDChart_MainContact}">
                         <!--  接觸  -->
                         <Grid>
@@ -889,7 +908,7 @@
                     </Border>
                     <Border
                         Width="240"
-                        Height="236"
+                        Height="200"
                         Style="{StaticResource BorderStyle_MDChart_MainMarker}">
                         <!--  總Marker  -->
                         <Grid>
