@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -17971,7 +17971,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 大床        ///房型.
+        ///   Looks up a localized string similar to 大床
+        ///房型.
         /// </summary>
         public static string txtBigBedRoomAmtTitle {
             get {
@@ -23357,7 +23358,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 入住        ///天數.
+        ///   Looks up a localized string similar to 入住
+        ///天數.
         /// </summary>
         public static string txtDayOffsetTitle {
             get {
@@ -23960,7 +23962,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 雙床        ///房型.
+        ///   Looks up a localized string similar to 雙床
+        ///房型.
         /// </summary>
         public static string txtDoubleBedRoomAmtTitle {
             get {
@@ -45557,7 +45560,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 房間        ///數量.
+        ///   Looks up a localized string similar to 房間
+        ///數量.
         /// </summary>
         public static string txtTotalRoomAmtTitle {
             get {
@@ -46313,7 +46317,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 最後        ///修改人.
+        ///   Looks up a localized string similar to 最後
+        ///修改人.
         /// </summary>
         public static string txtUpdateByTitle {
             get {
@@ -46331,7 +46336,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 最後        ///修改日期.
+        ///   Looks up a localized string similar to 最後
+        ///修改日期.
         /// </summary>
         public static string txtUpdateDtTitle {
             get {
@@ -55714,6 +55720,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRCHIPTRANRPT_Report {
             get {
                 return ResourceManager.GetString("typeRCHIPTRANRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 集團上下數報表.
+        /// </summary>
+        public static string typeRCOMPWINLOSSROLLINGRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRCOMPWINLOSSROLLINGRPT_Report", resourceCulture);
             }
         }
         

@@ -1046,19 +1046,37 @@ namespace RollsMary.Report.ViewModel {
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAllLocFilter = !_reportNotShowAllLocationFilter.Contains(pFunctionCd);
-                                        if (UcCompanyVM == null)
+                                        if (UcCompanyVM == null) {
 
-                                            UcCompanyVM = new UcCompanyViewModel() {
-                                                IsShowComp = false,
-                                                IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
-                                                IsShowDropDownComp = _isShowDropDownComp,
-                                                IsShowAllLocation = _showUcCompanyAllLocFilter,
-                                                IsShowCurrCode = _showUcCompanyCurrCodeFilter,
-                                                IsShowChipCode = _showUcCompanyAdvFilter,
-                                                IsShowChipType = _showUcCompanyAdvFilter,
-                                                IsShowPlayType = _showUcCompanyAdvFilter,
-                                                IsShowDoubleIdentity = _showUcCompanyAdvFilter
-                                            };
+                                            if (pFunctionCd == "RCOMPWINLOSSROLLINGRPT") {
+                                                UcCompanyVM = new UcCompanyViewModel() {
+                                                    // Default All 
+                                                    wCageCodeIn = "",
+                                                    wLocation = "",
+                                                    IsShowComp = false,
+                                                    IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
+                                                    IsShowDropDownComp = _isShowDropDownComp,
+                                                    IsShowAllLocation = _showUcCompanyAllLocFilter,
+                                                    IsShowCurrCode = _showUcCompanyCurrCodeFilter,
+                                                    IsShowChipCode = _showUcCompanyAdvFilter,
+                                                    IsShowChipType = _showUcCompanyAdvFilter,
+                                                    IsShowPlayType = _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                };
+                                            } else {
+                                                UcCompanyVM = new UcCompanyViewModel() {
+                                                    IsShowComp = false,
+                                                    IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
+                                                    IsShowDropDownComp = _isShowDropDownComp,
+                                                    IsShowAllLocation = _showUcCompanyAllLocFilter,
+                                                    IsShowCurrCode = _showUcCompanyCurrCodeFilter,
+                                                    IsShowChipCode = _showUcCompanyAdvFilter,
+                                                    IsShowChipType = _showUcCompanyAdvFilter,
+                                                    IsShowPlayType = _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                };
+                                            }
+                                        }
                                         IsShowUC_COMP = true;
                                         break;
                                     case ParamType.UC_AGENT:
@@ -1206,7 +1224,7 @@ namespace RollsMary.Report.ViewModel {
                                         if (UcMthEndFxRateVM == null) {
                                             UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                                                 //HasAllYearMthLst = true,
-                                                wType = MthEndFxRateType.ACCT_WL.ToString(),
+                                                wType = pFunctionCd == "RCOMPWINLOSSROLLINGRPT" ? MthEndFxRateType.MTH_END_SETTLE.ToString() : MthEndFxRateType.ACCT_WL.ToString(),
                                                 wCurrCode = "HKD"
                                             };
                                         }

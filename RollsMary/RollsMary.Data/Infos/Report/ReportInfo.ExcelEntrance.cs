@@ -1168,11 +1168,21 @@ namespace RollsMary.Data.Infos {
 
                 #region 場面數修改明細報表(PLACEDTLCHGRPT)
                 // 場面數修改明細報表
+				
                 case "PLACEDTLCHGRPT":
                     _rpt = new ExRptPlaceDtlChange(__valCollect);
                     //  _rtnArr = ExportRptFollower(pIsReturnStream);
                     break;
                 #endregion
+				
+
+                #region 集團上下數報表
+                // 集團上下數報表
+                case "RCOMPWINLOSSROLLINGRPT":
+                    _rpt = new ExRptCompWinLossRolling(__valCollect);
+                    break;
+                #endregion
+                
 
                 case "RMARKERIOULOANDAYRPT":
                     _rpt = new ExRptDirectCreditMarkerIOULoanDay(__valCollect);

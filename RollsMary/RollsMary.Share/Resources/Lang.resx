@@ -25207,4 +25207,7 @@
   <data name="txtLastTakeOffDt" xml:space="preserve">
     <value>最後一程出發日期/時間</value>
   </data>
+  <data name="typeRCOMPWINLOSSROLLINGRPT_Report" xml:space="preserve">
+    <value>集團上下數報表</value>
+  </data>
 </root>

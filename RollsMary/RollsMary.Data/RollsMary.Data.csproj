@@ -638,6 +638,7 @@
     <Compile Include="Infos\Report\BFReport\ExRptMembershipComplex.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptFoodDrinkBF.cs" />
     <Compile Include="Infos\Report\BPlayReport\ExRptBPlaySettleItemSet.cs" />
+    <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLossRolling.cs" />
     <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLoss.cs" />
     <Compile Include="Infos\Report\CounterReport\AtRptCounterBalReport.cs" />
     <Compile Include="Infos\Report\CounterReport\AtRptCounterBalSettleReport.cs" />
