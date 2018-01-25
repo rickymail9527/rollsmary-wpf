@@ -345,7 +345,9 @@ namespace CRM.Other.ViewModel {
                 SelectedPointsType = "SHARE";
                 SelectedTradingType = "BUY";
                 SelectedTradingStatus = "INPROGRESS";
-                UcUserVM.SetUsrData(0);
+            }
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                UcUserVM.SetUsrData(LoginInfo.wUserRid ?? 0);
             }
 
             UcAgentVM.IsPopup = false;
@@ -378,7 +380,7 @@ namespace CRM.Other.ViewModel {
                         UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = PointsTradingResultData.wAgentCodeIn;
                         UcAgentVM.IncludeTerminate = string.Empty;
-                        UcUserVM.SetUsrData(PointsTradingResultData.wCrtBy);
+                        UcUserVM.SetUsrData(PointsTradingResultData.wFollowStaffRid);
                         SelectedPointsType = PointsTradingResultData.wPointsType;
                         SelectedTradingType = PointsTradingResultData.wTradingType;
                         SelectedTradingStatus = PointsTradingResultData.wTradingStatus;
@@ -504,7 +506,7 @@ namespace CRM.Other.ViewModel {
                 PointsTradingResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
                 PointsTradingResultData.wPointsType = SelectedPointsType;
                 PointsTradingResultData.wTradingType = SelectedTradingType;
-
+                PointsTradingResultData.wFollowStaffRid = UcUserVM.wUsrRid ?? 0;
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     PointsTradingResultData.wCrtBy = base.UpdateUserRid ?? 0;
                 }
