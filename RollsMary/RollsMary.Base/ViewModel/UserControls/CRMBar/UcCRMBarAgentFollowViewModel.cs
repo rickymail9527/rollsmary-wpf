@@ -82,7 +82,29 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private bool __wHasLeader;
+        public bool wHasLeader {
+            get { return __wHasLeader; }
+            set {
+                Set(() => wHasLeader, ref __wHasLeader, value);
+            }
+        }
 
+        private string __wLeaderCName;
+        public string wLeaderCName {
+            get { return __wLeaderCName; }
+            set {
+                Set(() => wLeaderCName, ref __wLeaderCName, value);
+            }
+        }
+
+        private string __wLeaderPhone;
+        public string wLeaderPhone {
+            get { return __wLeaderPhone; }
+            set {
+                Set(() => wLeaderPhone, ref __wLeaderPhone, value);
+            }
+        }
 
         private int __AgentIndex;
         public int AgentIndex {
@@ -115,6 +137,17 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wPhone = AgentFollowLst[AgentIndex].wPhone;
                 wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
                 wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
+
+                var leader = AgentFollowLst.Find(x => x.wIsMainInCharge == 'Y' && x.wDeptRid == AgentFollowLst[AgentIndex].wDeptRid);
+                if(leader != null) {
+                    wHasLeader = true;
+                    wLeaderCName = leader.wUsrCName;
+                    wLeaderPhone = leader.wPhone;
+                } else {
+                    wHasLeader = false;
+                    wLeaderCName = "";
+                    wLeaderPhone = "";
+                }
             }
         }
         #endregion public functions
