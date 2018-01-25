@@ -8815,7 +8815,7 @@
     <value>新個案</value>
   </data>
   <data name="txtNewCredit" xml:space="preserve">
-    <value>新批額</value>
+    <value>批額分佈</value>
   </data>
   <data name="txtNewCreditExpired" xml:space="preserve">
     <value>新批額過期</value>
@@ -8968,7 +8968,7 @@
     <value>不顯示HOLD佣</value>
   </data>
   <data name="txtNotUsed" xml:space="preserve">
-    <value>有效</value>
+    <value>未使用</value>
   </data>
   <data name="txtNotVIP" xml:space="preserve">
     <value>非會員</value>
@@ -25088,163 +25088,151 @@
     <value>電投</value>
   </data>
   <data name="txtInUsed" xml:space="preserve">
-  <value>有使用</value>
-  </data>
-  <data name="txtNotUsed" xml:space="preserve">
-  <value>未使用</value>
-  </data>
-  <data name="txtNewCredit" xml:space="preserve">
-  <value>批額分佈</value>
+    <value>有使用</value>
   </data>
   <data name="txtNoCredit" xml:space="preserve">
-  <value>無批額</value>
+    <value>無批額</value>
   </data>
   <data name="txtYesCredit" xml:space="preserve">
-  <value>有批額</value>
+    <value>有批額</value>
   </data>
   <data name="txtNewCreditAgent" xml:space="preserve">
-  <value>本月新增批額戶</value>
+    <value>本月新增批額戶</value>
   </data>
   <data name="txtMthActiveLoaction" xml:space="preserve">
-  <value>有開工</value>
+    <value>有開工</value>
   </data>
   <data name="txtMthInactiveLoaction" xml:space="preserve">
-  <value>未開工</value>
+    <value>未開工</value>
   </data>
   <data name="typeRMDKPIRPT_Report" xml:space="preserve">
-  <value>MD KPI報表</value>
+    <value>MD KPI報表</value>
   </data>
   <data name="txtPlaceInDayTrend" xml:space="preserve">
     <value>戶口入場天數走勢</value>
   </data>
   <data name="txtMsgUpdateUsrInMDUsrLst" xml:space="preserve">
-  <value>原跟進經手人必須要MD代理跟進人</value>
+    <value>原跟進經手人必須要MD代理跟進人</value>
   </data>
   <data name="txtActive" xml:space="preserve">
-  <value>有開工</value>
+    <value>有開工</value>
   </data>
   <data name="txtInactive" xml:space="preserve">
-  <value>未開工</value>
+    <value>未開工</value>
   </data>
   <data name="txtAgentList_Active" xml:space="preserve">
-  <value>戶口列表-有效</value>
+    <value>戶口列表-有效</value>
   </data>
   <data name="txtAgentList_Inactive" xml:space="preserve">
-  <value>戶口列表-不活躍</value>
+    <value>戶口列表-6個月以上無轉碼</value>
   </data>
   <data name="txtAgentList_BlackList" xml:space="preserve">
-  <value>戶口列表-壞帳</value>
+    <value>戶口列表-壞賬/停M</value>
   </data>
   <data name="txtAgentList_Active_NoCredit" xml:space="preserve">
-  <value>戶口列表-有效無批額</value>
+    <value>戶口列表-有效無批額</value>
   </data>
   <data name="txtAgentList_Credit_Active" xml:space="preserve">
-  <value>戶口列表-有效有批額-活躍</value>
+    <value>戶口列表-有效有批額-活躍</value>
   </data>
   <data name="txtAgentList_Credit_InActive" xml:space="preserve">
-  <value>戶口列表-有效有批額-不活躍</value>
+    <value>戶口列表-有效有批額-不活躍</value>
   </data>
   <data name="txtAgentList_Boss_Special_Credit_Active" xml:space="preserve">
-  <value>戶口列表-特批有批額-活躍</value>
+    <value>戶口列表-特批有批額-活躍</value>
   </data>
   <data name="txtAgentList_Boss_Special_Credit_InActive" xml:space="preserve">
-  <value>戶口列表-特批有批額-不活躍</value>
+    <value>戶口列表-特批有批額-不活躍</value>
   </data>
   <data name="txtAgentList_Boss_Special_NoCredit_Active" xml:space="preserve">
-  <value>戶口列表-特批無批額-活躍</value>
+    <value>戶口列表-特批無批額-活躍</value>
   </data>
   <data name="txtAgentList_Boss_Special_NoCredit_InActive" xml:space="preserve">
-  <value>戶口列表-特批無批額-不活躍</value>
-  </data>
-  <data name="txtAgentList_BlackList" xml:space="preserve">
-  <value>戶口列表-壞賬/停M</value>
-  </data>
-  <data name="txtAgentList_Inactive" xml:space="preserve">
-  <value>戶口列表-6個月以上無轉碼</value>
+    <value>戶口列表-特批無批額-不活躍</value>
   </data>
   <data name="txtAgentList_Inactive_NoReturn" xml:space="preserve">
-  <value>戶口列表-不活躍-欠M</value>
+    <value>戶口列表-不活躍-欠M</value>
   </data>
   <data name="txtAgentList_NEWAGENT" xml:space="preserve">
-  <value>戶口變動列表-新增</value>
+    <value>戶口變動列表-新增</value>
   </data>
   <data name="txtAgentList_CurrentAgent" xml:space="preserve">
-  <value>戶口變動列表-現有</value>
+    <value>戶口變動列表-現有</value>
   </data>
   <data name="txtAgentList_FlowAgent" xml:space="preserve">
-  <value>戶口變動列表-流失</value>
+    <value>戶口變動列表-流失</value>
   </data>
   <data name="txtAgentList_WorkingStatusActive" xml:space="preserve">
-  <value>開工概況列表-有開工</value>
+    <value>開工概況列表-有開工</value>
   </data>
   <data name="txtAgentList_WorkingStatusInactive" xml:space="preserve">
-  <value>開工概況列表-未開工</value>
+    <value>開工概況列表-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_MACAU_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-澳門-有開工</value>
+    <value>開工概況列表-澳門-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_AUSTRALIA_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-澳洲-有開工</value>
+    <value>開工概況列表-澳洲-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_KOREA_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-韓國-有開工</value>
+    <value>開工概況列表-韓國-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_PHILIPPINES_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-菲律賓-有開工</value>
+    <value>開工概況列表-菲律賓-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_VIETNAM_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-越南-有開工</value>
+    <value>開工概況列表-越南-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_NOGROUP_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-其他-有開工</value>
+    <value>開工概況列表-其他-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_MACAU_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-澳門-未開工</value>
+    <value>開工概況列表-澳門-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_AUSTRALIA_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-澳洲-未開工</value>
+    <value>開工概況列表-澳洲-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_KOREA_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-韓國-未開工</value>
+    <value>開工概況列表-韓國-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_PHILIPPINES_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-菲律賓-未開工</value>
+    <value>開工概況列表-菲律賓-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_VIETNAM_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-越南-未開工</value>
+    <value>開工概況列表-越南-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_NOGROUP_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-其他-未開工</value>
+    <value>開工概況列表-其他-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_FOREGIN_INACTIVE" xml:space="preserve">
-  <value>開工概況列表-海外-未開工</value>
+    <value>開工概況列表-海外-未開工</value>
   </data>
   <data name="txtAgentList_LOCATION_FOREGIN_ACTIVE" xml:space="preserve">
-  <value>開工概況列表-海外-有開工</value>
+    <value>開工概況列表-海外-有開工</value>
   </data>
   <data name="txtAgentList_LOCATION_MACAU" xml:space="preserve">
-  <value>本月開工戶口列表-澳門</value>
+    <value>本月開工戶口列表-澳門</value>
   </data>
   <data name="txtAgentList_LOCATION_AUSTRALIA" xml:space="preserve">
-  <value>本月開工戶口列表-澳洲</value>
+    <value>本月開工戶口列表-澳洲</value>
   </data>
   <data name="txtAgentList_LOCATION_KOREA" xml:space="preserve">
-  <value>本月開工戶口列表-韓國</value>
+    <value>本月開工戶口列表-韓國</value>
   </data>
   <data name="txtAgentList_LOCATION_PHILIPPINES" xml:space="preserve">
-  <value>本月開工戶口列表-菲律賓</value>
+    <value>本月開工戶口列表-菲律賓</value>
   </data>
   <data name="txtAgentList_LOCATION_VIETNAM" xml:space="preserve">
-  <value>本月開工戶口列表-越南</value>
+    <value>本月開工戶口列表-越南</value>
   </data>
   <data name="txtAgentList_LOCATION_CAMBODIA" xml:space="preserve">
-  <value>本月開工戶口列表-柬埔寨</value>
+    <value>本月開工戶口列表-柬埔寨</value>
   </data>
   <data name="txtAgentList_LOCATION_FOREGIN" xml:space="preserve">
-  <value>本月開工戶口列表-海外</value>
+    <value>本月開工戶口列表-海外</value>
   </data>
   <data name="txtAgentList_Product" xml:space="preserve">
-  <value>產品分佈戶口列表</value>
+    <value>產品分佈戶口列表</value>
   </data>
   <data name="txtTeamTargetType_KPI_Area" xml:space="preserve">
     <value>KPI地區</value>
@@ -25301,21 +25289,30 @@
     <value>KPI戶口入場走勢目標數</value>
   </data>
   <data name="txtAppointment" xml:space="preserve">
-  <value>預約</value>
+    <value>預約</value>
   </data>
   <data name="txtAppointmentStatus" xml:space="preserve">
-  <value>預約開工概況</value>
+    <value>預約開工概況</value>
   </data>
   <data name="txtAgentLst_AppointmentValid" xml:space="preserve">
-  <value>戶口列表-有效預約</value>
+    <value>戶口列表-有效預約</value>
   </data>
   <data name="txtAgentLst_AppointmentInValid" xml:space="preserve">
-  <value>戶口列表-無效預約</value>
+    <value>戶口列表-無效預約</value>
   </data>
   <data name="txtValid" xml:space="preserve">
-  <value>有效預約</value>
+    <value>有效預約</value>
   </data>
   <data name="InValid" xml:space="preserve">
-  <value>無效預約</value>
+    <value>無效預約</value>
+  </data>
+  <data name="txtRole_Management_Team" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="txtRole_SR_Manager1_Team" xml:space="preserve">
+    <value>Senior Manager 1</value>
+  </data>
+  <data name="txtRole_SR_Manager2_Team" xml:space="preserve">
+    <value>Senior Manager 2</value>
   </data>
 </root>

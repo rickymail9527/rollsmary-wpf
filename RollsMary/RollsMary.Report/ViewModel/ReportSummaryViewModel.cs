@@ -760,6 +760,7 @@ namespace RollsMary.Report.ViewModel {
             IsShowUC_LABEL = false;
             IsShowUC_DEPT_MD = false;
             IsShowUC_QUE = false;
+            IsShowSearchPanelVM = false;
 
             UcCompanyVM = null;
             UcAgentCdVM = null;
@@ -773,6 +774,7 @@ namespace RollsMary.Report.ViewModel {
             UcAgentSummaryLabelVM = null;
             UcDepartmentVM = null;
             UcQuestionnaireVM = null;
+            _spvm = null;
 
         }
 
@@ -1349,7 +1351,8 @@ namespace RollsMary.Report.ViewModel {
                                         }
                                         break;
                                     case ParamType.UC_SEARCH:
-                                        if (SearchPanelVM == null) {
+                                        if (_spvm == null) {
+                                            SearchPanelVM.ToString();
                                             IsShowSearchPanelVM = true;
                                         }
                                         break;
@@ -1728,8 +1731,7 @@ namespace RollsMary.Report.ViewModel {
                                 _value = string.Format(_item.wParamName,
                                             _usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID,
                                             (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
-                                            LoginInfo.wLineGrp,
-                                            (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "",
+                                            (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "MEMBER",
                                             (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0
                                         );
                             }

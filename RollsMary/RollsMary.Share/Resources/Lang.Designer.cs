@@ -39453,6 +39453,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Management.
+        /// </summary>
+        public static string txtRole_Management_Team {
+            get {
+                return ResourceManager.GetString("txtRole_Management_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Manager.
         /// </summary>
         public static string txtRole_Manager_Team {
@@ -39467,6 +39476,24 @@ namespace RollsMary.Share.Resources {
         public static string txtRole_Member_Team {
             get {
                 return ResourceManager.GetString("txtRole_Member_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Senior Manager 1.
+        /// </summary>
+        public static string txtRole_SR_Manager1_Team {
+            get {
+                return ResourceManager.GetString("txtRole_SR_Manager1_Team", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Senior Manager 2.
+        /// </summary>
+        public static string txtRole_SR_Manager2_Team {
+            get {
+                return ResourceManager.GetString("txtRole_SR_Manager2_Team", resourceCulture);
             }
         }
         

@@ -451,7 +451,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             ObservableCollection<GetMDAgentList_MDD_V2Result> _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>();
             if (DataSet_AgentLst_FULL != null) {
                 if (string.IsNullOrEmpty(AgentListStr))
-                    _tmpDataSet_AgentLst_FULL = DataSet_AgentLst_FULL;
+                    _tmpDataSet_AgentLst_FULL.Clear();
                 else {
                     List<String> _agentList = AgentListStr.Split(',').ToList();
                     _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
