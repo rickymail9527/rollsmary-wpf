@@ -102,6 +102,8 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistBetResultLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />

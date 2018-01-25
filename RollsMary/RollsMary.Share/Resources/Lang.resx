@@ -25207,4 +25207,22 @@
   <data name="txtLastTakeOffDt" xml:space="preserve">
     <value>最後一程出發日期/時間</value>
   </data>
+  <data name="typeChip_Lose" xml:space="preserve">
+    <value>輸錢</value>
+  </data>
+  <data name="txtCustTelCName" xml:space="preserve">
+    <value>電投中文名字</value>
+  </data>
+  <data name="txtBetType" xml:space="preserve">
+    <value>資金類型</value>
+  </data>
+  <data name="txtCustomerCheckOut" xml:space="preserve">
+    <value>客人提取</value>
+  </data>
+  <data name="txtCustomerBet" xml:space="preserve">
+    <value>客人投注</value>
+  </data>
+  <data name="txtTelbRecord" xml:space="preserve">
+    <value>電投紀錄</value>
+  </data>
 </root>

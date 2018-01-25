@@ -1236,6 +1236,8 @@
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetReservation_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetTran_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomer_ByRowID_TelebetRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetEasyBetGameHistBySessionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />
