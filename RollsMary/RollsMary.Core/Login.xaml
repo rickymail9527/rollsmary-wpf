@@ -1,0 +1,279 @@
+﻿<Window
+    x:Class="RollsMary.Core.Login"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:helper="clr-namespace:RollsMary.Core"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    Title="{Binding AppTitle}"
+    Width="300"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Center"
+    DataContext="{Binding Login, Source={StaticResource Locator}}"
+    Icon="./Resources/MainIcon.ico"
+    WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </Window.Resources>
+    <AdornerDecorator>
+        <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+
+            <StackPanel Margin="5" HorizontalAlignment="Center">
+                <!--<StackPanel Panel.ZIndex="10" DockPanel.Dock="Bottom">
+                <Canvas  VerticalAlignment="Stretch">
+                    <ContentControl Canvas.Bottom="10" Canvas.Right="10"
+                            Content="{Binding CurrentNotification}"
+                            DataContext="{Binding NotifyMessage}" />
+                </Canvas>
+            </StackPanel>-->
+                <StackPanel x:Name="spLogin">
+                    <StackPanel Margin="0,20,0,20" Orientation="Horizontal">
+                        <Image Width="200" Source="./Resources/icoLogo.png" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock FontSize="30" Text="{x:Static lang:Lang.global_txtLogin}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisErrLogin}">
+                        <AccessText
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource AdobeApplicationBrush}"
+                            Text="{Binding txtErrMsg}" />
+                        <Button
+                            x:Name="btnReconnect"
+                            MinWidth="24"
+                            Margin="5,0,0,0"
+                            Padding="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Command="{Binding ReconnectCommand}"
+                            ToolTipService.ToolTip="{x:Static lang:Lang.global_msgReconnect}"
+                            Visibility="{Binding VisReconnect}">
+                            <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoRefresh_small.png" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <!--<TextBox Width="200" Foreground="Gray" Text="{x:Static lang:Lang.global_txtLoginID}" Visibility="{Binding isVisUserIDTips}">
+                        <TextBox.InputBindings>
+                            <MouseBinding Gesture="LeftClick" Command="{Binding FoucusUserIDCommand}" />
+                            <KeyBinding Key="Tab" Command="{Binding FoucusPasswordCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <TextBox x:Name="userName" Width="200" Text="{Binding wUserID}" Visibility="{Binding isVisUserID}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding LostUserIDCommand}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Tab" Command="{Binding FoucusPasswordCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>-->
+                        <TextBox
+                            x:Name="userName"
+                            Width="200"
+                            Style="{StaticResource WaterMarkTextBox}"
+                            Text="{Binding wUserID}" />
+                        <!--  LostFocus="userName_LostFocus"  -->
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <!--<PasswordBox x:Name="password" Width="200" Margin="0,5,0,5" Visibility="{Binding isVisPassword}" Focusable="True"
+                                 helper:PasswordBoxAssistant.BindPassword="true"
+                                 helper:PasswordBoxAssistant.Enter="{Binding LoginCommand}"
+                                 helper:PasswordBoxAssistant.BoundPassword="{Binding Path=wPass,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding LostPasswordCommand}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </PasswordBox>
+                    <TextBox x:Name="passwordWatermarked" Width="200" Foreground="Gray" Visibility="{Binding isVisPasswordTips}" Margin="0,5,0,5" ToolTip="" Text="密碼">
+                        <TextBox.InputBindings>
+                            <MouseBinding Gesture="LeftClick" Command="{Binding FoucusPasswordCommand}" FocusManager.FocusedElement="{Binding ElementName=password}" />
+                            <KeyBinding Key="Enter" Command="{Binding FoucusPasswordCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>-->
+                        <PasswordBox
+                            x:Name="password"
+                            Width="200"
+                            Margin="0,5,0,5"
+                            helper:PasswordBoxAssistant.BindPassword="true"
+                            helper:PasswordBoxAssistant.BoundPassword="{Binding Path=wPass, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            helper:PasswordBoxAssistant.Enter="{Binding LoginCommand}"
+                            Style="{StaticResource WaterMarkPasswordBox}">
+                            <i:Interaction.Behaviors>
+                                <basebehav:PWClickSelectAllBehavior />
+                            </i:Interaction.Behaviors>
+                        </PasswordBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.wCompNo}" />
+                        <ComboBox
+                            MinWidth="100"
+                            DisplayMemberPath="wCageCName"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            ItemsSource="{Binding CompanyResult}"
+                            SelectedValue="{Binding wCageCodeIn}"
+                            SelectedValuePath="wCageCodeIn" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        Orientation="Horizontal"
+                        Visibility="{Binding SysEnableCRM, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtServiceCounter}" />
+                        <ComboBox
+                            MinWidth="100"
+                            DisplayMemberPath="wName"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            ItemsSource="{Binding BindServiceCounter}"
+                            SelectedValue="{Binding wServiceCounterRid, Mode=TwoWay}"
+                            SelectedValuePath="RowID" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <CheckBox
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Content=""
+                            IsChecked="{Binding wIsCounter}"
+                            IsEnabled="True" />
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.global_txtThisIsCounter}"
+                            TextAlignment="Left" />
+                        <TextBox
+                            x:Name="tbEnableRegister"
+                            Width="10"
+                            Height="15"
+                            Margin="10,0,0,0"
+                            Background="Transparent"
+                            Text="{Binding wEnableRegisterCore, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding EnableRegisterCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        Orientation="Horizontal"
+                        Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtCounter}" />
+                        <ComboBox
+                            Width="100"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{x:Static opt:ActiveStatusLst.Options}"
+                            SelectedValue="{Binding wStatus}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        Orientation="Horizontal"
+                        Visibility="Collapsed">
+                        <ComboBox
+                            Width="100"
+                            DisplayMemberPath="Title"
+                            ItemsSource="{x:Static opt:ActiveStatusLst.Options}"
+                            SelectedValue="{Binding wStatus}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,0,5"
+                        HorizontalAlignment="Stretch"
+                        Orientation="Horizontal">
+                        <Button
+                            Width="95"
+                            Margin="0,0,10,0"
+                            Command="{Binding LoginCommand}"
+                            Content="{x:Static lang:Lang.global_btnLogin}"
+                            IsEnabled="{Binding AllowLogin}" />
+                        <Button
+                            Width="95"
+                            Command="{Binding ResetCommand}"
+                            Content="{x:Static lang:Lang.global_btnReset}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    Visibility="{Binding VisRegistry}">
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtCompNo}" />
+                        <ComboBox
+                            MinWidth="100"
+                            DisplayMemberPath="wCageCName"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            ItemsSource="{Binding CompanyResult}"
+                            SelectedValue="{Binding wCageCodeIn}"
+                            SelectedValuePath="wCageCodeIn" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtServiceCounter}" />
+                        <ComboBox
+                            MinWidth="100"
+                            DisplayMemberPath="wName"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            ItemsSource="{Binding BindServiceCounter}"
+                            SelectedValue="{Binding wServiceCounterRid, Mode=TwoWay}"
+                            SelectedValuePath="RowID"
+                            Visibility="{Binding SysEnableCRM, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtFixCurrCode}" />
+                        <ComboBox
+                            MinWidth="100"
+                            DisplayMemberPath="Title"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            ItemsSource="{Binding CurrCodeResult}"
+                            SelectedValue="{Binding wCurrCode}"
+                            SelectedValuePath="Key" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtTelExtIn}" />
+                        <TextBox
+                            x:Name="tbTelExtIn"
+                            Width="100"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            Text="{Binding CiscoTelExtIn}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtTelExtOut}" />
+                        <TextBox
+                            x:Name="tbTelExtOut"
+                            Width="100"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            Text="{Binding CiscoTelExtOut}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.txtDeviceID}" />
+                        <TextBox
+                            x:Name="tbDevice"
+                            Width="100"
+                            Margin="17,0,0,0"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            Text="{Binding wDevice}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <Button
+                            Width="75"
+                            Margin="0,0,5,0"
+                            Command="{Binding RegisterCommand}"
+                            Content="{x:Static lang:Lang.global_btnRegister}"
+                            IsEnabled="{Binding isRegistryEnable}"
+                            Style="{StaticResource PrimaryButtonStyle}" />
+                        <Button
+                            Width="75"
+                            Margin="0,0,5,0"
+                            Command="{Binding CancelRegisterCommand}"
+                            Content="{x:Static lang:Lang.global_btnResetRegister}"
+                            Style="{StaticResource PrimaryButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </AdornerDecorator>
+</Window>

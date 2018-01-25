@@ -1,0 +1,26 @@
+﻿using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Global.OptionLst {
+
+    public class DepositSearchTypeLst {
+        private static List<Option> __lst = new List<Option>();
+
+        static DepositSearchTypeLst() {
+            __lst.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
+            __lst.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });
+            __lst.Add(new Option() { Key = DepCondSearchType.M.ToString(), Title = Lang.txtMSOrder });
+            __lst.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
+            __lst.Add(new Option() { Key = DepCondSearchType.S.ToString(), Title = Lang.txtHSCard });
+            __lst.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
+            __lst.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });
+            __lst.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
+            __lst.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+            __lst.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
+        }
+
+        public static List<Option> Options { get { return __lst; } }
+    }
+}
