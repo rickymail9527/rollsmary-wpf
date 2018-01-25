@@ -450,11 +450,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             IsBusy = true;
             ObservableCollection<GetMDAgentList_MDD_V2Result> _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>();
             if (DataSet_AgentLst_FULL != null) {
-                List<String> _agentList = AgentListStr.Split(',').ToList();
-                if (string.IsNullOrEmpty(AgentListStr) || _agentList == null || _agentList.Count() <= 0)
+                if (string.IsNullOrEmpty(AgentListStr))
                     _tmpDataSet_AgentLst_FULL = DataSet_AgentLst_FULL;
-                else
+                else {
+                    List<String> _agentList = AgentListStr.Split(',').ToList();
                     _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
+                }
 
                 DataSetFilter(_tmpDataSet_AgentLst_FULL);
             }
