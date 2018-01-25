@@ -6943,6 +6943,7 @@
     <Parameter Name="pEndDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
     <ElementType Name="GetEventCalendarSummaryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="wCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />

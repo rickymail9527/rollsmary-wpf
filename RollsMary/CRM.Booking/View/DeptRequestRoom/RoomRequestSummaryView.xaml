@@ -54,6 +54,7 @@
                 DisplayMemberPath="Title"
                 IsTextSearchEnabled="False"
                 SelectedItem="{Binding SelectedHotel, Mode=TwoWay}"
+                util:ItemsControlUtils.AllowNull="False"
                 util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
                 util:ItemsControlUtils.ItemsSource="{Binding HotelLst, Mode=OneWay, IsAsync=True}"
                 util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
@@ -72,10 +73,32 @@
                     </i:EventTrigger>
                     <i:EventTrigger EventName="LostFocus">
                         <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
+                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
                     </i:EventTrigger>
+                    <ei:KeyTrigger ActiveOnFocus="True" Key="Return" FiredOn="KeyUp">
+                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
+                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
+                    </ei:KeyTrigger>
+                    <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
+                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
+                    </ei:DataTrigger>
                 </i:Interaction.Triggers>
-                <ComboBox.Style>
+                <ComboBox.Resources>
                     <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                        <Setter Property="ItemTemplate">
+                            <Setter.Value>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} - {1}">
+                                                <Binding Path="Key" Mode="OneTime" IsAsync="True"/>
+                                                <Binding Path="Title" Mode="OneTime" IsAsync="True"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </Setter.Value>
+                        </Setter>
                         <Style.Resources>
                             <Style TargetType="{x:Type ToggleButton}">
                                 <Setter Property="OverridesDefaultStyle" Value="True" />
@@ -105,7 +128,7 @@
                             </Style>
                         </Style.Resources>
                     </Style>
-                </ComboBox.Style>
+                </ComboBox.Resources>
             </ComboBox>
             <ComboBox
                 DockPanel.Dock="Right"

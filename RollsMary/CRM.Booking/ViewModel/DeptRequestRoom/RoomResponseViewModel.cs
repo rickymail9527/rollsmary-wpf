@@ -137,7 +137,33 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region Events
         public void SelectedHotelChanged(RoomResponseModel RoomResponse, string HotelName, IEnumerable<Option> HotelLst) {
-            RoomResponse.HotelRid = HotelLst?.FirstOrDefault(item => item.Title == HotelName)?.KeyID;
+            if (!string.IsNullOrWhiteSpace(HotelName)) {
+                if (RoomResponse.HotelRid == null)
+                    RoomResponse.HotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0 || string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
+                else {
+                    var hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0)?.KeyID;
+                    if (hotelRid == null)
+                        hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
+
+                    if (hotelRid != null)
+                        RoomResponse.HotelRid = hotelRid;
+                }
+            }
+        }
+
+        public void SelectedHotelRoomChanged(RoomResponseModel RoomResponse, string HotelRoomName, IEnumerable<Option> HotelRoomLst) {
+            if (!string.IsNullOrWhiteSpace(HotelRoomName)) {
+                if (RoomResponse.RoomTypeRid == null)
+                    RoomResponse.RoomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0 || string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
+                else {
+                    var roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0)?.KeyID;
+                    if (roomTypeRid == null)
+                        roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
+
+                    if (roomTypeRid != null)
+                        RoomResponse.RoomTypeRid = roomTypeRid;
+                }
+            }
         }
 
         public void RoomResponseVisibleChanged(Visibility visibility) {

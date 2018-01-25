@@ -1335,9 +1335,6 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomPricingDetailsByRoomIdAllotmentIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomRequestSummaryLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRouteRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

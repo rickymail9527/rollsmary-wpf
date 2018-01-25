@@ -12,7 +12,9 @@ namespace CRM.Booking.ItemsFilter {
             if (itemsSource != null && list == null)
                 throw new Exception($"{itemsSource.GetType()} can't implicit to {typeof(IEnumerable<Option>)}");
 
-            return string.IsNullOrWhiteSpace(text) ? itemsSource : list?.Where(item => item.Title.Contains(text));
+            var lst = string.IsNullOrWhiteSpace(text) ? itemsSource : list?.Where(item => item.Title.ToUpper().Contains(text.ToUpper()) || item.Key.ToUpper().Contains(text.ToUpper()));
+
+            return lst;
         }
     }
 }

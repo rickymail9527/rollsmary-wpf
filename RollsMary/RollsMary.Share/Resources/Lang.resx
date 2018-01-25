@@ -25078,6 +25078,9 @@
   <data name="txtYearMonthFormat" xml:space="preserve">
     <value>yyyy年MM月</value>
   </data>
+  <data name="txtNormalTitle" xml:space="preserve">
+    <value>一般</value>
+  </data>
   <data name="Msg_NoMDBoss" xml:space="preserve">
     <value>找不到戶口授權人 : 幕佬-MD提供</value>
   </data>

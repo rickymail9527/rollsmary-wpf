@@ -112,6 +112,7 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __hotelRid, value);
                     this.HotelRoomLst.Clear();
                     this.HotelRoomLst.AddRange(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
+                    this.RoomTypeRid = null;
 
                     // 反射方式給Room Response設置Hotel RowId
                     this.UpdateRoomResponse("HotelRid", value);
@@ -215,6 +216,7 @@ namespace CRM.Booking.Model {
                     this.SetValue(ref __deptFollowedCd, value);
                     this.StaffFollowedLst.Clear();
                     this.StaffFollowedLst.AddRange(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }));
+                    this.StaffFollowedRid = null;
                 }
             }
         }

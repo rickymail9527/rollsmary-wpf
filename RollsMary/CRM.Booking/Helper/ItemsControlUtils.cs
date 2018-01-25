@@ -99,10 +99,44 @@ namespace CRM.Booking.Helper {
             (control as IContainItemStorage).Clear();
             var filter = GetItemsFilter(control);
             var itemsSource = GetItemsSource(control);
-            if (filter == null)
+            if (filter == null) {
                 control.ItemsSource = itemsSource;
-            else
+            } else {
                 control.ItemsSource = filter.Fitted(itemsSource, (string)e.NewValue);
+            }
+        }
+        #endregion
+
+        #region 是否可以為空，如果不允許為空，當值為空時，選擇上一次的有效值
+        private static object GetSelectedItem(DependencyObject obj) => obj.GetValue(SelectedItemProperty);
+        private static void SetSelectedItem(DependencyObject obj, object value) => obj.SetValue(SelectedItemProperty, value);
+        private static readonly DependencyProperty SelectedItemProperty = DependencyProperty.RegisterAttached("SelectedItem", typeof(object), typeof(ItemsControlUtils));
+
+        public static bool GetAllowNull(DependencyObject obj) => (bool)obj.GetValue(AllowNullProperty);
+        public static void SetAllowNull(DependencyObject obj, bool value) => obj.SetValue(AllowNullProperty, value);
+        public static readonly DependencyProperty AllowNullProperty = DependencyProperty.RegisterAttached("AllowNull", typeof(bool), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(true, (sender, e) => {
+            var selector = sender as Selector;
+            if (selector != null) {
+                selector.SelectionChanged -= Selector_SelectionChanged;
+                selector.LostFocus -= Selector_LostFocus;
+
+                if (!(bool)e.NewValue) {
+                    selector.SelectionChanged += Selector_SelectionChanged;
+                    selector.LostFocus += Selector_LostFocus;
+                }
+            }
+        }));
+
+        private static void Selector_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (e.AddedItems.Count > 0) {
+                SetSelectedItem(sender as DependencyObject, e.AddedItems[0]);
+            }
+        }
+
+        private static void Selector_LostFocus(object sender, RoutedEventArgs e) {
+            var selector = sender as Selector;
+            if (selector.SelectedItem == null)
+                selector.SelectedItem = GetSelectedItem(selector);
         }
         #endregion
     }

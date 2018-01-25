@@ -33349,6 +33349,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 一般.
+        /// </summary>
+        public static string txtNormalTitle {
+            get {
+                return ResourceManager.GetString("txtNormalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有轉碼數.
         /// </summary>
         public static string txtNoRolling {

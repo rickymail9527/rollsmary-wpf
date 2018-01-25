@@ -29,6 +29,7 @@ namespace CRM.Booking.ViewModels {
                     __calendarVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__calendarVM.SelectedDate):
+                                this.RoomRequestVM.SetCheckInDate(__calendarVM.SelectedDate ?? DateTime.Now);
                                 this.RoomRequestSummaryVM.SetRequestDate(__calendarVM.SelectedDate ?? DateTime.Now);
                                 break;
                             case nameof(__calendarVM.IsBusy):
@@ -80,8 +81,8 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestVM.IsBusy):
                                 this.SetIsBusy();
                                 break;
-                            case nameof(__roomRequestVM.EventStartDate):
-                                var startDate = __roomRequestVM.EventStartDate;
+                            case nameof(__roomRequestVM.SelectedDate):
+                                var startDate = __roomRequestVM.SelectedDate;
                                 this.CalendarVM.SetYearMonth(startDate.Year, startDate.Month, startDate);
                                 break;
                             default:
