@@ -37,6 +37,7 @@
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
 
             <BitmapImage x:Key="Phone_Icon" UriSource="/CRM.Booking;component/Resources/phone-button.png" />
             <BitmapImage x:Key="MD_People_Icon" UriSource="/CRM.Booking;component/Resources/md-people-icon.png" />
@@ -828,7 +829,7 @@
                                                                                     Padding="4,0,0,0"
                                                                                     Foreground="#FF347BCC"
                                                                                     VerticalAlignment="Center"
-                                                                                    Text="{Binding RollingSummary, StringFormat={}{0:N0}}" />
+                                                                                    Text="{Binding RollingSummary, StringFormat={}{0:N2}}" />
                                                                             </StackPanel>
                                                                             <StackPanel Margin="0,2" Orientation="Horizontal">
                                                                                 <Border
@@ -846,7 +847,7 @@
                                                                                     Padding="4,0,0,0"
                                                                                     Foreground="#FFD74153"
                                                                                     VerticalAlignment="Center"
-                                                                                    Text="{Binding RollingPercent, StringFormat={}{0:P0}}" />
+                                                                                    Text="{Binding RollingPercent, StringFormat={}{0:0.##%}}" />
                                                                             </StackPanel>
                                                                         </StackPanel>
                                                                     </Border>
@@ -1024,7 +1025,7 @@
                                                                         SelectedValue="{Binding HotelRid}"
                                                                         util:ItemsControlUtils.AllowNull="False"
                                                                         util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                                                        util:ItemsControlUtils.ItemsSource="{Binding DataContext.HotelLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneTime}"
+                                                                        util:ItemsControlUtils.ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}"
                                                                         util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostFocus">
@@ -1065,7 +1066,7 @@
                                                                                         <i:ParameterCollection>
                                                                                             <i:Parameter Key="RoomResponse" Value="{Binding}" />
                                                                                             <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                                            <i:Parameter Key="HotelLst" Value="{Binding DataContext.HotelLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}" />
+                                                                                            <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
                                                                                         </i:ParameterCollection>
                                                                                     </i:CallMethodAction.Parameter>
                                                                                 </i:CallMethodAction>
@@ -1276,7 +1277,7 @@
                                                                         DisplayMemberPath="Title"
                                                                         SelectedValuePath="Key"
                                                                         SelectedValue="{Binding ResponseStatus, Mode=TwoWay}"
-                                                                        ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=2}, Mode=OneWay}">
+                                                                        ItemsSource="{Binding Value.StatusLst, Source={StaticResource DataContextProxy}}">
                                                                         <ComboBox.Style>
                                                                             <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
                                                                                 <Style.Triggers>
@@ -1504,12 +1505,12 @@
                                                             PropertyName="IsSelected"
                                                             Value="True"
                                                             TargetObject="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
-                                                        <ei:CallMethodAction MethodName="ExpandedButton_Click" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                        <ei:CallMethodAction MethodName="ExpandedButton_Click" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="Checked">
                                                         <i:CallMethodAction
                                                             MethodName="ExpandedButton_Checked"
-                                                            TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}"
                                                             Parameter="{Binding}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
@@ -1607,7 +1608,7 @@
                                         Width="48"
                                         Height="48"
                                         Style="{StaticResource DropDownToggleButtonStyle}"
-                                        IsChecked="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext.IsExpandedAll, Mode=TwoWay}">
+                                        IsChecked="{Binding Value.IsExpandedAll, Source={StaticResource DataContextProxy}, Mode=TwoWay}">
                                         <Path Style="{StaticResource ExpandedPath_2}" />
                                     </ToggleButton>
                                 </GridViewColumnHeader>
@@ -1696,7 +1697,7 @@
                                                 DisplayMemberPath="Title"
                                                 SelectedValuePath="Key"
                                                 SelectedValue="{Binding AgentIdentity}"
-                                                ItemsSource="{Binding DataContext.AgentIdentityLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneWay}" />
+                                                ItemsSource="{Binding Value.AgentIdentityLst, Source={StaticResource DataContextProxy}}" />
                                         </Border>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -1728,7 +1729,7 @@
                                             SelectedValue="{Binding HotelRid}"
                                             util:ItemsControlUtils.AllowNull="False"
                                             util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                            util:ItemsControlUtils.ItemsSource="{Binding DataContext.HotelLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneTime}"
+                                            util:ItemsControlUtils.ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}"
                                             util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostFocus">
@@ -1739,12 +1740,12 @@
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
                                                         <i:CallMethodAction.Parameter>
                                                             <i:ParameterCollection>
                                                                 <i:Parameter Key="RoomRequest" Value="{Binding}" />
                                                                 <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelLst" Value="{Binding DataContext.HotelLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=1}, Mode=OneWay}" />
+                                                                <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
                                                             </i:ParameterCollection>
                                                         </i:CallMethodAction.Parameter>
                                                     </i:CallMethodAction>
@@ -1764,12 +1765,12 @@
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
                                                         <i:CallMethodAction.Parameter>
                                                             <i:ParameterCollection>
                                                                 <i:Parameter Key="RoomRequest" Value="{Binding}" />
                                                                 <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelLst" Value="{Binding DataContext.HotelLst, RelativeSource={RelativeSource AncestorType=ListView, AncestorLevel=1}, Mode=OneWay}" />
+                                                                <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
                                                             </i:ParameterCollection>
                                                         </i:CallMethodAction.Parameter>
                                                     </i:CallMethodAction>
@@ -1816,7 +1817,7 @@
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
                                                         <i:CallMethodAction.Parameter>
                                                             <i:ParameterCollection>
                                                                 <i:Parameter Key="RoomRequest" Value="{Binding}" />
@@ -1841,7 +1842,7 @@
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
                                                         <i:CallMethodAction.Parameter>
                                                             <i:ParameterCollection>
                                                                 <i:Parameter Key="RoomRequest" Value="{Binding}" />
@@ -1979,7 +1980,7 @@
                                             DisplayMemberPath="Title"
                                             SelectedValuePath="Key"
                                             SelectedValue="{Binding DeptFollowedCd}"
-                                            ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext.DeptFollowedLst}" />
+                                            ItemsSource="{Binding Value.DeptFollowedLst, Source={StaticResource DataContextProxy}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1998,7 +1999,7 @@
                                             SelectedValue="{Binding StaffFollowedRid}"
                                             util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
                                             util:ItemsControlUtils.ItemsSource="{Binding StaffFollowedLst}"
-                                            util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}" >
+                                            util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostFocus">
                                                     <i:Interaction.Behaviors>
@@ -2008,7 +2009,7 @@
                                                             </ei:ConditionalExpression>
                                                         </ei:ConditionBehavior>
                                                     </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
+                                                    <i:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
                                                         <i:CallMethodAction.Parameter>
                                                             <i:ParameterCollection>
                                                                 <i:Parameter Key="RoomRequest" Value="{Binding}" />
@@ -2045,7 +2046,7 @@
                                             DisplayMemberPath="Title"
                                             SelectedValuePath="Key"
                                             SelectedValue="{Binding RequestStatus, Mode=TwoWay}"
-                                            ItemsSource="{Binding DataContext.StatusLst, RelativeSource={RelativeSource AncestorType=ListView}, Mode=OneWay}">
+                                            ItemsSource="{Binding Value.StatusLst, Source={StaticResource DataContextProxy}}">
                                             <ComboBox.Style>
                                                 <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
                                                     <Style.Triggers>
@@ -2096,6 +2097,7 @@
                             <GridViewColumn Width="64">
                                 <GridViewColumnHeader HorizontalContentAlignment="Right" util:ItemsControlUtils.CanResizeColumn="False">
                                     <Button
+                                        Name="AddButton"
                                         Width="25"
                                         Height="25"
                                         Margin="4"
@@ -2103,7 +2105,7 @@
                                         Style="{StaticResource StandardButtonStyle}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
-                                                <ei:CallMethodAction MethodName="CreateRoomRequest" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                <ei:CallMethodAction MethodName="CreateRoomRequest" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                         <Path Stroke="White" Style="{StaticResource PlusSignPathStyle}" />
@@ -2119,13 +2121,13 @@
                                                 Background="#FF17b498"
                                                 HorizontalContentAlignment="Center"
                                                 VerticalContentAlignment="Center"
-                                                Command="{Binding DataContext.RoomRequestSaveCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                                Command="{Binding Value.RoomRequestSaveCommand, Source={StaticResource DataContextProxy}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:CallMethodAction
                                                             MethodName="SaveRoomRequest"
                                                             Parameter="{Binding}"
-                                                            TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
@@ -2161,7 +2163,7 @@
                                                         <i:CallMethodAction
                                                             MethodName="EditRoomRequest"
                                                             Parameter="{Binding}"
-                                                            TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
@@ -2188,13 +2190,13 @@
                                                 HorizontalContentAlignment="Center"
                                                 VerticalContentAlignment="Center"
                                                 Style="{StaticResource StandardButtonStyle}"
-                                                Command="{Binding DataContext.RoomRequestDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                                Command="{Binding Value.RoomRequestDeleteCommand, Source={StaticResource DataContextProxy}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:CallMethodAction
                                                             MethodName="DeleteRoomRequest"
                                                             Parameter="{Binding}"
-                                                            TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Path Style="{StaticResource GCPath}" />

@@ -37,8 +37,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public string AgentCodeIn {
             get { return __agentCodeIn; }
             set {
-                if (this.SetValue(ref __agentCodeIn, value) && this.__isVisible && !this.__isRollingLoaded) {
-                    this.LoadRollingSummary();
+                // 戶口已改變，且Detail可見，Get Agent Rolling
+                if (this.SetValue(ref __agentCodeIn, value)) {
+                    this.__isRollingLoaded = false;
+
+                    if (this.__isVisible)
+                        this.LoadRollingSummary();
                 }
             }
         }
@@ -223,13 +227,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private bool LoadRollingSummaryCallback(GetRollingAndWinLossForThreeMonthRp rp) {
             if (rp?.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    foreach (var item in this.RollingLst) {
+                    this.RollingLst.Foreach(item => {
                         var result = rp.wLst.FirstOrDefault(x => x.wYearMonth == item.Date.ToString("yyyyMM"));
                         if (result != null) {
                             item.RollingSummary = result.wRollingHKD ?? 0;
                             item.RollingPercent = result.wWinLossRatio ?? 0;
                         }
-                    }
+                    });
                 }
 
                 return true;
