@@ -1254,7 +1254,8 @@
                                                                     Height="25"
                                                                     Margin="4"
                                                                     Background="#FF2CA2DD"
-                                                                    Style="{StaticResource StandardButtonStyle}">
+                                                                    Style="{StaticResource StandardButtonStyle}"
+                                                                    Visibility="{Binding DataContext.IsAddEnabled, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
                                                                             <ei:CallMethodAction MethodName="CreateRoomResponse" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
@@ -1288,6 +1289,7 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible"/>
                                                                                                 <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -1324,6 +1326,7 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible"/>
                                                                                                 <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -1342,7 +1345,8 @@
                                                                             HorizontalContentAlignment="Center"
                                                                             VerticalContentAlignment="Center"
                                                                             Style="{StaticResource StandardButtonStyle}"
-                                                                            Command="{Binding DataContext.RoomResponseDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                                                            Command="{Binding DataContext.RoomResponseDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                                            Visibility="{Binding DataContext.IsDeleteEnabled, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                             <i:Interaction.Triggers>
                                                                                 <i:EventTrigger EventName="Click">
                                                                                     <i:CallMethodAction
@@ -1913,7 +1917,8 @@
                                         Height="25"
                                         Margin="4"
                                         Background="#FF2CA2DD"
-                                        Style="{StaticResource StandardButtonStyle}">
+                                        Style="{StaticResource StandardButtonStyle}"
+                                        Visibility="{Binding Value.IsAddEnabled, Source={StaticResource DataContextProxy}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <ei:CallMethodAction MethodName="CreateRoomRequest" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
@@ -1947,6 +1952,7 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible"/>
                                                                     <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                     <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                 </MultiDataTrigger.Conditions>
@@ -1983,6 +1989,7 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible"/>
                                                                     <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                     <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                 </MultiDataTrigger.Conditions>
@@ -2001,7 +2008,8 @@
                                                 HorizontalContentAlignment="Center"
                                                 VerticalContentAlignment="Center"
                                                 Style="{StaticResource StandardButtonStyle}"
-                                                Command="{Binding Value.RoomRequestDeleteCommand, Source={StaticResource DataContextProxy}}">
+                                                Command="{Binding Value.RoomRequestDeleteCommand, Source={StaticResource DataContextProxy}}"
+                                                Visibility="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:CallMethodAction

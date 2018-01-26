@@ -25177,4 +25177,10 @@
   <data name="txtSMSCounterName" xml:space="preserve">
     <value>短訊櫃台名稱</value>
   </data>
+  <data name="typeDEPTREQUESTROOM_DEVELOP_Core" xml:space="preserve">
+    <value>市場部</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_ROOM_Core" xml:space="preserve">
+    <value>服務部</value>
+  </data>
 </root>

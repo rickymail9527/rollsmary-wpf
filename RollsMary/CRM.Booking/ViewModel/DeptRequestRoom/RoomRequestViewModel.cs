@@ -104,6 +104,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __deptFollowedLst ?? (__deptFollowedLst = new ObservableCollection<Option>()); }
         }
 
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand) ? Visibility.Visible : Visibility.Hidden;
+
         public RoomRequestViewModel() {
             this.__repositoty = new BookingRepository();
 
@@ -140,7 +144,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM";
+            this.FunctionCd = "DEPTREQUESTROOM_DEVELOP";
+            base.Set_ViewModel();
         }
 
         public override bool Before_SaveCommand() {
@@ -174,7 +179,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                                 this.ConvertToRoomRequestModel(ref _roomRequest, _drp.wLst.First());
 
                                 _roomRequest.IsEdit = false;
-                                _roomRequest.IsExpanded = pActionType == 'I';
+                                // 如果是 Add, 自動打開Response，否則保存原來的狀態
+                                if (pActionType == 'I')
+                                    _roomRequest.IsExpanded = true;
                             } else {
                                 ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                             }

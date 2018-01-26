@@ -52028,6 +52028,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 市場部.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_DEVELOP_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_DEVELOP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務部.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_ROOM_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_ROOM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 部門更期管理.
         /// </summary>
         public static string typeDEPTSHIFTDTL_Core {

@@ -33,6 +33,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 退房日期
         public DateTime CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
 
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand) ? Visibility.Visible : Visibility.Hidden;
+
         private string __agentCodeIn;
         public string AgentCodeIn {
             get { return __agentCodeIn; }
@@ -76,7 +80,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM";
+            this.FunctionCd = "DEPTREQUESTROOM_ROOM";
+            base.Set_ViewModel();
         }
 
         public override bool Before_SaveCommand() {
