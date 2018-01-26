@@ -470,7 +470,7 @@
                                                 </ComboBox>
                                                 <StackPanel Orientation="Horizontal" Margin="20,0,0,5" IsEnabled="False">
                                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
-                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                 </StackPanel>
                                                 <!--  消費額  -->
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
