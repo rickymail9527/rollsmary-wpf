@@ -3259,6 +3259,9 @@ namespace RollsMary.Rolling.RollingService {
         private char wIsMthInterestRollField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsSkipNationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3873,6 +3876,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wIsMthInterestRollField.Equals(value) != true)) {
                     this.wIsMthInterestRollField = value;
                     this.RaisePropertyChanged("wIsMthInterestRoll");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsSkipNation {
+            get {
+                return this.wIsSkipNationField;
+            }
+            set {
+                if ((this.wIsSkipNationField.Equals(value) != true)) {
+                    this.wIsSkipNationField = value;
+                    this.RaisePropertyChanged("wIsSkipNation");
                 }
             }
         }
@@ -14852,6 +14868,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> wIsSCGunnerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsSkipNationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -15208,6 +15227,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wIsSCGunnerField.Equals(value) != true)) {
                     this.wIsSCGunnerField = value;
                     this.RaisePropertyChanged("wIsSCGunner");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsSkipNation {
+            get {
+                return this.wIsSkipNationField;
+            }
+            set {
+                if ((this.wIsSkipNationField.Equals(value) != true)) {
+                    this.wIsSkipNationField = value;
+                    this.RaisePropertyChanged("wIsSkipNation");
                 }
             }
         }
