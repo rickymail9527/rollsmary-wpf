@@ -1382,5 +1382,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+		
+		public List<GetRptAgentTypeResult> GetRptAgentType(string pAgentCodeIn, string pYear, string pMonth, int pNumOfMonth) {
+            List<GetRptAgentTypeResult> _rtnList = new List<GetRptAgentTypeResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptAgentType(pAgentCodeIn, pYear, pMonth, pNumOfMonth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentType", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

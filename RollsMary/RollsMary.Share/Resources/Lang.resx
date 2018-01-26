@@ -25609,4 +25609,11 @@
   <data name="txtInValid" xml:space="preserve">
   <value>無效預約</value>
   </data>
+  <data name="typeRAGENTTYPERPT_Report" xml:space="preserve">
+    <value>戶口身份判定報表</value>
+  </data>
+  <data name="txtNumOfMonth"  xml:space="preserve">
+    <value>結算週期前(月)</value>
+  </data>
+
 </root>

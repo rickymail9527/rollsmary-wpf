@@ -400,6 +400,12 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccQueFormDataSum(__valCollect);
                     break;
                 #endregion
+				
+				#region 戶口身份判定報表(RAGENTTYPERPT)
+                case "RAGENTTYPERPT":
+                    _rpt = new ExRptAgentType(__valCollect);
+                    break;
+                #endregion
 
                 #region 
 

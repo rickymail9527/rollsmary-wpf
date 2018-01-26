@@ -742,6 +742,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptAgentNegativeStore.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentSummaryCredit.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentCreditPreset.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAgentType.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentTypeLog.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgWLYearMth.cs" />
