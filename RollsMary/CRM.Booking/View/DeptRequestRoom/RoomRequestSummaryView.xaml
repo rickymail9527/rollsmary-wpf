@@ -11,6 +11,7 @@
     xmlns:util="clr-namespace:CRM.Booking.Helper"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="747"
     mc:Ignorable="d">
@@ -42,25 +43,39 @@
                 Style="{StaticResource DropDownToggleButtonStyle}">
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
-            <ComboBox
+            <editors:AutoCompleteTextBox
+                x:Name="HotelLst"
                 Width="200"
                 Height="35"
                 Margin="10,0"
                 Background="White"
                 DockPanel.Dock="Right"
-                IsEditable="False"
-                DisplayMemberPath="Title"
-                ItemsSource="{Binding HotelLst, Mode=OneWay, IsAsync=True}"
-                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}"
-                SelectedIndex="0">
-                <ComboBox.Style>
-                    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                DisplayMember="Title"
+                Provider="{Binding HotelProvider, Mode=OneWay}"
+                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="LostKeyboardFocus">
+                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <editors:AutoCompleteTextBox.Resources>
+                    <Style TargetType="{x:Type editors:AutoCompleteTextBox}" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}">
+                        <Setter Property="ItemTemplate">
+                            <Setter.Value>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} - {1}">
+                                                <Binding Path="Key" Mode="OneTime" IsAsync="True"/>
+                                                <Binding Path="Title" Mode="OneTime" IsAsync="True"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </Setter.Value>
+                        </Setter>
                         <Style.Resources>
-                            <Style TargetType="{x:Type ToggleButton}">
-                                <Setter Property="OverridesDefaultStyle" Value="True" />
-                                <Setter Property="IsTabStop" Value="False" />
-                                <Setter Property="Focusable" Value="False" />
-                                <Setter Property="ClickMode" Value="Press" />
+                            <Style TargetType="{x:Type Button}">
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="BorderBrush" Value="#FFE0E0E0" />
                                 <Setter Property="BorderThickness" Value="0" />
@@ -69,14 +84,9 @@
                                 <Setter Property="VerticalContentAlignment" Value="Center" />
                                 <Setter Property="Template">
                                     <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <ControlTemplate TargetType="{x:Type Button}">
                                             <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                                                <DockPanel>
-                                                    <Border DockPanel.Dock="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                                                        <Path Style="{StaticResource FilterPathStyle}" />
-                                                    </Border>
-                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                </DockPanel>
+                                                <Path Style="{StaticResource FilterPathStyle}" />
                                             </Border>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -84,8 +94,8 @@
                             </Style>
                         </Style.Resources>
                     </Style>
-                </ComboBox.Style>
-            </ComboBox>
+                </editors:AutoCompleteTextBox.Resources>
+            </editors:AutoCompleteTextBox>
             <ComboBox
                 DockPanel.Dock="Right"
                 Width="200"

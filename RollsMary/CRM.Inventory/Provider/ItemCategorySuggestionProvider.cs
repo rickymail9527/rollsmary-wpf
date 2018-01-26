@@ -12,7 +12,6 @@ using WpfControls.Editors;
 
 namespace CRM.Inventory.Provider {
     public class ItemCategorySuggestionProvider : ISuggestionProvider {
-        private IEnumerable<Option> __itemCategory;
         public async void LoadData() {
 
             var _repository = new InventoryRepository();
@@ -26,15 +25,15 @@ namespace CRM.Inventory.Provider {
             }));
             if (_rp != null && _rp.wLst?.Length > 0)
                 _lst.AddRange(_rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == 0).Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString() }));
-            __itemCategory = _lst;
+            ItemCategory = _lst;
         }
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return __itemCategory;
+            if (string.IsNullOrWhiteSpace(filter)) return ItemCategory;
 
-            return __itemCategory?
+            return ItemCategory?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-
+        public IEnumerable<Option> ItemCategory { get; set; }
     }
 }

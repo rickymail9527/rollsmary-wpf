@@ -34069,6 +34069,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 一般.
+        /// </summary>
+        public static string txtNormalTitle {
+            get {
+                return ResourceManager.GetString("txtNormalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有轉碼數.
         /// </summary>
         public static string txtNoRolling {
@@ -41964,6 +41973,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務部.
+        /// </summary>
+        public static string txtServiceDpt {
+            get {
+                return ResourceManager.GetString("txtServiceDpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 服務簡介.
         /// </summary>
         public static string txtServiceInfo {
@@ -43283,6 +43301,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSContentUpLv {
             get {
                 return ResourceManager.GetString("txtSMSContentUpLv", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 短訊櫃台名稱.
+        /// </summary>
+        public static string txtSMSCounterName {
+            get {
+                return ResourceManager.GetString("txtSMSCounterName", resourceCulture);
             }
         }
         
@@ -53194,6 +53221,24 @@ namespace RollsMary.Share.Resources {
         public static string typeDEPTREQUESTROOM_Core {
             get {
                 return ResourceManager.GetString("typeDEPTREQUESTROOM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 市場部.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_DEVELOP_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_DEVELOP_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務部.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_ROOM_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_ROOM_Core", resourceCulture);
             }
         }
         
@@ -64180,6 +64225,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CRM部門編號.
+        /// </summary>
+        public static string wCRMDeptCode {
+            get {
+                return ResourceManager.GetString("wCRMDeptCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to CRM查閱.
         /// </summary>
         public static string wCRMLookUp {
@@ -73698,6 +73752,15 @@ namespace RollsMary.Share.Resources {
         public static string wStatusSMS {
             get {
                 return ResourceManager.GetString("wStatusSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉倉產品已更改,請先儲存預訂內容后在做出貨操作.
+        /// </summary>
+        public static string wStockMovementMsg {
+            get {
+                return ResourceManager.GetString("wStockMovementMsg", resourceCulture);
             }
         }
         

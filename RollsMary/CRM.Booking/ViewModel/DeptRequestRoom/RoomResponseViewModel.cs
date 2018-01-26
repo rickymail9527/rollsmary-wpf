@@ -1,14 +1,15 @@
 ﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -32,12 +33,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 退房日期
         public DateTime CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
 
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
+        public Visibility IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand) ? Visibility.Visible : Visibility.Hidden;
+
         private string __agentCodeIn;
         public string AgentCodeIn {
             get { return __agentCodeIn; }
             set {
-                if (this.SetValue(ref __agentCodeIn, value) && this.__isVisible && !this.__isRollingLoaded) {
-                    this.LoadRollingSummary();
+                // 戶口已改變，且Detail可見，Get Agent Rolling
+                if (this.SetValue(ref __agentCodeIn, value)) {
+                    this.__isRollingLoaded = false;
+
+                    if (this.__isVisible)
+                        this.LoadRollingSummary();
                 }
             }
         }
@@ -71,17 +80,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM";
+            this.FunctionCd = "DEPTREQUESTROOM_ROOM";
+            base.Set_ViewModel();
         }
 
         public override bool Before_SaveCommand() {
             var _roomResponse = this.__editRoomResponse;
-            var results = new List<ValidationResult>();
-            if (!Validator.TryValidateObject(_roomResponse, new ValidationContext(_roomResponse, null, null), results, true)) {
-                var propertyName = results.First().ErrorMessage;
-                var propertyValue = typeof(Lang).GetProperty(propertyName).GetValue(null, null);
+            var _message = string.Empty;
+            if (!_roomResponse.IsValid(out _message)) {
+                var propertyValue = typeof(Lang).GetProperty(_message).GetValue(null, null);
 
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? propertyName : propertyValue));
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? _message : propertyValue));
                 return false;
             }
 
@@ -136,6 +145,36 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         #region Events
+        public void SelectedHotelChanged(RoomResponseModel RoomResponse, string HotelName, IEnumerable<Option> HotelLst) {
+            if (!string.IsNullOrWhiteSpace(HotelName)) {
+                if (RoomResponse.HotelRid == null)
+                    RoomResponse.HotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0 || string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
+                else {
+                    var hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Key, HotelName, true) == 0)?.KeyID;
+                    if (hotelRid == null)
+                        hotelRid = HotelLst?.FirstOrDefault(item => string.Compare(item.Title, HotelName, true) == 0)?.KeyID;
+
+                    if (hotelRid != null)
+                        RoomResponse.HotelRid = hotelRid;
+                }
+            }
+        }
+
+        public void SelectedHotelRoomChanged(RoomResponseModel RoomResponse, string HotelRoomName, IEnumerable<Option> HotelRoomLst) {
+            if (!string.IsNullOrWhiteSpace(HotelRoomName)) {
+                if (RoomResponse.RoomTypeRid == null)
+                    RoomResponse.RoomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0 || string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
+                else {
+                    var roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Key, HotelRoomName, true) == 0)?.KeyID;
+                    if (roomTypeRid == null)
+                        roomTypeRid = HotelRoomLst?.FirstOrDefault(item => string.Compare(item.Title, HotelRoomName, true) == 0)?.KeyID;
+
+                    if (roomTypeRid != null)
+                        RoomResponse.RoomTypeRid = roomTypeRid;
+                }
+            }
+        }
+
         public void RoomResponseVisibleChanged(Visibility visibility) {
             this.__isVisible = visibility == Visibility.Visible;
 
@@ -193,13 +232,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private bool LoadRollingSummaryCallback(GetRollingAndWinLossForThreeMonthRp rp) {
             if (rp?.msg == "OK") {
                 if (rp.wLst?.Length > 0) {
-                    foreach (var item in this.RollingLst) {
+                    this.RollingLst.Foreach(item => {
                         var result = rp.wLst.FirstOrDefault(x => x.wYearMonth == item.Date.ToString("yyyyMM"));
                         if (result != null) {
                             item.RollingSummary = result.wRollingHKD ?? 0;
                             item.RollingPercent = result.wWinLossRatio ?? 0;
                         }
-                    }
+                    });
                 }
 
                 return true;

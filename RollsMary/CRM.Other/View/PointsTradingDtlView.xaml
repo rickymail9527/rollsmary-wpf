@@ -107,6 +107,12 @@
                                                     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" IsEnabled="False"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
+                                        <TextBlock   Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOutstandAmt}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" 
+                                                    Text="{Binding PointsTradingResultData.wOutstandAmt, Mode=TwoWay,
+                                                    StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
                                         <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">

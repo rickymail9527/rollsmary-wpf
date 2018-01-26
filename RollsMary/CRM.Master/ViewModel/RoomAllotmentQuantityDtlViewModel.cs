@@ -397,6 +397,9 @@ namespace CRM.Master.ViewModel {
             } else if (RoomAllotmentQuantityResultData.wStatus == null || RoomAllotmentQuantityResultData.wStatus == '\0') {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wStatus)));
                 return false;
+            } else if (IsSPeriod && wEndDate == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRoomAllotmentQuantity, " " + Lang.wEndDate)));
+                return false;
             }
 
             if (IsSPeriod) {
