@@ -825,6 +825,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        // 1.16   Get CHIPI Detail (存單明細)
+        [HttpPost]
+        public CHIPIDtlLst GetChipiDtl(string pData) {
+            CHIPIDtlLst _rtn = new CHIPIDtlLst();
+            List<CHIPIData> _list = new List<CHIPIData>();
+            bool _isValid = true;
+            try {
+                SUN_GetCHIPIDetailRt _rp = JsonConvert.DeserializeObject<SUN_GetCHIPIDetailRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.currency_code))
+                        _rp.currency_code = "";
+
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+                if (_isValid) {
+                    List<SUN_GetChipiDtlResult> _resultLst = _webApiInfo.SUN_GetChipiDtl(_rp, ref __errMsg);
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetChipiDtlResult _m in _resultLst) {
+                        _list.Add(new CHIPIData() {
+                            company_name = _m.wCompCName,
+                            company_no = _m.wCompNo,
+                            company_no_TT = _m.wcompany_no_TT,
+                            currency_code = _m.wCurrCode,
+                            currency_code_TT = _m.wcurrency_code_TT,
+                            depositor = _m.wDepositor,
+                            freeze_deposit = _m.wCashChip,
+                            process_time = _m.wCurDateTime,
+                            process_type = _m.wTranType,
+                            process_type_TT = _m.wprocess_type_TT,
+                            reference_no = _m.wRefNo,
+                            remark = _m.wRemark
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
         // Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         [HttpPost]
         public ShareRollingRankLst GetShareRollingRank(string pData) {
@@ -4353,6 +4411,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
+        }
+
+        [HttpPost]
+        public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    binding_tel = binding_tel.Replace(" ", "");
+                    List<SUN_SetBindingSunAppTelResult> _resultLst = _webApiInfo.SUN_SetBindingSunAppTel(agent_codein, binding_tel, ref __errNo, ref __errMsg);
+                    if (_resultLst == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Agent Not Found; ";
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
         }
     }
 }

@@ -2607,6 +2607,7 @@
     <Compile Include="RequestModels\WebApi\SUN_GetAgentMDWinLossRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentNetPointInHKDRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentSummaryInHKDRt.cs" />
+    <Compile Include="RequestModels\WebApi\SUN_GetCHIPIDetailRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetSubAgentLevelInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_SetGrpAdviceAndReqRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_SetTransferCentreRt.cs" />
