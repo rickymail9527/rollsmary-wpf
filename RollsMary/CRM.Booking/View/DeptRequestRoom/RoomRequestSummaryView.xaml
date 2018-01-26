@@ -9,9 +9,9 @@
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:util="clr-namespace:CRM.Booking.Helper"
-    xmlns:filter="clr-namespace:CRM.Booking.ItemsFilter"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="747"
     mc:Ignorable="d">
@@ -26,7 +26,6 @@
                 <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <filter:OptionLstFilter x:Key="OptionLstFilter"/>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -44,47 +43,23 @@
                 Style="{StaticResource DropDownToggleButtonStyle}">
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
-            <ComboBox Name="HotelLst"
+            <editors:AutoCompleteTextBox
+                x:Name="HotelLst"
                 Width="200"
                 Height="35"
                 Margin="10,0"
                 Background="White"
                 DockPanel.Dock="Right"
-                IsEditable="True"
-                DisplayMemberPath="Title"
-                IsTextSearchEnabled="False"
-                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}"
-                util:ItemsControlUtils.AllowNull="False"
-                util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                util:ItemsControlUtils.ItemsSource="{Binding HotelLst, Mode=OneWay, IsAsync=True}"
-                util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                DisplayMember="Title"
+                Provider="{Binding HotelProvider, Mode=OneWay}"
+                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                 <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="LostFocus">
-                        <i:Interaction.Behaviors>
-                            <ei:ConditionBehavior>
-                                <ei:ConditionalExpression ForwardChaining="Or">
-                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=Text}" RightOperand=""/>
-                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=Text}" RightOperand="{x:Null}"/>
-                                </ei:ConditionalExpression>
-                            </ei:ConditionBehavior>
-                        </i:Interaction.Behaviors>
-                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="SelectedIndex" Value="0"/>
-                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
+                    <i:EventTrigger EventName="LostKeyboardFocus">
+                        <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
                     </i:EventTrigger>
-                    <i:EventTrigger EventName="LostFocus">
-                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
-                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
-                    </i:EventTrigger>
-                    <ei:KeyTrigger ActiveOnFocus="True" Key="Return" FiredOn="KeyUp">
-                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
-                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
-                    </ei:KeyTrigger>
-                    <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
-                        <ei:ChangePropertyAction TargetObject="{Binding ElementName=HotelLst}" PropertyName="Text" Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}"/>
-                    </ei:DataTrigger>
                 </i:Interaction.Triggers>
-                <ComboBox.Resources>
-                    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <editors:AutoCompleteTextBox.Resources>
+                    <Style TargetType="{x:Type editors:AutoCompleteTextBox}" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}">
                         <Setter Property="ItemTemplate">
                             <Setter.Value>
                                 <DataTemplate>
@@ -100,11 +75,7 @@
                             </Setter.Value>
                         </Setter>
                         <Style.Resources>
-                            <Style TargetType="{x:Type ToggleButton}">
-                                <Setter Property="OverridesDefaultStyle" Value="True" />
-                                <Setter Property="IsTabStop" Value="False" />
-                                <Setter Property="Focusable" Value="False" />
-                                <Setter Property="ClickMode" Value="Press" />
+                            <Style TargetType="{x:Type Button}">
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="BorderBrush" Value="#FFE0E0E0" />
                                 <Setter Property="BorderThickness" Value="0" />
@@ -113,14 +84,9 @@
                                 <Setter Property="VerticalContentAlignment" Value="Center" />
                                 <Setter Property="Template">
                                     <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <ControlTemplate TargetType="{x:Type Button}">
                                             <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                                                <DockPanel>
-                                                    <Border DockPanel.Dock="Right" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
-                                                        <Path Style="{StaticResource FilterPathStyle}" />
-                                                    </Border>
-                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                </DockPanel>
+                                                <Path Style="{StaticResource FilterPathStyle}" />
                                             </Border>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -128,8 +94,8 @@
                             </Style>
                         </Style.Resources>
                     </Style>
-                </ComboBox.Resources>
-            </ComboBox>
+                </editors:AutoCompleteTextBox.Resources>
+            </editors:AutoCompleteTextBox>
             <ComboBox
                 DockPanel.Dock="Right"
                 Width="200"

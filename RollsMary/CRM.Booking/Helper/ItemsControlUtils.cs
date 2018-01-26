@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -70,43 +69,6 @@ namespace CRM.Booking.Helper {
         public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.RegisterAttached("IsReadOnly", typeof(bool), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(false));
         #endregion
 
-        #region Auto ComboBox Filter
-        public static string GetText(DependencyObject obj) => (string)obj.GetValue(TextProperty);
-        public static void SetText(DependencyObject obj, string value) => obj.SetValue(TextProperty, value);
-        public static readonly DependencyProperty TextProperty = DependencyProperty.RegisterAttached("Text", typeof(string), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(string.Empty, (sender, e) => {
-            var itemsControl = sender as ItemsControl;
-            if (itemsControl != null) {
-                OnTextChanged(itemsControl, e);
-            }
-        }));
-
-        public static IEnumerable GetItemsSource(DependencyObject obj) => (IEnumerable)obj.GetValue(ItemsSourceProperty);
-        public static void SetItemsSource(DependencyObject obj, IEnumerable value) => obj.SetValue(ItemsSourceProperty, value);
-        public static DependencyProperty ItemsSourceProperty = DependencyProperty.RegisterAttached("ItemsSource", typeof(IEnumerable), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(null, (sender, e) => {
-            var control = sender as ItemsControl;
-            if (control != null) {
-                (control as IContainItemStorage).Clear();
-                control.ItemsSource = (IEnumerable)e.NewValue;
-            }
-        }));
-
-        public static IItemsFilter GetItemsFilter(DependencyObject obj) => (IItemsFilter)obj.GetValue(ItemsFilterProperty);
-        public static void SetItemsFilter(DependencyObject obj, IItemsFilter value) => obj.SetValue(ItemsFilterProperty, value);
-        public static readonly DependencyProperty ItemsFilterProperty = DependencyProperty.RegisterAttached("ItemsFilter", typeof(IItemsFilter), typeof(ItemsControlUtils));
-
-        private static void OnTextChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) {
-            var control = sender as ItemsControl;
-            (control as IContainItemStorage).Clear();
-            var filter = GetItemsFilter(control);
-            var itemsSource = GetItemsSource(control);
-            if (filter == null) {
-                control.ItemsSource = itemsSource;
-            } else {
-                control.ItemsSource = filter.Fitted(itemsSource, (string)e.NewValue);
-            }
-        }
-        #endregion
-
         #region 是否可以為空，如果不允許為空，當值為空時，選擇上一次的有效值
         private static object GetSelectedItem(DependencyObject obj) => obj.GetValue(SelectedItemProperty);
         private static void SetSelectedItem(DependencyObject obj, object value) => obj.SetValue(SelectedItemProperty, value);
@@ -139,9 +101,5 @@ namespace CRM.Booking.Helper {
                 selector.SelectedItem = GetSelectedItem(selector);
         }
         #endregion
-    }
-
-    public interface IItemsFilter {
-        IEnumerable Fitted(IEnumerable itemsSource, string text);
     }
 }

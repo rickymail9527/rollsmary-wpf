@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -77,7 +78,26 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> __hotelLst;
         public ObservableCollection<Option> HotelLst {
             get { return __hotelLst; }
-            private set { this.SetValue(ref __hotelLst, value); }
+            private set {
+                if (this.SetValue(ref __hotelLst, value)) {
+                    this.HotelProvider = new DeptRequestRoomOptionProvider(value);
+                }
+            }
+        }
+
+        private DeptRequestRoomOptionProvider __hotelProvider;
+        public DeptRequestRoomOptionProvider HotelProvider {
+            get { return __hotelProvider; }
+            private set { this.SetValue(ref __hotelProvider, value); }
+        }
+
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
+            set {
+                if (this.SetValue(ref __selectedHotel, value, value != null) && value != null)
+                    this.PageVM.PageNum = 1;
+            }
         }
 
         private DateTime __selectedDate = DateTime.Now.Date;
@@ -87,15 +107,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (this.SetValue(ref __selectedDate, value)) {
                     this.PageVM.PageNum = 1;
                 }
-            }
-        }
-
-        private Option __selectedHotel;
-        public Option SelectedHotel {
-            get { return __selectedHotel; }
-            set {
-                if (this.SetValue(ref __selectedHotel, value, value != null) && value != null)
-                    this.PageVM.PageNum = 1;
             }
         }
 
@@ -110,15 +121,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         #region Events
-        public void SelectedHotelChanged(string hotelName) {
-            if (!string.IsNullOrWhiteSpace(hotelName)) {
-                if (this.SelectedHotel == null)
-                    this.SelectedHotel = this.HotelLst.FirstOrDefault(item => string.Compare(item.Key, hotelName, true) == 0 || string.Compare(item.Title, hotelName, true) == 0);
-                else {
-                    var hotel = this.HotelLst.FirstOrDefault(item => string.Compare(item.Key, hotelName, true) == 0);
-                    if (hotel != null)
-                        this.SelectedHotel = hotel;
-                }
+        public void SelectedHotelChanged() {
+            if (this.SelectedHotel == null) {
+                this.SelectedHotel = this.HotelProvider?.ItemsSource?.FirstOrDefault();
             }
         }
 

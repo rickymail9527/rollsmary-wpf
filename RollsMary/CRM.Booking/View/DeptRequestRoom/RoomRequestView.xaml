@@ -11,10 +11,10 @@
     xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:util="clr-namespace:CRM.Booking.Helper"
-    xmlns:filter="clr-namespace:CRM.Booking.ItemsFilter"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="1920"
     mc:Ignorable="d">
@@ -33,9 +33,7 @@
             <sys:Boolean x:Key="Boolean_False">False</sys:Boolean>
             <sys:Boolean x:Key="Boolean_True">True</sys:Boolean>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <filter:OptionLstFilter x:Key="OptionLstFilter" />
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
-            <converter:InverseBoolConverter x:Key="InverseBoolConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
 
@@ -274,12 +272,8 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBox
-                                    x:Name="PART_EditableTextBox"
-                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
                                 <ToggleButton
+                                    Name="PART_DropDownButton"
                                     Grid.Column="1"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
@@ -299,6 +293,24 @@
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </ToggleButton>
+                                <TextBox
+                                    x:Name="PART_EditableTextBox"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="TextChanged">
+                                            <!--<i:Interaction.Behaviors>
+                                                <ei:ConditionBehavior>
+                                                    <ei:ConditionalExpression>
+                                                        <ei:ComparisonCondition LeftOperand="{Binding ElementName=PART_EditableTextBox, Path=IsFocused}" RightOperand="True"/>
+                                                    </ei:ConditionalExpression>
+                                                </ei:ConditionBehavior>
+                                            </i:Interaction.Behaviors>-->
+                                            <ei:ChangePropertyAction PropertyName="IsChecked" Value="{StaticResource Boolean_True}" TargetObject="{Binding ElementName=PART_DropDownButton}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
                                 <Popup
                                     x:Name="PART_Popup"
                                     AllowsTransparency="True"
@@ -370,6 +382,24 @@
                 </Style.Triggers>
             </Style>
 
+            <Style x:Key="LabelAutoCompleteTextBox" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}" TargetType="{x:Type editors:AutoCompleteTextBox}">
+                <Setter Property="IsEnabled" Value="False"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Background" Value="{x:Null}"/>
+                        <Setter Property="BorderBrush" Value="{x:Null}"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Trigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEditabled}" Value="True" />
+                            <Condition Binding="{Binding IsEdit}" Value="True" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="IsEnabled" Value="True" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            
             <DataTemplate x:Key="OptionDateTemplate">
                 <TextBlock>
                     <TextBlock.Text>
@@ -1013,76 +1043,26 @@
                                                             <GridViewColumnHeader util:ItemsControlUtils.CanResizeColumn="False" Content="{x:Static lang:Lang.txtHotelNameTitle}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <ComboBox
-                                                                        Name="HotelLst"
+                                                                    <editors:AutoCompleteTextBox
+                                                                        x:Name="HotelLst"
                                                                         Height="32"
-                                                                        Style="{StaticResource LabelCombBoxStyle}"
+                                                                        Style="{StaticResource LabelAutoCompleteTextBox}"
                                                                         ItemTemplate="{StaticResource OptionDateTemplate}"
-                                                                        IsEditable="True"
-                                                                        IsTextSearchEnabled="False"
-                                                                        DisplayMemberPath="Title"
-                                                                        SelectedValuePath="KeyID"
-                                                                        SelectedValue="{Binding HotelRid}"
-                                                                        util:ItemsControlUtils.AllowNull="False"
-                                                                        util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                                                        util:ItemsControlUtils.ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}"
-                                                                        util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                                                                        DisplayMember="Title"
+                                                                        Provider="{Binding HotelProvider, Mode=OneWay}"
+                                                                        SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
-                                                                            <i:EventTrigger EventName="LostFocus">
-                                                                                <i:Interaction.Behaviors>
-                                                                                    <ei:ConditionBehavior>
-                                                                                        <ei:ConditionalExpression>
-                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsLoaded}" RightOperand="True" />
-                                                                                        </ei:ConditionalExpression>
-                                                                                    </ei:ConditionBehavior>
-                                                                                </i:Interaction.Behaviors>
-                                                                                <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
-                                                                                    <i:CallMethodAction.Parameter>
-                                                                                        <i:ParameterCollection>
-                                                                                            <i:Parameter Key="RoomResponse" Value="{Binding}" />
-                                                                                            <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                                            <i:Parameter Key="HotelLst" Value="{Binding ElementName=HotelLst, Path=(util:ItemsControlUtils.ItemsSource), Mode=OneWay}" />
-                                                                                        </i:ParameterCollection>
-                                                                                    </i:CallMethodAction.Parameter>
-                                                                                </i:CallMethodAction>
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
+                                                                            <i:EventTrigger EventName="LostKeyboardFocus">
+                                                                                <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
                                                                             </i:EventTrigger>
-                                                                            <ei:KeyTrigger
-                                                                                ActiveOnFocus="True"
-                                                                                Key="Return"
-                                                                                FiredOn="KeyUp">
-                                                                                <i:Interaction.Behaviors>
-                                                                                    <ei:ConditionBehavior>
-                                                                                        <ei:ConditionalExpression>
-                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsLoaded}" RightOperand="True" />
-                                                                                        </ei:ConditionalExpression>
-                                                                                    </ei:ConditionBehavior>
-                                                                                </i:Interaction.Behaviors>
-                                                                                <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
-                                                                                    <i:CallMethodAction.Parameter>
-                                                                                        <i:ParameterCollection>
-                                                                                            <i:Parameter Key="RoomResponse" Value="{Binding}" />
-                                                                                            <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                                            <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
-                                                                                        </i:ParameterCollection>
-                                                                                    </i:CallMethodAction.Parameter>
-                                                                                </i:CallMethodAction>
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
-                                                                            </ei:KeyTrigger>
+                                                                            <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
+                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                                            </ei:DataTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
+                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
                                                                             </ei:DataTrigger>
                                                                         </i:Interaction.Triggers>
-                                                                    </ComboBox>
+                                                                    </editors:AutoCompleteTextBox>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1091,76 +1071,26 @@
                                                             <GridViewColumnHeader util:ItemsControlUtils.CanResizeColumn="False" Content="{x:Static lang:Lang.txtRoomTypeTitle}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <ComboBox
-                                                                        Name="HotelRoomLst"
-                                                                        Height="32"
-                                                                        Style="{StaticResource LabelCombBoxStyle}"
-                                                                        ItemTemplate="{StaticResource OptionDateTemplate}"
-                                                                        IsEditable="True"
-                                                                        IsTextSearchEnabled="False"
-                                                                        DisplayMemberPath="Title"
-                                                                        SelectedValuePath="KeyID"
-                                                                        SelectedValue="{Binding RoomTypeRid}"
-                                                                        util:ItemsControlUtils.AllowNull="False"
-                                                                        util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                                                        util:ItemsControlUtils.ItemsSource="{Binding HotelRoomLst}"
-                                                                        util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                                                                    <editors:AutoCompleteTextBox
+                                                                            x:Name="HotelRoomLst"
+                                                                            Height="32"
+                                                                            Style="{StaticResource LabelAutoCompleteTextBox}"
+                                                                            ItemTemplate="{StaticResource OptionDateTemplate}"
+                                                                            DisplayMember="Title"
+                                                                            Provider="{Binding HotelRoomProvider, Mode=OneWay}"
+                                                                            SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
-                                                                            <i:EventTrigger EventName="LostFocus">
-                                                                                <i:Interaction.Behaviors>
-                                                                                    <ei:ConditionBehavior>
-                                                                                        <ei:ConditionalExpression>
-                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelRoomLst, Path=IsLoaded}" RightOperand="True" />
-                                                                                        </ei:ConditionalExpression>
-                                                                                    </ei:ConditionBehavior>
-                                                                                </i:Interaction.Behaviors>
-                                                                                <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
-                                                                                    <i:CallMethodAction.Parameter>
-                                                                                        <i:ParameterCollection>
-                                                                                            <i:Parameter Key="RoomResponse" Value="{Binding}" />
-                                                                                            <i:Parameter Key="HotelRoomName" Value="{Binding ElementName=HotelRoomLst, Path=Text}" />
-                                                                                            <i:Parameter Key="HotelRoomLst" Value="{Binding DataContext.HotelRoomLst, ElementName=HotelRoomLst}" />
-                                                                                        </i:ParameterCollection>
-                                                                                    </i:CallMethodAction.Parameter>
-                                                                                </i:CallMethodAction>
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
+                                                                            <i:EventTrigger EventName="LostKeyboardFocus">
+                                                                                <ei:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}"/>
                                                                             </i:EventTrigger>
-                                                                            <ei:KeyTrigger
-                                                                                ActiveOnFocus="True"
-                                                                                Key="Return"
-                                                                                FiredOn="KeyUp">
-                                                                                <i:Interaction.Behaviors>
-                                                                                    <ei:ConditionBehavior>
-                                                                                        <ei:ConditionalExpression>
-                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelRoomLst, Path=IsLoaded}" RightOperand="True" />
-                                                                                        </ei:ConditionalExpression>
-                                                                                    </ei:ConditionBehavior>
-                                                                                </i:Interaction.Behaviors>
-                                                                                <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}">
-                                                                                    <i:CallMethodAction.Parameter>
-                                                                                        <i:ParameterCollection>
-                                                                                            <i:Parameter Key="RoomResponse" Value="{Binding}" />
-                                                                                            <i:Parameter Key="HotelRoomName" Value="{Binding ElementName=HotelRoomLst, Path=Text}" />
-                                                                                            <i:Parameter Key="HotelRoomLst" Value="{Binding DataContext.HotelRoomLst, ElementName=HotelRoomLst}" />
-                                                                                        </i:ParameterCollection>
-                                                                                    </i:CallMethodAction.Parameter>
-                                                                                </i:CallMethodAction>
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
-                                                                            </ei:KeyTrigger>
+                                                                            <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
+                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                                            </ei:DataTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="False">
-                                                                                <ei:ChangePropertyAction
-                                                                                    TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                                                    PropertyName="Text"
-                                                                                    Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
+                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
                                                                             </ei:DataTrigger>
                                                                         </i:Interaction.Triggers>
-                                                                    </ComboBox>
+                                                                    </editors:AutoCompleteTextBox>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1717,76 +1647,26 @@
                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtHotelNameTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <ComboBox
-                                            Name="HotelLst"
+                                        <editors:AutoCompleteTextBox
+                                            x:Name="HotelLst"
                                             Height="32"
-                                            Style="{StaticResource LabelCombBoxStyle}"
+                                            Style="{StaticResource LabelAutoCompleteTextBox}"
                                             ItemTemplate="{StaticResource OptionDateTemplate}"
-                                            IsEditable="True"
-                                            IsTextSearchEnabled="False"
-                                            DisplayMemberPath="Title"
-                                            SelectedValuePath="KeyID"
-                                            SelectedValue="{Binding HotelRid}"
-                                            util:ItemsControlUtils.AllowNull="False"
-                                            util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                            util:ItemsControlUtils.ItemsSource="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}"
-                                            util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                                            DisplayMember="Title"
+                                            Provider="{Binding HotelProvider, Mode=OneWay}"
+                                            SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="LostFocus">
-                                                    <i:Interaction.Behaviors>
-                                                        <ei:ConditionBehavior>
-                                                            <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsLoaded}" RightOperand="True" />
-                                                            </ei:ConditionalExpression>
-                                                        </ei:ConditionBehavior>
-                                                    </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                        <i:CallMethodAction.Parameter>
-                                                            <i:ParameterCollection>
-                                                                <i:Parameter Key="RoomRequest" Value="{Binding}" />
-                                                                <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
-                                                            </i:ParameterCollection>
-                                                        </i:CallMethodAction.Parameter>
-                                                    </i:CallMethodAction>
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
+                                                <i:EventTrigger EventName="LostKeyboardFocus">
+                                                    <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
                                                 </i:EventTrigger>
-                                                <ei:KeyTrigger
-                                                    ActiveOnFocus="True"
-                                                    Key="Return"
-                                                    FiredOn="KeyUp">
-                                                    <i:Interaction.Behaviors>
-                                                        <ei:ConditionBehavior>
-                                                            <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelLst, Path=IsLoaded}" RightOperand="True" />
-                                                            </ei:ConditionalExpression>
-                                                        </ei:ConditionBehavior>
-                                                    </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                        <i:CallMethodAction.Parameter>
-                                                            <i:ParameterCollection>
-                                                                <i:Parameter Key="RoomRequest" Value="{Binding}" />
-                                                                <i:Parameter Key="HotelName" Value="{Binding ElementName=HotelLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelLst" Value="{Binding Value.HotelLst, Source={StaticResource DataContextProxy}}" />
-                                                            </i:ParameterCollection>
-                                                        </i:CallMethodAction.Parameter>
-                                                    </i:CallMethodAction>
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
-                                                </ei:KeyTrigger>
+                                                <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelLst, Path=SelectedItem.Title}" />
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
-                                        </ComboBox>
+                                        </editors:AutoCompleteTextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1794,76 +1674,26 @@
                             <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtRoomTypeTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <ComboBox
-                                            Name="HotelRoomLst"
+                                        <editors:AutoCompleteTextBox
+                                            x:Name="HotelRoomLst"
                                             Height="32"
-                                            Style="{StaticResource LabelCombBoxStyle}"
+                                            Style="{StaticResource LabelAutoCompleteTextBox}"
                                             ItemTemplate="{StaticResource OptionDateTemplate}"
-                                            IsEditable="True"
-                                            IsTextSearchEnabled="False"
-                                            DisplayMemberPath="Title"
-                                            SelectedValuePath="KeyID"
-                                            SelectedValue="{Binding RoomTypeRid}"
-                                            util:ItemsControlUtils.AllowNull="False"
-                                            util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                            util:ItemsControlUtils.ItemsSource="{Binding HotelRoomLst}"
-                                            util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                                            DisplayMember="Title"
+                                            Provider="{Binding HotelRoomProvider, Mode=OneWay}"
+                                            SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="LostFocus">
-                                                    <i:Interaction.Behaviors>
-                                                        <ei:ConditionBehavior>
-                                                            <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelRoomLst, Path=IsLoaded}" RightOperand="True" />
-                                                            </ei:ConditionalExpression>
-                                                        </ei:ConditionBehavior>
-                                                    </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                        <i:CallMethodAction.Parameter>
-                                                            <i:ParameterCollection>
-                                                                <i:Parameter Key="RoomRequest" Value="{Binding}" />
-                                                                <i:Parameter Key="HotelRoomName" Value="{Binding ElementName=HotelRoomLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelRoomLst" Value="{Binding DataContext.HotelRoomLst, ElementName=HotelRoomLst}" />
-                                                            </i:ParameterCollection>
-                                                        </i:CallMethodAction.Parameter>
-                                                    </i:CallMethodAction>
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
+                                                <i:EventTrigger EventName="LostKeyboardFocus">
+                                                    <ei:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}"/>
                                                 </i:EventTrigger>
-                                                <ei:KeyTrigger
-                                                    ActiveOnFocus="True"
-                                                    Key="Return"
-                                                    FiredOn="KeyUp">
-                                                    <i:Interaction.Behaviors>
-                                                        <ei:ConditionBehavior>
-                                                            <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding ElementName=HotelRoomLst, Path=IsLoaded}" RightOperand="True" />
-                                                            </ei:ConditionalExpression>
-                                                        </ei:ConditionBehavior>
-                                                    </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                        <i:CallMethodAction.Parameter>
-                                                            <i:ParameterCollection>
-                                                                <i:Parameter Key="RoomRequest" Value="{Binding}" />
-                                                                <i:Parameter Key="HotelRoomName" Value="{Binding ElementName=HotelRoomLst, Path=Text}" />
-                                                                <i:Parameter Key="HotelRoomLst" Value="{Binding DataContext.HotelRoomLst, ElementName=HotelRoomLst}" />
-                                                            </i:ParameterCollection>
-                                                        </i:CallMethodAction.Parameter>
-                                                    </i:CallMethodAction>
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
-                                                </ei:KeyTrigger>
+                                                <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=HotelRoomLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=HotelRoomLst, Path=SelectedItem.Title}" />
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
-                                        </ComboBox>
+                                        </editors:AutoCompleteTextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1988,49 +1818,30 @@
                             <GridViewColumn Width="90" Header="{x:Static lang:Lang.txtFollowByTitle}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <ComboBox
-                                            Name="StaffFollowedLst"
+                                        <editors:AutoCompleteTextBox
+                                            x:Name="StaffFollowedLst"
                                             Height="32"
-                                            Style="{StaticResource LabelCombBoxStyle}"
-                                            IsEditable="True"
-                                            IsTextSearchEnabled="False"
-                                            DisplayMemberPath="Title"
-                                            SelectedValuePath="KeyID"
-                                            SelectedValue="{Binding StaffFollowedRid}"
-                                            util:ItemsControlUtils.ItemsFilter="{StaticResource OptionLstFilter}"
-                                            util:ItemsControlUtils.ItemsSource="{Binding StaffFollowedLst}"
-                                            util:ItemsControlUtils.Text="{Binding RelativeSource={RelativeSource Self}, Path=Text, BindsDirectlyToSource=True}">
+                                            Style="{StaticResource LabelAutoCompleteTextBox}"
+                                            DisplayMember="Title"
+                                            Provider="{Binding StaffFollowedProvider, Mode=OneWay}"
+                                            SelectedItem="{Binding StaffFollowed, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="LostFocus">
-                                                    <i:Interaction.Behaviors>
-                                                        <ei:ConditionBehavior>
-                                                            <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding ElementName=StaffFollowedLst, Path=IsLoaded}" RightOperand="True" />
-                                                            </ei:ConditionalExpression>
-                                                        </ei:ConditionBehavior>
-                                                    </i:Interaction.Behaviors>
-                                                    <i:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                        <i:CallMethodAction.Parameter>
-                                                            <i:ParameterCollection>
-                                                                <i:Parameter Key="RoomRequest" Value="{Binding}" />
-                                                                <i:Parameter Key="StaffName" Value="{Binding ElementName=StaffFollowedLst, Path=Text}" />
-                                                                <i:Parameter Key="StaffFollowedLst" Value="{Binding DataContext.StaffFollowedLst, ElementName=StaffFollowedLst}" />
-                                                            </i:ParameterCollection>
-                                                        </i:CallMethodAction.Parameter>
-                                                    </i:CallMethodAction>
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=StaffFollowedLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=StaffFollowedLst, Path=SelectedItem.Title}" />
+                                                <i:EventTrigger EventName="LostKeyboardFocus">
+                                                    <ei:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding}"/>
                                                 </i:EventTrigger>
+                                                <ei:DataTrigger Binding="{Binding ElementName=StaffFollowedLst, Path=IsDropDownOpen}" Value="True">
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=StaffFollowedLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction
-                                                        TargetObject="{Binding ElementName=StaffFollowedLst}"
-                                                        PropertyName="Text"
-                                                        Value="{Binding ElementName=StaffFollowedLst, Path=SelectedItem.Title}" />
+                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
-                                        </ComboBox>
+                                            <editors:AutoCompleteTextBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Title}"/>
+                                                </DataTemplate>
+                                            </editors:AutoCompleteTextBox.ItemTemplate>
+                                        </editors:AutoCompleteTextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

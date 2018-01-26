@@ -78,11 +78,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private ObservableCollection<Option> __hotelLst;
-        public ObservableCollection<Option> HotelLst {
-            get { return __hotelLst ?? (__hotelLst = new ObservableCollection<Option>()); }
-        }
-
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return __statusLst ?? (__statusLst = new ObservableCollection<Option>()); }
@@ -378,7 +373,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     ),
                 () => {
                     this.LoadStatusDataCallback(_statusLst, this.__isInitial);
-                    this.LoadHotelDataCallback(_hotelLst, this.__isInitial);
                     this.LoadAgentIdentityDataCallback(_agentIdentityLst, this.__isInitial);
                     this.LoadDeptDataCallback(_deptLst, this.__isInitial);
                     this.LoadEventDataCallback(_eventLst, this.__isInitial);
@@ -398,15 +392,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private ObservableCollection<Option> LoadHotelData() {
             return Helper.OptionLst.HotelLst.Get(includeAllHotel: false);
-        }
-
-        private void LoadHotelDataCallback(ObservableCollection<Option> hotelLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
-                this.HotelLst.Clear();
-
-                if (hotelLst?.Any() == true)
-                    this.HotelLst.AddRange(hotelLst);
-            }
         }
 
         private ObservableCollection<Option> LoadStatusData() {
