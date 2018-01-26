@@ -205,15 +205,17 @@ namespace CRM.Booking.Model {
         }
 
         #region Events
-        public void SelectedHotelChanged() {
+        public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {
-                this.SelectedHotel = this.__oldSelectedHotel;
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotel = hotel == null ? this.__oldSelectedHotel : hotel;
             }
         }
 
-        public void SelectedHotelRoomChanged() {
+        public void SelectedHotelRoomChanged(string text) {
             if (this.SelectedHotelRoom == null) {
-                this.SelectedHotelRoom = this.__oldSelectedHotelRoom;
+                var hotelRoom = string.IsNullOrWhiteSpace(text) ? null : this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotelRoom = hotelRoom == null ? this.__oldSelectedHotelRoom : hotelRoom;
             }
         }
         #endregion

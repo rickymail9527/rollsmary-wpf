@@ -114,8 +114,10 @@ namespace CRM.Booking.Model {
             set {
                 if (__selectedHotel != value) {
                     __oldSelectedHotel = value != null ? value : __oldSelectedHotel;
-                    this.SetValue(ref __selectedHotel, value);
+                    __selectedHotel = value;
                     this.HotelRid = value?.KeyID;
+
+                    this.NotifyPropertyChanged(nameof(SelectedHotel));
                 }
             }
         }
@@ -153,8 +155,10 @@ namespace CRM.Booking.Model {
             set {
                 if (__selectedHotelRoom != value) {
                     __oldSelectedHotelRoom = value != null ? value : __oldSelectedHotelRoom;
-                    this.SetValue(ref __selectedHotelRoom, value);
+                    __selectedHotelRoom = value;
                     this.RoomTypeRid = value?.KeyID;
+
+                    this.NotifyPropertyChanged(nameof(SelectedHotelRoom));
                 }
             }
         }
@@ -252,6 +256,7 @@ namespace CRM.Booking.Model {
 
                     this.StaffFollowedProvider = new DeptRequestRoomOptionProvider(Common.GetUsers_ByDept(value, "ACTIVE", LoginInfo.wUsrSysLang)?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }));
                     this.StaffFollowed = null;
+                    this.__oldStaffFollowed = null;
                 }
             }
         }
@@ -262,11 +267,13 @@ namespace CRM.Booking.Model {
             private set { this.SetValue(ref __staffFollowedProvider, value); }
         }
 
+        private Option __oldStaffFollowed;
         private Option __staffFollowed;
         public Option StaffFollowed {
             get { return __staffFollowed; }
             set {
                 if (__staffFollowed != value) {
+                    __oldStaffFollowed = value != null ? value : __oldStaffFollowed;
                     this.SetValue(ref __staffFollowed, value);
                     this.StaffFollowedRid = value?.KeyID;
                 }
@@ -335,20 +342,24 @@ namespace CRM.Booking.Model {
         }
 
         #region Events
-        public void SelectedHotelChanged() {
+        public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {
-                this.SelectedHotel = this.__oldSelectedHotel;
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotel = hotel == null ? this.__oldSelectedHotel : hotel;
             }
         }
 
-        public void SelectedHotelRoomChanged() {
+        public void SelectedHotelRoomChanged(string text) {
             if (this.SelectedHotelRoom == null) {
-                this.SelectedHotelRoom = this.__oldSelectedHotelRoom;
+                var hotelRoom = string.IsNullOrWhiteSpace(text) ? null : this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotelRoom = hotelRoom == null ? this.__oldSelectedHotelRoom : hotelRoom;
             }
         }
 
-        public void SelectedStaffFollowedChanged() {
+        public void SelectedStaffFollowedChanged(string text) {
             if (this.StaffFollowed == null) {
+                var staffFollowed = string.IsNullOrWhiteSpace(text) ? null : this.StaffFollowedProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.StaffFollowed = staffFollowed == null ? this.__oldStaffFollowed : staffFollowed;
             }
         }
         #endregion
