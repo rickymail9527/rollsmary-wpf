@@ -700,7 +700,7 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
-        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode,string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
+        public List<SUNCRM_GetAgentListForSMSResult> SUNCRM_GetAgentListForSMS(string pAgentCode, string pUsrId, string pIsAllowWildcardSearch, ref string pMsg) {
             List<SUNCRM_GetAgentListForSMSResult> _rtnList = new List<SUNCRM_GetAgentListForSMSResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
@@ -726,7 +726,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode,pUsrId,pIsAllowWildcardSearch).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Follow(pAgentCode, pUsrId, pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
 
                 }
@@ -745,7 +745,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode,pUsrId,pIsAllowWildcardSearch).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Label(pAgentCode, pUsrId, pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
 
                 }
@@ -763,7 +763,7 @@ namespace RollsMary.Data.Infos.WebApi {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Credit(pType, pSearchKeyword,pUsrId,pIsAllowWildcardSearch).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentListForSMS_Credit(pType, pSearchKeyword, pUsrId, pIsAllowWildcardSearch).ToList();
                     pMsg = "OK";
                 }
 

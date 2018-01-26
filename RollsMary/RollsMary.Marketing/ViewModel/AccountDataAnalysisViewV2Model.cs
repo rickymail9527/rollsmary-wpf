@@ -490,7 +490,7 @@ namespace RollsMary.Marketing.ViewModel {
             FunctionCd = ViewModelCode.MD_ACCOUNTDATAANALYSISV2;
             ModuleTitle = Lang.typeMD_ACCOUNTDATAANALYSISV2_Core;
             TitleName = Lang.typeMD_ACCOUNTDATAANALYSISV2_Core;
-            LoginInfo.wUserRid = 10000000010060;
+            //LoginInfo.wUserRid = 10000000010060;
             base.Set_ViewModel();
         }
 
