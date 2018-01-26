@@ -4496,6 +4496,9 @@ namespace CRM.Inventory.InventoryService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4871,6 +4874,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalCost {
+            get {
+                return this.wTotalCostField;
+            }
+            set {
+                if ((this.wTotalCostField.Equals(value) != true)) {
+                    this.wTotalCostField = value;
+                    this.RaisePropertyChanged("wTotalCost");
                 }
             }
         }
@@ -13468,6 +13484,9 @@ namespace CRM.Inventory.InventoryService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wUnitCostField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -13630,6 +13649,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wUnitCost {
+            get {
+                return this.wUnitCostField;
+            }
+            set {
+                if ((this.wUnitCostField.Equals(value) != true)) {
+                    this.wUnitCostField = value;
+                    this.RaisePropertyChanged("wUnitCost");
                 }
             }
         }

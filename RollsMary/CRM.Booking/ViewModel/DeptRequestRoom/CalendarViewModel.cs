@@ -129,14 +129,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public CalendarViewModel() : this(DateTime.Today.Year, DateTime.Today.Month) { }
 
         public CalendarViewModel(int year, int month) {
+            this.__repositoty = new BookingRepository();
+
             this.MinYearMonth = new DateTime(1900, 1, 1);
             this.MaxYearMonth = new DateTime(2099, 12, 1);
             this.SystemDate = DateTime.Now.Date;
-            this.YearMonth = DateTime.Now.Date;
             // 在此处初始化Calendar，不要放在OnLoaded
             this.SetYearMonth(year, month);
-
-            this.__repositoty = new BookingRepository();
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
@@ -152,7 +151,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetRequestHotel(Option hotel) {
-            if (this.SelectedHotel != hotel) {
+            if (hotel != null && this.SelectedHotel != hotel) {
                 this.SelectedHotel = hotel;
                 // 首次加載
                 this.LoadData();
@@ -207,13 +206,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (month < 1 || month > 12)
                 throw new ArgumentOutOfRangeException("Invalid month which must between 1 and 12.");
 
-            if (!__isUpdating) {
-                this.YearMonth = new DateTime(year, month, 1);
-                this.SelectedDate = defaultDate;
-                this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
+            if (!__isUpdating && (defaultDate == null || defaultDate != this.SelectedDate)) {
+                // 年或月不一樣，更新數據
+                if ((this.YearMonth.Year != year || this.YearMonth.Month != month)) {
+                    this.YearMonth = new DateTime(year, month, 1);
+                    this.SelectedDate = defaultDate;
+                    this.UpdateCalendar(this.YearMonth, CalendarMode.Month);
 
-                if (defaultDate != null)
-                    this.LoadData();
+                    if (!this.__isInitial)
+                        this.LoadData();
+                } else {
+                    this.SelectedScheduleDate = this.Dates.FirstOrDefault(item => item.Date == defaultDate?.Date);
+                }
             }
         }
 

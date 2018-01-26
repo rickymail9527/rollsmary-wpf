@@ -1,4 +1,4 @@
-﻿@mytag
+﻿@ActionAllotmentHotel
 Feature: ActionAllotmentHotel
 	房間配額數量管理
 

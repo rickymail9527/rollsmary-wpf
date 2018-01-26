@@ -1,8 +1,9 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using CRM.Booking.Provider;
+using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Models;
 using System;
-using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace CRM.Booking.Model {
     public class RoomResponseModel : MvvmObserver {
@@ -28,6 +29,24 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
+        private DeptRequestRoomOptionProvider __hotelProvider;
+        public DeptRequestRoomOptionProvider HotelProvider {
+            get { return __hotelProvider ?? (__hotelProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelLst.Get(includeAllHotel: false))); }
+        }
+
+        private Option __oldSelectedHotel;
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
+            set {
+                if (__selectedHotel != value) {
+                    __oldSelectedHotel = value != null ? value : __oldSelectedHotel;
+                    this.SetValue(ref __selectedHotel, value);
+                    this.HotelRid = value?.KeyID;
+                }
+            }
+        }
+
         private long? __hotelRid;
         [Required(ErrorMessage = "txtHotelNameTitle")]
         [Range(1, long.MaxValue, ErrorMessage = "txtHotelNameTitle")]
@@ -36,8 +55,30 @@ namespace CRM.Booking.Model {
             set {
                 if (__hotelRid != value) {
                     this.SetValue(ref __hotelRid, value);
-                    this.HotelRoomLst.Clear();
-                    this.HotelRoomLst.AddRange(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
+
+                    this.SelectedHotel = this.HotelProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                    this.HotelRoomProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
+                    this.SelectedHotelRoom = null;
+                    this.__oldSelectedHotelRoom = null;
+                }
+            }
+        }
+
+        private DeptRequestRoomOptionProvider __hotelRoomProvider;
+        public DeptRequestRoomOptionProvider HotelRoomProvider {
+            get { return __hotelRoomProvider; }
+            private set { this.SetValue(ref __hotelRoomProvider, value); }
+        }
+
+        private Option __oldSelectedHotelRoom;
+        private Option __selectedHotelRoom;
+        public Option SelectedHotelRoom {
+            get { return __selectedHotelRoom; }
+            set {
+                if (__selectedHotelRoom != value) {
+                    __oldSelectedHotelRoom = value != null ? value : __oldSelectedHotelRoom;
+                    this.SetValue(ref __selectedHotelRoom, value);
+                    this.RoomTypeRid = value?.KeyID;
                 }
             }
         }
@@ -47,12 +88,12 @@ namespace CRM.Booking.Model {
         [Range(1, long.MaxValue, ErrorMessage = "txtRoomTypeTitle")]
         public long? RoomTypeRid {
             get { return __roomTypeRid; }
-            set { this.SetValue(ref __roomTypeRid, value); }
-        }
-
-        private ObservableCollection<Option> __hotelRoomLst;
-        public ObservableCollection<Option> HotelRoomLst {
-            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<Option>()); }
+            set {
+                if (__roomTypeRid != value) {
+                    this.SetValue(ref __roomTypeRid, value);
+                    this.SelectedHotelRoom = this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                }
+            }
         }
 
         private int __bigBedRoomAmt;
@@ -162,5 +203,19 @@ namespace CRM.Booking.Model {
         public RoomResponseModel(long pDeptRequestRoomRid) {
             this.DeptRequestRoomRid = pDeptRequestRoomRid;
         }
+
+        #region Events
+        public void SelectedHotelChanged() {
+            if (this.SelectedHotel == null) {
+                this.SelectedHotel = this.__oldSelectedHotel;
+            }
+        }
+
+        public void SelectedHotelRoomChanged() {
+            if (this.SelectedHotelRoom == null) {
+                this.SelectedHotelRoom = this.__oldSelectedHotelRoom;
+            }
+        }
+        #endregion
     }
 }

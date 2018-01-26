@@ -2742,7 +2742,13 @@ namespace CRM.Other.OtherService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wFollowStaffRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLatestCreatedByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstandAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPointsTypeField;
@@ -2866,6 +2872,19 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wFollowStaffRid {
+            get {
+                return this.wFollowStaffRidField;
+            }
+            set {
+                if ((this.wFollowStaffRidField.Equals(value) != true)) {
+                    this.wFollowStaffRidField = value;
+                    this.RaisePropertyChanged("wFollowStaffRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLatestCreatedByCName {
             get {
                 return this.wLatestCreatedByCNameField;
@@ -2874,6 +2893,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wLatestCreatedByCNameField, value) != true)) {
                     this.wLatestCreatedByCNameField = value;
                     this.RaisePropertyChanged("wLatestCreatedByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstandAmt {
+            get {
+                return this.wOutstandAmtField;
+            }
+            set {
+                if ((this.wOutstandAmtField.Equals(value) != true)) {
+                    this.wOutstandAmtField = value;
+                    this.RaisePropertyChanged("wOutstandAmt");
                 }
             }
         }
@@ -6647,6 +6679,12 @@ namespace CRM.Other.OtherService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowStaffNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wOutstandAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPointsTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6785,6 +6823,32 @@ namespace CRM.Other.OtherService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowStaffName {
+            get {
+                return this.wFollowStaffNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowStaffNameField, value) != true)) {
+                    this.wFollowStaffNameField = value;
+                    this.RaisePropertyChanged("wFollowStaffName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wOutstandAmt {
+            get {
+                return this.wOutstandAmtField;
+            }
+            set {
+                if ((this.wOutstandAmtField.Equals(value) != true)) {
+                    this.wOutstandAmtField = value;
+                    this.RaisePropertyChanged("wOutstandAmt");
                 }
             }
         }

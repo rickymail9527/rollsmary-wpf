@@ -131,6 +131,7 @@
     <Compile Include="Model\UcPassengerInfoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Provider\AdditionalExpenseSupplierSuggestionProvider.cs" />
+    <Compile Include="Provider\DeptRequestRoomOptionProvider.cs" />
     <Compile Include="Provider\ExpenseTypeProvider.cs" />
     <Compile Include="Provider\PersonTraveIssueAtSuggestionProvider.cs" />
     <Compile Include="Provider\RestaurantOptionProvider.cs" />
@@ -1332,9 +1333,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomPricingDetailsByRoomIdAllotmentIdRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRoomRequestSummaryLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetRouteRp.datasource">

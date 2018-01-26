@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -64,38 +63,42 @@ namespace CRM.Booking.Helper {
         }
         #endregion
 
-        #region Auto ComboBox Filter
-        private static string GetText(DependencyObject obj) => (string)obj.GetValue(TextProperty);
-        private static void SetText(DependencyObject obj, string value) => obj.SetValue(TextProperty, value);
-        private static readonly DependencyProperty TextProperty = DependencyProperty.RegisterAttached("Text", typeof(string), typeof(ItemsControlUtils), new FrameworkPropertyMetadata((sender, e) => {
-            var itemsControl = sender as ItemsControl;
-            if (itemsControl != null)
-                OnTextChanged(itemsControl, e);
+        #region ListItem只讀
+        public static bool GetIsReadOnly(DependencyObject obj) => (bool)obj.GetValue(IsReadOnlyProperty);
+        public static void SetIsReadOnly(DependencyObject obj, bool value) => obj.SetValue(IsReadOnlyProperty, value);
+        public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.RegisterAttached("IsReadOnly", typeof(bool), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(false));
+        #endregion
+
+        #region 是否可以為空，如果不允許為空，當值為空時，選擇上一次的有效值
+        private static object GetSelectedItem(DependencyObject obj) => obj.GetValue(SelectedItemProperty);
+        private static void SetSelectedItem(DependencyObject obj, object value) => obj.SetValue(SelectedItemProperty, value);
+        private static readonly DependencyProperty SelectedItemProperty = DependencyProperty.RegisterAttached("SelectedItem", typeof(object), typeof(ItemsControlUtils));
+
+        public static bool GetAllowNull(DependencyObject obj) => (bool)obj.GetValue(AllowNullProperty);
+        public static void SetAllowNull(DependencyObject obj, bool value) => obj.SetValue(AllowNullProperty, value);
+        public static readonly DependencyProperty AllowNullProperty = DependencyProperty.RegisterAttached("AllowNull", typeof(bool), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(true, (sender, e) => {
+            var selector = sender as Selector;
+            if (selector != null) {
+                selector.SelectionChanged -= Selector_SelectionChanged;
+                selector.LostFocus -= Selector_LostFocus;
+
+                if (!(bool)e.NewValue) {
+                    selector.SelectionChanged += Selector_SelectionChanged;
+                    selector.LostFocus += Selector_LostFocus;
+                }
+            }
         }));
 
-        public static IEnumerable GetItemsSource(DependencyObject obj) => (IEnumerable)obj.GetValue(ItemsSourceProperty);
-        public static void SetItemsSource(DependencyObject obj, IEnumerable value) => obj.SetValue(ItemsSourceProperty, value);
-        public static DependencyProperty ItemsSourceProperty = DependencyProperty.RegisterAttached("ItemsSource", typeof(IEnumerable), typeof(ItemsControlUtils), new FrameworkPropertyMetadata(null, (sender, e) => {
-
-        }));
-
-        public static ISuggestionProvider GetProvider(DependencyObject obj) => (ISuggestionProvider)obj.GetValue(ProviderProperty);
-        public static void SetProvider(DependencyObject obj, ISuggestionProvider value) => obj.SetValue(ProviderProperty, value);
-        public static readonly DependencyProperty ProviderProperty = DependencyProperty.RegisterAttached("Provider", typeof(ISuggestionProvider), typeof(ItemsControlUtils));
-
-        private static void OnTextChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) {
-            var control = sender as ItemsControl;
-            (control as IContainItemStorage).Clear();
-            var provider = GetProvider(control);
-            var itemsSource = GetItemsSource(control);
-            if (provider == null)
-                control.ItemsSource = itemsSource;
-            else
-                control.ItemsSource = provider.GetSuggestions(itemsSource, (string)e.NewValue);
+        private static void Selector_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (e.AddedItems.Count > 0) {
+                SetSelectedItem(sender as DependencyObject, e.AddedItems[0]);
+            }
         }
 
-        public interface ISuggestionProvider {
-            IEnumerable GetSuggestions(IEnumerable itemsSource, string filter);
+        private static void Selector_LostFocus(object sender, RoutedEventArgs e) {
+            var selector = sender as Selector;
+            if (selector.SelectedItem == null)
+                selector.SelectedItem = GetSelectedItem(selector);
         }
         #endregion
     }

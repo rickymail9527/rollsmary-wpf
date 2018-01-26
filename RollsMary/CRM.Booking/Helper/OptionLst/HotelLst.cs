@@ -44,7 +44,7 @@ namespace CRM.Booking.Helper.OptionLst {
                 _hotelLst.AddRange(__hotelLst.Where(item => string.IsNullOrWhiteSpace(pRegionCd) || item.wRegionCode == pRegionCd).Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }));
 
             if (includeAllHotel)
-                _hotelLst.Insert(0, new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+                _hotelLst.Insert(0, new Option { Key = "All Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle });
 
             return _hotelLst;
         }
