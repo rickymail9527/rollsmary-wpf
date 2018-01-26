@@ -131,7 +131,8 @@ namespace CRM.Share.Global {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelLst() {
+        public static ObservableCollection<Option> GetHotelLst(string wRegionCode = "ALL") {
+            ObservableCollection<Option> tmphotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
             if (__hotelList?.Any() != true) {
                 __hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
 
@@ -147,8 +148,12 @@ namespace CRM.Share.Global {
                     __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
                 }
             }
-
-            return __hotelList;
+            if (wRegionCode != "ALL") {
+                tmphotelList.AddRange(__hotelList.Where(result => result.wDescr == wRegionCode));
+            } else {
+                tmphotelList = __hotelList;
+            }
+            return tmphotelList;
         }
 
         #endregion

@@ -13,8 +13,8 @@ namespace CRM.Master.Provider {
         public HotelCodeSuggestionProvider() { }
 
         public void LoadData(string wRegion) {
-            _hotelCodeList = Common.GetHotelLst();
-            HotelCodeLst = _hotelCodeList?.Where(item => item.wDescr == wRegion);
+            _hotelCodeList = Common.GetHotelLst(wRegion);
+            HotelCodeLst = _hotelCodeList;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
