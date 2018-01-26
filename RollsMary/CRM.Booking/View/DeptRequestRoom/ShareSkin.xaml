@@ -763,6 +763,7 @@
             </Style>
         </Style.Resources>
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Background" Value="White" />
         <Setter Property="BorderBrush" Value="#FFE0E0E0" />
         <Setter Property="BorderThickness" Value="1" />
@@ -796,7 +797,7 @@
                                     x:Name="PART_Editor"
                                     VerticalAlignment="Center"
                                     Focusable="True"
-                                    Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent} ,UpdateSourceTrigger=PropertyChanged}" />
                             <Button
                                     x:Name="arrowBtn"
                                     Grid.Column="1"

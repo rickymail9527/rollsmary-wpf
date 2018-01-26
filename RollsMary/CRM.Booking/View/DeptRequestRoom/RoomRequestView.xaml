@@ -1053,7 +1053,7 @@
                                                                         SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostKeyboardFocus">
-                                                                                <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
+                                                                                <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
                                                                             </i:EventTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
                                                                                 <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
@@ -1081,7 +1081,7 @@
                                                                             SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostKeyboardFocus">
-                                                                                <ei:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}"/>
+                                                                                <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelRoomLst, Path=Text}"/>
                                                                             </i:EventTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
                                                                                 <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
@@ -1661,7 +1661,7 @@
                                             SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
+                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
                                                     <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
@@ -1688,7 +1688,7 @@
                                             SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <ei:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}"/>
+                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelRoomLst, Path=Text}"/>
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
                                                     <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
@@ -1831,7 +1831,7 @@
                                             SelectedItem="{Binding StaffFollowed, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <ei:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding}"/>
+                                                    <i:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=StaffFollowedLst, Path=Text}"/>
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=StaffFollowedLst, Path=IsDropDownOpen}" Value="True">
                                                     <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>

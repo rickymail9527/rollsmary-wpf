@@ -121,9 +121,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         #region Events
-        public void SelectedHotelChanged() {
+        public void SelectedHotelChanged(string text) {
             if (this.SelectedHotel == null) {
-                this.SelectedHotel = this.HotelProvider?.ItemsSource?.FirstOrDefault();
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotel = hotel == null ? this.HotelProvider?.ItemsSource?.FirstOrDefault() : hotel;
             }
         }
 

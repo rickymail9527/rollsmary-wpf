@@ -55,7 +55,7 @@
                 SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="LostKeyboardFocus">
-                        <ei:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}"/>
+                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
                 <editors:AutoCompleteTextBox.Resources>
