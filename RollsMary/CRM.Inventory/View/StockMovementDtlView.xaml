@@ -394,13 +394,13 @@
                                             MaxHeight="200"
                                             HorizontalAlignment="Left"
                                             VerticalAlignment="Top"
-                                            b:GridViewSort.PagerObj="{Binding ElementName=lvCompleted}"                                           
+                                            b:GridViewSort.PagerObj="{Binding ElementName=lvCompleted}"
+                                            basebehav:ListViewBehavior.HideColumns="{Binding HideColumns}"
                                             ItemsSource="{Binding StockMovementDtlLstData}"                                         
                                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                                             SelectedItem="{Binding StockMovementDtlLstResult, Mode=TwoWay}"
-                                            SelectionMode="Single"
-                                            Tag="ItemLstData">
+                                            SelectionMode="Single">
                                             <b:ListViewEx.View>
                                                 <GridView>
                                                     <GridViewColumn Header="">

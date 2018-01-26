@@ -1384,7 +1384,7 @@ namespace CRM.Inventory.ViewModel {
                 if (Set(() => SelectedSalesType, ref _SelectedSalesType, value)) {
                     IsVisPickup = value?.Key == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
                     IsVisNormal = value?.Key != "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
-                    HideColumns = value?.Key != "PICKUP" ? "4" : "1";
+                    HideColumns = value?.Key != "PICKUP" ? "4" : "";
                     //Delete old Item and Dtl data
                     if (!IsInitState)
                         DelAllItem();
