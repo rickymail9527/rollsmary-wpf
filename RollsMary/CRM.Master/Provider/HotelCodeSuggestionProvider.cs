@@ -3,18 +3,18 @@ using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using WpfControls.Editors;
 
 namespace CRM.Master.Provider {
     public class HotelCodeSuggestionProvider : ISuggestionProvider {
-        ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
-        public HotelCodeSuggestionProvider() { }
+
+        public HotelCodeSuggestionProvider() {
+            this.LoadData("");
+        }
 
         public void LoadData(string wRegion) {
-            _hotelCodeList = Common.GetHotelLst(wRegion);
-            HotelCodeLst = _hotelCodeList;
+            HotelCodeLst = Common.GetHotelLst(wRegion);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
