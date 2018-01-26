@@ -675,6 +675,30 @@
     <None Include="Service References\AgentService\AgentService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\AgentService1116.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1117.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1118.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1119.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1120.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1121.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1122.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\AgentService1123.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -733,6 +757,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAccountTypeTranV2LstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">

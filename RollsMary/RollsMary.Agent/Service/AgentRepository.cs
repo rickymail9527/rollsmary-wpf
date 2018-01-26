@@ -948,7 +948,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType) {
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
@@ -957,6 +957,7 @@ namespace RollsMary.Agent.Service {
                         pAgentLstData = pCustomerData.ToArray(),
                         pUsrSMSTelData = pUsrSMSTelData.ToArray(),
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
                         bActionType = pActionType,
                         bMainCompNo = LoginInfo.wCompMainNo
                     });
@@ -2853,8 +2854,8 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
-		
-		public async Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
+
+        public async Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
             GetAgentSummary_ExpTran_ByExpCategoryRp _rp = new GetAgentSummary_ExpTran_ByExpCategoryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2866,7 +2867,7 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
-	public async Task<GetAgentAccountTypeTranV2LstRp> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+        public async Task<GetAgentAccountTypeTranV2LstRp> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
             GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
             using (var _client = CreateClient()) {
                 try {

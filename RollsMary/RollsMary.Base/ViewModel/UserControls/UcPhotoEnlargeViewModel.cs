@@ -625,44 +625,23 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 });
                 if (_PhotoRp.wRecordCount > 0) {
-                    try {
-                        Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
-                        byte[] imageData = _ImageBin.ToArray();
-                        ImageSourceConverter c = new ImageSourceConverter();
-                        BitmapSource bitmap = (BitmapSource)c.ConvertFrom(imageData);
+                    Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+                    byte[] imageData = _ImageBin.ToArray();
+                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
 
-                        bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, Color.FromRgb(42, 46, 53));
 
-                        MemoryStream _ms = new MemoryStream();
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-
-                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
                 } else {
                     encoder.Frames.Add(BitmapFrame.Create(wPhoto));
                 }
-                        encoder.Save(_ms);
 
-                        using (var stream = dialog.OpenFile()) {
-                            var writer = new BinaryWriter(stream);
-                            writer.Write(_ms.ToArray());
-                        }
-                    } catch (Exception ex) {
-                        ShowMessage(DialogType.Error, ex.Message);
-                    }
+                encoder.Save(_ms);
 
+                using (var stream = dialog.OpenFile()) {
+                    var writer = new BinaryWriter(stream);
+                    writer.Write(_ms.ToArray());
                 }
-
-
-                //encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                //encoder.Save(_ms);
-
-                //using (var stream = dialog.OpenFile()) {
-                //    var writer = new BinaryWriter(stream);
-                //    writer.Write(_ms.ToArray());
-                //}
-
-
-
             }
         }
 

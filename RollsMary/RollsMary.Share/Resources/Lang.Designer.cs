@@ -88,6 +88,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口級別修改.
+        /// </summary>
+        public static string action_ACCTYPE_type {
+            get {
+                return ResourceManager.GetString("action_ACCTYPE_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string action_APPROVEDATA_type {
@@ -6186,6 +6195,87 @@ namespace RollsMary.Share.Resources {
         public static string global_txtAgent_Label {
             get {
                 return ResourceManager.GetString("global_txtAgent_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 太陽.
+        /// </summary>
+        public static string global_txtAgentAccountType_A01 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_A01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卓越.
+        /// </summary>
+        public static string global_txtAgentAccountType_A02 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_A02", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 至尊.
+        /// </summary>
+        public static string global_txtAgentAccountType_A03 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_A03", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待激活.
+        /// </summary>
+        public static string global_txtAgentAccountType_G01 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_G01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 基本.
+        /// </summary>
+        public static string global_txtAgentAccountType_G02 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_G02", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 星級.
+        /// </summary>
+        public static string global_txtAgentAccountType_G03 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_G03", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 明星.
+        /// </summary>
+        public static string global_txtAgentAccountType_G04 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_G04", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東.
+        /// </summary>
+        public static string global_txtAgentAccountType_S01 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_S01", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 非凡股東.
+        /// </summary>
+        public static string global_txtAgentAccountType_S02 {
+            get {
+                return ResourceManager.GetString("global_txtAgentAccountType_S02", resourceCulture);
             }
         }
         
@@ -20264,6 +20354,15 @@ namespace RollsMary.Share.Resources {
         public static string txtChangedCheckInRecord {
             get {
                 return ResourceManager.GetString("txtChangedCheckInRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 平級.
+        /// </summary>
+        public static string txtChangeLevel {
+            get {
+                return ResourceManager.GetString("txtChangeLevel", resourceCulture);
             }
         }
         
