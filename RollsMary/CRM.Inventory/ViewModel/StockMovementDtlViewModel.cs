@@ -50,6 +50,7 @@ namespace CRM.Inventory.ViewModel {
         private string _currentDeptCd = "";
         private long _currentServiceCounter = 0;
         private long _DtlRowID = 0;
+        private bool _isDeleteDtl = false;
 
         #endregion private properties
 
@@ -332,24 +333,26 @@ namespace CRM.Inventory.ViewModel {
                 }
 
                 if (_SelectedMovementStatus == "STOCK_IN") {
+
+                    if (StockMovementResultData?.wInDt == null)
+                        StockMovementResultData.wInDt = DateTime.UtcNow.AddHours(8);
+
+                    if ((StockMovementResultData?.wInUsrRid ?? 0) <= 0) {
+                        UcUserVM_In.SetUsrData(LoginInfo.wUserRid ?? 0);
+                    }
+
                     IsShowInUser = Visibility.Visible;
                 } else {
                     IsShowInUser = Visibility.Collapsed;
                 }
 
-                if (_SelectedMovementStatus == "STOCK_OUT" && StockMovementResultData?.wOutDt == null) {
-                    StockMovementResultData.wOutDt = DateTime.UtcNow.AddHours(8);
-                }
-                if (_SelectedMovementStatus == "STOCK_IN" && StockMovementResultData?.wInDt == null) {
-                    StockMovementResultData.wInDt = DateTime.UtcNow.AddHours(8);
-                }
+                if (_SelectedMovementStatus == "STOCK_OUT") {
 
-                if (_SelectedMovementStatus == "STOCK_OUT" && (StockMovementResultData?.wOutUsrRid ?? 0) <= 0) {
-                    UcUserVM_Out.SetUsrData(LoginInfo.wUserRid ?? 0);
-                }
+                    if (StockMovementResultData?.wOutDt == null)
+                        StockMovementResultData.wOutDt = DateTime.UtcNow.AddHours(8);
 
-                if (_SelectedMovementStatus == "STOCK_IN" && (StockMovementResultData?.wInUsrRid ?? 0) <= 0) {
-                    UcUserVM_In.SetUsrData(LoginInfo.wUserRid ?? 0);
+                    if ((StockMovementResultData?.wOutUsrRid ?? 0) <= 0)
+                        UcUserVM_Out.SetUsrData(LoginInfo.wUserRid ?? 0);
                 }
             }
         }
@@ -586,31 +589,30 @@ namespace CRM.Inventory.ViewModel {
 
                 if (StockMovementDtlLstData != null && StockMovementDtlLstData.Where(item => item.wAgentCodeIn != "").Any()) {
                     SelectedSalesType = SalesTypeLst.Where(item => item.Key == "PICKUP").FirstOrDefault();
+                    //查库存设置未提货数
+                    if (StockMovementDtlLstData != null) {
+                        foreach (var item in StockMovementDtlLstData) {
+                            GetStockInventoryLstRt _rt = new GetStockInventoryLstRt() {
+                                pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse ?? "0"),
+                                pItemRid = item.wItemRid,
+                                pCategoryRid = 0,
+                                pAgentCodeIn = item.wAgentCodeIn ?? "",
+                                pLang = "zh-TW",
+                                pStatus = 'A',
+                                pLotNo = "",
+                                pPageNum = 1,
+                                pPageSize = int.MaxValue,
+                                bIp = LoginInfo.wCurrentIp
+                            };
+                            GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(_rt);
+                            //如果状态是出货或者入货 则库存已经减掉提货数量了
+                            int _sum = _rp.wLst.Sum(result => result.wQty);
+                            item.wUnSettledQty = SelectedMovementStatus == "OPEN" ? (_sum - item.wItemQty < 0 ? 0 : _sum - item.wItemQty) : _sum;
+                            ActionInventoryStockMovementData.pDtlLst.Where(result => result.RowID == item.RowID).Foreach(result => result.wUnSettledQty = item.wUnSettledQty);
+                        }
+                    }
                 } else {
                     SelectedSalesType = SalesTypeLst.Where(item => item.Key == "NORMAL").FirstOrDefault();
-                }
-
-                //查库存设置未提货数
-                if (StockMovementDtlLstData != null) {
-                    foreach (var item in StockMovementDtlLstData) {
-                        GetStockInventoryLstRt _rt = new GetStockInventoryLstRt() {
-                            pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse ?? "0"),
-                            pItemRid = item.wItemRid,
-                            pCategoryRid = 0,
-                            pAgentCodeIn = item.wAgentCodeIn ?? "",
-                            pLang = "zh-TW",
-                            pStatus = 'A',
-                            pLotNo = "",
-                            pPageNum = 1,
-                            pPageSize = int.MaxValue,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(_rt);
-                        //如果状态是出货或者入货 则库存已经减掉提货数量了
-                        int _sum = _rp.wLst.Sum(result => result.wQty);
-                        item.wUnSettledQty = SelectedMovementStatus == "OPEN" ? (_sum - item.wItemQty < 0 ? 0 : _sum - item.wItemQty) : _sum;
-                        ActionInventoryStockMovementData.pDtlLst.Where(result => result.RowID == item.RowID).Foreach(result => result.wUnSettledQty = item.wUnSettledQty);
-                    }
                 }
 
             } else {
@@ -1024,7 +1026,7 @@ namespace CRM.Inventory.ViewModel {
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         MovementStatusLst.Remove(MovementStatusLst.Where(x => x.Key == "CANCEL").FirstOrDefault());
                     }
-
+                    _isDeleteDtl = false;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
@@ -1106,7 +1108,10 @@ namespace CRM.Inventory.ViewModel {
         private void DelItem(object pRecord) {
             try {
                 GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
-
+                //如果删除的不是新增的
+                if (_result.RowID > 1000) {
+                    _isDeleteDtl = true;
+                }
                 // Details
                 if (ActionInventoryStockMovementData.pDtlLst != null) {
                     foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.Where(q => q.RowID == _result.RowID).ToList()) {
@@ -1546,10 +1551,8 @@ namespace CRM.Inventory.ViewModel {
             } else if (wQty <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wQuantity)));
                 return;
-            } else if (StockMovementResultData.RowID <= 0) {
-                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
-                return;
             }
+
             if (StockMovementDtlLstData == null) {
                 StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
             }
@@ -1573,6 +1576,16 @@ namespace CRM.Inventory.ViewModel {
                 return;
             }
             _DtlRowID++;
+
+            //copy old Dtl list
+            List<GetStockMovementDtlLstResult> _pDtlList = new List<GetStockMovementDtlLstResult>();
+            var _pIDtlLst = ActionInventoryStockMovementData?.pDtlLst?.Select(item => Utils.CloneObject(item))?.ToArray();
+            if (_pIDtlLst != null) {
+                foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst.ToList()) {
+                    _pDtlList.Add((GetStockMovementDtlLstResult)Utils.CloneObject(_rc));
+                }
+            }
+
             //Add new Dtl List
             GetStockMovementDtlLstResult _pStockMovementDtlLstResultData = new GetStockMovementDtlLstResult() {
                 RowID = _DtlRowID,
@@ -1641,9 +1654,10 @@ namespace CRM.Inventory.ViewModel {
                 _pItemList.Add(_pStockMovementItemLstResultData);
             }
 
-            StockMovementDtlLstData.Add(_pStockMovementDtlLstResultData);
+            _pDtlList.Add(_pStockMovementDtlLstResultData);
+            StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D").ToList());
 
-            ActionInventoryStockMovementData.pDtlLst = StockMovementDtlLstData.ToArray();
+            ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
             ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
 
             // Reset Input           
@@ -1670,9 +1684,6 @@ namespace CRM.Inventory.ViewModel {
                     return;
                 } else if (string.IsNullOrEmpty(ItemId)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wItemName)));
-                    return;
-                } else if (StockMovementResultData.RowID <= 0) {
-                    ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
                     return;
                 } else if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtPickupAccount)));
@@ -1701,6 +1712,15 @@ namespace CRM.Inventory.ViewModel {
                 } else {
                     ShowMessage(DialogType.Caution, Lang.global_msgErrRecordNotFound);
                     return;
+                }
+
+                //copy old Dtl list
+                List<GetStockMovementDtlLstResult> _pDtlList = new List<GetStockMovementDtlLstResult>();
+                var _pIDtlLst = ActionInventoryStockMovementData?.pDtlLst?.Select(item => Utils.CloneObject(item))?.ToArray();
+                if (_pIDtlLst != null) {
+                    foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst.ToList()) {
+                        _pDtlList.Add((GetStockMovementDtlLstResult)Utils.CloneObject(_rc));
+                    }
                 }
 
                 //copy old item list
@@ -1777,9 +1797,10 @@ namespace CRM.Inventory.ViewModel {
                     _pItemList.Add(_pStockMovementItemLstResultData);
                 }
 
-                StockMovementDtlLstData.Add(_pStockMovementDtlLstResultData);
+                _pDtlList.Add(_pStockMovementDtlLstResultData);
+                StockMovementDtlLstData = StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D").ToList());
 
-                ActionInventoryStockMovementData.pDtlLst = StockMovementDtlLstData.ToArray();
+                ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
                 ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
 
             } catch (Exception ex) {
