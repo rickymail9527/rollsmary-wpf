@@ -971,6 +971,12 @@ namespace CRM.Inventory.ViewModel {
             } else if (SelectedMovementStatus == "STOCK_IN" && StockMovementResultData.wInDt != null && StockMovementResultData.wOutDt > StockMovementResultData.wInDt) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgFieldATimeLessThanFieldBTime, string.Concat(Lang.wOutStockDt), string.Concat(Lang.wInStockDt)));
                 return false;
+            } else if (_isDeleteDtl && SelectedMovementStatus == "STOCK_OUT") {
+                //StockMovementResultData.wOutDt = null;
+                StockMovementResultData.wOutUsrRid = 0;
+                SelectedMovementStatus = "OPEN";
+                ShowMessage(DialogType.Caution, Lang.wStockMovementMsg);
+                return false;
             }
             return base.Before_SaveCommand();
         }
@@ -1385,6 +1391,9 @@ namespace CRM.Inventory.ViewModel {
                     IsVisPickup = value?.Key == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
                     IsVisNormal = value?.Key != "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
                     HideColumns = value?.Key != "PICKUP" ? "4" : "";
+
+                    UcAgentVM.wAgentCodeIn = "";
+                    UcAgentVM.wAgentCode_DisPlay = "";
                     //Delete old Item and Dtl data
                     if (!IsInitState)
                         DelAllItem();

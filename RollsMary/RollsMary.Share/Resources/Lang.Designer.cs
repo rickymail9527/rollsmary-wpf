@@ -72487,6 +72487,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉倉產品已更改,請先儲存預訂內容后在做出貨操作.
+        /// </summary>
+        public static string wStockMovementMsg {
+            get {
+                return ResourceManager.GetString("wStockMovementMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提貨/一般銷售.
         /// </summary>
         public static string wStockSalesType {

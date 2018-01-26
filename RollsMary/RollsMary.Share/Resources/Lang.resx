@@ -25183,4 +25183,7 @@
   <data name="typeDEPTREQUESTROOM_ROOM_Core" xml:space="preserve">
     <value>服務部</value>
   </data>
+  <data name="wStockMovementMsg" xml:space="preserve">
+    <value>轉倉產品已更改,請先儲存預訂內容后在做出貨操作</value>
+  </data>
 </root>
