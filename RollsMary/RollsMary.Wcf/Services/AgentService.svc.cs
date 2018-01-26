@@ -3648,5 +3648,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+		
+		public GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+            GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentAccountTypeTranV2Lst(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

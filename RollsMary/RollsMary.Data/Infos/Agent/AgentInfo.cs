@@ -4318,5 +4318,41 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _result;
         }
+		
+		public List<GetAgentAccountTypeTranV2LstResult> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+            List<GetAgentAccountTypeTranV2LstResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentAccountTypeTranV2Lst(pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentAccountTypeTranV2Lst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public void SetAgentAccountTypeTranV2Lst(SetAgentRt pRt) {
+            int? _errCode = 0;
+            string _msg = string.Empty;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pAgentAccountTypeLogData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAgentAccountTypeTranV2(pXML, 'I', pRt.bMainCompNo, "", ref _errCode, ref _msg).FirstOrDefault();
+                    if (AcsUtils.IsOutputMessageOK(_msg, _errCode)) {
+                        _msg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                _msg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetCRMAgentSMSPreference", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

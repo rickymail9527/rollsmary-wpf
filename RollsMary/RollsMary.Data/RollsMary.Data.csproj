@@ -1466,6 +1466,7 @@
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfo_MDDRt.cs" />

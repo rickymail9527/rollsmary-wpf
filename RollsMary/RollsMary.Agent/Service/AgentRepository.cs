@@ -2866,5 +2866,16 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+	public async Task<GetAgentAccountTypeTranV2LstRp> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+            GetAgentAccountTypeTranV2LstRp _rp = new GetAgentAccountTypeTranV2LstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentAccountTypeTranV2LstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

@@ -1,0 +1,3 @@
+[spa].[SetAgentAccountTypeTranV2]
+[spq].[GetAgentAccountTypeTranV2Lst]
+[spq].[GetMthAccTypeUpDn]

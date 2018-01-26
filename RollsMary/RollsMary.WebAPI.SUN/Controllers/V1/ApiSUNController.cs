@@ -1190,7 +1190,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         agent_cn_name = _m.wCName,
                         agent_en_name = _m.wEName,
                         sex = _m.wSex.ToString(),
-                        account_type_name = AgentAccountTypeLst.Options.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
+                        account_type_name = AgentAccountTypeLst.Options_All.Where(w => w.Key == _m.wAccountType).Select(s => s.Title).FirstOrDefault() ?? "",
                         nationality = _m.wNationality,
                         birth_date = _m.wBirthDate,
                         id_card_no = _m.wIDNo,

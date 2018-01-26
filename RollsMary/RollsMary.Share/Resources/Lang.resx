@@ -25615,5 +25615,37 @@
   <data name="txtNumOfMonth"  xml:space="preserve">
     <value>結算週期前(月)</value>
   </data>
-
+  <data name="global_txtAgentAccountType_G01" xml:space="preserve">
+    <value>待激活</value>
+  </data>
+  <data name="global_txtAgentAccountType_G02" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="global_txtAgentAccountType_G03" xml:space="preserve">
+    <value>星級</value>
+  </data>
+  <data name="global_txtAgentAccountType_G04" xml:space="preserve">
+    <value>明星</value>
+  </data>
+  <data name="global_txtAgentAccountType_A01" xml:space="preserve">
+    <value>太陽</value>
+  </data>
+  <data name="global_txtAgentAccountType_A02" xml:space="preserve">
+    <value>卓越</value>
+  </data>
+  <data name="global_txtAgentAccountType_A03" xml:space="preserve">
+    <value>至尊</value>
+  </data>
+  <data name="global_txtAgentAccountType_S01" xml:space="preserve">
+    <value>股東</value>
+  </data>
+  <data name="global_txtAgentAccountType_S02" xml:space="preserve">
+    <value>非凡股東</value>
+  </data>
+  <data name="action_ACCTYPE_type" xml:space="preserve">
+    <value>戶口級別修改</value>
+  </data>
+  <data name="txtChangeLevel" xml:space="preserve">
+    <value>平級</value>
+  </data>
 </root>
