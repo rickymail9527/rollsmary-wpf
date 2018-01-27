@@ -47,15 +47,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => ResultList, ref __resultList, value); }
         }
 
-        private UcChartXYStackedBarViewModel _UcChartXYTeamPlayerVM;
-        public UcChartXYStackedBarViewModel UcChartXYTeamPlayerVM {
+        private UcChartXYStackedBarV2ViewModel _UcChartXYTeamPlayerVM;
+        public UcChartXYStackedBarV2ViewModel UcChartXYTeamPlayerVM {
             get {
                 if (_UcChartXYTeamPlayerVM == null) {
-                    _UcChartXYTeamPlayerVM = new UcChartXYStackedBarViewModel() {
-                        ChartTitle = Lang.txtMDChartTeam,
+                    _UcChartXYTeamPlayerVM = new UcChartXYStackedBarV2ViewModel() {
+                        ChartTitle = Lang.txtTeamPlayerDistribute,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsTeamColor,
                         AxisXTitle = null,
-                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
+                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
+                        HorizontalBar = false
                     };
                 }
                 return _UcChartXYTeamPlayerVM;
@@ -63,15 +64,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => UcChartXYTeamPlayerVM, ref _UcChartXYTeamPlayerVM, value); }
         }
 
-        private UcChartXYStackedBarViewModel _UcChartXYTeamAgentVM;
-        public UcChartXYStackedBarViewModel UcChartXYTeamAgentVM {
+        private UcChartXYStackedBarV2ViewModel _UcChartXYTeamAgentVM;
+        public UcChartXYStackedBarV2ViewModel UcChartXYTeamAgentVM {
             get {
                 if (_UcChartXYTeamAgentVM == null) {
-                    _UcChartXYTeamAgentVM = new UcChartXYStackedBarViewModel() {
-                        ChartTitle = Lang.txtMDChartTeam,
+                    _UcChartXYTeamAgentVM = new UcChartXYStackedBarV2ViewModel() {
+                        ChartTitle = Lang.txtTeamAgentDistribute,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsTeamColor,
                         AxisXTitle = null,
-                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
+                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
+                        HorizontalBar = false
                     };
                 }
                 return _UcChartXYTeamAgentVM;
@@ -98,11 +100,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public async void LoadData() {
             if (__request == null)
                 return;
-
             try {
                 IsBusy = true;
                 GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupAsync(__request);
-                ResultList = new List<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupResult>();
+                ResultList = new List<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupResult>(_u.wLst);
                 if (_u.msg == "OK" && _u.wLst != null) {
                     LoadChartBarData();
                 } else {
@@ -117,16 +118,18 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadChartBarData() {
             if (ResultList != null) {
+                var agentList = new List<Share.Models.Chart.ChartXYBarModel>();
+                var playerList = new List<Share.Models.Chart.ChartXYBarModel>();
                 foreach (var item in ResultList) {
                     if (item.wGroupType == "AgentGroup") {
-                        UcChartXYTeamAgentVM.BarDataList.Add(new Share.Models.Chart.ChartXYBarModel() {
+                        agentList.Add(new Share.Models.Chart.ChartXYBarModel() {
                             wArgumentDesc = item.wFirstGroupName,
                             wBarValue = item.wGroupAgentCnt ?? 0,
                             wGroupTypeCode = item.wGroupType,
-                            wBarDesc = item.wGroupAgentCnt?.ToString()
+                            wBarDesc = item.wGroupAgentCnt?.ToString(),
                         });
                     } else {
-                        UcChartXYTeamPlayerVM.BarDataList.Add(new Share.Models.Chart.ChartXYBarModel() {
+                        playerList.Add(new Share.Models.Chart.ChartXYBarModel() {
                             wArgumentDesc = item.wFirstGroupName,
                             wBarValue = item.wGroupAgentCnt ?? 0,
                             wGroupTypeCode = item.wGroupType,
@@ -134,6 +137,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         });
                     }
                 }
+                UcChartXYTeamAgentVM.BarDataList = agentList;
+                UcChartXYTeamPlayerVM.BarDataList = playerList;
             }
         }
 

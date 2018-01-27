@@ -931,6 +931,23 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+		
+		public List<GetMDTeamMemberList_MDD_V2Result> GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMDTeamMemberList_MDD_V2Result> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    XElement xml = null;
+                    _rtnLst = _dc.GetMDTeamMemberList_MDD_V2(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }

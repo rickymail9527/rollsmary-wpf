@@ -910,6 +910,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
         
+        public GetMDTeamMemberList_MDD_V2Rp GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMDTeamMemberList_MDD_V2Rp _rp = new GetMDTeamMemberList_MDD_V2Rp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMDTeamMemberList_MDD_V2(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
 
     }
 }

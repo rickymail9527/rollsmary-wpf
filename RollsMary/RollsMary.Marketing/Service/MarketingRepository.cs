@@ -753,5 +753,16 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<GetMDTeamMemberList_MDD_V2Rp> GetMDTeamMemberList_MDD_V2Async(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMDTeamMemberList_MDD_V2Rp _rtn = new GetMDTeamMemberList_MDD_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMDTeamMemberList_MDD_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

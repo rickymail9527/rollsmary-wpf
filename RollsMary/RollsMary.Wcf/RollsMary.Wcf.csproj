@@ -852,6 +852,7 @@
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovement_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDTeamList_MDD_V2Rp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMDTeamMemberList_MDD_V2Rp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDWinLossMthDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysisRp.cs" />

@@ -176,6 +176,7 @@
     <Compile Include="ViewModel\UserControls\UcMDChartContactViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartCreditViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartDatingViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartDiningViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartIOURtnRatioViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartLocationViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartMarkerViewModel.cs" />
@@ -187,6 +188,7 @@
     <Compile Include="ViewModel\UserControls\UcMDChartTopInfoV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamGroupStructureViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDTeamListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDTeamMemberListViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\AccountDataAnalysisV2View.xaml.cs">
       <DependentUpon>AccountDataAnalysisV2View.xaml</DependentUpon>
@@ -245,6 +247,9 @@
     <Compile Include="View\UserControls\UcMDChartDatingView.xaml.cs">
       <DependentUpon>UcMDChartDatingView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcMDChartDiningView.xaml.cs">
+      <DependentUpon>UcMDChartDiningView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcMDChartIOURtnRatioView.xaml.cs">
       <DependentUpon>UcMDChartIOURtnRatioView.xaml</DependentUpon>
     </Compile>
@@ -277,6 +282,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcMDTeamListView.xaml.cs">
       <DependentUpon>UcMDTeamListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDTeamMemberListView.xaml.cs">
+      <DependentUpon>UcMDTeamMemberListView.xaml</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -361,6 +369,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamList_MDD_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamMemberList_MDD_V2Rp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -394,7 +405,13 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_LocationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerRp.datasource">
@@ -576,6 +593,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcMDChartDiningView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcMDChartIOURtnRatioView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -619,6 +640,10 @@
     <Page Include="View\UserControls\UcMDTeamListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDTeamMemberListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
   <ItemGroup>

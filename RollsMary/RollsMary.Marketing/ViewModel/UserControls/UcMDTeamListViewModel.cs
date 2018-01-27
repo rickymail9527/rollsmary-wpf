@@ -218,6 +218,7 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
                         UcPagerVM.RecordCount = DataSet_TeamLst_FULL.Count;
 
                         DataSetFilter(DataSet_TeamLst_FULL);
+                        SelectedDataSetTeam = DataSet_TeamLst.First();
                     } else {
                         if (DataSet_TeamLst_FULL != null) {
                             DataSet_TeamLst_FULL.Clear();

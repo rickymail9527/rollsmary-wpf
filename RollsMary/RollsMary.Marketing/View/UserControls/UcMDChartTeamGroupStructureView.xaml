@@ -19,10 +19,10 @@
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYTeamPlayerVM}" />
+                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYTeamPlayerVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYTeamAgentVM}" />
+                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYTeamAgentVM}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

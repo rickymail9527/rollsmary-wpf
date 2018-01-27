@@ -25390,5 +25390,10 @@
   <data name="txtMsgChooseAgentOnList" xml:space="preserve">
   <value>請先選擇客戶在列表</value>
   </data>
-  
+  <data name="txtTeamPlayerDistribute" xml:space="preserve">
+    <value>玩家組分佈</value>
+  </data>
+  <data name="txtTeamAgentDistribute" xml:space="preserve">
+    <value>代理組分佈</value>
+  </data>
 </root>
