@@ -308,6 +308,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamMemberList_MDD_V2")]
         GetMDTeamMemberList_MDD_V2Rp GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt);
-		
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Meeting")]
+        GetMD_AgentDataAnalysis_V2_Manage_MeetingRp GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt);
     }
 }

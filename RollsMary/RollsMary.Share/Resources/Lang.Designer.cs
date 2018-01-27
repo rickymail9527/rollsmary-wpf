@@ -23681,6 +23681,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 約會類型.
+        /// </summary>
+        public static string txtDatingType {
+            get {
+                return ResourceManager.GetString("txtDatingType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 約會類型概況.
+        /// </summary>
+        public static string txtDatingTypeOverview {
+            get {
+                return ResourceManager.GetString("txtDatingTypeOverview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 天.
         /// </summary>
         public static string txtday {
@@ -24136,6 +24154,24 @@ namespace RollsMary.Share.Resources {
         public static string txtDigitalCommunication {
             get {
                 return ResourceManager.GetString("txtDigitalCommunication", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 飯局類型.
+        /// </summary>
+        public static string txtDiningType {
+            get {
+                return ResourceManager.GetString("txtDiningType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 飯局類型概況.
+        /// </summary>
+        public static string txtDiningTypeOverview {
+            get {
+                return ResourceManager.GetString("txtDiningTypeOverview", resourceCulture);
             }
         }
         

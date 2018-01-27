@@ -134,78 +134,81 @@
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  DockPanel.Dock="Left" >
                 <StackPanel>
 
-                <!--  Main Chart & Tracking  -->
+                    <!--  Main Chart & Tracking  -->
 
-                <StackPanel Visibility="{Binding VisChart, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <StackPanel Visibility="{Binding IsShowChart, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAccountStructure, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartAccountStructureView DataContext="{Binding UcMDChartAccountStructureVM}" />
+                    <StackPanel Visibility="{Binding VisChart, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Visibility="{Binding IsShowChart, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAccountStructure, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAccountStructureView DataContext="{Binding UcMDChartAccountStructureVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAchieve}">
+                                <ucMkt:UcMDChartAchieveView DataContext="{Binding UcMDChartAchieveVM}" />
+                                <!--<ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />-->
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAgentChangeView DataContext="{Binding UcMDChartAgentChangeVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMarker}">
+                                <ucMkt:UcMDChartMarkerView DataContext="{Binding UcMDChartMarkerVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisLocation, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartLocationView DataContext="{Binding UcMDChartLocationVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisContact}">
+                                <ucMkt:UcMDChartContactView DataContext="{Binding UcMDChartContactVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisPlaceIn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartPlaceInView DataContext="{Binding UcMDChartPlaceInVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNoOfDays, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartNoOfDaysView DataContext="{Binding UcMDChartNoOfDaysVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisRatio, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartRatioView DataContext="{Binding UcMDChartRatioVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisProduct, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartProductView DataContext="{Binding UcMDChartProductVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisCredit, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartCreditView DataContext="{Binding UcMDChartCreditVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAppointmentView DataContext="{Binding UcMDChartAppointmentVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisIOURtnRatio, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartIOURtnRatioView DataContext="{Binding UcMDChartIOURtnRatioVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDating, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartDatingView DataContext="{Binding UcMDChartDatingVM}" />
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAchieve}">
-                            <ucMkt:UcMDChartAchieveView DataContext="{Binding UcMDChartAchieveVM}" />
-                            <!--<ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />-->
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAgent, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartAgentChangeView DataContext="{Binding UcMDChartAgentChangeVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMarker}">
-                            <ucMkt:UcMDChartMarkerView DataContext="{Binding UcMDChartMarkerVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisLocation, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartLocationView DataContext="{Binding UcMDChartLocationVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisContact}">
-                            <ucMkt:UcMDChartContactView DataContext="{Binding UcMDChartContactVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisPlaceIn, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartPlaceInView DataContext="{Binding UcMDChartPlaceInVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNoOfDays, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartNoOfDaysView DataContext="{Binding UcMDChartNoOfDaysVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisRatio, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartRatioView DataContext="{Binding UcMDChartRatioVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisProduct, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartProductView DataContext="{Binding UcMDChartProductVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisCredit, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartCreditView DataContext="{Binding UcMDChartCreditVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointment, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucMkt:UcMDChartAppointmentView DataContext="{Binding UcMDChartAppointmentVM}" />
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisIOURtnRatio, Converter={StaticResource BoolToVisibilityConverter}}">
-
-                            <ucMkt:UcMDChartIOURtnRatioView DataContext="{Binding UcMDChartIOURtnRatioVM}" />
-
-                        </StackPanel>
-                    </StackPanel>
-
-
 
                         <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
-                        <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                            <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
-                            <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}"  Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                        </StackPanel>
-
                     </StackPanel>
 
-                <!--  Trip UC  -->
+                    <StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}"/>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
 
-                <ScrollViewer Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                    <!--  Trip UC  -->
+                    <ScrollViewer Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}"
                                 HorizontalScrollBarVisibility="Auto"
-                                VerticalScrollBarVisibility="Auto"
-                                >
-                    <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
+                                VerticalScrollBarVisibility="Auto">
+                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
 
-                </ScrollViewer>
+                    </ScrollViewer>
                 </StackPanel>
             </ScrollViewer>
-                
+
 
         </AdornerDecorator>
     </DockPanel>

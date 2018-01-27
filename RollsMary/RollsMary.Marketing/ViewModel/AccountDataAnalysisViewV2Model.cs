@@ -222,6 +222,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisIOURtnRatio, ref __VisIOURtnRatio, value); }
         }
 
+        private bool __VisDating = false;
+        public bool VisDating {
+            get { return __VisDating; }
+            set { Set(() => VisDating, ref __VisDating, value); }
+        }
+
         private string __role;
         public string Role {
             get { return __role; }
@@ -474,6 +480,18 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UcMDChartPlaceInVM;
             }
             set { Set(() => UcMDChartPlaceInVM, ref _UcMDChartPlaceInVM, value); }
+        }
+
+
+        private UcMDChartDatingViewModel _UcMDChartDatingVM;
+        public UcMDChartDatingViewModel UcMDChartDatingVM {
+            get {
+                if (_UcMDChartDatingVM == null) {
+                    _UcMDChartDatingVM = new UcMDChartDatingViewModel();
+                }
+                return _UcMDChartDatingVM;
+            }
+            set { Set(() => UcMDChartDatingVM, ref _UcMDChartDatingVM, value); }
         }
 
         private UcMDChartAppointmentViewModel _UcMDChartAppointmentVM;
@@ -1213,8 +1231,27 @@ namespace RollsMary.Marketing.ViewModel {
             long _usrID = 0;
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.CashTypeIOU;
             UcMDChartMarkerVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "", (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0);
-            //UcMDChartAchieveVM.SetRequest(1000000124, "201510", "", "LEADER", 99000000010023);
             UcMDChartMarkerVM.LoadData();
+        }
+
+        void LoadDating() {
+            long _usrID = 0;
+            long _TeamId = 0;
+            VisDating = true;
+            VisFirstPage = true;
+            FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.typeTASK_MEETING_Core;
+            FirstPageLocation = MDChartGroupType.Dating;
+
+            if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
+
+            UcMDChartDatingVM = new UcMDChartDatingViewModel();
+
+            _usrID = 10000000010060;
+            _TeamId = 10000000010039;
+
+            UcMDChartDatingVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+                                        LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "");
+            UcMDChartDatingVM.LoadData();
         }
 
         void LoadContactChart() {
@@ -1257,6 +1294,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisCredit = false;
             VisAppointment = false;
             VisIOURtnRatio = false;
+            VisDating = false;
             //Visibility of chart ending
 
             //Visibility of chart/trip tracking beginning
@@ -1436,6 +1474,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "IOURtnRatio":
                     LoadIOURtnRatio(0);
+                    break;
+                case "DATING":
+                    LoadDating();
                     break;
             }
 

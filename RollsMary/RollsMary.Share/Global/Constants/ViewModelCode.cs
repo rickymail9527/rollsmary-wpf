@@ -933,6 +933,8 @@
         public const string UCMDCHARTCREDIT = "UCMDCHARTCREDIT";
         public const string UCMDAPPOINTMENT = "UCMDAPPOINTMENT";
         public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
+        public const string UCMDCHARTDATING = "UCMDCHARTDATING";
+        public const string UCMDCHARTDINING = "UCMDCHARTDINING";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

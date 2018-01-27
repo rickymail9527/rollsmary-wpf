@@ -862,6 +862,7 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_ContactRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_CreditRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_NoOfDaysRp.cs" />

@@ -1,5 +1,4 @@
-﻿
-<local:BaseCore
+﻿<local:BaseCore
     x:Class="RollsMary.Marketing.View.UserControls.UcMDChartDatingView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,26 +12,21 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <AdornerDecorator>
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-
                     <StackPanel HorizontalAlignment="Center">
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieNoOfDaysVM}" />
-                        
+                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieDatingTypeVM}" />
                     </StackPanel>
-
-
-                    <StackPanel b:AdornerBehaviour.Control="{StaticResource TeamBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsTeamBusy}">
-                        <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarTeamVM}" />
+                    <StackPanel >
+                        <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarDatingTypeOverviewVM}" />
                     </StackPanel>
-
                 </StackPanel>
             </DockPanel>
         </AdornerDecorator>
     </DockPanel>
 </local:BaseCore>
+
 

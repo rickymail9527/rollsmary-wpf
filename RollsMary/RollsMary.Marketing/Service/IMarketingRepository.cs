@@ -66,5 +66,6 @@ namespace RollsMary.Marketing.Service {
         Task<GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp> GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(GetMD_AgentDataAnalysis_V2Rt rt);
 
         Task<GetMDTeamMemberList_MDD_V2Rp> GetMDTeamMemberList_MDD_V2Async(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
     }
 }

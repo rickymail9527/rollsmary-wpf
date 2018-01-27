@@ -1808,7 +1808,11 @@ namespace RollsMary.Share.Global.Constants {
         Appointment,
         /// 收帳率週期
         /// </summary>
-        IOURtnRatio
+        IOURtnRatio,
+        /// <summary>
+        /// 約會
+        /// </summary>
+        Dating
     }
 
     /// <summary>

@@ -25405,5 +25405,16 @@
   <data name="txtList" xml:space="preserve">
     <value>列表</value>
   </data>
-
+  <data name="txtDatingType" xml:space="preserve">
+    <value>約會類型</value>
+  </data>
+  <data name="txtDatingTypeOverview" xml:space="preserve">
+    <value>約會類型概況</value>
+  </data>
+  <data name="txtDiningType" xml:space="preserve">
+    <value>飯局類型</value>
+  </data>
+  <data name="txtDiningTypeOverview" xml:space="preserve">
+    <value>飯局類型概況</value>
+  </data>  
 </root>

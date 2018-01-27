@@ -633,9 +633,6 @@ namespace RollsMary.Marketing.Helpers {
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                             wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
-
-
-
                         }));
                         break;
 
@@ -655,6 +652,26 @@ namespace RollsMary.Marketing.Helpers {
                             }));
                         }
                         break;
+                }
+            } else if (pDataList is List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>) {
+                var _tempList = pDataList as List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>;
+                string _barDesc = string.Empty;
+                int? _totalAgent = _tempList.Sum(x => x.wGroupAgentCnt);
+                int? _sumOfAgent = 0;
+                decimal _ratio = 0;
+                foreach (var firstGroup in _tempList.GroupBy(g => g.wFirstGroupCode)) { //Group by wFirstGroupCode (即棒形圖X軸上的每一條Bar為1 group)
+                    foreach (var group in firstGroup.GroupBy(g => g.wSecondGroupCode)) { // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有約見, 沒有約見)
+                        _sumOfAgent = firstGroup.Sum(x => x.wGroupAgentCnt) ?? 0;
+                        foreach (var item in group) {
+                            _ratio = _sumOfAgent == 0 ? 0 : (decimal)item.wGroupAgentCnt / (decimal)_sumOfAgent;
+                            _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
+                                item.wFirstGroupName, item.wGroupAgentCnt ?? 0,
+                                Lang.txtMDChartTeamIndividualRatio, _ratio,
+                                Lang.txtMDChartTeamAgent, _sumOfAgent,
+                                Lang.txtMDChartTeamAgentRatio, _sumOfAgent / _totalAgent);
+                            _barDataList.Add(GetNewChartXYBar(item.wGroupAgentCnt ?? 0, _barDesc, item.wFirstGroupName, item.wSecondGroupName, item.wGroupAgentList));
+                        }
+                    }
                 }
             } else if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>) {
                 List<GetMD_AgentLocationDataAnalysisResult> _tmpDataList = pDataList as List<GetMD_AgentLocationDataAnalysisResult>;
@@ -836,12 +853,13 @@ namespace RollsMary.Marketing.Helpers {
             return _lineList;
         }
 
-        private static ChartXYBarModel GetNewChartXYBar(int pBarValue, string pBarDesc, string pArgumentDesc, string pGroupTypeCode) {
+        private static ChartXYBarModel GetNewChartXYBar(int pBarValue, string pBarDesc, string pArgumentDesc, string pGroupTypeCode, string pGroupAgentList = "") {
             return new ChartXYBarModel() {
                 wBarValue = pBarValue,
                 wBarDesc = pBarDesc,
                 wArgumentDesc = pArgumentDesc,
-                wGroupTypeCode = pGroupTypeCode
+                wGroupTypeCode = pGroupTypeCode,
+                wGroupAgentList = pGroupAgentList
             };
         }
 

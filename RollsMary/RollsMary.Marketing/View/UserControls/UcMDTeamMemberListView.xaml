@@ -122,7 +122,8 @@
                     <TextBlock Text=" : " />
                     <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                 </StackPanel>
-                <DataGrid                            
+                <DataGrid                      
+                            MinWidth="1500"
                             Height="500"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Stretch"

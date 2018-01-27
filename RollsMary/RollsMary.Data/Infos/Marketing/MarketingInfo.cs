@@ -820,7 +820,6 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Product(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
@@ -837,7 +836,6 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Credit(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
@@ -854,7 +852,6 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Appointment(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
@@ -903,7 +900,6 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
@@ -920,7 +916,6 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
                 }
                 pMsg = "OK";
@@ -931,14 +926,29 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public List<GetMDTeamMemberList_MDD_V2Result> GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+
+        public List<GetMDTeamMemberList_MDD_V2Result> GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
             List<GetMDTeamMemberList_MDD_V2Result> _rtnLst = null;
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    XElement xml = null;
                     _rtnLst = _dc.GetMDTeamMemberList_MDD_V2(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Meeting(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
