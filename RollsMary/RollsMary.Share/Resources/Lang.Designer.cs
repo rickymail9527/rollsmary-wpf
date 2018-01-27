@@ -16495,6 +16495,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口變動列表.
+        /// </summary>
+        public static string txtAgentList_Change {
+            get {
+                return ResourceManager.GetString("txtAgentList_Change", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口列表-有效有批額-活躍.
         /// </summary>
         public static string txtAgentList_Credit_Active {
@@ -16752,6 +16761,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentList_Product {
             get {
                 return ResourceManager.GetString("txtAgentList_Product", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開工概況列表.
+        /// </summary>
+        public static string txtAgentList_Work {
+            get {
+                return ResourceManager.GetString("txtAgentList_Work", resourceCulture);
             }
         }
         
@@ -29636,6 +29654,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLisboba {
             get {
                 return ResourceManager.GetString("txtLisboba", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 列表.
+        /// </summary>
+        public static string txtList {
+            get {
+                return ResourceManager.GetString("txtList", resourceCulture);
             }
         }
         

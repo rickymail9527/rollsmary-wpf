@@ -25396,4 +25396,14 @@
   <data name="txtTeamAgentDistribute" xml:space="preserve">
     <value>代理組分佈</value>
   </data>
+ <data name="txtAgentList_Change" xml:space="preserve">
+    <value>戶口變動列表</value>
+  </data>
+<data name="txtAgentList_Work" xml:space="preserve">
+    <value>開工概況列表</value>
+  </data>
+  <data name="txtList" xml:space="preserve">
+    <value>列表</value>
+  </data>
+
 </root>

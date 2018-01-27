@@ -573,9 +573,10 @@ namespace RollsMary.Marketing.ViewModel {
             LoadRegisterData();
             ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
+            IsMember = UcMDChartTopInfoVM.IsMember;
             UcMDTeamListVM.OnRowSelecting += OnTeamListSelected;
 
-            IsMember = false;
+
 
             base.Preload();
         }
@@ -1264,6 +1265,8 @@ namespace RollsMary.Marketing.ViewModel {
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
 
+            UCMDAgentListVM.Title = Lang.txtAgentLst + "-" + Lang.txtAll;
+
             switch (pParam.ToString()) {
                 case "ACCOUNTSTRUCTURE":
                 case "MAINCHART":
@@ -1280,6 +1283,7 @@ namespace RollsMary.Marketing.ViewModel {
                         UcMDChartAccountStructureVM.VisActive = true;
                         UcMDChartAccountStructureVM.VisInactive = false;
                         UCMDAgentListVM.AgentListStr = string.Empty;
+                        UCMDAgentListVM.Title = Lang.txtAgentLst + "-" + Lang.txtAll;
                     }
                     break;
                 case "FIRSTPAGE":
@@ -1291,36 +1295,42 @@ namespace RollsMary.Marketing.ViewModel {
                             FirstPageLocation = MDChartGroupType.AccountMainStructureV2_Summary;
                             UcMDChartAccountStructureVM.VisActive = false;
                             UcMDChartAccountStructureVM.VisInactive = false;
+                            UCMDAgentListVM.Title = Lang.txtAgentLst + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.AgentChange:
                             VisAgent = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtAgentChange;
                             FirstPageLocation = MDChartGroupType.AgentChange;
+                            UCMDAgentListVM.Title = Lang.txtAgentList_Change + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.LocationSummary:
                             VisLocation = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtLocation;
                             FirstPageLocation = MDChartGroupType.LocationSummary;
+                            UCMDAgentListVM.Title = Lang.txtAgentList_Work + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.CurYearMthPlaceIn:
                             VisPlaceIn = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtPlaceIn;
                             FirstPageLocation = MDChartGroupType.CurYearMthPlaceIn;
+                            UCMDAgentListVM.Title = Lang.txtCheckIn + Lang.txtAgentLst + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.NoOfDays:
                             VisNoOfDays = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtGame;
                             FirstPageLocation = MDChartGroupType.NoOfDays;
+                            UCMDAgentListVM.Title = Lang.txtNumOfDay + Lang.txtAgentLst + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.WorkingStatus:
                             VisRatio = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtWorkingStatus;
                             FirstPageLocation = MDChartGroupType.WorkingStatus;
+                            UCMDAgentListVM.Title = Lang.txtAgentList_Work + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.New_Credit:
                             VisCredit = true;
@@ -1333,12 +1343,14 @@ namespace RollsMary.Marketing.ViewModel {
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtProduct;
                             FirstPageLocation = MDChartGroupType.Product;
+                            UCMDAgentListVM.Title = Lang.txtAgentList_Product + "-" + Lang.txtAll;
                             break;
                         case MDChartGroupType.Appointment:
                             VisAppointment = true;
                             VisFirstPage = true;
                             FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtAppointmentStatus;
                             FirstPageLocation = MDChartGroupType.Appointment;
+                            UCMDAgentListVM.Title = Lang.txtAppointment + Lang.txtAgentLst + "-" + Lang.txtAll;
                             break;
 
 
@@ -1358,6 +1370,7 @@ namespace RollsMary.Marketing.ViewModel {
                             SecondPageLocation = MDChartGroupType.AccountMainStructureV2_Active;
                             UcMDChartAccountStructureVM.VisActive = true;
                             UcMDChartAccountStructureVM.VisInactive = false;
+                            UCMDAgentListVM.Title = Lang.txtAccountMainStructureV2_Active + Lang.txtList;
                             break;
                         case MDChartGroupType.AccountMainStructureV2_Inactive:
                             VisAccountStructure = true;
@@ -1369,12 +1382,15 @@ namespace RollsMary.Marketing.ViewModel {
                             SecondPageLocation = MDChartGroupType.AccountMainStructureV2_Inactive;
                             UcMDChartAccountStructureVM.VisActive = false;
                             UcMDChartAccountStructureVM.VisInactive = true;
+                            UCMDAgentListVM.Title = Lang.txtAccountMainStructureV2_Inactive + Lang.txtList;
+
                             break;
                     }
                     break;
 
                 case "AGENTCHANGE":
                     LoadAgentChange();
+                    UCMDAgentListVM.Title = Lang.txtAgentList_Change + "-" + Lang.txtAll;
                     break;
 
                 case "TRIP":
@@ -1383,18 +1399,22 @@ namespace RollsMary.Marketing.ViewModel {
 
                 case "ACHIEVE":
                     LoadAchieveChart();
+                    UCMDAgentListVM.Title = Lang.txtAchievements + Lang.txtAgentLst + "-" + Lang.txtAll;
                     break;
 
                 case "PLACEIN":
                     LoadPlaceIn();
+                    UCMDAgentListVM.Title = Lang.txtCheckIn + Lang.txtAgentLst + "-" + Lang.txtAll;
                     break;
 
                 case "MARKER":
                     LoadMarkerChart();
+                    UCMDAgentListVM.Title = Lang.txtShowPenaltyIOU + Lang.txtAgentLst + "-" + Lang.txtAll;
                     break;
 
                 case "CONTACT":
                     LoadContactChart();
+                    UCMDAgentListVM.Title = Lang.txtShowPenaltyIOU + Lang.txtAgentLst + "-" + Lang.txtContect;
                     break;
                 case "LOCATIONSUMMARY":
                 case "LocationMacau":
@@ -1405,20 +1425,27 @@ namespace RollsMary.Marketing.ViewModel {
                 case "LocationCambodia":
                 case "LocationForeign":
                     LoadLocation(pParam.ToString());
+                    UCMDAgentListVM.Title = Lang.txtAgentList_Work + "-" + Lang.txtAll;
                     break;
                 case "NOOFDAYS":
                     LoadNoOfDays();
+                    UCMDAgentListVM.Title = Lang.txtNumOfDay + Lang.txtAgentLst + "-" + Lang.txtAll;
                     break;
                 case "RATIO":
                     LoadRatio();
+                    UCMDAgentListVM.Title = Lang.txtAgentList_Work + "-" + Lang.txtAll;
                     break;
                 case "PRODUCT":
                     LoadProduct();
+                    UCMDAgentListVM.Title = Lang.txtAgentList_Product + "-" + Lang.txtAll;
                     break;
                 case "CREDIT":
+                    UCMDAgentListVM.Title = Lang.txtMarker + Lang.txtAgentLst + "-" + Lang.txtAll;
+
                     LoadCredit();
                     break;
                 case "BOOKINGRATIO":
+                    UCMDAgentListVM.Title = Lang.txtAppointment + Lang.txtAgentLst + "-" + Lang.txtAll;
                     LoadAppointment();
                     break;
                 case "IOURtnRatio":
