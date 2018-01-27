@@ -707,6 +707,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region MD Manage/Leader KPI
+                case "RMDMANAGEKPIRPT":
+                    _rpt = new ExRptMDManageKpi(__valCollect);
+                    break;
+                #endregion
+
                 #region EMI
                 case "EMIDEPOSITWITHDRAWRPT":
                     _rpt = new ExRptEMIDepositWithdraw(__valCollect);
