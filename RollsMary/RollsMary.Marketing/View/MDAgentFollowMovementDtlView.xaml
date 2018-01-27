@@ -1,0 +1,206 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.MDAgentFollowMovementDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:inputToolkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeMDAGENTFOLLOWMOVEMENTDTL_Core}" />
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvMDAgentFollow"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Visibility="{Binding VisSearchPanelVM}">
+                    <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+                </StackPanel>
+                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                        <Button Command="{Binding ImportCommand}" Content="{x:Static lang:Lang.txtImportData}" Padding="5" Margin="0,0,0,0" MinWidth="80" />
+                        <!--<Button Command="{Binding ExportCommand}" Content="{x:Static lang:Lang.btnExportShiftUsrLst}" Padding="5" Margin="0,3,0,0" MinWidth="80" />-->
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel
+                MinWidth="500"
+                MinHeight="110"
+                Margin="0,10,0,0">
+                <!--  日期不顯示  -->
+                <!--<StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDate}" />
+                    <DatePicker MinWidth="150" SelectedDate="{Binding MDAgentFollowMovementData.wCreateDate, Mode=TwoWay}" />
+                    <inputToolkit:TimePicker
+                        Width="100"
+                        Format="ShortTime"
+                        FormatString="HH:mm"
+                        Value="{Binding MDAgentFollowMovementData.wCreateDate, Mode=TwoWay}" />
+                </StackPanel>-->
+                <!--<StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
+                    <ComboBox
+                        x:Name="cbStatus"
+                        Width="100"
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsStatusEnabled}"
+                        ItemsSource="{x:Static opt:MDAgentFollowStatusOptLst.DtlOptions}"
+                        SelectedValue="{Binding MDAgentFollowMovementData.wStatus}"
+                        SelectedValuePath="Key"
+                        Visibility="{Binding ViscbStatus}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding DataContext.StatusChangedCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" CommandParameter="{Binding SelectedItem, ElementName=cbStatus}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </ComboBox>
+                    <TextBox
+                        Width="100"
+                        IsEnabled="False"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{x:Static lang:Lang.global_txtComplete}"
+                        Visibility="{Binding VistxtComplete}" />
+                </StackPanel>
+                <StackPanel
+                    IsEnabled="{Binding IsApproveStatusEnabled}"
+                    Orientation="Horizontal"
+                    Visibility="{Binding VisApproveStatus}">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtApproved}" />
+                    <ComboBox
+                        Width="100"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static opt:MDAgentFollowApproveStatusOptLst.Options}"
+                        SelectedValue="{Binding MDAgentFollowMovementData.wApproveStatus}"
+                        SelectedValuePath="Key" />
+                </StackPanel>-->
+            </StackPanel>
+        </StackPanel>
+        <AdornerDecorator>
+            <b:ListViewEx
+                x:Name="lbLst"
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                ItemsSource="{Binding MDAgentFollowMovementDtPagePvList}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
+                <!--<i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding PageDataSelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lbLst}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>-->
+                <b:ListViewEx.View>
+                    <GridView>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_btnAdd}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding DataContext.AddGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        Style="{StaticResource ButtonStyle_ListView_Add}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding DataContext.DeleteGrid, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="WAgentCode"
+                            CellTemplate="{StaticResource Template_AgentCode}"
+                            Header="{x:Static lang:Lang.mAgentCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCName}" Header="{x:Static lang:Lang.txtAgentCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTeamName_org}" Header="{x:Static lang:Lang.global_txtFollowGroup_Original}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUsrCName_org}" Header="{x:Static lang:Lang.txtStaffFollowLst_Original}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wIsMainInCharge_org, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowMainInChargeOptLst.Options}}" Header="{x:Static lang:Lang.txtMainOrSecondaryStaff_Original}" />
+                        <GridViewColumn
+                            Width="50"
+                            DisplayMemberBinding="{Binding wAction, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowEditTypeOptLst.Options}}"
+                            Header="" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtFollowGroup_New}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox
+                                        x:Name="cbTeam"
+                                        DisplayMemberPath="wName"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        SelectedValue="{Binding wTeamRid}"
+                                        SelectedValuePath="RowID">
+                                        <!--<i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding DataContext.TeamSelectionChangedCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" CommandParameter="{Binding SelectedItem, ElementName=cbTeam}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>-->
+                                    </ComboBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStaffFollowLst_New}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox
+                                        DisplayMemberPath="wCName"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        ItemsSource="{Binding TeamMemberLst}"
+                                        SelectedValue="{Binding wUsrRid}"
+                                        SelectedValuePath="wUsrRID" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtMainOrSecondaryStaff_New}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox
+                                        DisplayMemberPath="Title"
+                                        IsEnabled="{Binding DataContext.IsPageLstEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                        ItemsSource="{x:Static opt:MDAgentFollowMainInChargeOptLst.Options}"
+                                        SelectedValue="{Binding wIsMainInCharge}"
+                                        SelectedValuePath="Key" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wCheckingRemark}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
