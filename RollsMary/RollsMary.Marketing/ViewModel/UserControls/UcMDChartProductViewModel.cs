@@ -132,8 +132,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     UcChartPieProductDtlVM = new UcChartPieViewModel() {
                         ChartTitle = pDetailTitle + Lang.txtProductSpread,
                         ColorOptList = MDChartLocationColorOptLst.OptionsColor2,
-                        ChartWidth = 500,
-                        ChartHeight = 500,
+                        ChartWidth = 430,
+                        ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                     List<ChartPieModel> _ProductDetailDataList = ChartDbUtil.GetChartPieDataList(pList, pProductSpreadType, MDChartGroupPercentBy.GroupAgentCnt, true);

@@ -158,7 +158,7 @@ namespace RollsMary.Marketing.Helpers {
                         _dataList.ForEach(t => _pieList.Add(new ChartPieModel() {
                             wPercent = (_totalValue == 0) ? (1 / (decimal)_dataList.Count()) : ((t.wGroupAgentCnt ?? 0) / _totalValue),
                             wPointName = t.wGroupName,
-                            wSubDesc = string.Format("{0:P0}, {1}{2}, {3}{4}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt,
+                            wSubDesc = string.Format("{0:P0}, {1}{2}," + Environment.NewLine + "{3}{4}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt,
                                t.wGroupAmtHKD > 0 ? (t.wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) : "0", Lang.txt10K
                             ),
                             wGroupTypeCode = pGroupType + "_" + (t.wGroupCode ?? "").ToUpper(),
@@ -357,7 +357,7 @@ namespace RollsMary.Marketing.Helpers {
                         _pieList.Add(new ChartPieModel() {
                             wPercent = _percentValue,
                             wPointName = Lang.txtInUsed,
-                            wSubDesc = string.Format("{0}{1}, {2:P0}, {3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
+                            wSubDesc = string.Format("{0}{1}, {2:P0}," + Environment.NewLine + "{3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
                             wGroupTypeCode = pGroupType + "_" + "USED",
                             wGroupAgentList = _agentList
                         });
@@ -368,7 +368,7 @@ namespace RollsMary.Marketing.Helpers {
                         _pieList.Add(new ChartPieModel() {
                             wPercent = _percentValue,
                             wPointName = Lang.txtNotUsed,
-                            wSubDesc = string.Format("{0}{1}, {2:P0}, {3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
+                            wSubDesc = string.Format("{0}{1}, {2:P0}," + Environment.NewLine + "{3}{4}", _percentValue, Lang.wGroupAgentCnt, (_totalValue == 0) ? 0 : _percentValue / _totalValue, (_dataList.Where(x => x.wGroupCode.Contains(pGroupType.ToString())).FirstOrDefault().wGroupAmtHKD ?? 0 / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.txt10K),
                             wGroupTypeCode = pGroupType + "_" + "NOTUSE",
                             wGroupAgentList = _agentList
                         });
@@ -397,7 +397,7 @@ namespace RollsMary.Marketing.Helpers {
                                 _pieList.Add(new ChartPieModel() {
                                     wPercent = (_totalValue == 0) ? 1 : _percentValue,
                                     wPointName = _pointName,
-                                    wSubDesc = string.Format("{0}{1}, {2} {3:P0}", _percentValue, Lang.wGroupAgentCnt,
+                                    wSubDesc = string.Format("{0}{1}, " + Environment.NewLine + "{2}" + Environment.NewLine + " {3:P0}", _percentValue, Lang.wGroupAgentCnt,
                                                                                         (Key == "NoCredit") ? (_percentValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10K + " , " : "",
                                                                                         (_totalValue == 0) ? 0 : _percentValue / _totalValue),
                                     wGroupTypeCode = MDChartGroupType.New_Credit.ToString() + Key,
@@ -428,7 +428,7 @@ namespace RollsMary.Marketing.Helpers {
                                 _pieList.Add(new ChartPieModel() {
                                     wPercent = (_totalValue == 0) ? 1 : _percentValue,
                                     wPointName = _pointName,
-                                    wSubDesc = string.Format("{0}{1}, {2}{3}, {4:P0}", _dataList.Where(x => x.wGroupCode.Contains(Key)).FirstOrDefault().wGroupAmtHKD, Lang.txtTimes,
+                                    wSubDesc = string.Format("{0}{1}, {2}{3}," + Environment.NewLine + "{4:P0}", _dataList.Where(x => x.wGroupCode.Contains(Key)).FirstOrDefault().wGroupAmtHKD, Lang.txtTimes,
                                                                                         _percentValue, Lang.wGroupAgentCnt,
                                                                                         (_totalValue == 0) ? 0 : _percentValue / _totalValue),
                                     wGroupTypeCode = MDChartGroupType.Appointment.ToString() + Key,
@@ -447,7 +447,7 @@ namespace RollsMary.Marketing.Helpers {
                             _pieList.Add(new ChartPieModel() {
                                 wPercent = item.wGroupPercent,
                                 wPointName = item.wGroupName,
-                                wSubDesc = string.Format("{0} , {1:P0}, {2}{3}",
+                                wSubDesc = string.Format("{0} , {1:P0}," + Environment.NewLine + "{2}{3}",
                                                                                 (item.wGroupAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10K,
                                                                                 _percentValue.ToString(ConstantString.STR_AMT_FORMAT_TWO),
                                                                                  item.wGroupAgentCnt,
