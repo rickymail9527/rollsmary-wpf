@@ -1009,7 +1009,7 @@
       <Column Name="wKPIProduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wKPIBonus" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wKPIKPINewMarkerAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIRolligRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wKPIMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wActiveAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />

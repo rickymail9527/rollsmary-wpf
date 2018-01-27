@@ -11825,7 +11825,7 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<decimal> wKPIProductField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wKPIRolligRatioField;
+        private System.Nullable<decimal> wKPIRollingRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wKPITotalField;
@@ -11967,14 +11967,14 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wKPIRolligRatio {
+        public System.Nullable<decimal> wKPIRollingRatio {
             get {
-                return this.wKPIRolligRatioField;
+                return this.wKPIRollingRatioField;
             }
             set {
-                if ((this.wKPIRolligRatioField.Equals(value) != true)) {
-                    this.wKPIRolligRatioField = value;
-                    this.RaisePropertyChanged("wKPIRolligRatio");
+                if ((this.wKPIRollingRatioField.Equals(value) != true)) {
+                    this.wKPIRollingRatioField = value;
+                    this.RaisePropertyChanged("wKPIRollingRatio");
                 }
             }
         }

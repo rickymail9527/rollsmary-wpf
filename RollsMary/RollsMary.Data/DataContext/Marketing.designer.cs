@@ -10845,7 +10845,7 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		
 		private System.Nullable<decimal> _wKPIKPINewMarkerAgent;
 		
-		private System.Nullable<decimal> _wKPIRolligRatio;
+		private System.Nullable<decimal> _wKPIRollingRatio;
 		
 		private System.Nullable<decimal> _wKPIMarkerRtnRatio;
 		
@@ -11017,18 +11017,18 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKPIRolligRatio", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wKPIRolligRatio
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKPIRollingRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wKPIRollingRatio
 		{
 			get
 			{
-				return this._wKPIRolligRatio;
+				return this._wKPIRollingRatio;
 			}
 			set
 			{
-				if ((this._wKPIRolligRatio != value))
+				if ((this._wKPIRollingRatio != value))
 				{
-					this._wKPIRolligRatio = value;
+					this._wKPIRollingRatio = value;
 				}
 			}
 		}

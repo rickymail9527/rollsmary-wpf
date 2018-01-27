@@ -1,13 +1,17 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
     public class UcMDTeamMemberListViewModel : ViewModelBase {
@@ -129,11 +133,21 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private Visibility __VisSearchButton = Visibility.Collapsed;
         public Visibility VisSearchButton { get { return __VisSearchButton; } set { Set(() => VisSearchButton, ref __VisSearchButton, value); } }
 
-        //private ObservableCollection<GetMDTeamList_MDD_V2Result> __DataSet_TeamLst_FULL;
-        //public ObservableCollection<GetMDTeamList_MDD_V2Result> DataSet_TeamLst_FULL { get { return __DataSet_TeamLst_FULL; } set { Set(() => DataSet_TeamLst_FULL, ref __DataSet_TeamLst_FULL, value); } }
+        private ICommand _ShowCompareCommand;
+        public ICommand ShowCompareCommand {
+            get {
+                if (_ShowCompareCommand == null) {
+                    _ShowCompareCommand = new RelayCommand(() => OnShowCompareCommand());
+                }
+                return _ShowCompareCommand;
+            }
+        }
 
-        //private ObservableCollection<GetMDTeamList_MDD_V2Result> __DataSet_TeamLst;
-        //public ObservableCollection<GetMDTeamList_MDD_V2Result> DataSet_TeamLst { get { return __DataSet_TeamLst; } set { Set(() => DataSet_TeamLst, ref __DataSet_TeamLst, value); } }
+        private ObservableCollection<GetMDTeamMemberList_MDD_V2Result> __DataSet_TeamMemberLst_FULL;
+        public ObservableCollection<GetMDTeamMemberList_MDD_V2Result> DataSet_TeamMemberLst_FULL { get { return __DataSet_TeamMemberLst_FULL; } set { Set(() => DataSet_TeamMemberLst_FULL, ref __DataSet_TeamMemberLst_FULL, value); } }
+
+        private ObservableCollection<GetMDTeamMemberList_MDD_V2Result> __DataSet_TeamMemberLst;
+        public ObservableCollection<GetMDTeamMemberList_MDD_V2Result> DataSet_TeamMemberLst { get { return __DataSet_TeamMemberLst; } set { Set(() => DataSet_TeamMemberLst, ref __DataSet_TeamMemberLst, value); } }
 
         private int __RecordCount = 0;
         public int RecordCount { get { return __RecordCount; } set { Set(() => RecordCount, ref __RecordCount, value); } }
@@ -157,6 +171,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => Role, ref __role, value); }
         }
 
+        private long __TeamId;
+        public long TeamId {
+            get { return __TeamId; }
+            set { Set(() => TeamId, ref __TeamId, value); }
+        }
+
         private UcPagerViewModel _UcPagerVM;
 
         public UcPagerViewModel UcPagerVM {
@@ -174,7 +194,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void onSearchAgentLstCommand() {
             UcPagerVM.PageNum = 1;
-            LoadGroupLst();
+            LoadTeamMemberLst();
         }
 
         private void onVisAgentLstCommand() {
@@ -194,43 +214,41 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        private async void LoadGroupLst() {
-            //try {
-            //    this.IsBusy = true;
+        private async void LoadTeamMemberLst() {
+            try {
+                this.IsBusy = true;
 
-            //    GetMDTeamList_MDD_V2Rt _rt = new GetMDTeamList_MDD_V2Rt();
-            //    _rt.pUsrRid = Convert.ToInt64(UsrID);
-            //    _rt.pYearMonth = YearMth;
-            //    _rt.bSort = "|w" + Sort + "|";
-            //    _rt.pPageNum = UcPagerVM.PageNum;
-            //    _rt.pPageSize = UcPagerVM.PageSize;
-            //    _rt.pRole = Role;
-            //    _rt.pLineGrp = _rt.pLineGrp ?? "";
+                GetMD_AgentDataAnalysis_V2Rt _rt = new GetMD_AgentDataAnalysis_V2Rt();
+                _rt.pUsrRid = Convert.ToInt64(UsrID);
+                _rt.pYearMonth = YearMth;
+                _rt.pRole = Role;
+                _rt.pLineGrp = "";
+                _rt.pTeamRID = TeamId;
 
-            //    GetMDTeamList_MDD_V2Rp _rp = await __repository.GetMDTeamList_MDD_V2Async(_rt);
-            //    if (_rp.msg == "OK") {
-            //        if (_rp.wRecordCount > 0) {
-            //            DataSet_TeamLst_FULL = new ObservableCollection<GetMDTeamList_MDD_V2Result>(_rp.wLst);
-            //            UcPagerVM.RecordCount = DataSet_TeamLst_FULL.Count;
+                GetMDTeamMemberList_MDD_V2Rp _rp = await __repository.GetMDTeamMemberList_MDD_V2Async(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        DataSet_TeamMemberLst_FULL = new ObservableCollection<GetMDTeamMemberList_MDD_V2Result>(_rp.wLst);
+                        UcPagerVM.RecordCount = DataSet_TeamMemberLst_FULL.Count;
 
-            //            DataSetFilter(DataSet_TeamLst_FULL);
-            //        } else {
-            //            if (DataSet_TeamLst_FULL != null) {
-            //                DataSet_TeamLst_FULL.Clear();
-            //                DataSet_TeamLst.Clear();
-            //            }
-            //            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-            //            UcPagerVM.RecordCount = 0;
-            //        }
+                        DataSetFilter(DataSet_TeamMemberLst_FULL);
+                    } else {
+                        if (DataSet_TeamMemberLst_FULL != null) {
+                            DataSet_TeamMemberLst_FULL.Clear();
+                            DataSet_TeamMemberLst.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        UcPagerVM.RecordCount = 0;
+                    }
 
-            //        LoadDateTime = DateTime.UtcNow.AddHours(8);
-            //    } else {
-            //        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-            //    }
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
 
-            //} finally {
-            //    this.IsBusy = false;
-            //}
+            } finally {
+                this.IsBusy = false;
+            }
         }
 
         void LoadData(object sender, EventArgs e) {
@@ -249,29 +267,28 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.Sort = pData.ToString();
             }
 
-
-
-
-            //DataSetFilter(DataSet_TeamLst_FULL);
+            DataSetFilter(DataSet_TeamMemberLst_FULL);
         }
 
-        //private void DataSetFilter(ObservableCollection<GetMDTeamList_MDD_V2Result> pDataSet_TeamLst_FULL) {
-        //    if (pDataSet_TeamLst_FULL != null) {
+        private void DataSetFilter(ObservableCollection<GetMDTeamMemberList_MDD_V2Result> pDataSet_TeamLst_FULL) {
+            if (pDataSet_TeamLst_FULL != null) {
 
+                var sortkey = typeof(GetMDTeamMemberList_MDD_V2Result).GetProperty(Sort.Replace("_Desc", ""));
 
-        //        var sortkey = typeof(GetMDTeamList_MDD_V2Result).GetProperty(Sort.Replace("_Desc", ""));
+                if (sortkey == null) {
+                    sortkey = typeof(GetMDTeamMemberList_MDD_V2Result).GetProperty("wKPITotal");
+                }
 
-        //        if (sortkey == null) {
-        //            sortkey = typeof(GetMDTeamList_MDD_V2Result).GetProperty("wLocation");
-        //        }
+                if (Sort.Contains("_Desc")) {
+                    DataSet_TeamMemberLst = new ObservableCollection<GetMDTeamMemberList_MDD_V2Result>(pDataSet_TeamLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                } else {
+                    DataSet_TeamMemberLst = new ObservableCollection<GetMDTeamMemberList_MDD_V2Result>(pDataSet_TeamLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                }
+            }
+        }
 
-        //        if (Sort.Contains("_Desc")) {
-        //            DataSet_TeamLst = new ObservableCollection<GetMDTeamList_MDD_V2Result>(pDataSet_TeamLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
-        //        } else {
-        //            DataSet_TeamLst = new ObservableCollection<GetMDTeamList_MDD_V2Result>(pDataSet_TeamLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+        void OnShowCompareCommand() {
 
-        //        }
-        //    }
-        //}
+        }
     }
 }

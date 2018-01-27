@@ -188,7 +188,8 @@
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                            <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
+                            <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                            <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}"  Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}"/>
                         </StackPanel>
 
                     </StackPanel>

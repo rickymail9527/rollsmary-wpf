@@ -11,13 +11,14 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-
+using System.Windows.Input;
 
 namespace RollsMary.Marketing.UserControls.ViewModel {
 
     public class UcMDTeamListViewModel : ViewModelBase {
 
         public event EventHandler OnRowSelecting;
+        public event EventHandler OnCompareButtonClick;
 
         public override void Cleanup() {
             base.Cleanup();
@@ -65,6 +66,17 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         }
 
         #region commands
+
+        private ICommand _Compare_Command;
+        public ICommand Compare_Command {
+            get {
+                if (_Compare_Command == null) {
+                    _Compare_Command = new RelayCommand<object>((param) => OnCompare_Command(param, null));
+                }
+                return _Compare_Command;
+            }
+        }
+
         public RelayCommand<object> PopPageCommand { get; private set; }
 
         public override void Set_ViewModel() {
@@ -263,7 +275,6 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         private void DataSetFilter(ObservableCollection<GetMDTeamList_MDD_V2Result> pDataSet_TeamLst_FULL) {
             if (pDataSet_TeamLst_FULL != null) {
 
-
                 var sortkey = typeof(GetMDTeamList_MDD_V2Result).GetProperty(Sort.Replace("_Desc", ""));
 
                 if (sortkey == null) {
@@ -279,5 +290,8 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
             }
         }
 
+        void OnCompare_Command(object sender, EventArgs e) {
+            OnCompareButtonClick?.Invoke(sender, e);
+        }
     }
 }

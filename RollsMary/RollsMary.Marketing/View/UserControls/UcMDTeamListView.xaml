@@ -85,7 +85,7 @@
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />-->
                 <Button
                             Margin="10,0,10,0"
-                            Command="{Binding VisSearchPanelCommand}"                      
+                            Command="{Binding Compare_Command}"                      
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Compare_CRM}" />
             </DockPanel>

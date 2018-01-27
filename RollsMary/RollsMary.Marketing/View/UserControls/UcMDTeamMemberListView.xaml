@@ -140,7 +140,7 @@
                             RowHeaderWidth="0"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD}"
-                            ItemsSource="{Binding DataSet_TeamLst_FULL}"
+                            ItemsSource="{Binding DataSet_TeamMemberLst_FULL}"
                             SelectionMode="Single"
                             SelectionUnit="FullRow"
                             SelectedItem="{Binding Path=DataContext.SelectedDataSetTeam, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}">
@@ -155,7 +155,7 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding wName}" Margin="10,0,10,0"/>
+                                        <TextBlock Text="{Binding wUsrName}" Margin="10,0,10,0"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -183,25 +183,98 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTextColumn Binding="{Binding wLocation}" Header="{x:Static lang:Lang.txtPerformanceRating}">
+                        <DataGridTextColumn Binding="{Binding wKPITotal, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtPerformanceRating}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wLocation" />
+                                    <Setter Property="CommandParameter" Value="wKPITotal" />
                                 </Style>
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wGroupID}" Header="{x:Static lang:Lang.wShareRate}">
+                        <DataGridTextColumn Binding="{Binding wKPIInPlace, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.wShareRate}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wGroupID" />
+                                    <Setter Property="CommandParameter" Value="wKPIInPlace" />
                                 </Style>
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wTotalAgentCnt}" Header="{x:Static lang:Lang.txtNoOfDay}">
+                        <DataGridTextColumn Binding="{Binding wKPIOnDuty, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtNoOfDay}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIOnDuty" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Binding="{Binding wKPIBookingAgentRatio, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtAppointment}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIBookingAgentRatio" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Binding="{Binding wKPIArea, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtArea}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIArea" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Binding="{Binding wKPIProduct, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtProduct}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIProduct" />
+                                </Style>
+
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Bonus" Binding="{Binding wKPIBonus, StringFormat={}{0:F0}}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIBonus" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="{x:Static lang:Lang.txtNewCredit}" Binding="{Binding wKPIKPINewMarkerAgent, StringFormat={}{0:F0}}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIKPINewMarkerAgent" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="{x:Static lang:Lang.txttmpRollingMultiple}" Binding="{Binding wKPIRollingRatio, StringFormat={}{0:F0}}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIRollingRatio" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Binding="{Binding wKPIMarkerRtnRatio, StringFormat={}{0:F0}}" Header="{x:Static lang:Lang.txtMarkerRtnRatio}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wKPIMarkerRtnRatio" />
+                                </Style>
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="{x:Static lang:Lang.txtTotalAgentCnt}" Binding="{Binding wTotalAgentCnt, StringFormat={}{0:F0}}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -210,84 +283,11 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wRollingOperate, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F2}}" Header="{x:Static lang:Lang.txtAppointment}">
+                        <DataGridTextColumn Header="{x:Static lang:Lang.txtActiveAccountCnt}" Binding="{Binding wActiveAgentCnt, StringFormat={}{0:F0}}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wRollingOperate" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Binding="{Binding wRollingCNY, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F2}}" Header="{x:Static lang:Lang.txtArea}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wRollingCNY" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Binding="{Binding wRollingOverSea, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F2}}" Header="{x:Static lang:Lang.txtProduct}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wRollingOverSea" />
-                                </Style>
-
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Header="{x:Static lang:Lang.txtCompTotalTolling_B}" Binding="{Binding wTotalRolling, Converter={StaticResource AmountConverter}, ConverterParameter=M, StringFormat={}{0:F2}}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wTotalRolling" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Header="{x:Static lang:Lang.txtRetentionRatio_Percent}" Binding="{Binding wRetentionRatio}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wRetentionRatio" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Header="{x:Static lang:Lang.txttmpRollingMultiple}" Binding="{Binding wMarkerRtnRatio}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wMarkerRtnRatio" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Binding="{Binding wRollingRatio}" Header="{x:Static lang:Lang.txtMarkerRtnRatio}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wRollingRatio" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-
-                        <DataGridTextColumn Header="{x:Static lang:Lang.txtTotalAgentCnt}" Binding="{Binding wActiveAppointingRatio}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wActiveAppointingRatio" />
-                                </Style>
-                            </DataGridTextColumn.HeaderStyle>
-                        </DataGridTextColumn>
-                        
-                        <DataGridTextColumn Header="{x:Static lang:Lang.txtActiveAccountCnt}" Binding="{Binding wActiveAppointingRatio}">
-                            <DataGridTextColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                    <Setter Property="CommandParameter" Value="wActiveAppointingRatio" />
+                                    <Setter Property="CommandParameter" Value="wActiveAgentCnt" />
                                 </Style>
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
