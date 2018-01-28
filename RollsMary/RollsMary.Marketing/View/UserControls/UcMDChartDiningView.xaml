@@ -18,11 +18,11 @@
         <AdornerDecorator>
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <StackPanel>
-                        <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYTeamPlayerVM}" />
+                    <StackPanel HorizontalAlignment="Center">
+                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieDinnerTypeVM}" />
                     </StackPanel>
-                    <StackPanel>
-                        <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYTeamAgentVM}" />
+                    <StackPanel >
+                        <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarDinnerTypeOverviewVM}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

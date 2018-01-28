@@ -1334,6 +1334,42 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptMDKPI_ByTargetResult> GetMDManageKpi_ByTarget(string pYearMth) {
+            try {
+                List<GetRptMDKPI_ByTargetResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDKPI_ByTarget(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public List<GetRptMDKPI_ManageResult> GetMDManageKpi(string pYearMth) {
+            try {
+                List<GetRptMDKPI_ManageResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDKPI_Manage(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public List<GetRptMDKPI_ByTeamResult> GetMDManageKpi_ByTeam(string pYearMth) {
+            try {
+                List<GetRptMDKPI_ByTeamResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDKPI_ByTeam(pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception ex) {
+                throw new Exception(ex.Message);
+            }
+        }
+
         public List<GetTeamMemberList_MarketingResult> GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt, ref string pMsg) {
             List<GetTeamMemberList_MarketingResult> _rtnList = null;
             try {
