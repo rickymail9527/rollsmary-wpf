@@ -861,6 +861,8 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_AppointmentRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_ContactRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_CreditRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />

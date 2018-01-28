@@ -1023,5 +1023,37 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> GetMD_AgentDataAnalysis_V2_Manage_AccountStructure(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_AccountStructure(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_AccountStructure", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_AgentChangeResult> GetMD_AgentDataAnalysis_V2_Manage_AgentChange(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_AgentChangeResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_AgentChange(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_AgentChange", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

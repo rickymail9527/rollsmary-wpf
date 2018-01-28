@@ -194,6 +194,15 @@
                                 <ucMkt:UcMDChartTeamCompareView DataContext="{Binding UcMDChartTeamCompareVM}" />
 
                             </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamStructure, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMemberSpread, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartMemberSpreadView DataContext="{Binding UcMDChartMemberSpreadVM}" />
+                            </StackPanel>
+
+
                         </StackPanel>
 
                         <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -211,6 +220,8 @@
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
+                    
+
 
                     <!--  Trip UC  -->
                     <ScrollViewer

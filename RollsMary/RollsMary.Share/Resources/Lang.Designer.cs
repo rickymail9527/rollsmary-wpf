@@ -17917,6 +17917,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 平均.
+        /// </summary>
+        public static string txtAvg {
+            get {
+                return ResourceManager.GetString("txtAvg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 平均Check-in.
         /// </summary>
         public static string txtAvgCheckIn {
@@ -32331,6 +32340,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 組員戶口分佈.
+        /// </summary>
+        public static string txtMemberAccountSpread {
+            get {
+                return ResourceManager.GetString("txtMemberAccountSpread", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口主結構分佈.
+        /// </summary>
+        public static string txtMemberAccountStructureSpread {
+            get {
+                return ResourceManager.GetString("txtMemberAccountStructureSpread", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VVIP及VIP.
         /// </summary>
         public static string txtMemberAll {
@@ -32372,6 +32399,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMemberList {
             get {
                 return ResourceManager.GetString("txtMemberList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 組員分佈.
+        /// </summary>
+        public static string txtMemberSpread {
+            get {
+                return ResourceManager.GetString("txtMemberSpread", resourceCulture);
             }
         }
         
@@ -32773,11 +32809,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 請先選擇客戶在列表.
+        ///   Looks up a localized string similar to 請先在列表選擇戶口.
         /// </summary>
         public static string txtMsgChooseAgentOnList {
             get {
                 return ResourceManager.GetString("txtMsgChooseAgentOnList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請先在列表選擇組別.
+        /// </summary>
+        public static string txtMsgChooseTeamOnList {
+            get {
+                return ResourceManager.GetString("txtMsgChooseTeamOnList", resourceCulture);
             }
         }
         

@@ -901,24 +901,25 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private async void LoadMangerPart2Info() {
             try {
-                this.IsBusy = true;
+
                 var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(_rt);
-                wIOURtnRatio = (ManageInfoLst.wLst.FirstOrDefault().wIOURtnRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                KpiTotal = ManageInfoLst.wLst.FirstOrDefault().wKPI_Total ?? 0;
-                wStandardTitle = ManageInfoLst.wLst.FirstOrDefault().wKPI_Desc;
-                wMeeting_Complete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Complete ?? 0;
-                wMeeting_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Incomplete ?? 0;
-                wDinner_Complete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Complete ?? 0;
-                wDinner_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Incomplete ?? 0;
+                if (ManageInfoLst != null && ManageInfoLst.wLst.Count() > 0) {
+                    wIOURtnRatio = (ManageInfoLst.wLst.FirstOrDefault().wIOURtnRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                    KpiTotal = ManageInfoLst.wLst.FirstOrDefault().wKPI_Total ?? 0;
+                    wStandardTitle = ManageInfoLst.wLst.FirstOrDefault().wKPI_Desc;
+                    wMeeting_Complete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Complete ?? 0;
+                    wMeeting_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Incomplete ?? 0;
+                    wDinner_Complete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Complete ?? 0;
+                    wDinner_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Incomplete ?? 0;
 
-
+                }
 
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
-            } finally {
-                this.IsBusy = false;
             }
         }
+
+
 
         private async void LoadMarker() {
             try {

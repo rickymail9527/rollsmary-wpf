@@ -12,19 +12,27 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="PieBusyCtrl" />
                 <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <StackPanel>
-                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYTeamPlayerVM}" />
+            <StackPanel  Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                    <StackPanel Visibility="{Binding VisPlayBar, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
+                        <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYTeamPlayerVM}"/>
+
                     </StackPanel>
-                    <StackPanel>
+                    <StackPanel Margin="35,0,0,0" Visibility="{Binding VisAgentBar, Converter={StaticResource BoolToVisibilityConverter}}" Orientation="Horizontal">
                         <ucChart:UcChartXYStackedBarV2View DataContext="{Binding UcChartXYTeamAgentVM}" />
+
                     </StackPanel>
                 </StackPanel>
+
+                <StackPanel Margin="35,0,0,0" Visibility="{Binding VisPie, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.Control="{StaticResource PieBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsPieBusy}">
+                       <ucChart:UcChartPieView DataContext="{Binding UcChartPieVM}" />
+                </StackPanel>
+                
             </StackPanel>
         </AdornerDecorator>
     </DockPanel>

@@ -481,6 +481,29 @@ namespace RollsMary.Marketing.Helpers {
                         }
 
                         break;
+                    case MDChartGroupType.MemberSpread:
+                        foreach (var item in _dataList) {
+
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = item.wGroupPercent,
+                                wPointName = item.wGroupName,
+                                wSubDesc = string.Format("{0}{1}" + Environment.NewLine + "{2:P0},",
+                                                                                 item.wGroupAgentCnt,
+                                                                                 Lang.wGroupAgentCnt,
+                                                                                  _percentValue.ToString(ConstantString.STR_AMT_FORMAT_TWO)
+                                                                                  ),
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList
+
+
+
+                            });
+
+
+                        }
+
+                        break;
+
 
                     default:
                         switch (pPercentBy) {
@@ -660,6 +683,15 @@ namespace RollsMary.Marketing.Helpers {
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
                             wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
+                        }));
+                        break;
+                    case MDChartGroupType.MemberSpread:
+                        _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
+                            wBarValue = s.wGroupAgentCnt ?? 0,
+                            wBarDesc = (s.wGroupAgentCnt ?? 0).ToString(),
+                            wArgumentDesc = string.Format("{0}", s.wGroupName),
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = (s.wGroupCode ?? "")
                         }));
                         break;
 
