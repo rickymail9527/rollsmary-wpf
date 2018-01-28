@@ -104,7 +104,36 @@
                                 LabelsVisibility="True"
                                 ToolTipHintDataMember="wBarDesc"
                                 ToolTipPointPattern=" "
-                                ValueDataMember="wBarValue">
+                                ValueDataMember="wBarValue"
+                                Tag="wGroupTypeCode">
+                                <dxc:BarStackedSeries2D.Model>
+                                    <dxc:CustomBar2DModel>
+                                        <dxc:CustomBar2DModel.PointTemplate>
+                                            <ControlTemplate>
+                                                <Grid Cursor="Hand">
+                                                    <Border
+                                                        Width="100"
+                                                        Margin="0,0,0,0"
+                                                        Background="{Binding Path=PointColor, ConverterParameter=Gray, Converter={StaticResource brushOverlayConverter}}"
+                                                        CornerRadius="0,0,0,0" />
+                                                    <TextBlock Text="{Binding Path=wBarValue}" />
+                                                    <Grid.InputBindings>
+                                                        <MouseBinding
+                                                            Command="{Binding Path=DataContext.ViewBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                                            MouseAction="LeftClick" >
+                                                            <MouseBinding.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </Grid.InputBindings>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </dxc:CustomBar2DModel.PointTemplate>
+                                    </dxc:CustomBar2DModel>
+                                </dxc:BarStackedSeries2D.Model>
+
                                 <dxc:BarStackedSeries2D.Label>
                                     <dxc:SeriesLabel
                                         ConnectorThickness="1"

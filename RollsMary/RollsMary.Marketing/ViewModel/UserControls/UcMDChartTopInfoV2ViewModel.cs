@@ -20,7 +20,6 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public event EventHandler OnTopbarPartClicked;
 
         private void LoadData(object sender, EventArgs e) {
-            LoadDateTime = DateTime.UtcNow.AddHours(8);
             OnTopbarPartClicked?.Invoke(sender, e);
         }
 
@@ -949,6 +948,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 NewRemoveAgentCnt = agentLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.NewRemoveAgentCnt.ToString()).wGroupAgentCnt.Value;
                 FlowAgentCnt = agentLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.FlowAgentCnt.ToString()).wGroupAgentCnt.Value;
 
+                LoadDateTime = DateTime.UtcNow.AddHours(8);
             } catch (System.Exception _ex) {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
