@@ -228,6 +228,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisDating, ref __VisDating, value); }
         }
 
+        private bool __VisTeamCompare = false;
+        public bool VisTeamCompare {
+            get { return __VisTeamCompare; }
+            set { Set(() => VisTeamCompare, ref __VisTeamCompare, value); }
+        }
+
         private string __role;
         public string Role {
             get { return __role; }
@@ -541,6 +547,19 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+        private UcMDChartTeamCompareViewModel _UcMDChartTeamCompareVM;
+        public UcMDChartTeamCompareViewModel UcMDChartTeamCompareVM {
+            get {
+                if (_UcMDChartTeamCompareVM == null) {
+                    _UcMDChartTeamCompareVM = new UcMDChartTeamCompareViewModel();
+                }
+                return _UcMDChartTeamCompareVM;
+            }
+            set { Set(() => UcMDChartTeamCompareVM, ref _UcMDChartTeamCompareVM, value); }
+
+        }
+
+
         private UcCRMRightBarViewModel _UcCRMRightBarVM;
         public UcCRMRightBarViewModel UcCRMRightBarVM {
             get {
@@ -803,6 +822,30 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartIOURtnRatioVM.LoadData();
         }
 
+        private void LoadTeamCompare(List<GetMDTeamList_MDD_V2Result> pList) {
+            long _usrID = 0;
+            long _TeamId = 0;
+            VisTeamCompare = true;
+            VisFirstPage = true;
+            FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtTeamStructure;
+            FirstPageLocation = MDChartGroupType.TeamStructure;
+            VisSecondPage = true;
+            SecondPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtTeamStructure;
+            SecondPageLocation = MDChartGroupType.TeamCompare;
+            VisSecondPage = true;
+
+            UcMDChartTeamCompareVM = new UcMDChartTeamCompareViewModel();
+
+            _usrID = 10000000010060;
+            //_TeamId = 10000000010039;
+
+            UcMDChartTeamCompareVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+                                        LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : ""
+                                        , _TeamId, pList);
+
+            UcMDChartTeamCompareVM.LoadData();
+
+        }
 
         private void LoadPlaceIn() {
             long _usrID = 0;

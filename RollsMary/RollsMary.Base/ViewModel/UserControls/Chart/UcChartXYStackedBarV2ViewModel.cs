@@ -188,6 +188,31 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => ConstantLineText, ref __ConstantLineText, value); }
         }
 
+        private SolidColorBrush __ConstantLine2Color = new SolidColorBrush(Color.FromRgb(132, 242, 203));
+        public SolidColorBrush ConstantLine2Color {
+            get { return __ConstantLine2Color; }
+            set { Set(() => ConstantLine2Color, ref __ConstantLine2Color, value); }
+        }
+        private bool __isShowConstant2Line = false;
+        public bool isShowConstant2Line {
+            get { return __isShowConstant2Line; }
+            set { Set(() => isShowConstant2Line, ref __isShowConstant2Line, value); }
+        }
+
+
+        private decimal __ConstantLine2Value;
+        public decimal ConstantLine2Value {
+            get { return __ConstantLine2Value; }
+            set { Set(() => ConstantLine2Value, ref __ConstantLine2Value, value); }
+        }
+
+        private string __ConstantLine2Text;
+        public string ConstantLine2Text {
+            get { return __ConstantLine2Text; }
+            set { Set(() => ConstantLine2Text, ref __ConstantLine2Text, value); }
+        }
+
+
         private bool _IsShowLegend = true;
         public bool IsShowLegend {
             get { return _IsShowLegend; }

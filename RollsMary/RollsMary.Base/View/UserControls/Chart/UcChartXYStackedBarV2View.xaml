@@ -89,6 +89,11 @@
                                             <dxc:ConstantLineTitle Content="{Binding ConstantLineText}" Alignment="Far" ShowBelowLine="True" Foreground="Black"/>
                                         </dxc:ConstantLine.Title>
                                     </dxc:ConstantLine>
+                                    <dxc:ConstantLine Value="{Binding ConstantLine2Value}" Brush="{Binding ConstantLine2Color}" Visibility="{Binding isShowConstant2Line, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <dxc:ConstantLine.Title>
+                                            <dxc:ConstantLineTitle Content="{Binding ConstantLine2Text}" Alignment="Far" ShowBelowLine="True" Foreground="Black"/>
+                                        </dxc:ConstantLine.Title>
+                                    </dxc:ConstantLine>
                                 </dxc:AxisY2D.ConstantLinesInFront>
                                 <dxc:AxisY2D.Label>
                                     <dxc:AxisLabel />

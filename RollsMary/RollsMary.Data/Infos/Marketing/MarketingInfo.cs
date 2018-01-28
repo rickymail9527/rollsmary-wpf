@@ -930,7 +930,7 @@ namespace RollsMary.Data.Infos.Marketing {
         public List<GetMDTeamMemberList_MDD_V2Result> GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
             List<GetMDTeamMemberList_MDD_V2Result> _rtnLst = null;
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     _rtnLst = _dc.GetMDTeamMemberList_MDD_V2(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
@@ -946,7 +946,7 @@ namespace RollsMary.Data.Infos.Marketing {
         public List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
             List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> _rtnLst = null;
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Meeting(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
                 }
@@ -955,6 +955,70 @@ namespace RollsMary.Data.Infos.Marketing {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_TeamCompareResult> GetMD_AgentDataAnalysis_V2_TeamCompare(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_TeamCompareResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_TeamCompare(rt.pUsrRid, rt.pYearMonth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> GetMD_AgentDataAnalysis_V2_Manage_Dinner(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Dinner(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTeamMemberList_MDDResult> GetTeamMemberList_MDD(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetTeamMemberList_MDDResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetTeamMemberList_MDD(rt.pUsrRid, rt.pYearMonth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberList_MDD", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMD_AgentDataAnalysis_V2_Manage_Top_KPIResult> GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(GetMD_AgentDataAnalysis_V2Rt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_Manage_Top_KPIResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(rt.pUsrRid, rt.pYearMonth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_Top_KPI", _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -71,6 +71,108 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => InactiveCnt, ref _InactiveCnt, value); }
         }
 
+        private int? _ManagerCnt;
+        public int? ManagerCnt {
+            get { return _ManagerCnt; }
+            set { Set(() => ManagerCnt, ref _ManagerCnt, value); }
+        }
+        private int? _TeamCnt = 0;
+        public int? TeamCnt {
+            get { return _TeamCnt; }
+            set { Set(() => TeamCnt, ref _TeamCnt, value); }
+        }
+
+        private int? _AgentGroup = 0;
+        public int? AgentGroup {
+            get { return _AgentGroup; }
+            set { Set(() => AgentGroup, ref _AgentGroup, value); }
+        }
+
+        private int? _AgentGroupWithAgentCnt = 0;
+        public int? AgentGroupWithAgentCnt {
+            get { return _AgentGroupWithAgentCnt; }
+            set { Set(() => AgentGroupWithAgentCnt, ref _AgentGroupWithAgentCnt, value); }
+        }
+
+        private int? _AgentGroupWithMemberCnt = 0;
+        public int? AgentGroupWithMemberCnt {
+            get { return _AgentGroupWithMemberCnt; }
+            set { Set(() => AgentGroupWithMemberCnt, ref _AgentGroupWithMemberCnt, value); }
+        }
+
+        private int? _AgentGroupNewAgentCnt = 0;
+        public int? AgentGroupNewAgentCnt {
+            get { return _AgentGroupNewAgentCnt; }
+            set { Set(() => AgentGroupNewAgentCnt, ref _AgentGroupNewAgentCnt, value); }
+        }
+
+        private int? _AgentGroupFlowAgentCnt = 0;
+        public int? AgentGroupFlowAgentCnt {
+            get { return _AgentGroupFlowAgentCnt; }
+            set { Set(() => AgentGroupFlowAgentCnt, ref _AgentGroupFlowAgentCnt, value); }
+        }
+
+        private int? _PlayerGroup = 0;
+        public int? PlayerGroup {
+            get { return _PlayerGroup; }
+            set { Set(() => PlayerGroup, ref _PlayerGroup, value); }
+        }
+
+        private int? _PlayerGroupWithAgentCnt = 0;
+        public int? PlayerGroupWithAgentCnt {
+            get { return _PlayerGroupWithAgentCnt; }
+            set { Set(() => PlayerGroupWithAgentCnt, ref _PlayerGroupWithAgentCnt, value); }
+        }
+
+        private int? _PlayerGroupWithMemberCnt = 0;
+        public int? PlayerGroupWithMemberCnt {
+            get { return _PlayerGroupWithMemberCnt; }
+            set { Set(() => PlayerGroupWithMemberCnt, ref _PlayerGroupWithMemberCnt, value); }
+        }
+
+        private int? _PlayerGroupNewAgentCnt = 0;
+        public int? PlayerGroupNewAgentCnt {
+            get { return _PlayerGroupNewAgentCnt; }
+            set { Set(() => PlayerGroupNewAgentCnt, ref _PlayerGroupNewAgentCnt, value); }
+        }
+
+        private int? _PlayerGroupFlowAgentCnt = 0;
+        public int? PlayerGroupFlowAgentCnt {
+            get { return _PlayerGroupFlowAgentCnt; }
+            set { Set(() => PlayerGroupFlowAgentCnt, ref _PlayerGroupFlowAgentCnt, value); }
+        }
+
+        private string _wIOURtnRatio = "0%";
+        public string wIOURtnRatio {
+            get { return _wIOURtnRatio; }
+            set { Set(() => wIOURtnRatio, ref _wIOURtnRatio, value); }
+        }
+
+        private int? _wMeeting_Complete = 0;
+        public int? wMeeting_Complete {
+            get { return _wMeeting_Complete; }
+            set { Set(() => wMeeting_Complete, ref _wMeeting_Complete, value); }
+        }
+
+        private int? _wMeeting_Incomplete = 0;
+        public int? wMeeting_Incomplete {
+            get { return _wMeeting_Incomplete; }
+            set { Set(() => wMeeting_Incomplete, ref _wMeeting_Incomplete, value); }
+        }
+
+        private int? _wDinner_Complete = 0;
+        public int? wDinner_Complete {
+            get { return _wDinner_Complete; }
+            set { Set(() => wDinner_Complete, ref _wDinner_Complete, value); }
+        }
+
+        private int? _wDinner_Incomplete = 0;
+        public int? wDinner_Incomplete {
+            get { return _wDinner_Incomplete; }
+            set { Set(() => wDinner_Incomplete, ref _wDinner_Incomplete, value); }
+        }
+
+
         #endregion
 
         #region Agent
@@ -219,7 +321,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         #region KPI
 
 
-        private bool _IsMember = true;
+        private bool _IsMember = false;
         public bool IsMember {
             get { return _IsMember; }
             set {
@@ -765,6 +867,59 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+        private async void LoadMangerInfo() {
+            try {
+                this.IsBusy = true;
+                var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(_rt);
+                ManagerCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ManagerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                TotalAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                ActiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                BlackListCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                InactiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InactiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                if (ManageInfoLst.wLst.Where(x => x.wGroupType == "AgentGroup").Any()) {
+                    AgentGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    AgentGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    AgentGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    AgentGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    AgentGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                }
+                if (ManageInfoLst.wLst.Where(x => x.wGroupType == "PlayerGroup").Any()) {
+                    PlayerGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    PlayerGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    PlayerGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    PlayerGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    PlayerGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                }
+
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
+        private async void LoadMangerPart2Info() {
+            try {
+                this.IsBusy = true;
+                var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(_rt);
+                wIOURtnRatio = (ManageInfoLst.wLst.FirstOrDefault().wIOURtnRatio ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                KpiTotal = ManageInfoLst.wLst.FirstOrDefault().wKPI_Total ?? 0;
+                wStandardTitle = ManageInfoLst.wLst.FirstOrDefault().wKPI_Desc;
+                wMeeting_Complete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Complete ?? 0;
+                wMeeting_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wMeeting_Incomplete ?? 0;
+                wDinner_Complete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Complete ?? 0;
+                wDinner_Incomplete = ManageInfoLst.wLst.FirstOrDefault().wDinner_Incomplete ?? 0;
+
+
+
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
         private async void LoadMarker() {
             try {
                 this.IsBusy = true;
@@ -799,6 +954,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = false;
             }
         }
+
 
         private async void LoadPlaceIn() {
             try {
@@ -862,6 +1018,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+
+
         public void PreLoad() {
             //UsrID = 1000000124;
             //pYearMth = "201510";
@@ -877,7 +1035,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
 
             LoadAgent();
-            LoadUserInfo();
+            if (IsMember) LoadUserInfo(); else { LoadMangerInfo(); LoadMangerPart2Info(); };
             LoadPlaceIn();
             LoadContact();
             LoadMarker();

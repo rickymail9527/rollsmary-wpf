@@ -181,6 +181,11 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDating, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartDatingView DataContext="{Binding UcMDChartDatingVM}" />
                             </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamCompare, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                <ucMkt:UcMDChartTeamCompareView DataContext="{Binding UcMDChartTeamCompareVM}" />
+
+                            </StackPanel>
                         </StackPanel>
 
                         <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">

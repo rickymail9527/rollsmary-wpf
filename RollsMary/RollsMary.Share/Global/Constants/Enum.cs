@@ -1812,7 +1812,19 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 約會
         /// </summary>
-        Dating
+        Dating,
+        /// <summary>
+        /// 組別比較
+        /// </summary>
+        TeamCompare,
+        /// <summary>
+        /// 組別比較(Ratio)
+        /// </summary>
+        TeamCompareRatio,
+        /// <summary>
+        /// 組別結構
+        /// </summary>
+        TeamStructure
     }
 
     /// <summary>
@@ -2261,6 +2273,55 @@ namespace RollsMary.Share.Global.Constants {
         /// KPI_POINT_LEVEL
         /// </summary>
         KPI_POINT_LEVEL,
+        /// <summary>
+        /// 經理數
+        /// </summary>
+        ManagerCnt,
+        /// <summary>
+        /// 總組別數
+        /// </summary>
+        TeamCnt,
+        /// <summary>
+        /// 代理組
+        /// </summary>
+        AgentGroup,
+        /// <summary>
+        /// 代理-戶口/組
+        /// </summary>
+        AgentGroupWithAgentCnt,
+        /// <summary>
+        /// 代理-組員/組
+        /// </summary>
+        AgentGroupWithMemberCnt,
+        /// <summary>
+        /// 代理-新增戶口
+        /// </summary>
+        AgentGroupNewAgentCnt,
+        /// <summary>
+        /// 代理-流失戶口
+        /// </summary>
+        AgentGroupFlowAgentCnt,
+        /// <summary>
+        /// 玩家組
+        /// </summary>
+        PlayerGroup,
+        /// <summary>
+        /// 玩家-戶口/組
+        /// </summary>
+        PlayerGroupWithAgentCnt,
+        /// <summary>
+        /// 玩家-組員/組
+        /// </summary>
+        PlayerGroupWithMemberCnt,
+        /// <summary>
+        /// 玩家-新增戶口
+        /// </summary>
+        PlayerGroupNewAgentCnt,
+        /// <summary>
+        /// 玩家-流失戶口
+        /// </summary>
+        PlayerGroupFlowAgentCnt,
+
     }
 
     /// <summary>

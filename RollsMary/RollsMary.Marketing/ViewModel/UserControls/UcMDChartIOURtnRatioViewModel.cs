@@ -53,6 +53,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => IOURtnRatioDataLst, ref __IOURtnRatioDataLst, value); }
         }
 
+        //LoadedLst
+        //FilterLst
 
 
         private UcChartXYStackedBarV2ViewModel _UcChartXYBarIOURtnRatioVM;

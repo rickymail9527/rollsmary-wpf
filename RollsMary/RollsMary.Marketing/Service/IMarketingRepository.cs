@@ -67,5 +67,13 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetMDTeamMemberList_MDD_V2Rp> GetMDTeamMemberList_MDD_V2Async(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_TeamCompareRp> GetMD_AgentDataAnalysis_V2_TeamCompareAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDDAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp> GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+
+
     }
 }

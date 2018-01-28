@@ -370,7 +370,7 @@
 
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtMemberInTeamCount}"  Margin="1"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding AgentGroupWithMemberCnt}"  Margin="10,0,0,0"/>
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding PlayerGroupWithMemberCnt}"  Margin="10,0,0,0"/>
                                 </StackPanel>
 
                             </StackPanel>
@@ -493,7 +493,7 @@
                         Margin="1"
                         Style="{StaticResource BorderStyle_MDChart_Rating}" Height="160" VerticalAlignment="Top">
 
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130">
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" />
                             <TextBlock
                                      VerticalAlignment="Bottom"
@@ -501,9 +501,9 @@
                                      Foreground="{Binding KpiTotalColor}"
                                      Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
                                      FontSize="12"
-                                     Margin="0,0,0,-10"
+                                     Margin="10,0,0,-10"
                                      Text="{Binding wStandardTitle, Mode=TwoWay}" TextWrapping="Wrap" />
-                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,10,0,0">
                                 <TextBlock
                                     Foreground="{Binding KpiTotalColor}"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
@@ -520,7 +520,7 @@
                                     Text="{x:Static lang:Lang.cent}" />
                             </StackPanel>
 
-                            <StackPanel Orientation="Vertical" Width="110">
+                            <StackPanel Orientation="Vertical" Width="130" Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,10,0,0">
                                 <TextBlock
                                     VerticalAlignment="Bottom"
                                     HorizontalAlignment="Left"
@@ -530,7 +530,7 @@
                                     Margin="0,0,0,-10"
                                     Text="Bonus" />
 
-                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Visibility="{Binding IsPlusBouns, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,10,0,0">
                                     <TextBlock
                                     VerticalAlignment="Bottom"
                                     Foreground="{Binding KpiBounsColor}"
@@ -556,6 +556,8 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
+                    
+                    
 
                     <Grid Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Grid.ColumnDefinitions>
@@ -868,10 +870,11 @@
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtReturnMRatio}" />
 
                                 <TextBlock
-                                    Foreground="{Binding KpiOnDutyColor}"
+                                    Foreground="#7fedcd"
                                     FontSize="16"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="99%"
+                                    
+                                    Text="{Binding wIOURtnRatio}"
                                     TextDecorations="Underline">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="IOURtnRatio" MouseAction="LeftClick" />
@@ -909,7 +912,7 @@
                                     FontSize="16"
                                     Margin="0,0,0,0"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="99"
+                                    Text="{Binding wMeeting_Complete}"
                                     TextDecorations="Underline"/>
                                 </StackPanel>
                                 
@@ -932,7 +935,7 @@
                                     FontSize="16"
                                     Margin="0,0,0,0"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="99"
+                                    Text="{Binding wMeeting_Incomplete}"
                                     TextDecorations="Underline"/>
                                 </StackPanel>
 
@@ -972,7 +975,7 @@
                                     FontSize="16"
                                     Margin="0,0,0,0"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="99"
+                                    Text="{Binding wDinner_Complete}"
                                     TextDecorations="Underline">
                                         <TextBlock.InputBindings>
                                             <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
@@ -1006,7 +1009,7 @@
                                     FontSize="16"
                                     Margin="0,0,0,0"
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
-                                    Text="99"
+                                    Text="{Binding wDinner_Incomplete}"
                                     TextDecorations="Underline">
                                         <TextBlock.InputBindings>
                                             <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />

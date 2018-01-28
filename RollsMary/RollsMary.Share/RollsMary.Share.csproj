@@ -108,6 +108,7 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureV2ColorOptLst .cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartAgentChangeColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartProductColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartTeamCompareColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />

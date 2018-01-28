@@ -25417,4 +25417,10 @@
   <data name="txtDiningTypeOverview" xml:space="preserve">
     <value>飯局類型概況</value>
   </data>  
+<data name="txtCNYRolling" xml:space="preserve">
+  <value>人民幣轉碼</value>
+</data>
+ <data name="txtTeamStructure" xml:space="preserve">
+  <value>組別結構</value>
+</data>
 </root>

@@ -441,7 +441,6 @@ namespace RollsMary.Marketing.Helpers {
 
 
                     case MDChartGroupType.IOURtnRatio:
-
                         foreach (var item in _dataList) {
 
                             _pieList.Add(new ChartPieModel() {
@@ -627,6 +626,7 @@ namespace RollsMary.Marketing.Helpers {
                         }
                         break;
                     case MDChartGroupType.IOURtnRatio:
+                    case MDChartGroupType.TeamCompareRatio:
                         _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                             wBarValue = Convert.ToInt32(s.wGroupAmtHKD ?? 0),
                             wBarDesc = Convert.ToInt32(s.wGroupAmtHKD ?? 0).ToString(),
@@ -635,6 +635,18 @@ namespace RollsMary.Marketing.Helpers {
                             wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
+
+                    case MDChartGroupType.TeamCompare:
+                        _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
+                            wBarValue = Convert.ToInt32(s.wGroupAmtHKD / 100000000 ?? 0),
+                            wBarDesc = Convert.ToInt32(s.wGroupAmtHKD / 100000000 ?? 0).ToString(),
+                            wArgumentDesc = string.Format("{0}", s.wGroupName),
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
+                        }));
+                        break;
+
+
 
                     default:
                         if (!pIsBar2) {

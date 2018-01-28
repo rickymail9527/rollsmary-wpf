@@ -861,9 +861,11 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_AppointmentRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_ContactRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_CreditRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_NoOfDaysRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_LocationRp.cs" />
@@ -871,6 +873,7 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_AgentChangeRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_PlaceInRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_ProductRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_TeamCompareRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_AchieveRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_AgentRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_ContactRp.cs" />
@@ -886,6 +889,7 @@
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MDDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamRolling_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamTarget_MDMonthlyReportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeam_MDMonthlyReportRp.cs" />
