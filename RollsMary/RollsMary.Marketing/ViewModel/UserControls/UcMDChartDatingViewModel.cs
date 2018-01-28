@@ -44,9 +44,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                     _UcChartXYBarDatingTypeOverviewVM = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtDatingTypeOverview,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor.OrderByDescending(o => o.Key).ToList(),
-                        AxisYTitle = "(" + Lang.txtDatingType + ")",
-                        AxisXTitle = "(" + "戶口數" + ")",
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDatingColor,
+                        AxisXTitle = "(" + Lang.txtDatingType + ")",
+                        AxisYTitle = "(" + "戶口數" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
                         ChartWidth = 1000,
                         ChartHeight = 600
@@ -63,7 +63,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieDatingTypeVM == null) {
                     _UcChartPieDatingTypeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtDatingType,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDatingColor,
                         ChartWidth = 600,
                         ChartHeight = 600,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise

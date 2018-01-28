@@ -63,12 +63,33 @@
                         </dxc:XYDiagram2D.AxisX>
                         <dxc:XYDiagram2D.AxisY>
                             <dxc:AxisY2D TickmarksMinorVisible="False" TickmarksVisible="False">
+                                <dxc:AxisY2D.Title>
+                                    <dxc:AxisTitle VerticalAlignment="Bottom" Alignment="Far" RenderTransformOrigin="0.5,0.5">
+                                        <dxc:AxisTitle.Content>
+                                            <Grid Margin="0,0,-40,-30">
+                                                <Grid.LayoutTransform>
+                                                    <TransformGroup>
+                                                        <ScaleTransform/>
+                                                        <SkewTransform/>
+                                                        <RotateTransform Angle="90"/>
+                                                        <TranslateTransform/>
+                                                    </TransformGroup>
+                                                </Grid.LayoutTransform>
+                                                <StackPanel Orientation="Vertical">
+                                                    <TextBlock Text="{Binding AxisYTitle}" Margin="40,0,-40,0"></TextBlock>
+                                                </StackPanel>
+                                            </Grid>
+                                        </dxc:AxisTitle.Content>
+                                    </dxc:AxisTitle>
+                                </dxc:AxisY2D.Title>
+                                <dxc:AxisY2D.WholeRange>
+                                    <dxc:Range
+                                        MaxValue="{Binding RangeMaxValue}"
+                                        MinValue="0"
+                                        SideMarginsValue="0" />
+                                </dxc:AxisY2D.WholeRange>
                                 <dxc:AxisY2D.Label>
-                                    <dxc:AxisLabel
-                                        Padding="0,0,5,4"
-                                        ElementTemplate="{StaticResource Template_ChartXYBar_ArgumentLabel}"
-                                        Tag="{}{A}"
-                                        TextPattern="{}{A}" />
+                                    <dxc:AxisLabel/>
                                 </dxc:AxisY2D.Label>
                                 <dxc:AxisY2D.NumericOptions>
                                     <dxc:NumericOptions Format="Number" Precision="0" />
@@ -94,9 +115,6 @@
                         </dxc:XYDiagram2D.SeriesTemplate>
                     </dxc:XYDiagram2D>
                 </dxc:ChartControl.Diagram>
-                <dxc:ChartControl.Legend>
-                    <dxc:Legend ReverseItems="True" />
-                </dxc:ChartControl.Legend>
                 <dxc:ChartControl.Titles>
                     <dxc:Title HorizontalAlignment="Center">
                         <dxc:Title.Content>
