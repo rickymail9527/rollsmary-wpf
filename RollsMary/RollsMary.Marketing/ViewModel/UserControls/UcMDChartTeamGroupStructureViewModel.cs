@@ -344,7 +344,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         FilterPieChart(_message.wGroupAgentList);
                     else {
 
-                        SelectedTeamID = Convert.ToInt64(_message.wGroupTypeCode);
+
                         string[] _SelectedTeamID = _message.wGroupTypeCode.Split('_');
                         SelectedTeamID = Convert.ToInt64(_SelectedTeamID[0]);
                         RaisePropertyChanged("SelectedTeamID");
