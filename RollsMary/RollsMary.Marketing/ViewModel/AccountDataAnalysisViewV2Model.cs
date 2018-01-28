@@ -86,6 +86,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private bool _IsMeetingOrDinner = true;
+        public bool IsMeetingOrDinner {
+            get { return _IsMeetingOrDinner; }
+            set {
+                Set(() => IsMeetingOrDinner, ref _IsMeetingOrDinner, value);
+            }
+        }
+
         private bool _IsShowMemberDtl = false;
         public bool IsShowMemberDtl {
             get { return _IsShowMemberDtl; }
@@ -642,6 +650,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartTopInfoVM.IsMember = false;
             IsMember = false;
+            IsMeetingOrDinner = false;
 
             base.Preload();
         }
@@ -1390,6 +1399,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisSecondPage = false;
             FirstPageName = string.Empty;
             SecondPageName = string.Empty;
+
+            IsMeetingOrDinner = IsMember;
         }
 
         private void OnShowPageCommand(object pParam, EventArgs e) {
@@ -1558,10 +1569,14 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadIOURtnRatio(0);
                     break;
                 case "DATING":
+                    IsMeetingOrDinner = true;
                     LoadDating();
+                    LoadAgentList();
                     break;
                 case "DINING":
+                    IsMeetingOrDinner = true;
                     LoadDining();
+                    LoadAgentList();
                     break;
             }
 

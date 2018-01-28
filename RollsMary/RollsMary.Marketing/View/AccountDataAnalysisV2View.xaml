@@ -196,13 +196,13 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel>
-                        <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
                             </StackPanel>
