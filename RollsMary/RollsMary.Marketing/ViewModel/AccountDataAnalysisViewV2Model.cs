@@ -1368,9 +1368,9 @@ namespace RollsMary.Marketing.ViewModel {
             long _usrID = 0;
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtAchievements;
             UcMDChartAchieveVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "", (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0);
-            UcMDChartTeamGroupStructureVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "");
+            //UcMDChartTeamGroupStructureVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "");
             UcMDChartAchieveVM.LoadData();
-            UcMDChartTeamGroupStructureVM.LoadData();
+            //UcMDChartTeamGroupStructureVM.LoadData();
         }
 
         private void LoadMarkerChart() {

@@ -1828,7 +1828,8 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 組別結構
         /// </summary>
-        TeamStructure
+        TeamStructure,
+        MemberSpread
     }
 
     /// <summary>
