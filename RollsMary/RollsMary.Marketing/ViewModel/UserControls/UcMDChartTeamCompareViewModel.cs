@@ -96,7 +96,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.BarChartLst = new List<BarChartVM>();
 
                 if (this.TeamCompareDataLst == null || this.TeamCompareDataLst.Count == 0) {
-                    GetMD_AgentDataAnalysis_V2_TeamCompareRp _u = await __repository.GetMD_AgentDataAnalysis_V2_TeamCompareAsync(__request);
+                    GetMD_AgentDataAnalysis_V2_TeamCompareRp _u = await __repository.GetMD_AgentDataAnalysis_V2_TeamCompareAsync(new GetMD_AgentDataAnalysis_V2Rt {
+                        pLineGrp = __request.pLineGrp,
+                        pRole = __request.pRole,
+                        pTeamRID = __request.pTeamRID,
+                        pUsrRid = __request.pUsrRid,
+                        pYearMonth = __request.pYearMonth
+                    });
 
                     if (_u.msg == "OK" && _u.wLst != null) {
                         TeamCompareDataLst = _u.wLst.ToList();

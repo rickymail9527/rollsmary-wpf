@@ -11,6 +11,7 @@ using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
     public class UcMDChartDatingViewModel : ViewModelBase {
@@ -88,11 +89,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             };
         }
 
-        public void LoadData() {
-            LoadDating();
+        public async Task LoadData() {
+            await LoadDating();
         }
 
-        private async void LoadDating() {
+        private async Task LoadDating() {
             if (__request == null)
                 return;
 

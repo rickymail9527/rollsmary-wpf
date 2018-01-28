@@ -152,7 +152,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAgentChange,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 430,
+                        ChartWidth = 600,
                         ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
@@ -242,7 +242,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         agentList.Add(new Share.Models.Chart.ChartXYBarModel() {
                             wArgumentDesc = item.wFirstGroupName,
                             wBarValue = item.wGroupAgentCnt ?? 0,
-                            wGroupTypeCode = item.wFirstGroupCode,
+                            wGroupTypeCode = item.wFirstGroupCode + "_" + MDChartGroupType.TeamStructure.ToString(),
                             wBarDesc = item.wGroupAgentCnt?.ToString(),
 
 
@@ -251,7 +251,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         playerList.Add(new Share.Models.Chart.ChartXYBarModel() {
                             wArgumentDesc = item.wFirstGroupName,
                             wBarValue = item.wGroupAgentCnt ?? 0,
-                            wGroupTypeCode = item.wFirstGroupCode,
+                            wGroupTypeCode = item.wFirstGroupCode + "_" + MDChartGroupType.TeamStructure.ToString(),
                             wBarDesc = item.wGroupAgentCnt?.ToString(),
 
                         });
@@ -338,19 +338,24 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
-            if (Type != null) {
-                if (Type != "")
-                    FilterPieChart(_message.wGroupAgentList);
-                else {
-                    try {
+            try {
+                if (Type != null && _message.wGroupTypeCode.Contains(MDChartGroupType.TeamStructure.ToString())) {
+                    if (Type != "")
+                        FilterPieChart(_message.wGroupAgentList);
+                    else {
+
                         SelectedTeamID = Convert.ToInt64(_message.wGroupTypeCode);
+                        string[] _SelectedTeamID = _message.wGroupTypeCode.Split('_');
+                        SelectedTeamID = Convert.ToInt64(_SelectedTeamID[0]);
                         RaisePropertyChanged("SelectedTeamID");
-                        //OnSelectChart?.Invoke(sender, e);
-                    } catch (Exception) {
 
                     }
- 
+
+
                 }
+            } catch (Exception ex) {
+
+
             }
 
 

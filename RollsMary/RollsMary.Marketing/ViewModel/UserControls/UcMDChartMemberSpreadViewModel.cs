@@ -10,6 +10,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Media;
@@ -75,8 +76,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYBarAccountStructureVM = new UcChartXYStackedBarV2ViewModel() {
                         ChartTitle = Lang.txtMemberAccountSpread,
                         ColorOptList = _color,
-                        AxisYTitle = "(" + Lang.global_txtYearMth + ")",
-                        AxisXTitle = "(" + "%" + ")",
+                        AxisYTitle = "(" + Lang.txtPlaceInAgentCnt + ")",
+                        AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
                         //ChartHeight = 500,
                         ChartWidth = 520,
@@ -100,8 +101,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAgentChangeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMemberAccountStructureSpread,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 430,
-                        ChartHeight = 430,
+                        ChartWidth = 600,
+                        ChartHeight = 600,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -142,11 +143,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 PieChartList = new List<GetMD_AgentDataAnalysisV2Result>();
 
                 GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(__request);
-
+                List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> _list = new List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult>();
                 if (_u.msg == "OK" && _u.wLst != null) {
-                    ManageAccountLst = _u.wLst.ToList();
+                    foreach (var item in _u.wLst.ToList()) {
+                        var clone = (GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult)RollsMary.Share.Utils.CloneObject(item);
+                        _list.Add(clone);
+                    }
+                    ManageAccountLst = _list.ToList();
                     LoadBarCharList(ManageAccountLst);
-                    LoadPieCharList(ManageAccountLst);
+                    LoadPieCharList(0);
+
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
@@ -181,7 +187,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     wGroupCode = item.wUsrId,
                     wGroupName = item.wUsrName,
                     wGroupAgentCnt = item.wAgentCnt,
-                    wGroupType = "MemberSpread",
+                    wGroupType = MDChartGroupType.MemberSpread.ToString(),
 
 
                 });
@@ -196,29 +202,34 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         }
 
-        private void LoadPieCharList(List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> pManageAccountLst) {
+        private void LoadPieCharList(long pUsrId) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
-            int _TotalCnt = 0;
+            decimal _TotalCnt = 0;
+            List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult> _list = new List<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureResult>();
+            _list = ManageAccountLst.Where(x => x.wSecondGroupCode == pUsrId.ToString() || pUsrId == 0).ToList();
 
             PieChartList = new List<GetMD_AgentDataAnalysisV2Result>();
-            _TotalCnt = pManageAccountLst.Sum(x => x.wGroupAgentCnt) ?? 0;
+            _TotalCnt = _list.Sum(x => x.wGroupAgentCnt) ?? 0;
 
             var wFirstGroupCodeLst = ManageAccountLst.Select(x => x.wFirstGroupCode).Distinct();
 
 
             foreach (var item in wFirstGroupCodeLst) {
-                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
-                    wGroupType = "MemberSpread",
-                    wGroupCode = ManageAccountLst.Where(x => x.wFirstGroupCode == item).FirstOrDefault().wSecondGroupCode,
-                    wGroupName = ManageAccountLst.Where(x => x.wFirstGroupCode == item).FirstOrDefault().wFirstGroupName,
-                    wGroupAgentCnt = ManageAccountLst.Where(x => x.wFirstGroupCode == item).Sum(x => x.wGroupAgentCnt) ?? 0,
-                    wGroupPercent = _TotalCnt > 0 ? ((ManageAccountLst.Where(x => x.wFirstGroupCode == item).Sum(x => x.wGroupAgentCnt) ?? 0) / _TotalCnt * 100) : 0
+                if (item != "NOGROUP") {
+                    decimal _AgentCnt = Convert.ToInt32(ManageAccountLst.Where(x => x.wFirstGroupCode == item).Sum(x => x.wGroupAgentCnt) ?? 0);
+                    decimal _percent = _AgentCnt > 0 && _TotalCnt > 0 ? (_AgentCnt / _TotalCnt) * 100 : 0;
+                    _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                        wGroupType = "MemberSpread",
+                        wGroupCode = _list.Where(x => x.wFirstGroupCode == item).FirstOrDefault().wSecondGroupCode,
+                        wGroupName = _list.Where(x => x.wFirstGroupCode == item).FirstOrDefault().wFirstGroupName,
+                        wGroupAgentCnt = Convert.ToInt32(_AgentCnt),
+                        wGroupPercent = _percent
 
-                });
+                    });
+                }
+
+
             }
-
-
-
 
 
             PieChartList = _rtn;
@@ -236,9 +247,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
-            int a = 0;
-            if (this.ManageAccountLst != null && ManageAccountLst.Count > 0 && int.TryParse(_message.wGroupTypeCode, out a))
-                LoadPieCharList(ManageAccountLst.Where(x => x.wSecondGroupCode == _message.wGroupTypeCode).ToList());
+            if (_message.wGroupTypeCode.Contains(MDChartGroupType.MemberSpread.ToString())) {
+                //int a = 0;
+                //if (int.TryParse(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), ""), out a))
+                LoadPieCharList(Convert.ToInt64(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), "")));
+            }
         }
 
 
