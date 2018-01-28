@@ -126,9 +126,9 @@
                     <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                 </StackPanel>
                 <DataGrid            
-                            MinWidth="1500"
+                            
                             Height="500"
-                            HorizontalAlignment="Left"
+                            HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"

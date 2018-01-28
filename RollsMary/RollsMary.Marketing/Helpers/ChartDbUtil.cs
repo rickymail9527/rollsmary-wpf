@@ -710,20 +710,18 @@ namespace RollsMary.Marketing.Helpers {
 
 
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_Y.wGroupAgentCnt / (decimal)_sumOfAgent;
-                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
-                        _Item_Y.wFirstGroupName, _Item_Y.wGroupAgentCnt ?? 0,
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}",
+                        _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
-                        Lang.txtMDChartTeamAgent, _sumOfAgent,
-                        Lang.txtMDChartTeamAgentRatio, _sumOfAgent / _totalAgent);
+                        Lang.txtMDChartTeamAgent, _sumOfAgent);
                     _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupName + _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentList));
 
 
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_N.wGroupAgentCnt / (decimal)_sumOfAgent;
-                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}\n{6}: {7:P0}",
-                        _Item_N.wFirstGroupName, _Item_N.wGroupAgentCnt ?? 0,
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}",
+                        _Item_N.wSecondGroupName, _Item_N.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
-                        Lang.txtMDChartTeamAgent, _sumOfAgent,
-                        Lang.txtMDChartTeamAgentRatio, _sumOfAgent / _totalAgent);
+                        Lang.txtMDChartTeamAgent, _sumOfAgent);
                     _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wSecondGroupName, _Item_N.wGroupAgentList));
 
                 }

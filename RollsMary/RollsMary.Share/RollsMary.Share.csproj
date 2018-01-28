@@ -1419,6 +1419,12 @@
   <ItemGroup>
     <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg_hover.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_main_achieve_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_contact_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_marker_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_placein_over.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

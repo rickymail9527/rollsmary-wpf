@@ -188,7 +188,6 @@
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
         </Style.Triggers>
-
     </Style>
     <!--  md_chart_top_newcnt.png  -->
     <Style x:Key="BorderStyle_MDChart_TopNewCnt" TargetType="Border">
@@ -202,7 +201,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_top_newcnt_bg.png" />
             </Setter.Value>
         </Setter>
-        <Style.Triggers>
+        <!--<Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background">
                     <Setter.Value>
@@ -211,7 +210,7 @@
                 </Setter>
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
-        </Style.Triggers>
+        </Style.Triggers>-->
 
     </Style>
 
@@ -253,7 +252,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg.png" />
             </Setter.Value>
         </Setter>
-        <Style.Triggers>
+        <!--<Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background">
                     <Setter.Value>
@@ -262,7 +261,7 @@
                 </Setter>
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
-        </Style.Triggers>
+        </Style.Triggers>-->
     </Style>
 
     <Style x:Key="BorderStyle_MDChart_Rating" TargetType="Border">
