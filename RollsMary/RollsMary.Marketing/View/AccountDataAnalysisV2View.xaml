@@ -106,9 +106,8 @@
                     Margin="1,0,1,0"
                     Command="{Binding RightBarClickCommand}"
                     DockPanel.Dock="Right"
-                    Style="{StaticResource ButtonStyle_PlaceShowCRM}" 
-                    Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}"
-                    />
+                    Style="{StaticResource ButtonStyle_PlaceShowCRM}"
+                    Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}" />
             </StackPanel>
         </DockPanel>
 
@@ -213,7 +212,7 @@
                     </StackPanel>
 
                     <StackPanel>
-                        <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
                             </StackPanel>
@@ -222,7 +221,7 @@
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
-                    
+
 
 
                     <!--  Trip UC  -->
