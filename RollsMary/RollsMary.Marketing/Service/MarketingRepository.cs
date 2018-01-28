@@ -824,5 +824,29 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp> GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp> GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

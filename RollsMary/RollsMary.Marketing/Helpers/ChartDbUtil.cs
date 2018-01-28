@@ -464,7 +464,7 @@ namespace RollsMary.Marketing.Helpers {
                         break;
 
                     case MDChartGroupType.Dating:
-                    case MDChartGroupType.Dining:
+                    case MDChartGroupType.Dinner:
                         foreach (var item in _dataList) {
 
                             _pieList.Add(new ChartPieModel() {
@@ -481,6 +481,29 @@ namespace RollsMary.Marketing.Helpers {
                         }
 
                         break;
+                    case MDChartGroupType.MemberSpread:
+                        foreach (var item in _dataList) {
+
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = item.wGroupPercent,
+                                wPointName = item.wGroupName,
+                                wSubDesc = string.Format("{0}{1}" + Environment.NewLine + "{2:P0},",
+                                                                                 item.wGroupAgentCnt,
+                                                                                 Lang.wGroupAgentCnt,
+                                                                                  _percentValue.ToString(ConstantString.STR_AMT_FORMAT_TWO)
+                                                                                  ),
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList
+
+
+
+                            });
+
+
+                        }
+
+                        break;
+
 
                     default:
                         switch (pPercentBy) {
@@ -662,6 +685,15 @@ namespace RollsMary.Marketing.Helpers {
                             //wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;
+                    case MDChartGroupType.MemberSpread:
+                        _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
+                            wBarValue = s.wGroupAgentCnt ?? 0,
+                            wBarDesc = (s.wGroupAgentCnt ?? 0).ToString(),
+                            wArgumentDesc = string.Format("{0}", s.wGroupName),
+                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupAgentList = (s.wGroupCode ?? "")
+                        }));
+                        break;
 
 
 
@@ -720,6 +752,49 @@ namespace RollsMary.Marketing.Helpers {
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_N.wGroupAgentCnt / (decimal)_sumOfAgent;
                     _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}",
                         _Item_N.wSecondGroupName, _Item_N.wGroupAgentCnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _sumOfAgent);
+                    _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wSecondGroupName, _Item_N.wGroupAgentList));
+
+                }
+            } else if (pDataList is List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>) {
+
+                var _tempList = pDataList as List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>;
+                string _barDesc = string.Empty;
+                int? _totalAgent = _tempList.Sum(x => x.wGroupAgentCnt);
+                int? _sumOfAgent = 0;
+                decimal _ratio = 0;
+
+
+                //因為介面要每行唔同色..所以先加所有TYPE..
+                foreach (var ColorGrp in _tempList.Where(q => q.wSecondGroupCode == "Y").GroupBy(g => g.wFirstGroupCode)) {
+                    _barDataList.Add(GetNewChartXYBar(0, "", "", ColorGrp.FirstOrDefault().wFirstGroupName + ColorGrp.FirstOrDefault().wSecondGroupName, ""));
+                }
+                _barDataList.Add(GetNewChartXYBar(0, "", "", _tempList.Where(q => q.wSecondGroupCode == "N").Select(s => s.wSecondGroupName).FirstOrDefault(), ""));
+
+
+                foreach (var firstGroup in _tempList.GroupBy(g => g.wFirstGroupCode)) { //Group by wFirstGroupCode (即棒形圖X軸上的每一條Bar為1 group)
+                                                                                        // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有飯局, 沒有飯局)
+
+
+                    GetMD_AgentDataAnalysis_V2_Manage_DinnerResult _Item_Y = firstGroup.Where(q => q.wSecondGroupCode == "Y").FirstOrDefault();
+                    GetMD_AgentDataAnalysis_V2_Manage_DinnerResult _Item_N = firstGroup.Where(q => q.wSecondGroupCode == "N").FirstOrDefault();
+
+
+                    _sumOfAgent = firstGroup.Sum(x => x.wGroupAgentCnt) ?? 0;
+
+
+                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_Y.wGroupAgentCnt / (decimal)_sumOfAgent;
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}",
+                        _Item_Y.wFirstGroupName, _Item_Y.wGroupAgentCnt ?? 0,
+                        Lang.txtMDChartTeamIndividualRatio, _ratio,
+                        Lang.txtMDChartTeamAgent, _sumOfAgent);
+                    _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupName + _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentList));
+
+
+                    _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_N.wGroupAgentCnt / (decimal)_sumOfAgent;
+                    _barDesc = string.Format("{0}: {1}\n{2}: {3:P0}\n{4}: {5}",
+                        _Item_N.wFirstGroupName, _Item_N.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent);
                     _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wSecondGroupName, _Item_N.wGroupAgentList));

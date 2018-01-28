@@ -180,6 +180,7 @@
     <Compile Include="ViewModel\UserControls\UcMDChartIOURtnRatioViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartLocationViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartMarkerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartMemberSpreadViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartNoOfDaysViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartPlaceInViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartProductViewModel.cs" />
@@ -258,6 +259,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcMDChartMarkerView.xaml.cs">
       <DependentUpon>UcMDChartMarkerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartMemberSpreadView.xaml.cs">
+      <DependentUpon>UcMDChartMemberSpreadView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcMDChartNoOfDaysView.xaml.cs">
       <DependentUpon>UcMDChartNoOfDaysView.xaml</DependentUpon>
@@ -609,6 +613,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcMDChartMarkerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartMemberSpreadView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

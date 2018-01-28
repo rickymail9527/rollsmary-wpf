@@ -185,7 +185,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtNewCreditM,
                 wGroupAmtHKD = pList.wTtlIOU,
                 wGroupAgentCnt = pList.wIOUAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? pList.wIOUAgentCnt ?? 0 / _TotalCnt : 0
+                wGroupPercent = _TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0
 
             });
 
@@ -195,7 +195,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtcurMthRtnM,
                 wGroupAmtHKD = pList.wTtlRTN,
                 wGroupAgentCnt = pList.wRtnAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? pList.wRtnAgentCnt ?? 0 / _TotalCnt : 0
+                wGroupPercent = _TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0
 
             });
 
@@ -205,7 +205,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.global_optMarker_M,
                 wGroupAmtHKD = pList.wTtlRealOutStanding_OD,
                 wGroupAgentCnt = pList.wODAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? pList.wODAgentCnt ?? 0 / _TotalCnt : 0
+                wGroupPercent = _TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0
 
             });
 
@@ -215,7 +215,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtNonExpiredMarker,
                 wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD,
                 wGroupAgentCnt = pList.wNOODAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? pList.wNOODAgentCnt ?? 0 / _TotalCnt : 0
+                wGroupPercent = _TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0
 
             });
 

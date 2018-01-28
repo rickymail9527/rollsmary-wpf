@@ -30,7 +30,11 @@
 
         <!--  Top  -->
 
-        <ScrollViewer HorizontalAlignment="Stretch" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
+        <ScrollViewer
+            HorizontalAlignment="Stretch"
+            DockPanel.Dock="Top"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
             <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
         </ScrollViewer>
 
@@ -117,13 +121,11 @@
         </DockPanel>
         <!--  CRM Bar  -->
         <ScrollViewer
-                    HorizontalAlignment="Right"
-                    DockPanel.Dock="Right"
-                    HorizontalScrollBarVisibility="Disabled"
-                    VerticalScrollBarVisibility="Auto"
-                    
-                    Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}"
-                >
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Right"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
 
             <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Right" DataContext="{Binding UcCRMRightBarVM}" />
         </ScrollViewer>
@@ -133,7 +135,10 @@
 
 
 
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"  DockPanel.Dock="Left" >
+            <ScrollViewer
+                DockPanel.Dock="Left"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
                     <!--  Main Chart & Tracking  -->
@@ -183,14 +188,26 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDating, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartDatingView DataContext="{Binding UcMDChartDatingVM}" />
                             </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDining, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartDiningView DataContext="{Binding UcMDChartDiningVM}" />
+                            </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamCompare, Converter={StaticResource BoolToVisibilityConverter}}">
 
                                 <ucMkt:UcMDChartTeamCompareView DataContext="{Binding UcMDChartTeamCompareVM}" />
 
                             </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamStructure, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMemberSpread, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartMemberSpreadView DataContext="{Binding UcMDChartMemberSpreadVM}" />
+                            </StackPanel>
+
+
                         </StackPanel>
 
-                        <StackPanel Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
                     </StackPanel>
@@ -198,18 +215,21 @@
                     <StackPanel>
                         <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                             <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                                <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}"/>
+                                <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
+                    
+
 
                     <!--  Trip UC  -->
-                    <ScrollViewer Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}"
-                                HorizontalScrollBarVisibility="Auto"
-                                VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                         <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
 
                     </ScrollViewer>

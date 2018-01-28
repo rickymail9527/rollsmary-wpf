@@ -1814,9 +1814,9 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         Dating,
         /// <summary>
-        /// 約會
+        /// 飯局
         /// </summary>
-        Dining,
+        Dinner,
         /// <summary>
         /// 組別比較
         /// </summary>
@@ -1828,7 +1828,8 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 組別結構
         /// </summary>
-        TeamStructure
+        TeamStructure,
+        MemberSpread
     }
 
     /// <summary>
