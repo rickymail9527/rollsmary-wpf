@@ -24,17 +24,17 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDChartDatingViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDChartDiningViewModel>(TypeKey);
             GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
 
         private IMarketingRepository __repository = new MarketingRepository();
         private GetMD_AgentDataAnalysis_V2Rt __request;
 
-        private List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> __DinnerDataLst;
-        public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> DinnerDataLst {
-            get { return __DinnerDataLst; }
-            set { Set(() => DinnerDataLst, ref __DinnerDataLst, value); }
+        private List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> __resultList;
+        public List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> ResultList {
+            get { return __resultList; }
+            set { Set(() => ResultList, ref __resultList, value); }
         }
 
         private UcChartXYStackedVerticalViewModel _UcChartXYBarDinnerTypeOverviewVM;
@@ -43,10 +43,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartXYBarDinnerTypeOverviewVM == null) {
 
                     _UcChartXYBarDinnerTypeOverviewVM = new UcChartXYStackedVerticalViewModel() {
-                        ChartTitle = Lang.txtDatingTypeOverview,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        AxisYTitle = "(" + Lang.txtDatingType + ")",
-                        AxisXTitle = "(" + "位" + ")",
+                        ChartTitle = Lang.txtDiningTypeOverview,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDiningColor,
+                        AxisXTitle = "(" + Lang.txtDiningType + ")",
+                        AxisYTitle = "(" + "飯局數" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
                     };
                 }
@@ -60,9 +60,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get {
                 if (_UcChartPieDinnerTypeVM == null) {
                     _UcChartPieDinnerTypeVM = new UcChartPieViewModel() {
-                        ChartTitle = Lang.txtDatingType,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 430,
+                        ChartTitle = Lang.txtDiningType,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDiningColor,
+                        ChartWidth = 1000,
                         ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
@@ -72,7 +72,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.UCMDCHARTDATING;
+            FunctionCd = ViewModelCode.UCMDCHARTDINING;
             LoadRegisterData();
             base.Set_ViewModel();
         }
@@ -87,22 +87,22 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         public void LoadData() {
-            LoadDating();
+            LoadDining();
         }
 
-        private async void LoadDating() {
+        private async void LoadDining() {
             if (__request == null)
                 return;
 
             try {
                 IsBusy = true;
                 GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(__request);
-                DinnerDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
+                ResultList = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
                 if (_u.msg == "OK" && _u.wLst != null) {
-                    DinnerDataLst = _u.wLst.ToList();
+                    ResultList = _u.wLst.ToList();
 
-                    UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DinnerDataLst, MDChartGroupType.Dating);
-                    //UcChartXYBarDatingTypeOverviewVM.HorizontalBar = false;
+                    UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.Dinner);
+                    LoadPieChart(ResultList);
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
@@ -114,7 +114,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        private void LoadPieChar(List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> pList) {
+        private void LoadPieChart(List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
 
             decimal totAgentCnt = pList.Sum(s => s.wGroupAgentCnt).Value;
@@ -126,8 +126,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = (pList.Where(s => s.wFirstGroupCode == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Rolling100M").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Rolling100M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
 
                     });
                 }
@@ -138,8 +138,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Credit500M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = (pList.Where(s => s.wFirstGroupCode == "Credit500M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -149,8 +149,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = (pList.Where(s => s.wFirstGroupCode == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -160,8 +160,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = (pList.Where(s => s.wFirstGroupCode == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -171,14 +171,14 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = (pList.Where(s => s.wFirstGroupCode == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
             }
 
-            List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.Dining, MDChartGroupPercentBy.GroupAgentCnt, true);
+            List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.Dinner, MDChartGroupPercentBy.GroupAgentCnt, true);
             UcChartPieDinnerTypeVM.PieDataList = _DataList;
         }
 
@@ -189,8 +189,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             int a = 0;
-            //if (this.DatingDataLst != null && DatingDataLst.Count > 0 && int.TryParse(_message.wGroupTypeCode, out a))
-            //    LoadPieCharList(DatingDataLst.Where(x => x.wYearMth == _message.wGroupTypeCode).FirstOrDefault());
+            //if (this.DiningDataLst != null && DiningDataLst.Count > 0 && int.TryParse(_message.wGroupTypeCode, out a))
+            //    LoadPieCharList(DiningDataLst.Where(x => x.wYearMth == _message.wGroupTypeCode).FirstOrDefault());
         }
 
     }

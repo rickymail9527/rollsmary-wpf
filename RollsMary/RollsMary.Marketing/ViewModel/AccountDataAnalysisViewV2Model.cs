@@ -234,6 +234,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisTeamCompare, ref __VisTeamCompare, value); }
         }
 
+        private bool __VisDining = false;
+        public bool VisDining {
+            get { return __VisDining; }
+            set { Set(() => VisDining, ref __VisDining, value); }
+        }
+
         private string __role;
         public string Role {
             get { return __role; }
@@ -557,6 +563,17 @@ namespace RollsMary.Marketing.ViewModel {
             }
             set { Set(() => UcMDChartTeamCompareVM, ref _UcMDChartTeamCompareVM, value); }
 
+        }
+
+        private UcMDChartDiningViewModel _UcMDChartDiningVM;
+        public UcMDChartDiningViewModel UcMDChartDiningVM {
+            get {
+                if (_UcMDChartDiningVM == null) {
+                    _UcMDChartDiningVM = new UcMDChartDiningViewModel();
+                }
+                return _UcMDChartDiningVM;
+            }
+            set { Set(() => UcMDChartDiningVM, ref _UcMDChartDiningVM, value); }
         }
 
 
@@ -1324,6 +1341,26 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
         }
 
+        private void LoadDining() {
+            long _usrID = 0;
+            long _TeamId = 0;
+            VisDining = true;
+            VisFirstPage = true;
+            FirstPageName = "(" + (_spvm.UcList2VM.Title ?? "") + ")" + Lang.txtDinner;
+            FirstPageLocation = MDChartGroupType.Dinner;
+
+            if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
+
+            UcMDChartDiningVM = new UcMDChartDiningViewModel();
+
+            _usrID = 10000000010060;
+            _TeamId = 10000000010039;
+
+            UcMDChartDiningVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+                                        LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "");
+            UcMDChartDiningVM.LoadData();
+        }
+
         void ResetUI() {
             //Visibility of chart beginning
             VisAchieve = Visibility.Collapsed;
@@ -1339,6 +1376,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisAppointment = false;
             VisIOURtnRatio = false;
             VisDating = false;
+            VisDining = false;
             //Visibility of chart ending
 
             //Visibility of chart/trip tracking beginning
@@ -1522,6 +1560,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "DATING":
                     LoadDating();
                     break;
+                case "DINING":
+                    LoadDining();
+                    break;
             }
 
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
@@ -1595,6 +1636,9 @@ namespace RollsMary.Marketing.ViewModel {
             }
             if (_UcMDChartAppointmentVM != null) {
                 _UcMDChartAppointmentVM.Cleanup();
+            }
+            if (_UcMDChartDiningVM != null) {
+                _UcMDChartDiningVM.Cleanup();
             }
         }
         #endregion "private function"
