@@ -687,7 +687,8 @@ namespace RollsMary.Marketing.ViewModel {
 
             ResetUI();
             LoadTopInfoData();
-            LoadAgentList();
+            if (IsMember)
+                LoadAgentList();
             LoadTeamList();
             LoadAccountStructure();
         }
@@ -1600,7 +1601,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             }
 
-            if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
+            if (IsMember && pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 LoadAgentList();
         }
 
