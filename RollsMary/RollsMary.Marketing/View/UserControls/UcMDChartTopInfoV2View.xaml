@@ -333,8 +333,9 @@
                         </Border>
                     </StackPanel>
 
+                    <!--Leader Player Grp-->
                     <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <Border Height="110" Width="120" Margin="1">
+                        <Border Height="108" Width="120" Margin="1">
                             <Border.Style>
                                 <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
                                     <Setter Property="Background" Value="#b8ae91"/>
@@ -358,7 +359,7 @@
                                 <Border
                                 Width="100"
                                 Height="3"
-                                Margin="0,5,0,0"
+                                Margin="0,2,0,0"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Top"
                                 Background="#968d73" />
@@ -409,8 +410,9 @@
 
                     </StackPanel>
 
+                    <!--Leader Agent Grp-->
                     <StackPanel Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <Border Height="110" Width="120" Margin="1">
+                        <Border Height="108" Width="120" Margin="1">
                             <Border.Style>
                                 <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_MDChart_Rating}">
                                     <Setter Property="Background" Value="#968cd5"/>
@@ -433,7 +435,7 @@
                                 <Border
                                 Width="100"
                                 Height="3"
-                                Margin="0,5,0,0"
+                                Margin="0,2,0,0"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Top"
                                 Background="#7c73b7" />
@@ -491,7 +493,7 @@
                         
                         Width="134"
                         Margin="1"
-                        Style="{StaticResource BorderStyle_MDChart_Rating}" Height="160" VerticalAlignment="Top">
+                        Style="{StaticResource BorderStyle_MDChart_Rating}" Height="158" VerticalAlignment="Top">
 
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="130">
                             <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtPerformanceRating}" />
@@ -558,7 +560,7 @@
                     </Border>
                     
                     
-
+                    <!--Member -->
                     <Grid Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
@@ -846,6 +848,7 @@
                     </Grid>
 
 
+                    <!--Leader 收帳/總批-->
                     <Grid Visibility="{Binding IsMember, Converter={StaticResource InverseBoolToVisibilityConverter}}" >
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
@@ -966,9 +969,7 @@
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{x:Static lang:Lang.wCompleted}"
                                    >
-                                        <TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
-                                        </TextBlock.InputBindings>
+
                                     </TextBlock>
                                     <TextBlock
                                     Foreground="#7fedcd"
@@ -977,9 +978,7 @@
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding wDinner_Complete}"
                                     TextDecorations="Underline">
-                                        <TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
-                                        </TextBlock.InputBindings>
+
                                     </TextBlock>
 
 
@@ -992,7 +991,6 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Top"
                                 Background="#bfbdb9" />
-
                                 <StackPanel>
                                     <TextBlock
                                     Foreground="#c15113"
@@ -1000,9 +998,7 @@
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{x:Static lang:Lang.txtInComplete}"
                                    >
-                                        <TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
-                                        </TextBlock.InputBindings>
+    
                                     </TextBlock>
                                     <TextBlock
                                     Foreground="#c15113"
@@ -1011,9 +1007,6 @@
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{Binding wDinner_Incomplete}"
                                     TextDecorations="Underline">
-                                        <TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding SelectGroupTabCommand}" CommandParameter="RATIO" MouseAction="LeftClick" />
-                                        </TextBlock.InputBindings>
                                     </TextBlock>
 
 
@@ -1023,7 +1016,7 @@
                             <Border.InputBindings>
                                 <MouseBinding
                                     Command="{Binding SelectGroupTabCommand}"
-                                    CommandParameter="PRODUCT"
+                                    CommandParameter="DINING"
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
@@ -1192,11 +1185,12 @@
 
                     </Grid>
 
+                    <!--  業績  -->
                     <Border
                         Width="240"
                         Height="158"
                         Style="{StaticResource BorderStyle_MDChart_MainAchieve}">
-                        <!--  業績  -->
+                        
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
@@ -1287,11 +1281,12 @@
                         </Border.InputBindings>
                     </Border>
 
+                    <!--  入場  -->
                     <Border
                         Width="240"
                         Height="158"
                         Style="{StaticResource BorderStyle_MDChart_MainPlaceIn}">
-                        <!--  入場  -->
+                        
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
@@ -1356,11 +1351,13 @@
                                 MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
+
+                    <!--  接觸  -->
                     <Border
                         Width="240"
                         Height="158"
                         Style="{StaticResource BorderStyle_MDChart_MainContact}">
-                        <!--  接觸  -->
+                        
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />
@@ -1440,11 +1437,13 @@
                                 MouseAction="LeftClick" />
                         </Border.InputBindings>
                     </Border>
+
+                    <!--  總Marker  -->
                     <Border
                         Width="240"
                         Height="158"
                         Style="{StaticResource BorderStyle_MDChart_MainMarker}">
-                        <!--  總Marker  -->
+                        
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="240" />

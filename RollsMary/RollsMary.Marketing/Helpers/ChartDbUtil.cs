@@ -463,7 +463,24 @@ namespace RollsMary.Marketing.Helpers {
 
                         break;
 
+                    case MDChartGroupType.Dating:
+                    case MDChartGroupType.Dining:
+                        foreach (var item in _dataList) {
 
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = item.wGroupPercent,
+                                wPointName = wrapstring(item.wGroupName),
+                                wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
+                                    "%",
+                                    item.wGroupAgentCnt,
+                                    Lang.wGroupAgentCnt),
+                                wGroupTypeCode = pGroupType + item.wGroupCode
+
+                            });
+
+                        }
+
+                        break;
 
                     default:
                         switch (pPercentBy) {
@@ -672,7 +689,7 @@ namespace RollsMary.Marketing.Helpers {
                 int? _sumOfAgent = 0;
                 decimal _ratio = 0;
                 foreach (var firstGroup in _tempList.GroupBy(g => g.wFirstGroupCode)) { //Group by wFirstGroupCode (即棒形圖X軸上的每一條Bar為1 group)
-                    foreach (var group in firstGroup.GroupBy(g => g.wSecondGroupCode)) { // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有約見, 沒有約見)
+                    foreach (var group in firstGroup.OrderByDescending(o => o.wSecondGroupCode).GroupBy(g => g.wSecondGroupCode)) { // Group by wSecondGroupCode (多截棍的每一截為1 group, -->這裡是 有約見, 沒有約見)
                         _sumOfAgent = firstGroup.Sum(x => x.wGroupAgentCnt) ?? 0;
                         foreach (var item in group) {
                             _ratio = _sumOfAgent == 0 ? 0 : (decimal)item.wGroupAgentCnt / (decimal)_sumOfAgent;
@@ -681,7 +698,7 @@ namespace RollsMary.Marketing.Helpers {
                                 Lang.txtMDChartTeamIndividualRatio, _ratio,
                                 Lang.txtMDChartTeamAgent, _sumOfAgent,
                                 Lang.txtMDChartTeamAgentRatio, _sumOfAgent / _totalAgent);
-                            _barDataList.Add(GetNewChartXYBar(item.wGroupAgentCnt ?? 0, _barDesc, item.wFirstGroupName, item.wSecondGroupName, item.wGroupAgentList));
+                            _barDataList.Add(GetNewChartXYBar(item.wGroupAgentCnt ?? 0, _barDesc, wrapstring(item.wFirstGroupName), item.wSecondGroupName, item.wGroupAgentList));
                         }
                     }
                 }
@@ -878,6 +895,18 @@ namespace RollsMary.Marketing.Helpers {
         private static List<GetMD_AgentDataAnalysisResult> ConvertV2ModelToGetMD_AgentDataAnalysis<T>(List<T> pDataList) {
             List<GetMD_AgentDataAnalysisResult> _rtnList = new List<GetMD_AgentDataAnalysisResult>();
             return _rtnList;
+        }
+        private static string wrapstring(string pStr) {
+            if (!string.IsNullOrEmpty(pStr)) {
+                int _AddCheck = 7;
+                for (int i = 0; i < pStr.Length; i++) {
+                    if (i == _AddCheck) {
+                        pStr = pStr.Insert(_AddCheck, "\n");
+                        _AddCheck = _AddCheck + 9;
+                    }
+                }
+            }
+            return pStr;
         }
     }
 }

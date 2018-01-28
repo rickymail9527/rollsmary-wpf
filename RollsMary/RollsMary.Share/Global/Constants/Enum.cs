@@ -1814,6 +1814,10 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         Dating,
         /// <summary>
+        /// 約會
+        /// </summary>
+        Dining,
+        /// <summary>
         /// 組別比較
         /// </summary>
         TeamCompare,

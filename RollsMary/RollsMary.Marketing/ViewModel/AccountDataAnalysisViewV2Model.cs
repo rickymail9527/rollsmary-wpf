@@ -647,6 +647,7 @@ namespace RollsMary.Marketing.ViewModel {
                 _spvm.ShowShortSearchPanel();
             }
 
+            ResetUI();
             LoadTopInfoData();
             LoadAgentList();
             LoadTeamList();

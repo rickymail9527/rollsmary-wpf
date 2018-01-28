@@ -28,6 +28,8 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColor.Add(new Option() { Key = "4", Title = "#17B498", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#17B498")), wDescr = "17B498 淺藍綠" });
             __lstColor.Add(new Option() { Key = "5", Title = "#2CA4DE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#2CA4DE")), wDescr = "2CA4DE 淺藍" });
             __lstColor.Add(new Option() { Key = "6", Title = "#F56023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#F56023")), wDescr = "F56023 紅橘" });
+            __lstColor.Add(new Option() { Key = "7", Title = "#A56023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#A56023")), wDescr = "" });
+            __lstColor.Add(new Option() { Key = "8", Title = "#F5F023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#F5F023")), wDescr = "" });
 
             __lstTeamColor = __lstColor.GetRange(0, 2);
             __lstSpecialIdentityColor = __lstColor.GetRange(0, 3);

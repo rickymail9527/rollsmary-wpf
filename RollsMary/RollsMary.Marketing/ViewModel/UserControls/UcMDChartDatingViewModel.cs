@@ -44,10 +44,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                     _UcChartXYBarDatingTypeOverviewVM = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtDatingTypeOverview,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
+                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor.OrderByDescending(o => o.Key).ToList(),
                         AxisYTitle = "(" + Lang.txtDatingType + ")",
-                        AxisXTitle = "(" + "位" + ")",
-                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
+                        AxisXTitle = "(" + "戶口數" + ")",
+                        TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
+                        ChartWidth = 1000,
+                        ChartHeight = 600
                     };
                 }
                 return _UcChartXYBarDatingTypeOverviewVM;
@@ -62,8 +64,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieDatingTypeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtDatingType,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 430,
-                        ChartHeight = 430,
+                        ChartWidth = 600,
+                        ChartHeight = 600,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -102,7 +104,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     DatingDataLst = _u.wLst.ToList();
 
                     UcChartXYBarDatingTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DatingDataLst, MDChartGroupType.Dating);
-                    //UcChartXYBarDatingTypeOverviewVM.HorizontalBar = false;
+                    LoadPieChar(DatingDataLst);
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
@@ -117,7 +119,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private void LoadPieChar(List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
 
-            int totAgentCnt = pList.Sum(s => s.wGroupAgentCnt).Value;
+            decimal totAgentCnt = pList.Sum(s => s.wGroupAgentCnt).Value;
 
             foreach (var item in pList) {
                 if (item.wFirstGroupCode == "Rolling12Mths" && item.wSecondGroupCode == "Y") {
@@ -126,8 +128,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Rolling12Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -137,8 +139,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "Credit500M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "Credit500M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Credit500M").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Credit500M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -148,8 +150,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "FallRolling3Mths").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -159,8 +161,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "NewCredit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -170,8 +172,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Credit3MthsLt5").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -181,8 +183,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "Credit60DaysNoRolling").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "Credit60DaysNoRolling").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Credit60DaysNoRolling").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Credit60DaysNoRolling").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
 
@@ -192,8 +194,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
-                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupName == "CurMthNewCreditNComms").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = pList.Where(s => s.wFirstGroupName == "CurMthNewCreditNComms").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt
+                        wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "CurMthNewCreditNComms").Sum(s => s.wGroupAgentCnt).Value,
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CurMthNewCreditNComms").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
                     });
                 }
             }
