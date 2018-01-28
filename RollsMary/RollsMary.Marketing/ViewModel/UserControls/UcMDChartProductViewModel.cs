@@ -80,10 +80,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public async void LoadData() {
+        public async void LoadData(string pGroupType) {
             await LoadProduct();
             //Load Detail
-            LoadDetail(MDChartGroupType.TotalRollingOperate.ToString());
+            if (pGroupType != "PRODUCT")
+                LoadDetail(pGroupType);
         }
 
         public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {
@@ -162,20 +163,21 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 UcChartPieProductDtlVM.Cleanup();
             }
             try {
-                switch ((MDChartGroupType)Enum.Parse(typeof(MDChartGroupType), pType)) {
+                //switch ((MDChartGroupType)Enum.Parse(typeof(MDChartGroupType), pType)) {
+                switch (pType) {
                     // case MDChartGroupType.TotalRollingCash:
                     //   LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Cash.ToString())).ToList(), MDChartGroupType.TotalRollingCash, Lang.txtCash);
                     // break;
-                    case MDChartGroupType.TotalRollingCNY:
+                    case "TotalRollingCNY":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.CNY.ToString())).ToList(), MDChartGroupType.TotalRollingCNY, Lang.txtCNY);
                         break;
                     //case MDChartGroupType.TotalRollingMarker:
                     //  LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Marker.ToString())).ToList(), MDChartGroupType.TotalRollingMarker, Lang.txtMarker);
                     //break;
-                    case MDChartGroupType.TotalRollingOperate:
+                    case "TotalRollingOperate":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Operate.ToString())).ToList(), MDChartGroupType.TotalRollingOperate, Lang.txtOperate);
                         break;
-                    case MDChartGroupType.TotalRollingTelebet:
+                    case "TotalRollingTel":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Telebet.ToString())).ToList(), MDChartGroupType.TotalRollingTelebet, Lang.txtTelebet);
                         break;
                     default:

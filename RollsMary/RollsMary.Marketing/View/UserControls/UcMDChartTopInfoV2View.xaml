@@ -869,7 +869,14 @@
                                             FontSize="{Binding CircleFontSize}"
                                             FontWeight="Bold"
                                             Foreground="{Binding CircleTextColor}"
-                                            Text="{Binding CircleText}" />
+                                            Text="{Binding CircleText}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding
+                                                    Command="{Binding DataContext.SelectGroupTabCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding CircleCode}"
+                                                    MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>											
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

@@ -830,7 +830,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartRatioVM.LoadData();
         }
 
-        private void LoadProduct() {
+        private void LoadProduct(string pGroupType) {
             long _usrID = 0;
             VisProduct = true;
             VisFirstPage = true;
@@ -839,7 +839,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartProductVM = new UcMDChartProductViewModel();
             UcMDChartProductVM.SetRequest(_usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "", (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0);
-            UcMDChartProductVM.LoadData();
+            UcMDChartProductVM.LoadData(pGroupType);
         }
 
         private void LoadCredit() {
@@ -1639,7 +1639,10 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadRatio();
                     break;
                 case "PRODUCT":
-                    LoadProduct();
+                case "TotalRollingOperate":
+                case "TotalRollingCNY":
+                case "TotalRollingTel":
+                    LoadProduct(pParam.ToString());
                     break;
                 case "CREDIT":
                     LoadCredit();

@@ -811,7 +811,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                             CircleBackGroundColor = circleBackGroundColor,
                             CircleText = item.wGroupName,
                             CircleTextColor = circleTextColor,
-                            CircleColor = circleColor
+                            CircleColor = circleColor,
+                            CircleCode = item.wGroupCode
                         });
                 }
 
