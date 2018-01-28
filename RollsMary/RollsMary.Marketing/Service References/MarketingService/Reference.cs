@@ -11157,6 +11157,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsCheckedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11221,6 +11224,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
                     this.wGroupIDField = value;
                     this.RaisePropertyChanged("wGroupID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsChecked {
+            get {
+                return this.wIsCheckedField;
+            }
+            set {
+                if ((this.wIsCheckedField.Equals(value) != true)) {
+                    this.wIsCheckedField = value;
+                    this.RaisePropertyChanged("wIsChecked");
                 }
             }
         }

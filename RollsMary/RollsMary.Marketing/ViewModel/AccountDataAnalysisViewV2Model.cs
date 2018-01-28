@@ -658,7 +658,7 @@ namespace RollsMary.Marketing.ViewModel {
             ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
             UcMDTeamListVM.OnRowSelecting += OnTeamListSelected;
-            UcMDTeamListVM.OnCompareButtonClick += OnShowCompareCommand;
+            UcMDTeamListVM.OnCompareButtonClick += OnShowPageCommand;
 
             UcMDChartTopInfoVM.IsMember = false;
             IsMember = false;
@@ -1568,14 +1568,16 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadTeamGroupStructureChart("Agent");
                     break;
                 case "TeamCompare":
-                    if (SelectedTeamList != null || SelectedTeamList.Count > 0)
-                        LoadTeamCompare(SelectedTeamList);
+                    if (UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == true).Any())
+                        LoadTeamCompare(UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == true).ToList());
                     else {
                         ShowMessage(DialogType.Warning, Lang.txtMsgChooseTeamOnList);
                     }
                     break;
                 case "MemeberSpread":
                     LoadMemeberSpread();
+                    IsShowMemberDtl = true;
+                    LoadTeamMemberListUC();
                     break;
 
             }
@@ -1598,10 +1600,10 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        void OnShowCompareCommand(object sender, EventArgs e) {
-            IsShowMemberDtl = true;
-            LoadTeamMemberListUC();
-        }
+        //void OnShowCompareCommand(object sender, EventArgs e) {
+        //IsShowMemberDtl = true;
+        //LoadTeamMemberListUC();
+        //}
 
         private void CleanupChart() {
             if (_UcMDChartAccountStructureVM != null) {

@@ -487,12 +487,12 @@ namespace RollsMary.Marketing.Helpers {
                             _pieList.Add(new ChartPieModel() {
                                 wPercent = item.wGroupPercent,
                                 wPointName = item.wGroupName,
-                                wSubDesc = string.Format("{0}{1}" + Environment.NewLine + "{2:P0},",
+                                wSubDesc = string.Format("{0}{1}" + Environment.NewLine + "{2},",
                                                                                  item.wGroupAgentCnt,
                                                                                  Lang.wGroupAgentCnt,
-                                                                                  _percentValue.ToString(ConstantString.STR_AMT_FORMAT_TWO)
+                                                                                 item.wGroupPercent.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT)
                                                                                   ),
-                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupTypeCode = item.wGroupCode + "_" + MDChartGroupType.MemberSpread.ToString(),
                                 wGroupAgentList = item.wGroupAgentList
 
 
@@ -690,7 +690,7 @@ namespace RollsMary.Marketing.Helpers {
                             wBarValue = s.wGroupAgentCnt ?? 0,
                             wBarDesc = (s.wGroupAgentCnt ?? 0).ToString(),
                             wArgumentDesc = string.Format("{0}", s.wGroupName),
-                            wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
+                            wGroupTypeCode = s.wGroupCode + "_" + MDChartGroupType.MemberSpread.ToString(),
                             wGroupAgentList = (s.wGroupCode ?? "")
                         }));
                         break;

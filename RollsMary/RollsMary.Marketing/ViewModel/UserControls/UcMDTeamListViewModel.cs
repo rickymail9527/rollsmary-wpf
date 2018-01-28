@@ -301,7 +301,7 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         }
 
         private void OnCompare_Command(object sender, EventArgs e) {
-            OnCompareButtonClick?.Invoke(sender, e);
+            OnCompareButtonClick?.Invoke("TeamCompare", e);
         }
 
         private void OnKPI_Command(object sender, EventArgs e) {
