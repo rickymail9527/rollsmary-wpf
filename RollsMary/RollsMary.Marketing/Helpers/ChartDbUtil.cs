@@ -474,8 +474,8 @@ namespace RollsMary.Marketing.Helpers {
                                     "%",
                                     item.wGroupAgentCnt,
                                     Lang.wGroupAgentCnt),
-                                wGroupTypeCode = pGroupType + item.wGroupCode
-
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList ?? string.Empty
                             });
 
                         }
@@ -746,7 +746,7 @@ namespace RollsMary.Marketing.Helpers {
                         _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent);
-                    _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupName + _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentList));
+                    _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupCode + "_" + _Item_Y.wSecondGroupCode, _Item_Y.wGroupAgentList));
 
 
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_N.wGroupAgentCnt / (decimal)_sumOfAgent;
@@ -754,7 +754,7 @@ namespace RollsMary.Marketing.Helpers {
                         _Item_N.wSecondGroupName, _Item_N.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent);
-                    _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wSecondGroupName, _Item_N.wGroupAgentList));
+                    _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wFirstGroupCode + "_" + _Item_N.wSecondGroupCode, _Item_N.wGroupAgentList));
 
                 }
             } else if (pDataList is List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>) {
@@ -789,7 +789,7 @@ namespace RollsMary.Marketing.Helpers {
                         _Item_Y.wFirstGroupName, _Item_Y.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent);
-                    _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupName + _Item_Y.wSecondGroupName, _Item_Y.wGroupAgentList));
+                    _barDataList.Add(GetNewChartXYBar(_Item_Y.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_Y.wFirstGroupName), _Item_Y.wFirstGroupCode + "_" + _Item_Y.wSecondGroupCode, _Item_Y.wGroupAgentList));
 
 
                     _ratio = _sumOfAgent == 0 ? 0 : (decimal)_Item_N.wGroupAgentCnt / (decimal)_sumOfAgent;
@@ -797,7 +797,7 @@ namespace RollsMary.Marketing.Helpers {
                         _Item_N.wFirstGroupName, _Item_N.wGroupAgentCnt ?? 0,
                         Lang.txtMDChartTeamIndividualRatio, _ratio,
                         Lang.txtMDChartTeamAgent, _sumOfAgent);
-                    _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wSecondGroupName, _Item_N.wGroupAgentList));
+                    _barDataList.Add(GetNewChartXYBar(_Item_N.wGroupAgentCnt ?? 0, _barDesc, wrapstring(_Item_N.wFirstGroupName), _Item_N.wFirstGroupCode + "_" + _Item_N.wSecondGroupCode, _Item_N.wGroupAgentList));
 
                 }
             } else if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>) {

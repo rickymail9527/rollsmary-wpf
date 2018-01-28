@@ -116,63 +116,84 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadPieChart(List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
+            string _agentList;
 
             decimal totAgentCnt = pList.Sum(s => s.wGroupAgentCnt).Value;
 
             foreach (var item in pList) {
                 if (item.wFirstGroupCode == "Rolling100M" && item.wSecondGroupCode == "Y") {
+                    _agentList = pList.Where(s => s.wFirstGroupCode == "Rolling100M").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = item.wGroupType,
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
                         wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "Rolling100M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Rolling100M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "Rolling100M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0),
+                        wGroupAgentList = _agentList
 
                     });
                 }
 
                 if (item.wFirstGroupCode == "CreditOver20M" && item.wSecondGroupCode == "Y") {
+                    _agentList = pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = item.wGroupType,
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
                         wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CreditOver20M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0),
+                        wGroupAgentList = _agentList
                     });
                 }
 
                 if (item.wFirstGroupCode == "RiseRolling200M" && item.wSecondGroupCode == "Y") {
+                    _agentList = pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = item.wGroupType,
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
                         wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseRolling200M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0),
+                        wGroupAgentList = _agentList
                     });
                 }
 
                 if (item.wFirstGroupCode == "RiseWinLoss10M" && item.wSecondGroupCode == "Y") {
+                    _agentList = pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = item.wGroupType,
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
                         wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "RiseWinLoss10M").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0),
+                        wGroupAgentList = _agentList
                     });
                 }
 
                 if (item.wFirstGroupCode == "CurMthWinLossNRollingRank" && item.wSecondGroupCode == "Y") {
+                    _agentList = pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
                     _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                         wGroupType = item.wGroupType,
                         wGroupCode = item.wFirstGroupCode,
                         wGroupName = item.wFirstGroupName,
                         wGroupAmtHKD = item.wGroupAmtHKD,
                         wGroupAgentCnt = pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Sum(s => s.wGroupAgentCnt).Value,
-                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0)
+                        wGroupPercent = System.Math.Round((pList.Where(s => s.wFirstGroupCode == "CurMthWinLossNRollingRank").Sum(s => s.wGroupAgentCnt).Value / totAgentCnt) * 100, 0),
+                        wGroupAgentList = _agentList
                     });
                 }
 
