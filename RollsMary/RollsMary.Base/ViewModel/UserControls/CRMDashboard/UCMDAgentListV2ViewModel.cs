@@ -14,7 +14,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
-
 namespace RollsMary.Base.ViewModel.CRMDashboard {
 
     public class UCMDAgentListV2ViewModel : ViewModelBase {
@@ -214,6 +213,9 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private string __YearMth;
         public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
 
+        private string __agentListForMeetingAndDinner = string.Empty;
+        public string AgentListForMeetingAndDinner { get { return __agentListForMeetingAndDinner; } set { Set(() => AgentListForMeetingAndDinner, ref __agentListForMeetingAndDinner, value); } }
+
         private SearchPanelV2ViewModel __spV2;
         public SearchPanelV2ViewModel SearchPanelVM {
             get {
@@ -299,6 +301,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 GetMDAgentSearchRt _rt = new GetMDAgentSearchRt();
                 _rt.pUsrID = UsrID;
                 _rt.pSearchXML = SearchPanelVM.GetSearchXML();
+                _rt.pAgentList = AgentListForMeetingAndDinner;
                 _rt.pYearMth = YearMth;
                 _rt.bSort = "|w" + Sort + "|";
                 _rt.bPageNum = UcPagerVM.PageNum;

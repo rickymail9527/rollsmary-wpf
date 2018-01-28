@@ -744,6 +744,7 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentListVM.Sort = _sort;
 
             UCMDAgentListVM.SearchLstCommand.Execute(null);
+            UCMDAgentListVM.AgentListForMeetingAndDinner = string.Empty;
         }
 
         void LoadTeamList() {
@@ -1282,9 +1283,10 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartMarkerVM.LoadData();
         }
 
-        void LoadDating() {
+        private async Task LoadDating() {
 
             long _TeamId = 0;
+            string _agentList;
             VisDating = true;
             VisFirstPage = true;
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.typeTASK_MEETING_Core;
@@ -1296,7 +1298,14 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartDatingVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
-            UcMDChartDatingVM.LoadData();
+            await UcMDChartDatingVM.LoadData();
+
+            if (UcMDChartDatingVM.DatingDataLst != null && UcMDChartDatingVM.DatingDataLst.Count > 0) {
+                _agentList = UcMDChartDatingVM.DatingDataLst.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+            }
         }
 
         void LoadContactChart() {
@@ -1325,9 +1334,10 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
         }
 
-        private void LoadDining() {
+        private async Task LoadDining() {
 
             long _TeamId = 0;
+            string _agentList;
             VisDining = true;
             VisFirstPage = true;
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtDinner;
@@ -1339,7 +1349,14 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartDiningVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
-            UcMDChartDiningVM.LoadData();
+            await UcMDChartDiningVM.LoadData();
+
+            if (UcMDChartDiningVM.ResultList != null && UcMDChartDiningVM.ResultList.Count > 0) {
+                _agentList = UcMDChartDiningVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                UCMDAgentListVM.AgentListForMeetingAndDinner = _agentList;
+            }
         }
 
         void ResetUI() {
@@ -1380,7 +1397,7 @@ namespace RollsMary.Marketing.ViewModel {
             IsShowMemberDtl = false;
         }
 
-        private void OnShowPageCommand(object pParam, EventArgs e) {
+        private async void OnShowPageCommand(object pParam, EventArgs e) {
             ResetUI();
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
@@ -1550,12 +1567,12 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "DATING":
                     IsMeetingOrDinner = true;
-                    LoadDating();
+                    await LoadDating();
                     LoadAgentList();
                     break;
                 case "DINING":
                     IsMeetingOrDinner = true;
-                    LoadDining();
+                    await LoadDining();
                     LoadAgentList();
                     break;
                 case "TeamCnt":

@@ -2454,7 +2454,10 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetMDAgentList_MDD_V2(pRt.pUsrID, pRt.pSearchXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    XElement pXML = new XElement("DataSet", (pRt.pAgentList ?? string.Empty).Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wAgentCodeIn", t))));
+
+                    _rtnLst = _dc.GetMDAgentList_MDD_V2(pRt.pUsrID, pRt.pSearchXML, pXML, pRt.pYearMth, pRt.bSort, pRt.pRole, pRt.pTeamRID, pRt.pSizeType, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
 
                 pMsg = "OK";
