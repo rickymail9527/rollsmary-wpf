@@ -45,8 +45,8 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         private string _Title = Lang.txtMDAgentList;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
-        private string _usrID = "";
-        public string UsrID { get { return _usrID; } set { Set(() => UsrID, ref _usrID, value); } }
+        private long _usrID = 0;
+        public long UsrID { get { return _usrID; } set { Set(() => UsrID, ref _usrID, value); } }
 
         private string _sort = "DEFAULT";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
@@ -66,6 +66,16 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
         }
 
         #region commands
+
+        private ICommand _KPI_Command;
+        public ICommand KPICommand {
+            get {
+                if (_KPI_Command == null) {
+                    _KPI_Command = new RelayCommand<object>((param) => OnKPI_Command(param, null));
+                }
+                return _KPI_Command;
+            }
+        }
 
         private ICommand _Compare_Command;
         public ICommand Compare_Command {
@@ -215,7 +225,7 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
                 this.IsBusy = true;
 
                 GetMDTeamList_MDD_V2Rt _rt = new GetMDTeamList_MDD_V2Rt();
-                _rt.pUsrRid = Convert.ToInt64(UsrID);
+                _rt.pUsrRid = UsrID;
                 _rt.pYearMonth = YearMth;
                 _rt.bSort = "|w" + Sort + "|";
                 _rt.pPageNum = UcPagerVM.PageNum;
@@ -290,8 +300,12 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
             }
         }
 
-        void OnCompare_Command(object sender, EventArgs e) {
+        private void OnCompare_Command(object sender, EventArgs e) {
             OnCompareButtonClick?.Invoke(sender, e);
+        }
+
+        private void OnKPI_Command(object sender, EventArgs e) {
+            CreatePopup(typeof(View.AccountDataAnalysisV2View), "", new Model.MDPopupModel { pUsrRID = UsrID, pTeamRID = ((GetMDTeamList_MDD_V2Result)sender).wTeamRID ?? 0 }, true, ActionType.NONE, false, true, true);
         }
     }
 }

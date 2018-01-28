@@ -217,7 +217,7 @@
                             <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
                                 <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
                             </StackPanel>
-                            <StackPanel HorizontalAlignment="Left" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}" />
                             </StackPanel>
                         </StackPanel>

@@ -342,10 +342,14 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (Type != "")
                     FilterPieChart(_message.wGroupAgentList);
                 else {
+                    try {
+                        SelectedTeamID = Convert.ToInt64(_message.wGroupTypeCode);
+                        RaisePropertyChanged("SelectedTeamID");
+                        //OnSelectChart?.Invoke(sender, e);
+                    } catch (Exception) {
 
-                    SelectedTeamID = Convert.ToInt64(_message.wGroupTypeCode);
-                    RaisePropertyChanged("SelectedTeamID");
-                    //OnSelectChart?.Invoke(sender, e);
+                    }
+ 
                 }
             }
 

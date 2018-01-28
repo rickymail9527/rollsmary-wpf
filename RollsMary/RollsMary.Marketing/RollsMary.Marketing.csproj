@@ -128,6 +128,7 @@
   <ItemGroup>
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Model\MDPopupModel.cs" />
     <Compile Include="Model\CalendarSelectedMessage.cs" />
     <Compile Include="Model\Extend\GetMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDTeamList_MDD_V2Result.cs" />

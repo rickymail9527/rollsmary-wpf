@@ -181,7 +181,7 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
-                                        Command="{Binding Path=DataContext.ContactCommand, Source={StaticResource ProxyElement}}"
+                                        Command="{Binding Path=DataContext.KPICommand, Source={StaticResource ProxyElement}}"
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource ButtonStyle_ListView_KPI}" />
                                 </DataTemplate>
