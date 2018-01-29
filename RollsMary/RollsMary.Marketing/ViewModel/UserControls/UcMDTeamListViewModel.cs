@@ -44,7 +44,7 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
             set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
-        private string _Title = Lang.txtMDAgentList;
+        private string _Title = Lang.txtTeamList;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
         private long _usrID = 0;
@@ -349,9 +349,6 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
             } else {
                 this.Sort = pData.ToString();
             }
-
-
-
 
             DataSetFilter(DataSet_TeamLst_FULL);
         }

@@ -25789,8 +25789,8 @@
   <data name="txtMsgChooseTeamOnList" xml:space="preserve">
   <value>請先在列表選擇組別</value>
   </data>
-
-
-
+  <data name="txtTeamList" xml:space="preserve">
+  <value>組別列表</value>
+  </data>
 
 </root>

@@ -298,7 +298,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                         _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                             wGroupType = "AgentChange",
-                            wGroupCode = item.wFirstGroupCode,
+                            wGroupCode = item.wSecondGroupCode,
                             wGroupName = item.wFirstGroupName,
                             //wGroupAmtHKD = wTtlRealOutStanding_NOOD,
                             wGroupAgentCnt = item.wGroupAgentCnt,

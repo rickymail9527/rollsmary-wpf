@@ -1569,12 +1569,12 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadTeamGroupStructureChart("Agent");
                     break;
                 case "TeamCompare":
-                    //if (UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == "Y").Any())
-                    //  LoadTeamCompare(UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == "Y").ToList());
-                    //else {
-                    //ShowMessage(DialogType.Warning, Lang.txtMsgChooseTeamOnList);
-                    //}
-                    LoadTeamCompare(UcMDTeamListVM.DataSet_TeamLst_FULL.ToList());
+                    if (UcMDTeamListVM.DataSet_TeamLst_FULL != null && UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == true).Any())
+                        LoadTeamCompare(UcMDTeamListVM.DataSet_TeamLst_FULL.Where(x => x.wIsChecked == true).ToList());
+                    else {
+                        ShowMessage(DialogType.Warning, Lang.txtMsgChooseTeamOnList);
+                    }
+
                     break;
                 case "MemeberSpread":
                     LoadMemeberSpread();
