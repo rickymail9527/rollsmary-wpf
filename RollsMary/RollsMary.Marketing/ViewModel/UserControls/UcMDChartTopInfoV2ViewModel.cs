@@ -787,11 +787,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 TotalAchieve = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAchieve.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0;
                 if (TotalAchieve != 0) {
-                    TotalRollingOperate = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingOperate.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0 / TotalAchieve * 100;
-                    TotalRollingCNY = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCNY.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0 / TotalAchieve * 100;
-                    TotalRollingCash = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCash.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0 / TotalAchieve * 100;
-                    TotalRollingMarker = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingMarker.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0 / TotalAchieve * 100;
-                    TotalRollingTel = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingTel.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0 / TotalAchieve * 100;
+                    TotalRollingOperate = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingOperate.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingCNY = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCNY.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingCash = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCash.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingMarker = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingMarker.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingTel = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingTel.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
                 }
                 decimal circleDiameter = 38;
                 decimal circleFontSize = 12;
