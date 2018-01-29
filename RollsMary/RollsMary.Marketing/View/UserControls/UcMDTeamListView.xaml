@@ -159,7 +159,8 @@
                             <DataGridTemplateColumn.CellTemplate>                                
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <CheckBox IsChecked="{Binding wIsChecked, Converter={StaticResource CheckBoxValConverter},Mode=TwoWay}" Height="20" Width="20" Margin="5,0,10,0" Style="{StaticResource CheckBoxStyle_CRM}"/>
+                                        <CheckBox IsChecked="{Binding wIsChecked}" Height="20" Width="20" Margin="5,0,10,0" Style="{StaticResource CheckBoxStyle_CRM}"
+                                                  Command="{Binding DataContext.CheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}"/>
                                         <TextBlock Text="{Binding wName}" Margin="5,0,10,0"/>
                                     </StackPanel>
                                 </DataTemplate>
