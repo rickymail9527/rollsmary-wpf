@@ -212,57 +212,45 @@
                             Margin="1"
                             Style="{StaticResource BorderStyle_MDChart_TopTotalCnt}">
                             <StackPanel>
-                                <DockPanel
-                                    Width="70"
-                                    Margin="15,0,0,0"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60" />
+                                        <ColumnDefinition Width="50" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="25" />
+                                        <RowDefinition Height="25" />
+                                        <RowDefinition Height="25" />
+                                    </Grid.RowDefinitions>
                                     <TextBlock
-                                        DockPanel.Dock="Left"
+                                        Grid.Row="0" Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.txtCRMActivate1}" />
                                     <TextBlock
-                                        Height="15"
-                                        HorizontalAlignment="Right"
-                                        DockPanel.Dock="Right"
+                                        Grid.Row="0" Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding ActiveCnt}"
                                         TextDecorations="Underline" />
-                                </DockPanel>
-                                <DockPanel
-                                    Width="70"
-                                    Margin="15,0,0,0"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center">
                                     <TextBlock
-                                        DockPanel.Dock="Left"
+                                        Grid.Row="1" Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.typeStatus_I}" />
                                     <TextBlock
-                                        Height="15"
-                                        HorizontalAlignment="Right"
-                                        DockPanel.Dock="Right"
+                                        Grid.Row="1" Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding InactiveCnt}"
                                         TextDecorations="Underline" />
-                                </DockPanel>
-                                <DockPanel
-                                    Width="70"
-                                    Margin="15,0,0,0"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center">
                                     <TextBlock
-                                        DockPanel.Dock="Left"
+                                        Grid.Row="2" Grid.Column="0"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName}"
                                         Text="{x:Static lang:Lang.global_txtBadDebt}" />
                                     <TextBlock
-                                        Height="15"
-                                        HorizontalAlignment="Right"
-                                        DockPanel.Dock="Right"
+                                        Grid.Row="2" Grid.Column="1"
                                         Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}"
                                         Text="{Binding BlackListCnt}"
                                         TextDecorations="Underline" />
-                                </DockPanel>
+
+                                </Grid>                                
                             </StackPanel>
                             <Border.InputBindings>
                                 <MouseBinding
