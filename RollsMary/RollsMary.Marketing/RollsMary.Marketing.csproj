@@ -310,9 +310,6 @@
     <None Include="Service References\MarketingService\MarketingService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -370,10 +367,16 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamContactByTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamList_MDD_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamMemberList_MDD_V2Rp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamMemberList_MDD_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossInfoRp.datasource">
@@ -397,9 +400,6 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointmentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointmentRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_ContactRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -409,13 +409,25 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_LocationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.datasource">
@@ -431,6 +443,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_ProductRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_TeamCompareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_AchieveRp.datasource">
@@ -476,6 +491,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRp.datasource">
