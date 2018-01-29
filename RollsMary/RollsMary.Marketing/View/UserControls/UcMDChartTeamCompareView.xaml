@@ -31,7 +31,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <ucChart:UcChartXYStackedBarV2View DataContext="{Binding ChartVM}" Margin="10"/>
+                                <ucChart:UcChartXYStackedBarV2View DataContext="{Binding ChartVM}" Margin="25"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
 
