@@ -55934,6 +55934,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投日結報表.
+        /// </summary>
+        public static string typeRETELEBTDAILYRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRETELEBTDAILYRPT_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好E投月結未離場報表.
         /// </summary>
         public static string typeRETELEBTMTHRPT_Core {

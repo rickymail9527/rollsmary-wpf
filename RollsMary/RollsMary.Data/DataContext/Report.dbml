@@ -10986,4 +10986,24 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptEasyBetDailyInfo" Method="GetRptEasyBetDailyInfo">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pIncludeMonth" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pIncludeAll" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetRptEasyBetDailyInfoResult">
+      <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTelbCustomerID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAllBetCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCapitalSum" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingSum" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWinLossSum" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWithdrawal_CapitalSum" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWithdrawal_WinSum" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBplayRatioHold" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsExit" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

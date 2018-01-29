@@ -25202,4 +25202,7 @@
   <data name="txtProgressOrUntreated" xml:space="preserve">
     <value>跟進中&amp;待處理</value>
   </data>
+  <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
+    <value>好E投日結報表</value>
+  </data>
 </root>

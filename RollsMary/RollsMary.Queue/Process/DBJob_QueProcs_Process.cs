@@ -96,6 +96,22 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessEasyBetDailySMS(DateTime pDate) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pDate = pDate;
+            pRt.pSMSType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
 
         public void SetChipTranIntSMSRequest(string pYear, string pMonth) {
             string pMsg = "";
