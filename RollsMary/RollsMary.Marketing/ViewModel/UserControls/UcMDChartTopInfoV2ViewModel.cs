@@ -863,12 +863,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             try {
                 this.IsBusy = true;
                 var userInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(_rt);
-                UserName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.UserName.ToString()).wGroupName;
-                LeaderName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == "LeaderName").wGroupName;
-                TotalAgentCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).wGroupAgentCnt.Value;
-                ActiveCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).wGroupAgentCnt.Value;
-                BlackListCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).wGroupAgentCnt.Value;
-                InactiveCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.InactiveCnt.ToString()).wGroupAgentCnt.Value;
+                UserName = userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.UserName.ToString()).Select(x => x.wGroupName).FirstOrDefault();
+                LeaderName = userInfoLst.wLst.Where(x => x.wGroupType == "LeaderName").Select(x => x.wGroupName).FirstOrDefault();
+                TotalAgentCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                ActiveCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                BlackListCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                InactiveCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InactiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
@@ -1009,6 +1009,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
 
                 var ranktLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Async(_rt);
+
+                if (ranktLst == null || ranktLst.wLst == null || ranktLst.wLst.Count() <= 0)
+                    return;
+
                 if (ranktLst.wLst.Select(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString()).Count() > 0)
                     KpiArea = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
                 //KpiArea = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString())?.wGroupOtherAmtHKD.Value;
