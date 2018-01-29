@@ -648,7 +648,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDTeamListVM.OnRowSelecting += OnTeamListSelected;
             UcMDTeamListVM.OnCompareButtonClick += OnShowPageCommand;
 
-            IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember = true;
+            IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
 
             base.Preload();
         }
