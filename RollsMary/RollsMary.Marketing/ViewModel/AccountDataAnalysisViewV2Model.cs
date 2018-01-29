@@ -1015,6 +1015,10 @@ namespace RollsMary.Marketing.ViewModel {
             if ((e.PropertyName == "wYear" || e.PropertyName == "wMonth") && (TeamList != null && TeamList.Count() > 0)) {
                 Role = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                 IsMember = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+
+                if (IsMember) {
+                    TeamRID = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                }
             }
         }
 
