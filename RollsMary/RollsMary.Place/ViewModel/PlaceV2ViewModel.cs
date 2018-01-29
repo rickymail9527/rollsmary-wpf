@@ -1738,8 +1738,8 @@ namespace RollsMary.Place.ViewModel {
                                              "rPlaceCust", _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCompNo : _UcCompanyVM.SelectedCompany.wCompNo,
                                              Utils.DateTimeToString(UcDateVM.wDate),
                                              LoginInfo.wLineGrp,
-                                             LoginInfo.wLocation,
-                                             LoginInfo.wCompLocationGrp,
+                                            string.Empty, //LoginInfo.wLocation, //因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空 20180129 R#43114  匯出報表時沒有顯示人民幣
+                                            string.Empty, //LoginInfo.wCompLocationGrp,//因為LoadCustomer的pLocationGrp和pLocationGrp傳空,這裡先傳空  20180129 R#43114  匯出報表時沒有顯示人民幣
                                              UcCurrCodeVM.wCurrCode ?? "",
                                              _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCageCodeIn : _UcCompanyVM.SelectedCompany.wCageCodeIn);
 
