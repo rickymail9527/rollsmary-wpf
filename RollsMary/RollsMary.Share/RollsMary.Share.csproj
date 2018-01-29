@@ -1386,6 +1386,11 @@
     <Resource Include="Resources\Images\Calendar_Today.png" />
     <Resource Include="Resources\Images\Calendar_Transport.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A.png" />
+    <Resource Include="Resources\Images\Card_G.png" />
+    <Resource Include="Resources\Images\Card_S.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>
