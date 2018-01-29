@@ -73,19 +73,29 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = _data.wTelbCustomerID;
                     _ws.Cells["C" + _startRow].Value = _data.wCurrCode;
                     _ws.Cells["D" + _startRow].Value = _data.wAllBetCnt;
-                    _ws.Cells["E" + _startRow].Value = _data.wCapitalSum;
-                    _ws.Cells["F" + _startRow].Value = _data.wRollingSum;
-                    _ws.Cells["G" + _startRow].Value = _data.wWinLossSum;
-                    _ws.Cells["H" + _startRow].Value = _data.wWithdrawal_CapitalSum;
-                    _ws.Cells["I" + _startRow].Value = _data.wWithdrawal_WinSum;
-                    _ws.Cells["J" + _startRow].Value = _data.wTableCheckOutAmt;
+                    _ws.Cells["E" + _startRow].Value = FormatAmount(_data.wCapitalSum);
+                    _ws.Cells["F" + _startRow].Value = FormatAmount(_data.wRollingSum);
+                    _ws.Cells["G" + _startRow].Value = FormatAmount(_data.wWinLossSum);
+                    _ws.Cells["H" + _startRow].Value = FormatAmount(_data.wWithdrawal_CapitalSum);
+                    _ws.Cells["I" + _startRow].Value = FormatAmount(_data.wWithdrawal_WinSum);
+                    _ws.Cells["J" + _startRow].Value = FormatAmount(_data.wTableCheckOutAmt);
                     _ws.Cells["K" + _startRow].Value = _data.wBPlayRatio;
                     _ws.Cells["L" + _startRow].Value = _data.wBplayRatioHold;
                     _ws.Cells["M" + _startRow].Value = _data.wIsExit;
 
                     _startRow++;
                 }
+            } else {
+                _ws.Cells["A" + _startRow].Value = Lang.global_msgNoRecord;
             }
+        }
+
+        private decimal FormatAmount(decimal? pValue) {
+
+            decimal _rtn = 0;
+            if (pValue != null)
+                _rtn = pValue.Value / 10000;
+            return _rtn;
         }
     }
 }

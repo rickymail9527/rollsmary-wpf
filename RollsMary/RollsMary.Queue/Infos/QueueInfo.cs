@@ -1358,6 +1358,7 @@ namespace RollsMary.Queue.Infos {
 
                                 _smsEbolaKey = "easybet";
                                 _smsDataObj = _EasyBetDaily;
+                                ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
 
@@ -1388,7 +1389,6 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_EASYBET_AGENTDAILY:
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
-                            case SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1475,7 +1475,7 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN) {
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
