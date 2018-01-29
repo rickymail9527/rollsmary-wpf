@@ -1,4 +1,4 @@
-[spa].[SetProcessTripActionFlow]
+﻿[spa].[SetProcessTripActionFlow]
 [spa].[SetApiLogProcessCRMAgentActivities] 
 [spa].[SetWinLoss_PLACE]
 [spa].[SetTripSMSTrace]
@@ -7,3 +7,8 @@
 [util].[Sync_TripRelated_Data_To_AgentActivies]
 
 [CRM].[util].[WriteMaryAgentActivitiesApiLog] 
+
+/*
+--要重新Gen Data, 注意數據量比較大
+EXEC  [util].[Sync_TripRelated_Data_To_AgentActivies] '2017-08-31',NULL,''
+*/
