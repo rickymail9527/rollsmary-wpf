@@ -339,14 +339,17 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             try {
-                if (Type != null && _message.wGroupTypeCode.Contains(MDChartGroupType.TeamStructure.ToString())) {
+
+                if (_message.wGroupTypeCode != null && Type != null && _message.wGroupTypeCode.Contains(MDChartGroupType.TeamStructure.ToString())) {
+
+                    string[] _SelectedTeamID = _message.wGroupTypeCode.Split('_');
+
                     if (Type != "")
-                        FilterPieChart(_message.wGroupAgentList);
+                        FilterPieChart(_SelectedTeamID[0]);
                     else {
 
-                        SelectedTeamID = Convert.ToInt64(_message.wGroupTypeCode);
-                        string[] _SelectedTeamID = _message.wGroupTypeCode.Split('_');
                         SelectedTeamID = Convert.ToInt64(_SelectedTeamID[0]);
+
                         RaisePropertyChanged("SelectedTeamID");
 
                     }

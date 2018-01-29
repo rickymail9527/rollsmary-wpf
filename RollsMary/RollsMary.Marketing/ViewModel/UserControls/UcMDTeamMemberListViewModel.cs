@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
@@ -11,6 +12,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
@@ -189,6 +191,68 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;
+            }
+        }
+
+        private ICommand __DialCommand;
+        public ICommand DialCommand {
+            get {
+                if (__DialCommand == null)
+                    __DialCommand = new RelayCommand<object>((param) => GetMDTeamContact(param));
+
+                return __DialCommand;
+            }
+        }
+
+        private async void GetMDTeamContact(object pRecord) {
+            GetMDTeamMemberList_MDD_V2Result _pResult = ((GetMDTeamMemberList_MDD_V2Result)pRecord);
+
+            long? _wUsrRid = _pResult.wUsrRiD;
+
+            try {
+                this.IsBusy = true;
+
+                GetMDTeamContactRt _rt = new GetMDTeamContactRt() {
+                    pUsrRid = _wUsrRid,
+                    pYearMth = YearMth
+                };
+
+                GetMDTeamContactRp _u = await __repository.GetMDTeamContact(_rt);
+
+                if (_u.msg == "OK") {
+                    if (_u.wLst != null && _u.wRecordCount > 0) {
+
+                        //wTitle = wTitle + " (" + (_u.wRecordCount - 1).ToString() + ")";
+                        //GetMDTeamContactLst = _u.wLst.ToList();
+
+                        var gridview = new GridView();
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate });
+                        //gridview.Columns.Add(new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtQueryDepartment, DisplayMemberBinding = new Binding("wDeptCName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtTeamName, DisplayMemberBinding = new Binding("wName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactPersonCName, DisplayMemberBinding = new Binding("wCName") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wContactMethod") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactMethodLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_GroupBy, DisplayMemberBinding = new Binding("wContactCategory") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentContactCategoryLst.OptionsWithContactTran } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.wContactDate, DisplayMemberBinding = new Binding("wContactDateTime") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTelNo, DisplayMemberBinding = new Binding("wContactNumber") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtCurrency, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new Share.Helper.Converters.OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtExpenseAmt, DisplayMemberBinding = new Binding("wExpenseAmt") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtPreparation, DisplayMemberBinding = new Binding("wContactContent") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.txtResult, DisplayMemberBinding = new Binding("wRemark") });
+
+                        CreatePopup_List(new PopupListModel() {
+                            pView = gridview,
+                            pDataSet = new List<object>(_u.wLst),
+                            pTitle = Lang.txtDetailInfo
+                        });
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            } finally {
+                this.IsBusy = false;
             }
         }
 

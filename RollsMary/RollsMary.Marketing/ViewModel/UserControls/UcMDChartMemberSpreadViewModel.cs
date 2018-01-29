@@ -247,7 +247,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
-            if (_message.wGroupTypeCode.Contains(MDChartGroupType.MemberSpread.ToString())) {
+            if (_message.wGroupTypeCode != null && _message.wGroupTypeCode.Contains(MDChartGroupType.MemberSpread.ToString())) {
                 //int a = 0;
                 //if (int.TryParse(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), ""), out a))
                 LoadPieCharList(Convert.ToInt64(_message.wGroupTypeCode.Replace("_" + MDChartGroupType.MemberSpread.ToString(), "")));

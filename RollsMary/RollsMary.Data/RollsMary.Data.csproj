@@ -1884,6 +1884,8 @@
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDTeamContactByTeamRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDTeamContactRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDTeamList_MDD_V2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_AccountStructureRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2Rt.cs" />

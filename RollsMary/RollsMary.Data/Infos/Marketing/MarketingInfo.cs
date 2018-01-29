@@ -1055,5 +1055,37 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetMDTeamContactResult> GetMDTeamContact(GetMDTeamContactRt pRt, ref string pMsg) {
+            List<GetMDTeamContactResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetMDTeamContact(pRt.pUsrRid, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDTeamContact", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDTeamContactByTeamResult> GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt, ref string pMsg) {
+            List<GetMDTeamContactByTeamResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetMDTeamContactByTeam(pRt.pTeamRid, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMDTeamContactByTeam", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
