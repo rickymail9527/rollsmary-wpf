@@ -69202,6 +69202,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 付款時間.
+        /// </summary>
+        public static string wPaymentTime {
+            get {
+                return ResourceManager.GetString("wPaymentTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 罰息.
         /// </summary>
         public static string wPenalty {

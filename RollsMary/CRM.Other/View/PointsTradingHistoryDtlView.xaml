@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
@@ -25,6 +26,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <Style x:Key="flatButton" TargetType="Button">
                     <Setter Property="Template">
                         <Setter.Value>
@@ -128,6 +130,18 @@
                                         <TextBox Style="{StaticResource TextBoxStyle}" 
                                                     Text="{Binding PointsTradingHistoryResultData.wProfit, Mode=TwoWay,
                                                     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPaymentTime}" />
+                                        <TextBox                                           
+                                            Margin="5,0,0,0"
+                                            Width="160"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding PointsTradingHistoryResultData.wPaymentTime , Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                            <i:Interaction.Behaviors>
+                                                <basebehav:ClickSelectAllBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
                                         <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPaymentStatus}"></TextBlock>
