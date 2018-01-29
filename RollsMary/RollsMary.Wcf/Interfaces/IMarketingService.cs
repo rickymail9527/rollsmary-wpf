@@ -283,5 +283,85 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Appointment")]
         GetMD_AgentDataAnalysis_V2_AppointmentRp GetMD_AgentDataAnalysis_V2_Appointment(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamList_MDD_V2")]
+        GetMDTeamList_MDD_V2Rp GetMDTeamList_MDD_V2(GetMDTeamList_MDD_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_TeamGroup")]
+        GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp GetMD_AgentDataAnalysis_V2_Manage_TeamGroup(GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio")]
+        GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo")]
+        GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamMemberList_MDD_V2")]
+        GetMDTeamMemberList_MDD_V2Rp GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Meeting")]
+        GetMD_AgentDataAnalysis_V2_Manage_MeetingRp GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_TeamCompare")]
+        GetMD_AgentDataAnalysis_V2_TeamCompareRp GetMD_AgentDataAnalysis_V2_TeamCompare(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Dinner")]
+        GetMD_AgentDataAnalysis_V2_Manage_DinnerRp GetMD_AgentDataAnalysis_V2_Manage_Dinner(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_MDD")]
+        GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Top_KPI")]
+        GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_AccountStructure")]
+        GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp GetMD_AgentDataAnalysis_V2_Manage_AccountStructure(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_AgentChange")]
+        GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp GetMD_AgentDataAnalysis_V2_Manage_AgentChange(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamContact")]
+        GetMDTeamContactRp GetMDTeamContact(GetMDTeamContactRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamContactByTeam")]
+        GetMDTeamContactByTeamRp GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt);
+
+
+
+
+
+
     }
 }

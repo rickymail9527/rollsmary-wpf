@@ -137,7 +137,7 @@
                             CanUserSortColumns="False"
                             CellStyle="{StaticResource DataGridCell_MD}"
                             ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD}"
-                            
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD}"

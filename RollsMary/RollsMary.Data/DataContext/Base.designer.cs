@@ -1032,18 +1032,18 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<SetDocumentWithThumbnailResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentList_MDD_V2")]
-		public ISingleResult<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pConditionXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRole, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSizeType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pConditionXML, pYearMth, pSort, pRole, pTeamRID, pSizeType, pPageNum, pPageSize);
-			return ((ISingleResult<GetMDAgentList_MDD_V2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFollowTeamMember_ByAgentCodeIn")]
 		public ISingleResult<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCode)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptCode);
 			return ((ISingleResult<GetFollowTeamMember_ByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDAgentList_MDD_V2")]
+		public ISingleResult<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pConditionXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAgentListXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pRole, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTeamRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSizeType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pConditionXML, pAgentListXML, pYearMth, pSort, pRole, pTeamRID, pSizeType, pPageNum, pPageSize);
+			return ((ISingleResult<GetMDAgentList_MDD_V2Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -44597,6 +44597,194 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
+	public partial class GetFollowTeamMember_ByAgentCodeInResult
+	{
+		
+		private long _wAgentFollowRid;
+		
+		private long _wAgentFollowDtlRid;
+		
+		private long _wTeamRid;
+		
+		private long _wTeamMemberRid;
+		
+		private long _wUsrRid;
+		
+		private string _wTeamName;
+		
+		private string _wUsrCName;
+		
+		private string _wDeptCName;
+		
+		private string _wRole;
+		
+		private char _wIsMainInCharge;
+		
+		public GetFollowTeamMember_ByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowRid", DbType="BigInt NOT NULL")]
+		public long wAgentFollowRid
+		{
+			get
+			{
+				return this._wAgentFollowRid;
+			}
+			set
+			{
+				if ((this._wAgentFollowRid != value))
+				{
+					this._wAgentFollowRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowDtlRid", DbType="BigInt NOT NULL")]
+		public long wAgentFollowDtlRid
+		{
+			get
+			{
+				return this._wAgentFollowDtlRid;
+			}
+			set
+			{
+				if ((this._wAgentFollowDtlRid != value))
+				{
+					this._wAgentFollowDtlRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt NOT NULL")]
+		public long wTeamRid
+		{
+			get
+			{
+				return this._wTeamRid;
+			}
+			set
+			{
+				if ((this._wTeamRid != value))
+				{
+					this._wTeamRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamMemberRid", DbType="BigInt NOT NULL")]
+		public long wTeamMemberRid
+		{
+			get
+			{
+				return this._wTeamMemberRid;
+			}
+			set
+			{
+				if ((this._wTeamMemberRid != value))
+				{
+					this._wTeamMemberRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt NOT NULL")]
+		public long wUsrRid
+		{
+			get
+			{
+				return this._wUsrRid;
+			}
+			set
+			{
+				if ((this._wUsrRid != value))
+				{
+					this._wUsrRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wTeamName
+		{
+			get
+			{
+				return this._wTeamName;
+			}
+			set
+			{
+				if ((this._wTeamName != value))
+				{
+					this._wTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrCName", DbType="NVarChar(30)")]
+		public string wUsrCName
+		{
+			get
+			{
+				return this._wUsrCName;
+			}
+			set
+			{
+				if ((this._wUsrCName != value))
+				{
+					this._wUsrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wDeptCName
+		{
+			get
+			{
+				return this._wDeptCName;
+			}
+			set
+			{
+				if ((this._wDeptCName != value))
+				{
+					this._wDeptCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wRole
+		{
+			get
+			{
+				return this._wRole;
+			}
+			set
+			{
+				if ((this._wRole != value))
+				{
+					this._wRole = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1) NOT NULL")]
+		public char wIsMainInCharge
+		{
+			get
+			{
+				return this._wIsMainInCharge;
+			}
+			set
+			{
+				if ((this._wIsMainInCharge != value))
+				{
+					this._wIsMainInCharge = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetMDAgentList_MDD_V2Result
 	{
 		
@@ -45680,194 +45868,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wPhotoSizeType != value))
 				{
 					this._wPhotoSizeType = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetFollowTeamMember_ByAgentCodeInResult
-	{
-		
-		private long _wAgentFollowRid;
-		
-		private long _wAgentFollowDtlRid;
-		
-		private long _wTeamRid;
-		
-		private long _wTeamMemberRid;
-		
-		private long _wUsrRid;
-		
-		private string _wTeamName;
-		
-		private string _wUsrCName;
-		
-		private string _wDeptCName;
-		
-		private string _wRole;
-		
-		private char _wIsMainInCharge;
-		
-		public GetFollowTeamMember_ByAgentCodeInResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowRid", DbType="BigInt NOT NULL")]
-		public long wAgentFollowRid
-		{
-			get
-			{
-				return this._wAgentFollowRid;
-			}
-			set
-			{
-				if ((this._wAgentFollowRid != value))
-				{
-					this._wAgentFollowRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowDtlRid", DbType="BigInt NOT NULL")]
-		public long wAgentFollowDtlRid
-		{
-			get
-			{
-				return this._wAgentFollowDtlRid;
-			}
-			set
-			{
-				if ((this._wAgentFollowDtlRid != value))
-				{
-					this._wAgentFollowDtlRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt NOT NULL")]
-		public long wTeamRid
-		{
-			get
-			{
-				return this._wTeamRid;
-			}
-			set
-			{
-				if ((this._wTeamRid != value))
-				{
-					this._wTeamRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamMemberRid", DbType="BigInt NOT NULL")]
-		public long wTeamMemberRid
-		{
-			get
-			{
-				return this._wTeamMemberRid;
-			}
-			set
-			{
-				if ((this._wTeamMemberRid != value))
-				{
-					this._wTeamMemberRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt NOT NULL")]
-		public long wUsrRid
-		{
-			get
-			{
-				return this._wUsrRid;
-			}
-			set
-			{
-				if ((this._wUsrRid != value))
-				{
-					this._wUsrRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
-		public string wTeamName
-		{
-			get
-			{
-				return this._wTeamName;
-			}
-			set
-			{
-				if ((this._wTeamName != value))
-				{
-					this._wTeamName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrCName", DbType="NVarChar(30)")]
-		public string wUsrCName
-		{
-			get
-			{
-				return this._wUsrCName;
-			}
-			set
-			{
-				if ((this._wUsrCName != value))
-				{
-					this._wUsrCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wDeptCName
-		{
-			get
-			{
-				return this._wDeptCName;
-			}
-			set
-			{
-				if ((this._wDeptCName != value))
-				{
-					this._wDeptCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wRole
-		{
-			get
-			{
-				return this._wRole;
-			}
-			set
-			{
-				if ((this._wRole != value))
-				{
-					this._wRole = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1) NOT NULL")]
-		public char wIsMainInCharge
-		{
-			get
-			{
-				return this._wIsMainInCharge;
-			}
-			set
-			{
-				if ((this._wIsMainInCharge != value))
-				{
-					this._wIsMainInCharge = value;
 				}
 			}
 		}

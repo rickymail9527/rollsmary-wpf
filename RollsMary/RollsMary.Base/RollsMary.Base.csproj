@@ -399,6 +399,7 @@
     <Compile Include="ViewModel\SearchPanelV2ViewModel.cs" />
     <Compile Include="ViewModel\SearchPanelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartStepLine2DViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedBarV2ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartXYStackedVerticalViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcMDChartTopInfoViewModel.cs" />
     <Compile Include="ViewModel\UserControls\Chart\UcChartPieViewModel.cs" />
@@ -616,6 +617,9 @@
     <Compile Include="View\UserControls\Chart\UcChartStepLine2DView.xaml.cs">
       <DependentUpon>UcChartStepLine2DView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\Chart\UcChartXYStackedBarV2View.xaml.cs">
+      <DependentUpon>UcChartXYStackedBarV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\Chart\UcChartXYStackedVerticalView.xaml.cs">
       <DependentUpon>UcChartXYStackedVerticalView.xaml</DependentUpon>
     </Compile>
@@ -643,6 +647,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\Chart\UcChartStepLine2DView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\Chart\UcChartXYStackedBarV2View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

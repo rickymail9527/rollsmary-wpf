@@ -108,6 +108,7 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartAccountStructureV2ColorOptLst .cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartAgentChangeColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartProductColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\MDChartTeamCompareColorOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
@@ -1400,6 +1401,30 @@
   <ItemGroup>
     <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg.png" />
     <Resource Include="Resources\Images\Marketing\md_chart_rating_bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\compare-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\1-reports-icon.png" />
+    <Resource Include="Resources\Images\Marketing\kpi-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\icon-chat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_rating_bg_hover.png" />
+    <Resource Include="Resources\Images\Marketing\MD_PEOPLE.png" />
+    <Resource Include="Resources\Images\Marketing\MD_STAR.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_lostCnt_bg_hover.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Marketing\md_chart_main_achieve_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_contact_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_marker_over.png" />
+    <Resource Include="Resources\Images\Marketing\md_chart_main_placein_over.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

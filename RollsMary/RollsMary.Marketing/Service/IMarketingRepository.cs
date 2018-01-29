@@ -58,5 +58,29 @@ namespace RollsMary.Marketing.Service {
         Task<GetMD_AgentDataAnalysis_V2_ProductRp> GetMD_AgentDataAnalysis_V2_ProductAsync(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetMD_AgentDataAnalysis_V2_CreditRp> GetMD_AgentDataAnalysis_V2_CreditAsync(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetMD_AgentDataAnalysis_V2_AppointmentRp> GetMD_AgentDataAnalysis_V2_AppointmentAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMDTeamList_MDD_V2Rp> GetMDTeamList_MDD_V2Async(GetMDTeamList_MDD_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp> GetMD_AgentDataAnalysis_V2_Manage_TeamGroupAsync(GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRt rt);
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp> GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp> GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        Task<GetMDTeamMemberList_MDD_V2Rp> GetMDTeamMemberList_MDD_V2Async(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_TeamCompareRp> GetMD_AgentDataAnalysis_V2_TeamCompareAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetTeamMemberList_MDDRp> GetTeamMemberList_MDDAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp> GetMD_AgentDataAnalysis_V2_Manage_Top_KPIAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp> GetMD_AgentDataAnalysis_V2_Manage_AccountStructureAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp> GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMDTeamContactRp> GetMDTeamContact(GetMDTeamContactRt pRt);
+        Task<GetMDTeamContactByTeamRp> GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt);
+
+
+
+
+
     }
 }
+
+

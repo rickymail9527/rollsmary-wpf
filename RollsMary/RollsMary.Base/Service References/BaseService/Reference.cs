@@ -328,6 +328,9 @@ namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentSearchRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -344,6 +347,19 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentList {
+            get {
+                return this.pAgentListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentListField, value) != true)) {
+                    this.pAgentListField = value;
+                    this.RaisePropertyChanged("pAgentList");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pRole {

@@ -69,7 +69,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtMthCheckIn,
                         ChartWidth = 430,
                         ChartHeight = 430,
-                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
+                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor2,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -91,7 +91,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.RollSourceType_CREDIT + Lang.txtCheckIn,
                         ChartWidth = 430,
                         ChartHeight = 430,
-                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
+                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor3,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -112,7 +112,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtMDChartGroupType_CashAndMarkerPlaceIn,
                         ChartWidth = 430,
                         ChartHeight = 430,
-                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
+                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor4,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -134,7 +134,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.global_txtType,
                         ChartWidth = 430,
                         ChartHeight = 430,
-                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
+                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor3,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -156,7 +156,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtCheckIn + Lang.txtCOMP,
                         ChartWidth = 430,
                         ChartHeight = 430,
-                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor,
+                        ColorOptList = MDChartPlaceInColorOptLst.OptionsColor2,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 

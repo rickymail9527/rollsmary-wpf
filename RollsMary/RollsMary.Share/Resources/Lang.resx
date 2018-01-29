@@ -25669,4 +25669,128 @@
   <data name="txtNormalTitle" xml:space="preserve">
     <value>一般</value>
   </data>
+  <data name="txtCompare" xml:space="preserve">
+  <value>比較</value>
+  </data>
+  <data name="txtGroupType" xml:space="preserve">
+  <value>組別類型</value>
+  </data>
+  <data name="txtRMBRolling_100M" xml:space="preserve">
+    <value>人民幣轉碼(億)</value>
+  </data>
+  <data name="txtRetentionRatio_Percent" xml:space="preserve">
+    <value>回頭率(%)</value>
+  </data>
+    <data name="txtMarkerRtnRatio" xml:space="preserve">
+    <value>收帳率</value>
+  </data>  
+  <data name="txtAppointmentValidRatio" xml:space="preserve">
+    <value>有效預約率</value>
+  </data>
+  <data name="txtNoOfDay" xml:space="preserve">
+    <value>入場天數</value>
+  </data>
+  <data name="txtActiveAccountCnt" xml:space="preserve">
+    <value>有開工戶口數</value>
+  </data>
+  <data name="txtNewCompare" xml:space="preserve">
+  <value>新增比較</value>
+  </data>
+  <data name="txtManagerCount" xml:space="preserve">
+  <value>經理數</value>
+  </data>
+  <data name="txtTotalTeamCount" xml:space="preserve">
+  <value>總組別數</value>
+  </data>
+  <data name="txtPlayerTeam" xml:space="preserve">
+  <value>玩家組</value>
+  </data>
+  <data name="txtAgentTeam" xml:space="preserve">
+  <value>代理組</value>
+  </data>
+  <data name="txtAgentInTeamCount" xml:space="preserve">
+  <value>戶口/組</value>
+  </data>
+  <data name="txtMemberInTeamCount" xml:space="preserve">
+  <value>組員/組</value>
+  </data>
+  <data name="txtReturnMRatio" xml:space="preserve">
+  <value>收帳率</value>
+  </data>
+  <data name="txtLost" xml:space="preserve">
+  <value>流失</value>
+  </data>
+  <data name="txtInComplete" xml:space="preserve">
+  <value>未完成</value>
+  </data>
+  <data name="txtNewCreditAmt" xml:space="preserve">
+  <value>新批額</value>
+  </data>
+  <data name="txtExpireRatio" xml:space="preserve">
+  <value>過期率</value>
+  </data>
+  <data name="txtNewCreditM" xml:space="preserve">
+  <value>新批M</value>
+  </data>
+  <data name="txtcurMthRtnM" xml:space="preserve">
+  <value>本月回M</value>
+  </data>
+  <data name="txtIOURtnRatio" xml:space="preserve">
+  <value>收帳率週期</value>
+  </data>
+  <data name="txtMsgChooseAgentOnList" xml:space="preserve">
+  <value>請先在列表選擇戶口</value>
+  </data>
+  <data name="txtTeamPlayerDistribute" xml:space="preserve">
+    <value>玩家組分佈</value>
+  </data>
+  <data name="txtTeamAgentDistribute" xml:space="preserve">
+    <value>代理組分佈</value>
+  </data>
+ <data name="txtAgentList_Change" xml:space="preserve">
+    <value>戶口變動列表</value>
+  </data>
+<data name="txtAgentList_Work" xml:space="preserve">
+    <value>開工概況列表</value>
+  </data>
+  <data name="txtList" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="txtDatingType" xml:space="preserve">
+    <value>約會類型</value>
+  </data>
+  <data name="txtDatingTypeOverview" xml:space="preserve">
+    <value>約會類型概況</value>
+  </data>
+  <data name="txtDiningType" xml:space="preserve">
+    <value>飯局類型</value>
+  </data>
+  <data name="txtDiningTypeOverview" xml:space="preserve">
+    <value>飯局類型概況</value>
+  </data>  
+<data name="txtCNYRolling" xml:space="preserve">
+  <value>人民幣轉碼</value>
+</data>
+ <data name="txtTeamStructure" xml:space="preserve">
+  <value>組別結構</value>
+</data>
+  <data name="txtAvg" xml:space="preserve">
+  <value>平均</value>
+</data>
+  <data name="txtMemberAccountSpread" xml:space="preserve">
+  <value>組員戶口分佈</value>
+</data>
+  <data name="txtMemberAccountStructureSpread" xml:space="preserve">
+  <value>戶口主結構分佈</value>
+</data>
+  <data name="txtMemberSpread" xml:space="preserve">
+  <value>組員分佈</value>
+</data>
+  <data name="txtMsgChooseTeamOnList" xml:space="preserve">
+  <value>請先在列表選擇組別</value>
+  </data>
+
+
+
+
 </root>

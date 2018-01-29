@@ -1,4 +1,5 @@
 ﻿using RollsMary.Marketing.MarketingService;
+using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
 namespace RollsMary.Marketing.Data {
@@ -2494,7 +2495,44 @@ namespace RollsMary.Marketing.Data {
                 wGroupOtherAmtHKD = 0,
                 wOrder = 0
             });
-            return _lst;
+
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "IOURtnRatio",
+                wGroupCode = "TtlIOU",
+                wGroupName = Lang.txtNewCreditM,
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "IOURtnRatio",
+                wGroupCode = "TtlRTN",
+                wGroupName = Lang.txtcurMthRtnM,
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "IOURtnRatio",
+                wGroupCode = "wTtlRealOutStanding_OD",
+                wGroupName = Lang.global_optMarker_M,
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "IOURtnRatio",
+                wGroupCode = "wTtlRealOutStanding_NOOD",
+                wGroupName = Lang.txtNonExpiredMarker,
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
             return _lst;
         }
 

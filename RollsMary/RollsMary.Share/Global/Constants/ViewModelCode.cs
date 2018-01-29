@@ -39,6 +39,8 @@
         public const string UCMDAGENTTRIPLIST = "UCMDAGENTTRIPLIST";
         public const string POPUPTEAMMEMBERLIST = "POPUPTEAMMEMBERLIST";
         public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
+        public const string UCMDTEAMLIST = "UCMDTEAMLIST";
+        public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
 
         //Place
         public const string PLACE = "PLACE";
@@ -930,6 +932,9 @@
         public const string UCMDCHARTPRODUCT = "UCMDCHARTPRODUCT";
         public const string UCMDCHARTCREDIT = "UCMDCHARTCREDIT";
         public const string UCMDAPPOINTMENT = "UCMDAPPOINTMENT";
+        public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
+        public const string UCMDCHARTDATING = "UCMDCHARTDATING";
+        public const string UCMDCHARTDINING = "UCMDCHARTDINING";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

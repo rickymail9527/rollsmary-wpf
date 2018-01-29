@@ -812,6 +812,7 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wIsMultCurrCode = "Y";
             GetLoginInfoRp _rtn = __repository.GetLoginInfo(_rt);
             if (_rtn.mLoginInfo != null) {
+                LoginInfo.wCName = _rtn.mLoginInfo.wCName;
                 LoginInfo.wUserId = _rtn.mLoginInfo.wUserId;
                 LoginInfo.wCageCName = _rtn.mLoginInfo.wCageCName;
                 LoginInfo.wCageCode = _rtn.mLoginInfo.wCageCode;
