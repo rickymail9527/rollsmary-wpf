@@ -205,7 +205,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 _RtnRatioLst.Add(new GetMD_AgentDataAnalysisV2Result() {
                     wGroupCode = item.wTeamRID.ToString(), //teamid
                     wGroupName = item.wTeamName,//teamname
-                    wGroupAmtHKD = item.wRtnRatio,//amount
+                    wGroupAmtHKD = item.wRtnRatio ?? 0,//amount
                     wGroupType = "TeamCompareRatio"
                 });
 
@@ -226,7 +226,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 _BookingRatioiLst.Add(new GetMD_AgentDataAnalysisV2Result() {
                     wGroupCode = item.wTeamRID.ToString(), //teamid
                     wGroupName = item.wTeamName,//teamname
-                    wGroupAmtHKD = item.wBookingRatio,//amount
+                    wGroupAmtHKD = item.wBookingRatio ?? 0,//amount
                     wGroupType = "TeamCompareRatio"
                 });
 

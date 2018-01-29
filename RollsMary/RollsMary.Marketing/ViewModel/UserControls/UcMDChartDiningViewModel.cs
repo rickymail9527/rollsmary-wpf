@@ -102,7 +102,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_u.msg == "OK" && _u.wLst != null) {
                     ResultList = _u.wLst.ToList();
 
-                    UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.Dinner);
+                    UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.Dinner, wColorCnt: UcChartXYBarDinnerTypeOverviewVM.ColorOptList.Count());
                     LoadPieChart(ResultList);
 
                 } else {

@@ -48,6 +48,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _UserName; }
             set { Set(() => UserName, ref _UserName, value); }
         }
+
+        private string _LeaderName;
+        public string LeaderName {
+            get { return _LeaderName; }
+            set { Set(() => LeaderName, ref _LeaderName, value); }
+        }
         private int _TotalAgentCnt;
         public int TotalAgentCnt {
             get { return _TotalAgentCnt; }
@@ -195,38 +201,38 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         #endregion
 
         #region Achieve
-        private decimal? _TotalAchieve;
-        public decimal? TotalAchieve {
+        private decimal _TotalAchieve;
+        public decimal TotalAchieve {
             get { return _TotalAchieve; }
             set { Set(() => TotalAchieve, ref _TotalAchieve, value); }
         }
 
-        private decimal? _TotalRollingOperate;
-        public decimal? TotalRollingOperate {
+        private decimal _TotalRollingOperate;
+        public decimal TotalRollingOperate {
             get { return _TotalRollingOperate; }
             set { Set(() => TotalRollingOperate, ref _TotalRollingOperate, value); }
         }
 
-        private decimal? _TotalRollingCNY;
-        public decimal? TotalRollingCNY {
+        private decimal _TotalRollingCNY;
+        public decimal TotalRollingCNY {
             get { return _TotalRollingCNY; }
             set { Set(() => TotalRollingCNY, ref _TotalRollingCNY, value); }
         }
 
-        private decimal? _TotalRollingCash;
-        public decimal? TotalRollingCash {
+        private decimal _TotalRollingCash;
+        public decimal TotalRollingCash {
             get { return _TotalRollingCash; }
             set { Set(() => TotalRollingCash, ref _TotalRollingCash, value); }
         }
 
-        private decimal? _TotalRollingMarker;
-        public decimal? TotalRollingMarker {
+        private decimal _TotalRollingMarker;
+        public decimal TotalRollingMarker {
             get { return _TotalRollingMarker; }
             set { Set(() => TotalRollingMarker, ref _TotalRollingMarker, value); }
         }
 
-        private decimal? _TotalRollingTel;
-        public decimal? TotalRollingTel {
+        private decimal _TotalRollingTel;
+        public decimal TotalRollingTel {
             get { return _TotalRollingTel; }
             set { Set(() => TotalRollingTel, ref _TotalRollingTel, value); }
         }
@@ -291,26 +297,26 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         #endregion
 
         #region Marker
-        private decimal? _TotalReturnMarker;
-        public decimal? TotalReturnMarker {
+        private decimal _TotalReturnMarker;
+        public decimal TotalReturnMarker {
             get { return _TotalReturnMarker; }
             set { Set(() => TotalReturnMarker, ref _TotalReturnMarker, value); }
         }
 
-        private decimal? _TotalPendingreditAmtHKD;
-        public decimal? TotalPendingreditAmtHKD {
+        private decimal _TotalPendingreditAmtHKD;
+        public decimal TotalPendingreditAmtHKD {
             get { return _TotalPendingreditAmtHKD; }
             set { Set(() => TotalPendingreditAmtHKD, ref _TotalPendingreditAmtHKD, value); }
         }
 
-        private decimal? _TotalMarkerAmtHKD;
-        public decimal? TotalMarkerAmtHKD {
+        private decimal _TotalMarkerAmtHKD;
+        public decimal TotalMarkerAmtHKD {
             get { return _TotalMarkerAmtHKD; }
             set { Set(() => TotalMarkerAmtHKD, ref _TotalMarkerAmtHKD, value); }
         }
 
-        private decimal? _TotalOverdueMarkerAmtHKD;
-        public decimal? TotalOverdueMarkerAmtHKD {
+        private decimal _TotalOverdueMarkerAmtHKD;
+        public decimal TotalOverdueMarkerAmtHKD {
             get { return _TotalOverdueMarkerAmtHKD; }
             set { Set(() => TotalOverdueMarkerAmtHKD, ref _TotalOverdueMarkerAmtHKD, value); }
         }
@@ -336,13 +342,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        private decimal? _KpiArea;
-        public decimal? KpiArea {
+        private decimal _KpiArea;
+        public decimal KpiArea {
             get { return _KpiArea; }
             set {
                 Set(() => KpiArea, ref _KpiArea, value);
                 if (value != null)
-                    KpiAreaColor = KPIToColor(value.Value);
+                    KpiAreaColor = KPIToColor(value);
             }
         }
         private Brush _KpiAreaColor;
@@ -351,13 +357,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiAreaColor, ref _KpiAreaColor, value); }
         }
 
-        private decimal? _KpiProduct;
-        public decimal? KpiProduct {
+        private decimal _KpiProduct;
+        public decimal KpiProduct {
             get { return _KpiProduct; }
             set {
                 Set(() => KpiProduct, ref _KpiProduct, value);
                 if (value != null)
-                    KpiProductColor = KPIToColor(value.Value);
+                    KpiProductColor = KPIToColor(value);
             }
         }
         public Brush _KpiProductColor;
@@ -366,13 +372,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiProductColor, ref _KpiProductColor, value); }
         }
 
-        private decimal? _KpiOnDuty;
-        public decimal? KpiOnDuty {
+        private decimal _KpiOnDuty;
+        public decimal KpiOnDuty {
             get { return _KpiOnDuty; }
             set {
                 Set(() => KpiOnDuty, ref _KpiOnDuty, value);
                 if (value != null)
-                    KpiOnDutyColor = KPIToColor(value.Value);
+                    KpiOnDutyColor = KPIToColor(value);
             }
         }
         private Brush _KpiOnDutyColor;
@@ -381,13 +387,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiOnDutyColor, ref _KpiOnDutyColor, value); }
         }
 
-        private decimal? _KpiInPlace;
-        public decimal? KpiInPlace {
+        private decimal _KpiInPlace;
+        public decimal KpiInPlace {
             get { return _KpiInPlace; }
             set {
                 Set(() => KpiInPlace, ref _KpiInPlace, value);
                 if (value != null)
-                    KpiInPlaceColor = KPIToColor(value.Value);
+                    KpiInPlaceColor = KPIToColor(value);
             }
         }
         private Brush _KpiInPlaceColor;
@@ -396,13 +402,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiInPlaceColor, ref _KpiInPlaceColor, value); }
         }
 
-        private decimal? _KpiTotal;
-        public decimal? KpiTotal {
+        private decimal _KpiTotal;
+        public decimal KpiTotal {
             get { return _KpiTotal; }
             set {
                 Set(() => KpiTotal, ref _KpiTotal, value);
                 if (value != null)
-                    KpiTotalColor = KPIToColor(value.Value);
+                    KpiTotalColor = KPIToColor(value);
             }
         }
         private Brush _KpiTotalColor;
@@ -411,13 +417,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiTotalColor, ref _KpiTotalColor, value); }
         }
 
-        private decimal? _KpiBouns;
-        public decimal? KpiBouns {
+        private decimal _KpiBouns;
+        public decimal KpiBouns {
             get { return _KpiBouns; }
             set {
                 Set(() => KpiBouns, ref _KpiBouns, value);
                 if (value != null)
-                    KpiBounsColor = KPIToColor(value.Value);
+                    KpiBounsColor = KPIToColor(value);
             }
         }
         private Brush _KpiBounsColor;
@@ -426,13 +432,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => KpiBounsColor, ref _KpiBounsColor, value); }
         }
 
-        private decimal? _KpiBookingRatio;
-        public decimal? KpiBookingRatio {
+        private decimal _KpiBookingRatio;
+        public decimal KpiBookingRatio {
             get { return _KpiBookingRatio; }
             set {
                 Set(() => KpiBookingRatio, ref _KpiBookingRatio, value);
                 if (value != null)
-                    KpiBookingRatioColor = KPIToColor(value.Value);
+                    KpiBookingRatioColor = KPIToColor(value);
             }
         }
         private Brush _KpiBookingRatioColor;
@@ -777,14 +783,16 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
 
                 var achieveLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_AchieveAsync(_rt);
+                TotalRollingOperate = TotalRollingCNY = TotalRollingCash = TotalRollingMarker = TotalRollingTel = decimal.Zero;
 
-                TotalAchieve = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalAchieve.ToString()).wGroupAmtHKD;
-                TotalRollingOperate = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalRollingOperate.ToString()).wGroupAmtHKD / TotalAchieve * 100;
-                TotalRollingCNY = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalRollingCNY.ToString()).wGroupAmtHKD / TotalAchieve * 100;
-                TotalRollingCash = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalRollingCash.ToString()).wGroupAmtHKD / TotalAchieve * 100;
-                TotalRollingMarker = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalRollingMarker.ToString()).wGroupAmtHKD / TotalAchieve * 100;
-                TotalRollingTel = achieveLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalRollingTel.ToString()).wGroupAmtHKD / TotalAchieve * 100;
-
+                TotalAchieve = achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAchieve.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0;
+                if (TotalAchieve != 0) {
+                    TotalRollingOperate = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingOperate.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingCNY = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCNY.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingCash = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingCash.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingMarker = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingMarker.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                    TotalRollingTel = ((achieveLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalRollingTel.ToString()).Select(s => s.wGroupAmtHKD).FirstOrDefault() ?? 0) / TotalAchieve) * 100;
+                }
                 decimal circleDiameter = 38;
                 decimal circleFontSize = 12;
                 string circleBackGroundColor = "White";
@@ -856,6 +864,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
                 var userInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(_rt);
                 UserName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.UserName.ToString()).wGroupName;
+                LeaderName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == "LeaderName").wGroupName;
                 TotalAgentCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).wGroupAgentCnt.Value;
                 ActiveCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).wGroupAgentCnt.Value;
                 BlackListCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).wGroupAgentCnt.Value;
@@ -963,10 +972,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
 
                 var placeLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_PlaceInAsync(_rt);
-                PlaceInAgentCustCnt = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.PlaceInAgentCustCnt.ToString()).wGroupAgentCnt.Value;
-                Active = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.Active.ToString()).wGroupAgentCnt.Value;
-                Inactive = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.Inactive.ToString()).wGroupAgentCnt.Value;
-                PlaceInRate = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.PlaceInRate.ToString()).wGroupAgentCnt.Value;
+                PlaceInAgentCustCnt = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlaceInAgentCustCnt.ToString()).Select(x => x.wGroupOtherCnt).FirstOrDefault();
+                Active = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.Active.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
+                Inactive = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.Inactive.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
+                PlaceInRate = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlaceInRate.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
 
             } catch (System.Exception _ex) {
 
@@ -1000,15 +1009,40 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
 
                 var ranktLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Async(_rt);
-                KpiArea = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiInPlace = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_INPLACE.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiNewMarkerAgent = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_NEW_MARKER_AGENT.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiOnDuty = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_ONDUTY.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiProduct = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_PRODUCT.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiTotal = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_TOTAL.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiBouns = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_BOUNS.ToString())?.wGroupOtherAmtHKD.Value;
-                KpiBookingRatio = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString())?.wGroupOtherAmtHKD.Value;
-                wStandardTitle = ranktLst.wLst.Where(y => y.wGroupType == MDTopAccountType.KPI_POINT_LEVEL.ToString()).Select(x => x.wGroupCode).FirstOrDefault();
+                if (ranktLst.wLst.Select(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString()).Count() > 0)
+                    KpiArea = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiArea = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_AREA.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_INPLACE.ToString()).Count() > 0)
+                    KpiInPlace = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_INPLACE.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiInPlace = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_INPLACE.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_NEW_MARKER_AGENT.ToString()).Count() > 0)
+                    KpiNewMarkerAgent = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_NEW_MARKER_AGENT.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiNewMarkerAgent = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_NEW_MARKER_AGENT.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_ONDUTY.ToString()).Count() > 0)
+                    KpiOnDuty = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_ONDUTY.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiOnDuty = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_ONDUTY.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_PRODUCT.ToString()).Count() > 0)
+                    KpiProduct = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_PRODUCT.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiProduct = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_PRODUCT.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_TOTAL.ToString()).Count() > 0)
+                    KpiTotal = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_TOTAL.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiTotal = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_TOTAL.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOUNS.ToString()).Count() > 0)
+                    KpiBouns = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOUNS.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiBouns = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_BOUNS.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString()).Count() > 0)
+                    KpiBookingRatio = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString()).FirstOrDefault().wGroupOtherAmtHKD ?? 0;
+                //KpiBookingRatio = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString())?.wGroupOtherAmtHKD.Value;
+
+                if (ranktLst.wLst.Where(y => y.wGroupType == MDTopAccountType.KPI_POINT_LEVEL.ToString()).Count() > 0)
+                    wStandardTitle = ranktLst.wLst.Where(y => y.wGroupType == MDTopAccountType.KPI_POINT_LEVEL.ToString()).Select(x => x.wGroupCode).FirstOrDefault();
                 wStandardTitle = Share.Global.OptionLst.TeamTargetTypeLst.Options.Where(x => x.Key == (wStandardTitle == "" ? "KPI_POINT_LEVEL_T1" : wStandardTitle)).FirstOrDefault().Title;
                 IsPlusBouns = (KpiBouns > 0);
 

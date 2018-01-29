@@ -104,7 +104,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_u.msg == "OK" && _u.wLst != null) {
                     DatingDataLst = _u.wLst.ToList();
 
-                    UcChartXYBarDatingTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DatingDataLst, MDChartGroupType.Dating);
+                    UcChartXYBarDatingTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DatingDataLst, MDChartGroupType.Dating, wColorCnt: UcChartXYBarDatingTypeOverviewVM.ColorOptList.Count());
                     LoadPieChar(DatingDataLst);
 
                 } else {
