@@ -972,10 +972,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
 
                 var placeLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_PlaceInAsync(_rt);
-                PlaceInAgentCustCnt = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.PlaceInAgentCustCnt.ToString()).wGroupAgentCnt.Value;
-                Active = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.Active.ToString()).wGroupAgentCnt.Value;
-                Inactive = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.Inactive.ToString()).wGroupAgentCnt.Value;
-                PlaceInRate = placeLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.PlaceInRate.ToString()).wGroupAgentCnt.Value;
+                PlaceInAgentCustCnt = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlaceInAgentCustCnt.ToString()).Select(x => x.wGroupOtherCnt).FirstOrDefault();
+                Active = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.Active.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
+                Inactive = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.Inactive.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
+                PlaceInRate = (decimal)placeLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlaceInRate.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
 
             } catch (System.Exception _ex) {
 
