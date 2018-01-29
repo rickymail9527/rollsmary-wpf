@@ -1,0 +1,9 @@
+[spa].[SetProcessTripActionFlow]
+[spa].[SetApiLogProcessCRMAgentActivities] 
+[spa].[SetWinLoss_PLACE]
+[spa].[SetTripSMSTrace]
+[spa].[SetPlaceQuitRollTran]
+[spa].[SetProcessMDContactNotes]
+[util].[Sync_TripRelated_Data_To_AgentActivies]
+
+[CRM].[util].[WriteMaryAgentActivitiesApiLog] 
