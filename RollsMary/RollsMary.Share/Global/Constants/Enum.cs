@@ -1829,7 +1829,11 @@ namespace RollsMary.Share.Global.Constants {
         /// 組別結構
         /// </summary>
         TeamStructure,
-        MemberSpread
+        MemberSpread,
+        ACHIEVE,
+        CONTECT,
+        Leader_TeamStructure,
+        MARKER
     }
 
     /// <summary>

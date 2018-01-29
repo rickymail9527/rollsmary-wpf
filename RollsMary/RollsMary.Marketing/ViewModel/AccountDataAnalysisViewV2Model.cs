@@ -715,7 +715,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.AccountMainStructureV2_Summary;
             SecondPageLocation = MDChartGroupType.AccountMainStructureV2_Active;
 
-            UcMDChartAccountStructureVM = new UcMDChartAccountStructureViewModel();
             UcMDChartAccountStructureVM.VisActive = true;
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAccountStructureVM.LoadData();
@@ -728,7 +727,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtAgentChange;
             FirstPageLocation = MDChartGroupType.AgentChange;
 
-            UcMDChartAgentChangeVM = new UcMDChartAgentChangeViewModel();
             UcMDChartAgentChangeVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAgentChangeVM.LoadData();
         }
@@ -778,7 +776,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtLocation;
             FirstPageLocation = MDChartGroupType.LocationSummary;
 
-            UcMDChartLocationVM = new UcMDChartLocationViewModel();
             UcMDChartLocationVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartLocationVM.LoadData(pGroupType);
         }
@@ -789,7 +786,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.wShareRate;
             FirstPageLocation = MDChartGroupType.WorkingStatus;
 
-            UcMDChartRatioVM = new UcMDChartRatioViewModel();
             UcMDChartRatioVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartRatioVM.LoadData();
         }
@@ -801,7 +797,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtMDChartGroupType_Product;
             FirstPageLocation = MDChartGroupType.Product;
 
-            UcMDChartProductVM = new UcMDChartProductViewModel();
             UcMDChartProductVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartProductVM.LoadData(pGroupType);
         }
@@ -813,7 +808,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtNewCredit;
             FirstPageLocation = MDChartGroupType.New_Credit;
 
-            UcMDChartCreditVM = new UcMDChartCreditViewModel();
             UcMDChartCreditVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartCreditVM.LoadData();
         }
@@ -825,7 +819,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtAppointmentStatus;
             FirstPageLocation = MDChartGroupType.Appointment;
 
-            UcMDChartAppointmentVM = new UcMDChartAppointmentViewModel();
             UcMDChartAppointmentVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAppointmentVM.LoadData();
         }
@@ -840,7 +833,6 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
 
-            UcMDChartIOURtnRatioVM = new UcMDChartIOURtnRatioViewModel();
 
             UcMDChartIOURtnRatioVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role
@@ -853,7 +845,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisTeamStructure = true;
             VisFirstPage = true;
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtTeamStructure;
-            FirstPageLocation = MDChartGroupType.TeamStructure;
+            FirstPageLocation = MDChartGroupType.Leader_TeamStructure;
 
 
 
@@ -875,7 +867,6 @@ namespace RollsMary.Marketing.ViewModel {
             SecondPageLocation = MDChartGroupType.MemberSpread;
             VisSecondPage = true;
 
-            UcMDChartMemberSpreadVM = new UcMDChartMemberSpreadViewModel();
 
 
             UcMDChartMemberSpreadVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
@@ -899,7 +890,6 @@ namespace RollsMary.Marketing.ViewModel {
             SecondPageLocation = MDChartGroupType.TeamCompare;
             VisSecondPage = true;
 
-            UcMDChartTeamCompareVM = new UcMDChartTeamCompareViewModel();
 
             UcMDChartTeamCompareVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role
@@ -916,7 +906,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtPlaceIn;
             FirstPageLocation = MDChartGroupType.CurYearMthPlaceIn;
 
-            UcMDChartPlaceInVM = new UcMDChartPlaceInViewModel();
             UcMDChartPlaceInVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartPlaceInVM.LoadData();
         }
@@ -928,7 +917,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtNumOfDay;
             FirstPageLocation = MDChartGroupType.NoOfDays;
 
-            UcMDChartNoOfDaysVM = new UcMDChartNoOfDaysViewModel();
             UcMDChartNoOfDaysVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartNoOfDaysVM.LoadData();
         }
@@ -1267,7 +1255,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisAchieve = Visibility.Visible;
 
 
-            FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtAchievements;
+            FirstPageName = "(" + UsrName + ")" + Lang.txtAchievements;
+            FirstPageLocation = MDChartGroupType.ACHIEVE;
             UcMDChartAchieveVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             //UcMDChartTeamGroupStructureVM.SetRequest(UsrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role);
             UcMDChartAchieveVM.LoadData();
@@ -1279,7 +1268,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisMarker = Visibility.Visible;
 
 
-            FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.CashTypeIOU;
+            FirstPageName = "(" + UsrName + ")" + Lang.CashTypeIOU;
+            FirstPageLocation = MDChartGroupType.MARKER;
             UcMDChartMarkerVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartMarkerVM.LoadData();
         }
@@ -1294,8 +1284,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.Dating;
 
             if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
-
-            UcMDChartDatingVM = new UcMDChartDatingViewModel();
 
             UcMDChartDatingVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
@@ -1315,7 +1303,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisContact = Visibility.Visible;
 
 
-            FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtContect;
+            FirstPageName = "(" + UsrName + ")" + Lang.txtContect;
+            FirstPageLocation = MDChartGroupType.CONTECT;
             UcMDChartContactVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartContactVM.LoadData();
         }
@@ -1324,7 +1313,7 @@ namespace RollsMary.Marketing.ViewModel {
             VisChart = false;
             VisFirstPage = true;
 
-            FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtMDAgentTripList;
+            FirstPageName = "(" + UsrName + ")" + Lang.txtMDAgentTripList;
             UCMDAgentTripListVM.SearchPanelVM.ClearControl();
             UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", MDChartGroupType.TripType.ToString());
             UCMDAgentTripListVM.VisTitle = Visibility.Collapsed;
@@ -1345,8 +1334,6 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.Dinner;
 
             if (UcMDTeamListVM.SelectedDataSetTeam != null) _TeamId = UcMDTeamListVM.SelectedDataSetTeam.wTeamRID ?? 0;
-
-            UcMDChartDiningVM = new UcMDChartDiningViewModel();
 
             UcMDChartDiningVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
@@ -1400,8 +1387,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         private async void OnShowPageCommand(object pParam, EventArgs e) {
             ResetUI();
-            if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
-                CleanupChart();
+            //if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
+            //    CleanupChart();
 
             switch (pParam.ToString()) {
                 case "ACCOUNTSTRUCTURE":
@@ -1479,6 +1466,53 @@ namespace RollsMary.Marketing.ViewModel {
                             FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtAppointmentStatus;
                             FirstPageLocation = MDChartGroupType.Appointment;
                             break;
+                        case MDChartGroupType.ACHIEVE:
+                            VisFirstPage = true;
+                            VisAchieve = Visibility.Visible;
+
+                            FirstPageName = "(" + UsrName + ")" + Lang.txtAchievements;
+                            FirstPageLocation = MDChartGroupType.ACHIEVE;
+                            break;
+                        case MDChartGroupType.IOURtnRatio:
+                            VisIOURtnRatio = true;
+                            VisFirstPage = true;
+                            FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtIOURtnRatio;
+                            FirstPageLocation = MDChartGroupType.IOURtnRatio;
+                            break;
+                        case MDChartGroupType.Dating:
+                            VisDating = true;
+                            VisFirstPage = true;
+                            FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.typeTASK_MEETING_Core;
+                            FirstPageLocation = MDChartGroupType.Dating;
+                            break;
+                        case MDChartGroupType.Dinner:
+                            VisDining = true;
+                            VisFirstPage = true;
+                            FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtDinner;
+                            FirstPageLocation = MDChartGroupType.Dinner;
+                            break;
+                        case MDChartGroupType.CONTECT:
+                            VisFirstPage = true;
+                            VisContact = Visibility.Visible;
+
+
+                            FirstPageName = "(" + UsrName + ")" + Lang.txtContect;
+                            FirstPageLocation = MDChartGroupType.CONTECT;
+                            break;
+                        case MDChartGroupType.Leader_TeamStructure:
+                            VisTeamStructure = true;
+                            VisFirstPage = true;
+                            FirstPageName = "(" + (UsrName ?? "") + ")" + Lang.txtTeamStructure;
+                            FirstPageLocation = MDChartGroupType.Leader_TeamStructure;
+                            break;
+                        case MDChartGroupType.MARKER:
+                            VisFirstPage = true;
+                            VisMarker = Visibility.Visible;
+
+                            FirstPageName = "(" + UsrName + ")" + Lang.CashTypeIOU;
+                            FirstPageLocation = MDChartGroupType.MARKER;
+                            break;
+
 
 
                     };
