@@ -93,13 +93,11 @@
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-                <StackPanel
-                    Orientation="Horizontal"
-                    Visibility="{Binding wHasLeader, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
                     <TextBlock
                         VerticalAlignment="Top"
                         Style="{StaticResource TextStyle_CRMBarNormalLabel}"
-                        Text="{x:Static lang:Lang.txtLeader}" />
+                        Text="{Binding wTitleLeader}" />
                     <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}">
                         <Run Text="{Binding wLeaderCName}" />
                         <LineBreak />

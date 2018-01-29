@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
+using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
@@ -82,6 +83,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private string __wTitleLeader;
+        public string wTitleLeader {
+            get { return __wTitleLeader; }
+            set {
+                Set(() => wTitleLeader, ref __wTitleLeader, value);
+            }
+        }
+
         private bool __wHasLeader;
         public bool wHasLeader {
             get { return __wHasLeader; }
@@ -138,13 +147,15 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 wIsMDTranFollow = AgentFollowLst[AgentIndex].wIsMDTranFollow == "Y" ? true : false;
                 wIsMainInCharge = AgentFollowLst[AgentIndex].wIsMainInCharge == 'Y' ? true : false;
 
-                var leader = AgentFollowLst.Find(x => x.wIsMainInCharge == 'Y' && x.wDeptRid == AgentFollowLst[AgentIndex].wDeptRid);
+                var leader = AgentFollowLst.Find(x => x.wIsMainInCharge == 'Y' && x.wTeamRid == AgentFollowLst[AgentIndex].wTeamRid);
                 if(leader != null) {
                     wHasLeader = true;
+                    wTitleLeader = Lang.txtLeader;
                     wLeaderCName = leader.wUsrCName;
                     wLeaderPhone = leader.wPhone;
                 } else {
                     wHasLeader = false;
+                    wTitleLeader = "";
                     wLeaderCName = "";
                     wLeaderPhone = "";
                 }
