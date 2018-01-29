@@ -89,6 +89,16 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
             }
         }
 
+        private ICommand _CheckedCommand;
+        public ICommand CheckedCommand {
+            get {
+                if (_CheckedCommand == null) {
+                    _CheckedCommand = new RelayCommand<object>((param) => OnCheckedCommand(param));
+                }
+                return _CheckedCommand;
+            }
+        }
+
         public RelayCommand<object> PopPageCommand { get; private set; }
 
         public override void Set_ViewModel() {
@@ -370,6 +380,11 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
 
         private void OnKPI_Command(object sender, EventArgs e) {
             CreatePopup(typeof(View.AccountDataAnalysisV2View), "", new Model.MDPopupModel { pUsrRID = UsrID, pTeamRID = ((GetMDTeamList_MDD_V2Result)sender).wTeamRID ?? 0 }, true, ActionType.NONE, false, true, true);
+        }
+
+        private void OnCheckedCommand(object obj) {
+            var _list = (GetMDTeamList_MDD_V2Result)obj;
+            _list.wIsChecked = !_list.wIsChecked;
         }
     }
 }
