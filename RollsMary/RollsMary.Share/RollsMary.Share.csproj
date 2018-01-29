@@ -1426,6 +1426,11 @@
     <Resource Include="Resources\Images\Marketing\md_chart_main_marker_over.png" />
     <Resource Include="Resources\Images\Marketing\md_chart_main_placein_over.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Card_A.png" />
+    <Resource Include="Resources\Images\Card_G.png" />
+    <Resource Include="Resources\Images\Card_S.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>
