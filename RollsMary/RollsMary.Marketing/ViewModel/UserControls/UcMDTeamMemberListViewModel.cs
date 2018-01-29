@@ -43,7 +43,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
-        private string _Title = Lang.txtMDAgentList;
+        private string _Title = Lang.txtTeamMemberLst;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
         private string _usrID = "";
