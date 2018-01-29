@@ -175,12 +175,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             switch (_message.wGroupTypeCode) {
                 case "Account_Main_Structure_SummaryV2_Active":
-                    VisActive = true;
-                    VisInactive = false;
+                    this.VisActive = true;
+                    this.VisInactive = false;
                     break;
                 case "Account_Main_Structure_SummaryV2_Inactive":
-                    VisActive = false;
-                    VisInactive = true;
+                    this.VisActive = false;
+                    this.VisInactive = true;
                     break;
             }
         }
