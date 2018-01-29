@@ -759,13 +759,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollTranDtlByTranV2")]
-		public ISingleResult<GetRollTranDtlByTranV2Result> GetRollTranDtlByTranV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTranNo);
-			return ((ISingleResult<GetRollTranDtlByTranV2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollTranDtlByTran")]
 		public ISingleResult<GetRollTranDtlByTranResult> GetRollTranDtlByTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
 		{
@@ -1033,6 +1026,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSizeType);
 			return ((ISingleResult<GetMDBossPhoto_ByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollTranDtlByTranV2")]
+		public ISingleResult<GetRollTranDtlByTranV2Result> GetRollTranDtlByTranV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTranNo);
+			return ((ISingleResult<GetRollTranDtlByTranV2Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -22365,194 +22365,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wCnt != value))
 				{
 					this._wCnt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRollTranDtlByTranV2Result
-	{
-		
-		private System.DateTime _wRollDateTime;
-		
-		private string _wRollTypeCode;
-		
-		private string _wRollSource;
-		
-		private string _wRefNoBPlay;
-		
-		private decimal _wIOUAmt;
-		
-		private System.Nullable<decimal> _wIOUOutStandingAmt;
-		
-		private System.Nullable<decimal> _wRollingKey;
-		
-		private decimal _wDailyBal;
-		
-		private decimal _wMthBal;
-		
-		private string _wAgentStaffName;
-		
-		public GetRollTranDtlByTranV2Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollDateTime", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wRollDateTime
-		{
-			get
-			{
-				return this._wRollDateTime;
-			}
-			set
-			{
-				if ((this._wRollDateTime != value))
-				{
-					this._wRollDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTypeCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string wRollTypeCode
-		{
-			get
-			{
-				return this._wRollTypeCode;
-			}
-			set
-			{
-				if ((this._wRollTypeCode != value))
-				{
-					this._wRollTypeCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wRollSource
-		{
-			get
-			{
-				return this._wRollSource;
-			}
-			set
-			{
-				if ((this._wRollSource != value))
-				{
-					this._wRollSource = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNoBPlay", DbType="VarChar(200)")]
-		public string wRefNoBPlay
-		{
-			get
-			{
-				return this._wRefNoBPlay;
-			}
-			set
-			{
-				if ((this._wRefNoBPlay != value))
-				{
-					this._wRefNoBPlay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wIOUAmt
-		{
-			get
-			{
-				return this._wIOUAmt;
-			}
-			set
-			{
-				if ((this._wIOUAmt != value))
-				{
-					this._wIOUAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUOutStandingAmt", DbType="Decimal(19,4)")]
-		public System.Nullable<decimal> wIOUOutStandingAmt
-		{
-			get
-			{
-				return this._wIOUOutStandingAmt;
-			}
-			set
-			{
-				if ((this._wIOUOutStandingAmt != value))
-				{
-					this._wIOUOutStandingAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingKey", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRollingKey
-		{
-			get
-			{
-				return this._wRollingKey;
-			}
-			set
-			{
-				if ((this._wRollingKey != value))
-				{
-					this._wRollingKey = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyBal", DbType="Decimal(22,4) NOT NULL")]
-		public decimal wDailyBal
-		{
-			get
-			{
-				return this._wDailyBal;
-			}
-			set
-			{
-				if ((this._wDailyBal != value))
-				{
-					this._wDailyBal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthBal", DbType="Decimal(22,4) NOT NULL")]
-		public decimal wMthBal
-		{
-			get
-			{
-				return this._wMthBal;
-			}
-			set
-			{
-				if ((this._wMthBal != value))
-				{
-					this._wMthBal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentStaffName", DbType="NVarChar(50)")]
-		public string wAgentStaffName
-		{
-			get
-			{
-				return this._wAgentStaffName;
-			}
-			set
-			{
-				if ((this._wAgentStaffName != value))
-				{
-					this._wAgentStaffName = value;
 				}
 			}
 		}
@@ -44087,6 +43899,212 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wSizeType != value))
 				{
 					this._wSizeType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollTranDtlByTranV2Result
+	{
+		
+		private System.DateTime _wRollDateTime;
+		
+		private string _wRollTypeCode;
+		
+		private string _wRollSource;
+		
+		private string _wRefNoBPlay;
+		
+		private decimal _wIOUAmt;
+		
+		private System.Nullable<decimal> _wIOUOutStandingAmt;
+		
+		private System.Nullable<decimal> _wRollingKey;
+		
+		private decimal _wDailyBal;
+		
+		private decimal _wMthBal;
+		
+		private string _wAgentStaffName;
+		
+		private string _wRemark;
+		
+		public GetRollTranDtlByTranV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wRollDateTime
+		{
+			get
+			{
+				return this._wRollDateTime;
+			}
+			set
+			{
+				if ((this._wRollDateTime != value))
+				{
+					this._wRollDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTypeCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wRollTypeCode
+		{
+			get
+			{
+				return this._wRollTypeCode;
+			}
+			set
+			{
+				if ((this._wRollTypeCode != value))
+				{
+					this._wRollTypeCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollSource", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wRollSource
+		{
+			get
+			{
+				return this._wRollSource;
+			}
+			set
+			{
+				if ((this._wRollSource != value))
+				{
+					this._wRollSource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNoBPlay", DbType="VarChar(200)")]
+		public string wRefNoBPlay
+		{
+			get
+			{
+				return this._wRefNoBPlay;
+			}
+			set
+			{
+				if ((this._wRefNoBPlay != value))
+				{
+					this._wRefNoBPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wIOUAmt
+		{
+			get
+			{
+				return this._wIOUAmt;
+			}
+			set
+			{
+				if ((this._wIOUAmt != value))
+				{
+					this._wIOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUOutStandingAmt", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> wIOUOutStandingAmt
+		{
+			get
+			{
+				return this._wIOUOutStandingAmt;
+			}
+			set
+			{
+				if ((this._wIOUOutStandingAmt != value))
+				{
+					this._wIOUOutStandingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingKey", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollingKey
+		{
+			get
+			{
+				return this._wRollingKey;
+			}
+			set
+			{
+				if ((this._wRollingKey != value))
+				{
+					this._wRollingKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyBal", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wDailyBal
+		{
+			get
+			{
+				return this._wDailyBal;
+			}
+			set
+			{
+				if ((this._wDailyBal != value))
+				{
+					this._wDailyBal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMthBal", DbType="Decimal(22,4) NOT NULL")]
+		public decimal wMthBal
+		{
+			get
+			{
+				return this._wMthBal;
+			}
+			set
+			{
+				if ((this._wMthBal != value))
+				{
+					this._wMthBal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentStaffName", DbType="NVarChar(50)")]
+		public string wAgentStaffName
+		{
+			get
+			{
+				return this._wAgentStaffName;
+			}
+			set
+			{
+				if ((this._wAgentStaffName != value))
+				{
+					this._wAgentStaffName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(100)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
 				}
 			}
 		}

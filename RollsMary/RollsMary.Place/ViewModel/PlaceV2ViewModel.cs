@@ -1740,7 +1740,7 @@ namespace RollsMary.Place.ViewModel {
                                              LoginInfo.wLineGrp,
                                              LoginInfo.wLocation,
                                              LoginInfo.wCompLocationGrp,
-                                             _UcCompanyVM.wCurrCode ?? "",
+                                             "",//_UcCompanyVM.wCurrCode ?? "",
                                              _UcCompanyVM.SelectedCompany == null ? LoginInfo.wCageCodeIn : _UcCompanyVM.SelectedCompany.wCageCodeIn);
 
             Call_ExcelExport(strExtend, base.FunctionCd);

@@ -125,8 +125,8 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             get {
                 string _wWinLossColor = "Black";
 
-                if (wCustWinLoss != null && wCustWinLoss < 0) _wWinLossColor = "#3cc0a9";
-                else if (wCustWinLoss != null && wCustWinLoss > 0) _wWinLossColor = "#f15454";
+                if (wCustWinLoss != null && wCustWinLoss > 0) _wWinLossColor = "#3cc0a9";
+                else if (wCustWinLoss != null && wCustWinLoss < 0) _wWinLossColor = "#f15454";
                 return _wWinLossColor;
             }
             set {
