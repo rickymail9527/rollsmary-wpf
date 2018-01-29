@@ -33421,6 +33421,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未離場.
+        /// </summary>
+        public static string txtNotExit {
+            get {
+                return ResourceManager.GetString("txtNotExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不顯示HOLD佣.
         /// </summary>
         public static string txtNotHoldCommission {

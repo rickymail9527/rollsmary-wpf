@@ -25205,4 +25205,7 @@
   <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
     <value>好E投日結報表</value>
   </data>
+  <data name="txtNotExit" xml:space="preserve">
+    <value>未離場</value>
+  </data>
 </root>

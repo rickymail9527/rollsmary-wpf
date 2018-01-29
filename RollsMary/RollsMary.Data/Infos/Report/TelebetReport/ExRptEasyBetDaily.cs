@@ -81,7 +81,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J" + _startRow].Value = FormatAmount(_data.wTableCheckOutAmt);
                     _ws.Cells["K" + _startRow].Value = _data.wBPlayRatio;
                     _ws.Cells["L" + _startRow].Value = _data.wBplayRatioHold;
-                    _ws.Cells["M" + _startRow].Value = _data.wIsExit;
+                    _ws.Cells["M" + _startRow].Value = _data.wIsExit == "Y" ? Lang.wStatusOperateExit : Lang.txtNotExit;
 
                     _startRow++;
                 }
