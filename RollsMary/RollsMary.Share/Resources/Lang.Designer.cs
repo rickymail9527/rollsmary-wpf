@@ -142,7 +142,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 取訂退房.
+        ///   Looks up a localized string similar to 取消退房.
         /// </summary>
         public static string Action_CancelCheckOut {
             get {

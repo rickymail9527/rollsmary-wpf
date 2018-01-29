@@ -142,7 +142,7 @@
     <value>取消預訂</value>
   </data>
   <data name="Action_CancelCheckOut" xml:space="preserve">
-    <value>取訂退房</value>
+    <value>取消退房</value>
   </data>
   <data name="Action_ChangeOrder" xml:space="preserve">
     <value>更改行程</value>
