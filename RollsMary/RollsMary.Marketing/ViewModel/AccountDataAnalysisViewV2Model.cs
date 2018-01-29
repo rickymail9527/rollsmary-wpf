@@ -764,6 +764,8 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartLocationVM = new UcMDChartLocationViewModel();
             UcMDChartLocationVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper())
+                UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
             UcMDChartLocationVM.LoadData(pGroupType);
         }
 
@@ -788,6 +790,8 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartProductVM = new UcMDChartProductViewModel();
             UcMDChartProductVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            if (pGroupType != "PRODUCT")
+                UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
             UcMDChartProductVM.LoadData(pGroupType);
         }
 
@@ -1209,6 +1213,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate;
                     break;
                 case "TotalRollingTelebet":
+                case "TotalRollingTel":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet;
                     break;
                 case "TotalRollingCNY_USED":
@@ -1235,9 +1240,331 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AppointmentInValid":
                     _rtn = Lang.txtAgentLst_AppointmentInValid;
                     break;
+                case "NoOfDays_NOTINPLACE":
+                    _rtn = Lang.txtNotPlaceIn;
+                    break;
+                case "NoOfDays_YESINPLACE":
+                    _rtn = Lang.txtYesPlaceIn;
+                    break;
+                case "Area_AREA_MACAU":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtMacau;
+                    break;
+                case "Area_AREA_FOREIGN":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtForeign;
+                    break;
+                case "Product_PRODUCT_ROLLING_A":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.txtChipTypeA;
+                    break;
+                case "Product_PRODUCT_ROLLING_CNY":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.txtCNY;
+                    break;
+                case "Product_PRODUCT_ROLLING_TEL":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.global_txtCustTelB;
+                    break;
+                case "Product_PRODUCT_ROLLING_B":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.txtBRolling;
+                    break;
+                case "RollingCashAndMarker_ROLLINGCASHANDMARKER_CASH":
+                    _rtn = Lang.txtMDChartGroupType_RollingCash + "-" + Lang.txtCash;
+                    break;
+                case "RollingCashAndMarker_ROLLINGCASHANDMARKER_MARKER":
+                    _rtn = Lang.txtMDChartGroupType_RollingCash + "-" + Lang.txtMarker;
+                    break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_A":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtChipTypeA;
+                    break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_TEL":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.global_txtCustTelB;
+                    break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_CNY":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtCNY;
+                    break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_B":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtBRolling;
+                    break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_A":
+                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtChipTypeA;
+                    break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_B":
+                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtBRolling;
+                    break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
+                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
+                    break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_OPERATE":
+                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtOperate;
+                    break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_CNY":
+                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtCNY;
+                    break;
+                case "AreaOversea_AREAOVERSEA_AUST":
+                    _rtn = Lang.txtMDFilter_AreaOversea_Aust;
+                    break;
+                case "AreaOversea_AREAOVERSEA_VIETNAM":
+                    _rtn = Lang.txtMDFilter_AreaOversea_Vietnam;
+                    break;
+                case "AreaOversea_AREAOVERSEA_KOREA":
+                    _rtn = Lang.txtMDFilter_AreaOversea_Korea;
+                    break;
+                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_A":
+                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_A;
+                    break;
+                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_B":
+                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_B;
+                    break;
+                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_TEL":
+                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel;
+                    break;
+                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_OPERATE":
+                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Op;
+                    break;
+                case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_CNY":
+                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_CNY;
+                    break;
+                case "FOREIGNTOURCNT":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt;
+                    break;
+                case "FOREIGNTOURCNT_1":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJanuary;
+                    break;
+                case "FOREIGNTOURCNT_2":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtFebruary;
+                    break;
+                case "FOREIGNTOURCNT_3":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMarch;
+                    break;
+                case "FOREIGNTOURCNT_4":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtApril;
+                    break;
+                case "FOREIGNTOURCNT_5":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMay;
+                    break;
+                case "FOREIGNTOURCNT_6":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJune;
+                    break;
+                case "FOREIGNTOURCNT_7":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJuly;
+                    break;
+                case "FOREIGNTOURCNT_8":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtAugust;
+                    break;
+                case "FOREIGNTOURCNT_9":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtSeptember;
+                    break;
+                case "FOREIGNTOURCNT_10":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtOctober;
+                    break;
+                case "FOREIGNTOURCNT_11":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtNovember;
+                    break;
+                case "FOREIGNTOURCNT_12":
+                    _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtDecember;
+                    break;
+                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_YESPLACEIN":
+                    _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_YesPlaceIn;
+                    break;
+                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_NOTPLACEIN":
+                    _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_NoPlaceIn;
+                    break;
+                case "CreditPlaceIn_CREDITPLACEIN_YESPLACEIN":
+                    _rtn = Lang.txtMDFilter_CreditPlaceIn_YesPlaceIn;
+                    break;
+                case "CreditPlaceIn_CREDITPLACEIN_NOTPLACEIN":
+                    _rtn = Lang.txtMDFilter_CreditPlaceIn_NoPlaceIn;
+                    break;
+                case "CashAndMarkerPlaceIn_CASHANDMARKERPLACEIN_MARKER":
+                    _rtn = Lang.txtMDFilter_CashAndMarkerPlaceIn_Marker;
+                    break;
+                case "CashAndMarkerPlaceIn_CASHANDMARKERPLACEIN_CASH":
+                    _rtn = Lang.txtMDFilter_CashAndMarkerPlaceIn_Cash;
+                    break;
+                case "TripType_TRIPTYPE_BOOKING":
+                    _rtn = Lang.txtMDFilter_TripType_Booking;
+                    break;
+                case "TripType_TRIPTYPE_WALKIN":
+                    _rtn = Lang.txtMDFilter_TripType_Walkin;
+                    break;
+                case "PlaceInGift_PLACEINGIFT_YESGIFT":
+                    _rtn = Lang.txtMDFilter_PlaceInGift_YesGift;
+                    break;
+                case "PlaceInGift_PLACEINGIFT_NOGIFT":
+                    _rtn = Lang.txtMDFilter_PlaceInGift_NoGift;
+                    break;
+                case "PlaceInRecord_PLACEINRECORD_MORESIXTYONE_LESSNINETY":
+                    _rtn = Lang.txtMDFilter_PlaceInRecord_MoreSixtyOne_LessNinety;
+                    break;
+                case "PlaceInRecord_PLACEINRECORD_MORETHIRTYONE_LESSSIXTY":
+                    _rtn = Lang.txtMDFilter_PlaceInRecord_MoreThirtyOne_LessSixty;
+                    break;
+                case "PlaceInRecord_PLACEINRECORD_FLOW":
+                    _rtn = Lang.txtMDFilter_PlaceInRecord_Flow;
+                    break;
+                case "PlaceInRecord_PLACEINRECORD_CURMTH":
+                    _rtn = Lang.txtMDFilter_PlaceInRecord_CurMth;
+                    break;
+                case "Credit_CREDIT_YESCREDIT_YESUSE":
+                    _rtn = Lang.txtMDFilter_Credit_YesCredit_YesUse;
+                    break;
+                case "Credit_CREDIT_YESCREDIT_NOUSE":
+                    _rtn = Lang.txtMDFilter_Credit_YesCredit_NoUse;
+                    break;
+                case "Credit_CREDIT_YESCREDIT_NOCREDIT":
+                    _rtn = Lang.txtMDFilter_Credit_NoCredit;
+                    break;
+                case "Overdue_OVERDUE_YESOVERDUE":
+                    _rtn = Lang.txtMDFilter_Overdue_YesOverdue;
+                    break;
+                case "Overdue_OVERDUE_NOOVERDUE":
+                    _rtn = Lang.txtMDFilter_Overdue_NoOverdue;
+                    break;
+                case "DayPass_DAYPASS_MOREHUNDRED":
+                    _rtn = Lang.txtMDFilter_DayPass_MoreHundred;
+                    break;
+                case "DayPass_DAYPASS_MOREONE_LESSTHIRTY":
+                    _rtn = Lang.txtMDFilter_DayPass_MoreOne_LessThirty;
+                    break;
+                case "DayPass_DAYPASS_MORESIXTYONE_LESSHUNDRED":
+                    _rtn = Lang.txtMDFilter_DayPass_MoreSixtyOne_LessHundred;
+                    break;
+                case "DayPass_DAYPASS_MORETHIRTYONE_LESSSIXTY":
+                    _rtn = Lang.txtMDFilter_DayPass_MoreThirtyOne_LessSixty;
+                    break;
+                case "RollingRatio_ROLLINGRATIO_MOREZERO_LESSTHREE":
+                    _rtn = Lang.txtMDFilter_RollingRatio_MoreZero_LessThree;
+                    break;
+                case "RollingRatio_ROLLINGRATIO_MORETEN":
+                    _rtn = Lang.txtMDFilter_RollingRatio_MoreTen;
+                    break;
+                case "RollingRatio_ROLLINGRATIO_MORETHREE_LESSSIX":
+                    _rtn = Lang.txtMDFilter_RollingRatio_MoreThree_LessSix;
+                    break;
+                case "RollingRatio_ROLLINGRATIO_MORESIX_LESSTEN":
+                    _rtn = Lang.txtMDFilter_RollingRatio_MoreSix_LessTen;
+                    break;
+                case "NEWCREDITAGENTCNT01":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_1;
+                    break;
+                case "NEWCREDITAGENTCNT02":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_2;
+                    break;
+                case "NEWCREDITAGENTCNT03":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_3;
+                    break;
+                case "NEWCREDITAGENTCNT04":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_4;
+                    break;
+                case "NEWCREDITAGENTCNT05":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_5;
+                    break;
+                case "NEWCREDITAGENTCNT06":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_6;
+                    break;
+                case "NEWCREDITAGENTCNT07":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_7;
+                    break;
+                case "NEWCREDITAGENTCNT08":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_8;
+                    break;
+                case "NEWCREDITAGENTCNT09":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_9;
+                    break;
+                case "NEWCREDITAGENTCNT10":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_10;
+                    break;
+                case "NEWCREDITAGENTCNT11":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_11;
+                    break;
+                case "NEWCREDITAGENTCNT12":
+                    _rtn = Lang.txtMDFilter_NewCreditAgentCnt_12;
+                    break;
+                case "ContactAgentCnt_CONTACTAGENTCNT_NOPLACEIN_NOCONTACT":
+                    _rtn = Lang.txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact;
+                    break;
+                case "ContactAgentCnt_CONTACTAGENTCNT_YESCONTACT":
+                    _rtn = Lang.txtMDChartGroupType_CurrMthAgentMeetUp_YesContact;
+                    break;
+                case "ContactAgentCnt_CONTACTAGENTCNT_OVERDUETHIRTY_NOCONTACT":
+                    _rtn = Lang.txtMDChartGroupType_CurrMthAgentMeetUp_OverdueThirty_NoContact;
+                    break;
+                case "ContactAgentCnt_CONTACTAGENTCNT_YESPLACEIN_NOCONTACT":
+                    _rtn = Lang.txtMDChartGroupType_CurrMthAgentMeetUp_YesPlaceIn_NoContact;
+                    break;
+                case "ContactTypeCnt_Advice":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Advice;
+                    break;
+                case "ContactTypeCnt_Complaint":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Complaint;
+                    break;
+                case "ContactTypeCnt_Participant":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Participant;
+                    break;
+                case "ContactTypeCnt_DinnerParty":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_DinnerParty;
+                    break;
+                case "ContactTypeCnt_Overdue_Marker":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Overdue_Marker;
+                    break;
+                case "ContactTypeCnt_BreakRecord":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord;
+                    break;
+                case "ContactTypeAgentCnt_DINNER":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DINNER;
+                    break;
+                case "ContactTypeAgentCnt_DITIGITAL":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DIGITAL;
+                    break;
+                case "ContactTypeAgentCnt_ENTERTAIN":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTERTAIN;
+                    break;
+                case "ContactTypeAgentCnt_ENTRY":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTRY;
+                    break;
+                case "ContactTypeAgentCnt_MEETING":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_MEETING;
+                    break;
+                case "ContactTypeAgentCnt_PHONE":
+                    _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_PHONE;
+                    break;
+                case "AgentComplaintCnt_01":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJanuary;
+                    break;
+                case "AgentComplaintCnt_02":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtFebruary;
+                    break;
+                case "AgentComplaintCnt_03":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtMarch;
+                    break;
+                case "AgentComplaintCnt_04":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtApril;
+                    break;
+                case "AgentComplaintCnt_05":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtMay;
+                    break;
+                case "AgentComplaintCnt_06":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJune;
+                    break;
+                case "AgentComplaintCnt_07":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJuly;
+                    break;
+                case "AgentComplaintCnt_08":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtAugust;
+                    break;
+                case "AgentComplaintCnt_09":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtSeptember;
+                    break;
+                case "AgentComplaintCnt_10":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtOctober;
+                    break;
+                case "AgentComplaintCnt_11":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtNovember;
+                    break;
+                case "AgentComplaintCnt_12":
+                    _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtDecember;
+                    break;
 
                 default:
                     _rtn = Lang.txtMDAgentList;
+                    //_rtn = wGroupTypeCode;
                     break;
 
             }
@@ -1379,6 +1706,12 @@ namespace RollsMary.Marketing.ViewModel {
             IsMeetingOrDinner = IsMember;
 
             IsShowMemberDtl = false;
+
+
+
+            UCMDAgentListVM.Title = Lang.txtMDAgentList;
+            UcMDTeamListVM.Title = Lang.txtTeamList;
+            UcMDTeamMemberListVM.Title = Lang.txtTeamMemberLst;
         }
 
         private async void OnShowPageCommand(object pParam, EventArgs e) {

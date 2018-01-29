@@ -22066,7 +22066,7 @@
     <value>業績狀況</value>
   </data>
   <data name="txtCheckInStatus" xml:space="preserve">
-    <value>入場慨況</value>
+    <value>入場概況</value>
   </data>
   <data name="txtRecentTranTime" xml:space="preserve">
     <value>最近交易時間</value>
@@ -22291,7 +22291,7 @@
     <value>地區分佈</value>
   </data>
   <data name="txtMDChartGroupType_ForeignTourCnt" xml:space="preserve">
-    <value>外團出團次數</value>
+    <value>海外團出團次數</value>
   </data>
   <data name="txtMDChartGroupType_Product" xml:space="preserve">
     <value>產品分佈</value>
@@ -24434,7 +24434,7 @@
     <value>開戶</value>
   </data>
   <data name="txtCustomerCRMStatus" xml:space="preserve">
-    <value>慨況</value>
+    <value>概況</value>
   </data>
   <data name="txtPlaceSMSStatus" xml:space="preserve">
     <value>訊息狀態</value>
@@ -25330,9 +25330,9 @@
   <data name="txtRetentionRatio_Percent" xml:space="preserve">
     <value>回頭率(%)</value>
   </data>
-    <data name="txtMarkerRtnRatio" xml:space="preserve">
+  <data name="txtMarkerRtnRatio" xml:space="preserve">
     <value>收帳率</value>
-  </data>  
+  </data>
   <data name="txtAppointmentValidRatio" xml:space="preserve">
     <value>有效預約率</value>
   </data>
@@ -25396,10 +25396,10 @@
   <data name="txtTeamAgentDistribute" xml:space="preserve">
     <value>代理組分佈</value>
   </data>
- <data name="txtAgentList_Change" xml:space="preserve">
+  <data name="txtAgentList_Change" xml:space="preserve">
     <value>戶口變動列表</value>
   </data>
-<data name="txtAgentList_Work" xml:space="preserve">
+  <data name="txtAgentList_Work" xml:space="preserve">
     <value>開工概況列表</value>
   </data>
   <data name="txtList" xml:space="preserve">
@@ -25416,11 +25416,11 @@
   </data>
   <data name="txtDiningTypeOverview" xml:space="preserve">
     <value>飯局類型概況</value>
-  </data>  
-<data name="txtCNYRolling" xml:space="preserve">
+  </data>
+  <data name="txtCNYRolling" xml:space="preserve">
   <value>人民幣轉碼</value>
 </data>
- <data name="txtTeamStructure" xml:space="preserve">
+  <data name="txtTeamStructure" xml:space="preserve">
   <value>組別結構</value>
 </data>
   <data name="txtAvg" xml:space="preserve">
@@ -25441,5 +25441,61 @@
   <data name="txtTeamList" xml:space="preserve">
   <value>組別列表</value>
   </data>
-
+  <data name="txtNotPlaceIn" xml:space="preserve">
+  <value>未入場</value>
+  </data>
+  <data name="txtYesPlaceIn" xml:space="preserve">
+  <value>已入場</value>
+  </data>
+  <data name="txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact" xml:space="preserve">
+    <value>本月戶口接觸 - 未入場, 沒接觸</value>
+  </data>
+  <data name="txtMDChartGroupType_CurrMthAgentMeetUp_YesContact" xml:space="preserve">
+    <value>本月戶口接觸 - 已接觸</value>
+  </data>
+  <data name="txtMDChartGroupType_CurrMthAgentMeetUp_OverdueThirty_NoContact" xml:space="preserve">
+    <value>本月戶口接觸 - 過期30天, 沒接觸</value>
+  </data>
+  <data name="txtMDChartGroupType_CurrMthAgentMeetUp_YesPlaceIn_NoContact" xml:space="preserve">
+    <value>本月戶口接觸 - 已入場,沒接觸</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Advice" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 需求</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Complaint" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 投訴</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Participant" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 約見</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_DinnerParty" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 飯局</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Overdue_Marker" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 過期M</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord" xml:space="preserve">
+    <value>累積約見/需求/投訴 - 突破記錄</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_ENTRY" xml:space="preserve">
+    <value>本月接觸類型 - 入場接觸</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_DIGITAL" xml:space="preserve">
+    <value>本月接觸類型 - 數碼通訊</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_DINNER" xml:space="preserve">
+    <value>本月接觸類型 - 飯局</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_PHONE" xml:space="preserve">
+    <value>本月接觸類型 - 致電</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_ENTERTAIN" xml:space="preserve">
+    <value>本月接觸類型 - 應酬</value>
+  </data>
+  <data name="txtMDChartGroupType_ContactTypeCnt_MEETING" xml:space="preserve">
+    <value>本月接觸類型 - 約見</value>
+  </data> 
+  <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
+    <value>需求及投訴個案</value>
+  </data>
 </root>

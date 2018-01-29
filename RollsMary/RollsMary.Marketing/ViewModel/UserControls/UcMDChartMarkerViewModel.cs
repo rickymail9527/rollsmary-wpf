@@ -167,7 +167,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get {
                 if (_UcChartPieNewCreditAgentUsageVM == null) {
                     _UcChartPieNewCreditAgentUsageVM = new UcChartPieViewModel() {
-                        ChartTitle = Lang.txtCurrentMonth + Lang.txtCashType_Credit + Lang.txtForeignExtraRollTime,
+                        ChartTitle = Lang.txtNewCreditAgentUsage,
                         ColorOptList = MDChartMarkerColorOptLst.OptionsColor,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
