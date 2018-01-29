@@ -48,6 +48,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _UserName; }
             set { Set(() => UserName, ref _UserName, value); }
         }
+
+        private string _LeaderName;
+        public string LeaderName {
+            get { return _LeaderName; }
+            set { Set(() => LeaderName, ref _LeaderName, value); }
+        }
         private int _TotalAgentCnt;
         public int TotalAgentCnt {
             get { return _TotalAgentCnt; }
@@ -856,6 +862,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
                 var userInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(_rt);
                 UserName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.UserName.ToString()).wGroupName;
+                LeaderName = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == "LeaderName").wGroupName;
                 TotalAgentCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).wGroupAgentCnt.Value;
                 ActiveCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).wGroupAgentCnt.Value;
                 BlackListCnt = userInfoLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).wGroupAgentCnt.Value;

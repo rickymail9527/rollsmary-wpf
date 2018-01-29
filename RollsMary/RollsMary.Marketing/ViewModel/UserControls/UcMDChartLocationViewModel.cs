@@ -103,11 +103,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 IsBusy = true;
                 GetMD_AgentDataAnalysis_V2_LocationRp _u = await __repository.GetMD_AgentDataAnalysis_V2_LocationAsync(__request);
                 ResultList = new List<GetMD_AgentDataAnalysisV2Result>();
-                if (_u.msg == "OK" && _u.wLst != null) {
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
                     LoadChartPieData(ResultList, MDChartGroupType.LocationSummary);
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                    ShowMessage(DialogType.Caution, Lang.txtNoData);
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
