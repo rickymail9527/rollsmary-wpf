@@ -1,4 +1,6 @@
-1.插入数据到mSysTable
+1.sp: [RollsMary].[spq].[GetSMSCustWinLoss_Gamblers_Trip]
+
+2.插入数据到mSysTable
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_CUSTWINLOSS_GAMBLERS_TRIP')
 	BEGIN
@@ -22,7 +24,7 @@ IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_CUSTWINLO
 END
 
 
-2.插入數據到mUsrSMSGroup, eUsrSMSGroupSet, eUsrSMSTel(注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 'bw5IV')
+3.插入數據到mUsrSMSGroup, eUsrSMSGroupSet, eUsrSMSTel(注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 'bw5IV')
 
 DECLARE @sThisTableName	VARCHAR(50),
 		@sRowID BIGINT
@@ -55,7 +57,7 @@ BEGIN
 END
 
 
-3.插入數據到mSMSLexL1,mSMSLexL2,mSMSLexL3
+4.插入數據到mSMSLexL1,mSMSLexL2,mSMSLexL3
 
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP')
