@@ -5598,7 +5598,7 @@ namespace CRM.Data.Infos.Booking {
             try {
                 using (var dc = new BookingDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetDeptRoomRequestHotelLst(pRt.pStatus, pRt.pLangCd).ToList();
+                    list = dc.GetDeptRoomRequestHotelLst(pRt.pDeptCd, pRt.pRegionCd, pRt.pHotelType, pRt.pDate, pRt.pStatus, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
