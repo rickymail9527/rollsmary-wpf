@@ -284,6 +284,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcMDChartTopInfoVM = new UcMDChartTopInfoV2ViewModel() { };
                     _UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
                     _UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
+
                 }
                 return _UcMDChartTopInfoVM;
             }
@@ -991,9 +992,9 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
-                        Role = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault();
-                        IsMember = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
-                        TeamRID = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                        Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
+                        IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+                        TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
