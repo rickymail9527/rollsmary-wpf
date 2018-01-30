@@ -19,29 +19,29 @@
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieProductVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieProductVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieRollingCashVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieRollingCashVM}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaMacauProductVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaMacauProductVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaManilaProductVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaManilaProductVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaForeignVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaForeignVM}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaForeignProductVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaForeignProductVM}" />
                     </StackPanel>
                     <StackPanel>
                         <ucChart:UcChartXYBarView DataContext="{Binding UcChartXYBarForeignTourVM}" />

@@ -1604,21 +1604,21 @@
                                     Margin="5,5,5,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalReturnMarker, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k_EXT}}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalReturnMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtReturnMAmt}" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="5,5,5,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalOverdueMarkerAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k_EXT}}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalOverdueMarkerAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtTotalAgentMarkerExpired}" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="5,5,5,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalPendingreditAmtHKD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k_EXT}}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalPendingreditAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtUnusedAmt}" />
                                 </StackPanel>
                             </StackPanel>

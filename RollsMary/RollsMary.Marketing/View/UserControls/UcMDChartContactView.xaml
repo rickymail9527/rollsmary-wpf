@@ -19,10 +19,10 @@
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView Margin="0,0,70,0" DataContext="{Binding UcChartPieAreaContactAgentCntVM}" />
+                        <ucChart:UcChartPieV2View Margin="0,0,70,0" DataContext="{Binding UcChartPieAreaContactAgentCntVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView Margin="70,0,0,0" DataContext="{Binding UcChartPieAreaContactTypeAgentCntVM}" />
+                        <ucChart:UcChartPieV2View Margin="70,0,0,0" DataContext="{Binding UcChartPieAreaContactTypeAgentCntVM}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">

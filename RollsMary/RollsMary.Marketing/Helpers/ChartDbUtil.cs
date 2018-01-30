@@ -449,7 +449,7 @@ namespace RollsMary.Marketing.Helpers {
                                 wPercent = item.wGroupPercent,
                                 wPointName = item.wGroupName,
                                 wSubDesc = string.Format("{0}" + Environment.NewLine + "{1}," + Environment.NewLine + "{2}{3}",
-                                                                                (item.wGroupAmtHKD ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10K,
+                                                                                ((item.wGroupAmtHKD ?? 0) / 100000000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M,
                                                                                 item.wGroupPercent.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT),
                                                                                  item.wGroupAgentCnt,
                                                                                  Lang.wGroupAgentCnt),

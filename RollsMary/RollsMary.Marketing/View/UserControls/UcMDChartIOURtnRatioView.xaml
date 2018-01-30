@@ -21,7 +21,7 @@
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
 
                     <StackPanel HorizontalAlignment="Center">
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieIOURtnRatioVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />
 
                     </StackPanel>
 

@@ -447,4 +447,55 @@
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
 
+
+    <DataTemplate x:Key="Template_ChartPieText_V2">
+        <StackPanel Margin="10" Width="150">
+            <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
+                <Ellipse
+                    Canvas.Left="0"
+                    Canvas.Top="0"
+                    Width="12"
+                    Height="12">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="{Binding Path=Color}" />
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Label
+                    Padding="0"
+                    Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
+                    FontSize="12" >
+                </Label>
+                <StackPanel Margin="0" Orientation="Vertical">
+                    <Label
+                        Padding="0"
+                        Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointFirstName'}"
+                        FontSize="12" />
+                    <Label
+                        Padding="0"
+                        Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointSecondName'}"
+                        FontSize="12" />
+                </StackPanel>
+                
+            </StackPanel>
+            
+            <!--2-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Label
+                    Padding="0"
+                    Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wSubDesc'}"
+                    FontSize="12" />
+
+
+            </StackPanel>
+            
+            <!--3-->
+            <Label
+                Padding="0"
+                Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wLastDesc'}"
+                FontSize="12" HorizontalAlignment="Left"/>
+
+        </StackPanel>
+    </DataTemplate>
+
+
 </ResourceDictionary>
