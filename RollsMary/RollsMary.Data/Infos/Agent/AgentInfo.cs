@@ -549,6 +549,11 @@ namespace RollsMary.Data.Infos.Agent {
                 agentCodeIn = (obj == null) ? string.Empty : obj.wAgentCodeIn;
 
                 var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+
+                //Add Account Type Log
+                pRt.pAgentAccountTypeLogData[0].wAgentCodeIn = agentCodeIn;
+                SetAgentAccountTypeTranV2Lst(pRt);
+
                 /* Cancel CRM2011 Old API 20160323
                 //Sync to CRM
                 if (row.wStatus == 'A') {
@@ -749,6 +754,11 @@ namespace RollsMary.Data.Infos.Agent {
                     string _ErrorMsg = "";
                     _dc.WriteErrorLog(pRt.bMainCompNo, pRt.bMainCompNo, "MAgentUpdate", __errMsg, ref _ErrorLogCode, ref _ErrorMsg);
                     //throw new DomainException("SP No Return");
+                }
+
+                //Add Account Type Log
+                if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
+                    SetAgentAccountTypeTranV2Lst(pRt);
                 }
 
                 /* Cancel CRM2011 Old API 20160323
