@@ -812,6 +812,7 @@
                             Grid.Column="2"
                             Width="150"
                             Margin="1"
+                            Visibility="{Binding IsShowBookingBtn}"
                             Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"

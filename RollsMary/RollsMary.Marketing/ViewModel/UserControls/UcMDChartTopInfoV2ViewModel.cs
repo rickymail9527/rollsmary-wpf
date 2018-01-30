@@ -11,6 +11,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -472,6 +473,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             else
                 return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#84f2cb"));// 高於標準、完美、爆數 顏色
         }
+
+        private Visibility _IsShowBookingBtn = Visibility.Visible;
+        public Visibility IsShowBookingBtn {
+            get { return _IsShowBookingBtn; }
+            set { Set(() => IsShowBookingBtn, ref _IsShowBookingBtn, value); }
+        }
+
         #endregion
 
         #endregion
@@ -1101,6 +1109,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 if (ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString()).Count() > 0)
                     KpiBookingRatio = ranktLst.wLst.Where(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString()).Select(x => x.wGroupOtherAmtHKD).FirstOrDefault() ?? 0;
+
+                if (KpiBookingRatio == 0)
+                    IsShowBookingBtn = Visibility.Hidden;
                 //KpiBookingRatio = ranktLst.wLst.FirstOrDefault(x => x.wGroupType == MDTopAccountType.KPI_BOOKING_AGENT_RATIO.ToString())?.wGroupOtherAmtHKD.Value;
 
                 if (ranktLst.wLst.Where(y => y.wGroupType == MDTopAccountType.KPI_POINT_LEVEL.ToString()).Count() > 0)
