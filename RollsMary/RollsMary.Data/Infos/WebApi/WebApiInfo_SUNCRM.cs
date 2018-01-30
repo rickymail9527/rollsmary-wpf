@@ -184,7 +184,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentCheckInResult> SUNCRM_GetAgentCheckIn(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentCheckInResult> _rtnList = new List<SUNCRM_GetAgentCheckInResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
@@ -203,7 +203,7 @@ namespace RollsMary.Data.Infos.WebApi {
         public List<SUNCRM_GetAgentCheckIn_tagsResult> SUNCRM_GetAgentCheckIn_tags(string pAgentCodeIn, ref string pMsg) {
             List<SUNCRM_GetAgentCheckIn_tagsResult> _rtnList = new List<SUNCRM_GetAgentCheckIn_tagsResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
