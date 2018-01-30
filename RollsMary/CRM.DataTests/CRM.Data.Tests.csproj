@@ -71,6 +71,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ActionAllotmentHotel.feature</DependentUpon>
     </Compile>
+    <Compile Include="Features\ActionBookingAdditionalExpenses.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ActionBookingAdditionalExpenses.feature</DependentUpon>
+    </Compile>
     <Compile Include="Infos\Agent\AgentInfoTests.cs" />
     <Compile Include="Infos\Booking\BookingInfoTests.cs" />
     <Compile Include="Infos\Inventory\InventoryInfoTests.cs" />
@@ -88,6 +93,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StepDefinitions\ActionAccountRelationshipsAnalysisSteps.cs" />
     <Compile Include="StepDefinitions\ActionAllotmentHotelSteps.cs" />
+    <Compile Include="StepDefinitions\ActionBookingAdditionalExpensesSteps.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config">
@@ -105,12 +111,20 @@
       <Generator>SpecFlowSingleFileGenerator</Generator>
       <LastGenOutput>ActionAllotmentHotel.feature.cs</LastGenOutput>
     </None>
+    <None Include="Features\ActionBookingAdditionalExpenses.feature">
+      <Generator>SpecFlowSingleFileGenerator</Generator>
+      <LastGenOutput>ActionBookingAdditionalExpenses.feature.cs</LastGenOutput>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CRM.Data\CRM.Data.csproj">
       <Project>{3556EFA7-8CF2-47CF-A5C1-4A62E91B1F90}</Project>
       <Name>CRM.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.Share\CRM.Share.csproj">
+      <Project>{87098ceb-7031-4009-b15c-97f1e3640d3c}</Project>
+      <Name>CRM.Share</Name>
     </ProjectReference>
     <ProjectReference Include="..\CRM.Wcf\CRM.Wcf.csproj">
       <Project>{C4107FA0-3B87-4B37-AC1E-D297801E9558}</Project>

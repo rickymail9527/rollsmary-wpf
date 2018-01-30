@@ -1101,7 +1101,19 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime pDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pHotelTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRegionCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pStatusField;
@@ -1117,6 +1129,45 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime pDate {
+            get {
+                return this.pDateField;
+            }
+            set {
+                if ((this.pDateField.Equals(value) != true)) {
+                    this.pDateField = value;
+                    this.RaisePropertyChanged("pDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCd {
+            get {
+                return this.pDeptCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptCdField, value) != true)) {
+                    this.pDeptCdField = value;
+                    this.RaisePropertyChanged("pDeptCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pHotelType {
+            get {
+                return this.pHotelTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pHotelTypeField, value) != true)) {
+                    this.pHotelTypeField = value;
+                    this.RaisePropertyChanged("pHotelType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLangCd {
             get {
                 return this.pLangCdField;
@@ -1125,6 +1176,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
                     this.pLangCdField = value;
                     this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRegionCd {
+            get {
+                return this.pRegionCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRegionCdField, value) != true)) {
+                    this.pRegionCdField = value;
+                    this.RaisePropertyChanged("pRegionCd");
                 }
             }
         }

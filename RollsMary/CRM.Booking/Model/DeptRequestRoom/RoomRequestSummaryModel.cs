@@ -93,7 +93,7 @@ namespace CRM.Booking.Model {
 
         private int __roomRequestAmt;
         public int RoomRequestAmt {
-            get { return this.RoomRequestSummaryLst.Count > 0 ? this.RoomRequestSummaryLst.Sum(item => item.RoomRequestAmt) : __roomRequestAmt; }
+            get { return __roomRequestAmt; }
             set {
                 if (this.SetValue(ref __roomRequestAmt, value))
                     this.NotifyPropertyChanged(nameof(RoomUnCompletedAmt));
@@ -102,7 +102,7 @@ namespace CRM.Booking.Model {
 
         private int __roomCompletedAmt;
         public int RoomCompletedAmt {
-            get { return this.RoomRequestSummaryLst.Count > 0 ? this.RoomRequestSummaryLst.Sum(item => item.RoomCompletedAmt) : __roomCompletedAmt; }
+            get { return __roomCompletedAmt; }
             set {
                 if (this.SetValue(ref __roomCompletedAmt, value)) {
                     this.NotifyPropertyChanged(nameof(RoomRemainAmt));
