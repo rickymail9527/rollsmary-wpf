@@ -2514,6 +2514,12 @@ namespace CRM.Booking.BookingService {
         private System.Nullable<long> wCancelByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCancelDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCancelDebitDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wCancelDebitDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2538,10 +2544,16 @@ namespace CRM.Booking.BookingService {
         private long wDebitCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDebitDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wDebitDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDepositAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDepositDebitDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wDepositDebitDtField;
@@ -2744,6 +2756,32 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCancelDate {
+            get {
+                return this.wCancelDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCancelDateField, value) != true)) {
+                    this.wCancelDateField = value;
+                    this.RaisePropertyChanged("wCancelDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCancelDebitDate {
+            get {
+                return this.wCancelDebitDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCancelDebitDateField, value) != true)) {
+                    this.wCancelDebitDateField = value;
+                    this.RaisePropertyChanged("wCancelDebitDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> wCancelDebitDt {
             get {
                 return this.wCancelDebitDtField;
@@ -2848,6 +2886,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDebitDate {
+            get {
+                return this.wDebitDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDebitDateField, value) != true)) {
+                    this.wDebitDateField = value;
+                    this.RaisePropertyChanged("wDebitDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wDebitDt {
             get {
                 return this.wDebitDtField;
@@ -2869,6 +2920,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wDepositAmtField.Equals(value) != true)) {
                     this.wDepositAmtField = value;
                     this.RaisePropertyChanged("wDepositAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDepositDebitDate {
+            get {
+                return this.wDepositDebitDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDepositDebitDateField, value) != true)) {
+                    this.wDepositDebitDateField = value;
+                    this.RaisePropertyChanged("wDepositDebitDate");
                 }
             }
         }

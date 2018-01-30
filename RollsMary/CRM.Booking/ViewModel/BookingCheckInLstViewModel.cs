@@ -806,7 +806,7 @@ namespace CRM.Booking.ViewModel {
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
                     ActionCheckInServiceDtlResultData.pVoucherResult = VoucherLstData.ToArray();
                 }
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCrtDt = DateTime.Now;  //TO DO
+                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCrtDt = RollsMary.Share.Utils.Now;  //TO DO
                 _rt = ActionCheckInServiceDtlResultData;
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -869,7 +869,7 @@ namespace CRM.Booking.ViewModel {
                     ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "CL";
                 //ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdDt = DateTime.Now;
+                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wVIPRoom = 'N';
                 ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wStatus = 'T';
                 ActionCheckInServiceDtlResultData.pBookingResult = new SetBookingResult();

@@ -1011,6 +1011,14 @@ namespace CRM.Data.Infos.Booking {
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
+
+                    pRt.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDebitDate);
+                    if (pRt.pBookingResult.wCancelDate != null)
+                        pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
+                    if (pRt.pBookingResult.wCancelDebitDate != null)
+                        pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    pRt.pBookingResult.wDepositDebitDt = pRt.pBookingResult.wDepositDebitDate != null ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+
                     foreach (var property in propertyList) {
 
                         if (property.GetValue(pRt, null) is SetBookingResult) {
@@ -1484,6 +1492,14 @@ namespace CRM.Data.Infos.Booking {
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
+
+                    pRt.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDebitDate);
+                    if (pRt.pBookingResult.wCancelDate != null)
+                        pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
+                    if (pRt.pBookingResult.wCancelDebitDate != null)
+                        pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    pRt.pBookingResult.wDepositDebitDt = pRt.pBookingResult.wDepositDebitDate != null ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+
                     foreach (var property in propertyList) {
 
                         if (property.GetValue(pRt, null) is SetBookingResult) {
@@ -2961,6 +2977,14 @@ namespace CRM.Data.Infos.Booking {
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
+
+                    pRt.pBookingResult.wDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDebitDate);
+                    if (pRt.pBookingResult.wCancelDate != null)
+                        pRt.pBookingResult.wCancelDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDate);
+                    if (pRt.pBookingResult.wCancelDebitDate != null)
+                        pRt.pBookingResult.wCancelDebitDt = Convert.ToDateTime(pRt.pBookingResult.wCancelDebitDate);
+                    pRt.pBookingResult.wDepositDebitDt = pRt.pBookingResult.wDepositDebitDate != null ? Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate) : DateTime.Today;
+
                     foreach (var property in propertyList) {
 
                         if (property.GetValue(pRt, null) is SetBookingResult) {
