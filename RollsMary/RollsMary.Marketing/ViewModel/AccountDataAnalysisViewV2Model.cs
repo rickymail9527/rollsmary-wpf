@@ -22,9 +22,14 @@ using System.Windows.Input;
 namespace RollsMary.Marketing.ViewModel {
     public class AccountDataAnalysisV2ViewModel : ViewModelBase {
         public override void Cleanup() {
+            if (_UcMDChartTopInfoVM != null && _UcMDChartTopInfoVM.UcDateVM != null) {
+                _UcMDChartTopInfoVM.UcDateVM.PropertyChanged -= UcDateVM_PropertyChanged;
+            }
+
             if (_UcMDChartTopInfoVM != null) {
                 _UcMDChartTopInfoVM.Cleanup();
             }
+
 
             CleanupChart();
 
@@ -277,6 +282,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UcMDChartTopInfoVM == null) {
                     _UcMDChartTopInfoVM = new UcMDChartTopInfoV2ViewModel() { };
+                    _UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
                 }
                 return _UcMDChartTopInfoVM;
             }
@@ -618,13 +624,13 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Preload() {
-
+            Task.WaitAll(Task.Run(async () => await GetTeamList())); // GetTeamList MUST RUN FIRST, CAN'T BE ASYNC
+            UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
             SetOriginalInfo();
             Run_Base_Command(CommandLst.SearchCommand);
             LoadRegisterData();
             ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
-            UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
 
             IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
 
@@ -988,7 +994,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if ((e.PropertyName == "wYear" || e.PropertyName == "wMonth") && (TeamList != null && TeamList.Count() > 0)) {
+            if (TeamList != null && TeamList.Count() > 0) {
                 Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                 IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
             }
