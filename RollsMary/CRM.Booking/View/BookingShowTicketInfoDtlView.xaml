@@ -690,7 +690,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wValue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Mode=TwoWay, Converter={StaticResource VoucherStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

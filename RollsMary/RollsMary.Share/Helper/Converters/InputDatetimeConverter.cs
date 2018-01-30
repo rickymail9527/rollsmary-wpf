@@ -11,6 +11,12 @@ namespace RollsMary.Share.Helper.Converters {
             if (value != null) {
                 //_datetime = (DateTime)value;
                 _datetime = DateTime.Parse(value.ToString());
+
+                if (_datetime != _datetime.Date) {
+                    DateTime _utcData = _datetime.AddHours(-8);
+                    DateTime _utcDateTime = new DateTime(_utcData.Year, _utcData.Month, _utcData.Day, _utcData.Hour, _utcData.Minute, _utcData.Second, _utcData.Millisecond, DateTimeKind.Utc);
+                    _datetime = TimeZoneInfo.ConvertTime(_utcDateTime, TimeZoneInfo.Local);
+                }
                 if (parameter != null) {
                     _dateFormat = parameter.ToString();
                 } else {

@@ -572,7 +572,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wIssueAt, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ID_ISSUE_PLACE'}" Header="{x:Static lang:Lang.wPlaceOfIssue}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wIDType, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ID_TYPE'}" Header="{x:Static lang:Lang.wTravelDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wValidTill}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wValidTill}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                     <GridViewColumn Header="{x:Static lang:Lang.wValidDateLessThanSixMonth}">
                                         <GridViewColumn.CellTemplate>

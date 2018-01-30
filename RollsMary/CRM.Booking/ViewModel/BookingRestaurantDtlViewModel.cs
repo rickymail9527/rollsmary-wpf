@@ -652,7 +652,7 @@ namespace CRM.Booking.ViewModel {
                             UcTravelPackageVM.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             ActionBookingRestaurantResultData.pBookingResult.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
                             LoadBookingDetailsByTravelPackage(ActionBookingTravelPkgResultData);
-                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
+                            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
                         }
                     }
                     StatusText = GetStatusTextFromCode("P");
@@ -668,7 +668,7 @@ namespace CRM.Booking.ViewModel {
                     IsBookingRestDetails = true;
                     IsNotCancelled = true;
                     StatusText = GetStatusTextFromCode("P");
-                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = DateTime.Now;
+                    ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingDt = RollsMary.Share.Utils.Now;
                 } else {
                     //UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Collapsed, true, false);
                     UcStrCounterAndAccountVM.IsVisibleDebitAccount = Visibility.Collapsed;
@@ -850,7 +850,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus = RestaurantBookingStatus = "CL";
             LoadCancelReasonDropDown();
             UCDebitDateVM.Status = ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus;
-            UCDebitDateVM.wCancelDate = DateTime.Now;
+            UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
             //StatusUpdate(RestaurantBookingStatus);
             UCDebitDateVM.IsCancelDebitVisible = false;
             UCDebitDateVM.IsCancelVisible = true;
@@ -1081,7 +1081,7 @@ namespace CRM.Booking.ViewModel {
                 additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
                 additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
                 additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                additionalExpenseServiceCounter.wDebitDate = DateTime.Now;
+                additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
                 additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
                 additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
                 additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
@@ -1202,6 +1202,12 @@ namespace CRM.Booking.ViewModel {
                 _rt.bNonceToken = __nonceGuid;
 
                 SetDefualtValue(_rt);
+
+                //datime 转string 转到WCF 解决时区
+                _rt.pResult.pBookingResult.wCancelDate = _rt.pResult.pBookingResult.wCancelDt?.ToString() ?? null;
+                _rt.pResult.pBookingResult.wDepositDebitDate = _rt.pResult.pBookingResult.wDepositDebitDt.ToString() ?? null;
+                _rt.pResult.pBookingResult.wCancelDebitDate = _rt.pResult.pBookingResult.wCancelDebitDt?.ToString() ?? null;
+                _rt.pResult.pBookingResult.wDebitDate = _rt.pResult.pBookingResult.wDebitDt.ToString() ?? null;
 
                 ActionBookingRestaurantRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -1842,13 +1848,13 @@ namespace CRM.Booking.ViewModel {
             ActionBookingRestaurantResultData.pBookingResult.wAsstBooker = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.ComboText) ? string.Empty : UcStrCounterAndAccountVM.ComboText;
             ActionBookingRestaurantResultData.pBookingResult.wAssBookerTel = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAssistantBookerPhn) ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
-            ActionBookingRestaurantResultData.pBookingResult.wCrtDt = DateTime.Now;
+            ActionBookingRestaurantResultData.pBookingResult.wCrtDt = RollsMary.Share.Utils.Now;
             ActionBookingRestaurantResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
             //ActionBookingRestaurantResultData.pBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingRestaurantResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingRestaurantResultData.pBookingResult.wUpdDt = DateTime.Now;
-            ActionBookingRestaurantResultData.pBookingResult.wDebitDt = DateTime.Now;
-            ActionBookingRestaurantResultData.pBookingResult.wExpDt = DateTime.Now;
+            ActionBookingRestaurantResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
+            ActionBookingRestaurantResultData.pBookingResult.wDebitDt = RollsMary.Share.Utils.Now;
+            ActionBookingRestaurantResultData.pBookingResult.wExpDt = RollsMary.Share.Utils.Now;
 
             if (BookingResultData != null && BookingResultData.RowID > 0) {
                 ActionBookingRestaurantResultData.pBookingResult.RowID = BookingResultData.RowID;
@@ -1900,8 +1906,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -1934,7 +1940,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetControlLockForCancelled() {
-            UCDebitDateVM.wCancelDate = DateTime.Now;
+            UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
             UCDebitDateVM.IsCancelVisible = true;
             UCDebitDateVM.IsCancelDebitVisible = false;
 
@@ -1947,8 +1953,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetControlLockForRefunded() {
-            UCDebitDateVM.wCancelDate = DateTime.Now;
-            wCancelDebitDate = DateTime.Now;
+            UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            wCancelDebitDate = RollsMary.Share.Utils.Now;
             UCDebitDateVM.IsCancelVisible = true;
             UCDebitDateVM.IsCancelDebitVisible = true;
 
@@ -1988,7 +1994,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wRemark = ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wRemark == null ? string.Empty : ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wRemark;
             //ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wUpdDt = DateTime.Now;
+            ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wUpdDt = RollsMary.Share.Utils.Now;
             ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus = RestaurantBookingStatus;
             if (string.IsNullOrWhiteSpace(ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea)) {
                 ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wDiningArea = string.Empty;
@@ -2003,7 +2009,7 @@ namespace CRM.Booking.ViewModel {
             }
             if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wCrtBy = base.UpdateUserRid ?? 0;
-                ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wCrtDt = DateTime.Now;
+                ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wCrtDt = RollsMary.Share.Utils.Now;
             }
             if (string.IsNullOrEmpty(ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus))
                 ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus = "P";
@@ -2248,7 +2254,7 @@ namespace CRM.Booking.ViewModel {
             string tempStatus = ActionBookingRestaurantResultData?.pSetBookingRestaurantResult?.wBookingStatus ?? "P";
             if (tempStatus == "P" || tempStatus == "RF" || tempStatus == "CL" || tempStatus == "UQ") {
                 rt.pResult.pBookingResult.wReqDepartment = (rt.pResult.pBookingResult.wReqDepartment = rt.pResult.pBookingResult.wReqDepartment ?? "") == "" ? "0" : rt.pResult.pBookingResult.wReqDepartment;
-                rt.pResult.pSetBookingRestaurantResult.wBookingDt = rt.pResult.pSetBookingRestaurantResult.wBookingDt.ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Now : rt.pResult.pSetBookingRestaurantResult.wBookingDt;
+                rt.pResult.pSetBookingRestaurantResult.wBookingDt = rt.pResult.pSetBookingRestaurantResult.wBookingDt.ToString("yyyy-MM-dd") == "0001-01-01" ? RollsMary.Share.Utils.Now : rt.pResult.pSetBookingRestaurantResult.wBookingDt;
             }
         }
         #endregion PUBLIC FUNCTIONS

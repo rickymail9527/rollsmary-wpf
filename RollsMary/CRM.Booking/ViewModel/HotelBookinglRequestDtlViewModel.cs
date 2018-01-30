@@ -532,7 +532,7 @@ namespace CRM.Booking.ViewModel {
                 if (Set(() => Status, ref __Status, value)) {
                     if (Status == "CL" || Status == "RF") {
                         this.IsCancelVisible = true;
-                        this.wCancelDate = DateTime.Now;
+                        this.wCancelDate = RollsMary.Share.Utils.Now;
                         this.LoadCancelReasonDropDown();
                     } else {
                         this.IsCancelVisible = false;
@@ -1085,11 +1085,11 @@ namespace CRM.Booking.ViewModel {
                                 wHotelRequestRid = _currentRowId,
                                 wCounterRid = serviceCounter.RowID,
                                 wIsReject = 'N',
-                                wCrtDt = DateTime.Now,
+                                wCrtDt = RollsMary.Share.Utils.Now,
                                 wCrtBy = base.UpdateUserRid ?? 0,
                                 //wUpdBy = (long)LoginInfo.wUserRid,
                                 wUpdBy = base.UpdateUserRid ?? 0,
-                                wUpdDt = DateTime.Now,
+                                wUpdDt = RollsMary.Share.Utils.Now,
                                 //Following fields need to be updated once confirmed
                                 wLine = 0,
                                 wSeqNo = 0,
@@ -1140,11 +1140,11 @@ namespace CRM.Booking.ViewModel {
                                 wHotelRequestRid = _currentRowId,
                                 wCounterRid = serviceCounter.RowID,
                                 wIsReject = (isRejected == '\0' ? 'N' : isRejected),
-                                wCrtDt = (crtBy == 0 ? DateTime.Now : (crtDt != DateTime.MinValue) ? crtDt : DateTime.Now),
+                                wCrtDt = (crtBy == 0 ? RollsMary.Share.Utils.Now : (crtDt != DateTime.MinValue) ? crtDt : RollsMary.Share.Utils.Now),
                                 wCrtBy = (crtBy == 0 ? (long)LoginInfo.wUserRid : (crtBy > 0) ? crtBy : 0),
                                 //wUpdBy = (long)LoginInfo.wUserRid,
                                 wUpdBy = base.UpdateUserRid ?? 0,
-                                wUpdDt = DateTime.Now,
+                                wUpdDt = RollsMary.Share.Utils.Now,
                                 //Following fields need to be updated once confirmed
                                 wLine = (line > 0) ? line : 0,
                                 wSeqNo = (seqNo > 0) ? seqNo : 0,
@@ -1192,11 +1192,11 @@ namespace CRM.Booking.ViewModel {
                          wBedType = string.IsNullOrWhiteSpace(BedType) ? string.Empty : BedType,
                          wRemark = Remark,
 
-                         wCrtDt = DateTime.Now,
+                         wCrtDt = RollsMary.Share.Utils.Now,
                          wCrtBy = base.UpdateUserRid ?? 0,
                          //wUpdBy = (long)LoginInfo.wUserRid,
                          wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                          //Following fields need to be updated once confirmed
                          wStatus = Status,
                          wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode,

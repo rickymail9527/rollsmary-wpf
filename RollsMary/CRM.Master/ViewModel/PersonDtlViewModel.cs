@@ -488,7 +488,7 @@ namespace CRM.Master.ViewModel {
                              wTelOther = wtxtTelOther,
                              wStatus = PersonResultData.wStatus,
                              wUpdBy = base.UpdateUserRid ?? 0,
-                             wUpdDt = DateTime.Now,
+                             wUpdDt = RollsMary.Share.Utils.Now,
                          });
 
                     SetPersonRt rt = new SetPersonRt();
@@ -1202,7 +1202,7 @@ namespace CRM.Master.ViewModel {
                 wTelOther = wtxtTelOther,
                 wStatus = PersonResultData.wStatus,
                 wUpdBy = (long)LoginInfo.wUserRid,
-                wUpdDt = DateTime.Now,
+                wUpdDt = RollsMary.Share.Utils.Now,
             };
 
             return result;
@@ -1236,8 +1236,8 @@ namespace CRM.Master.ViewModel {
                     GetPersonTravelDoc_MasterResult _personTravelDocResult = pRtn.bData as GetPersonTravelDoc_MasterResult;
                     _personTravelDocResult.wCreatedByCName = LoginInfo.wUserId;
                     _personTravelDocResult.wUpdByCName = LoginInfo.wUserId;
-                    _personTravelDocResult.wCrtDt = DateTime.Now;
-                    _personTravelDocResult.wUpdDt = DateTime.Now;
+                    _personTravelDocResult.wCrtDt = RollsMary.Share.Utils.Now;
+                    _personTravelDocResult.wUpdDt = RollsMary.Share.Utils.Now;
                     _personTravelDocResult.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault();
                     _personTravelDocResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                     PersonTravelDocLstData.Add(_personTravelDocResult);
@@ -1271,7 +1271,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wStatus = item.wStatus;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRID = PersonResultData.RowID;
@@ -1337,7 +1337,7 @@ namespace CRM.Master.ViewModel {
                     rt.wExpiryDate = item.wExpiryDate;
                     rt.wStatus = item.wStatus;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRID = PersonResultData.RowID;
@@ -1401,7 +1401,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wSeqNo = item.wSeqNo;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (PersonResultData != null && PersonResultData.RowID > 0) {
                         rt.wPersonRid = PersonResultData.RowID;
@@ -1464,7 +1464,7 @@ namespace CRM.Master.ViewModel {
                     rt.wRemark = item.wRemark;
                     rt.wSeqNo = item.wSeqNo;
                     rt.wUpdBy = (long)LoginInfo.wUserRid;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
                     if (item.wRefRID > 0) {
                         rt.wRefRID = item.wRefRID ?? 0;
                     } else {
@@ -1553,7 +1553,7 @@ namespace CRM.Master.ViewModel {
                                          wSysRemark = "Test",
                                          //wFileDataStreamID = (System.Guid)getPersonTravelDocResult.wFileDataStreamID,
                                          wUpdBy = (long)LoginInfo.wUserRid,
-                                         wUpdDt = DateTime.Now,
+                                         wUpdDt = RollsMary.Share.Utils.Now,
                                      });
                             MasterService.SetDocumentRt rt = new MasterService.SetDocumentRt();
                             rt.pByteFile = tempImage.wFileData.ToArray();//__imgData;
@@ -1625,7 +1625,7 @@ namespace CRM.Master.ViewModel {
                         wTelOther = "",
                         wStatus = personInfo.wStatus,
                         wUpdBy = (long)LoginInfo.wUserRid,
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                     }
                 };
 

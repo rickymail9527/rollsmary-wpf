@@ -15,6 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <converter:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -74,7 +75,7 @@
                             <!--  預訂編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryRefNo}" />
                             <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt,StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounter}" />
                             <!--  扣數戶口  -->
@@ -134,7 +135,7 @@
                             <!--  經手日期  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}"
                                 Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />

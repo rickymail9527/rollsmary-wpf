@@ -13,6 +13,7 @@
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <AdornerDecorator>
@@ -69,7 +70,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDate, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wDebitSerAccount}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDebitClient}" DisplayMemberBinding="{Binding wDebitClient }" />-->

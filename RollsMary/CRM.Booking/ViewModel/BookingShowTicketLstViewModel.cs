@@ -898,9 +898,9 @@ namespace CRM.Booking.ViewModel {
                 else
                     ActionBookingShowTicketResultData.pBookingShowTicketResult.wBookingStatus = "CL";
 
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = DateTime.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = DateTime.Now;
-                ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = DateTime.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wCrtDt = RollsMary.Share.Utils.Now;
+                ActionBookingShowTicketResultData.pBookingShowTicketResult.wShowDt = RollsMary.Share.Utils.Now;
                 ActionBookingShowTicketResultData.pBookingShowTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
 
                 ActionBookingShowTicketResultData.pBookingResult = new BookingService.SetBookingResult();

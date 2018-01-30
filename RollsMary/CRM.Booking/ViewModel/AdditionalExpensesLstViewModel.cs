@@ -862,7 +862,7 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = 'T';
             //ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
             //ActionAdditionalExpensesResultData.pAdditionalExpenses.wIsUseBlackCard = result.wIsUseBlackCard;
 
             ActionAdditionalExpensesResultData.pBookingResult = new SetBookingResult();

@@ -359,8 +359,8 @@ namespace CRM.Booking.ViewModel {
                     ucAdditionalExpensesDtlVM.ExpenseStatusId = "P";
                     ucAdditionalExpensesDtlVM.ReceiptNo = GetAdditionalExpensesResultData.wReceiptNo;
                     ucAdditionalExpensesDtlVM.BookingRefNo = Lang.wBookingRefNo;
-                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate = DateTime.Now;
-                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.UcUpdatedbyVM.IsShow = false;
 
                     ParamIn.bActionType = ActionType.INSERT;
@@ -743,9 +743,9 @@ namespace CRM.Booking.ViewModel {
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
                     ucAdditionalExpensesDtlVM.ExpenseStatusId = "RF";
                     ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Refunded";
-                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate = DateTime.Now;
+                    ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
                     ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date.AddHours(12);
-                    ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = DateTime.Now;
+                    ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
                     ucAdditionalExpensesDtlVM.IsEnable = true;
                     BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;
                     //if (ActionAdditionalExpensesResultData != null)
@@ -764,9 +764,9 @@ namespace CRM.Booking.ViewModel {
             ucAdditionalExpensesDtlVM.UcDebitDateVM.Status = ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus;
             ucAdditionalExpensesDtlVM.ExpenseStatusId = "CL";
             ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Cancelled";
-            ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate = DateTime.Now;
+            ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
 
-            ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
             //ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate;
 
             //if (ActionAdditionalExpensesResultData != null)
@@ -852,7 +852,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = 'T';
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wIsUseBlackCard = result.wIsUseBlackCard;
 
             ActionAdditionalExpensesResultData.pBookingResult = new SetBookingResult();
@@ -1198,25 +1198,29 @@ namespace CRM.Booking.ViewModel {
             ActionAdditionalExpensesResultData.pBookingResult.wAssBookerTel = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn;
             ActionAdditionalExpensesResultData.pBookingResult.wDepositAmt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt;
             ActionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
+            ActionAdditionalExpensesResultData.pBookingResult.wDepositDebitDate = ucAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate?.ToString() ?? DateTime.Today.ToString();
             ActionAdditionalExpensesResultData.pBookingResult.wBookingStatus = ucAdditionalExpensesDtlVM.ExpenseStatusId;
 
-            ActionAdditionalExpensesResultData.pBookingResult.wCrtDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pBookingResult.wCrtDt = RollsMary.Share.Utils.Now;
             ActionAdditionalExpensesResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
             ActionAdditionalExpensesResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionAdditionalExpensesResultData.pBookingResult.wUpdDt = DateTime.Now;
+            ActionAdditionalExpensesResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             ActionAdditionalExpensesResultData.pBookingResult.wDebitDt = (DateTime)ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate;
+            ActionAdditionalExpensesResultData.pBookingResult.wDebitDate = ucAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate.ToString();
             ActionAdditionalExpensesResultData.pBookingResult.wExpDt = (DateTime)ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime;
             ActionAdditionalExpensesResultData.pBookingResult.wGiftReasonCd = ucAdditionalExpensesDtlVM.SelectedGiftReasonCd;
 
             ActionAdditionalExpensesResultData.pBookingResult.wOtherReason = string.Empty;
             if (new string[] { "RF", "CL" }.Contains(ucAdditionalExpensesDtlVM.ExpenseStatusId)) {
                 ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate;
+                ActionAdditionalExpensesResultData.pBookingResult.wCancelDate = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate.ToString();
                 ActionAdditionalExpensesResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid;
                 ActionAdditionalExpensesResultData.pBookingResult.wCancelReasonCd = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelReason;
                 ActionAdditionalExpensesResultData.pBookingResult.wOtherReason = ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason == null ? string.Empty : ucAdditionalExpensesDtlVM.UcDebitDateVM.wOtherReason;
                 if (ucAdditionalExpensesDtlVM.ExpenseStatusId == "RF") {
                     ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDt = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate;
+                    ActionAdditionalExpensesResultData.pBookingResult.wCancelDebitDate = ucAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate.ToString();
                 }
             }
 
@@ -1324,10 +1328,10 @@ namespace CRM.Booking.ViewModel {
                 ActionAdditionalExpensesResultData.pAdditionalExpenses.wTotalAmt = ucAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wTotalAmt;
                 ActionAdditionalExpensesResultData.pAdditionalExpenses.wTotalAmt = ucAdditionalExpensesDtlVM.TotalAmoumt;
                 ActionAdditionalExpensesResultData.pAdditionalExpenses.wCrtBy = base.UpdateUserRid ?? 0;
-                ActionAdditionalExpensesResultData.pAdditionalExpenses.wCrtDt = DateTime.Now;
+                ActionAdditionalExpensesResultData.pAdditionalExpenses.wCrtDt = RollsMary.Share.Utils.Now;
                 //ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = (long)LoginInfo.wUserRid;
                 ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
+                ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
                 AdditionalExpensesSetDefault();
             }
         }
@@ -2375,7 +2379,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionAdditionalExpensesResultData.pAdditionalExpenses.wCurrcode = "HKD";
             ucAdditionalExpensesDtlVM.OldPaymentMethod = ucAdditionalExpensesDtlVM.PaymentMethod = "DA";
-            ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = DateTime.Now;
+            ucAdditionalExpensesDtlVM.UcDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
         }
 
         private void LoadBookingDetailsByTravelPackage(GetAddExpDetailsByPackageIdResult objTravelPackage) {

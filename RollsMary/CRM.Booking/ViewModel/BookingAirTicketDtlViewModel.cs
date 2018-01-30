@@ -861,13 +861,13 @@ namespace CRM.Booking.ViewModel {
                             ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = "HKD";
                             //    }
                             //}
-                            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                             UcTravelPackageVM.wTravePkgRid = _actionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID.ToString();
                             UcTravelPackageVM.IsUseTravelPackage = true;
                             LoadBookingDetailsByTravelPackage(_actionBookingTravelPkgResultData);
                         }
                     }
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     InitFirstRoute();
                     KeepOldValues();
                     KeepOldBookingObj();
@@ -919,7 +919,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = "HKD";
                     //    }
                     //}
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     InitFirstRoute();
                     //ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = LoginInfo.wCurrCode;
                     //ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "P";
@@ -988,8 +988,8 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingAirTicketResult.wQuantity = 0;
                     StatusName = "P";
                     PassengerInfoListData = null;
-                    UCDebitDateVM.wDebitDate = DateTime.Now;
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                     //UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
                     UCDebitDateVM.wCancelReason = null;
@@ -1248,18 +1248,18 @@ namespace CRM.Booking.ViewModel {
             }
 
             ActionBookingAirTicketResultData.pTicketCollectionResult.wIsCollected = "true";
-            ActionBookingAirTicketResultData.pTicketCollectionResult.wCollDate = DateTime.Now;
+            ActionBookingAirTicketResultData.pTicketCollectionResult.wCollDate = RollsMary.Share.Utils.Now;
             //ActionBookingAirTicketResultData.pTicketCollectionResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingAirTicketResultData.pTicketCollectionResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingAirTicketResultData.pTicketCollectionResult.wUpdDt = DateTime.Now;
+            ActionBookingAirTicketResultData.pTicketCollectionResult.wUpdDt = RollsMary.Share.Utils.Now;
             //ActionBookingAirTicketResultData.pTicketCollectionResult.wCollStaff = LoginInfo.wUserId;
             TicketCollectionResultData.wIsCollected = "true";
-            TicketCollectionResultData.wCollDate = DateTime.Now;
+            TicketCollectionResultData.wCollDate = RollsMary.Share.Utils.Now;
             //TicketCollectionResultData.wUpdBy = (long)LoginInfo.wUserRid;
             TicketCollectionResultData.wUpdBy = base.UpdateUserRid ?? 0;
             TicketHandleBy = LoginInfo.wUserId;
 
-            TicketCollectionResultData.wUpdDt = DateTime.Now;
+            TicketCollectionResultData.wUpdDt = RollsMary.Share.Utils.Now;
 
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "C";
             StatusName = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
@@ -1795,6 +1795,12 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
 
+                //datime 转string 转到WCF 解决时区
+                ActionBookingAirTicketResultData.pBookingResult.wCancelDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDt?.ToString() ?? null;
+                ActionBookingAirTicketResultData.pBookingResult.wDepositDebitDate = ActionBookingAirTicketResultData.pBookingResult.wDepositDebitDt.ToString() ?? null;
+                ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt?.ToString() ?? null;
+                ActionBookingAirTicketResultData.pBookingResult.wDebitDate = ActionBookingAirTicketResultData.pBookingResult.wDebitDt.ToString() ?? null;
+
                 //获取扣數櫃台的貨幣
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = this.GetDebitCounterCurrrCode(ActionBookingAirTicketResultData.pBookingResult.wDebitCounterRid);
                 ActionBookingAirTicketRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(ActionBookingAirTicketResultData, ParamIn.bActionType));
@@ -2118,8 +2124,8 @@ namespace CRM.Booking.ViewModel {
                                 _airTicketRouteModel.wIsReturn = 'Y';
                                 _airTicketRouteModel.wIsWaiting = 'N';
                                 _airTicketRouteModel.wLine = 2;
-                                _airTicketRouteModel.wTakeOffDt = DateTime.Now;
-                                _airTicketRouteModel.wArrivalDt = DateTime.Now;
+                                _airTicketRouteModel.wTakeOffDt = RollsMary.Share.Utils.Now;
+                                _airTicketRouteModel.wArrivalDt = RollsMary.Share.Utils.Now;
                                 _airTicketRouteModel.wType = BookingType.AIRTICKET.ToString();
                                 _airTicketRouteModel.IsVisibleDeleteBtn = false;
                                 _airTicketRouteModel.IsEnableReturnBtn = true;
@@ -2155,8 +2161,8 @@ namespace CRM.Booking.ViewModel {
                                 _airTicketRouteModel.wIsReturn = 'N';
                                 _airTicketRouteModel.wIsWaiting = 'N';
                                 _airTicketRouteModel.wLine = 2;
-                                _airTicketRouteModel.wTakeOffDt = DateTime.Now;
-                                _airTicketRouteModel.wArrivalDt = DateTime.Now;
+                                _airTicketRouteModel.wTakeOffDt = RollsMary.Share.Utils.Now;
+                                _airTicketRouteModel.wArrivalDt = RollsMary.Share.Utils.Now;
                                 _airTicketRouteModel.wType = BookingType.AIRTICKET.ToString();
                                 _airTicketRouteModel.IsVisibleDeleteBtn = false;
                                 _airTicketRouteModel.IsEnableReturnBtn = true;
@@ -2310,11 +2316,11 @@ namespace CRM.Booking.ViewModel {
                     rt.wTicketType = "AIRTICKET";
                     rt.wSeqNo = 1;
                     rt.wStatus = "I";//item.wStatus;
-                    rt.wCrtDt = DateTime.Now;
+                    rt.wCrtDt = RollsMary.Share.Utils.Now;
                     rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //rt.wUpdBy = (long)LoginInfo.wUserRid;
                     rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (BookingAirTicketResultData != null && BookingAirTicketResultData.wBookingRid > 0) {
                         rt.wBookingRid = BookingAirTicketResultData.wBookingRid;
@@ -2343,7 +2349,7 @@ namespace CRM.Booking.ViewModel {
                 PassengerInfoData = new GetPassengerDetailsByBookingId_BookingResult();
                 PassengerInfoData = pPassengerInfoModelData.GetPassengerDetailsResult;
                 if (PassengerInfoData.wCrtDt == DateTime.MinValue) {
-                    PassengerInfoData.wCrtDt = DateTime.Now;
+                    PassengerInfoData.wCrtDt = RollsMary.Share.Utils.Now;
                     PassengerInfoData.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault();
                 }
                 PassengerInfoData.wBookingRid = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid;
@@ -2778,7 +2784,7 @@ namespace CRM.Booking.ViewModel {
             if (_result == null) {
                 _ucPassengerInfoModel.ReqAgentCodeIn = Convert.ToInt64(UcStrCounterAndAccountVM.wAccountRequested);
                 _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wCrtDt = DateTime.Now;
+                _ucPassengerInfoModel.GetPassengerDetailsResult.wCrtDt = RollsMary.Share.Utils.Now;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wStatus = "A";
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCrtBy = base.UpdateUserRid ?? 0;
                 _ucPassengerInfoModel.BookingClientStatus = string.Empty;
@@ -2997,7 +3003,7 @@ namespace CRM.Booking.ViewModel {
 
             PaymentMethod = "DA";
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode = LoginInfo.wCurrCode;
-            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
         }
 
         private GetBookingRp GetBookingDetails(long pBookingRid) {
@@ -3011,11 +3017,11 @@ namespace CRM.Booking.ViewModel {
             _routeModel.wTypeRid = pbookingRid;
             _routeModel.wIsReturn = 'N';
             _routeModel.wIsWaiting = 'N';
-            _routeModel.wTakeOffDt = DateTime.Now;
-            _routeModel.wArrivalDt = DateTime.Now;
+            _routeModel.wTakeOffDt = RollsMary.Share.Utils.Now;
+            _routeModel.wArrivalDt = RollsMary.Share.Utils.Now;
             _routeModel.wType = BookingType.AIRTICKET.ToString();
-            _routeModel.wTakeOffDt = DateTime.Now;
-            _routeModel.wArrivalDt = DateTime.Now;
+            _routeModel.wTakeOffDt = RollsMary.Share.Utils.Now;
+            _routeModel.wArrivalDt = RollsMary.Share.Utils.Now;
             UcRouteDetailsVM.AirRouteLst.Add(_routeModel);
         }
 
@@ -3501,11 +3507,11 @@ namespace CRM.Booking.ViewModel {
                     rt.wTicketType = item.wVoucherType;
                     rt.wSeqNo = 1;
                     rt.wStatus = "I";
-                    rt.wCrtDt = DateTime.Now;
+                    rt.wCrtDt = RollsMary.Share.Utils.Now;
                     rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //rt.wUpdBy = (long)LoginInfo.wUserRid;
                     rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
                     if (ActionBookingAirTicketResultData != null && ActionBookingAirTicketResultData.pBookingAirTicketResult != null && ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid > 0) {
                         rt.wBookingRid = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingRid;
                     }
@@ -3897,7 +3903,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wIsRefund = _result.wIsRefund;
                 //ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = DateTime.Now;
+                ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpiryDt = _result.wExpiryDt;
                 ActionBookingAirTicketResultData.pBookingAirTicketResult.wFlightType = _result.wFlightType;
             }
@@ -3951,7 +3957,7 @@ namespace CRM.Booking.ViewModel {
             }
             //ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = DateTime.Now;
+            ActionBookingAirTicketResultData.pBookingAirTicketResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             BookingAirTicketSetDefault();
         }
@@ -3991,11 +3997,11 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingResult.wAsstBooker = UcStrCounterAndAccountVM.ComboText == null ? string.Empty : UcStrCounterAndAccountVM.ComboText;
             ActionBookingAirTicketResultData.pBookingResult.wAssBookerTel = UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? string.Empty : UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
-            ActionBookingAirTicketResultData.pBookingResult.wCrtDt = DateTime.Now;
+            ActionBookingAirTicketResultData.pBookingResult.wCrtDt = RollsMary.Share.Utils.Now;
             ActionBookingAirTicketResultData.pBookingResult.wCrtBy = base.UpdateUserRid ?? 0;
             //ActionBookingAirTicketResultData.pBookingResult.wUpdBy = (long)LoginInfo.wUserRid;
             ActionBookingAirTicketResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-            ActionBookingAirTicketResultData.pBookingResult.wUpdDt = DateTime.Now;
+            ActionBookingAirTicketResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
             ActionBookingAirTicketResultData.pBookingResult.wDebitDt = (DateTime)UCDebitDateVM.wDebitDate;
             ActionBookingAirTicketResultData.pBookingResult.wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime;
             ActionBookingAirTicketResultData.pBookingResult.wCancelReasonCd = UCDebitDateVM.wCancelReason;
@@ -4033,8 +4039,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : -1,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -4079,9 +4085,9 @@ namespace CRM.Booking.ViewModel {
                     _passengerDetailsResult.wClientBookingId = -1;
                     //_passengerDetailsResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault(-1);
                     _passengerDetailsResult.wUpdBy = base.UpdateUserRid ?? 0;
-                    _passengerDetailsResult.wUpdDt = DateTime.Now;
+                    _passengerDetailsResult.wUpdDt = RollsMary.Share.Utils.Now;
                     _passengerDetailsResult.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault(-1);
-                    _passengerDetailsResult.wCrtDt = DateTime.Now;
+                    _passengerDetailsResult.wCrtDt = RollsMary.Share.Utils.Now;
                     _passengerDetailsResult.wType = BookingType.AIRTICKET.ToString();
                     _passengerDetailsResult.wAmount = result.wAmount;
                     _passengerDetailsResult.wCost = result.wCost;
@@ -4568,10 +4574,10 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus = "RF";
             StatusName = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;
             UCDebitDateVM.Status = "RF";
-            ActionBookingAirTicketResultData.pBookingResult.wCancelDt = DateTime.Now;
-            ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt = DateTime.Now;
+            ActionBookingAirTicketResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
+            ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt = RollsMary.Share.Utils.Now;
             UCDebitDateVM.wCancelDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDt;
-            UCDebitDateVM.wCancelDebitDate = (ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt.HasValue ? ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt : DateTime.Now);
+            UCDebitDateVM.wCancelDebitDate = (ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt.HasValue ? ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt : RollsMary.Share.Utils.Now);
             ActionBookingAirTicketResultData.pBookingResult.wCancelBy = (long)LoginInfo.wUserRid;
             ActionBookingAirTicketResultData.pBookingResult.wCancelReasonCd = UCDebitDateVM.wCancelReason;
             ActionBookingAirTicketResultData.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;

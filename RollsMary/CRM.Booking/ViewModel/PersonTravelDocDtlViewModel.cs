@@ -224,7 +224,7 @@ namespace CRM.Booking.ViewModel {
                          wStatus = PersonTravelResultData.wStatus,
                          //wUpdBy = (long)LoginInfo.wUserRid,
                          wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                      });
 
                 SetPersonTravelDocRt rt = new SetPersonTravelDocRt();
@@ -282,7 +282,7 @@ namespace CRM.Booking.ViewModel {
                                          wSysRemark = "Test",
                                          //wUpdBy = (long)LoginInfo.wUserRid,
                                          wUpdBy = base.UpdateUserRid ?? 0,
-                                         wUpdDt = DateTime.Now,
+                                         wUpdDt = RollsMary.Share.Utils.Now,
                                      });
 
                             var request = new SetDocumentRt();
@@ -470,7 +470,7 @@ namespace CRM.Booking.ViewModel {
                         wCategory = "Customer",
                         wStatus = 'T',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                     });
                     rt.pDocumentModel = GetDocumentResultList.ToArray();
                     rt.bUsrId = LoginInfo.wUserId;

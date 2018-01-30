@@ -11,6 +11,7 @@
                 <ResourceDictionary.MergedDictionaries>
                 </ResourceDictionary.MergedDictionaries>
                 <!--<uc:UcBusyCtrl x:Key="BusyCtrl" />-->
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
         <AdornerDecorator>
@@ -34,7 +35,7 @@
                                     <TextBlock  Style="{StaticResource LabelStyle}" Width="160">
                                             <Run Text="{x:Static lang:Lang.wCreateDate}" />
                                     </TextBlock>
-                                    <TextBlock Text="{Binding wCreateDate ,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
+                                    <TextBlock Text="{Binding wCreateDate ,StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
                                     <!--<DatePicker Margin="5,0,5,0"  SelectedDate="{Binding wCreateDate,Mode=TwoWay,Converter={StaticResource DateConverterKey}}" MinWidth="110" Style="{StaticResource DatePickerStyle}" IsEnabled="False" />-->
                                 </StackPanel>
                                 <StackPanel  Orientation="Horizontal">
@@ -47,7 +48,7 @@
                                     <TextBlock Style="{StaticResource LabelStyle}"  Width="160">
                                             <Run Text="{x:Static lang:Lang.wUpdDate}" />
                                     </TextBlock>
-                                    <TextBlock Text="{Binding wUpdDt,Converter={StaticResource DateConverterKey}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
+                                    <TextBlock Text="{Binding wUpdDt,StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Style="{StaticResource TextStyle_Data}" />
                                     <!--<DatePicker Margin="5,0,5,0"  SelectedDate="{Binding wUpdDt,Mode=TwoWay,Converter={StaticResource DateConverterKey}}" MinWidth="110" Style="{StaticResource DatePickerStyle}" IsEnabled="False" />-->
                                 </StackPanel>
                             </StackPanel>
