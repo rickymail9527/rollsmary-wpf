@@ -12,6 +12,7 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <converter:InputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
@@ -122,7 +123,7 @@
                         <!--  經手日期  -->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="wUpdDt"
-                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                             Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  狀態  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />

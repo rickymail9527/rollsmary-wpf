@@ -808,7 +808,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     VisaApplicationStatus = _visaStatusLst;
 
                     IsVisaVisible = true;
-                    wDepartDt = DateTime.Now;
+                    wDepartDt = RollsMary.Share.Utils.Now;
                     UpdateCancelReasonAndCancelDate();
                     //显示取消/退款原因
                     //IsDebitDateVisible = false;
