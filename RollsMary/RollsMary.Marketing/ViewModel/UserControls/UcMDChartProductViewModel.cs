@@ -80,7 +80,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public async void LoadData(string pGroupType) {
+        public async Task LoadData(string pGroupType) {
             await LoadProduct();
             //Load Detail
             if (pGroupType != "PRODUCT") {

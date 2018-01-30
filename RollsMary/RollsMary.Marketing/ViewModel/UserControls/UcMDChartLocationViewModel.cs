@@ -78,7 +78,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public async void LoadData(string pGroupType, List<string> agentList = null) {
+        public async Task LoadData(string pGroupType, List<string> agentList = null) {
             await LoadLocation();
             //Load Detail
             if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper()) {
