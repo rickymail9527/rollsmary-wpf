@@ -570,25 +570,6 @@
       <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMD_AgentDataAnalysis_V2_Top_Marker" Method="GetMD_AgentDataAnalysis_V2_Top_Marker">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRole" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetMD_AgentDataAnalysis_V2_Top_MarkerResult">
-      <Column Name="wTabType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wGroupAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis_V2_Top_Contact" Method="GetMD_AgentDataAnalysis_V2_Top_Contact">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -1134,6 +1115,26 @@
       <Column Name="wODAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wNOODAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wTarget" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_Top_Marker" Method="GetMD_AgentDataAnalysis_V2_Top_Marker">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_Top_MarkerResult">
+      <Column Name="wTabType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="wGroupOtherAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo" Method="GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo">

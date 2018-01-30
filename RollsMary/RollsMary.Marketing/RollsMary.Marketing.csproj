@@ -310,6 +310,9 @@
     <None Include="Service References\MarketingService\MarketingService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>

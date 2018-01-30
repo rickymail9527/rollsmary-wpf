@@ -435,7 +435,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     sortkey = typeof(GetMDAgentList_MDD_V2Result).GetProperty("wAgentCode_Display");
                 }
 
-                if (!string.IsNullOrEmpty(AgentListStr) && !IsBusy) {
+                if (!string.IsNullOrEmpty(AgentListStr)) {
                     List<String> _agentList = AgentListStr.Split(',').ToList();
                     DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
                 } else {

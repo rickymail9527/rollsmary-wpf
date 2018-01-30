@@ -1161,7 +1161,7 @@
                                 Orientation="Vertical">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtCRMTotalCredit}" Foreground="#78c6ed"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="10" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding TotalCreditAmt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txt10M}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
                                     <Border
                                     Width="2"
@@ -1171,7 +1171,7 @@
                                     VerticalAlignment="Center"
                                     Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="130" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding TotalCreditCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
 
 
@@ -1214,8 +1214,8 @@
                                 Orientation="Vertical">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtNewCreditAmt}" Foreground="#78c6ed"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="10" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txt10K}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding New_CreditAmt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txt10M}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
                                     <Border
                                     Width="2"
                                     Height="15"
@@ -1224,7 +1224,7 @@
                                     VerticalAlignment="Center"
                                     Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="130" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding New_CreditCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
 
 
@@ -1267,7 +1267,7 @@
                                 Orientation="Vertical">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtExpireRatio}" Foreground="#78c6ed"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="75%" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding OverRatio}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
 
                                     <Border
                                     Width="2"
@@ -1277,7 +1277,7 @@
                                     VerticalAlignment="Center"
                                     Background="#78c6ed" />
 
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="130" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{Binding OverRatioCnt}" Foreground="#78c6ed" FontSize="14" Margin="2,0,0,0" />
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.wGroupAgentCnt}" FontSize="14" Foreground="#78c6ed" Margin="2,0,0,0"/>
 
 

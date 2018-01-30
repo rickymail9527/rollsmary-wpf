@@ -2267,6 +2267,18 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Cambodia,",
+                wGroupName = "柬甫寨",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
                 wGroupCode = "Foreign,",
                 wGroupName = "海外",
                 wGroupPercent = 0,
@@ -2379,6 +2391,31 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Location",
                 wGroupType = "LocationVietnam",
                 wGroupName = "越南有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupCode = "LocationCambodia,",
+                wGroupName = "柬甫寨有開工",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "Location",
+                wGroupType = "LocationSummary",
+                wGroupCode = "LocationCambodia,",
+                wGroupName = "柬甫寨未開工",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
                 wGroupOtherCnt = 0,
@@ -2670,6 +2707,24 @@ namespace RollsMary.Marketing.Data {
                 wGroupAgentCnt = 0,
                 wGroupPercent = 0
             });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "NewCreditAgentUsage",
+                wGroupCode = "NewCreditAgent_NotUsed",
+                wGroupName = "新批額-未用",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "NewCreditAgentUsage",
+                wGroupCode = "NewCreditAgent_Used",
+                wGroupName = "新批額-已用",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
 
 
 

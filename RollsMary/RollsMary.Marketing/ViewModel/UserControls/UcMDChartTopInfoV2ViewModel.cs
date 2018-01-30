@@ -792,6 +792,42 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _goalPercent; }
             set { Set(() => GoalPercent, ref _goalPercent, value); }
         }
+
+        private string _New_CreditAmt;
+        public string New_CreditAmt {
+            get { return _New_CreditAmt; }
+            set { Set(() => New_CreditAmt, ref _New_CreditAmt, value); }
+        }
+
+        private int _New_CreditCnt;
+        public int New_CreditCnt {
+            get { return _New_CreditCnt; }
+            set { Set(() => New_CreditCnt, ref _New_CreditCnt, value); }
+        }
+
+        private string _TotalCreditAmt;
+        public string TotalCreditAmt {
+            get { return _TotalCreditAmt; }
+            set { Set(() => TotalCreditAmt, ref _TotalCreditAmt, value); }
+        }
+
+        private int _TotalCreditCnt;
+        public int TotalCreditCnt {
+            get { return _TotalCreditCnt; }
+            set { Set(() => TotalCreditCnt, ref _TotalCreditCnt, value); }
+        }
+
+        private string _OverRatio;
+        public string OverRatio {
+            get { return _OverRatio; }
+            set { Set(() => OverRatio, ref _OverRatio, value); }
+        }
+
+        private int _OverRatioCnt;
+        public int OverRatioCnt {
+            get { return _OverRatioCnt; }
+            set { Set(() => OverRatioCnt, ref _OverRatioCnt, value); }
+        }
         #endregion
 
         private async void LoadAchieve() {
@@ -955,6 +991,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 TotalPendingreditAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalPendingreditAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 TotalMarkerAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalMarkerAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 TotalOverdueMarkerAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalOverdueMarkerAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
+                TotalCreditAmt = Convert.ToInt32((markerLst.wLst.Where(x => x.wGroupType == "TotalCreditAmtHKD").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0) / 10000000).ToString();
+                TotalCreditCnt = Convert.ToInt32(markerLst.wLst.Where(x => x.wGroupType == "TotalCreditAgentCount").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
+                New_CreditAmt = Convert.ToInt32((markerLst.wLst.Where(x => x.wGroupType == "TotalNewCreditAmtHKD").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0) / 10000000).ToString();
+                New_CreditCnt = Convert.ToInt32(markerLst.wLst.Where(x => x.wGroupType == "TotalNewCreditAgentCount").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
+                OverRatio = (markerLst.wLst.Where(x => x.wGroupType == "TotalOverdueMarkerRatio").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                OverRatioCnt = Convert.ToInt32(markerLst.wLst.Where(x => x.wGroupType == "TotalOverdueAgentCount").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
 
             } catch (System.Exception _ex) {
 
