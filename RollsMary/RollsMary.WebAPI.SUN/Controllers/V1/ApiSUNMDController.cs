@@ -1058,5 +1058,66 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    return Json(_rp);
         //}
 
+
+        //3.0
+        [HttpPost]
+        public JsonResult<GetHasActivityAgentCountByDateRp> GetHasActivityAgentCountByDate(GetHasActivityAgentCountByDateRt pRt) {
+            GetHasActivityAgentCountByDateRp _rp = new GetHasActivityAgentCountByDateRp();
+
+            try {
+                List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.SUNMD_GetHasActivityAgentCountByDate(pXML, pRt.wFmDate, pRt.wToDate).ToList();
+                }
+
+                if (_result != null) {
+
+                    _rp.wResult = (from o in _result.Where(r => r.wDataType == "Group")
+                                   where o.wDate != null
+                                   select new HasActivityAgentCountByDateModel {
+                                       wDate = o.wDate.Value.ToString("yyyy-MM-dd"),
+                                       wHasActivityAgentCount = o.wHasActivityAgentCount ?? 0
+                                   }).ToList();
+
+
+                    List<SUNMD_GetHasActivityAgentCountByDateResult> _agentLst = _result.Where(r => r.wDataType == "AgentList").ToList();
+
+                    foreach (HasActivityAgentCountByDateModel item in _rp.wResult) {
+                        List<AgentCodeInModel> _lst = new List<AgentCodeInModel>();
+
+                        foreach (string _agentCodeIn in _agentLst.Where(r => r.wDate != null && r.wDate.Value == Convert.ToDateTime(item.wDate)).Select(s => s.wAgentCodeIn).ToList()) {
+                            _lst.Add(new AgentCodeInModel() { wAgentCodeIn = _agentCodeIn });
+                        }
+
+                        item.wAgentCodeInList = new List<AgentCodeInModel>();
+                        item.wAgentCodeInList.AddRange(_lst);
+                    }
+
+
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+
+
     }
+
+
+
 }
