@@ -11655,6 +11655,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<int> wRtnAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTargetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wTeamRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11730,6 +11733,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wRtnAgentCntField.Equals(value) != true)) {
                     this.wRtnAgentCntField = value;
                     this.RaisePropertyChanged("wRtnAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTarget {
+            get {
+                return this.wTargetField;
+            }
+            set {
+                if ((this.wTargetField.Equals(value) != true)) {
+                    this.wTargetField = value;
+                    this.RaisePropertyChanged("wTarget");
                 }
             }
         }
