@@ -20538,7 +20538,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 入場慨況.
+        ///   Looks up a localized string similar to 入場概況.
         /// </summary>
         public static string txtCheckInStatus {
             get {
@@ -23645,7 +23645,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慨況.
+        ///   Looks up a localized string similar to 概況.
         /// </summary>
         public static string txtCustomerCRMStatus {
             get {
@@ -31008,11 +31008,119 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 需求.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Advice {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Advice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 突破記錄.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 投訴.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Complaint {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Complaint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 飯局.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_DinnerParty {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_DinnerParty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 過期M.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Overdue_Marker {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Overdue_Marker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累積約見/需求/投訴 - 約見.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Participant {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_Participant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 累計約見/需求/投訴.
         /// </summary>
         public static string txtMDChartGroupType_ContactTypeCnt {
             get {
                 return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 數碼通訊.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_DIGITAL {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_DIGITAL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 飯局.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_DINNER {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_DINNER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 應酬.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_ENTERTAIN {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_ENTERTAIN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 入場接觸.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_ENTRY {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_ENTRY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 約見.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_MEETING {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_MEETING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月接觸類型 - 致電.
+        /// </summary>
+        public static string txtMDChartGroupType_ContactTypeCnt_PHONE {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_ContactTypeCnt_PHONE", resourceCulture);
             }
         }
         
@@ -31026,6 +31134,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月戶口接觸 - 未入場, 沒接觸.
+        /// </summary>
+        public static string txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月戶口接觸 - 過期30天, 沒接觸.
+        /// </summary>
+        public static string txtMDChartGroupType_CurrMthAgentMeetUp_OverdueThirty_NoContact {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_CurrMthAgentMeetUp_OverdueThirty_NoContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月戶口接觸 - 已接觸.
+        /// </summary>
+        public static string txtMDChartGroupType_CurrMthAgentMeetUp_YesContact {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_CurrMthAgentMeetUp_YesContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月戶口接觸 - 已入場,沒接觸.
+        /// </summary>
+        public static string txtMDChartGroupType_CurrMthAgentMeetUp_YesPlaceIn_NoContact {
+            get {
+                return ResourceManager.GetString("txtMDChartGroupType_CurrMthAgentMeetUp_YesPlaceIn_NoContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 需求及投訴個案.
         /// </summary>
         public static string txtMDChartGroupType_DemandAndComplaint {
@@ -31035,7 +31179,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 外團出團次數.
+        ///   Looks up a localized string similar to 海外團出團次數.
         /// </summary>
         public static string txtMDChartGroupType_ForeignTourCnt {
             get {
@@ -34497,6 +34641,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotInclude {
             get {
                 return ResourceManager.GetString("txtNotInclude", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未入場.
+        /// </summary>
+        public static string txtNotPlaceIn {
+            get {
+                return ResourceManager.GetString("txtNotPlaceIn", resourceCulture);
             }
         }
         
@@ -49090,6 +49243,15 @@ namespace RollsMary.Share.Resources {
         public static string txtYesCredit {
             get {
                 return ResourceManager.GetString("txtYesCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已入場.
+        /// </summary>
+        public static string txtYesPlaceIn {
+            get {
+                return ResourceManager.GetString("txtYesPlaceIn", resourceCulture);
             }
         }
         

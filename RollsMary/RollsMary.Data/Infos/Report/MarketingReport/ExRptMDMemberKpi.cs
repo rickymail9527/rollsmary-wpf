@@ -58,6 +58,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _ws.Cells["S" + _rowNum].Value = item.wActiveNoBookingAgent;//開工未有效預約數
                     _ws.Cells["T" + _rowNum].Value = item.wCreditNoContactAgent;//批額未接觸戶口數
                     _ws.Cells["U" + _rowNum].Value = item.wStarNoContactAgent;//星級未接觸戶口數
+                    _rowNum++;
                 }
 
                 return ExportExcelStream(__excel);

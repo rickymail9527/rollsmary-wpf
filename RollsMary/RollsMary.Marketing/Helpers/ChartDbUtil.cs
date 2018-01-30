@@ -140,6 +140,7 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.Overdue:
                     case MDChartGroupType.DayPass:
                     case MDChartGroupType.RollingRatio:
+                    case MDChartGroupType.NewCreditAgentUsage:
                     case MDChartGroupType.RollingCashAndMarker:
                     case MDChartGroupType.ContactTypeAgentCnt:
                     case MDChartGroupType.AccountMainStructure:
@@ -174,6 +175,7 @@ namespace RollsMary.Marketing.Helpers {
                             wPointFirstName = Regex.Split(t.wGroupName, ",").FirstOrDefault(),
                             wPointSecondName = Regex.Split(t.wGroupName, ",").Count() > 1 ? Regex.Split(t.wGroupName, ",").LastOrDefault() : null,
                             wSubDesc = string.Format("{0:P0},{1}{2}", (_totalValue == 0) ? 0 : (t.wGroupAgentCnt / _totalValue), t.wGroupAgentCnt, Lang.wGroupAgentCnt),
+                            wGroupTypeCode = pGroupType + "_" + (t.wGroupCode ?? "").ToUpper(),
                             wGroupAgentList = _isV2 ? (t.wGroupAgentList ?? "") : string.Empty
                         }));
                         break;

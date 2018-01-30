@@ -262,7 +262,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             get { return __agentListStr; }
             set {
                 Set(() => AgentListStr, ref __agentListStr, value);
-                DataSetAgentFilter();
+                UcPagerVM.PageNum = 1;
             }
         }
 
@@ -290,6 +290,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageSize":
                 case "SortParam":
                     DataSetFilter(DataSet_AgentLst_FULL);
+                    if (!string.IsNullOrEmpty(AgentListStr) && DataSet_AgentLst != null)
+                        UcPagerVM.RecordCount = DataSet_AgentLst.Count;
                     break;
             }
         }
@@ -403,9 +405,6 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 this.Sort = pData.ToString();
             }
 
-
-
-
             DataSetFilter(DataSet_AgentLst_FULL);
         }
 
@@ -432,7 +431,6 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void DataSetFilter(ObservableCollection<GetMDAgentList_MDD_V2Result> pDataSet_AgentLst_FULL) {
             if (pDataSet_AgentLst_FULL != null) {
 
-
                 var sortkey = typeof(GetMDAgentList_MDD_V2Result).GetProperty(Sort.Replace("_Desc", ""));
 
                 if (sortkey == null) {
@@ -443,31 +441,35 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
                 } else {
                     DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
-
                 }
 
-                SelectedDataSetAgent = pDataSet_AgentLst_FULL.FirstOrDefault();
-            }
-        }
-
-        private void DataSetAgentFilter() {
-            if (IsBusy)
-                return;
-
-            IsBusy = true;
-            ObservableCollection<GetMDAgentList_MDD_V2Result> _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>();
-            if (DataSet_AgentLst_FULL != null) {
-                if (string.IsNullOrEmpty(AgentListStr))
-                    _tmpDataSet_AgentLst_FULL.Clear();
-                else {
+                if (!string.IsNullOrEmpty(AgentListStr) && !IsBusy) {
                     List<String> _agentList = AgentListStr.Split(',').ToList();
-                    _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst.Where(p => _agentList.Contains(p.wAgentCodeIn)));
                 }
 
-                DataSetFilter(_tmpDataSet_AgentLst_FULL);
+                SelectedDataSetAgent = DataSet_AgentLst.FirstOrDefault();
             }
-            IsBusy = false;
         }
+
+        //private void DataSetAgentFilter() {
+        //    if (IsBusy)
+        //        return;
+
+        //    IsBusy = true;
+        //    ObservableCollection<GetMDAgentList_MDD_V2Result> _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>();
+        //    if (DataSet_AgentLst_FULL != null) {
+        //        if (string.IsNullOrEmpty(AgentListStr))
+        //            _tmpDataSet_AgentLst_FULL.Clear();
+        //        else {
+        //            List<String> _agentList = AgentListStr.Split(',').ToList();
+        //            _tmpDataSet_AgentLst_FULL = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
+        //        }
+
+        //        DataSetFilter(_tmpDataSet_AgentLst_FULL);
+        //    }
+        //    IsBusy = false;
+        //}
 
         private async void OnShowPhotoCommand(object pData) {
 

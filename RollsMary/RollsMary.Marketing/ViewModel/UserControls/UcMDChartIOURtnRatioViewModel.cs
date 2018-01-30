@@ -176,6 +176,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadPieCharList(GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioResult pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
+            if (pList == null) {
+                pList = new GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioResult();
+            }
             int _TotalCnt = pList.wIOUAgentCnt ?? 0 + pList.wNOODAgentCnt ?? 0 + pList.wODAgentCnt ?? 0 + pList.wRtnAgentCnt ?? 0;
 
 
@@ -183,8 +186,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupType = "IOURtnRatio",
                 wGroupCode = "TtlIOU",
                 wGroupName = Lang.txtNewCreditM,
-                wGroupAmtHKD = pList.wTtlIOU,
-                wGroupAgentCnt = pList.wIOUAgentCnt,
+                wGroupAmtHKD = pList.wTtlIOU ?? 0,
+                wGroupAgentCnt = pList.wIOUAgentCnt ?? 0,
                 wGroupPercent = _TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0
 
             });
@@ -193,8 +196,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupType = "IOURtnRatio",
                 wGroupCode = "TtlRTN",
                 wGroupName = Lang.txtcurMthRtnM,
-                wGroupAmtHKD = pList.wTtlRTN,
-                wGroupAgentCnt = pList.wRtnAgentCnt,
+                wGroupAmtHKD = pList.wTtlRTN ?? 0,
+                wGroupAgentCnt = pList.wRtnAgentCnt ?? 0,
                 wGroupPercent = _TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0
 
             });
@@ -203,8 +206,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupType = "IOURtnRatio",
                 wGroupCode = "wTtlRealOutStanding_OD",
                 wGroupName = Lang.global_optMarker_M,
-                wGroupAmtHKD = pList.wTtlRealOutStanding_OD,
-                wGroupAgentCnt = pList.wODAgentCnt,
+                wGroupAmtHKD = pList.wTtlRealOutStanding_OD ?? 0,
+                wGroupAgentCnt = pList.wODAgentCnt ?? 0,
                 wGroupPercent = _TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0
 
             });
@@ -213,16 +216,14 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupType = "IOURtnRatio",
                 wGroupCode = "wTtlRealOutStanding_NOOD",
                 wGroupName = Lang.txtNonExpiredMarker,
-                wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD,
-                wGroupAgentCnt = pList.wNOODAgentCnt,
+                wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD ?? 0,
+                wGroupAgentCnt = pList.wNOODAgentCnt ?? 0,
                 wGroupPercent = _TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0
 
             });
 
             List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.IOURtnRatio, MDChartGroupPercentBy.GroupAgentCnt, true);
             UcChartPieIOURtnRatioVM.PieDataList = _DataList;
-
-
         }
 
         private void LoadRegisterData() {
