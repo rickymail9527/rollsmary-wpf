@@ -878,7 +878,7 @@ namespace CRM.Booking.ViewModel {
                         }
                         __oldLeadingResult.wPaymentMethod = PaymentMethod;
                     }
-                    BookingLeadingResultData.wStartDt = DateTime.Now;
+                    BookingLeadingResultData.wStartDt = RollsMary.Share.Utils.Now;
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                 }
             } else {
@@ -891,12 +891,12 @@ namespace CRM.Booking.ViewModel {
                     BookingLeadingResultData.wCurrCode = "HKD";
                     //}
                     PaymentMethod = "DA";
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     __oldLeadingResult.wPaymentMethod = PaymentMethod;
                     __oldLeadingResult.wRegion = "MNL";
                     __oldLeadingResult.wCurrCode = BookingLeadingResultData.wCurrCode;
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
-                    BookingLeadingResultData.wStartDt = DateTime.Now;
+                    BookingLeadingResultData.wStartDt = RollsMary.Share.Utils.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     IsShowCopy = Visibility.Visible;
                     GetBookingLeadingRp _lrp = __repository.GetBookingLeading(new GetBookingLeadingRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
@@ -966,8 +966,8 @@ namespace CRM.Booking.ViewModel {
 
                     await LoadBookingDetailData();
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
-                    UCDebitDateVM.wDebitDate = DateTime.Now;
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     UCDebitDateVM.UcUpdatedbyVM.IsShow = false;
 
                     ParamIn.bActionType = ActionType.INSERT;
@@ -1312,14 +1312,17 @@ namespace CRM.Booking.ViewModel {
                     wAssBookerTel = BookingResultData.wAssBookerTel,
                     wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
                     wDebitDt = BookingResultData.wDebitDt,
+                    wDebitDate = UCDebitDateVM.wDebitDate.ToString(),
                     wExpDt = BookingResultData.wExpDt,
                     wCancelDt = BookingResultData.wCancelDt,
+                    wCancelDate = UCDebitDateVM.wCancelDate.ToString(),
                     wCancelBy = BookingResultData.wCancelBy,
                     wCancelDebitDt = BookingResultData.wCancelDebitDt,
+                    wCancelDebitDate = UCDebitDateVM.wCancelDebitDate.ToString(),
                     wCancelReasonCd = BookingResultData.wCancelReasonCd,
                     wOtherReason = BookingResultData.wOtherReason == null ? string.Empty : BookingResultData.wOtherReason,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
+                    wUpdDt = RollsMary.Share.Utils.Now,
                     wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                     wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
                     wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid,
@@ -1330,6 +1333,7 @@ namespace CRM.Booking.ViewModel {
                     wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                     wDepositAmt = BookingResultData.wDepositAmt,
                     wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
+                    wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() ?? DateTime.Today.ToString(),
                     wGiftReasonCd = SelectedGiftReasonCd,
                     wBookingStatus = BookingLeadingResultData.wBookingStatus
                 };
@@ -1553,11 +1557,11 @@ namespace CRM.Booking.ViewModel {
                     rt.wTicketType = item.wVoucherType;
                     rt.wSeqNo = 1;
                     rt.wStatus = "I";
-                    rt.wCrtDt = DateTime.Now;
+                    rt.wCrtDt = RollsMary.Share.Utils.Now;
                     rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //rt.wUpdBy = (long)LoginInfo.wUserRid;
                     rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    rt.wUpdDt = DateTime.Now;
+                    rt.wUpdDt = RollsMary.Share.Utils.Now;
                     if (BookingLeadingResultData != null && BookingLeadingResultData.wBookingRid > 0) {
                         rt.wBookingRid = BookingLeadingResultData.wBookingRid;
                     }
@@ -1877,6 +1881,7 @@ namespace CRM.Booking.ViewModel {
                 wAssBookerTel = BookingResultData.wAssBookerTel,
                 wApprovalAgentCodeIn = BookingResultData.wApprovalAgentCodeIn,
                 wDebitDt = BookingResultData.wDebitDt,
+                wDebitDate = UCDebitDateVM.wDebitDate.ToString(),
                 wExpDt = BookingResultData.wExpDt,
                 wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                 wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
@@ -1963,7 +1968,7 @@ namespace CRM.Booking.ViewModel {
 
             BookingLeadingResultData.wCurrCode = "HKD";
             PaymentMethod = "DA";
-            UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+            UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
         }
 
         private AdditionalExpenseServiceCounter GetAdditionalExpenseServiceCounterDetails(long wBookingRefRid) {
@@ -2028,7 +2033,7 @@ namespace CRM.Booking.ViewModel {
                     additionalExpenseServiceCounter.wDepartmentRequested = AdditionalExpBookingResultData.wReqDepartment;
                     additionalExpenseServiceCounter.wReqStrCounter = AdditionalExpBookingResultData.wReqCounterRid.ToString();
                     additionalExpenseServiceCounter.wStaffRequested = AdditionalExpBookingResultData.wReqUserRid.ToString();
-                    additionalExpenseServiceCounter.wDebitDate = DateTime.Now;
+                    additionalExpenseServiceCounter.wDebitDate = RollsMary.Share.Utils.Now;
                     additionalExpenseServiceCounter.wEventCodeRid = AdditionalExpBookingResultData.wEventCodeRid;
                     additionalExpenseServiceCounter.wTravePkgRid = AdditionalExpBookingResultData.wTravePkgRid;
                     additionalExpenseServiceCounter.wDeptFollwedCd = AdditionalExpBookingResultData.wDeptFollwedCd;
@@ -2229,10 +2234,10 @@ namespace CRM.Booking.ViewModel {
                 wSeqNo = 1,
                 wBookingStatus = BookingLeadingResultData.wBookingStatus,
                 wUnqualifiedRid = BookingLeadingResultData.wUnqualifiedRid,
-                wCrtDt = DateTime.Now,
+                wCrtDt = RollsMary.Share.Utils.Now,
                 wCrtBy = base.UpdateUserRid ?? 0,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.Now
+                wUpdDt = RollsMary.Share.Utils.Now
             };
             return result;
         }
@@ -2762,8 +2767,8 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : 0,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -2814,10 +2819,10 @@ namespace CRM.Booking.ViewModel {
                     wStatus = 'A',
                     wUseBlackCard = 'N',
                     wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

@@ -902,11 +902,11 @@ namespace CRM.Booking.ViewModel {
                     wTotalAmt = result.wTotalAmt,
                     wLang = result.wLang,
                     wStatus = 'A',
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
+                    wUpdDt = RollsMary.Share.Utils.Now,
                     wIsUseBlackCard = 'N'
                 };
             }

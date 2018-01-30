@@ -2145,6 +2145,12 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
 
+                //datime 转string 转到WCF 解决时区
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString() ?? null;
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString() ?? null;
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString() ?? null;
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString() ?? null;
+
                 ActionRoomBookingDetailsRp _rp = await Task.Factory.StartNew(() => __repository.ActionRoomBookingDetails(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Room Details", ParamIn.bActionType.ToString(), _rp.msg));

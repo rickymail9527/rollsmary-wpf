@@ -328,7 +328,7 @@ namespace CRM.Booking.ViewModel {
                                         wHotelRequestRid = hotelRequestDtl.RowID,
                                         wIsReject = 'Y',
                                         wUpdBy = base.UpdateUserRid ?? 0,
-                                        wUpdDt = DateTime.Now,
+                                        wUpdDt = RollsMary.Share.Utils.Now,
                                     };
 
                                     bool _isLocked = await Task.Factory.StartNew(() => CheckIsLockEnabled(hotelRequestDtl.RowID));
@@ -378,12 +378,12 @@ namespace CRM.Booking.ViewModel {
                                     wAsstBooker = string.Empty,
                                     wBedType = string.Empty,
                                     wCrtBy = 0,
-                                    wCrtDt = DateTime.Now,
+                                    wCrtDt = RollsMary.Share.Utils.Now,
                                     wDayOfStay = 0,
                                     wDebitAgentCodeIn = string.Empty,
                                     wDebitCounterRid = 0,
                                     wDebitCustomerRid = 0,
-                                    wEndDate = DateTime.Now,
+                                    wEndDate = RollsMary.Share.Utils.Now,
                                     wIsAgentHotel = 'N',
                                     //wIsLock = 'N',
                                     wLockCounterRid = 0,
@@ -397,10 +397,10 @@ namespace CRM.Booking.ViewModel {
                                     wRequestNo = string.Empty,
                                     wReqUserRid = 0,
                                     //wSeqNo = 0,
-                                    wStartDate = DateTime.Now,
+                                    wStartDate = RollsMary.Share.Utils.Now,
                                     wStatus = string.Empty,
                                     wUpdBy = 0,
-                                    wUpdDt = DateTime.Now,
+                                    wUpdDt = RollsMary.Share.Utils.Now,
                                     wCounterRid = LoginInfo.wServiceCounterRid
                                 };
                                 rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;
@@ -544,7 +544,7 @@ namespace CRM.Booking.ViewModel {
                                 wIsReject = 'N',
                                 //wUpdBy = (long)LoginInfo.wUserRid,
                                 wUpdBy = base.UpdateUserRid ?? 0,
-                                wUpdDt = DateTime.Now,
+                                wUpdDt = RollsMary.Share.Utils.Now,
                             };
 
                             bool _isLocked = await Task.Factory.StartNew(() => CheckIsLockEnabled(hotelRequestDtl.RowID));
@@ -591,12 +591,12 @@ namespace CRM.Booking.ViewModel {
                             wAsstBooker = string.Empty,
                             wBedType = string.Empty,
                             wCrtBy = 0,
-                            wCrtDt = DateTime.Now,
+                            wCrtDt = RollsMary.Share.Utils.Now,
                             wDayOfStay = 0,
                             wDebitAgentCodeIn = string.Empty,
                             wDebitCounterRid = 0,
                             wDebitCustomerRid = 0,
-                            wEndDate = DateTime.Now,
+                            wEndDate = RollsMary.Share.Utils.Now,
                             wIsAgentHotel = 'N',
                             //wIsLock = 'N',
                             wLockCounterRid = 0,
@@ -610,10 +610,10 @@ namespace CRM.Booking.ViewModel {
                             wRequestNo = string.Empty,
                             wReqUserRid = 0,
                             //wSeqNo = 0,
-                            wStartDate = DateTime.Now,
+                            wStartDate = RollsMary.Share.Utils.Now,
                             wStatus = string.Empty,
                             wUpdBy = 0,
-                            wUpdDt = DateTime.Now,
+                            wUpdDt = RollsMary.Share.Utils.Now,
                             wCounterRid = LoginInfo.wServiceCounterRid
                         };
                         rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;

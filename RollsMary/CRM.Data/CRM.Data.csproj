@@ -141,6 +141,8 @@
     </Compile>
     <Compile Include="Extend\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
+    <Compile Include="Extend\Booking\SetBookingResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingPickUpLstResult.cs" />

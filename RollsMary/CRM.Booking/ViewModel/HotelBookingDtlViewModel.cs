@@ -908,6 +908,13 @@ namespace CRM.Booking.ViewModel {
             _rt.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
             _rt.pBookingHotelResult.wUpdBy = base.UpdateUserRid ?? 0;
 
+            //datime 转string 转到WCF 解决时区
+            _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString() ?? null;
+            _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString() ?? null;
+            _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString() ?? null;
+            _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString() ?? null;
+
+
             //SetDefualtValue(_rt);
             ActionBookingHotelRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));
             ParamOut = ParamIn;

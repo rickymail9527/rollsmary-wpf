@@ -1003,7 +1003,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             UCDebitDateVM.Status = "CL";
             LockUnLockFields();
             DisplayStatus();
-            UCDebitDateVM.wDebitDate = DateTime.Now;
+            UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
             UCDebitDateVM.wCancelDate = DateTime.Now.Date;
             UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             UCDebitDateVM.IsCancelVisible = true;
@@ -1139,7 +1139,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 UCDebitDateVM.Status = "RF";
                 LockUnLockFields();
                 DisplayStatus();
-                UCDebitDateVM.wDebitDate = DateTime.Now;
+                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
                 UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                 UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
                 UCDebitDateVM.IsCancelVisible = true;
@@ -2059,7 +2059,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private GetPassengerDetailsByBookingId_BookingResult GetPassengerDetails() {
             GetPassengerDetailsByBookingId_BookingResult _getPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
             if (PassengerInfoModel.GetPassengerDetailsResult != null) {
-                _getPassengerDetailsResult.wCrtDt = DateTime.Now;
+                _getPassengerDetailsResult.wCrtDt = RollsMary.Share.Utils.Now;
                 _getPassengerDetailsResult.wCrtBy = base.UpdateUserRid ?? 0;
                 _getPassengerDetailsResult.wBookingRid = PassengerInfoModel.BookingRid;
                 _getPassengerDetailsResult.RowID = PassengerInfoModel.GetPassengerDetailsResult.RowID;
@@ -2078,7 +2078,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             _getPassengerDetailsResult.wRefNo = PassengerInfoModel.GetPassengerDetailsResult.wRefNo == null ? string.Empty : PassengerInfoModel.GetPassengerDetailsResult.wRefNo;
             _getPassengerDetailsResult.wIsWaiting = PassengerInfoModel.GetPassengerDetailsResult.wIsWaiting == 'Y' ? 'Y' : 'N';
             _getPassengerDetailsResult.wClientTicketNo = PassengerInfoModel.GetPassengerDetailsResult.wClientTicketNo;
-            _getPassengerDetailsResult.wUpdDt = DateTime.Now;
+            _getPassengerDetailsResult.wUpdDt = RollsMary.Share.Utils.Now;
             _getPassengerDetailsResult.wUpdBy = (long)LoginInfo.wUserRid;
             _getPassengerDetailsResult.wCName = ClientData.wCName;
             _getPassengerDetailsResult.wEName = ClientData.wEName;
@@ -2222,8 +2222,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (BookingClientStatus == "CL" || BookingClientStatus == "RF") {
                 //扣数日期不使用取消扣数日期
                 //UCDebitDateVM.wDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt;
-                UCDebitDateVM.wCancelDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDt ?? DateTime.Now;
-                UCDebitDateVM.wCancelDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt ?? DateTime.Now;
+                UCDebitDateVM.wCancelDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDt ?? RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wCancelDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt ?? RollsMary.Share.Utils.Now;
                 UCDebitDateVM.wCancelReason = PassengerInfoModel.GetPassengerDetailsResult.wCancelReasonCd;
                 UCDebitDateVM.wOtherReason = PassengerInfoModel.GetPassengerDetailsResult.wOtherReason;
                 UCDebitDateVM.IsCancelVisible = true;
@@ -2464,7 +2464,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         SelectedTravelDocIds = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").Select(p => p.RowID.ToString()).ToList();
                         IsAllTravelDocSelected = PersonTravelDocListResult.Where(p => p.IsSelected == "Y").ToList().Count == PersonTravelDocListResult.Count ? "Y" : "N";
                         foreach (var item in PersonTravelDocListResult) {
-                            if ((item.wExpiryDate != null && item.wExpiryDate != DateTime.MinValue) && DateTime.Compare(DateTime.Now.AddMonths(6), (DateTime)item.wExpiryDate) >= 0) {
+                            if ((item.wExpiryDate != null && item.wExpiryDate != DateTime.MinValue) && DateTime.Compare(RollsMary.Share.Utils.Now.AddMonths(6), (DateTime)item.wExpiryDate) >= 0) {
                                 item.wIsValidDateLessThanSixMonth = "Y";
                             }
                         }
@@ -2884,8 +2884,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : -1,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now,
-                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : DateTime.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
+                    wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
                     wDeptFollwedCd = pAdditionalExpensesServiceCounter.wDeptFollwedCd,
@@ -2911,7 +2911,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         _setPassengerTravelDocResult.wPassengerDetailsRid = pPassengerRid;
                         _setPassengerTravelDocResult.wPersonTravelDocRid = travelDoc.RowID;
                         _setPassengerTravelDocResult.wUpdBy = LoginInfo.wUserRid.ToString();
-                        _setPassengerTravelDocResult.wUpdDt = DateTime.Now;
+                        _setPassengerTravelDocResult.wUpdDt = RollsMary.Share.Utils.Now;
                         _setPassengerTravelDocResult.wSeqNo = pSeqNo;
                         _setPassengerTravelDocList.Add(_setPassengerTravelDocResult);
                         if (!string.IsNullOrEmpty(travelDoc.wIDNo))

@@ -876,7 +876,7 @@ namespace CRM.Booking.ViewModel {
                         HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt;
                         //HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = (long)LoginInfo.wUserRid;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                        HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = DateTime.Now;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wUpdDt = RollsMary.Share.Utils.Now;
                         //long _wClientRequested = 0;
                         long _wReqStrCounter = 0;
                         long _wStaffRequested = 0;
@@ -960,6 +960,13 @@ namespace CRM.Booking.ViewModel {
                                 item.wRoomRid = _rt.pRequest?.First().wHotelRoomRid ?? 0;
                             }
                         }
+
+                        //datime 转string 转到WCF 解决时区
+                        _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString() ?? null;
+                        _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString() ?? null;
+                        _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString() ?? null;
+                        _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString() ?? null;
+
 
                         ActionHotelChangeCheckInRp _response = await Task.Factory.StartNew(() => __repository.ActionHotelChangeCheckIn(_rt));
                         if (_response.msg == "OK") {
@@ -1500,7 +1507,7 @@ namespace CRM.Booking.ViewModel {
                 wStatus = 'A',
                 wIncludeBreakfast = HotelChangeDateCheckInByBookingRoomIdResultData.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wExtraRoom = pIsExtraRoom,
-                wCrtDt = DateTime.Now,
+                wCrtDt = RollsMary.Share.Utils.Now,
                 wCName = LoginInfo.wUserId
             };
             _hotelCheckIn.wPrice = CalculateTotalAmount(ref pRoomDetails);
@@ -1526,7 +1533,7 @@ namespace CRM.Booking.ViewModel {
                 wCost = 0,
                 wIncludeBreakfast = HotelChangeDateCheckInByBookingRoomIdResultData.wIncludeBreakfast == 'Y' ? 'Y' : 'N',
                 wExtraRoom = 'N',
-                wCrtDt = DateTime.Now,
+                wCrtDt = RollsMary.Share.Utils.Now,
                 wCName = LoginInfo.wUserId
             };
             HotelCheckInListData.Add(_hotelCheckIn);
@@ -1632,7 +1639,7 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             _setBookingResult.wOtherReason = string.Empty;
             _setBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
-            _setBookingResult.wUpdDt = DateTime.Now;
+            _setBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             return _setBookingResult;
         }

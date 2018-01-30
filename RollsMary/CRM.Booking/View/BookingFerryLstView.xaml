@@ -15,6 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -89,7 +90,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}">
+                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -243,7 +244,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                                        <TextBlock Text="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
@@ -471,7 +472,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
+                                        <TextBlock Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
