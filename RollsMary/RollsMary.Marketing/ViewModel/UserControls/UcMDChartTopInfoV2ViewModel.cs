@@ -897,7 +897,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 this.IsBusy = true;
                 var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(_rt);
                 ManagerCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ManagerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
-                TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt + x.wGroupOtherCnt).FirstOrDefault() ?? 0;
                 TotalAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 ActiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 BlackListCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
