@@ -11,6 +11,12 @@ namespace RollsMary.Share.Helper.Converters {
             if (value != null) {
                 //_datetime = (DateTime)value;
                 _datetime = DateTime.Parse(value.ToString());
+
+                if (_datetime != _datetime.Date) {
+                    DateTime _utcData = _datetime.AddHours(-8);
+                    DateTime _utcDateTime = new DateTime(_utcData.Year, _utcData.Month, _utcData.Day, _utcData.Hour, _utcData.Minute, _utcData.Second, _utcData.Millisecond, DateTimeKind.Utc);
+                    _datetime = TimeZoneInfo.ConvertTime(_utcDateTime, TimeZoneInfo.Local);
+                }
                 if (parameter != null) {
                     _dateFormat = parameter.ToString();
                 } else {
@@ -49,6 +55,9 @@ namespace RollsMary.Share.Helper.Converters {
                 }
 
                 DateTime.TryParse(_input, out _return);
+                if (_return != _return.Date) {
+                    _return = _return.AddHours(-1 * TimeZoneInfo.Local.BaseUtcOffset.Hours).AddMinutes(-1 * TimeZoneInfo.Local.BaseUtcOffset.Minutes).AddHours(8);
+                }
             }
             return _return;
         }
