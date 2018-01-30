@@ -680,16 +680,22 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     _getDetectFaceModel.opFaceLst = new List<OpFaceModel>();
                     UploadPhotoLst.ToList().ForEach(r => _getDetectFaceModel.opFaceLst.Add(r._opFaceModel));
                     _getDetectFaceModel.customerMappingLst = new List<GetCustomerMappingByCustRIDResult>();
-                    _getDetectFaceModel.customerMappingLst = (from o in GetCustomerMappingLst
-                                                              where o.RecordState == "I" || o.RecordState == "D"
-                                                              select new GetCustomerMappingByCustRIDResult() {
-                                                                  RowID = o.RowID,
-                                                                  wCustomerRID = o.wCustomerRID,
-                                                                  wMappingCustRID = o.wMappingCustRID,
-                                                                  wUpdBy = o.wUpdBy,
-                                                                  wUpdDt = o.wUpdDt,
-                                                                  RecordState = o.RecordState
-                                                              }).ToList();
+                    if (GetCustomerMappingLst != null) {
+                        if (GetCustomerMappingLst.Count > 0) {
+                            _getDetectFaceModel.customerMappingLst = (from o in GetCustomerMappingLst
+                                                                      where o.RecordState == "I" || o.RecordState == "D"
+                                                                      select new GetCustomerMappingByCustRIDResult() {
+                                                                          RowID = o.RowID,
+                                                                          wCustomerRID = o.wCustomerRID,
+                                                                          wMappingCustRID = o.wMappingCustRID,
+                                                                          wUpdBy = o.wUpdBy,
+                                                                          wUpdDt = o.wUpdDt,
+                                                                          RecordState = o.RecordState
+                                                                      }).ToList();
+
+                        }
+
+                    }
                     ParamOut = _getDetectFaceModel;
                     PopupClose(true);
                 } else {
