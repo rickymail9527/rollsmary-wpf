@@ -2223,7 +2223,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 //扣数日期不使用取消扣数日期
                 //UCDebitDateVM.wDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt;
                 UCDebitDateVM.wCancelDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDt ?? RollsMary.Share.Utils.Now;
-                UCDebitDateVM.wCancelDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt ?? RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wCancelDebitDate = PassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt ?? DateTime.Now.Date;
                 UCDebitDateVM.wCancelReason = PassengerInfoModel.GetPassengerDetailsResult.wCancelReasonCd;
                 UCDebitDateVM.wOtherReason = PassengerInfoModel.GetPassengerDetailsResult.wOtherReason;
                 UCDebitDateVM.IsCancelVisible = true;
