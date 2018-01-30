@@ -295,21 +295,14 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
                 this.IsBusy = true;
 
                 GetMDTeamList_MDD_V2Rt _rt = new GetMDTeamList_MDD_V2Rt();
-                //_rt.pUsrRid = UsrID;
-                //_rt.pYearMonth = YearMth;
-                //_rt.bSort = "|w" + Sort + "|";
-                //_rt.pPageNum = UcPagerVM.PageNum;
-                //_rt.pPageSize = UcPagerVM.PageSize;
-                //_rt.pRole = Role;
-                //_rt.pLineGrp = _rt.pLineGrp ?? "";
-
-                _rt.pUsrRid = 10000000010060;
-                _rt.pYearMonth = "201510";
+                _rt.pUsrRid = UsrID;
+                _rt.pYearMonth = YearMth;
                 _rt.bSort = "|w" + Sort + "|";
                 _rt.pPageNum = UcPagerVM.PageNum;
                 _rt.pPageSize = UcPagerVM.PageSize;
-                _rt.pRole = "LEADER";
+                _rt.pRole = Role;
                 _rt.pLineGrp = _rt.pLineGrp ?? "";
+
 
                 GetMDTeamList_MDD_V2Rp _rp = await __repository.GetMDTeamList_MDD_V2Async(_rt);
                 if (_rp.msg == "OK") {
