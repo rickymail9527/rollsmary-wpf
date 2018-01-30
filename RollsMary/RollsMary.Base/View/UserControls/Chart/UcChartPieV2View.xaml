@@ -81,7 +81,8 @@
         <dxc:ChartControl
             Width="{Binding ChartWidth}"
             Height="{Binding ChartHeight}"
-            BorderThickness="0"
+            BorderThickness="0"           
+            Margin="0,-90,0,-90"
             Palette="{Binding PiePalette}">
             <dxc:ChartControl.Diagram>
                 <dxc:SimpleDiagram2D>
@@ -115,7 +116,8 @@
                 <dxc:Title
                     HorizontalAlignment="Center"
                     Content="{Binding Path=ChartTitle}"
-                    Dock="Top"
+                    Dock="TOP"
+                    Margin="0,100,0,0"
                     FontSize="15"
                     FontWeight="Bold"
                     Foreground="#5789D1">
@@ -129,6 +131,5 @@
 
             </dxc:ChartControl.Titles>
         </dxc:ChartControl>
-
     </DockPanel>
 </local:BaseCore>
