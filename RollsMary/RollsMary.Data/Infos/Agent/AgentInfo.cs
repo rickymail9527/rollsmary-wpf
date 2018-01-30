@@ -552,7 +552,9 @@ namespace RollsMary.Data.Infos.Agent {
 
                 //Add Account Type Log
                 pRt.pAgentAccountTypeLogData[0].wAgentCodeIn = agentCodeIn;
-                SetAgentAccountTypeTranV2Lst(pRt);
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //SetAgentAccountTypeTranV2Lst(pRt);
 
                 /* Cancel CRM2011 Old API 20160323
                 //Sync to CRM
@@ -756,10 +758,12 @@ namespace RollsMary.Data.Infos.Agent {
                     //throw new DomainException("SP No Return");
                 }
 
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
                 //Add Account Type Log
-                if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
-                    SetAgentAccountTypeTranV2Lst(pRt);
-                }
+                //if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
+                //    SetAgentAccountTypeTranV2Lst(pRt);
+                //}
 
                 /* Cancel CRM2011 Old API 20160323
                 _dc.WriteApiLog(pRt.bMainCompNo, "updateMAgent", "", "", "O", "RollsMary", "", 0, currentmAgent.RowID, "O", null, "", ref __errorCode, ref __errMsg);
@@ -4314,7 +4318,7 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _rtnList;
         }
-		
+
         public List<GetAgentSummary_ExpTran_ByExpCategoryResult> GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
             List<GetAgentSummary_ExpTran_ByExpCategoryResult> _result = null;
             try {
@@ -4328,8 +4332,8 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _result;
         }
-		
-		public List<GetAgentAccountTypeTranV2LstResult> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+
+        public List<GetAgentAccountTypeTranV2LstResult> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
             List<GetAgentAccountTypeTranV2LstResult> _result = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
