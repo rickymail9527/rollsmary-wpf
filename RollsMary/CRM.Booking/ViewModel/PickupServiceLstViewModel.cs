@@ -811,8 +811,8 @@ namespace CRM.Booking.ViewModel {
 
                 ActionPickUpBookingResultData.pBookingPickUpResult.wStatus = 'A';
                 ActionPickUpBookingResultData.pBookingPickUpResult.wUseBlackCard = 'N';
-                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = DateTime.Now;
-                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = DateTime.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = RollsMary.Share.Utils.Now;
 
                 ActionPickUpBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
 
@@ -897,11 +897,11 @@ namespace CRM.Booking.ViewModel {
                     wTotalCost = result.wTotalCost,
                     wRemark = result.wRemark,
                     wStatus = 'A',
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

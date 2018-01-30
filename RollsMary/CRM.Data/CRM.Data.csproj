@@ -140,6 +140,7 @@
       <DependentUpon>StaticSys.dbml</DependentUpon>
     </Compile>
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
     <Compile Include="Extend\Booking\SetBookingResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageLstResult.cs" />

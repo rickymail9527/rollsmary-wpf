@@ -7088,6 +7088,9 @@ namespace CRM.Booking.BookingService {
         private string wDestCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wEndDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7113,6 +7116,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wSeqNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wStartDtField;
@@ -7376,6 +7382,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEndDate {
+            get {
+                return this.wEndDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEndDateField, value) != true)) {
+                    this.wEndDateField = value;
+                    this.RaisePropertyChanged("wEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wEndDt {
             get {
                 return this.wEndDtField;
@@ -7488,6 +7507,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wSeqNoField.Equals(value) != true)) {
                     this.wSeqNoField = value;
                     this.RaisePropertyChanged("wSeqNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStartDate {
+            get {
+                return this.wStartDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStartDateField, value) != true)) {
+                    this.wStartDateField = value;
+                    this.RaisePropertyChanged("wStartDate");
                 }
             }
         }
