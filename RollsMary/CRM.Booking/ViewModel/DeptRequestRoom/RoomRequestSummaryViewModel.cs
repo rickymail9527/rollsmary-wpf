@@ -314,6 +314,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     HotelRid = group.Key.wHotelRid,
                     Title = group.Key.wHotelName,
                     HotelName = group.Key.wHotelName,
+                    RoomRequestAmt = group.Sum(item => item.wRequestCount.GetValueOrDefault(0)),
+                    RoomCompletedAmt = group.Sum(item => item.wCompleteCount.GetValueOrDefault(0)),
                     RoomRequestSummaryLst = new ObservableCollection<RoomRequestSummaryModel>(group.Where(item => item.wRoomRid > 0).Select(item => new RoomRequestSummaryModel {
                         HotelRid = group.Key.wHotelRid,
                         HotelName = group.Key.wHotelName,
