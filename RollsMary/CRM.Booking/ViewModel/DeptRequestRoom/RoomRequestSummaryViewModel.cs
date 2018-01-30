@@ -207,8 +207,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         this.IsBusy = false;
 
                     // 第一次加載， Load一次Hotel list
-                    if (this.__isInitial)
-                        this.LoadHotelData(rp => this.__isInitial = false);
+                    if (this.__isInitial) {
+                        this.LoadHotelData(rp => {
+                            this.__isInitial = false;
+                            if (this.SelectedHotel == null)
+                                this.IsBusy = false;
+                        });
+                    }
                 },
                 e => {
                     this.IsBusy = false;
@@ -249,8 +254,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void LoadHotelDataCallback(GetDeptRoomRequestHotelLstRp hotelLstRp) {
-            var hotelLst = new ObservableCollection<Option>(hotelLstRp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
-            hotelLst.Insert(0, new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+            if (hotelLstRp?.msg != "OK")
+                ShowMessage(DialogType.Error, hotelLstRp?.msg);
+
+            var hotelLst = new ObservableCollection<Option>();
+            if (hotelLstRp?.wLst?.Length > 0) {
+                hotelLst.AddRange(hotelLstRp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
+                hotelLst.Insert(0, new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle });
+            }
 
             this.HotelLst = hotelLst;
             this.SelectedHotel = this.HotelLst?.FirstOrDefault();
