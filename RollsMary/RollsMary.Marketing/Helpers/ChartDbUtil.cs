@@ -502,9 +502,10 @@ namespace RollsMary.Marketing.Helpers {
                                 wPercent = _totalValue > 0 ? item.wGroupPercent : 14,
                                 wPointName = wrapstring(item.wGroupName),
                                 wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
-                                    "%",
-                                      wGroupTypeCode = pGroupType + item.wGroupCode,
-                                wGroupAgentList = item.wGroupAgentList ?? string.Empty)
+                                    "%",item.wGroupAgentCnt,
+                                    Lang.wGroupAgentCnt),
+                                wGroupTypeCode = pGroupType + item.wGroupCode,
+                                wGroupAgentList = item.wGroupAgentList ?? string.Empty
                             });
                         }
 

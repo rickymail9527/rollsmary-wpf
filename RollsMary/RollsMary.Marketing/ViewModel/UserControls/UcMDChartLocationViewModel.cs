@@ -168,6 +168,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         private void LoadDetail(string pType) {
             if (ResultList == null || ResultList.Count() <= 0)
                 return;
+            if (!ResultList.Where(p => p.wGroupCode == pType).Any())
+                return;
 
             VisDetail = true;
             if (_UcChartPieLocationDetailVM != null) {
