@@ -101,7 +101,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 IsBusy = true;
                 GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(__request);
                 ResultList = new List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult>();
-                if (_u.msg == "OK" && _u.wLst != null) {
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     ResultList = _u.wLst.ToList();
 
                     UcChartXYBarDinnerTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.Dinner, wColorCnt: UcChartXYBarDinnerTypeOverviewVM.ColorOptList.Count());
@@ -109,6 +109,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                    List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(new List<GetMD_AgentDataAnalysisV2Result>(), MDChartGroupType.Dinner, MDChartGroupPercentBy.GroupAgentCnt, true);
+                    UcChartPieDinnerTypeVM.PieDataList = _DataList;
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -123,6 +125,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             decimal totAgentCnt = pList.Sum(s => s.wGroupAgentCnt).Value;
 
+            if (totAgentCnt > 0)
             foreach (var item in pList) {
                 if (item.wFirstGroupCode == "Rolling100M" && item.wSecondGroupCode == "Y") {
                     _agentList = pList.Where(s => s.wFirstGroupCode == "Rolling100M").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;

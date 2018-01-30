@@ -101,7 +101,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 IsBusy = true;
                 GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(__request);
                 DatingDataLst = new List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult>();
-                if (_u.msg == "OK" && _u.wLst != null) {
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     DatingDataLst = _u.wLst.ToList();
 
                     UcChartXYBarDatingTypeOverviewVM.BarDataList = ChartDbUtil.GetXYBarDataList(DatingDataLst, MDChartGroupType.Dating, wColorCnt: UcChartXYBarDatingTypeOverviewVM.ColorOptList.Count());
@@ -109,6 +109,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+
+
+                    List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(new List<GetMD_AgentDataAnalysisV2Result>(), MDChartGroupType.Dating, MDChartGroupPercentBy.GroupAgentCnt, true);
+                    UcChartPieDatingTypeVM.PieDataList = _DataList;
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

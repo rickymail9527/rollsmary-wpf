@@ -148,7 +148,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     LoadBarCharList(IOURtnRatioDataLst);
 
                 } else {
-                    ShowMessage(DialogType.Caution, Lang.txtNoData + _u.msg);
+                    ShowMessage(DialogType.Caution, Lang.txtNoData );
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
