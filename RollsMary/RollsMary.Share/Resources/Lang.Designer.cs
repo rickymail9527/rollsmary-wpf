@@ -63640,6 +63640,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 刪除原因.
+        /// </summary>
+        public static string wDelReason {
+            get {
+                return ResourceManager.GetString("wDelReason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出發日期/時間.
         /// </summary>
         public static string wDepartDt {

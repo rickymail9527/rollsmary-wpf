@@ -7467,6 +7467,8 @@ namespace CRM.Data.DataContext.OtherDataContext
 		
 		private System.DateTime _wPaymentTime;
 		
+		private string _wDelReason;
+		
 		public GetPointsTradingHistoryResult()
 		{
 		}
@@ -7771,6 +7773,22 @@ namespace CRM.Data.DataContext.OtherDataContext
 				if ((this._wPaymentTime != value))
 				{
 					this._wPaymentTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDelReason", DbType="NVarChar(500)")]
+		public string wDelReason
+		{
+			get
+			{
+				return this._wDelReason;
+			}
+			set
+			{
+				if ((this._wDelReason != value))
+				{
+					this._wDelReason = value;
 				}
 			}
 		}

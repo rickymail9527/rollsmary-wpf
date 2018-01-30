@@ -3469,6 +3469,9 @@ namespace CRM.Other.OtherService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDelReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDiscountRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3581,6 +3584,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDelReason {
+            get {
+                return this.wDelReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDelReasonField, value) != true)) {
+                    this.wDelReasonField = value;
+                    this.RaisePropertyChanged("wDelReason");
                 }
             }
         }
