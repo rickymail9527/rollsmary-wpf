@@ -148,6 +148,11 @@
                                         <ComboBox ItemsSource="{Binding PaymentStatusLst}" SelectedValue="{Binding SelectedPaymentStatus, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDelReason}"></TextBlock>
+                                        <TextBox Style="{StaticResource TextBoxMultiple}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" HorizontalAlignment="Left"
+                                            Text="{Binding PointsTradingHistoryResultData.wDelReason, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal"  Margin="0,0,0,5">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}"></TextBlock>
                                         <TextBox Style="{StaticResource TextBoxMultiple}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" HorizontalAlignment="Left"
                                             Text="{Binding PointsTradingHistoryResultData.wRemark, Mode=TwoWay}"/>

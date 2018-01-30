@@ -25189,4 +25189,7 @@
   <data name="wPaymentTime" xml:space="preserve">
     <value>付款時間</value>
   </data>
+  <data name="wDelReason" xml:space="preserve">
+    <value>刪除原因</value>
+  </data>
 </root>
