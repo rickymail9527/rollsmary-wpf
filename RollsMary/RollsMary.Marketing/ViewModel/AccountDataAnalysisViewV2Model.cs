@@ -634,6 +634,10 @@ namespace RollsMary.Marketing.ViewModel {
 
             IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
 
+            if (!IsMember) {
+                TeamRID = 0;
+            }
+
             base.Preload();
         }
 
