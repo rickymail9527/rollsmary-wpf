@@ -13,11 +13,11 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
         public byte[] ExportExcelReport() {
 
-            long? pUsrRid = Convert.ToInt64(__valCollect["pUsrRid"].ToString());
+            //long? pUsrRid = Convert.ToInt64(__valCollect["pUsrRid"].ToString());
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
-            string pRole = __valCollect["pRole"].ToString();
-            long? pTeamRID = Convert.ToInt64(__valCollect["pTeamRID"].ToString());
+            //if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            //string pRole = __valCollect["pRole"].ToString();
+            //long? pTeamRID = Convert.ToInt64(__valCollect["pTeamRID"].ToString());
 
             if (pFDate == null || pTDate == null)
                 return __streamArr; ;
@@ -63,17 +63,17 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     }
 
                     if (item.wGroupID == "PLAYER") {
-                        _wsAgent.Cells["A" + _rowNumAgent].Value = item.wRole;
-                        _wsAgent.Cells["B" + _rowNumAgent].Value = FormatAmount(item.wOperateRolling);
-                        _wsAgent.Cells["C" + _rowNumAgent].Value = FormatAmount(item.wCNYRolling);
-                        _wsAgent.Cells["D" + _rowNumAgent].Value = FormatAmount(item.wOverseaRolling);
-                        _wsAgent.Cells["E" + _rowNumAgent].Value = FormatAmount(item.wForeignRolling);
-                        _wsAgent.Cells["F" + _rowNumAgent].Value = FormatAmount(item.wGroupTTLRolling);
-                        _wsAgent.Cells["G" + _rowNumAgent].Value = FormatAmount(item.wCashRolling);
-                        _wsAgent.Cells["H" + _rowNumAgent].Value = FormatRatio(item.wRetention);
-                        _wsAgent.Cells["I" + _rowNumAgent].Value = FormatRatio(item.wMarkerReturn);
-                        _wsAgent.Cells["J" + _rowNumAgent].Value = FormatRatio(item.wCreditRolling);
-                        _wsAgent.Cells["K" + _rowNumAgent].Value = FormatRatio(item.wBookingAgent);
+                        _wsPlayer.Cells["A" + _rowNumAgent].Value = item.wRole;
+                        _wsPlayer.Cells["B" + _rowNumAgent].Value = FormatAmount(item.wOperateRolling);
+                        _wsPlayer.Cells["C" + _rowNumAgent].Value = FormatAmount(item.wCNYRolling);
+                        _wsPlayer.Cells["D" + _rowNumAgent].Value = FormatAmount(item.wOverseaRolling);
+                        _wsPlayer.Cells["E" + _rowNumAgent].Value = FormatAmount(item.wForeignRolling);
+                        _wsPlayer.Cells["F" + _rowNumAgent].Value = FormatAmount(item.wGroupTTLRolling);
+                        _wsPlayer.Cells["G" + _rowNumAgent].Value = FormatAmount(item.wCashRolling);
+                        _wsPlayer.Cells["H" + _rowNumAgent].Value = FormatRatio(item.wRetention);
+                        _wsPlayer.Cells["I" + _rowNumAgent].Value = FormatRatio(item.wMarkerReturn);
+                        _wsPlayer.Cells["J" + _rowNumAgent].Value = FormatRatio(item.wCreditRolling);
+                        _wsPlayer.Cells["K" + _rowNumAgent].Value = FormatRatio(item.wBookingAgent);
 
                         _rowNumPlayer++;
                     }

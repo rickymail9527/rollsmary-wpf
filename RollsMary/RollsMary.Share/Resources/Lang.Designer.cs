@@ -57896,6 +57896,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD KPI管理報表.
+        /// </summary>
+        public static string typeRMDMANAGEKPIRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRMDMANAGEKPIRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD殺數報表.
         /// </summary>
         public static string typeRMDWINLOSSRPT_REPORT {

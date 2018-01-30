@@ -78,8 +78,8 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override void Preload() {
-            //if (LoginInfo.wUserId == "admin10")
-            VisResizeBtn = Visibility.Visible;
+            if (LoginInfo.wUserId == "admin10")
+                VisResizeBtn = Visibility.Visible;
 
             Run_Base_Command(CommandLst.SearchCommand);
 

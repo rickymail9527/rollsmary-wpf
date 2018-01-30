@@ -25792,5 +25792,7 @@
   <data name="txtTeamList" xml:space="preserve">
   <value>組別列表</value>
   </data>
-
+  <data name="typeRMDMANAGEKPIRPT_Report" xml:space="preserve">
+    <value>MD KPI管理報表</value>
+  </data>
 </root>
