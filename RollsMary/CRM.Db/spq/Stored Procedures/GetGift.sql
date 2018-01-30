@@ -51,7 +51,8 @@ AS
                 ss.wRefNo AS wStockSalesRefNo ,
                 wItemCName = i.wCName ,
                 wItemQty = ssd.wQty ,
-                wItemTotalPriceHKD = ssd.wTotalPriceHKD
+                wItemTotalPriceHKD = ssd.wTotalPriceHKD,
+                g_t.wCost 
         FROM dbo.eGift g_t
         LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eStockSales'
         LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eBooking'

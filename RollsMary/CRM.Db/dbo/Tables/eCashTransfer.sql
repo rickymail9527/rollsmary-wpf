@@ -24,6 +24,8 @@
     [wCrtDt]               DATETIME2 (7)   NOT NULL,
     [wUpdBy]               BIGINT          NOT NULL,
     [wUpdDt]               DATETIME2 (7)   NOT NULL,
+    [wIsByPass]            CHAR (1)        CONSTRAINT [DF_eCashTransfer_wIsByPass] DEFAULT ('N') NOT NULL,
+    [wIsIVRProcess]        CHAR (1)        CONSTRAINT [DF_eCashTransfer_wIsIVRProcess] DEFAULT ('Y') NOT NULL,
     CONSTRAINT [PK_eCashTransfer] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
@@ -34,4 +36,14 @@
 
 
 
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'電話認證', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eCashTransfer', @level2type = N'COLUMN', @level2name = N'wIsIVRProcess';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'跳過戶口認證', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eCashTransfer', @level2type = N'COLUMN', @level2name = N'wIsByPass';
 

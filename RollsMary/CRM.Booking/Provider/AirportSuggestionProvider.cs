@@ -4,26 +4,27 @@ using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
-    internal class AirportSuggestionProvider : ISuggestionProvider {
-        //private IBookingRepository __bookingRepository;
+    public class AirportSuggestionProvider : ISuggestionProvider {
+        private IEnumerable<Option> AirportList;
 
         public AirportSuggestionProvider() {
-            //__bookingRepository = new BookingRepository();
-            //GetAirportListForBookingRp _u = __bookingRepository.GetAirportList(new GetAirportListForBookingRt());
-            var _u = Common.AirportList;
-            ObservableCollection<Option> _airportLst = new ObservableCollection<Option>();
-            _airportLst.Add(new Option { Title = string.Empty, Key = " " });
-            //if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-            if (_u != null && _u.wRecordCount > 0) {
-                foreach (var result in _u.wLst.Where(obj => obj.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && obj.wStatus != 'T'))
-                    _airportLst.Add(new Option { Title = result.wCode.Trim() + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? result.wCName : result.wEName) + ", " + result.wCity.Trim(), Key = result.RowID.ToString() });
+            this.LoadData();
+        }
+
+        public async void LoadData() {
+            var lst = await Task.Factory.StartNew(() => Common.GetAirportLst());
+            List<Option> _airportLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
+            if (lst?.Count > 0) {
+                foreach (var item in lst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus != 'T'))
+                    _airportLst.Add(new Option { Title = item.wCode.Trim() + ", " + (LoginInfo.wUsrSysLang.ToLower().Equals("zh-tw") ? item.wCName : item.wEName) + ", " + item.wCity.Trim(), Key = item.RowID.ToString() });
             }
+
             AirportList = _airportLst;
         }
 
@@ -34,7 +35,5 @@ namespace CRM.Booking.Provider {
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
-
-        public IEnumerable<Option> AirportList { get; set; }
     }
 }

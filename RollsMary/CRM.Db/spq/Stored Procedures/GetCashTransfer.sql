@@ -29,6 +29,8 @@ AS
                 ct.wInAmount,
                 ct.wOutAmount,
                 ct.wIsAutoAdjust,
+                ct.wIsByPass,
+                ct.wIsIVRProcess,
                 ct.wTranDt,
                 ct.wRollexCompNo,
                 ct.wDepositor,

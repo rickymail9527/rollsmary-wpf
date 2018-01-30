@@ -231,6 +231,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetPersonTravelDoc(rt, ParamIn.bActionType);
                 Run_CloseCommand(true);
             } catch (Exception ex) {
@@ -291,6 +292,7 @@ namespace CRM.Booking.ViewModel {
                             request.bUsrId = LoginInfo.wUserId;
                             request.bMainCompNo = LoginInfo.wCompMainNo;
                             request.bActionType = 'I';
+                            request.bIp = LoginInfo.wCurrentIp;
 
                             var response = __repository.SetDocument(request);
                             pRefId = 0;
@@ -339,7 +341,8 @@ namespace CRM.Booking.ViewModel {
                 pwCName = null,
                 pwRole = null,
                 pwStatus = null,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = await __repository.GetPersonAsync(request);
@@ -476,6 +479,7 @@ namespace CRM.Booking.ViewModel {
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     var rp = __repository.SetDocument(rt);
                     if (rp.msg.Equals("OK"))
                         SelectedImageList.Remove(param);
@@ -582,7 +586,8 @@ namespace CRM.Booking.ViewModel {
         public void LoadImage(long RefID) {
             var request = new GetDocumentByRowIDRt() {
                 pRowID = RefID,
-                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn
+                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = __repository.GetDocumentByRowID(request);

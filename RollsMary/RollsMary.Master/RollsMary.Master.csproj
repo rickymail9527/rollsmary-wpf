@@ -425,6 +425,9 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\MasterService1111.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -444,18 +447,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService84.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService9.xsd">

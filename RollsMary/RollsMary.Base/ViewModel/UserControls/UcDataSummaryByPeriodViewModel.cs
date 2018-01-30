@@ -11,8 +11,11 @@ using System.Windows;
 namespace RollsMary.Base.ViewModel.UserControls {
     public class UcDataSummaryByPeriodViewModel : ViewModelBase {
         public override void Cleanup() {
-            base.Cleanup();
+            if (__UcCompanyVM != null) {
+                __UcCompanyVM.Cleanup();
+            }
 
+            base.Cleanup();
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcDataSummaryByPeriodViewModel>(TypeKey);
         }
 
@@ -121,6 +124,24 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private UcCompanyViewModel __UcCompanyVM;
+
+        public UcCompanyViewModel UcCompanyVM {
+            get {
+                if (__UcCompanyVM == null) {
+                    __UcCompanyVM = new UcCompanyViewModel();
+                    __UcCompanyVM.IsShowCurrCode = false;
+                    __UcCompanyVM.IsShowLocation = true;
+                    __UcCompanyVM.IsShowComp = false;
+                    __UcCompanyVM.IsShowCage = false;
+                    __UcCompanyVM.wLocationText = Lang.txtArea;
+                    __UcCompanyVM.wCompNo = 0;
+                    __UcCompanyVM.wLocation = string.Empty;
+                }
+                return __UcCompanyVM;
+            }
+        }
+
         private List<AgentSummaryMonthModel> _ValueLst;
         public List<AgentSummaryMonthModel> ValueLst {
             get { return _ValueLst; }
@@ -217,9 +238,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 _rp = await __repository.GetAgentSummary_RollingMonthLst(new GetAgentSummary_RollingMonthLstRt() {
                     pAgentCodeIn = AgentCodeIn,
                     pYear = _UcDateVM.wYear,
-                    pCompNo = CompNo,
-                    pCageCodeIn = wCageCodeIn,
-                    pLocationGrp = LocationGrp
+                    pCompNo = 0,//CompNo, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+                    pCageCodeIn = __UcCompanyVM.wCageCodeIn,//wCageCodeIn, R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
+                    pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp//LocationGrp R#42157 (OP#15600) 戶口有轉碼月份FILTER錯誤 20180125
                 });
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
@@ -251,6 +272,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 IsBusy = false;
             }
         }
+
+
         #endregion function
     }
 

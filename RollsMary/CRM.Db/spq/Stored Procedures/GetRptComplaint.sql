@@ -68,7 +68,9 @@ BEGIN
         wComplaintContent = c.wContent,
         wComplaintStatus = cs.wTitle,
         wUpdDt = c.wUpdDt,
-        wUpdBy = uusr.wName
+        wUpdBy = uusr.wName,
+        wReceivedLocation,
+        wComplainCompNo=CASE WHEN @pLangCd = 'en-GB' THEN comp.wEName ELSE comp.wCName END
     INTO #tmpComplaint
     FROM dbo.eComplaint AS c
     LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn = c.wAgentCodeIn
@@ -80,6 +82,7 @@ BEGIN
     LEFT JOIN tComplaintFrom AS cf ON cf.wCode = c.wChannel -- 來源
     LEFT JOIN tComplaintStatus AS cs ON cs.wCode = c.wComplaintStatus
     LEFT JOIN tUsr AS uusr ON uusr.RowId = c.wUpdBy
+    LEFT JOIN  RollsMary.dbo.mCompany AS comp ON c.wComplainCompNo=comp.wCompNo
     WHERE (@pRefNo IS NULL OR @pRefNo = c.wRefNo)
         AND (@pAgentCodeIn IS NULL OR @pAgentCodeIn = c.wAgentCodeIn)
         AND (@pComplaintStatus IS NULL OR @pComplaintStatus = c.wComplaintStatus)
@@ -120,7 +123,9 @@ BEGIN
         wUserName,
         wUserNo,
         wUpdDt,
-        wUpdBy
+        wUpdBy,
+        wReceivedLocation,
+        wComplainCompNo
     FROM #tmpComplaint AS c
     LEFT JOIN #tmpUsr AS u ON u.wComplaintRid = c.RowId
     ORDER BY wRefNo DESC

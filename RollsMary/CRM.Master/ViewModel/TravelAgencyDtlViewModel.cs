@@ -360,6 +360,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetTravelAgencyRt rt = new SetTravelAgencyRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -417,6 +418,7 @@ namespace CRM.Master.ViewModel {
                             wIsOtherExp = result.wIsOtherExp
                         });
                 SetTravelAgencyRt rt = new SetTravelAgencyRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 SetTravelAgencyRp _rp = _repository.SetTravelAgency(rt, ActionType.DELETE);

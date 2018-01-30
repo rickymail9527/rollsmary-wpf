@@ -1,4 +1,5 @@
 ﻿using CRM.Master.MasterService;
+using CRM.Master.Provider;
 using CRM.Master.Service;
 using CRM.Master.View;
 using CRM.Share.Global.Constants;
@@ -122,6 +123,7 @@ namespace CRM.Master.ViewModel {
                 if (ServiceCounterResultData != null) {
                     ServiceCounterResultData.wRegion = value != null ? value.Key : string.Empty;
                 }
+                HotelLstSuggestionProvider.LoadData(ServiceCounterResultData.wRegion);
             }
         }
 
@@ -213,6 +215,12 @@ namespace CRM.Master.ViewModel {
             }
         }
 
+        private HotelCodeSuggestionProvider _hotelLstSuggestionProvider;
+        public HotelCodeSuggestionProvider HotelLstSuggestionProvider {
+            get { return _hotelLstSuggestionProvider ?? (_hotelLstSuggestionProvider = new HotelCodeSuggestionProvider()); }
+        }
+
+
         private ICommand _editServiceCounterContact;
         public ICommand editServiceCounterContact {
             get {
@@ -264,6 +272,8 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (ServiceCounterResultData.wHandlingFee != __oldServiceCounterResult.wHandlingFee)
                 return true;
+            else if (ServiceCounterResultData.wSMSName != __oldServiceCounterResult.wSMSName)
+                return true;
 
             return false;
         }
@@ -300,17 +310,6 @@ namespace CRM.Master.ViewModel {
                 }
                 RollexCompNoLst = _rollexCompNoList;
 
-                ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
-                _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-                if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                    foreach (HotelModel result in SysInfo.Hotel.ToList())
-                        if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                            _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
-                        } else {
-                            _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                        }
-                }
-                HotelCodeLst = _hotelCodeList;
                 ObservableCollection<Option> _statusList = new ObservableCollection<Option>();
                 foreach (Option result in CRMStatusOptionLst.Options)
                     _statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
@@ -330,7 +329,8 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 GetServiceCounterContactRp _u = await __repository.GetServiceCounterContactAsync(new GetServiceCounterContactRt {
-                    wSeriverCounterRid = ServiceCounterResultData.RowID
+                    wSeriverCounterRid = ServiceCounterResultData.RowID,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
@@ -385,7 +385,8 @@ namespace CRM.Master.ViewModel {
 
         private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
             GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
-                wSeriverCounterRid = pStrCounterId
+                wSeriverCounterRid = pStrCounterId,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
@@ -588,14 +589,20 @@ namespace CRM.Master.ViewModel {
                     //}
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
                     ServiceCounterResultData.wAddress = _serviceCounterResult.wAddress;
+                    ServiceCounterResultData.wSMSName = _serviceCounterResult.wSMSName;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
                     UcAgentVM.IncludeTerminate = "Y";
                     UcAgentVM.wAgentCodeIn = ServiceCounterResultData.wStoreAgentCodeIn = _serviceCounterResult.wStoreAgentCodeIn;
                     UcAgentVM.IncludeTerminate = string.Empty;
                     ServiceCounterResultData.wHandlingFee = _serviceCounterResult.wHandlingFee;
-
                     Set_CommandEnable(CommandLst.ResetCommand, false);
+
+                    HotelLstSuggestionProvider.LoadData(ServiceCounterResultData.wRegion);
+
+                    if (HotelLstSuggestionProvider.HotelCodeLst != null && HotelLstSuggestionProvider.HotelCodeLst.Count() > 0 && !string.IsNullOrEmpty(ServiceCounterResultData.wDefaultHotelCode)) {
+                        SelectedHotelCode = HotelLstSuggestionProvider.HotelCodeLst.Where(obj => obj.Key == ServiceCounterResultData.wDefaultHotelCode).FirstOrDefault();
+                    }
                 }
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 ObservableCollection<GetServiceCounterResult> _record = ParamIn.bData as ObservableCollection<GetServiceCounterResult>;
@@ -619,15 +626,15 @@ namespace CRM.Master.ViewModel {
             }
 
             LoadData();
+
             if (RegionLst != null && RegionLst.Count > 0 && ServiceCounterResultData.wRegion != null) {
                 SelectedRegion = RegionLst.Where(obj => obj.Key == ServiceCounterResultData.wRegion).FirstOrDefault();
             }
+
             if (RollexCompNoLst != null && RollexCompNoLst.Count > 0 && ServiceCounterResultData.wRollexCompNo > 0) {
                 SelectedRollexComp = RollexCompNoLst.Where(obj => obj.Key == ServiceCounterResultData.wRollexCompNo.ToString()).FirstOrDefault();
             }
-            if (HotelCodeLst != null && HotelCodeLst.Count > 0 && !string.IsNullOrEmpty(ServiceCounterResultData.wDefaultHotelCode)) {
-                SelectedHotelCode = HotelCodeLst.Where(obj => obj.Key == ServiceCounterResultData.wDefaultHotelCode).FirstOrDefault();
-            }
+
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                (string.Equals(ServiceCounterResultData.wStatus.ToString(), "P", StringComparison.OrdinalIgnoreCase) ||
                string.Equals(ServiceCounterResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
@@ -663,6 +670,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -706,13 +714,15 @@ namespace CRM.Master.ViewModel {
                     wStatus = ServiceCounterResultData.wStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
-                    wAddress = ServiceCounterResultData.wAddress
+                    wAddress = ServiceCounterResultData.wAddress,
+                    wSMSName = ServiceCounterResultData.wSMSName
                 };
 
                 if (ServiceCounterContactData != null)
                     _actionResult.pServiceCounterContacts = SetServiceCounterContacts();
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;

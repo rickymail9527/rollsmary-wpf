@@ -355,6 +355,7 @@
     <Compile Include="Extend\Base\GetAgentSummaryCredit_UpLvl_V2Result.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\Base\GetIVRAuthPersonResult.cs" />
+    <Compile Include="Extend\Base\GetMDAgentList_MDDResult_V2.cs" />
     <Compile Include="Extend\Base\GetMDAgentList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentNewAssignList_MDDResult.cs" />
     <Compile Include="Extend\Base\GetMDAgentTransferList_MDDResult.cs" />
@@ -375,6 +376,7 @@
     <Compile Include="Extend\Foreign\GetForeignTranDtl_ByRefNoResult.cs" />
     <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
+    <Compile Include="Extend\Marketing\GetMDTeamList_MDD_V2Result.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
@@ -638,6 +640,7 @@
     <Compile Include="Infos\Report\BFReport\ExRptMembershipComplex.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptFoodDrinkBF.cs" />
     <Compile Include="Infos\Report\BPlayReport\ExRptBPlaySettleItemSet.cs" />
+    <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLossRolling.cs" />
     <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLoss.cs" />
     <Compile Include="Infos\Report\CounterReport\AtRptCounterBalReport.cs" />
     <Compile Include="Infos\Report\CounterReport\AtRptCounterBalSettleReport.cs" />
@@ -692,6 +695,7 @@
     <Compile Include="Infos\Report\IOUReport\AtRptIOU1Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptIOU2Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptMarkerTranReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptDirectCreditMarkerIOULoanDay.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptGamblingIOU.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU1.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU2.cs" />
@@ -705,6 +709,8 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDManageKpi.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDMemberKpi.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptMthEndRptDetail.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptOutstandingCommission.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSalarySettlementLst.cs" />
@@ -729,6 +735,7 @@
     <Compile Include="Infos\Report\OperateReport\ExRptOperateTranCustEnquiryReport.cs" />
     <Compile Include="Infos\Report\OtherReport\AtRptAccQueFormReportByDate.cs" />
     <Compile Include="Infos\Report\OtherReport\ExMDShiftUsrTemplate.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAccQueFormDataSum.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentExpWithoutRollingList.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentData.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentInfo.cs" />
@@ -737,6 +744,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptAgentNegativeStore.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentSummaryCredit.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentCreditPreset.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAgentType.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentTypeLog.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgWLYearMth.cs" />
@@ -747,6 +755,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptCustWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDAssist.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDBusiness.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDContactNotes.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
@@ -1547,6 +1556,7 @@
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
     <Compile Include="RequestModels\Agent\SetCRMAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustomerMemberClubRt.cs" />
@@ -1559,8 +1569,11 @@
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCreditLabelRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentSummaryPhotoRt.cs" />
+    <Compile Include="RequestModels\Base\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentLstByRefRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetCheckIVRRt.cs" />
+    <Compile Include="RequestModels\Base\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripDtlList_Month_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripList_Month_MDDRt.cs" />
     <Compile Include="RequestModels\Base\GetMDAgentTripList_MonthSchedule_MDDRt.cs" />
@@ -1876,6 +1889,12 @@
     <Compile Include="RequestModels\Marketing\GetCalendarInfoList_ByTripRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMDAgentFollowMovementDtl_ImportRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDTeamContactByTeamRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDTeamContactRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMDTeamList_MDD_V2Rt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_AccountStructureRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2Rt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
@@ -1955,14 +1974,24 @@
     <Compile Include="RequestModels\OpCentralDb\WriteErrorLogRt.cs" />
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetCustomerMappingLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetCustomerMappingRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetCustomerMappingByCustRIDRt.cs" />
+    <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
+    <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
+    <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
@@ -2512,6 +2541,12 @@
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentQRCodeRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentRelationRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentSceneRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentDepositReceiptRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentDepositCardRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentExpenseRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentRollingRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetVLineAgentLoanRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
@@ -2584,6 +2619,7 @@
     <Compile Include="RequestModels\WebApi\SUN_GetAgentMDWinLossRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentNetPointInHKDRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetAgentSummaryInHKDRt.cs" />
+    <Compile Include="RequestModels\WebApi\SUN_GetCHIPIDetailRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_GetSubAgentLevelInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\SC_SetGrpAdviceAndReqRt.cs" />
     <Compile Include="RequestModels\WebApi\SUN_SetTransferCentreRt.cs" />

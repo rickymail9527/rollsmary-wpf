@@ -31,5 +31,7 @@
         public string wRemark { get; set; }
 
         public string wIsNewOpen { get; set; }
+
+        public System.Nullable<int> wNewSeqNo { get; set; }
     }
 }

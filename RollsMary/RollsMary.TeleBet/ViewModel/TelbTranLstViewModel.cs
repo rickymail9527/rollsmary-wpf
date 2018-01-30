@@ -207,6 +207,17 @@ namespace RollsMary.TeleBet.ViewModel {
         public ICommand WithdrawCommand {
             get { return _WithdrawCommand ?? (_WithdrawCommand = new RelayCommand<GetTelebetTranLst_TelebetResult>(OnWithdrawCommand)); }
         }
+
+        private ICommand _showEasyBetGameHistCommand;
+        public ICommand ShowEasyBetGameHistCommand {
+            get { return _showEasyBetGameHistCommand ?? (_showEasyBetGameHistCommand = new RelayCommand(OnShowEasyBetGameHistCommand)); }
+        }
+
+        private ICommand _showEasyBetGameRollingHistCommand;
+        public ICommand ShowEasyBetGameRollingHistCommand {
+            get { return _showEasyBetGameRollingHistCommand ?? (_showEasyBetGameRollingHistCommand = new RelayCommand(OnShowEasyBetGameRollingHistCommand)); }
+        }
+
         //private ICommand _ShowChipTranDtlCommand;
         //public ICommand ShowChipTranDtlCommand {
         //    get {
@@ -431,6 +442,12 @@ namespace RollsMary.TeleBet.ViewModel {
                     if (TelebetTranDtlLstResult != null) {
                         DisplayTelebetTranDtlLstResult = TelebetTranDtlLstResult.Where(s => s.wTelebetTranRid == pData.RowID).OrderByDescending(s => s.wCurDateTime).ToList();
                     }
+                } else {
+                    wTotCapital = 0;
+                    wTotRolling = 0;
+                    wTotWinLoss = 0;
+                    wCustCurTableBal = 0;
+                    wTotFundOut = 0;
                 }
             } catch (Exception ex) {
                 throw ex;
@@ -764,6 +781,26 @@ namespace RollsMary.TeleBet.ViewModel {
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
             BaseSetSMS(smsModelList);
+        }
+
+        private void OnShowEasyBetGameHistCommand() {
+            if (SelectedTelbTranResult != null) {
+                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupEasybetGameHistView), "POPUPEASYBETGAMEHIST", new ModelBase {
+                    bData = SelectedTelbTranResult.wSessionID
+                }, true);
+            } else {
+                ShowMessage(DialogType.Information, Lang.statusPlsSelect + Lang.txtTelbRecord);
+            }
+        }
+
+        private void OnShowEasyBetGameRollingHistCommand() {
+            if (SelectedTelbTranResult != null) {
+                CreatePopup(typeof(RollsMary.TeleBet.View.Popup.PopupEasyBetGameRollingHistView), "POPUPEASYBETGAMEROLLINGHIST", new ModelBase {
+                    bData = SelectedTelbTranResult.wSessionID
+                }, true);
+            } else {
+                ShowMessage(DialogType.Information, Lang.statusPlsSelect + Lang.txtTelbRecord);
+            }
         }
         #endregion
     }

@@ -64,6 +64,9 @@ namespace CRM.Inventory.ViewModel {
         private decimal _originalUcAmountVMAmount;
         private string _originalSelectedPurchaseType;
         private string _originalRemarks;
+        private string _originalStoreLocation;
+        private string _originalNoticeRecord;
+        private DateTime? _originalMaturityDate;
         private ObservableCollection<GetPurchaseDtlLstResult> _originalPurchaseDtlLstData;
         #endregion
         public PurchaseDtlViewModel(IInventoryRepository pRepository) {
@@ -181,6 +184,12 @@ namespace CRM.Inventory.ViewModel {
             get { return this._IsCustomerOrder; }
             set {
                 Set(() => IsCustomerOrder, ref _IsCustomerOrder, value);
+                if (!value && PurchaseResultData != null && PurchaseResultData.wMaturityDate != null) {
+                    PurchaseResultData.wMaturityDate = null;
+                }
+                if (SelectedPurchaseStatus == "COMPLETE" && value && PurchaseResultData.wMaturityDate == null)
+                    PurchaseResultData.wMaturityDate = Convert.ToDateTime(DateTime.Now.AddDays(90).ToShortDateString());
+
             }
         }
 
@@ -288,6 +297,8 @@ namespace CRM.Inventory.ViewModel {
             get { return this._SelectedPurchaseStatus; }
             set {
                 Set(() => SelectedPurchaseStatus, ref _SelectedPurchaseStatus, value);
+                if (value == "COMPLETE" && IsCustomerOrder && PurchaseResultData.wMaturityDate == null)
+                    PurchaseResultData.wMaturityDate = Convert.ToDateTime(DateTime.Now.AddDays(90).ToShortDateString());
             }
         }
         private ObservableCollection<Option> __PurchaseStatusLst;
@@ -444,7 +455,7 @@ namespace CRM.Inventory.ViewModel {
             UcAmountVM.IsShowWin = false;
             UcAmountVM.IsShowStore = true;
             UcAmountVM.IsPopup = false;
-            UcAmountVM.IsEnabledwCurrCode = true;
+            UcAmountVM.IsEnabledwCurrCode = false;
             UcAmountVM.VisCompNo = false;
             UcAmountVM.VisCurrCode = Visibility.Visible;
             UcAmountVM.IsTenk = false;
@@ -1399,6 +1410,9 @@ namespace CRM.Inventory.ViewModel {
             _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
             _originalSelectedPurchaseType = SelectedPurchaseType;
             _originalRemarks = PurchaseResultData?.wRemarks ?? "";
+            _originalStoreLocation = PurchaseResultData?.wStoreLocation ?? "";
+            _originalNoticeRecord = PurchaseResultData?.wNoticeRecord ?? "";
+            _originalMaturityDate = PurchaseResultData?.wMaturityDate;
             if (PurchaseDtlLstData != null) {
                 foreach (var item in PurchaseDtlLstData) {
                     var p = (GetPurchaseDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
@@ -1427,6 +1441,12 @@ namespace CRM.Inventory.ViewModel {
             if (_originalSelectedPurchaseType != SelectedPurchaseType)
                 return false;
             if (_originalRemarks != (PurchaseResultData?.wRemarks ?? ""))
+                return false;
+            if (_originalStoreLocation != (PurchaseResultData?.wStoreLocation ?? ""))
+                return false;
+            if (_originalNoticeRecord != (PurchaseResultData?.wNoticeRecord ?? ""))
+                return false;
+            if (_originalMaturityDate != (PurchaseResultData?.wMaturityDate))
                 return false;
             if (_originalPurchaseDtlLstData.Count != (PurchaseDtlLstData?.Count() ?? 0))
                 return false;

@@ -14,9 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class VendorLstViewModel : ViewModelBase {
@@ -83,7 +83,7 @@ namespace CRM.Inventory.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __spvm.UcList1VM.SelectedValue = "A";            
+            __spvm.UcList1VM.SelectedValue = "A";
             GetFilterResult(true);
             LoadData();
             base.Run_ResetCommand();
@@ -94,8 +94,9 @@ namespace CRM.Inventory.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();           
+            SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }

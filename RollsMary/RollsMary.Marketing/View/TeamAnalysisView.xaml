@@ -23,6 +23,7 @@
             <uc:UcBusyCtrl x:Key="TeamBusyCtrl" />
             <uc:UcBusyCtrl x:Key="TeamMembersBusyCtrl" />
             <uc:UcBusyCtrl x:Key="LocationBusyCtrl" />
+            <uc:UcBusyCtrl x:Key="SpecialIdentityBusyCtrl" />
         </DockPanel.Resources>
         <StackPanel
             HorizontalAlignment="Left"
@@ -60,6 +61,12 @@
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                            <!--  特殊性質比例圖  -->
+                            <StackPanel b:AdornerBehaviour.Control="{StaticResource SpecialIdentityBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsSpecialIdentityBusy}">
+                                <ucChart:UcChartXYStackedVerticalView DataContext="{Binding UcChartXYBarSpecialIdentityVM}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>

@@ -141,7 +141,7 @@
     </local:BaseCore.Resources>
 
     <StackPanel>
-        <Border Style="{StaticResource CRMDashboardBorderStyle_ListHeader}">
+        <Border Style="{StaticResource CRMDashboardBorderStyle_ListHeader}" Visibility="{Binding VisTitle}">
             <DockPanel LastChildFill="False">
                 <TextBlock
                     Margin="10,0,40,0"
@@ -198,9 +198,9 @@
             <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
         </StackPanel>
         <AdornerDecorator>
-            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
                 <StackPanel
-                    Width="800"
+                    Width="1400"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                     <StackPanel
@@ -310,7 +310,7 @@
 
                     </StackPanel>
                     <uc:UcMDMonthScheduleView
-                        Width="800"
+                        Width="1400"
                         Height="560"
                         Margin="0,-10,0,0"
                         DataContext="{Binding UcMDMonthScheduleVM}" />
@@ -417,7 +417,7 @@
                                 </Border>
                             </StackPanel>
                             <!--  右邊List Content  -->
-                            <ScrollViewer Height="520" ScrollViewer.CanContentScroll="True">
+                            <ScrollViewer Height="520" ScrollViewer.CanContentScroll="True" Width="1400">
                                 <ItemsControl ItemsSource="{Binding MDAgentTripDataList}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>

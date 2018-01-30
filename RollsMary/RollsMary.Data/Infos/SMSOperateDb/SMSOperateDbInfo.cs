@@ -72,6 +72,7 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                         string _custWrittenLang = "zh-TW";
                         string _OpsManWrittenLang = "zh-TW";
                         string _telStr = "";
+                        string _isEnable_OperateShareSMS_NewSeqNo = "N";
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_OPERATE_RM_OPEN:
                             case SMSTemplateType.SMS_OPERATE_RM_OPENCONT:
@@ -114,6 +115,10 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                 _OpsManWrittenLang = _agent.wWrittenLang;//為了send manage sms for sunpeople opsman   R#39820 營運管理 層訊息發送到OPSMAN
                                 _smsEbolaKey = "opstatus";
                                 _AgentLevelLstList = _os.OP_GetAgentLevelLst_ByAgentCodeIn(new WS_OP.OP_GetAgentLevelLst_ByAgentCodeInRt() { pAgentCodeIn = pRt.pAgentCodeIn }, ref pMsg).ToList();
+                                List<WS_OP.OP_GetSysTable_ByItemCodeResult> _sysTableLst = _os.OP_GetSysTable_ByItemCode(new WS_OP.OP_GetSysTable_ByItemCodeRt() { pItemCode = "IS_ENABLE_OPERATESHARESMS_NEWSEQNO" }, ref pMsg).ToList();
+                                if (_sysTableLst != null && _sysTableLst.Count > 0) {
+                                    _isEnable_OperateShareSMS_NewSeqNo = _sysTableLst.Select(s => s.wValue).FirstOrDefault();
+                                }
                                 _checkStep = "5";
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_OPERATE_RM_OPEN:
@@ -289,6 +294,12 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                                 if (_telRec.wType == "S") {
                                     _recipientType = RecipientType.SHARE;
                                     _OperateCustShareStatus.wIsNewOpen = _opTel.wIsNewOpen;
+                                    //R#41059,OP#11281營運新食貨公司獨立處理場次, 從修改佔成開始算場次 2017-12-28
+                                    if (_isEnable_OperateShareSMS_NewSeqNo == "Y") {
+                                        if ((_opTel.wNewSeqNo ?? 0) > 0) {
+                                            _OperateCustShareStatus.wSeqNo = _opTel.wNewSeqNo;
+                                        }
+                                    }
                                     if (_OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Count() > 0) {//R#38527 2017-10-13佔成公司的股東總轉碼和總上下數需要跟單個公司修改佔成開始算
                                         _OperateCustShareStatus.wTotalRolling = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRolling ?? 0).FirstOrDefault();
                                         _OperateCustShareStatus.wTotalRollingHKD = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRollingHKD ?? 0).FirstOrDefault();

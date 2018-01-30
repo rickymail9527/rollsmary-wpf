@@ -314,6 +314,7 @@ namespace CRM.Inventory.ViewModel {
                 __oldItemResultData.wStatus = 'A';
                 SelectedStatus = "A";
                 IsSerialItem = false;
+                IsEnableSerialItem = true;
             }
             LoadCategory();
             LoadCurrency();

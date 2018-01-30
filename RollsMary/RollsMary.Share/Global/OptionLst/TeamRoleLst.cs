@@ -9,11 +9,12 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstAll = new List<Option>();
 
         static TeamRoleLst() {
+            __lst.Add(new Option() { Key = "MANAGEMENT", Title = Lang.txtRole_Management_Team });
+            __lst.Add(new Option() { Key = "SR_MANAGER2", Title = Lang.txtRole_SR_Manager2_Team });
+            __lst.Add(new Option() { Key = "SR_MANAGER1", Title = Lang.txtRole_SR_Manager1_Team });
+            __lst.Add(new Option() { Key = "MANAGER", Title = Lang.txtRole_Manager_Team });
             __lst.Add(new Option() { Key = "LEADER", Title = Lang.txtRole_Leader_Team });
             __lst.Add(new Option() { Key = "MEMBER", Title = Lang.txtRole_Member_Team });
-            __lst.Add(new Option() { Key = "DIRECTOR", Title = Lang.txtRole_Director_Team });
-            __lst.Add(new Option() { Key = "VP", Title = Lang.txtRole_VP_Team });
-            __lst.Add(new Option() { Key = "MANAGER", Title = Lang.txtRole_Manager_Team });
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);

@@ -39,6 +39,7 @@
         public const string SMS_ROLLING_CASH_RTN = "SMS_ROLLING_CASH_RTN"; //現金退碼 100%
         public const string SMS_CUSTWINLOSS_OPEN = "SMS_CUSTWINLOSS_OPEN";
         public const string SMS_CUSTWINLOSS_EXIT = "SMS_CUSTWINLOSS_EXIT";
+        public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP = "SMS_CUSTWINLOSS_GAMBLERS_TRIP";//玩家行程訊息（OP#15883）
         public const string SMS_ACCOUNTTYPE = "SMS_ACCOUNTTYPE";
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
@@ -237,5 +238,7 @@
 
         //轉碼日結(集團股東)
         public const string SMS_SHAREROLLING_COMPANYGROUP = "SMS_SHAREROLLING_COMPANYGROUP";
+
+        public const string SMS_AGENTTRAN = "SMS_AGENTTRAN";
     }
 }

@@ -122,6 +122,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override bool Before_SaveCommand() {
 
+            Set_FunctionEvent("CRM_SKIP_IVR", ((TransferCentreModel)ParamIn).pTM.wCRMSkipIVR, typeof(string));
+
             Set_FunctionEvent("wFuncCd", ((TransferCentreModel)ParamIn).pTM.wFuncCd, typeof(string));
 
             //Group From to and AgentCodeIn to Check wAmountHKD

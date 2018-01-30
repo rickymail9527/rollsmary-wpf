@@ -154,6 +154,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetShiftDetailsRt rt = new SetShiftDetailsRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -206,8 +207,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__spvm.UcList1VM.Key) ? ' ' : __spvm.UcList1VM.Key.ToCharArray()[0],
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pwLangCd = LoginInfo.wUsrSysLang
-
+                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetShiftDetailsRp _u = await __repository.GetShiftDetailsAsync(_rt);
                 if (_u.msg == "OK") {

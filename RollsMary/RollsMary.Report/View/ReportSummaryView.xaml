@@ -384,6 +384,9 @@
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowUC_QUE, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,5">
                             <uc:UcQuestionnaireView DataContext="{Binding UcQuestionnaireVM}" />
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsShowSearchPanelVM, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,5,0,5">
+                            <base:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+                        </StackPanel>
                     </StackPanel>
                 </AdornerDecorator>
             </ScrollViewer>

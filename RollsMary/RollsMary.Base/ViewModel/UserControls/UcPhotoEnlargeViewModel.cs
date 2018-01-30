@@ -7,7 +7,9 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -40,6 +42,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             AllBytePhotos = ((UploadFileModel)ParamIn).pAllByteFiles;
             wRefTable = ((UploadFileModel)ParamIn).wRefTable;
             wType = ((UploadFileModel)ParamIn).wType;
+            wPhotoGuid = ((UploadFileModel)ParamIn).pPhotoGuid;
 
             if (AllBytePhotos != null && AllBytePhotos.Count > 0) {
                 CurrentPosition = ((UploadFileModel)ParamIn).pCurrentPosition;
@@ -156,6 +159,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private RelayCommand _confirmCommand;
         private Grid _grdImage;
         private byte[] _bytePhoto;
+        private string _wPhotoGuid;
         private string _wFilePath;
         private string _wDesc;
         private string _wCategory;
@@ -344,6 +348,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _bytePhoto; }
             set {
                 Set(() => wBytePhoto, ref _bytePhoto, value);
+            }
+        }
+
+        public string wPhotoGuid {
+            get { return _wPhotoGuid; }
+            set {
+                Set(() => wPhotoGuid, ref _wPhotoGuid, value);
             }
         }
 
@@ -546,7 +557,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private void OnPrintCommand() {
+        private async void OnPrintCommand() {
             //return new RelayCommand<Visual>(image => {
             //    PrintDialog _dialog = new PrintDialog();
             //    if (_dialog.ShowDialog() != true) { return; }
@@ -560,9 +571,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 StackPanel _myPanel = new StackPanel();
 
                 Image _myImage = new Image();
-                //_myImage.Width = 128;
-                //_myImage.Stretch = Stretch.Uniform;
-                _myImage.Source = wPhoto;
+
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'O',
+                    pGuid = this.wPhotoGuid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+                    Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+                    byte[] imageData = _ImageBin.ToArray();
+                    BitmapSource bitmap = (BitmapSource)new System.Windows.Media.ImageSourceConverter().ConvertFrom(imageData);
+
+                    bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+
+
+                    //_myImage.Width = 128;
+                    //_myImage.Stretch = Stretch.Uniform;
+                    _myImage.Source = bitmap;
+                } else {
+                    _myImage.Source = wPhoto;
+                }
                 _myPanel.Children.Add(_myImage);
 
                 _myPanel.Measure(new Size(_dialog.PrintableAreaWidth, _dialog.PrintableAreaHeight));
@@ -574,7 +603,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        private void OnDownloadPhotoCommand() {
+        private async void OnDownloadPhotoCommand() {
 
             var dialog = new SaveFileDialog {
                 DefaultExt = "." + wFileExtension,
@@ -584,16 +613,38 @@ namespace RollsMary.Base.ViewModel.UserControls {
             if (dialog.ShowDialog() ?? false) {
                 //WriteableBitmap _wb = new WriteableBitmap((grdImage.Background as ImageBrush).ImageSource as BitmapSource);
                 //MemoryStream _ms = new MemoryStream((Byte[])wBytePhoto);
+                //MemoryStream _ms = new MemoryStream();
+                //JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+
                 MemoryStream _ms = new MemoryStream();
                 JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                encoder.Save(_ms);
-                //WriteableBitmap _wb = PictureDecoder.DecodeJpeg(stream);
-                //MemoryStream _ms = Share.Utils.JpgEncode(_wb, 100);
-                //var bytes = AcsUtils.ToByteArray(new WriteableBitmap(img.Source as BitmapSource));
-                using (var stream = dialog.OpenFile()) {
-                    var writer = new BinaryWriter(stream);
-                    writer.Write(_ms.ToArray());
+
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'O',
+                    pGuid = this.wPhotoGuid
+
+                });
+                try {
+                    if (_PhotoRp.wRecordCount > 0) {
+                        Binary _ImageBin = _PhotoRp.wLst.FirstOrDefault().wFileData;
+                        byte[] imageData = _ImageBin.ToArray();
+                        ImageSourceConverter c = new ImageSourceConverter();
+                        BitmapSource bitmap = (BitmapSource)c.ConvertFrom(imageData);
+
+                        bitmap = Share.Utils.AddWatermark(bitmap, LoginInfo.wUserId, null);
+
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    } else {
+                        encoder.Frames.Add(BitmapFrame.Create(wPhoto));
+                    }
+                    encoder.Save(_ms);
+
+                    using (var stream = dialog.OpenFile()) {
+                        var writer = new BinaryWriter(stream);
+                        writer.Write(_ms.ToArray());
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
                 }
             }
         }
@@ -770,6 +821,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             GetDocumentByCategoryTypeResult _current = pData as GetDocumentByCategoryTypeResult;
             RowID = _current.RowID;
             wBytePhoto = _current.wFileDataByte;
+            wPhotoGuid = _current.wGuid;
             LoadPhoto();
         }
 

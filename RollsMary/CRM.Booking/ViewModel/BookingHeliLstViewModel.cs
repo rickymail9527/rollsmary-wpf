@@ -475,7 +475,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = new ActionBookingHeliRt(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+            ModelBase _param = new ModelBase() { bData = new ActionBookingHeliRt() { bIp = LoginInfo.wCurrentIp }, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingHeliDtlView), "", _param, true, ActionType.INSERT);
             LoadData();
         }
@@ -642,7 +642,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -745,7 +746,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadRoute() {
             DataList<Option> _routeLst = new DataList<Option>();
             _routeLst.Add(new Option { Title = string.Empty, Key = "0" });
-            GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "HELI" });
+            GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "HELI", bIp = LoginInfo.wCurrentIp });
 
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetRoute_BookingResult result in _u.wLst) {
@@ -813,7 +814,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -826,7 +827,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingHeliLstResult result = pRecord;
                 ActionBookingHeliRt _rt = new ActionBookingHeliRt();
-                ActionBookingheliResultData = new ActionBookingHeliRt();
+                ActionBookingheliResultData = new ActionBookingHeliRt() { bIp = LoginInfo.wCurrentIp };
                 ActionBookingheliResultData.pBookingHeliResult = new GetBookingHeliResult();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
@@ -840,6 +841,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingHeliRp _rp = __repository.ActionBookingHeli(_rt, result.wBookingRid, ActionType.DELETE);
             } catch (Exception ex) {

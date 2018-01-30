@@ -12,6 +12,9 @@ namespace RollsMary.Data.RequestModels.Base {
         public XElement pSearchXML { get; set; }
 
         [DataMember]
+        public string pAgentList { get; set; }
+
+        [DataMember]
         public string pYearMth { get; set; }
 
         [DataMember]
@@ -19,5 +22,9 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public long? pTeamRID { get; set; }
+
+        [DataMember]
+        public char pSizeType { get; set; }
+
     }
 }

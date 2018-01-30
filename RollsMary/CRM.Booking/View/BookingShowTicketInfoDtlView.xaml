@@ -134,7 +134,7 @@
                                             Margin="5,0,0,0"
                                             DisplayMemberPath="Title"
                                             IsEditable="True"
-                                            IsEnabled="{Binding IsEnablePaymentMethod}"
+                                            IsEnabled="{Binding IsPaymentMethod_DC}"
                                             IsTextSearchEnabled="True"
                                             ItemsSource="{Binding PaymentMethodLst}"
                                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
@@ -700,7 +700,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"

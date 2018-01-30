@@ -149,6 +149,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 return __contactCommand;
             }
         }
+
+        private RelayCommand<object> __ShowPhotoCommand;
+
+        public RelayCommand<object> ShowPhotoCommand {
+            get {
+                if (__ShowPhotoCommand == null) {
+                    __ShowPhotoCommand = new RelayCommand<object>((param) => OnShowPhotoCommand(param));
+                }
+                return __ShowPhotoCommand;
+            }
+        }
         #endregion commands
 
         private GridView __DisplayView_Detail;
@@ -261,6 +272,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 _rt.bPageSize = UcPagerVM.PageSize;
                 _rt.pRole = Role;
                 _rt.pTeamRID = TeamRID;
+                _rt.pSizeType = 'S';
 
                 GetMDAgentNewAssignList_MDDRp _rp = await __repository.GetMDAgentNewAssignList_MDD(_rt);
                 if (_rp.msg == "OK") {
@@ -352,7 +364,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
             if (((GetMDAgentNewAssignList_MDDResult)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentNewAssignList_MDDResult)pData).wAgentCodeIn });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentNewAssignList_MDDResult)pData).wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
                     ((GetMDAgentNewAssignList_MDDResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {
@@ -395,6 +407,34 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
                 }
             }
+        }
+
+        private async void OnShowPhotoCommand(object pData) {
+
+
+            var defaultImage = new Image {
+                Source = new BitmapImage(
+                   new Uri(
+                       "pack://application:,,,/RollsMary.Share;Component/Resources/Images/DefaultPhoto.png"))
+            };
+            string _guid = ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoGuid;
+
+            if (((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM == null && !string.IsNullOrEmpty(_guid)) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
+
+                });
+                if (_PhotoRp.wRecordCount > 0) {
+
+                    ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+
+                }
+
+            } else if (((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM == null && string.IsNullOrEmpty(_guid)) {
+                ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentNewAssignList_MDDResult)pData).wPhotoImage;
+            }
+
         }
     }
 }

@@ -227,6 +227,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ParamIn.bActionType));
                 Run_CloseCommand();
             } catch (Exception ex) {
@@ -266,6 +267,7 @@ namespace CRM.Booking.ViewModel {
                 SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));

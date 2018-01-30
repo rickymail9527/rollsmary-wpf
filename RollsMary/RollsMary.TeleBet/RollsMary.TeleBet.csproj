@@ -95,6 +95,8 @@
     <Compile Include="ViewModel\CustomerChipTranBDtlViewModel.cs" />
     <Compile Include="ViewModel\CustomerChipTranBLstViewModel.cs" />
     <Compile Include="ViewModel\CustomerTelbDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupEasybetGameHistViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupEasyBetGameRollingHistViewModel.cs" />
     <Compile Include="ViewModel\TelbTranLstViewModel.cs" />
     <Compile Include="ViewModel\CustomerTelbLstViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
@@ -120,6 +122,12 @@
     </Compile>
     <Compile Include="View\CustomerTelbDtlView.xaml.cs">
       <DependentUpon>CustomerTelbDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupEasybetGameHistView.xaml.cs">
+      <DependentUpon>PopupEasybetGameHistView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupEasyBetGameRollingHistView.xaml.cs">
+      <DependentUpon>PopupEasyBetGameRollingHistView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TelbTranLstView.xaml.cs">
       <DependentUpon>TelbTranLstView.xaml</DependentUpon>
@@ -169,6 +177,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CustomerTelbDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupEasybetGameHistView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupEasyBetGameRollingHistView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -293,6 +309,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetCustomer_ByRowID_TelebetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetEasyBetGameHistBySessionIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetEasyBetGameRollingHistBySessionIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetPropsChipTranRp.datasource">

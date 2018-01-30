@@ -4,6 +4,7 @@ using RollsMary.Base.Model;
 using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
@@ -126,7 +127,8 @@ namespace CRM.Share.ViewModel.UserControls {
                 pCompNo = sCompNo,
                 pUserRid = sUserRid,
                 pIncludeTerminate = sIncludeTerminate,
-                pLocation = sLocation
+                pLocation = sLocation,
+                bIp = LoginInfo.wCurrentIp
             };
             GetAgentByAgentCodeRp _u = await __repository.GetAgentByAgentCode(_rt);
             if (_u.wRecordCount > 0) {

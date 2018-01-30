@@ -133,11 +133,22 @@ namespace RollsMary.Marker.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+                    //戶口號碼  OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+                    //借款人   OP#15762 巨額交易報告書編號管理加過濾器篩選(Branch: GZ-LittleTasks) 20180122
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 2, pText_Text = Lang.wBorrower, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
                     //日期， 地區，公司
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowLocation = true, pCompIsShowCurrCode = true });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Company, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pCompIsShowLocation = true, pCompIsShowCurrCode = true });
                     //單號碼
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 3, pText_Text = Lang.wRefNo, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 5, pText_Text = Lang.wRefNo, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
                     _spvm.UcCompanyVM.IsShowAllLocation = _spvm.UcCompanyVM.IsShowCurrCode = false;
                     _spvm.UcCompanyVM.IsShowLocation = _spvm.UcCompanyVM.IsShowDropDownComp = true;
@@ -170,6 +181,7 @@ namespace RollsMary.Marker.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                case "SortParam":
                     LoadData();
                     break;
             }
@@ -200,8 +212,12 @@ namespace RollsMary.Marker.ViewModel {
                     pCompLocation = SearchPanelVM.UcCompanyVM.wLocation,
                     pCompLocationGrp = SearchPanelVM.UcCompanyVM.SelectedLocation != null ? SearchPanelVM.UcCompanyVM.SelectedLocation.wLocationGrp : string.Empty,
                     pCageCodeIn = SearchPanelVM.UcCompanyVM.wCageCodeIn,
+                    pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn,
+                    pBorrower = SearchPanelVM.wText2,
+
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bSort = _UcPagerVM.SortParam
                 };
 
                 GetIOUTranForRoveRefNoRp _c = await _repository.GetIOUTranForRoveRefNo(_rt);
@@ -310,10 +326,10 @@ namespace RollsMary.Marker.ViewModel {
 
             string strExtend = string.Format("pReport={0}&pCurDateFrom={1}&pCurDateTo={2}"
                                            + "&pCompNo={3}&pRefNo={4}"
-                                           + "&pCompLocation={5}&pCompLocationGrp={6}&pCageCodeIn={7}&pCompMainNo={8}"
+                                           + "&pCompLocation={5}&pCompLocationGrp={6}&pCageCodeIn={7}&pCompMainNo={8}&pAgentCodeIn={9}&pBorrower={10}"
                                            , "RRPTGAMBLINGIOU", _fmDateStr, _toDateStr, SearchPanelVM.UcCompanyVM.wCompNo
                                            , SearchPanelVM.wText1, SearchPanelVM.UcCompanyVM.wLocation, SearchPanelVM.UcCompanyVM.SelectedLocation != null ? SearchPanelVM.UcCompanyVM.SelectedLocation.wLocationGrp : string.Empty
-                                           , SearchPanelVM.UcCompanyVM.wCageCodeIn, LoginInfo.wCompMainNo);
+                                           , SearchPanelVM.UcCompanyVM.wCageCodeIn, LoginInfo.wCompMainNo, SearchPanelVM.UcAgentCodeVM.wAgentCodeIn, SearchPanelVM.wText2);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }

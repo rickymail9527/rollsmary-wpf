@@ -1,0 +1,241 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.AccountDataAnalysisV2View"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:ucCRM="clr-namespace:RollsMary.Base.View.CRMDashboard;assembly=RollsMary.Base"
+    xmlns:ucCRMBar="clr-namespace:RollsMary.Base.View.UserControls.CRMBar;assembly=RollsMary.Base"
+    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+    xmlns:ucMkt="clr-namespace:RollsMary.Marketing.View.UserControls">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+                <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <!--  SearchPanelView  -->
+        <!--<DockPanel DockPanel.Dock="Top">
+            <StackPanel Margin="0,10,0,0">
+                <TextBlock Style="{StaticResource TextStyle_ModuleHeader_MD}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSISV2_Core}" />
+                <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
+            </StackPanel>
+        </DockPanel>-->
+
+        <!--  Top  -->
+
+        <ScrollViewer
+            HorizontalAlignment="Stretch"
+            DockPanel.Dock="Top"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Auto">
+            <ucMkt:UcMDChartTopInfoV2View DataContext="{Binding UcMDChartTopInfoVM}" />
+        </ScrollViewer>
+
+        <!--  Display Control Bar  -->
+        <DockPanel
+            Margin="0,5,0,0"
+            HorizontalAlignment="Stretch"
+            DockPanel.Dock="Top">
+            <StackPanel
+                HorizontalAlignment="Left"
+                DockPanel.Dock="Left"
+                Orientation="Horizontal">
+                <TextBlock
+                    Cursor="Hand"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text="{x:Static lang:Lang.txtKPI}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="MAINCHART" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </TextBlock>
+                <TextBlock
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text=" &gt; "
+                    Visibility="{Binding VisFirstPage, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <TextBlock
+                    Cursor="Hand"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text="{Binding FirstPageName}"
+                    Visibility="{Binding VisFirstPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="FIRSTPAGE" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </TextBlock>
+                <TextBlock
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text=" &gt; "
+                    Visibility="{Binding VisSecondPage, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <TextBlock
+                    Cursor="Hand"
+                    Style="{StaticResource TextStyle_ModuleHeader_MD}"
+                    Text="{Binding SecondPageName}"
+                    Visibility="{Binding VisSecondPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                            <i:InvokeCommandAction Command="{Binding ShowPage_Command}" CommandParameter="SECONDPAGE" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </TextBlock>
+            </StackPanel>
+            <StackPanel
+                HorizontalAlignment="Right"
+                DockPanel.Dock="Right"
+                Orientation="Horizontal">
+                <!--<Button Command="{Binding ShowDetailsCommand}" Style="{StaticResource ButtonStyle_Detail_CRM}" />-->
+                <Button
+                    Command="{Binding VisTripFilterCommand}"
+                    Style="{StaticResource ButtonStyle_Filter_CRM}"
+                    Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                <Button
+                    Margin="1,0,1,0"
+                    Command="{Binding ShowBarChartCommand}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource ButtonStyle_ShowBarChart}" />
+                <Button
+                    Margin="1,0,1,0"
+                    Command="{Binding RightBarClickCommand}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource ButtonStyle_PlaceShowCRM}"
+                    Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </StackPanel>
+        </DockPanel>
+
+        <!--  Border Line  -->
+        <DockPanel DockPanel.Dock="Top">
+            <Rectangle
+                Height="2"
+                Margin="0,5"
+                Fill="#84A8DD" />
+        </DockPanel>
+        <!--  CRM Bar  -->
+        <ScrollViewer
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Right"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            Visibility="{Binding DataContext.ShowCRMRightBar, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
+
+            <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Right" DataContext="{Binding UcCRMRightBarVM}" />
+        </ScrollViewer>
+        <!--  Content  -->
+        <AdornerDecorator DockPanel.Dock="Left">
+            <!--<DockPanel DockPanel.Dock="Top">-->
+
+
+
+            <ScrollViewer
+                DockPanel.Dock="Left"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!--  Main Chart & Tracking  -->
+
+                    <StackPanel Visibility="{Binding VisChart, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Visibility="{Binding IsShowChart, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAccountStructure, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAccountStructureView DataContext="{Binding UcMDChartAccountStructureVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAchieve}">
+                                <ucMkt:UcMDChartAchieveView DataContext="{Binding UcMDChartAchieveVM}" />
+                                <!--<ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />-->
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAgentChangeView DataContext="{Binding UcMDChartAgentChangeVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMarker}">
+                                <ucMkt:UcMDChartMarkerView DataContext="{Binding UcMDChartMarkerVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisLocation, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartLocationView DataContext="{Binding UcMDChartLocationVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisContact}">
+                                <ucMkt:UcMDChartContactView DataContext="{Binding UcMDChartContactVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisPlaceIn, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartPlaceInView DataContext="{Binding UcMDChartPlaceInVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNoOfDays, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartNoOfDaysView DataContext="{Binding UcMDChartNoOfDaysVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisRatio, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartRatioView DataContext="{Binding UcMDChartRatioVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisProduct, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartProductView DataContext="{Binding UcMDChartProductVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisCredit, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartCreditView DataContext="{Binding UcMDChartCreditVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAppointmentView DataContext="{Binding UcMDChartAppointmentVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisIOURtnRatio, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartIOURtnRatioView DataContext="{Binding UcMDChartIOURtnRatioVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDating, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartDatingView DataContext="{Binding UcMDChartDatingVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisDining, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartDiningView DataContext="{Binding UcMDChartDiningVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamCompare, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                <ucMkt:UcMDChartTeamCompareView DataContext="{Binding UcMDChartTeamCompareVM}" />
+
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisTeamStructure, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartTeamGroupStructureView DataContext="{Binding UcMDChartTeamGroupStructureVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisMemberSpread, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartMemberSpreadView DataContext="{Binding UcMDChartMemberSpreadVM}" />
+                            </StackPanel>
+
+
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                            <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                <ucMkt:UcMDTeamListView DataContext="{Binding UcMDTeamListVM}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Stretch" Visibility="{Binding IsShowMemberDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDTeamMemberListView DataContext="{Binding UcMDTeamMemberListVM}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+
+
+                    <!--  Trip UC  -->
+                    <ScrollViewer
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
+
+                    </ScrollViewer>
+                </StackPanel>
+            </ScrollViewer>
+
+
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

@@ -74,6 +74,10 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wOperationDesc}" 
                                                     Header="{x:Static lang:Lang.wOperation}"/>
+
+                        <GridViewColumn DisplayMemberBinding="{Binding Path=wIsForeignGrp, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options}}" 
+                                                    Header="{x:Static lang:Lang.txtIsForeginGrp}"/>
+                        
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdCName}" 
                                                     Header="{x:Static lang:Lang.wUpdBy}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wAuthByCName}" 

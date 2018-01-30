@@ -269,7 +269,8 @@ namespace CRM.Share.ViewModel.Popup {
                     bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
                     pDocumentModel = agentDocLst,
                     pByteFile = wByteFile,
-                    bMainCompNo = LoginInfo.wCompMainNo
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 var _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
@@ -278,7 +279,8 @@ namespace CRM.Share.ViewModel.Popup {
                         bActionType = 'I',
                         pDocumentModel = agentDocLst,
                         pByteFile = wByteFile,
-                        bMainCompNo = LoginInfo.wCompMainNo
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
                 }
