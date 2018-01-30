@@ -1,5 +1,4 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.CRMDashboard;
@@ -23,10 +22,6 @@ using System.Windows.Input;
 namespace RollsMary.Marketing.ViewModel {
     public class AccountDataAnalysisV2ViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (_spvm != null) {
-                _spvm.Cleanup();
-            }
-
             if (_UcMDChartTopInfoVM != null) {
                 _UcMDChartTopInfoVM.Cleanup();
             }
@@ -275,33 +270,6 @@ namespace RollsMary.Marketing.ViewModel {
         public bool VisDining {
             get { return __VisDining; }
             set { Set(() => VisDining, ref __VisDining, value); }
-        }
-
-        private SearchPanelViewModel _spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (_spvm == null) {
-                    _spvm = new SearchPanelViewModel(this.FunctionCd);
-                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-
-                    Task.WaitAll(Task.Run(async () => await GetTeamList())); // GetTeamList MUST RUN FIRST, CAN'T BE ASYNC
-
-                    //日期
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.Date,
-                        pVisibility = true,
-                        pSeq = 2,
-                        pDateIsShowYearMth = true,
-                        pDate_YearMthText = Lang.wVouYearMth,
-                        pParentPanel = ParentPanel.NormalPanel,
-
-                    });
-
-                    _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
-                    _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
-                }
-                return _spvm;
-            }
         }
 
         private UcMDChartTopInfoV2ViewModel _UcMDChartTopInfoVM;
@@ -656,6 +624,7 @@ namespace RollsMary.Marketing.ViewModel {
             LoadRegisterData();
             ShowCRMRightBar = false;
             UcMDChartTopInfoVM.OnTopbarPartClicked += OnShowPageCommand;
+            UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
 
             IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
 
@@ -675,11 +644,6 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region "private function"
         private void LoadData() {
-
-            if (_spvm != null) {
-                _spvm.ShowShortSearchPanel();
-            }
-
             ResetUI();
             LoadTopInfoData();
             if (IsMember)
@@ -690,7 +654,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void LoadTopInfoData() {
 
-            UcMDChartTopInfoVM.pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "";
+            UcMDChartTopInfoVM.pYearMth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "";
             UcMDChartTopInfoVM.UsrID = UsrRID;
             UcMDChartTopInfoVM.Role = Role;
             UcMDChartTopInfoVM.TeamRID = TeamRID;
@@ -710,7 +674,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartAccountStructureVM = new UcMDChartAccountStructureViewModel();
             UcMDChartAccountStructureVM.VisActive = true;
-            UcMDChartAccountStructureVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAccountStructureVM.LoadData();
         }
 
@@ -722,7 +686,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.AgentChange;
 
             UcMDChartAgentChangeVM = new UcMDChartAgentChangeViewModel();
-            UcMDChartAgentChangeVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartAgentChangeVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAgentChangeVM.LoadData();
         }
 
@@ -732,7 +696,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UCMDAgentListVM.SearchPanelVM.ClearControl();
             UCMDAgentListVM.UsrID = UsrRID.ToString();
-            UCMDAgentListVM.YearMth = _spvm.UcDateVM.wYearMth;
+            UCMDAgentListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UCMDAgentListVM.Role = Role;
             UCMDAgentListVM.TeamRID = TeamRID;
             UCMDAgentListVM.Sort = _sort;
@@ -746,7 +710,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDTeamListVM.SearchPanelVM.ClearControl();
             UcMDTeamListVM.UsrID = UsrRID;
-            UcMDTeamListVM.YearMth = _spvm.UcDateVM.wYearMth;
+            UcMDTeamListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UcMDTeamListVM.Role = Role;
             UcMDTeamListVM.Sort = _sort;
             UcMDTeamListVM.SearchLstCommand.Execute(null);
@@ -757,7 +721,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDTeamMemberListVM.SearchPanelVM.ClearControl();
             UcMDTeamMemberListVM.UsrID = UsrRID.ToString();
-            UcMDTeamMemberListVM.YearMth = _spvm.UcDateVM.wYearMth;
+            UcMDTeamMemberListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UcMDTeamMemberListVM.Role = Role;
             UcMDTeamMemberListVM.TeamId = TeamRID;
             UcMDTeamMemberListVM.Sort = _sort;
@@ -772,7 +736,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.LocationSummary;
 
             UcMDChartLocationVM = new UcMDChartLocationViewModel();
-            UcMDChartLocationVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartLocationVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper())
                 UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
             UcMDChartLocationVM.LoadData(pGroupType);
@@ -786,7 +750,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.WorkingStatus;
 
             UcMDChartRatioVM = new UcMDChartRatioViewModel();
-            UcMDChartRatioVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartRatioVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartRatioVM.LoadData();
         }
 
@@ -798,7 +762,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.Product;
 
             UcMDChartProductVM = new UcMDChartProductViewModel();
-            UcMDChartProductVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartProductVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             if (pGroupType != "PRODUCT")
                 UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
             UcMDChartProductVM.LoadData(pGroupType);
@@ -812,7 +776,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.New_Credit;
 
             UcMDChartCreditVM = new UcMDChartCreditViewModel();
-            UcMDChartCreditVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartCreditVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartCreditVM.LoadData();
         }
 
@@ -824,7 +788,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.Appointment;
 
             UcMDChartAppointmentVM = new UcMDChartAppointmentViewModel();
-            UcMDChartAppointmentVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartAppointmentVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAppointmentVM.LoadData();
         }
 
@@ -840,7 +804,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartIOURtnRatioVM = new UcMDChartIOURtnRatioViewModel();
 
-            UcMDChartIOURtnRatioVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+            UcMDChartIOURtnRatioVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role
                                         , _TeamId);
             UcMDChartIOURtnRatioVM.LoadData();
@@ -855,7 +819,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
 
-            UcMDChartTeamGroupStructureVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, pType);
+            UcMDChartTeamGroupStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, pType);
             UcMDChartTeamGroupStructureVM.LoadData();
 
 
@@ -876,7 +840,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartMemberSpreadVM = new UcMDChartMemberSpreadViewModel();
 
 
-            UcMDChartMemberSpreadVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+            UcMDChartMemberSpreadVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role, UcMDChartTeamGroupStructureVM.SelectedTeamID
                                         );
 
@@ -898,7 +862,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartTeamCompareVM = new UcMDChartTeamCompareViewModel();
 
-            UcMDChartTeamCompareVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+            UcMDChartTeamCompareVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role
                                         , _TeamId, pList);
 
@@ -914,7 +878,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.CurYearMthPlaceIn;
 
             UcMDChartPlaceInVM = new UcMDChartPlaceInViewModel();
-            UcMDChartPlaceInVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartPlaceInVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartPlaceInVM.LoadData();
         }
 
@@ -926,7 +890,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.NoOfDays;
 
             UcMDChartNoOfDaysVM = new UcMDChartNoOfDaysViewModel();
-            UcMDChartNoOfDaysVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartNoOfDaysVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartNoOfDaysVM.LoadData();
         }
 
@@ -1025,8 +989,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if ((e.PropertyName == "wYear" || e.PropertyName == "wMonth") && (TeamList != null && TeamList.Count() > 0)) {
-                Role = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
-                IsMember = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+                Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
+                IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
             }
         }
 
@@ -1533,40 +1497,40 @@ namespace RollsMary.Marketing.ViewModel {
                 case "ContactTypeAgentCnt_PHONE":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_PHONE;
                     break;
-                case "AgentComplaintCnt_01":
+                case "AGENTCOMPLAINTCNT_01":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJanuary;
                     break;
-                case "AgentComplaintCnt_02":
+                case "AGENTCOMPLAINTCNT_02":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtFebruary;
                     break;
-                case "AgentComplaintCnt_03":
+                case "AGENTCOMPLAINTCNT_03":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtMarch;
                     break;
-                case "AgentComplaintCnt_04":
+                case "AGENTCOMPLAINTCNT_04":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtApril;
                     break;
-                case "AgentComplaintCnt_05":
+                case "AGENTCOMPLAINTCNT_05":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtMay;
                     break;
-                case "AgentComplaintCnt_06":
+                case "AGENTCOMPLAINTCNT_06":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJune;
                     break;
-                case "AgentComplaintCnt_07":
+                case "AGENTCOMPLAINTCNT_07":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtJuly;
                     break;
-                case "AgentComplaintCnt_08":
+                case "AGENTCOMPLAINTCNT_08":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtAugust;
                     break;
-                case "AgentComplaintCnt_09":
+                case "AGENTCOMPLAINTCNT_09":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtSeptember;
                     break;
-                case "AgentComplaintCnt_10":
+                case "AGENTCOMPLAINTCNT_10":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtOctober;
                     break;
-                case "AgentComplaintCnt_11":
+                case "AGENTCOMPLAINTCNT_11":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtNovember;
                     break;
-                case "AgentComplaintCnt_12":
+                case "AGENTCOMPLAINTCNT_12":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtDecember;
                     break;
 
@@ -1586,8 +1550,8 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtAchievements;
-            UcMDChartAchieveVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
-            //UcMDChartTeamGroupStructureVM.SetRequest(UsrID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role);
+            UcMDChartAchieveVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            //UcMDChartTeamGroupStructureVM.SetRequest(UsrID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role);
             UcMDChartAchieveVM.LoadData();
             //UcMDChartTeamGroupStructureVM.LoadData();
         }
@@ -1598,7 +1562,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             FirstPageLocation = MDChartGroupType.TotalRollingMarker;
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.CashTypeIOU;
-            UcMDChartMarkerVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartMarkerVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartMarkerVM.LoadData();
         }
 
@@ -1615,7 +1579,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartDatingVM = new UcMDChartDatingViewModel();
 
-            UcMDChartDatingVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+            UcMDChartDatingVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
             await UcMDChartDatingVM.LoadData();
 
@@ -1634,7 +1598,7 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageLocation = MDChartGroupType.ContactAgentCnt;
 
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtContect;
-            UcMDChartContactVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+            UcMDChartContactVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartContactVM.LoadData();
         }
 
@@ -1647,7 +1611,7 @@ namespace RollsMary.Marketing.ViewModel {
             UCMDAgentTripListVM.SearchPanelVM.AddControl("wGroupType", MDChartGroupType.TripType.ToString());
             UCMDAgentTripListVM.VisTitle = Visibility.Collapsed;
             UCMDAgentTripListVM.VisSearchPanel = Visibility.Visible;
-            UCMDAgentTripListVM.YearMth = _spvm.UcDateVM.wYearMth;
+            UCMDAgentTripListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UCMDAgentTripListVM.Role = Role;
             UCMDAgentTripListVM.TeamRID = TeamRID;
             UCMDAgentTripListVM.SearchLstCommand.Execute(null);
@@ -1666,7 +1630,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartDiningVM = new UcMDChartDiningViewModel();
 
-            UcMDChartDiningVM.SetRequest(UsrRID, (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+            UcMDChartDiningVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
                                         LoginInfo.wLineGrp, Role);
             await UcMDChartDiningVM.LoadData();
 

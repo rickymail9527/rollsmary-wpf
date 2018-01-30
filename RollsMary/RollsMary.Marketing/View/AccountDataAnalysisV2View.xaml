@@ -21,12 +21,12 @@
         </DockPanel.Resources>
 
         <!--  SearchPanelView  -->
-        <DockPanel DockPanel.Dock="Top">
+        <!--<DockPanel DockPanel.Dock="Top">
             <StackPanel Margin="0,10,0,0">
                 <TextBlock Style="{StaticResource TextStyle_ModuleHeader_MD}" Text="{x:Static lang:Lang.typeMD_ACCOUNTDATAANALYSISV2_Core}" />
                 <local:SearchPanelView DataContext="{Binding SearchPanelVM}" />
             </StackPanel>
-        </DockPanel>
+        </DockPanel>-->
 
         <!--  Top  -->
 

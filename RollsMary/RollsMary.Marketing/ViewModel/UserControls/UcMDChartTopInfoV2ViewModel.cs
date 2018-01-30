@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Base.ViewModel.UserControls.CRMBar;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
@@ -481,6 +482,20 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
+        private UcDateViewModel __UcDateVM = null;
+        public UcDateViewModel UcDateVM {
+            get {
+                if (__UcDateVM == null) {
+                    __UcDateVM = new UcDateViewModel();
+                    __UcDateVM.IsShowDate = false;
+                    __UcDateVM.IsShowTime = false;
+                    __UcDateVM.IsShowYear = false;
+                    __UcDateVM.IsShowYearMth = true;
+                    __UcDateVM.IsShowDateText = false;
+                }
+                return __UcDateVM;
+            }
+        }
 
         private string _pYearMth;
         public string pYearMth {
