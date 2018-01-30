@@ -131,6 +131,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtTeamAgentDistribute,
                         ColorOptList = _color,
                         ChartWidth = 550,
+                        ChartHeight = 450,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),

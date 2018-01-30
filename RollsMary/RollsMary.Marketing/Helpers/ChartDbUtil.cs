@@ -229,10 +229,13 @@ namespace RollsMary.Marketing.Helpers {
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
 
                         foreach (string Key in _summaryList.Keys) {
-                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                            if (_summaryList[Key] != null) {// && _summaryList[Key].Count() > 0) {
                                 _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
-                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                if (_percentValue > 0) {
+                                    _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                                }
 
                                 switch ((MDChartAccounStructureSummaryType)Enum.Parse(typeof(MDChartAccounStructureSummaryType), Key)) {
                                     case MDChartAccounStructureSummaryType.Active:
@@ -261,17 +264,19 @@ namespace RollsMary.Marketing.Helpers {
                         _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
 
-                        foreach (MDChartLocationSummaryType _item in Enum.GetValues(typeof(MDChartLocationSummaryType))) {
-                            if (_item != MDChartLocationSummaryType.None)
-                                _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
-                        }
+                      
+                            foreach (MDChartLocationSummaryType _item in Enum.GetValues(typeof(MDChartLocationSummaryType))) {
+                                if (_item != MDChartLocationSummaryType.None)
+                                    _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                            }
 
                         foreach (string Key in _summaryList.Keys) {
-                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                            if (_summaryList[Key] != null) {// && _summaryList[Key].Count() > 0) {
                                 _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
-                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
-
+                                if (_percentValue > 0) {
+                                    _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                                }
                                 _pointName = Utils.GetLangByKey("txt" + Key);
 
                                 _pieList.Add(new ChartPieModel() {
@@ -290,17 +295,19 @@ namespace RollsMary.Marketing.Helpers {
                         _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
                         _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
 
-                        foreach (MDChartWorkingStatusType _item in Enum.GetValues(typeof(MDChartWorkingStatusType))) {
-                            // if (_item != MDChartLocationSummaryType.None)
-                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
-                        }
+                        //if (_totalValue > 0)
+                            foreach (MDChartWorkingStatusType _item in Enum.GetValues(typeof(MDChartWorkingStatusType))) {
+                                // if (_item != MDChartLocationSummaryType.None)
+                                _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode.Contains(_item.ToString())).ToList());
+                            }
 
                         foreach (string Key in _summaryList.Keys) {
-                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                            if (_summaryList[Key] != null) {//&& _summaryList[Key].Count() > 0) {
                                 _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
-                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
-
+                                if (_percentValue > 0) {
+                                    _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                                }
                                 _pointName = Utils.GetLangByKey("txt" + Key);
 
                                 _pieList.Add(new ChartPieModel() {
@@ -325,12 +332,13 @@ namespace RollsMary.Marketing.Helpers {
                         }
 
                         foreach (string Key in _summaryList.Keys) {
-                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                            if (_summaryList[Key] != null) {//&& _summaryList[Key].Count() > 0) {
                                 _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);//+ _summaryList[Key].Sum(s => s.wGroupOtherCnt ?? 0);
-                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                                _agentList = _agentList + "," + _summaryList[Key].Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
-
+                                if (_percentValue > 0) {
+                                    _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                    _agentList = _agentList + "," + _summaryList[Key].Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+                                }
                                 _pointName = Utils.GetLangByKey("txt" + Key);
 
                                 _pieList.Add(new ChartPieModel() {

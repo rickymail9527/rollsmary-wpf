@@ -81,10 +81,10 @@
 
         <AdornerDecorator>
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" />
-                    <TextBlock Text=" : " />
-                    <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" VerticalAlignment="Bottom"/>
+                    <TextBlock Text=" : " VerticalAlignment="Bottom"/>
+                    <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" VerticalAlignment="Bottom"/>
                     <uc:UcDateViewV2 DataContext="{Binding UcDateVM}" />
                 </StackPanel>
                 <StackPanel
@@ -251,7 +251,7 @@
                                         Text="{Binding BlackListCnt}"
                                         TextDecorations="Underline" />
 
-                                </Grid>                                
+                                </Grid>
                             </StackPanel>
                             <Border.InputBindings>
                                 <MouseBinding
@@ -386,7 +386,7 @@
                             </Border.InputBindings>
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
@@ -396,7 +396,7 @@
                                     TextDecorations="Underline"   Margin="1"/>
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
@@ -461,11 +461,11 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
 
-                        
+
 
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
@@ -475,7 +475,7 @@
                                     TextDecorations="Underline"   Margin="1"/>
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
@@ -863,7 +863,17 @@
                                             Width="{Binding CircleWidth}"
                                             Height="{Binding CircleHeight}"
                                             HorizontalAlignment="Center"
-                                            Fill="{Binding CircleColor}" />
+                                            Fill="{Binding CircleColor}" >
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
@@ -871,6 +881,15 @@
                                             FontWeight="Bold"
                                             Foreground="{Binding CircleTextColor}"
                                             Text="{Binding CircleText}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding DataContext.SelectGroupTabCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -901,7 +920,17 @@
                                             Width="{Binding CircleWidth}"
                                             Height="{Binding CircleHeight}"
                                             HorizontalAlignment="Center"
-                                            Fill="{Binding CircleColor}" />
+                                            Fill="{Binding CircleColor}" >
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
@@ -909,13 +938,22 @@
                                             FontWeight="Bold"
                                             Foreground="{Binding CircleTextColor}"
                                             Text="{Binding CircleText}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Cursor" Value="Hand" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding DataContext.SelectGroupTabCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding CircleCode}"
                                                     MouseAction="LeftClick" />
                                             </TextBlock.InputBindings>
-                                        </TextBlock>											
+                                        </TextBlock>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -993,7 +1031,7 @@
                                     Text="{Binding wMeeting_Complete}"
                                     TextDecorations="Underline"/>
                                 </StackPanel>
-                                
+
                                 <Border
                                 Width="1"
                                 Height="50"
@@ -1073,7 +1111,7 @@
                                     Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
                                     Text="{x:Static lang:Lang.txtInComplete}"
                                    >
-    
+
                                     </TextBlock>
                                     <TextBlock
                                     Foreground="#c15113"

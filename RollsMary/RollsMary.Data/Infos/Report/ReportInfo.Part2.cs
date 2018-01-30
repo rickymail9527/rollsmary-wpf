@@ -1338,7 +1338,7 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptMDKPIResult> GetMDMemberKpi(long? pUsrRid, string pYearMth, string pLineGrp, string pRole, long? pTeamRID) {
+        public List<GetRptMDKPIResult> GetRptMDKPI(long? pUsrRid, string pYearMth, string pLineGrp, string pRole, long? pTeamRID) {
             try {
                 List<GetRptMDKPIResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {

@@ -83,7 +83,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             //Load Detail
             if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper()) {
                 LoadDetail(pGroupType);
-                UcChartPieLocationSummaryVM.ViewPieCommand.Execute(UcChartPieLocationSummaryVM.PieDataList.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
+                UcChartPieLocationSummaryVM.ViewPieCommand.Execute(UcChartPieLocationSummaryVM.PieDataList?.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
             }
         }
 
@@ -107,10 +107,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 ResultList = new List<GetMD_AgentDataAnalysisV2Result>();
                 if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
-                    LoadChartPieData(ResultList, MDChartGroupType.LocationSummary);
+
                 } else {
                     ShowMessage(DialogType.Caution, Lang.txtNoData);
                 }
+
+                LoadChartPieData(ResultList, MDChartGroupType.LocationSummary);
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {

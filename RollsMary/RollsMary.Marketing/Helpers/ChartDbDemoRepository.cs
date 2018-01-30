@@ -2172,8 +2172,8 @@ namespace RollsMary.Marketing.Data {
                 wOrder = 0
             });
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
-                wTabType = "AgentChangeV2",
-                wGroupType = "AgentChangeV2",
+                wTabType = "AgentChange",
+                wGroupType = "AgentChange",
                 wGroupName = "現有戶口",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2183,8 +2183,8 @@ namespace RollsMary.Marketing.Data {
                 wOrder = 0
             });
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
-                wTabType = "AgentChangeV2",
-                wGroupType = "AgentChangeV2",
+                wTabType = "AgentChange",
+                wGroupType = "AgentChange",
                 wGroupName = "新增戶口",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2194,8 +2194,8 @@ namespace RollsMary.Marketing.Data {
                 wOrder = 0
             });
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
-                wTabType = "AgentChangeV2",
-                wGroupType = "AgentChangeV2",
+                wTabType = "AgentChange",
+                wGroupType = "AgentChange",
                 wGroupName = "流失戶口",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2207,6 +2207,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Macau,",
                 wGroupName = "澳門",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2218,6 +2219,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Philippines,",
                 wGroupName = "菲律賓",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2229,6 +2231,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "LocationSummary",
                 wGroupName = "韓國",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2240,6 +2243,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Australia,",
                 wGroupName = "澳洲",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2251,6 +2255,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Vietnam,",
                 wGroupName = "越南",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2262,6 +2267,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Location",
                 wGroupType = "LocationSummary",
+                wGroupCode = "Foreign,",
                 wGroupName = "海外",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2455,6 +2461,7 @@ namespace RollsMary.Marketing.Data {
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
                 wGroupOtherCnt = 0,
+                wGroupCode = "Active",
                 wGroupAmtHKD = 0,
                 wGroupOtherAmtHKD = 0,
                 wOrder = 0
@@ -2463,6 +2470,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "Ratio",
                 wGroupType = "WorkingStatus",
                 wGroupName = "未開工",
+                wGroupCode = "Inactive",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
                 wGroupOtherCnt = 0,
@@ -2532,6 +2540,84 @@ namespace RollsMary.Marketing.Data {
                 wGroupAgentCnt = 0,
                 wGroupPercent = 0
             });
+
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRolling",
+                wGroupName = "人民幣",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRolling",
+                wGroupName = "營運",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRolling",
+                wGroupName = "電投",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "TotalRolling",
+                wGroupCode = "TotalRolling",
+                wGroupName = "電投",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "Dinner",
+                wGroupName = "超過6個月轉碼過從沒飯局",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "Dinner",
+                wGroupName = "超過2000萬批額從沒飯局",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "Dinner",
+                wGroupName = "過2億轉碼連升三個月飯局",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "Dinner",
+                wGroupName = "過千萬殺數連升三個月飯局",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wGroupType = "Dinner",
+                wGroupName = "當月殺數及轉碼排名股東/代理/玩家飯局",
+                wGroupAmtHKD = 0,
+                wGroupAgentCnt = 0,
+                wGroupPercent = 0
+            });
+
+
 
             return _lst;
         }
