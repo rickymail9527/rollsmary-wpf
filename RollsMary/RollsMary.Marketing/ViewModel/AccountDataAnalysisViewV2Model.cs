@@ -1697,7 +1697,6 @@ namespace RollsMary.Marketing.ViewModel {
                     TeamRID = OriginalTeamRID;
                     Role = OriginalRole;
 
-                    IsMember = Role == "MEMBER";
                     FirstPageTitle = "(" + LoginInfo.wCName + ")";
                     LoadData();
                     ShowCRMRightBar = false;
