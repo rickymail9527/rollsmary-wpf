@@ -36,6 +36,7 @@
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="SelectedListViewProxy" />
 
             <CollectionViewSource x:Key="FilterLst" Source="{Binding FilterLst, Mode=OneWay}">
                 <CollectionViewSource.SortDescriptions>
@@ -414,29 +415,29 @@
 
             <DataTemplate x:Key="OptionDataTemplate">
                 <TextBlock>
-                    <Run Text="{Binding Key, Mode=OneTime, IsAsync=True}"/>
+                    <Run Text="{Binding Key, Mode=OneTime, IsAsync=True}" />
                     <Run>
                         <Run.Style>
                             <Style TargetType="{x:Type Run}">
-                                <Setter Property="Text" Value=" - "/>
+                                <Setter Property="Text" Value=" - " />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Key}" Value="">
-                                        <Setter Property="Text" Value="{x:Null}"/>
+                                        <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Key}" Value="{x:Null}">
-                                        <Setter Property="Text" Value="{x:Null}"/>
+                                        <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Title}" Value="">
-                                        <Setter Property="Text" Value="{x:Null}"/>
+                                        <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Title}" Value="{x:Null}">
-                                        <Setter Property="Text" Value="{x:Null}"/>
+                                        <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Run.Style>
                     </Run>
-                    <Run Text="{Binding Title, Mode=OneTime, IsAsync=True}"/>
+                    <Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
                 </TextBlock>
             </DataTemplate>
         </ResourceDictionary>
@@ -1045,6 +1046,7 @@
                                                                             Height="1"
                                                                             Fill="{StaticResource BorderBrush}" />
                                                                         <Grid>
+                                                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                                                             <Rectangle
                                                                                 x:Name="PART_SelectedDisplay"
                                                                                 Fill="{TemplateBinding Background}"
@@ -1521,6 +1523,7 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                                         <Grid>
+                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                             <DockPanel>
                                                 <!--  分割線  -->
                                                 <Rectangle
