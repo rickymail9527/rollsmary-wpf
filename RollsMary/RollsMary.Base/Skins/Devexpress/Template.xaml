@@ -252,16 +252,45 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg.png" />
             </Setter.Value>
         </Setter>
-        <!--<Style.Triggers>
+        <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background">
                     <Setter.Value>
-                        <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg_hover.png" />
+                        <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostcnt_bg_hover.png" />
                     </Setter.Value>
                 </Setter>
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
-        </Style.Triggers>-->
+        </Style.Triggers>        
+
+    </Style>
+
+    <Style x:Key="BorderStyle_MDChart_TopNewCnt_LEADER" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_top_newcnt_bg.png" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="BorderStyle_MDChart_LostCnt_LEADER" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg.png" />
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="BorderStyle_MDChart_Rating" TargetType="Border">
@@ -449,7 +478,7 @@
 
 
     <DataTemplate x:Key="Template_ChartPieText_V2">
-        <StackPanel Margin="10" Width="100">
+        <StackPanel Margin="10">
             <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
                 <Ellipse
                     Canvas.Left="0"

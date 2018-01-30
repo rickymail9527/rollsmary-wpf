@@ -108,7 +108,7 @@
                                     RenderMode="Rectangle"
                                     ResolveOverlappingMode="{Binding ChartResolveOverlappingMode}"
                                     TextPattern="{}{A}"
-                                    Visible="True" />
+                                    Visible="True"/>
                             </dxc:PieSeries2D.Label>
                         </dxc:PieSeries2D>
                     </dxc:SimpleDiagram2D.Series>

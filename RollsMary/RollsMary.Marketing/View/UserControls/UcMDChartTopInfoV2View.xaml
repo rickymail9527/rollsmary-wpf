@@ -386,7 +386,7 @@
                             </Border.InputBindings>
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
@@ -396,7 +396,7 @@
                                     TextDecorations="Underline"   Margin="1"/>
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
@@ -465,7 +465,7 @@
 
                         </Border>
                         <StackPanel Orientation="Horizontal">
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_TopNewCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.global_btnAdd}"  Margin="1"/>
@@ -475,7 +475,7 @@
                                     TextDecorations="Underline"   Margin="1"/>
                                 </StackPanel>
                             </Border>
-                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt}">
+                            <Border Height="48" Width="59" Margin="1" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource BorderStyle_MDChart_LostCnt_LEADER}">
 
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource TextStyle_MDChart_TopRankFieldName}" Text="{x:Static lang:Lang.txtLost}"  Margin="1"/>
