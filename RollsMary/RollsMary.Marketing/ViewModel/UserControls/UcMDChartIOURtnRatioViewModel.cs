@@ -77,8 +77,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisYTitle = "(" + Lang.global_txtYearMth + ")",
                         AxisXTitle = "(" + "%" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
-                        //ChartHeight = 500,
-                        //ChartWidth = 500,
+                        ChartHeight = 400,
+                        ChartWidth = 400,
                         HorizontalBar = false,
                         IsShowLegend = false,
                         ConstantLineValue = 98,
@@ -98,9 +98,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartPieIOURtnRatioVM == null) {
                     _UcChartPieIOURtnRatioVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtIOURtnRatio,
-                        ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 520,
-                        ChartHeight = 520,
+                        ColorOptList = MDCharIOURtnRatioColorOptLst.OptionsColor,
+                        ChartWidth = 600,
+                        ChartHeight = 600,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -111,7 +111,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.UCMDCHARTNOOFDAYS;
+            //FunctionCd = ViewModelCode.;
             LoadRegisterData();
             base.Set_ViewModel();
         }
@@ -140,7 +140,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioAsync(__request);
                 PieChartList = new List<GetMD_AgentDataAnalysisV2Result>();
                 BarChartList = new List<GetMD_AgentDataAnalysisV2Result>();
-                if (_u.msg == "OK" && _u.wLst != null) {
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     IOURtnRatioDataLst = _u.wLst.ToList();
 
                     __target = IOURtnRatioDataLst.Select(s => s.wTarget).FirstOrDefault() ?? 0;
@@ -148,7 +148,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     LoadBarCharList(IOURtnRatioDataLst);
 
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                    ShowMessage(DialogType.Caution, Lang.txtNoData + _u.msg);
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -162,7 +162,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             foreach (var item in pList) {
                 decimal _percent = 0;
-                if (item.wTtlIOU >= 0) _percent = (item.wTtlRTN.Value / item.wTtlIOU.Value) * 100;
+                if (item.wTtlIOU >= 0 && item.wTtlRTN.Value > 0) _percent = (item.wTtlRTN.Value / item.wTtlIOU.Value) * 100;
                 _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
                     wGroupCode = item.wYearMth,
                     wGroupName = item.wYearMth.Substring(0, 4) + "-" + item.wYearMth.Substring(4, 2),

@@ -33,37 +33,37 @@
                             Grid.Row="0"
                             Grid.Column="0"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCurYearMthPlaceInVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaCurYearMthPlaceInVM}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="1"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCreditPlaceInVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaCreditPlaceInVM}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="0"
                             Grid.Column="2"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCashAndMarkerPlaceInVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaCashAndMarkerPlaceInVM}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="1"
                             Grid.Column="0"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaTripTypePlaceInVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaTripTypePlaceInVM}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="1"
                             Grid.Column="1"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaPlaceInGiftVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaPlaceInGiftVM}" />
                         </StackPanel>
                         <StackPanel
                             Grid.Row="1"
                             Grid.Column="2"
                             HorizontalAlignment="Center">
-                            <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaPlaceInRecordVM}" />
+                            <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaPlaceInRecordVM}" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>

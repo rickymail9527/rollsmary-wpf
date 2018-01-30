@@ -15,7 +15,8 @@ namespace RollsMary.Share.Models.Chart {
                 ChartXYBarDisplayModel _display = new ChartXYBarDisplayModel {
                     wBarDesc = this.wBarDesc,
                     wArgumentDesc = this.wArgumentDesc,
-                    wGroupTypeCode = this.wGroupTypeCode
+                    wGroupTypeCode = this.wGroupTypeCode,
+                    wGroupAgentList = this.wGroupAgentList,
                 };
                 return JsonConvert.SerializeObject(_display);
             }

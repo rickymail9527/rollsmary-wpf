@@ -12072,6 +12072,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<decimal> wKPITotalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wTotalAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12229,6 +12232,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wKPITotalField.Equals(value) != true)) {
                     this.wKPITotalField = value;
                     this.RaisePropertyChanged("wKPITotal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRole {
+            get {
+                return this.wRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
+                    this.wRoleField = value;
+                    this.RaisePropertyChanged("wRole");
                 }
             }
         }

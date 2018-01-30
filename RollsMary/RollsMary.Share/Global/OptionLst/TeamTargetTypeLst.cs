@@ -143,11 +143,18 @@ namespace RollsMary.Share.Global.OptionLst {
 
             #region 得分層級
 
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T1", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Below_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T2", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Above_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Perfect), wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Max), wDescr = TeamTargetTypeUnit.Person.ToString() });
+
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T1", Title = Lang.txtTeamTargetType_Below_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T2", Title = Lang.txtTeamTargetType_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = Lang.txtTeamTargetType_Above_Avg, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = Lang.txtTeamTargetType_Perfect, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            __lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = Lang.txtTeamTargetType_Max, wDescr = TeamTargetTypeUnit.Person.ToString() });
+
+            //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T1", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Below_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T2", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T3", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Above_Avg), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T4", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Perfect), wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "KPI_POINT_LEVEL_T5", Title = string.Format("{0} - {1}", Lang.txtTeamTargetType_KPI_Point_Level, Lang.txtTeamTargetType_Max), wDescr = TeamTargetTypeUnit.Person.ToString() });
             #endregion
 
             #endregion

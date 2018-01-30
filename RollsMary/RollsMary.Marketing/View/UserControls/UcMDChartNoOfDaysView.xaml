@@ -21,7 +21,7 @@
                         <ucChart:UcChartStepLine2DView DataContext="{Binding UcChartLineDayTrendVM}" />
                     </StackPanel>
                     <StackPanel HorizontalAlignment="Center">
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieNoOfDaysVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieNoOfDaysVM}" />
                     </StackPanel>
                 </StackPanel>
             </DockPanel>

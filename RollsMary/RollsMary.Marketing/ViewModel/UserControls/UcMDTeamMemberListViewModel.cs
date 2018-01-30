@@ -204,6 +204,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+        private ICommand _KPI_Command;
+        public ICommand KPICommand {
+            get { return _KPI_Command; }
+            set { Set(() => KPICommand, ref _KPI_Command, value); }
+        }
+
         private async void GetMDTeamContact(object pRecord) {
             GetMDTeamMemberList_MDD_V2Result _pResult = ((GetMDTeamMemberList_MDD_V2Result)pRecord);
 
