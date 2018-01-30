@@ -57,7 +57,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     VisOperateCustPhotoDtl = Visibility.Visible;
                     VisOpCustPhotoLbx = Visibility.Visible;
                     LoadOpCustPhotoDt();
+
                 }
+                VisCustMapping = Visibility.Visible;
+                LoadCustomerMappingByCustRID();
             }
 
             base.Preload();
@@ -105,6 +108,16 @@ namespace RollsMary.Operate.ViewModel.Popup {
         private bool __IsShowOperateTranLstStatus = true;
         public bool IsShowOperateTranLstStatus { get { return __IsShowOperateTranLstStatus; } set { Set(() => IsShowOperateTranLstStatus, ref __IsShowOperateTranLstStatus, value); } }
 
+        private bool __IsSCBusy;
+        public bool IsSCBusy {
+            get { return __IsSCBusy; }
+            set { Set(() => IsSCBusy, ref __IsSCBusy, value); }
+        }
+
+        private bool __IsShowCustMapping = true;
+        public bool IsShowCustMapping { get { return __IsShowCustMapping; } set { Set(() => IsShowCustMapping, ref __IsShowCustMapping, value); } }
+
+
         public GetOperateTranDtlResult OperateTranDtl { get; set; }
         private ObservableCollection<OperateFaceProcessModel> _UploadPhotoLst = new ObservableCollection<OperateFaceProcessModel>();
         public ObservableCollection<OperateFaceProcessModel> UploadPhotoLst {
@@ -129,6 +142,9 @@ namespace RollsMary.Operate.ViewModel.Popup {
             get { return __VisOpCustPhotoLbx; }
             set { Set(() => VisOpCustPhotoLbx, ref __VisOpCustPhotoLbx, value); }
         }
+
+        private Visibility __VisCustMapping = Visibility.Collapsed;
+        public Visibility VisCustMapping { get { return __VisCustMapping; } set { Set(() => VisCustMapping, ref __VisCustMapping, value); } }
 
 
         private ObservableCollection<OpIdentifyFaceCustModel> _OpIdentifyFaceCustModelLst;
@@ -184,6 +200,22 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 Set(() => SimilarCustPhotoLst, ref _SimilarCustPhotoLst, value);
             }
         }
+
+
+
+        private DataList<GetCustomerMappingByCustRIDResult> _GetCustomerMappingLst;
+        /// <summary>
+        /// 已上傳客人圖片
+        /// </summary>
+        public DataList<GetCustomerMappingByCustRIDResult> GetCustomerMappingLst {
+            get {
+                return _GetCustomerMappingLst;
+            }
+            set {
+                Set(() => GetCustomerMappingLst, ref _GetCustomerMappingLst, value);
+            }
+        }
+
 
         private OpIdentifyFaceCustModel _SelectIdentifyFaceCust;
         public OpIdentifyFaceCustModel SelectIdentifyFaceCust {
@@ -310,6 +342,37 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 return __ShowOperateTranLstDtl_Command;
             }
         }
+
+        private ICommand __SelectSimilarCustCommand;
+
+        public ICommand SelectSimilarCustCommand {
+            get {
+                if (__SelectSimilarCustCommand == null)
+                    __SelectSimilarCustCommand = new RelayCommand<object>((param) => OnSelectSimilarCustCommand(param));
+                return __SelectSimilarCustCommand;
+            }
+        }
+
+        private ICommand __DelSimilarCustCommand;
+
+        public ICommand DelSimilarCustCommand {
+            get {
+                if (__DelSimilarCustCommand == null)
+                    __DelSimilarCustCommand = new RelayCommand<object>((param) => OnDelSimilarCustCommand(param));
+                return __DelSimilarCustCommand;
+            }
+        }
+
+        private ICommand __ResetSimilarCustCommand;
+
+        public ICommand ResetSimilarCustCommand {
+            get {
+                if (__ResetSimilarCustCommand == null)
+                    __ResetSimilarCustCommand = new RelayCommand<object>((param) => OnResetSimilarCustCommand(param));
+                return __ResetSimilarCustCommand;
+            }
+        }
+
 
         #endregion
 
@@ -446,6 +509,13 @@ namespace RollsMary.Operate.ViewModel.Popup {
             if (_rp.msg == "OK") {
                 if (_rp.wRecordCount > 0) {
                     OpIdentifyFaceCustModelLst = new ObservableCollection<OpIdentifyFaceCustModel>(_rp.wLst.ToList());
+                    OpIdentifyFaceCustModelLst.ToList().ForEach(r => r.wIsSelected = true);
+                    if (GetCustomerMappingLst != null) {
+                        foreach (var item in GetCustomerMappingLst) {
+                            OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == item.wMappingCustRID && item.IsShowBtnDelSimilarCust).ToList().ForEach(s => s.wIsSelected = false);
+                        }
+                    }
+
 
                     //取得相似客人的圖
                     // GetSimilarPhoto(OpIdentifyFaceCustModelLst.FirstOrDefault());
@@ -568,6 +638,34 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
 
         }
+        private async void LoadCustomerMappingByCustRID() {
+            if (GetCustomerMappingLst != null) {
+                GetCustomerMappingLst.Clear();
+            }
+
+
+            GetCustomerMappingByCustRIDRt _rt = new GetCustomerMappingByCustRIDRt() { pCustRID = OperateTranDtl.wCustomerRID };
+            try {
+                IsSCBusy = true;
+                OperateDbService.GetCustomerMappingByCustRIDRp _rp = await __repositoryDb.GetCustomerMappingByCustRID(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp != null && _rp.wLst.Count() > 0) {
+                        _rp.wLst.ToList().ForEach(r => r.IsShowBtnDelSimilarCust = true);
+                        _rp.wLst.ToList().ForEach(r => r.IsShowBtnResetSimilarCust = false);
+                        GetCustomerMappingLst = new DataList<GetCustomerMappingByCustRIDResult>(_rp.wLst);
+
+
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+
+            } finally {
+                IsSCBusy = false;
+            }
+
+        }
+
 
         private async void SaveData() {
             if (UploadPhotoLst == null) {
@@ -581,12 +679,23 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     OperateFaceProcessModel _getDetectFaceModel = new OperateFaceProcessModel();
                     _getDetectFaceModel.opFaceLst = new List<OpFaceModel>();
                     UploadPhotoLst.ToList().ForEach(r => _getDetectFaceModel.opFaceLst.Add(r._opFaceModel));
+                    _getDetectFaceModel.customerMappingLst = new List<GetCustomerMappingByCustRIDResult>();
+                    _getDetectFaceModel.customerMappingLst = (from o in GetCustomerMappingLst
+                                                              where o.RecordState == "I" || o.RecordState == "D"
+                                                              select new GetCustomerMappingByCustRIDResult() {
+                                                                  RowID = o.RowID,
+                                                                  wCustomerRID = o.wCustomerRID,
+                                                                  wMappingCustRID = o.wMappingCustRID,
+                                                                  wUpdBy = o.wUpdBy,
+                                                                  wUpdDt = o.wUpdDt,
+                                                                  RecordState = o.RecordState
+                                                              }).ToList();
                     ParamOut = _getDetectFaceModel;
                     PopupClose(true);
                 } else {
                     SetOperateTranFaceRt _rt = new SetOperateTranFaceRt() { pOperateTranDtlRID = OperateTranDtl.RowID, pFaceData = UploadPhotoLst.ToList().Select(s => s._opFaceModel).ToArray() };
                     OnlyMsgRp _rp = await __repositoryDb.SetOperateTranFace(_rt);
-
+                    SaveCustomerMapping();
                     if (SysInfo.IsOK(_rp.msg)) {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         //   ParamOut = new PopuOpIdentifyFaceCustModel() { wCustCName = OpIdentifyFaceCustModelLst.Select(s => s.wCustCName).FirstOrDefault() };
@@ -600,6 +709,34 @@ namespace RollsMary.Operate.ViewModel.Popup {
             } finally {
                 IsSaveBusy = false;
             }
+        }
+
+        private async void SaveCustomerMapping() {
+            if (GetCustomerMappingLst != null && GetCustomerMappingLst.Where(r => r.wCustomerRID != r.wMappingCustRID && (r.RecordState == "I" || r.RecordState == "D")).Count() > 0) {
+                GetCustomerMappingByCustRIDResult[] _lst = (from o in GetCustomerMappingLst
+                                                            where o.wCustomerRID != o.wMappingCustRID && (o.RecordState == "I" || o.RecordState == "D")
+                                                            select new GetCustomerMappingByCustRIDResult {
+                                                                RowID = o.RowID,
+                                                                wCustomerRID = o.wCustomerRID,
+                                                                wMappingCustRID = o.wMappingCustRID,
+                                                                wUpdBy = o.wUpdBy,
+                                                                wUpdDt = o.wUpdDt,
+                                                                RecordState = o.RecordState
+                                                            }).ToArray();
+
+                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = _lst, bMainCompNo = LoginInfo.wCompNo };
+                try {
+                    IsSCBusy = true;
+                    OperateDbService.OnlyMsgRp _rp = await __repositoryDb.SetCustomerMapping(_rt);
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    }
+
+                } finally {
+                    IsSCBusy = false;
+                }
+            }
+
         }
 
         private byte[] GetUploadResize(byte[] pImageArray, int pWidth, int pHeight, double pMaxSize = ConstantString.IMAGERESOLUTION) {
@@ -767,6 +904,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 case "OPERATETRANLST":
                     IsShowOperateTranLstStatus = !IsShowOperateTranLstStatus;
                     break;
+                case "CUSTMAPPING":
+                    IsShowCustMapping = !IsShowCustMapping;
+                    break;
+
             }
         }
 
@@ -783,6 +924,83 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
 
         }
+
+        private void OnSelectSimilarCustCommand(object o) {
+            if (o != null && o is OpIdentifyFaceCustModel) {
+                OpIdentifyFaceCustModel _model = (OpIdentifyFaceCustModel)o;
+                if (GetCustomerMappingLst != null && GetCustomerMappingLst.Where(r => r.wMappingCustRID == _model.wCustomerRID).Count() > 0) {
+                    if (GetCustomerMappingLst.Where(r => r.wMappingCustRID == _model.wCustomerRID && r.RecordState != "D").Count() > 0) {
+                        ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
+                    } else {
+                        GetCustomerMappingLst.Where(r => r.wMappingCustRID == _model.wCustomerRID && r.RecordState == "D").ToList().ForEach(r => r.IsShowBtnDelSimilarCust = true);
+                        GetCustomerMappingLst.Where(r => r.wMappingCustRID == _model.wCustomerRID && r.RecordState == "D").ToList().ForEach(r => r.RecordState = "U");
+                    }
+
+                } else {
+                    if (GetCustomerMappingLst == null) {
+                        GetCustomerMappingLst = new DataList<GetCustomerMappingByCustRIDResult>();
+                    }
+                    GetCustomerMappingLst.Add(new GetCustomerMappingByCustRIDResult() {
+                        RowID = 0,
+                        wCustomerRID = OperateTranDtl.wCustomerRID ?? 0,
+                        wMappingCustRID = _model.wCustomerRID,
+                        wMappingAgentCode = _model.wAgentCode,
+                        wMappingAgentCodeIn = _model.wAgentCodeIn,
+                        wMappingAgentCName = _model.wAgentCodeIn,
+                        wMappingAgentCode_Display = _model.wAgentCode_Display,
+                        wMappingBlackListRemark = _model.wBlackListRemark,
+                        wMappingCustCName = _model.wCustCName,
+                        wMappingIsBlackList = _model.wIsBlackList,
+                        wMappingNickName = _model.wCustNickName,
+                        RecordState = "I",
+                        wUpdBy = LoginInfo.wUserRid ?? 0
+                    });
+
+
+                }
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wCustomerRID).ToList().ForEach(r => r.wIsSelected = false);
+                }
+
+
+
+            }
+        }
+
+        private void OnDelSimilarCustCommand(object o) {
+            if (o != null && o is GetCustomerMappingByCustRIDResult) {
+                GetCustomerMappingByCustRIDResult _model = (GetCustomerMappingByCustRIDResult)o;
+                if (_model.RowID > 0) {
+                    _model.RecordState = "D";
+                    _model.IsShowBtnDelSimilarCust = false;
+                } else {
+                    if (GetCustomerMappingLst != null) {
+                        GetCustomerMappingLst.Remove(_model);
+                    }
+
+                }
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wMappingCustRID).ToList().ForEach(r => r.wIsSelected = true);
+                }
+
+
+
+            }
+        }
+
+        private void OnResetSimilarCustCommand(object o) {
+            if (o != null && o is GetCustomerMappingByCustRIDResult) {
+                GetCustomerMappingByCustRIDResult _model = (GetCustomerMappingByCustRIDResult)o;
+                _model.RecordState = _model.RowID == 0 ? "I" : "U";
+                _model.IsShowBtnDelSimilarCust = true;
+
+                if (OpIdentifyFaceCustModelLst != null && OpIdentifyFaceCustModelLst.Count() > 0) {
+                    OpIdentifyFaceCustModelLst.Where(r => r.wCustomerRID == _model.wMappingCustRID).ToList().ForEach(r => r.wIsSelected = false);
+                }
+
+            }
+        }
+
         #endregion
     }
 }

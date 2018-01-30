@@ -947,6 +947,8 @@
     <Compile Include="ResponseModels\Master\SetTeamRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamTargetSetRp.cs" />
     <Compile Include="ResponseModels\OperateDb\ActionOperateRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetCustomerMappingLstRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetCustomerMappingByCustRIDRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateCustPhotoByDocumentRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranComp_ResendRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranDtlCapitalRp.cs" />

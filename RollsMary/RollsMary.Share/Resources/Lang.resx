@@ -25813,4 +25813,10 @@
   <data name="txtTelbRecord" xml:space="preserve">
     <value>電投紀錄</value>
   </data>
+    <data name="global_msgInfoSimilarCustBlackList" xml:space="preserve">
+    <value>該客人: {0} 於戶口: {1} 客人: {2} 為黑名單</value>
+  </data>
+  <data name="txtSimilarCustMappingInfo" xml:space="preserve">
+    <value>關聯相似客人</value>
+  </data>
 </root>

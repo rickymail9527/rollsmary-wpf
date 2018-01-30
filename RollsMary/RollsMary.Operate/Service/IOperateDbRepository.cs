@@ -107,5 +107,10 @@ namespace RollsMary.Operate.Service {
         Task<GetOperateCustPhotoByDocumentRp> GetOperateCustPhotoByDocument(GetOperateCustPhotoByDocumentRt pRt);
 
         Task<OnlyMsgRp> SetOperateTranCustFace(SetOperateTranCustFaceRt pRt);
+        Task<GetCustomerMappingByCustRIDRp> GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt);
+
+        Task<GetCustomerMappingLstRp> GetCustomerMappingLst(GetCustomerMappingLstRt pRt);
+        Task<OnlyMsgRp> SetCustomerMapping(SetCustomerMappingRt pRt);
+
     }
 }
