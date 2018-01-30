@@ -99,8 +99,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieIOURtnRatioVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtIOURtnRatio,
                         ColorOptList = MDCharIOURtnRatioColorOptLst.OptionsColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

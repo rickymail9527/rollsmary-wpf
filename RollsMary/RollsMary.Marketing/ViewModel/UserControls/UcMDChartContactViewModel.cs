@@ -71,6 +71,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaContactAgentCntVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_CurrMthAgentMeetUp,
                         ColorOptList = MDChartContactColorOptLst.OptionsColor,
+                        ChartHeight = 450,
+                        ChartWidth = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -90,6 +92,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAreaContactTypeAgentCntVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_ContactTypeAgentCnt,
                         ColorOptList = MDChartContactColorOptLst.OptionsColor,
+                        ChartHeight = 450,
+                        ChartWidth = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
 
@@ -110,6 +114,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartTitle = Lang.txtMDChartGroupType_ContactTypeCnt,
                         ColorOptList = MDChartContactColorOptLst.OptionsContactTypeColor,
                         AxisXTitle = null,
+                        ChartHeight = 400,
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
 
                     };
@@ -129,6 +134,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 if (_UcChartXYBarAgentComplaintCntVM == null) {
                     _UcChartXYBarAgentComplaintCntVM = new UcChartXYStackedBarViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AgentComplaintCnt,
+                        ChartHeight = 400,
+                        ChartWidth = 450,
                         ColorOptList = MDChartContactColorOptLst.OptionsComplaintColor
 
                     };
