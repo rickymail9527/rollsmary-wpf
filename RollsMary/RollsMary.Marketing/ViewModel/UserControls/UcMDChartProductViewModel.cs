@@ -85,7 +85,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             //Load Detail
             if (pGroupType != "PRODUCT") {
                 LoadDetail(pGroupType);
-                UcChartPieProductVM.ViewPieCommand.Execute(UcChartPieProductVM.PieDataList.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
+                UcChartPieProductVM.ViewPieCommand.Execute(UcChartPieProductVM.PieDataList?.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
             }
         }
 
@@ -113,11 +113,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 GetMD_AgentDataAnalysis_V2_ProductRp _u = await __repository.GetMD_AgentDataAnalysis_V2_ProductAsync(__request);
                 ResultList = new List<GetMD_AgentDataAnalysisV2Result>();
                 if (_u.msg == "OK" && _u.wLst != null) {
-                    _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));
-                    LoadChartPieData(ResultList, MDChartGroupType.TotalRolling);
+                    _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysisV2Result>()));                   
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
                 }
+				 LoadChartPieData(ResultList, MDChartGroupType.TotalRolling);
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {

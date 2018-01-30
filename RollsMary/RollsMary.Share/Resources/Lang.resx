@@ -22654,6 +22654,27 @@
     <value>電投轉碼
 (本月)</value>
   </data>
+  <data name="txtCashRolling" xml:space="preserve">
+    <value>現金轉碼</value>
+  </data>
+  <data name="txtMRolling" xml:space="preserve">
+    <value>M轉碼</value>
+  </data>
+  <data name="txtCNYRolling" xml:space="preserve">
+    <value>人民幣轉碼</value>
+  </data>
+  <data name="txtOPRolling" xml:space="preserve">
+    <value>營運轉碼</value>
+  </data>
+  <data name="txtForeignAreaRolling" xml:space="preserve">
+    <value>海外廳轉碼</value>
+  </data>
+  <data name="txtOverseaRolling" xml:space="preserve">
+    <value>海外點轉碼</value>
+  </data>
+  <data name="txtTelbRolling" xml:space="preserve">
+    <value>電投轉碼</value>
+  </data>
   <data name="txtWinLossCurrMonth" xml:space="preserve">
     <value>上下數 (本月)</value>
   </data>

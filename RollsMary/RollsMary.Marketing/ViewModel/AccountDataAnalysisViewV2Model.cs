@@ -682,6 +682,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartAccountStructureVM.VisActive = true;
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAccountStructureVM.LoadData();
+
+            IsMeetingOrDinner = true;
         }
 
         private void LoadAgentChange() {

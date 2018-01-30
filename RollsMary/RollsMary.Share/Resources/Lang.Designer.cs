@@ -20024,6 +20024,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金轉碼.
+        /// </summary>
+        public static string txtCashRolling {
+            get {
+                return ResourceManager.GetString("txtCashRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金轉碼
         ///(本月).
         /// </summary>
@@ -25882,6 +25891,15 @@ namespace RollsMary.Share.Resources {
         public static string txtForeignAirTicketRebate {
             get {
                 return ResourceManager.GetString("txtForeignAirTicketRebate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 海外廳轉碼.
+        /// </summary>
+        public static string txtForeignAreaRolling {
+            get {
+                return ResourceManager.GetString("txtForeignAreaRolling", resourceCulture);
             }
         }
         
@@ -32916,6 +32934,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to M轉碼.
+        /// </summary>
+        public static string txtMRolling {
+            get {
+                return ResourceManager.GetString("txtMRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to M轉碼 
         ///(本月).
         /// </summary>
@@ -34816,6 +34843,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 營運轉碼.
+        /// </summary>
+        public static string txtOPRolling {
+            get {
+                return ResourceManager.GetString("txtOPRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運轉碼
         ///(本月).
         /// </summary>
@@ -35263,6 +35299,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOverSea {
             get {
                 return ResourceManager.GetString("txtOverSea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 海外點轉碼.
+        /// </summary>
+        public static string txtOverseaRolling {
+            get {
+                return ResourceManager.GetString("txtOverseaRolling", resourceCulture);
             }
         }
         
@@ -45488,6 +45533,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTelbReservationDateTime {
             get {
                 return ResourceManager.GetString("txtTelbReservationDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 電投轉碼.
+        /// </summary>
+        public static string txtTelbRolling {
+            get {
+                return ResourceManager.GetString("txtTelbRolling", resourceCulture);
             }
         }
         
