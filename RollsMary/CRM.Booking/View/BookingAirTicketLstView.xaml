@@ -71,7 +71,7 @@
                             <!--  預訂編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
                             <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數服務櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
                             <!--  使用戶口  -->
@@ -128,7 +128,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
                             <!--  第二程/回程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wSecondTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQuerySecondTakeOffDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSecondTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQuerySecondTakeOffDt}" />
                             <!--  第二程/回程航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wSecondDepartFlightNo}" Header="{x:Static lang:Lang.txtQuerySecondDepartFlightNo}" />
                             <!--  航機  -->
