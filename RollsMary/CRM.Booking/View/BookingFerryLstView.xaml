@@ -90,7 +90,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitDt}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"

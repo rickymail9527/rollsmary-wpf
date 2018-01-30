@@ -74,7 +74,7 @@
                             <!--  預訂編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryRefNo}" />
                             <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
                             <!--  要求場館  -->
@@ -106,7 +106,7 @@
                             <!--  餐廳名稱  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRestName}" Header="{x:Static lang:Lang.txtQueryRestName}" />
                             <!--  餐廳日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryBookingDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wBookingDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryBookingDt}" />
                             <!--  包房/大廳  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDiningArea, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DINING_AREA'}" Header="{x:Static lang:Lang.txtQueryDiningArea}" />
                             <!--  客人數目  -->
