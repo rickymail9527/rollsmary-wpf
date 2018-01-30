@@ -1482,7 +1482,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsUpdate = false;
                 UcStrCounterAndAccountVM.LoadData(false);
                 UcStrCounterAndAccountVM.IsDebitAgentEnabled = false;
-                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wDebitDate = DateTime.Now.Date;
                 UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                 IsEnableDeptArrDateTime = true;
                 ServiceLangNameText = "";
@@ -1495,7 +1495,7 @@ namespace CRM.Booking.ViewModel {
             // hide agency list
             CanShowAgencyList = false;
             IsGridEnable = true;
-            UCDebitDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
 
             ActionBookingPrivatePlaneResultData = new ActionBookingPrivatePlaneRt() { bIp = LoginInfo.wCurrentIp };
             ActionBookingPrivatePlaneResultData.pBookingResult = new BookingService.SetBookingResult();

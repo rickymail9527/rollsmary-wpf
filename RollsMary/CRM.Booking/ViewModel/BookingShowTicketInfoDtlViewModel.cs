@@ -1519,7 +1519,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.IsCancelVisible = true;
             UCDebitDateVM.IsCancelDebitVisible = true;
             UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
-            UCDebitDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             UCDebitDateVM.IsCancelReasonEnable = true;
             UCDebitDateVM.Status = Status;
             BookingShowTicketResultData.wBookingStatus = Status;

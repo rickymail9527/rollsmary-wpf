@@ -686,6 +686,9 @@ namespace CRM.Booking.ViewModel {
                 if (_response.msg == "OK" && _response.wRecordCount > 0) {
                     HotelChangeDateCheckInByBookingRoomIdResultData = _response.wLst.FirstOrDefault();
 
+                    if (IsEnbleAllInfo)
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate = DateTime.Now.Date;
+
                     // For SMS Checking
                     __HotelChangeDateCheckInByBookingRoomIdResultOriData = new GetHotelChangeDateCheckInByBookingRoomIdResult();
 

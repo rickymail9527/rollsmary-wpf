@@ -2193,7 +2193,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             SetPassangerStatus();
             UcDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
-            UcDebitDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
+            UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             //if (ActionBookingTravelPackageResultData != null && ActionBookingTravelPackageResultData.pBookingTravelPackageResult != null)
             //    LockUnLockFields(ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus);
             UcDebitDateVM.IsCancelVisible = true;

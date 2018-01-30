@@ -791,7 +791,7 @@ namespace CRM.Booking.ViewModel {
                     if (!RoomBookingDetailsResultData.wCancelDt.HasValue)
                         RoomBookingDetailsResultData.wCancelDt = RollsMary.Share.Utils.Now;
                     if (Status == "RF") {
-                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                         UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                     }
                     UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
@@ -3709,7 +3709,7 @@ namespace CRM.Booking.ViewModel {
             if (Status == "CL" || Status == "RF") {
                 UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
                 if (Status == "RF") {
-                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                     UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                 }
             }

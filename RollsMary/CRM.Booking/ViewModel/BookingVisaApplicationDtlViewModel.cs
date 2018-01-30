@@ -1210,10 +1210,8 @@ namespace CRM.Booking.ViewModel {
             UcBookingDateVM.IsExpenseDateEnable = true;
             UcBookingDateVM.IsCancelVisible = true;
             UcBookingDateVM.IsCancelDebitVisible = true;
-            UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
-            UcBookingDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
             UcBookingDateVM.IsCancelReasonEnable = true;
-            UcBookingDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wCancelDebitDate = DateTime.Now.Date;
             UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
             StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "RF");
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "RF";

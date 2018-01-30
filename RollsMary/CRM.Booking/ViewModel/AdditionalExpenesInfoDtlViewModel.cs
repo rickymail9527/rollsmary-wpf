@@ -611,7 +611,7 @@ namespace CRM.Booking.ViewModel {
                     UcAdditionalExpensesDtlVM.ExpenseStatusId = "RF";
                     UcAdditionalExpensesDtlVM.AdditionalExpensesModel.pAdditionalExpensesDetails.wStatusName = "Refunded";
                     UcAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
-                    UcAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date.AddHours(12);
+                    UcAdditionalExpensesDtlVM.UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
                     ActionAdditionalExpensesResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
                     UcAdditionalExpensesDtlVM.IsEnable = true;
                     BookingResultData.wCancelBy = (long)LoginInfo.wUserRid;

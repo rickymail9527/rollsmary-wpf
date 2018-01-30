@@ -4143,7 +4143,7 @@ namespace CRM.Booking.ViewModel {
             StatusName = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "RF";
             UCDebitDateVM.Status = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
             UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
-            UCDebitDateVM.wCancelDebitDate = RollsMary.Share.Utils.Now;
+            UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             //if (ActionBookingHelicopterResultData != null && ActionBookingHelicopterResultData.pBookingHeliResult != null)
             //    LockUnLockFields(ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus);
             UCDebitDateVM.IsCancelVisible = true;
