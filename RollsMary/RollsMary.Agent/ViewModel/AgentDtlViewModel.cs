@@ -1253,9 +1253,14 @@ namespace RollsMary.Agent.ViewModel {
 
         private List<Option> __agentAccountTypeLst;
         public List<Option> AgentAccountTypeLst {
-            get { return __agentAccountTypeLst; }
-            set {
-                Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return __agentAccountTypeLst; }
+            //set {
+            //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
+            //}
+            get {
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
             }
         }
 
@@ -1697,7 +1702,10 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public bool IsEnableAccountType {
-            get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
+            get { return true; }
         }
 
         #region ICommand
@@ -2814,7 +2822,8 @@ namespace RollsMary.Agent.ViewModel {
                     wUpLvlAgentCodeIn = UpLvAgent.wAgentCodeIn,
                     wAgentLevel = __thisLv,
                     wRelateAgentCodeIn = "",
-                    wAccountType = "G01",
+                    wAccountType = "1",
+                    //wAccountType = "G01",
                     wStoreLock = 'N',
                     wStoreNegative = 'N',
                     wStoreNoInt = "N",
@@ -2890,7 +2899,9 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 AgentDtlResult.wEliteMember = "";
-                AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
                 LoadLookup();
 
                 IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mSysTableModel>(SysInfo.mSysTable.Where(x => x.wItemCode == "CHK_AGENTCODE_V" && x.wValue == "Y"));
@@ -4740,21 +4751,25 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAgentType_Agent_SelectionChangedCommand() {
-            if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
-                LoadAgentAccountTypeLst();
-            }
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
+            //    LoadAgentAccountTypeLst();
+            //}
         }
 
         private void LoadAgentAccountTypeLst() {
-            if (IsShareAgent) {
-                AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
-            } else {
-                AgentAccountTypeLst = AgentDtlResult.wAgentType == "AGENT" ? Share.Global.OptionLst.AgentAccountTypeLst.AgentOptions : Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
-            }
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (IsShareAgent) {
+            //    AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
+            //} else {
+            //    AgentAccountTypeLst = AgentDtlResult.wAgentType == "AGENT" ? Share.Global.OptionLst.AgentAccountTypeLst.AgentOptions : Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
+            //}
 
-            if (!AgentAccountTypeLst.Any(x => x.Key == AgentDtlResult.wAccountType)) {
-                AgentDtlResult.wAccountType = string.Empty;
-            }
+            //if (!AgentAccountTypeLst.Any(x => x.Key == AgentDtlResult.wAccountType)) {
+            //    AgentDtlResult.wAccountType = string.Empty;
+            //}
         }
 
         #endregion Function
