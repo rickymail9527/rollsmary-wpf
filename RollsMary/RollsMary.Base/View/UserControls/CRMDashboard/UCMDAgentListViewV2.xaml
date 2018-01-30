@@ -160,7 +160,7 @@
                         </StackPanel>
                         <DataGrid
                             
-                            Height="500"
+                            Height="430"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"

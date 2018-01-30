@@ -78,13 +78,28 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public async void LoadData(string pGroupType) {
+        public async Task LoadData(string pGroupType, List<string> agentList = null) {
             await LoadLocation();
             //Load Detail
             if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper()) {
                 LoadDetail(pGroupType);
                 UcChartPieLocationSummaryVM.ViewPieCommand.Execute(UcChartPieLocationSummaryVM.PieDataList?.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
             }
+        }
+
+        public async Task<string> LoadDataAsync(string pGroupType, List<string> agentList = null) {
+            string result = "";
+            await LoadLocation();
+            if (agentList != null) {
+                UcChartPieLocationSummaryVM.PieDataList.ForEach(x => agentList.AddRange(x.wGroupAgentList.Split(',').ToList()));
+                agentList = agentList.Distinct().ToList();
+                foreach (var item in agentList) {
+                    if (!string.IsNullOrEmpty(result))
+                        result += ",";
+                    result += item;
+                }
+            }
+            return result;
         }
 
         public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {
@@ -152,6 +167,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadDetail(string pType) {
             if (ResultList == null || ResultList.Count() <= 0)
+                return;
+            if (!ResultList.Where(p => p.wGroupCode == pType).Any())
                 return;
 
             VisDetail = true;

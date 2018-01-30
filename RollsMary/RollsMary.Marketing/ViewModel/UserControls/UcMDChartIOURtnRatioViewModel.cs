@@ -7,7 +7,6 @@ using RollsMary.Marketing.Model;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
-using RollsMary.Share.Models.Chart;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
@@ -148,7 +147,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     LoadBarCharList(IOURtnRatioDataLst);
 
                 } else {
-                    ShowMessage(DialogType.Caution, Lang.txtNoData );
+                    ShowMessage(DialogType.Caution, Lang.txtNoData);
+
+                    LoadPieCharList(null);
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -183,55 +184,96 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private void LoadPieCharList(GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioResult pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
+
             if (pList == null) {
-                pList = new GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioResult();
+
+
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "TtlIOU",
+                    wGroupName = Lang.txtNewCreditM,
+                    wGroupAmtHKD = 0,
+                    wGroupAgentCnt = 0,
+                    wGroupPercent = 0
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "TtlRTN",
+                    wGroupName = Lang.txtcurMthRtnM,
+                    wGroupAmtHKD = 0,
+                    wGroupAgentCnt = 0,
+                    wGroupPercent = 0
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "wTtlRealOutStanding_OD",
+                    wGroupName = Lang.global_optMarker_M,
+                    wGroupAmtHKD = 0,
+                    wGroupAgentCnt = 0,
+                    wGroupPercent = 0
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "wTtlRealOutStanding_NOOD",
+                    wGroupName = Lang.txtNonExpiredMarker,
+                    wGroupAmtHKD = 0,
+                    wGroupAgentCnt = 0,
+                    wGroupPercent = 0,
+
+                });
+            } else {
+                decimal _TotalCnt = (pList.wIOUAgentCnt ?? 0) + (pList.wNOODAgentCnt ?? 0) + (pList.wODAgentCnt ?? 0) + (pList.wRtnAgentCnt ?? 0);
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "TtlIOU",
+                    wGroupName = Lang.txtNewCreditM,
+                    wGroupAmtHKD = pList.wTtlIOU,
+                    wGroupAgentCnt = pList.wIOUAgentCnt,
+                    wGroupPercent = (_TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0) * 100
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "TtlRTN",
+                    wGroupName = Lang.txtcurMthRtnM,
+                    wGroupAmtHKD = pList.wTtlRTN,
+                    wGroupAgentCnt = pList.wRtnAgentCnt,
+                    wGroupPercent = (_TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0) * 100
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "wTtlRealOutStanding_OD",
+                    wGroupName = Lang.global_optMarker_M,
+                    wGroupAmtHKD = pList.wTtlRealOutStanding_OD,
+                    wGroupAgentCnt = pList.wODAgentCnt,
+                    wGroupPercent = (_TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0) * 100
+
+                });
+
+                _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                    wGroupType = "IOURtnRatio",
+                    wGroupCode = "wTtlRealOutStanding_NOOD",
+                    wGroupName = Lang.txtNonExpiredMarker,
+                    wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD,
+                    wGroupAgentCnt = pList.wNOODAgentCnt,
+                    wGroupPercent = (_TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0) * 100
+
+                });
             }
-            decimal _TotalCnt = (pList.wIOUAgentCnt ?? 0) + (pList.wNOODAgentCnt ?? 0) + (pList.wODAgentCnt ?? 0) + (pList.wRtnAgentCnt ?? 0);
 
-
-            _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
-                wGroupType = "IOURtnRatio",
-                wGroupCode = "TtlIOU",
-                wGroupName = Lang.txtNewCreditM,
-                wGroupAmtHKD = pList.wTtlIOU,
-                wGroupAgentCnt = pList.wIOUAgentCnt,
-                wGroupPercent = (_TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0) * 100
-
-            });
-
-            _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
-                wGroupType = "IOURtnRatio",
-                wGroupCode = "TtlRTN",
-                wGroupName = Lang.txtcurMthRtnM,
-                wGroupAmtHKD = pList.wTtlRTN,
-                wGroupAgentCnt = pList.wRtnAgentCnt,
-                wGroupPercent = (_TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0) * 100
-
-            });
-
-            _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
-                wGroupType = "IOURtnRatio",
-                wGroupCode = "wTtlRealOutStanding_OD",
-                wGroupName = Lang.global_optMarker_M,
-                wGroupAmtHKD = pList.wTtlRealOutStanding_OD,
-                wGroupAgentCnt = pList.wODAgentCnt,
-                wGroupPercent = (_TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0) * 100
-
-            });
-
-            _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
-                wGroupType = "IOURtnRatio",
-                wGroupCode = "wTtlRealOutStanding_NOOD",
-                wGroupName = Lang.txtNonExpiredMarker,
-                wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD,
-                wGroupAgentCnt = pList.wNOODAgentCnt,
-                wGroupPercent = (_TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0) * 100
-
-            });
-
-            List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.IOURtnRatio, MDChartGroupPercentBy.GroupAgentCnt, true);
-            UcChartPieIOURtnRatioVM.ChartTitle = string.Format("{0} ({1})", Lang.txtIOURtnRatio, pList.wYearMth.Substring(0, 4) + "-" + pList.wYearMth.Substring(4, 2));
-            UcChartPieIOURtnRatioVM.PieDataList = _DataList;
+            //List<ChartPieModel> _DataList = 
+            if (pList != null) UcChartPieIOURtnRatioVM.ChartTitle = string.Format("{0} ({1})", Lang.txtIOURtnRatio, pList.wYearMth.Substring(0, 4) + "-" + pList.wYearMth.Substring(4, 2));
+            UcChartPieIOURtnRatioVM.PieDataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.IOURtnRatio, MDChartGroupPercentBy.GroupAgentCnt, true); ;
 
 
         }

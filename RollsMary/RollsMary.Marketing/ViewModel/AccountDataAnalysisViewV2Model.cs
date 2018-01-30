@@ -284,7 +284,6 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcMDChartTopInfoVM = new UcMDChartTopInfoV2ViewModel() { };
                     _UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
                     _UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
-
                 }
                 return _UcMDChartTopInfoVM;
             }
@@ -741,7 +740,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDTeamMemberListVM.SearchLstCommand.Execute(null);
         }
 
-        private void LoadLocation(string pGroupType) {
+        private async void LoadLocation(string pGroupType) {
 
             VisLocation = true;
             VisFirstPage = true;
@@ -750,9 +749,15 @@ namespace RollsMary.Marketing.ViewModel {
 
             UcMDChartLocationVM = new UcMDChartLocationViewModel();
             UcMDChartLocationVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
-            if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper())
+            UCMDAgentListVM.IsBusy = true;
+            if (pGroupType == MDChartGroupType.LocationSummary.ToString().ToUpper()) {
+                List<string> agentList = new List<string>();
+                UCMDAgentListVM.AgentListStr = await UcMDChartLocationVM.LoadDataAsync(pGroupType, agentList);
+            } else {
                 UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
-            UcMDChartLocationVM.LoadData(pGroupType);
+                await UcMDChartLocationVM.LoadData(pGroupType);
+            }
+            UCMDAgentListVM.IsBusy = false;
         }
 
         private void LoadRatio() {
@@ -767,7 +772,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartRatioVM.LoadData();
         }
 
-        private void LoadProduct(string pGroupType) {
+        private async void LoadProduct(string pGroupType) {
 
             VisProduct = true;
             VisFirstPage = true;
@@ -778,7 +783,9 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartProductVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             if (pGroupType != "PRODUCT")
                 UCMDAgentListVM.Title = GetAgentListTitle(pGroupType);
-            UcMDChartProductVM.LoadData(pGroupType);
+            UCMDAgentListVM.IsBusy = true;
+            await UcMDChartProductVM.LoadData(pGroupType);
+            UCMDAgentListVM.IsBusy = false;
         }
 
         private void LoadCredit() {

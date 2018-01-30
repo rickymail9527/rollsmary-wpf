@@ -8014,6 +8014,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wGroupNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupOtherAgentListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wGroupOtherAmtHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8099,6 +8102,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wGroupNameField, value) != true)) {
                     this.wGroupNameField = value;
                     this.RaisePropertyChanged("wGroupName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupOtherAgentList {
+            get {
+                return this.wGroupOtherAgentListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupOtherAgentListField, value) != true)) {
+                    this.wGroupOtherAgentListField = value;
+                    this.RaisePropertyChanged("wGroupOtherAgentList");
                 }
             }
         }
