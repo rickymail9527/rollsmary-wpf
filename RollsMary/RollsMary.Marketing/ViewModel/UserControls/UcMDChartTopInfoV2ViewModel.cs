@@ -466,11 +466,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         public Brush KPIToColor(decimal score) {
             if (score < 75)
-                return new SolidColorBrush(Color.FromRgb(199, 086, 113));// 低於標準 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CE5263"));// 低於標準 顏色
             else if (score < 100)
-                return new SolidColorBrush(Color.FromRgb(253, 193, 078));// 標準 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ffbe54"));// 標準 顏色
             else
-                return new SolidColorBrush(Color.FromRgb(128, 242, 208));// 高於標準、完美、爆數 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#84f2cb"));// 高於標準、完美、爆數 顏色
         }
         #endregion
 
