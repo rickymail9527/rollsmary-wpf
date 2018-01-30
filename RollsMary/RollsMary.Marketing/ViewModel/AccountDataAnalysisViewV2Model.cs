@@ -687,7 +687,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartAccountStructureVM.VisActive = true;
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAccountStructureVM.LoadData();
-
+            UCMDAgentListVM.Title = GetAgentListTitle("ACCOUNTSTRUCTURE");
             IsMeetingOrDinner = true;
         }
 
@@ -893,6 +893,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartPlaceInVM = new UcMDChartPlaceInViewModel();
             UcMDChartPlaceInVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartPlaceInVM.LoadData();
+            UCMDAgentListVM.Title = Lang.txtAgentLst;
+            IsMeetingOrDinner = true;
         }
 
         private void LoadNoOfDays() {
@@ -1034,6 +1036,9 @@ namespace RollsMary.Marketing.ViewModel {
             string _rtn = Lang.txtMDAgentList;
 
             switch (wGroupTypeCode) {
+                case "ACCOUNTSTRUCTURE":
+                    _rtn = Lang.txtAgentLst;
+                    break;
                 case "Account_Main_Structure_SummaryV2_Active":
                     _rtn = Lang.txtAgentList_Active;
                     break;
@@ -1563,12 +1568,11 @@ namespace RollsMary.Marketing.ViewModel {
             VisFirstPage = true;
             VisAchieve = Visibility.Visible;
 
-
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtAchievements;
             UcMDChartAchieveVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
-            //UcMDChartTeamGroupStructureVM.SetRequest(UsrID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role);
             UcMDChartAchieveVM.LoadData();
-            //UcMDChartTeamGroupStructureVM.LoadData();
+            IsMeetingOrDinner = true;
+            UCMDAgentListVM.Title = Lang.txtAgentLst;
         }
 
         private void LoadMarkerChart() {
@@ -1579,6 +1583,8 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.CashTypeIOU;
             UcMDChartMarkerVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartMarkerVM.LoadData();
+            IsMeetingOrDinner = true;
+            UCMDAgentListVM.Title = Lang.txtAgentLst;
         }
 
         private async Task LoadDating() {
@@ -1615,6 +1621,9 @@ namespace RollsMary.Marketing.ViewModel {
             FirstPageName = "(" + (UcMDChartTopInfoVM.UserName ?? "") + ")" + Lang.txtContect;
             UcMDChartContactVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartContactVM.LoadData();
+            IsMeetingOrDinner = true;
+
+            UCMDAgentListVM.Title = Lang.txtAgentLst;
         }
 
         void LoadTrip() {
@@ -1693,8 +1702,6 @@ namespace RollsMary.Marketing.ViewModel {
             IsMeetingOrDinner = IsMember;
 
             IsShowMemberDtl = false;
-
-
 
             UCMDAgentListVM.Title = Lang.txtMDAgentList;
             UcMDTeamListVM.Title = Lang.txtTeamList;
@@ -1902,7 +1909,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             }
 
-            if (IsMember && pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
+            if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
             && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" && pParam.ToString() != "TotalRollingTel")
                 LoadAgentList();
         }
