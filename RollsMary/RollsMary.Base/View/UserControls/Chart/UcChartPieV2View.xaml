@@ -82,7 +82,9 @@
             Width="{Binding ChartWidth}"
             Height="{Binding ChartHeight}"
             BorderThickness="0"           
-            Palette="{Binding PiePalette}">
+            Palette="{Binding PiePalette}"
+            BoundDataChanged="chartControl_BoundDataChanged" >
+            
             <dxc:ChartControl.Diagram>
                 <dxc:SimpleDiagram2D>
                     <dxc:SimpleDiagram2D.Series>
@@ -97,7 +99,8 @@
                             Rotation="{Binding Path=ChartRotation}"
                             SweepDirection="{Binding ChartSweepDirection}"
                             ToolTipEnabled="False"
-                            ValueDataMember="wPercent">
+                            ValueDataMember="wPercent"
+                            >
                             <dxc:PieSeries2D.Label>
                                 <dxc:SeriesLabel
                                     dxc:PieSeries.LabelPosition="Outside"

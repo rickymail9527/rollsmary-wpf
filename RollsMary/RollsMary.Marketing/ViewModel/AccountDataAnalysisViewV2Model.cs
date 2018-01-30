@@ -625,7 +625,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Preload() {
             Task.WaitAll(Task.Run(async () => await GetTeamList())); // GetTeamList MUST RUN FIRST, CAN'T BE ASYNC
-            UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            //UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
             SetOriginalInfo();
             Run_Base_Command(CommandLst.SearchCommand);
             LoadRegisterData();
@@ -1896,7 +1896,8 @@ namespace RollsMary.Marketing.ViewModel {
 
             }
 
-            if (IsMember && pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
+            if (IsMember && pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
+            && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" && pParam.ToString() != "TotalRollingTel")
                 LoadAgentList();
         }
 

@@ -317,7 +317,7 @@ namespace RollsMary.Marketing.Helpers {
                     case MDChartGroupType.TotalRolling:
 
                         _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
-                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0) + _dataList.Sum(s => s.wGroupOtherCnt ?? 0);
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);// + _dataList.Sum(s => s.wGroupOtherCnt ?? 0);
 
                         foreach (MDChartProductSpreadType _item in Enum.GetValues(typeof(MDChartProductSpreadType))) {
                             // if (_item != MDChartLocationSummaryType.None)
@@ -326,7 +326,7 @@ namespace RollsMary.Marketing.Helpers {
 
                         foreach (string Key in _summaryList.Keys) {
                             if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
-                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0) + _summaryList[Key].Sum(s => s.wGroupOtherCnt ?? 0);
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);//+ _summaryList[Key].Sum(s => s.wGroupOtherCnt ?? 0);
                                 _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
                                 _agentList = _agentList + "," + _summaryList[Key].Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
                                 _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
