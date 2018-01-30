@@ -992,8 +992,8 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
-                        Role = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault();
-                        IsMember = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+                        Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
+                        IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
                         TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
                     }
                 } else {
