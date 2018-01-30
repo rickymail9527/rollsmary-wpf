@@ -271,7 +271,7 @@ namespace RollsMary.Marketing.Helpers {
                         }
 
                         foreach (string Key in _summaryList.Keys) {
-                            if (_summaryList[Key] != null) {// && _summaryList[Key].Count() > 0) {
+                            if (_summaryList[Key] != null) {// && _summaryList[IOURtnRatioKey].Count() > 0) {
                                 _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
                                 if (_percentValue > 0) {
                                     _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
@@ -451,10 +451,11 @@ namespace RollsMary.Marketing.Helpers {
 
 
                     case MDChartGroupType.IOURtnRatio:
+                        _totalValue = _dataList.Sum(x => x.wGroupAgentCnt) ?? 0;
                         foreach (var item in _dataList) {
 
                             _pieList.Add(new ChartPieModel() {
-                                wPercent = item.wGroupPercent,
+                                wPercent = _totalValue > 0 ? item.wGroupPercent : 25,
                                 wPointName = item.wGroupName,
                                 wSubDesc = string.Format("{0}" + Environment.NewLine + "{1}," + Environment.NewLine + "{2}{3}",
                                                                                 ((item.wGroupAmtHKD ?? 0) / 100000000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M,
@@ -473,12 +474,13 @@ namespace RollsMary.Marketing.Helpers {
 
                         break;
 
-                    case MDChartGroupType.Dating:
+
                     case MDChartGroupType.Dinner:
+                        _totalValue = _dataList.Sum(x => x.wGroupAgentCnt) ?? 0;
                         foreach (var item in _dataList) {
 
                             _pieList.Add(new ChartPieModel() {
-                                wPercent = item.wGroupPercent,
+                                wPercent = _totalValue > 0 ? item.wGroupPercent : 20,
                                 wPointName = wrapstring(item.wGroupName),
                                 wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
                                     "%",
@@ -489,6 +491,21 @@ namespace RollsMary.Marketing.Helpers {
                             });
 
                         }
+
+                        break;
+                    case MDChartGroupType.Dating:
+
+                        _totalValue = _dataList.Sum(x => x.wGroupAgentCnt) ?? 0;
+                        foreach (var item in _dataList) {
+
+                            _pieList.Add(new ChartPieModel() {
+                                wPercent = _totalValue > 0 ? item.wGroupPercent : 14,
+                                wPointName = wrapstring(item.wGroupName),
+                                wSubDesc = string.Format("{0}{1} , {2}{3}", item.wGroupPercent,
+                                    "%")
+                            });
+                        }
+
 
                         break;
                     case MDChartGroupType.MemberSpread:
