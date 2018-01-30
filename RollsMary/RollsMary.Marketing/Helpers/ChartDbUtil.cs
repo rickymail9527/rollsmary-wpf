@@ -652,7 +652,7 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
-                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
+                                wGroupAgentList = _isV2 ? (s.wGroupOtherAgentList ?? "") : string.Empty
                             }));
                         } else {
                             //bar2
@@ -661,9 +661,7 @@ namespace RollsMary.Marketing.Helpers {
                                 wBarDesc = s.wGroupAgentCnt <= 0 ? string.Format("{0}{1}", s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt) : string.Format("{0}{1} ，{2}{3}", s.wGroupAgentCnt, Lang.txtMDChartGroupOtherCnt_New, s.wGroupOtherCnt, Lang.txtMDChartGroupOtherCnt_AgentCnt),  //e.g.5新 ，2戶
                                 wArgumentDesc = string.Format("{0}", s.wGroupName), //1月
                                 wGroupTypeCode = (s.wGroupCode ?? "").ToUpper(),
-                                wGroupAgentList = _isV2 ? (s.wGroupAgentList ?? "") : string.Empty
-
-
+                                wGroupAgentList = _isV2 ? (s.wGroupOtherAgentList ?? "") : string.Empty
                             }));
                         }
                         break;

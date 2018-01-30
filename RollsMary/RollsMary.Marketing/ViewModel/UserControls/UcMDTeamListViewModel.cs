@@ -71,12 +71,8 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
 
         private ICommand _KPI_Command;
         public ICommand KPICommand {
-            get {
-                if (_KPI_Command == null) {
-                    _KPI_Command = new RelayCommand<object>((param) => OnKPI_Command(param, null));
-                }
-                return _KPI_Command;
-            }
+            get { return _KPI_Command; }
+            set { Set(() => KPICommand, ref _KPI_Command, value); }
         }
 
         private ICommand _Compare_Command;
@@ -373,10 +369,6 @@ namespace RollsMary.Marketing.UserControls.ViewModel {
 
         private void OnCompare_Command(object sender, EventArgs e) {
             OnCompareButtonClick?.Invoke("TeamCompare", e);
-        }
-
-        private void OnKPI_Command(object sender, EventArgs e) {
-            CreatePopup(typeof(View.AccountDataAnalysisV2View), "", new Model.MDPopupModel { pUsrRID = UsrID, pTeamRID = ((GetMDTeamList_MDD_V2Result)sender).wTeamRID ?? 0 }, true, ActionType.NONE, false, true, true);
         }
 
         private void OnCheckedCommand(object obj) {

@@ -290,8 +290,6 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageSize":
                 case "SortParam":
                     DataSetFilter(DataSet_AgentLst_FULL);
-                    if (!string.IsNullOrEmpty(AgentListStr) && DataSet_AgentLst != null)
-                        UcPagerVM.RecordCount = DataSet_AgentLst.Count;
                     break;
             }
         }
@@ -437,17 +435,21 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     sortkey = typeof(GetMDAgentList_MDD_V2Result).GetProperty("wAgentCode_Display");
                 }
 
-                if (Sort.Contains("_Desc")) {
-                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
-                } else {
-                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
-                }
-
                 if (!string.IsNullOrEmpty(AgentListStr) && !IsBusy) {
                     List<String> _agentList = AgentListStr.Split(',').ToList();
-                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst.Where(p => _agentList.Contains(p.wAgentCodeIn)));
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(pDataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
+                } else {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst_FULL);
                 }
 
+                UcPagerVM.RecordCount = DataSet_AgentLst.Count;
+
+                if (Sort.Contains("_Desc")) {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                } else {
+                    DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                }
+                                
                 SelectedDataSetAgent = DataSet_AgentLst.FirstOrDefault();
             }
         }
