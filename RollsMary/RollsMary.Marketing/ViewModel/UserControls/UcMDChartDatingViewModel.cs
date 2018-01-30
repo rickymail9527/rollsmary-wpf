@@ -49,7 +49,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisXTitle = "(" + Lang.txtDatingType + ")",
                         AxisYTitle = "(" + "戶口數" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
-                        ChartWidth = 650,
+                        ChartWidth = 800,
                         ChartHeight = 450
                     };
                 }
