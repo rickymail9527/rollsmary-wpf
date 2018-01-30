@@ -282,6 +282,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UcMDChartTopInfoVM == null) {
                     _UcMDChartTopInfoVM = new UcMDChartTopInfoV2ViewModel() { };
+                    _UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
                     _UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
                 }
                 return _UcMDChartTopInfoVM;
@@ -686,6 +687,8 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartAccountStructureVM.VisActive = true;
             UcMDChartAccountStructureVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
             UcMDChartAccountStructureVM.LoadData();
+
+            IsMeetingOrDinner = true;
         }
 
         private void LoadAgentChange() {
@@ -987,6 +990,8 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
                         TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
+                        Role = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault();
+                        IsMember = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

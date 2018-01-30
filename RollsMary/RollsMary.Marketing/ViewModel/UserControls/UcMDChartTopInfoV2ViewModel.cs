@@ -466,11 +466,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         public Brush KPIToColor(decimal score) {
             if (score < 75)
-                return new SolidColorBrush(Color.FromRgb(199, 086, 113));// 低於標準 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CE5263"));// 低於標準 顏色
             else if (score < 100)
-                return new SolidColorBrush(Color.FromRgb(253, 193, 078));// 標準 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ffbe54"));// 標準 顏色
             else
-                return new SolidColorBrush(Color.FromRgb(128, 242, 208));// 高於標準、完美、爆數 顏色
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#84f2cb"));// 高於標準、完美、爆數 顏色
         }
         #endregion
 
@@ -896,25 +896,25 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             try {
                 this.IsBusy = true;
                 var ManageInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoAsync(_rt);
-                ManagerCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ManagerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                TotalAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                ActiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                BlackListCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                InactiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InactiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                ManagerCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ManagerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                TeamCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TeamCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                TotalAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                ActiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                BlackListCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                InactiveCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InactiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 if (ManageInfoLst.wLst.Where(x => x.wGroupType == "AgentGroup").Any()) {
-                    AgentGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    AgentGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    AgentGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    AgentGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    AgentGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    AgentGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    AgentGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    AgentGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    AgentGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    AgentGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.AgentGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 }
                 if (ManageInfoLst.wLst.Where(x => x.wGroupType == "PlayerGroup").Any()) {
-                    PlayerGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    PlayerGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    PlayerGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    PlayerGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
-                    PlayerGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault().Value;
+                    PlayerGroup = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroup.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    PlayerGroupWithAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    PlayerGroupWithMemberCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupWithMemberCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    PlayerGroupNewAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupNewAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
+                    PlayerGroupFlowAgentCnt = ManageInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.PlayerGroupFlowAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0;
                 }
 
             } catch (System.Exception _ex) {
