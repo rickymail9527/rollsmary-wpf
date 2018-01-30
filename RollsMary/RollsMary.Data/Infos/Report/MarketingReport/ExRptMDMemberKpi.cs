@@ -13,18 +13,19 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
         public byte[] ExportExcelReport() {
 
-            long? pUsrRid = Convert.ToInt64(__valCollect["pUsrRid"].ToString());
+            //long? pUsrRid = Convert.ToInt64(__valCollect["pUsrRid"].ToString());
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
-            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
-            string pRole = __valCollect["pRole"].ToString();
-            long? pTeamRID = Convert.ToInt64(__valCollect["pTeamRID"].ToString());
+            //if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            //string pRole = __valCollect["pRole"].ToString();
+            //long? pTeamRID = Convert.ToInt64(__valCollect["pTeamRID"].ToString());
 
             if (pFDate == null || pTDate == null)
                 return __streamArr; ;
 
             try {
                 ReportInfo _info = new ReportInfo();
-                var _memKpiLst = _info.GetRptMDKPI(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID);
+                //var _memKpiLst = _info.GetRptMDKPI(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID);
+                var _memKpiLst = _info.GetRptMDKPI(0, pYearMth, "", "", 0);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMemberKpi.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAgentInfo.xlsx");
                 __excel = ExcelFile.Load(_templatePath);

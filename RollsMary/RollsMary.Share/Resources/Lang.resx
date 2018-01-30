@@ -25522,4 +25522,40 @@
   <data name="txtCreditRollingMulti" xml:space="preserve">
     <value>批額轉碼倍數</value>
   </data>
+  <data name="txtDatingRolling12Mths" xml:space="preserve">
+    <value>戶口列表 - 有轉碼超過12個月從沒約見</value>
+  </data>
+  <data name="txtDatingCurMthNewCreditNComms" xml:space="preserve">
+    <value>戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼</value>
+  </data>
+  <data name="txtDatingCredit60DaysNoRolling" xml:space="preserve">
+    <value>戶口列表 - 批額戶口60天無轉碼約見</value>
+  </data>
+  <data name="txtDatingCredit3MthsLt5" xml:space="preserve">
+    <value>戶口列表 - 批額戶口連續三個月不達5倍約見</value>
+  </data>
+  <data name="txtDatingCredit500M" xml:space="preserve">
+    <value>戶口列表 - 批額500以上12個月內或從沒約見</value>
+  </data>
+  <data name="txtNewCredit3MthsLt5" xml:space="preserve">
+    <value>戶口列表 - 新批額後三個月從未達5倍約見</value>
+  </data>
+  <data name="txtFallRolling3Mths" xml:space="preserve">
+    <value>戶口列表 - 連續三個月轉碼下跌約見</value>
+  </data>
+  <data name="txtRolling100M" xml:space="preserve">
+    <value>戶口列表 - 超過6個月轉碼過從沒飯局</value>
+  </data>
+  <data name="txtCreditOver20M" xml:space="preserve">
+    <value>戶口列表 - 超過2000萬批額從沒飯局</value>
+  </data>
+  <data name="txtRiseRolling200M" xml:space="preserve">
+    <value>戶口列表 - 過2億轉碼連升三個月飯局</value>
+  </data>
+  <data name="txtRiseWinLoss10M" xml:space="preserve">
+    <value>戶口列表 - 過千萬殺數連升三個月飯局</value>
+  </data>
+  <data name="txtCurMthWinLossNRollingRank" xml:space="preserve">
+    <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局</value>
+  </data>
 </root>
