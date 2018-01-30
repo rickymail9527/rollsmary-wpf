@@ -1063,6 +1063,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtAgentList_Active;
                     break;
                 case "Account_Main_Structure_SummaryV2_Inactive":
+                case "AccountMainStructureV2_Inactive_INACTIVE":
                     _rtn = Lang.txtAgentList_Inactive;
                     break;
                 case "Account_Main_Structure_SummaryV2_BlackList":
@@ -1095,7 +1096,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AccountMainStructureV2_Active_INACTIVE":
                     _rtn = Lang.txtAgentList_Inactive;
                     break;
-                case "AccountMainStructureV2_Active_INACTIVE_NORETURN":
+                case "AccountMainStructureV2_Inactive_INACTIVE_NORETURN":
                     _rtn = Lang.txtAgentList_Inactive_NoReturn;
                     break;
                 case "AgentChange_NEWAGENT":
@@ -1573,9 +1574,45 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AGENTCOMPLAINTCNT_12":
                     _rtn = Lang.txtMDChartGroupType_AgentComplaintCnt + "-" + Lang.txtDecember;
                     break;
+                case "DatingRolling12Mths":
+                    _rtn = Lang.txtDatingRolling12Mths;
+                    break;
+                case "DatingCurMthNewCreditNComms":
+                    _rtn = Lang.txtDatingCurMthNewCreditNComms;
+                    break;
+                case "DatingCredit60DaysNoRolling":
+                    _rtn = Lang.txtDatingCredit60DaysNoRolling;
+                    break;
+                case "DatingCredit3MthsLt5":
+                    _rtn = Lang.txtDatingCredit3MthsLt5;
+                    break;
+                case "DatingCredit500M":
+                    _rtn = Lang.txtDatingCredit500M;
+                    break;
+                case "NewCredit3MthsLt5":
+                    _rtn = Lang.txtNewCredit3MthsLt5;
+                    break;
+                case "FallRolling3Mths":
+                    _rtn = Lang.txtFallRolling3Mths;
+                    break;
+                case "DinnerRolling100M":
+                    _rtn = Lang.txtRolling100M;
+                    break;
+                case "DinnerCreditOver20M":
+                    _rtn = Lang.txtCreditOver20M;
+                    break;
+                case "DinnerRiseRolling200M":
+                    _rtn = Lang.txtRiseRolling200M;
+                    break;
+                case "DinnerRiseWinLoss10M":
+                    _rtn = Lang.txtRiseWinLoss10M;
+                    break;
+                case "DinnerCurMthWinLossNRollingRank":
+                    _rtn = Lang.txtCurMthWinLossNRollingRank;
+                    break;
 
                 default:
-                    _rtn = Lang.txtMDAgentList;
+                    _rtn = Lang.txtAgentLst;
                     //_rtn = wGroupTypeCode;
                     break;
 
