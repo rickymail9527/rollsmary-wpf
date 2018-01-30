@@ -24994,11 +24994,35 @@
   <data name="txtRoomUnCompletedAmtTitle" xml:space="preserve">
     <value>未完成要求數</value>
   </data>
+  <data name="txtHotelTitle" xml:space="preserve">
+    <value>酒店</value>
+  </data>
+  <data name="txtRegionTitle" xml:space="preserve">
+    <value>地區</value>
+  </data>
   <data name="txtAllHotelRoomTitle" xml:space="preserve">
     <value>全部酒店</value>
   </data>
+  <data name="txtAllRegionTitle" xml:space="preserve">
+    <value>全部地區</value>
+  </data>
+  <data name="txtExternalHotelTitle" xml:space="preserve">
+    <value>外館酒店</value>
+  </data>
+  <data name="txtLocalHotelTitle" xml:space="preserve">
+    <value>本館酒店</value>
+  </data>
+  <data name="txtHasAllotmentTitle" xml:space="preserve">
+    <value>有設房額</value>
+  </data>
+  <data name="txtNoAllotmentTitle" xml:space="preserve">
+    <value>沒設房額</value>
+  </data>
   <data name="txtFilterTitle" xml:space="preserve">
     <value>篩選</value>
+  </data>
+  <data name="txtManualFilterTitle" xml:space="preserve">
+    <value>新增篩選</value>
   </data>
   <data name="txtRollingSummaryTitle" xml:space="preserve">
     <value>轉</value>

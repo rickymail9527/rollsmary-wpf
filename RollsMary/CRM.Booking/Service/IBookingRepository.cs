@@ -764,7 +764,8 @@ namespace CRM.Booking.Service {
 
         #endregion
 
-        #region 部門酒店訂房管理     
+        #region 部門酒店訂房管理    
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
         GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
 
         SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);

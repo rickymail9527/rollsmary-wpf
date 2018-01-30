@@ -136,6 +136,7 @@
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetEventCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />

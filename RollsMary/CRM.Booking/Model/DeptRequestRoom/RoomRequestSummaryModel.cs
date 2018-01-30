@@ -65,6 +65,17 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isExpanded, value); }
         }
 
+        public long? HotelRid { get; set; }
+        public string HotelName { get; set; }
+        public long? RoomRid { get; set; }
+        public string RoomName { get; set; }
+
+        private bool __isSelected;
+        public bool IsSelected {
+            get { return __isSelected; }
+            set { this.SetValue(ref __isSelected, value); }
+        }
+
         private string __title;
         public string Title {
             get { return __title; }
