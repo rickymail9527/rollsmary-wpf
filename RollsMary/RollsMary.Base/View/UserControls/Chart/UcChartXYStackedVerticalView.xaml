@@ -64,19 +64,22 @@
                         <dxc:XYDiagram2D.AxisY>
                             <dxc:AxisY2D TickmarksMinorVisible="False" TickmarksVisible="False">
                                 <dxc:AxisY2D.Title>
-                                    <dxc:AxisTitle VerticalAlignment="Bottom" Alignment="Far" RenderTransformOrigin="0.5,0.5">
+                                    <dxc:AxisTitle
+                                        VerticalAlignment="Bottom"
+                                        Alignment="Far"
+                                        RenderTransformOrigin="0.5,0.5">
                                         <dxc:AxisTitle.Content>
                                             <Grid Margin="0,0,-40,-30">
                                                 <Grid.LayoutTransform>
                                                     <TransformGroup>
-                                                        <ScaleTransform/>
-                                                        <SkewTransform/>
-                                                        <RotateTransform Angle="90"/>
-                                                        <TranslateTransform/>
+                                                        <ScaleTransform />
+                                                        <SkewTransform />
+                                                        <RotateTransform Angle="90" />
+                                                        <TranslateTransform />
                                                     </TransformGroup>
                                                 </Grid.LayoutTransform>
                                                 <StackPanel Orientation="Vertical">
-                                                    <TextBlock Text="{Binding AxisYTitle}" Margin="40,0,-40,0"></TextBlock>
+                                                    <TextBlock Margin="40,0,-40,0" Text="{Binding AxisYTitle}" />
                                                 </StackPanel>
                                             </Grid>
                                         </dxc:AxisTitle.Content>
@@ -89,7 +92,7 @@
                                         SideMarginsValue="0" />
                                 </dxc:AxisY2D.WholeRange>
                                 <dxc:AxisY2D.Label>
-                                    <dxc:AxisLabel/>
+                                    <dxc:AxisLabel />
                                 </dxc:AxisY2D.Label>
                                 <dxc:AxisY2D.NumericOptions>
                                     <dxc:NumericOptions Format="Number" Precision="0" />
@@ -104,8 +107,7 @@
                                 LabelsVisibility="True"
                                 ToolTipHintDataMember="wBarDesc"
                                 ToolTipPointPattern=" "
-                                ValueDataMember="wBarValue"
-                                Tag="wGroupTypeCode">
+                                ValueDataMember="wBarValue">
                                 <dxc:BarStackedSeries2D.Model>
                                     <dxc:CustomBar2DModel>
                                         <dxc:CustomBar2DModel.PointTemplate>
@@ -116,17 +118,12 @@
                                                         Margin="0,0,0,0"
                                                         Background="{Binding Path=PointColor, ConverterParameter=Gray, Converter={StaticResource brushOverlayConverter}}"
                                                         CornerRadius="0,0,0,0" />
-                                                    <TextBlock Text="{Binding Path=wBarValue}" />
+                                                    <!--<TextBlock Text="{Binding Path=wBarValue}" />-->
                                                     <Grid.InputBindings>
                                                         <MouseBinding
                                                             Command="{Binding Path=DataContext.ViewBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
-                                                            MouseAction="LeftClick" >
-                                                            <MouseBinding.CommandParameter>
-                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                    <Binding />
-                                                                </MultiBinding>
-                                                            </MouseBinding.CommandParameter>
-                                                        </MouseBinding>
+                                                            CommandParameter="{Binding DataContext.SeriesPoint.Tag, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Grid}}}"
+                                                            MouseAction="LeftClick" />
                                                     </Grid.InputBindings>
                                                 </Grid>
                                             </ControlTemplate>
