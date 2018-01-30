@@ -335,6 +335,7 @@
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
 <Content Include="ExcelTemplate\RptAgentType.xlsx" />
 <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
