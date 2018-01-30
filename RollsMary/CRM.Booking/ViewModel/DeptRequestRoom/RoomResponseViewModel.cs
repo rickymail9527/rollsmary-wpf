@@ -2,6 +2,8 @@
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
+using GalaSoft.MvvmLight.Messaging;
+using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -21,6 +23,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private bool __isRollingLoaded;
         private IBookingRepository __repositoty;
         private RoomResponseModel __editRoomResponse;
+        private List<RoomResponseModel> __editRoomResponseHistory = new List<RoomResponseModel>();
 
         public long DeptRequestRoomRid { get; set; }
         public string RequestNo { get; set; }
@@ -109,6 +112,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (RowId > 0) {
                         _roomResponse.RowId = RowId;
                         _roomResponse.IsEdit = false;
+
+                        // 刪除Edit Record History
+                        this.__editRoomResponseHistory.Remove(item => item.RowId == _roomResponse.RowId);
+
+                        Messenger.Default.Send("Saved_Command", typeof(RoomResponseViewModel));
                     }
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
@@ -204,6 +212,33 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (roomResponse != null) {
                 if (roomResponse.IsEditabled) {
                     roomResponse.IsEdit = true;
+
+                    var copyRoomResponse = new RoomResponseModel(roomResponse.DeptRequestRoomRid);
+                    RollsMary.Share.Utils.CopyClassProperties(roomResponse, ref copyRoomResponse);
+                    this.__editRoomResponseHistory.Add(copyRoomResponse);
+                }
+            }
+        }
+
+        public void CancelEditRoomResponse(RoomResponseModel roomResponse) {
+            if (roomResponse == null) {
+
+            } else if (roomResponse.RowId <= 0) {
+                this.RoomResponseLst.Remove(roomResponse);
+            } else {
+                // 恢復顯示舊數據
+                var historyRoomResponse = this.__editRoomResponseHistory.FirstOrDefault(item => item.RowId == roomResponse.RowId);
+                if (historyRoomResponse != null) {
+                    string oldValue = JsonConvert.SerializeObject(historyRoomResponse);
+                    string newValue = JsonConvert.SerializeObject(roomResponse);
+                    bool isCancelled = oldValue == newValue ? true : MessageBox.Show(Lang.global_MsgAskConfirmSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
+
+                    if (isCancelled) {
+                        RollsMary.Share.Utils.CopyClassProperties(historyRoomResponse, ref roomResponse);
+                        this.__editRoomResponseHistory.Remove(item => item.RowId == historyRoomResponse.RowId);
+
+                        roomResponse.IsEdit = false;
+                    }
                 }
             }
         }

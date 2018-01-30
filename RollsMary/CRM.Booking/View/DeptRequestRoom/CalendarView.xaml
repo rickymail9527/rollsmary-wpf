@@ -96,8 +96,10 @@
                 <TextBlock
                     VerticalAlignment="Center"
                     FontSize="16"
-                    Foreground="#FF3A3F4B"
-                    Text="{Binding SelectedHotel.Title, Mode=OneWay}" />
+                    Foreground="#FF3A3F4B">
+                    <Run Text="{Binding SelectedHotel.Title, Mode=OneWay}"/>
+                    <Run Text="{Binding SelectedRoom.Title, Mode=OneWay, StringFormat={}({0})}"/>
+                </TextBlock>
             </StackPanel>
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                 <Button Name="LastMonthButton" Style="{StaticResource CalendarSwitchButtonStyle}">

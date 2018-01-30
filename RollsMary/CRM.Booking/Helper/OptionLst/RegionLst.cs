@@ -1,26 +1,17 @@
 ﻿using RollsMary.Share.Global;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace CRM.Booking.Helper.OptionLst {
     public static class RegionLst {
-        private static ObservableCollection<Option> __regionLst = null;
+        public static ObservableCollection<Option> Get(bool includeAllRegion = true) {
+            var _regionLst = SysInfo.mCRMDBLookup?.Count > 0 ? new ObservableCollection<Option>(SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION").Select(item => new Option { Key = item.wCode, Title = item.wTitle.Trim() }).OrderBy(item => item.Key).ThenBy(item => item.Title)) : null;
+            if (includeAllRegion)
+                _regionLst.Insert(0, new Option { Key = string.Empty, Title = Lang.txtAllRegionTitle });
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void Clear() {
-            __regionLst = null;
-        }
-
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> Get() {
-            if (__regionLst?.Any() != true) {
-                __regionLst = SysInfo.mCRMDBLookup?.Count > 0 ? new ObservableCollection<Option>(SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION").Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode })) : null;
-                __regionLst.Insert(0, new Option { Title = string.Empty, Key = string.Empty });
-            }
-
-            return __regionLst;
+            return _regionLst;
         }
     }
 }

@@ -16927,6 +16927,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 全部地區.
+        /// </summary>
+        public static string txtAllRegionTitle {
+            get {
+                return ResourceManager.GetString("txtAllRegionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全場水錢(萬).
         /// </summary>
         public static string txtAllTIPS {
@@ -25058,6 +25067,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 外館酒店.
+        /// </summary>
+        public static string txtExternalHotelTitle {
+            get {
+                return ResourceManager.GetString("txtExternalHotelTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 添加篩選.
         /// </summary>
         public static string txtExtFilter {
@@ -26796,6 +26814,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有設房額.
+        /// </summary>
+        public static string txtHasAllotmentTitle {
+            get {
+                return ResourceManager.GetString("txtHasAllotmentTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有約見日期.
         /// </summary>
         public static string txtHasAppointment {
@@ -27179,6 +27206,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHotelSelection {
             get {
                 return ResourceManager.GetString("txtHotelSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 酒店.
+        /// </summary>
+        public static string txtHotelTitle {
+            get {
+                return ResourceManager.GetString("txtHotelTitle", resourceCulture);
             }
         }
         
@@ -29406,6 +29442,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本館酒店.
+        /// </summary>
+        public static string txtLocalHotelTitle {
+            get {
+                return ResourceManager.GetString("txtLocalHotelTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本地枱.
         /// </summary>
         public static string txtLocalTable {
@@ -29636,6 +29681,15 @@ namespace RollsMary.Share.Resources {
         public static string txtManila {
             get {
                 return ResourceManager.GetString("txtManila", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增篩選.
+        /// </summary>
+        public static string txtManualFilterTitle {
+            get {
+                return ResourceManager.GetString("txtManualFilterTitle", resourceCulture);
             }
         }
         
@@ -33183,6 +33237,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNo {
             get {
                 return ResourceManager.GetString("txtNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒設房額.
+        /// </summary>
+        public static string txtNoAllotmentTitle {
+            get {
+                return ResourceManager.GetString("txtNoAllotmentTitle", resourceCulture);
             }
         }
         
@@ -38567,6 +38630,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRegionChangeMessage {
             get {
                 return ResourceManager.GetString("txtRegionChangeMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 地區.
+        /// </summary>
+        public static string txtRegionTitle {
+            get {
+                return ResourceManager.GetString("txtRegionTitle", resourceCulture);
             }
         }
         

@@ -1,19 +1,25 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using CRM.Booking.Provider;
+using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
+using WpfControls.Editors;
 
 namespace CRM.Booking.Model {
     public class FilterModel : MvvmObserver {
-        public FilterModel(string name, FilterType filterType) {
+        public FilterModel(string name, FilterType filterType, int sort) {
             this.Name = name;
             this.FilterType = filterType;
+            this.Sort = sort;
         }
 
         // Filter名稱
         public string Name { get; }
         // Filter類型
         public FilterType FilterType { get; }
+
+        public int Sort { get; }
 
         // Filter是系統默認，還是Usr自選
         private bool __isManual;
@@ -71,6 +77,8 @@ namespace CRM.Booking.Model {
         #endregion
 
         #region ComboBox
+        public OptionType OptionType { get; set; }
+
         private Option __selectedItem;
         public Option SelectedItem {
             get { return __selectedItem; }
@@ -80,7 +88,18 @@ namespace CRM.Booking.Model {
         private ObservableCollection<Option> __itemLst;
         public ObservableCollection<Option> ItemLst {
             get { return __itemLst; }
-            set { this.SetValue(ref __itemLst, value); }
+            set {
+                this.SetValue(ref __itemLst, value);
+                this.ItemsProvider = new DeptRequestRoomOptionProvider(value);
+            }
+        }
+        #endregion
+
+        #region AutoCompleteTextBox
+        private ISuggestionProvider __itemsProvider;
+        public ISuggestionProvider ItemsProvider {
+            get { return __itemsProvider; }
+            private set { this.SetValue(ref __itemsProvider, value); }
         }
         #endregion
 
@@ -91,14 +110,17 @@ namespace CRM.Booking.Model {
             string _result = string.Empty;
             switch (this.FilterType) {
                 case FilterType.TextBox:
-                    _result = string.Format(this.StringFormat, this.Text);
+                    _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
                     break;
                 case FilterType.ComboBox:
-                    _result = string.Format(this.StringFormat, this.SelectedItem?.Key);
+                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
                     break;
                 case FilterType.Date:
                     string dateFormat = "yyyy-MM-dd";
-                    _result = this.DateType == DateType.Day ? string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat)) : string.Format(this.StringFormat, string.Empty);
+                    _result = (this.DateType == DateType.Day && this.SelectedDate != null) ? string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat)) : null;
+                    break;
+                case FilterType.AutoCompleteTextBox:
+                    _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
                     break;
                 default:
                     break;
@@ -107,16 +129,59 @@ namespace CRM.Booking.Model {
             return _result;
         }
         #endregion
+
+        public void SelectedItemChanged(string text) {
+            if (!string.IsNullOrWhiteSpace(text)) {
+                if (this.SelectedItem == null)
+                    this.SelectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0 || string.Compare(item.Title, text, true) == 0);
+                else {
+                    var selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0);
+                    if (selectedItem == null)
+                        selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Title, text, true) == 0);
+
+                    this.SelectedItem = selectedItem;
+                }
+            }
+        }
+
+        public void Clearup() {
+            switch (this.FilterType) {
+                case FilterType.TextBox:
+                    this.Text = null;
+                    break;
+                case FilterType.Date:
+                    this.DateType = DateType.Day;
+                    this.SelectedDate = null;
+                    this.StartDate = null;
+                    this.EndDate = null;
+                    break;
+                case FilterType.ComboBox:
+                    this.SelectedItem = null;
+                    break;
+                case FilterType.AutoCompleteTextBox:
+                    this.SelectedItem = null;
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 
     public enum FilterType : byte {
         TextBox,
         ComboBox,
-        Date
+        Date,
+        AutoCompleteTextBox
     }
 
     public enum DateType : byte {
         Day,
         Range
+    }
+
+    public enum OptionType {
+        Key,
+        keyID,
+        Both
     }
 }

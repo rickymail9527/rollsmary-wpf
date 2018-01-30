@@ -84,8 +84,6 @@ namespace CRM.Booking.Model {
         }
 
         private long? __roomTypeRid;
-        [Required(ErrorMessage = "txtRoomTypeTitle")]
-        [Range(1, long.MaxValue, ErrorMessage = "txtRoomTypeTitle")]
         public long? RoomTypeRid {
             get { return __roomTypeRid; }
             set {
