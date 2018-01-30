@@ -916,7 +916,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -948,7 +948,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Meeting(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Meeting(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -980,7 +980,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Dinner(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole).ToList();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Dinner(rt.pUsrRid, rt.pYearMonth, rt.pLineGrp, rt.pRole, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -1012,7 +1012,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(rt.pUsrRid, rt.pYearMonth).ToList();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(rt.pUsrRid, rt.pYearMonth, rt.pTeamRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

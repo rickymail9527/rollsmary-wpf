@@ -86,6 +86,7 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => Role, ref __role, value); }
         }
 
+
         private long __TeamRID = 0;
         public long TeamRID {
             get { return __TeamRID; }
@@ -106,7 +107,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool _IsMeetingOrDinner = true;
         public bool IsMeetingOrDinner {
-            get { return _IsMeetingOrDinner; }
+            get { return IsMember || VisAccountStructure || VisDating || VisDining; }
             set {
                 Set(() => IsMeetingOrDinner, ref _IsMeetingOrDinner, value);
             }
@@ -626,8 +627,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Preload() {
             Task.WaitAll(Task.Run(async () => await GetTeamList())); // GetTeamList MUST RUN FIRST, CAN'T BE ASYNC
-            //UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
-            SetOriginalInfo();
+                                                                     //UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+
             Run_Base_Command(CommandLst.SearchCommand);
             LoadRegisterData();
             ShowCRMRightBar = false;
@@ -638,6 +639,8 @@ namespace RollsMary.Marketing.ViewModel {
             if (!IsMember) {
                 TeamRID = 0;
             }
+
+            SetOriginalInfo();
 
             base.Preload();
         }
@@ -997,7 +1000,11 @@ namespace RollsMary.Marketing.ViewModel {
                         TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
                         Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                         IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
-                        TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                        if (IsMember) {
+                            TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                        } else {
+                            TeamRID = 0;
+                        }
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -1012,7 +1019,11 @@ namespace RollsMary.Marketing.ViewModel {
             if (TeamList != null && TeamList.Count() > 0) {
                 Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                 IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
-                TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                if (IsMember) {
+                    TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                } else {
+                    TeamRID = 0;
+                }
             }
         }
 
@@ -1606,7 +1617,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDChartDatingVM = new UcMDChartDatingViewModel();
 
             UcMDChartDatingVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
-                                        LoginInfo.wLineGrp, Role);
+                                        LoginInfo.wLineGrp, Role, TeamRID);
             await UcMDChartDatingVM.LoadData();
 
             if (UcMDChartDatingVM.DatingDataLst != null && UcMDChartDatingVM.DatingDataLst.Count > 0) {
@@ -1723,11 +1734,11 @@ namespace RollsMary.Marketing.ViewModel {
                     UsrRID = OriginalUsrRID;
                     TeamRID = OriginalTeamRID;
                     Role = OriginalRole;
-
                     FirstPageTitle = "(" + LoginInfo.wCName + ")";
+
                     LoadData();
                     ShowCRMRightBar = false;
-                    IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
+                    IsMeetingOrDinner = true;
 
                     break;
                 case "FIRSTPAGE":
@@ -1915,8 +1926,12 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
-            && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" && pParam.ToString() != "TotalRollingTel")
-                LoadAgentList();
+            && pParam.ToString() != "PRODUCT" && pParam.ToString() != "TotalRollingOperate" && pParam.ToString() != "TotalRollingCNY" && pParam.ToString() != "TotalRollingTel") {
+                if (IsMeetingOrDinner) {
+                    LoadAgentList();
+                }
+                RaisePropertyChanged("IsMeetingOrDinner");
+            }
         }
 
         void OnTeamListSelected(object pParam, EventArgs e) {
