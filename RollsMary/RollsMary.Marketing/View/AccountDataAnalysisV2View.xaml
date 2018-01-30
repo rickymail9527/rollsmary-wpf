@@ -229,7 +229,7 @@
                         HorizontalScrollBarVisibility="Auto"
                         VerticalScrollBarVisibility="Auto"
                         Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" />
+                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" HorizontalAlignment="Center"/>
 
                     </ScrollViewer>
                 </StackPanel>
