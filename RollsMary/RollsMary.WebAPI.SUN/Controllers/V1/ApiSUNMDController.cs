@@ -1062,5 +1062,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    return Json(_rp);
         //}
 
+
+
+        #region //3.0 GetHasActivityAgentCountByDate
+        [HttpPost]
+        public JsonResult<GetHasActivityAgentCountByDateRp> GetHasActivityAgentCountByDate(GetHasActivityAgentCountByDateRt pRt) {
+            GetHasActivityAgentCountByDateRp _rp = new GetHasActivityAgentCountByDateRp();
+
+            try {
+                List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.SUNMD_GetHasActivityAgentCountByDate(pXML, pRt.wFmDate, pRt.wToDate).ToList();
+                }
+
+                if (_result != null && _result.Count() > 0) {
+                    _rp.wResult = (from o in _result.Where(r => r.wDataType == "Group")
+                                   where o.wDate != null
+                                   select new HasActivityAgentCountByDateModel {
+                                       wDate = o.wDate.Value.ToString("yyyy-MM-dd"),
+                                       wHasActivityAgentCount = o.wHasActivityAgentCount ?? 0,
+                                       wAgentCodeInList = GetSubHasActivityAgent(_result.Where(r => r.wDataType == "AgentList").ToList(), o.wDate.Value)
+                                   }).ToList();
+
+
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private List<AgentCodeInModel> GetSubHasActivityAgent(List<SUNMD_GetHasActivityAgentCountByDateResult> pList, DateTime pDate) {
+            List<AgentCodeInModel> _rtnList = new List<AgentCodeInModel>();
+            _rtnList = (from o in pList
+                        where o.wDataType == "AgentList" && o.wDate != null && o.wDate.Value == Convert.ToDateTime(pDate)
+                        select new AgentCodeInModel {
+                            wAgentCodeIn = o.wAgentCodeIn
+                        }).ToList();
+            return _rtnList;
+        }
+
+
+        #endregion
+
+
     }
+
+
+
 }

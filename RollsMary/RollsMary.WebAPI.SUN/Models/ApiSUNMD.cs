@@ -441,6 +441,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<SetAgentDatingTaskSheetRt> wDatingTaskSheetLst { get; set; }
 
     }
+    public class GetHasActivityAgentCountByDateRt {
+        [JsonProperty(PropertyName = "agentList")]
+        public List<AgentCodeInModel> wAgentCodeInLst { get; set; }
+        [JsonProperty(PropertyName = "fmDate")]
+        public DateTime wFmDate { get; set; }
+        [JsonProperty(PropertyName = "toDate")]
+        public DateTime wToDate { get; set; }
+    }
+
     #endregion
 
     #region Response Models
@@ -566,6 +575,12 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetAgentDatingProcessRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetAgentDatingProcessResultModel wResult { get; set; }
+    }
+
+    public class GetHasActivityAgentCountByDateRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<HasActivityAgentCountByDateModel> wResult { get; set; }
+
     }
     #endregion
 
@@ -1494,6 +1509,27 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "title")]
         public string wTitle { get; set; }
     }
+
+    public class HasActivityAgentCountByDateModel {
+        [JsonProperty(PropertyName = "date")]
+
+        public string wDate { get; set; }
+
+        [JsonProperty(PropertyName = "hasActivityAgentCount")]
+
+        public int wHasActivityAgentCount { get; set; }
+
+        [JsonProperty(PropertyName = "agentList")]
+        public List<AgentCodeInModel> wAgentCodeInList { get; set; }
+
+    }
+
+    public class AgentCodeInModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+    }
+
     #endregion
 
 }
