@@ -46,8 +46,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieNoOfDaysVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtNoOfDays,
                         ColorOptList = MDChartNoOfDaysColorOptLst.OptionsColor,
-                        ChartWidth = 430,
-                        ChartHeight = 430,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

@@ -101,7 +101,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYTeamPlayerVM = new UcChartXYStackedBarV2ViewModel() {
                         ChartTitle = Lang.txtTeamPlayerDistribute,
                         ColorOptList = _color,
-                        ChartWidth = 550,
+                        ChartWidth = 500,
+                        ChartHeight = 450,
                         AxisXTitle = "(" + Lang.txtTeamMember + ")",
                         AxisYTitle = "(" + Lang.txtTeam + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),

@@ -65,8 +65,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAccountMainStructureActiveVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAccountMainStructureV2_Active,
                         ColorOptList = MDChartAccountStructureV2ColorOptLst.OptionsActiveColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
+                        ChartRotation = 45,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -81,8 +82,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAccountMainStructureInactiveVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAccountMainStructureV2_Inactive,
                         ColorOptList = MDChartAccountStructureV2ColorOptLst.OptionsInActiveColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
+                        ChartRotation = 45,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -97,8 +99,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieAccountMainStructure_SummaryVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtAccountMainStructure,
                         ColorOptList = MDChartAccountStructureV2ColorOptLst.OptionsSummaryColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
+                        ChartRotation = 45,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

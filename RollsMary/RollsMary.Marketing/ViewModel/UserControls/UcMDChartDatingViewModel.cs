@@ -49,8 +49,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         AxisXTitle = "(" + Lang.txtDatingType + ")",
                         AxisYTitle = "(" + "戶口數" + ")",
                         TotalMargin = new System.Windows.Thickness(0, 48, 0, 0),
-                        ChartWidth = 1000,
-                        ChartHeight = 600
+                        ChartWidth = 650,
+                        ChartHeight = 450
                     };
                 }
                 return _UcChartXYBarDatingTypeOverviewVM;
@@ -65,8 +65,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieDatingTypeVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtDatingType,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsDatingColor,
-                        ChartWidth = 600,
-                        ChartHeight = 600,
+                        ChartWidth = 450,
+                        ChartHeight = 450,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }

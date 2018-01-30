@@ -63,8 +63,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartPieLocationSummaryVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtLocation,
                         ColorOptList = MDChartLocationColorOptLst.OptionsColor,
-                        ChartWidth = 430,
-                        ChartHeight = 430,
+                        ChartWidth = 470,
+                        ChartHeight = 470,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
