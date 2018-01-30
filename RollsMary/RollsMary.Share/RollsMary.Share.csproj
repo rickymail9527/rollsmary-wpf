@@ -109,6 +109,8 @@
     <Compile Include="Global\OptionLst\Marketing\MDChartAgentChangeColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartProductColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartTeamCompareColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistBetResultLst.cs" />
+    <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
