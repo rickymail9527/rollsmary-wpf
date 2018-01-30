@@ -8,12 +8,12 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:util="clr-namespace:CRM.Booking.Helper"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="1920"
@@ -36,6 +36,13 @@
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="SelectedListViewProxy" />
+
+            <CollectionViewSource x:Key="FilterLst" Source="{Binding FilterLst, Mode=OneWay}">
+                <CollectionViewSource.SortDescriptions>
+                    <sort:SortDescription Direction="Ascending" PropertyName="Sort" />
+                </CollectionViewSource.SortDescriptions>
+            </CollectionViewSource>
 
             <BitmapImage x:Key="Phone_Icon" UriSource="/CRM.Booking;component/Resources/phone-button.png" />
             <BitmapImage x:Key="MD_People_Icon" UriSource="/CRM.Booking;component/Resources/md-people-icon.png" />
@@ -307,7 +314,10 @@
                                                     </ei:ConditionalExpression>
                                                 </ei:ConditionBehavior>
                                             </i:Interaction.Behaviors>-->
-                                            <ei:ChangePropertyAction PropertyName="IsChecked" Value="{StaticResource Boolean_True}" TargetObject="{Binding ElementName=PART_DropDownButton}"/>
+                                            <ei:ChangePropertyAction
+                                                PropertyName="IsChecked"
+                                                Value="{StaticResource Boolean_True}"
+                                                TargetObject="{Binding ElementName=PART_DropDownButton}" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </TextBox>
@@ -382,13 +392,16 @@
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="LabelAutoCompleteTextBox" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}" TargetType="{x:Type editors:AutoCompleteTextBox}">
-                <Setter Property="IsEnabled" Value="False"/>
+            <Style
+                x:Key="LabelAutoCompleteTextBox"
+                BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}"
+                TargetType="{x:Type editors:AutoCompleteTextBox}">
+                <Setter Property="IsEnabled" Value="False" />
                 <Style.Triggers>
                     <Trigger Property="IsEnabled" Value="False">
-                        <Setter Property="Background" Value="{x:Null}"/>
-                        <Setter Property="BorderBrush" Value="{x:Null}"/>
-                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Background" Value="{x:Null}" />
+                        <Setter Property="BorderBrush" Value="{x:Null}" />
+                        <Setter Property="BorderThickness" Value="0" />
                     </Trigger>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
@@ -399,21 +412,32 @@
                     </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
-            
-            <DataTemplate x:Key="OptionDateTemplate">
+
+            <DataTemplate x:Key="OptionDataTemplate">
                 <TextBlock>
-                    <TextBlock.Text>
-                        <MultiBinding StringFormat="{}{0} - {1}">
-                            <Binding
-                                Path="Key"
-                                Mode="OneTime"
-                                IsAsync="True" />
-                            <Binding
-                                Path="Title"
-                                Mode="OneTime"
-                                IsAsync="True" />
-                        </MultiBinding>
-                    </TextBlock.Text>
+                    <Run Text="{Binding Key, Mode=OneTime, IsAsync=True}" />
+                    <Run>
+                        <Run.Style>
+                            <Style TargetType="{x:Type Run}">
+                                <Setter Property="Text" Value=" - " />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Key}" Value="">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Key}" Value="{x:Null}">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Title}" Value="">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Title}" Value="{x:Null}">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Run.Style>
+                    </Run>
+                    <Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
                 </TextBlock>
             </DataTemplate>
         </ResourceDictionary>
@@ -445,6 +469,34 @@
                     <TextBlock Text="{x:Static lang:Lang.txtFilterTitle}" TextAlignment="Center" />
                 </DockPanel>
             </Button>
+            <StackPanel
+                DockPanel.Dock="Right"
+                Height="32"
+                Orientation="Horizontal">
+                <TextBlock
+                    Foreground="#FF347BCC"
+                    VerticalAlignment="Center"
+                    Text="{Binding Source={x:Static lang:Lang.txtManualFilterTitle}, StringFormat={}{0}：}" />
+                <ComboBox
+                    Name="ManualFilterLst"
+                    Width="200"
+                    DisplayMemberPath="Title"
+                    ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
+                <Button
+                    Width="32"
+                    Height="32"
+                    Style="{StaticResource StandardButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <i:CallMethodAction
+                                MethodName="AddFilter"
+                                TargetObject="{Binding}"
+                                Parameter="{Binding ElementName=ManualFilterLst, Path=SelectedItem}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
+                </Button>
+            </StackPanel>
         </DockPanel>
         <!--  Filter  -->
         <ListBox
@@ -452,8 +504,8 @@
             MinHeight="48"
             BorderBrush="#FFD5D5D6"
             BorderThickness="0,0,0,2"
-            ItemsSource="{Binding FilterLst, Mode=OneWay, IsAsync=True}">
-            <ListBox.Resources>
+            ItemsSource="{Binding Source={StaticResource FilterLst}}">
+            <ListBox.Style>
                 <Style TargetType="{x:Type ListBox}">
                     <Setter Property="Padding" Value="16,0" />
                     <Setter Property="Background" Value="#FFE5E5E5" />
@@ -479,6 +531,107 @@
                         </Setter.Value>
                     </Setter>
                 </Style>
+            </ListBox.Style>
+            <ListBox.Resources>
+                <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
+                    <Setter Property="Background" Value="White" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Control}">
+                                        <TextBox
+                                            Background="{TemplateBinding Background}"
+                                            Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Control}">
+                                        <editors:AutoCompleteTextBox
+                                            x:Name="ItemsLst"
+                                            Height="32"
+                                            ItemTemplate="{StaticResource OptionDataTemplate}"
+                                            DisplayMember="Title"
+                                            Provider="{Binding ItemsProvider, Mode=OneWay}"
+                                            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="LostKeyboardFocus">
+                                                    <i:CallMethodAction
+                                                        MethodName="SelectedItemChanged"
+                                                        TargetObject="{Binding}"
+                                                        Parameter="{Binding ElementName=ItemsLst, Path=Text}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </editors:AutoCompleteTextBox>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Control}">
+                                        <ComboBox
+                                            Background="{TemplateBinding Background}"
+                                            DisplayMemberPath="Title"
+                                            SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                            ItemsSource="{Binding ItemLst, Mode=OneWay}"
+                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding FilterType}" Value="Date" />
+                                <Condition Binding="{Binding DateType}" Value="Day" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Control}">
+                                        <DatePicker
+                                            Background="{TemplateBinding Background}"
+                                            Style="{StaticResource DatePickerStyle}"
+                                            util:CalendarUtils.AllowNull="False"
+                                            SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding FilterType}" Value="Date" />
+                                <Condition Binding="{Binding DateType}" Value="Range" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type Control}">
+                                        <TextBox
+                                            IsEnabled="False"
+                                            Background="{TemplateBinding Background}"
+                                            DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                            <TextBox.Text>
+                                                <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1} {2:yyyy-MM-dd}">
+                                                    <Binding Path="StartDate" Mode="OneWay" />
+                                                    <Binding Source="{x:Static lang:Lang.txtDateTo}" Mode="OneWay" />
+                                                    <Binding Path="EndDate" Mode="OneWay" />
+                                                </MultiBinding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+
                 <Style TargetType="{x:Type ListBoxItem}">
                     <Setter Property="Height" Value="48" />
                     <Setter Property="Template">
@@ -489,83 +642,10 @@
                                         Foreground="#FF347BCC"
                                         Text="{Binding Title, StringFormat={}{0}：}"
                                         VerticalAlignment="Center" />
-                                    <Control Width="200" Height="32">
-                                        <Control.Style>
-                                            <Style TargetType="{x:Type Control}">
-                                                <Setter Property="Background" Value="White" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="{x:Type Control}">
-                                                                    <TextBox
-                                                                        Background="{TemplateBinding Background}"
-                                                                        Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="{x:Type Control}">
-                                                                    <ComboBox
-                                                                        Background="{TemplateBinding Background}"
-                                                                        DisplayMemberPath="Title"
-                                                                        SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                                                                        ItemsSource="{Binding ItemLst, Mode=OneWay}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </DataTrigger>
-                                                    <MultiDataTrigger>
-                                                        <MultiDataTrigger.Conditions>
-                                                            <Condition Binding="{Binding FilterType}" Value="Date" />
-                                                            <Condition Binding="{Binding DateType}" Value="Day" />
-                                                        </MultiDataTrigger.Conditions>
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="{x:Type Control}">
-                                                                    <DatePicker
-                                                                        Background="{TemplateBinding Background}"
-                                                                        Style="{StaticResource DatePickerStyle}"
-                                                                        util:CalendarUtils.AllowNull="False"
-                                                                        SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </MultiDataTrigger>
-                                                    <MultiDataTrigger>
-                                                        <MultiDataTrigger.Conditions>
-                                                            <Condition Binding="{Binding FilterType}" Value="Date" />
-                                                            <Condition Binding="{Binding DateType}" Value="Range" />
-                                                        </MultiDataTrigger.Conditions>
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="{x:Type Control}">
-                                                                    <TextBox
-                                                                        IsEnabled="False"
-                                                                        Background="{TemplateBinding Background}"
-                                                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
-                                                                        <TextBox.Text>
-                                                                            <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1} {2:yyyy-MM-dd}">
-                                                                                <Binding Path="StartDate" Mode="OneWay" />
-                                                                                <Binding Source="{x:Static lang:Lang.txtDateTo}" Mode="OneWay" />
-                                                                                <Binding Path="EndDate" Mode="OneWay" />
-                                                                            </MultiBinding>
-                                                                        </TextBox.Text>
-                                                                    </TextBox>
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </MultiDataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Control.Style>
-                                    </Control>
+                                    <Control
+                                        Width="200"
+                                        Height="32"
+                                        Style="{StaticResource FilterControlStyle}" />
                                     <Button
                                         Width="32"
                                         Height="32"
@@ -581,7 +661,7 @@
                                         <Button.Style>
                                             <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
                                                 <Setter Property="Cursor" Value="Hand" />
-                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Setter Property="Visibility" Value="Hidden" />
                                                 <Setter Property="Template">
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type Button}">
@@ -966,6 +1046,7 @@
                                                                             Height="1"
                                                                             Fill="{StaticResource BorderBrush}" />
                                                                         <Grid>
+                                                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                                                             <Rectangle
                                                                                 x:Name="PART_SelectedDisplay"
                                                                                 Fill="{TemplateBinding Background}"
@@ -1047,19 +1128,28 @@
                                                                         x:Name="HotelLst"
                                                                         Height="32"
                                                                         Style="{StaticResource LabelAutoCompleteTextBox}"
-                                                                        ItemTemplate="{StaticResource OptionDateTemplate}"
+                                                                        ItemTemplate="{StaticResource OptionDataTemplate}"
                                                                         DisplayMember="Title"
                                                                         Provider="{Binding HotelProvider, Mode=OneWay}"
                                                                         SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostKeyboardFocus">
-                                                                                <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
+                                                                                <i:CallMethodAction
+                                                                                    MethodName="SelectedHotelChanged"
+                                                                                    TargetObject="{Binding}"
+                                                                                    Parameter="{Binding ElementName=HotelLst, Path=Text}" />
                                                                             </i:EventTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
-                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                                                <ei:ChangePropertyAction
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    PropertyName="Value"
+                                                                                    Value="{StaticResource Boolean_False}" />
                                                                             </ei:DataTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
-                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
+                                                                                <ei:ChangePropertyAction
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    PropertyName="Value"
+                                                                                    Value="{StaticResource Boolean_True}" />
                                                                             </ei:DataTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </editors:AutoCompleteTextBox>
@@ -1072,22 +1162,31 @@
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <editors:AutoCompleteTextBox
-                                                                            x:Name="HotelRoomLst"
-                                                                            Height="32"
-                                                                            Style="{StaticResource LabelAutoCompleteTextBox}"
-                                                                            ItemTemplate="{StaticResource OptionDateTemplate}"
-                                                                            DisplayMember="Title"
-                                                                            Provider="{Binding HotelRoomProvider, Mode=OneWay}"
-                                                                            SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
+                                                                        x:Name="HotelRoomLst"
+                                                                        Height="32"
+                                                                        Style="{StaticResource LabelAutoCompleteTextBox}"
+                                                                        ItemTemplate="{StaticResource OptionDataTemplate}"
+                                                                        DisplayMember="Title"
+                                                                        Provider="{Binding HotelRoomProvider, Mode=OneWay}"
+                                                                        SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="LostKeyboardFocus">
-                                                                                <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelRoomLst, Path=Text}"/>
+                                                                                <i:CallMethodAction
+                                                                                    MethodName="SelectedHotelRoomChanged"
+                                                                                    TargetObject="{Binding}"
+                                                                                    Parameter="{Binding ElementName=HotelRoomLst, Path=Text}" />
                                                                             </i:EventTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
-                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                                                <ei:ChangePropertyAction
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    PropertyName="Value"
+                                                                                    Value="{StaticResource Boolean_False}" />
                                                                             </ei:DataTrigger>
                                                                             <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="False">
-                                                                                <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
+                                                                                <ei:ChangePropertyAction
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    PropertyName="Value"
+                                                                                    Value="{StaticResource Boolean_True}" />
                                                                             </ei:DataTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </editors:AutoCompleteTextBox>
@@ -1289,7 +1388,7 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible"/>
+                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible" />
                                                                                                 <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -1326,7 +1425,7 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible"/>
+                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible" />
                                                                                                 <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                                                 <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                                             </MultiDataTrigger.Conditions>
@@ -1340,13 +1439,39 @@
                                                                         <Button
                                                                             Width="25"
                                                                             Height="25"
+                                                                            Margin="2">
+                                                                            <i:Interaction.Triggers>
+                                                                                <i:EventTrigger EventName="Click">
+                                                                                    <i:CallMethodAction
+                                                                                        MethodName="CancelEditRoomResponse"
+                                                                                        Parameter="{Binding}"
+                                                                                        TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
+                                                                                </i:EventTrigger>
+                                                                            </i:Interaction.Triggers>
+                                                                            <Button.Style>
+                                                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ColseButtonStyle}">
+                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    <Style.Triggers>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding DataContext.IsSaveEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible" />
+                                                                                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="True" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                                        </MultiDataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </Button.Style>
+                                                                        </Button>
+                                                                        <Button
+                                                                            Width="25"
+                                                                            Height="25"
                                                                             Margin="2"
                                                                             Background="#FFF05050"
                                                                             HorizontalContentAlignment="Center"
                                                                             VerticalContentAlignment="Center"
-                                                                            Style="{StaticResource StandardButtonStyle}"
-                                                                            Command="{Binding DataContext.RoomResponseDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
-                                                                            Visibility="{Binding DataContext.IsDeleteEnabled, RelativeSource={RelativeSource AncestorType=ListView}}">
+                                                                            Command="{Binding DataContext.RoomResponseDeleteCommand, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                             <i:Interaction.Triggers>
                                                                                 <i:EventTrigger EventName="Click">
                                                                                     <i:CallMethodAction
@@ -1355,6 +1480,21 @@
                                                                                         TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListView}, Path=DataContext}" />
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
+                                                                            <Button.Style>
+                                                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    <Style.Triggers>
+                                                                                        <MultiDataTrigger>
+                                                                                            <MultiDataTrigger.Conditions>
+                                                                                                <Condition Binding="{Binding DataContext.IsDeleteEnabled, RelativeSource={RelativeSource AncestorType=ListView}}" Value="Visible" />
+                                                                                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                                                <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                                            </MultiDataTrigger.Conditions>
+                                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                                        </MultiDataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </Button.Style>
                                                                             <Path Style="{StaticResource GCPath}" />
                                                                         </Button>
                                                                     </StackPanel>
@@ -1383,6 +1523,7 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                                         <Grid>
+                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                             <DockPanel>
                                                 <!--  分割線  -->
                                                 <Rectangle
@@ -1655,19 +1796,28 @@
                                             x:Name="HotelLst"
                                             Height="32"
                                             Style="{StaticResource LabelAutoCompleteTextBox}"
-                                            ItemTemplate="{StaticResource OptionDateTemplate}"
+                                            ItemTemplate="{StaticResource OptionDataTemplate}"
                                             DisplayMember="Title"
                                             Provider="{Binding HotelProvider, Mode=OneWay}"
                                             SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
+                                                    <i:CallMethodAction
+                                                        MethodName="SelectedHotelChanged"
+                                                        TargetObject="{Binding}"
+                                                        Parameter="{Binding ElementName=HotelLst, Path=Text}" />
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="True">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_False}" />
                                                 </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_True}" />
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
                                         </editors:AutoCompleteTextBox>
@@ -1682,19 +1832,28 @@
                                             x:Name="HotelRoomLst"
                                             Height="32"
                                             Style="{StaticResource LabelAutoCompleteTextBox}"
-                                            ItemTemplate="{StaticResource OptionDateTemplate}"
+                                            ItemTemplate="{StaticResource OptionDataTemplate}"
                                             DisplayMember="Title"
                                             Provider="{Binding HotelRoomProvider, Mode=OneWay}"
                                             SelectedItem="{Binding SelectedHotelRoom, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <i:CallMethodAction MethodName="SelectedHotelRoomChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelRoomLst, Path=Text}"/>
+                                                    <i:CallMethodAction
+                                                        MethodName="SelectedHotelRoomChanged"
+                                                        TargetObject="{Binding}"
+                                                        Parameter="{Binding ElementName=HotelRoomLst, Path=Text}" />
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="True">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_False}" />
                                                 </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=HotelRoomLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_True}" />
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
                                         </editors:AutoCompleteTextBox>
@@ -1831,18 +1990,27 @@
                                             SelectedItem="{Binding StaffFollowed, Mode=TwoWay}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="LostKeyboardFocus">
-                                                    <i:CallMethodAction MethodName="SelectedStaffFollowedChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=StaffFollowedLst, Path=Text}"/>
+                                                    <i:CallMethodAction
+                                                        MethodName="SelectedStaffFollowedChanged"
+                                                        TargetObject="{Binding}"
+                                                        Parameter="{Binding ElementName=StaffFollowedLst, Path=Text}" />
                                                 </i:EventTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=StaffFollowedLst, Path=IsDropDownOpen}" Value="True">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_False}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_False}" />
                                                 </ei:DataTrigger>
                                                 <ei:DataTrigger Binding="{Binding ElementName=StaffFollowedLst, Path=IsDropDownOpen}" Value="False">
-                                                    <ei:ChangePropertyAction TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" PropertyName="Value" Value="{StaticResource Boolean_True}"/>
+                                                    <ei:ChangePropertyAction
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        PropertyName="Value"
+                                                        Value="{StaticResource Boolean_True}" />
                                                 </ei:DataTrigger>
                                             </i:Interaction.Triggers>
                                             <editors:AutoCompleteTextBox.ItemTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding Title}"/>
+                                                    <TextBlock Text="{Binding Title}" />
                                                 </DataTemplate>
                                             </editors:AutoCompleteTextBox.ItemTemplate>
                                         </editors:AutoCompleteTextBox>
@@ -1854,33 +2022,55 @@
                                 <GridViewColumnHeader util:ItemsControlUtils.CanResizeColumn="False" Content="{x:Static lang:Lang.txtStatusTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <ComboBox
-                                            Height="32"
-                                            IsEnabled="False"
-                                            IsEditable="False"
-                                            DisplayMemberPath="Title"
-                                            SelectedValuePath="Key"
-                                            SelectedValue="{Binding RequestStatus, Mode=TwoWay}"
-                                            ItemsSource="{Binding Value.StatusLst, Source={StaticResource DataContextProxy}}">
-                                            <ComboBox.Style>
-                                                <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Orange}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Blue}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="RJ">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL">
-                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </ComboBox.Style>
-                                        </ComboBox>
+                                        <StackPanel>
+                                            <ComboBox
+                                                Height="20"
+                                                IsEnabled="False"
+                                                IsEditable="False"
+                                                DisplayMemberPath="Title"
+                                                SelectedValuePath="Key"
+                                                SelectedValue="{Binding RequestStatus, Mode=TwoWay}"
+                                                ItemsSource="{Binding Value.StatusLst, Source={StaticResource DataContextProxy}}">
+                                                <ComboBox.Style>
+                                                    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource LabelCombBoxStyle}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="P">
+                                                                <Setter Property="Foreground" Value="{StaticResource Faded_Orange}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="C">
+                                                                <Setter Property="Foreground" Value="{StaticResource Faded_Blue}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="RJ">
+                                                                <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedValue}" Value="CL">
+                                                                <Setter Property="Foreground" Value="{StaticResource Faded_Red}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ComboBox.Style>
+                                            </ComboBox>
+                                            <TextBlock FontSize="12">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding RowId}" Value="0">
+                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RowId}" Value="-1">
+                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{1}/{0}">
+                                                        <Binding Path="RequestRoomAmt" Mode="OneWay" />
+                                                        <Binding Path="CompletedRoomAmt" Mode="OneWay" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1952,7 +2142,7 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible"/>
+                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                     <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                     <Condition Binding="{Binding IsEdit}" Value="True" />
                                                                 </MultiDataTrigger.Conditions>
@@ -1989,7 +2179,7 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible"/>
+                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
                                                                     <Condition Binding="{Binding IsEditabled}" Value="True" />
                                                                     <Condition Binding="{Binding IsEdit}" Value="False" />
                                                                 </MultiDataTrigger.Conditions>
@@ -2003,13 +2193,39 @@
                                             <Button
                                                 Width="25"
                                                 Height="25"
+                                                Margin="2">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <i:CallMethodAction
+                                                            MethodName="CancelEditRoomRequest"
+                                                            Parameter="{Binding}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                                <Button.Style>
+                                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ColseButtonStyle}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Value.IsSaveEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                    <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                    <Condition Binding="{Binding IsEdit}" Value="True" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                            <Button
+                                                Width="25"
+                                                Height="25"
                                                 Margin="2"
                                                 Background="#FFF05050"
                                                 HorizontalContentAlignment="Center"
                                                 VerticalContentAlignment="Center"
-                                                Style="{StaticResource StandardButtonStyle}"
-                                                Command="{Binding Value.RoomRequestDeleteCommand, Source={StaticResource DataContextProxy}}"
-                                                Visibility="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}">
+                                                Command="{Binding Value.RoomRequestDeleteCommand, Source={StaticResource DataContextProxy}}">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
                                                         <i:CallMethodAction
@@ -2018,6 +2234,21 @@
                                                             TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
+                                                <Button.Style>
+                                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Value.IsDeleteEnabled, Source={StaticResource DataContextProxy}}" Value="Visible" />
+                                                                    <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                    <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
                                                 <Path Style="{StaticResource GCPath}" />
                                             </Button>
                                         </StackPanel>

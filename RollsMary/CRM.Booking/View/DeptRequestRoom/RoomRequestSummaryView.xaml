@@ -45,9 +45,9 @@
             </ToggleButton>
             <editors:AutoCompleteTextBox
                 x:Name="HotelLst"
-                Width="200"
+                Width="150"
                 Height="35"
-                Margin="10,0"
+                Margin="0,0,10,0"
                 Background="White"
                 DockPanel.Dock="Right"
                 DisplayMember="Title"
@@ -98,8 +98,18 @@
             </editors:AutoCompleteTextBox>
             <ComboBox
                 DockPanel.Dock="Right"
-                Width="200"
+                Width="150"
                 Height="35"
+                Margin="0,0,10,0"
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding HotelTypeLst, Mode=OneWay, IsAsync=True}"
+                SelectedItem="{Binding SelectedHotelType, Mode=TwoWay}"
+                Style="{StaticResource {x:Type ComboBox}}" />
+            <ComboBox
+                DockPanel.Dock="Right"
+                Width="150"
+                Height="35"
+                Margin="0,0,10,0"
                 DisplayMemberPath="Title"
                 ItemsSource="{Binding RegionLst, Mode=OneWay, IsAsync=True}"
                 SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
@@ -151,7 +161,12 @@
                         PageTitle="{x:Static lang:Lang.txtPageTitle}"
                         RecordNumberTitle="{x:Static lang:Lang.txtRecordNumberTitle}"
                         TotalRecordNumber="{Binding TotalRecord, Mode=OneWay}" />
-                    <TreeListView ItemsSource="{Binding RoomRequestSummaryLst, Mode=OneWay, IsAsync=True}">
+                    <TreeListView Name="RoomRequestSummaryLst" ItemsSource="{Binding RoomRequestSummaryLst, Mode=OneWay, IsAsync=True}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectedItemChanged">
+                                <i:CallMethodAction MethodName="RoomRequestSummaryLst_SelectedItemChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=RoomRequestSummaryLst, Path=SelectedItem}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                         <TreeListView.Resources>
                             <Style TargetType="{x:Type TextBlock}">
                                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -213,6 +228,7 @@
                                 <Setter Property="BorderBrush" Value="{x:Null}" />
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="SnapsToDevicePixels" Value="True" />
+                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
                                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                                 <Setter Property="Template">
                                     <Setter.Value>

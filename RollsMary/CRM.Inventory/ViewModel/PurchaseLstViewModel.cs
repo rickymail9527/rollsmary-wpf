@@ -562,7 +562,7 @@ namespace CRM.Inventory.ViewModel {
                             pVisibility = true,
                             pSeq = 2,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = VendorLst.ToList(),
+                            pUcList_ItemList = VendorLst?.ToList() ?? new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
@@ -586,7 +586,7 @@ namespace CRM.Inventory.ViewModel {
                             pVisibility = true,
                             pSeq = 3,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = DepartmentLst.ToList(),
+                            pUcList_ItemList = DepartmentLst?.ToList() ?? new List<Option>(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
@@ -598,7 +598,7 @@ namespace CRM.Inventory.ViewModel {
                        pSeq = 4,
                        pVisibility = true,
                        pParentPanel = ParentPanel.NormalPanel,
-                       pUcList_ItemList = WarehouseLst.ToList(),
+                       pUcList_ItemList = WarehouseLst?.ToList() ?? new List<Option>(),
                        pUcList_ItemListName = Lang.txtWarehouse,
                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
                        pUcList_ShowType = UcListShowType.ListBox
@@ -618,7 +618,7 @@ namespace CRM.Inventory.ViewModel {
                           pVisibility = true,
                           pSeq = 6,
                           pParentPanel = ParentPanel.NormalPanel,
-                          pUcList_ItemList = CategoryLst.ToList(),
+                          pUcList_ItemList = CategoryLst?.ToList() ?? new List<Option>(),
                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                           pUcList_ShowType = UcListShowType.ComboBox
                       });
@@ -639,7 +639,7 @@ namespace CRM.Inventory.ViewModel {
                              pVisibility = true,
                              pSeq = 8,
                              pParentPanel = ParentPanel.NormalPanel,
-                             pUcList_ItemList = PurchaseStatusLst.ToList(),
+                             pUcList_ItemList = PurchaseStatusLst?.ToList() ?? new List<Option>(),
                              pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                              pUcList_ShowType = UcListShowType.ComboBox
                          });
@@ -651,7 +651,7 @@ namespace CRM.Inventory.ViewModel {
                              pVisibility = true,
                              pSeq = 9,
                              pParentPanel = ParentPanel.NormalPanel,
-                             pUcList_ItemList = StatusLst.ToList(),
+                             pUcList_ItemList = StatusLst?.ToList() ?? new List<Option>(),
                              pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                              pUcList_ShowType = UcListShowType.ComboBox
                          });

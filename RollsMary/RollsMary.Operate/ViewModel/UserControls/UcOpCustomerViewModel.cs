@@ -130,7 +130,10 @@ namespace RollsMary.Operate.View.UserControls {
                 wCustCName = "";
                 wCustNickName = "";
                 __wCustomerRID = null;
-                GetCustomerLst();
+                if (!string.IsNullOrEmpty(__wAgentCodeIn)) {
+                    GetCustomerLst();
+                }
+
             }
         }
 
@@ -157,6 +160,17 @@ namespace RollsMary.Operate.View.UserControls {
                 else
                     wIsEnabledNickName = false;
 
+                wCustNickName = string.Empty;
+                if (CustomerDataFullLst != null) {
+                    //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
+                    if (CustomerDataFullLst.Where(q => q.wCustCName == value).Any()) {
+                        wCustNickName = CustomerDataFullLst.Where(q => q.wCustCName == value).FirstOrDefault().wNickName;
+                        if (IsShowBlackCustMessage && CustomerDataFullLst.Where(q => q.RowID == wCustomerRID).Select(s => s.wIsBlackList).FirstOrDefault() != 'Y') {
+                            GetCustomerMappingLst(wCustomerRID ?? 0);
+                        }
+
+                    }
+                }
                 TextChanged(value);
             }
         }
@@ -168,14 +182,14 @@ namespace RollsMary.Operate.View.UserControls {
             }
         }
 
+
         public long? wCustomerRID {
             get {
                 if (CustomerDataFullLst != null) {
-                    //wCustCName = (wCustCName!= null)? wCustCName.Trim(' '):string.Empty;
-                    if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Any()) {
+                    if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Count() == 1) {
                         return CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).FirstOrDefault().RowID;
-                    } else {
-                        return null;
+                    } else if (CustomerDataFullLst.Where(q => q.wCustCName == wCustCName).Count() > 1) {   //fix相同名字的客人不能正確獲取wCustomerRID的問題 20171229
+                        return __wCustomerRID;
                     }
                 }
                 return null;
@@ -189,7 +203,6 @@ namespace RollsMary.Operate.View.UserControls {
                         wCustNickName = CustomerDataFullLst.Where(q => q.RowID == value).FirstOrDefault().wNickName;
                     }
                 }
-
                 RaisePropertyChanged("wCustomerRID");
             }
         }
@@ -267,8 +280,20 @@ namespace RollsMary.Operate.View.UserControls {
         private List<GetCustomerResult> __CustomerDataLst;
         public List<GetCustomerResult> CustomerDataLst { get { return __CustomerDataLst; } set { Set(() => CustomerDataLst, ref __CustomerDataLst, value); } }
 
+        private GetCustomerMappingLstResult __BlackCustomerMappingData;
+        public GetCustomerMappingLstResult BlackCustomerMappingData { get { return __BlackCustomerMappingData; } set { Set(() => BlackCustomerMappingData, ref __BlackCustomerMappingData, value); } }
+
         private GetCustomerResult __CustomerData;
-        public GetCustomerResult CustomerData { get { return __CustomerData; } set { Set(() => CustomerData, ref __CustomerData, value); } }
+        public GetCustomerResult CustomerData {
+            get {
+                return __CustomerData;
+
+            }
+            set {
+                Set(() => CustomerData, ref __CustomerData, value);
+
+            }
+        }
 
 
         private bool __isPopImage = false;
@@ -280,6 +305,8 @@ namespace RollsMary.Operate.View.UserControls {
         private int __customerDataIndex = 0;
         public int CustomerDataIndex { get { return __customerDataIndex; } set { Set(() => CustomerDataIndex, ref __customerDataIndex, value); } }
 
+        private bool __IsShowBlackCustMessage = false;
+        public bool IsShowBlackCustMessage { get { return __IsShowBlackCustMessage; } set { Set(() => IsShowBlackCustMessage, ref __IsShowBlackCustMessage, value); } }
 
         private UcPhotoViewModel __ucPhotoVM_Popup;
         public UcPhotoViewModel UcPhotoVM_Popup {
@@ -366,6 +393,7 @@ namespace RollsMary.Operate.View.UserControls {
                         break;
                     case "Enter":
                         if (CustomerData != null) {
+                            wCustomerRID = CustomerData.RowID;
                             wCustCName = CustomerData.wCustCName;
                             wCustNickName = CustomerData.wNickName;
                         }
@@ -426,6 +454,33 @@ namespace RollsMary.Operate.View.UserControls {
                 }
             } else {
                 CustomerDataFullLst = null;
+            }
+        }
+
+        private async void GetCustomerMappingLst(long custRID) {
+
+            BlackCustomerMappingData = new GetCustomerMappingLstResult();
+
+            GetCustomerMappingLstRt _rt = new GetCustomerMappingLstRt() {
+                pCustRID = custRID//CustomerData.RowID
+            };
+            GetCustomerMappingLstRp _rtn = await __repository.GetCustomerMappingLst(_rt);
+            if (_rtn.wLst != null && _rtn.wLst.Count() > 0) {
+                BlackCustomerMappingData = _rtn.wLst.Where(r => (r.wMappingCustRID != wCustomerRID && (r.wIsBlackList == 'Y' || r.wMappingIsBlackList == 'Y'))).FirstOrDefault();
+                string _orgCust = _rtn.wLst.Where(r => r.wLevel == 0).Select(s => s.wCustCName).FirstOrDefault();
+                if (IsShowBlackCustMessage && wCustomerRID > 0 && _orgCust == wCustCName && BlackCustomerMappingData != null && BlackCustomerMappingData.RowID > 0) {
+                    string _agentInfo = string.Empty;
+                    string _custInfo = string.Empty;
+                    if (BlackCustomerMappingData.wIsBlackList == 'Y') {
+                        _agentInfo = BlackCustomerMappingData.wAgentCode_Display + " " + BlackCustomerMappingData.wAgentCName;
+                        _custInfo = BlackCustomerMappingData.wCustCName;
+                    } else if (BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                        _agentInfo = BlackCustomerMappingData.wMappingAgentCode_Display + " " + BlackCustomerMappingData.wMappingAgentCName;
+                        _custInfo = BlackCustomerMappingData.wMappingCustCName;
+                    }
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _orgCust, _agentInfo, _custInfo));
+                }
+
             }
         }
 

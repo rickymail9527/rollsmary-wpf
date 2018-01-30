@@ -335,6 +335,7 @@
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
 <Content Include="ExcelTemplate\RptAgentType.xlsx" />
 <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -946,6 +947,8 @@
     <Compile Include="ResponseModels\Master\SetTeamRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamTargetSetRp.cs" />
     <Compile Include="ResponseModels\OperateDb\ActionOperateRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetCustomerMappingLstRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetCustomerMappingByCustRIDRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateCustPhotoByDocumentRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranComp_ResendRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranDtlCapitalRp.cs" />
@@ -1280,6 +1283,8 @@
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetReservation_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomerTelebetTran_TelebetRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetCustomer_ByRowID_TelebetRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetEasyBetGameHistBySessionIDRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />

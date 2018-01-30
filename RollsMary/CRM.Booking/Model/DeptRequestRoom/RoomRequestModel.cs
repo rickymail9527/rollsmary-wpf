@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.Provider;
 using CRM.Share.Global;
 using Microstar.Navigator.MvvmSharp;
+using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
@@ -12,7 +13,9 @@ namespace CRM.Booking.Model {
     public sealed class RoomRequestModel<T> : MvvmObserver where T : class, new() {
         public RoomRequestModel(string dept) {
             this.RequestDeptCd = dept;
-            this.DeptFollowedCd = dept;
+
+            this.DeptFollowedCd = LoginInfo.wDept == "ROOM" ? "ROOM" : "DEVELOP";
+            this.StaffFollowedRid = LoginInfo.wUserRid;
         }
 
         private bool __isBusy;
@@ -164,8 +167,6 @@ namespace CRM.Booking.Model {
         }
 
         private long? __roomTypeRid;
-        [Required(ErrorMessage = "txtRoomTypeTitle")]
-        [Range(1, long.MaxValue, ErrorMessage = "txtRoomTypeTitle")]
         public long? RoomTypeRid {
             get { return __roomTypeRid; }
             set {
@@ -288,7 +289,11 @@ namespace CRM.Booking.Model {
             set {
                 if (__staffFollowedRid != value) {
                     this.SetValue(ref __staffFollowedRid, value);
-                    this.StaffFollowed = this.StaffFollowedProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                    if (value > 0) {
+                        this.StaffFollowed = this.StaffFollowedProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                        if (this.StaffFollowed == null)
+                            __staffFollowedRid = null;
+                    }
                 }
             }
         }
@@ -327,8 +332,21 @@ namespace CRM.Booking.Model {
 
         public string Status { get; set; } = "A";
 
+        private int __requestRoomAmt;
+        public int RequestRoomAmt {
+            get { return __requestRoomAmt; }
+            set { this.SetValue(ref __requestRoomAmt, value); }
+        }
+
+        private int __complateRoomAmt;
+        public int CompletedRoomAmt {
+            get { return __complateRoomAmt; }
+            set { this.SetValue(ref __complateRoomAmt, value); }
+        }
+
         // 酒店房間詳細資料
         private T __roomResponse;
+        [JsonIgnore]
         public T RoomResponse {
             get { return __roomResponse ?? (__roomResponse = new T()); }
         }

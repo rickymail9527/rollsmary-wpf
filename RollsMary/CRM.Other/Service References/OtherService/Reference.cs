@@ -3469,6 +3469,9 @@ namespace CRM.Other.OtherService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDelReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDiscountRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3476,6 +3479,9 @@ namespace CRM.Other.OtherService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPaymentStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wPaymentTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
@@ -3583,6 +3589,19 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDelReason {
+            get {
+                return this.wDelReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDelReasonField, value) != true)) {
+                    this.wDelReasonField = value;
+                    this.RaisePropertyChanged("wDelReason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wDiscountRatio {
             get {
                 return this.wDiscountRatioField;
@@ -3617,6 +3636,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wPaymentStatusField, value) != true)) {
                     this.wPaymentStatusField = value;
                     this.RaisePropertyChanged("wPaymentStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wPaymentTime {
+            get {
+                return this.wPaymentTimeField;
+            }
+            set {
+                if ((this.wPaymentTimeField.Equals(value) != true)) {
+                    this.wPaymentTimeField = value;
+                    this.RaisePropertyChanged("wPaymentTime");
                 }
             }
         }
@@ -7436,6 +7468,9 @@ namespace CRM.Other.OtherService {
         private string wPaymentStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wPaymentTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7588,6 +7623,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wPaymentStatusField, value) != true)) {
                     this.wPaymentStatusField = value;
                     this.RaisePropertyChanged("wPaymentStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wPaymentTime {
+            get {
+                return this.wPaymentTimeField;
+            }
+            set {
+                if ((this.wPaymentTimeField.Equals(value) != true)) {
+                    this.wPaymentTimeField = value;
+                    this.RaisePropertyChanged("wPaymentTime");
                 }
             }
         }

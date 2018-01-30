@@ -91,16 +91,28 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __selectedDate, value); }
         }
 
+        private Option __selectedRegion;
+        public Option SelectedRegigon {
+            get { return __selectedRegion; }
+            private set { this.SetValue(ref __selectedRegion, value); }
+        }
+
+        private Option __hotelType;
+        public Option SelectedHotelType {
+            get { return __hotelType; }
+            private set { this.SetValue(ref __hotelType, value); }
+        }
+
         private Option __selectedHotel;
         public Option SelectedHotel {
             get { return __selectedHotel; }
             private set { this.SetValue(ref __selectedHotel, value); }
         }
 
-        private Option __selectedRegion;
-        public Option SelectedRegigon {
-            get { return __selectedRegion; }
-            private set { this.SetValue(ref __selectedRegion, value); }
+        private Option __selectedRoom;
+        public Option SelectedRoom {
+            get { return __selectedRoom; }
+            private set { this.SetValue(ref __selectedRoom, value); }
         }
 
         private ICommand __changeYearOrMonthCommand;
@@ -150,16 +162,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public void SetRequestHotel(Option hotel) {
+        public void SetHotelRegion(Option region) {
+            this.SelectedRegigon = region;
+        }
+
+        public void SetHotelType(Option hotelType) {
+            this.SelectedHotelType = hotelType;
+        }
+
+        public void SetRequestHotelRoom(Option hotel, Option roomType) {
             if (hotel != null && this.SelectedHotel != hotel) {
                 this.SelectedHotel = hotel;
+                this.SelectedRoom = roomType;
                 // 首次加載
                 this.LoadData();
             }
-        }
-
-        public void SetHotelRegion(Option region) {
-            this.SelectedRegigon = region;
         }
 
         public void ChangeDisplayMode() {
@@ -310,7 +327,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__bgWorker = BgWorker.DoWork(
                 () => {
                     Parallel.Invoke(
-                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotel?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
+                        () => _calendarSummaryRp = this.LoadCalendarSummary(this.__deptCd, this.SelectedRegigon?.Key, this.SelectedHotelType?.Key, this.SelectedHotel?.KeyID, this.SelectedRoom?.KeyID, this.Dates.First().Date.Date, this.Dates.Last().Date.Date),
                         () => _eventSummaryRp = this.LoadEventLstForCalendar()
                     );
                 },
@@ -351,11 +368,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, long? pHotelRid, DateTime pStartDate, DateTime pEndDate) {
+        private GetDeptRoomCalendarSummaryRp LoadCalendarSummary(string pDeptCd, string pRegionCd, string pHotelType, long? pHotelRid, long? pRoomRid, DateTime pStartDate, DateTime pEndDate) {
             var _rt = new GetDeptRoomCalendarSummaryRt {
                 pDeptCd = pDeptCd,
                 pRegionCd = pRegionCd,
+                pHotelType = pHotelType,
                 pHotelRid = pHotelRid,
+                pRoomRid = pRoomRid,
                 pStartDate = pStartDate,
                 pEndDate = pEndDate,
                 bIp = LoginInfo.wCurrentIp
@@ -369,9 +388,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.Dates.Foreach(item => {
                     var result = rp.wLst.FirstOrDefault(x => x.wDate == item.Date);
                     if (result != null) {
-                        item.Schedule.AllotmentRoomAmt = result.wAllotmentQty;
-                        item.Schedule.RequestRoomAmt = result.wRequestCount;
-                        item.Schedule.CompletedRoomAmt = result.wCompleteCount;
+                        item.Schedule.AllotmentRoomAmt = result.wAllotmentQty.GetValueOrDefault(0);
+                        item.Schedule.RequestRoomAmt = result.wRequestCount.GetValueOrDefault(0);
+                        item.Schedule.CompletedRoomAmt = result.wCompleteCount.GetValueOrDefault(0);
                     }
                 });
             }

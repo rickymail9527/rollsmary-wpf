@@ -1,4 +1,5 @@
-﻿using RollsMary.Operate.ViewModel.UserControls;
+﻿using RollsMary.Operate.OperateDbService;
+using RollsMary.Operate.ViewModel.UserControls;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.Operate;
 using System.Collections.Generic;
@@ -9,6 +10,8 @@ namespace RollsMary.Operate.Model {
 
         public OpFaceModel _opFaceModel { get; set; }
         public List<OpFaceModel> opFaceLst { get; set; }
+
+        public List<GetCustomerMappingByCustRIDResult> customerMappingLst { get; set; }
 
         private UcOpPhotoViewModel _UcOpPhotoViewModel;
         public UcOpPhotoViewModel UcOpPhotoViewModel {

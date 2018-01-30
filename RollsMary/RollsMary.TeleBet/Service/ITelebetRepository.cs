@@ -96,5 +96,9 @@ namespace RollsMary.TeleBet.Service {
         Task<SetTelebetFundOutRp> SetTelebetFundOutAsync(SetTelebetFundOutRt pRt);
 
         Task<SCMv2APIRespModel> PreFundOutCompleteAsync(PreFundOutCompleteRt pRt);
+
+        Task<GetEasyBetGameHistBySessionIDRp> GetEasyBetGameHistBySessionIDAsync(GetEasyBetGameHistBySessionIDRt pRt);
+
+        Task<GetEasyBetGameRollingHistBySessionIDRp> GetEasyBetGameRollingHistBySessionIDAsync(GetEasyBetGameRollingHistBySessionIDRt pRt);
     }
 }
