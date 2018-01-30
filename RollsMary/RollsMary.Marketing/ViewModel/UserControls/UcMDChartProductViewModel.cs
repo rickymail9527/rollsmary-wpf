@@ -83,8 +83,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public async void LoadData(string pGroupType) {
             await LoadProduct();
             //Load Detail
-            if (pGroupType != "PRODUCT")
+            if (pGroupType != "PRODUCT") {
                 LoadDetail(pGroupType);
+                UcChartPieProductVM.ViewPieCommand.Execute(UcChartPieProductVM.PieDataList.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
+            }
         }
 
         public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {
@@ -177,6 +179,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     case "TotalRollingOperate":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Operate.ToString())).ToList(), MDChartGroupType.TotalRollingOperate, Lang.txtOperate);
                         break;
+                    case "TotalRollingTelebet":
                     case "TotalRollingTel":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Telebet.ToString())).ToList(), MDChartGroupType.TotalRollingTelebet, Lang.txtTelebet);
                         break;

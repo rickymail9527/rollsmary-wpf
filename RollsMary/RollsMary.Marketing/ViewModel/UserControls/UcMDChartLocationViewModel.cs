@@ -81,8 +81,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public async void LoadData(string pGroupType) {
             await LoadLocation();
             //Load Detail
-            if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper())
+            if (pGroupType != MDChartGroupType.LocationSummary.ToString().ToUpper()) {
                 LoadDetail(pGroupType);
+                UcChartPieLocationSummaryVM.ViewPieCommand.Execute(UcChartPieLocationSummaryVM.PieDataList.Where(x => x.wGroupTypeCode == pGroupType).Select(x => x.wGroupDisplay).FirstOrDefault());
+            }
         }
 
         public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {

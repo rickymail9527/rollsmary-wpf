@@ -34,6 +34,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         private GetMD_AgentDataAnalysis_V2Rt __request;
 
+        private decimal __target = 0;
+
 
         private List<GetMD_AgentDataAnalysisV2Result> __PieChartList;
         public List<GetMD_AgentDataAnalysisV2Result> PieChartList {
@@ -80,7 +82,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         HorizontalBar = false,
                         IsShowLegend = false,
                         ConstantLineValue = 98,
-                        ConstantLineText = "98%"
+                        ConstantLineText = string.Format("{0}%", 98)
 
 
                     };
@@ -140,6 +142,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 BarChartList = new List<GetMD_AgentDataAnalysisV2Result>();
                 if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     IOURtnRatioDataLst = _u.wLst.ToList();
+
+                    __target = IOURtnRatioDataLst.Select(s => s.wTarget).FirstOrDefault() ?? 0;
+
                     LoadBarCharList(IOURtnRatioDataLst);
 
                 } else {
@@ -166,17 +171,19 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 });
             }
 
+            UcChartXYBarIOURtnRatioVM.ConstantLineValue = __target;
+            UcChartXYBarIOURtnRatioVM.ConstantLineText = string.Format("{0:0}%", __target);
             UcChartXYBarIOURtnRatioVM.BarDataList = ChartDbUtil.GetXYBarDataList(_rtn, MDChartGroupType.IOURtnRatio);
             UcChartXYBarIOURtnRatioVM.HorizontalBar = false;
 
 
-            LoadPieCharList(pList.OrderBy(x => x.wYearMth).FirstOrDefault());
+            LoadPieCharList(pList.OrderByDescending(x => x.wYearMth).FirstOrDefault());
 
         }
 
         private void LoadPieCharList(GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioResult pList) {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
-            int _TotalCnt = pList.wIOUAgentCnt ?? 0 + pList.wNOODAgentCnt ?? 0 + pList.wODAgentCnt ?? 0 + pList.wRtnAgentCnt ?? 0;
+            decimal _TotalCnt = (pList.wIOUAgentCnt ?? 0) + (pList.wNOODAgentCnt ?? 0) + (pList.wODAgentCnt ?? 0) + (pList.wRtnAgentCnt ?? 0);
 
 
             _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
@@ -185,7 +192,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtNewCreditM,
                 wGroupAmtHKD = pList.wTtlIOU,
                 wGroupAgentCnt = pList.wIOUAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0
+                wGroupPercent = (_TotalCnt > 0 ? (pList.wIOUAgentCnt ?? 0) / _TotalCnt : 0) * 100
 
             });
 
@@ -195,7 +202,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtcurMthRtnM,
                 wGroupAmtHKD = pList.wTtlRTN,
                 wGroupAgentCnt = pList.wRtnAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0
+                wGroupPercent = (_TotalCnt > 0 ? (pList.wRtnAgentCnt ?? 0) / _TotalCnt : 0) * 100
 
             });
 
@@ -205,7 +212,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.global_optMarker_M,
                 wGroupAmtHKD = pList.wTtlRealOutStanding_OD,
                 wGroupAgentCnt = pList.wODAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0
+                wGroupPercent = (_TotalCnt > 0 ? (pList.wODAgentCnt ?? 0) / _TotalCnt : 0) * 100
 
             });
 
@@ -215,11 +222,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wGroupName = Lang.txtNonExpiredMarker,
                 wGroupAmtHKD = pList.wTtlRealOutStanding_NOOD,
                 wGroupAgentCnt = pList.wNOODAgentCnt,
-                wGroupPercent = _TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0
+                wGroupPercent = (_TotalCnt > 0 ? (pList.wNOODAgentCnt ?? 0) / _TotalCnt : 0) * 100
 
             });
 
             List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.IOURtnRatio, MDChartGroupPercentBy.GroupAgentCnt, true);
+            UcChartPieIOURtnRatioVM.ChartTitle = string.Format("{0} ({1})", Lang.txtIOURtnRatio, pList.wYearMth.Substring(0, 4) + "-" + pList.wYearMth.Substring(4, 2));
             UcChartPieIOURtnRatioVM.PieDataList = _DataList;
 
 
