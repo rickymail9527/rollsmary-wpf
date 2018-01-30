@@ -80,12 +80,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             base.Set_ViewModel();
         }
 
-        public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole) {
+        public void SetRequest(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {
             __request = new GetMD_AgentDataAnalysis_V2Rt() {
                 pUsrRid = pUsrRid,
                 pYearMonth = pYearMth,
                 pLineGrp = pLineGrp,
-                pRole = pRole
+                pRole = pRole,
+                pTeamRID = pTeamRID
             };
         }
 
