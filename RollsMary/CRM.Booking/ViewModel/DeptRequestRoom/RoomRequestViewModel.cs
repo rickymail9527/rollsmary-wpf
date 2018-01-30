@@ -121,6 +121,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             this.InitialDefaultFilter();
             this.InitialManualFilter();
+
+            Messenger.Default.Unregister<long>(typeof(RoomResponseViewModel));
+            Messenger.Default.Register<long>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), roomReqRid => this.LoadData(roomReqRid));
         }
 
         public void OnLoaded(object sender, RoutedEventArgs e) {
@@ -188,20 +191,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
                         Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
 
-                        var _drp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(RowId));
-                        if (_drp?.msg == "OK") {
-                            if (_drp.wLst?.Length > 0) {
-                                this.ConvertToRoomRequestModel(ref _roomRequest, _drp.wLst.First());
-
-                                // 如果是 Add, 自動打開Response，否則保存原來的狀態
-                                if (pActionType == 'I')
-                                    _roomRequest.IsExpanded = true;
-                            } else {
-                                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                            }
-                        } else {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _drp.msg));
-                        }
+                        this.LoadData(_roomRequest, RowId, pActionType);
                     }
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
@@ -394,6 +384,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         this.__editRoomRequestHistory.Remove(item => item.RowId == historyRoomRequest.RowId);
 
                         roomRequest.IsEdit = false;
+                    } else {
+                        this.SaveRoomRequest(roomRequest);
+                        this.RoomRequestSaveCommand.Execute(roomRequest);
                     }
                 }
             }
@@ -452,6 +445,30 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     default:
                         break;
                 }
+            }
+        }
+
+        private void LoadData(long roomReqRid) {
+            var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == roomReqRid);
+            if (roomRequest != null) {
+                this.LoadData(roomRequest, roomReqRid);
+            }
+        }
+
+        private async void LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long RowId, char? pActionType = null) {
+            var _drp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(RowId));
+            if (_drp?.msg == "OK") {
+                if (_drp.wLst?.Length > 0) {
+                    this.ConvertToRoomRequestModel(ref roomRequest, _drp.wLst.First());
+
+                    // 如果是 Add, 自動打開Response，否則保存原來的狀態
+                    if (pActionType == 'I')
+                        roomRequest.IsExpanded = true;
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } else {
+                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _drp.msg));
             }
         }
 

@@ -117,6 +117,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         this.__editRoomResponseHistory.Remove(item => item.RowId == _roomResponse.RowId);
 
                         Messenger.Default.Send("Saved_Command", typeof(RoomResponseViewModel));
+                        Messenger.Default.Send(_roomResponse.DeptRequestRoomRid, typeof(RoomResponseViewModel));
                     }
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
@@ -144,6 +145,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 var _rp = await Task.Factory.StartNew(() => this.SaveDeptResponseRoom(_roomResponse, 'D'));
                 if (_rp?.msg == "OK") {
                     this.RoomResponseLst.Remove(_roomResponse);
+
+                    Messenger.Default.Send("Saved_Command", typeof(RoomResponseViewModel));
+                    Messenger.Default.Send(_roomResponse.DeptRequestRoomRid, typeof(RoomResponseViewModel));
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
                 }
@@ -238,6 +242,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         this.__editRoomResponseHistory.Remove(item => item.RowId == historyRoomResponse.RowId);
 
                         roomResponse.IsEdit = false;
+                    } else {
+                        this.SaveRoomResponse(roomResponse);
+                        this.RoomResponseSaveCommand.Execute(roomResponse);
                     }
                 }
             }

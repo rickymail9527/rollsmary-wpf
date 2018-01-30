@@ -133,8 +133,8 @@ namespace CRM.Booking.ViewModels {
 
             this.SelectedDept = this.DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? this.DeptLst.First();
 
-            Messenger.Default.Unregister(typeof(RoomRequestViewModel));
-            Messenger.Default.Unregister(typeof(RoomResponseViewModel));
+            Messenger.Default.Unregister<string>(typeof(RoomRequestViewModel));
+            Messenger.Default.Unregister<string>(typeof(RoomResponseViewModel));
             Messenger.Default.Register<string>(typeof(RoomRequestViewModel), typeof(RoomRequestViewModel), this.RecievedDeptRoomMessage);
             Messenger.Default.Register<string>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), this.RecievedDeptRoomMessage);
         }
