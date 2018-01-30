@@ -993,6 +993,7 @@ namespace RollsMary.Marketing.ViewModel {
                         TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
                         Role = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault();
                         IsMember = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+                        TeamRID = TeamList.Where(q => q.wYearMth == LoginInfo.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -1007,6 +1008,7 @@ namespace RollsMary.Marketing.ViewModel {
             if (TeamList != null && TeamList.Count() > 0) {
                 Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                 IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
+                TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
             }
         }
 
