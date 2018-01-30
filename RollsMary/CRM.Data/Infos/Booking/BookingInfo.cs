@@ -1021,6 +1021,11 @@ namespace CRM.Data.Infos.Booking {
                     XElement pXMLCheckInService = null;
                     XElement pXMLPassengerDetailsCheckInServices = null;
                     XElement pXMLPassengerTravelDocCheckInServices = null;
+
+
+
+
+
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
@@ -3529,6 +3534,14 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
 
+                    if (!string.IsNullOrEmpty(pRt?.pSetRoomBookingDetailsResult?.wStartDt)) {
+                        pRt.pSetRoomBookingDetailsResult.wStartDate = Convert.ToDateTime(pRt.pSetRoomBookingDetailsResult.wStartDt);
+                    }
+
+                    if (!string.IsNullOrEmpty(pRt?.pSetRoomBookingDetailsResult?.wEndDt)) {
+                        pRt.pSetRoomBookingDetailsResult.wEndtDate = Convert.ToDateTime(pRt.pSetRoomBookingDetailsResult.wEndDt);
+                    }
+
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
@@ -3747,6 +3760,12 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
 
+                    if (!string.IsNullOrEmpty(pRt?.pBookingHotelResult?.wStartDt)) {
+                        pRt.pBookingHotelResult.wStartDate = Convert.ToDateTime(pRt.pBookingHotelResult.wStartDt);
+                    }
+                    if (!string.IsNullOrEmpty(pRt?.pBookingHotelResult?.wEndDt)) {
+                        pRt.pBookingHotelResult.wEndDate = Convert.ToDateTime(pRt.pBookingHotelResult.wEndDt);
+                    }
 
                     var propertyList = from ps in pRt.GetType().GetProperties()
                                        where ps.CanWrite
@@ -4165,6 +4184,23 @@ namespace CRM.Data.Infos.Booking {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
 
+                    foreach (var item in pRt.pHotelChangeLst) {
+                        if (!string.IsNullOrEmpty(item.wDebitDate)) {
+                            item.wDebitDt = Convert.ToDateTime(item.wDebitDate);
+                        }
+                        if (!string.IsNullOrEmpty(item.wOriStartDt)) {
+                            item.wOriStartDate = Convert.ToDateTime(item.wOriStartDt);
+                        }
+                        if (!string.IsNullOrEmpty(item.wOriEndDt)) {
+                            item.wOriEndDate = Convert.ToDateTime(item.wOriEndDt);
+                        }
+                        if (!string.IsNullOrEmpty(item.wNewStartDt)) {
+                            item.wNewStartDate = Convert.ToDateTime(item.wNewStartDt);
+                        }
+                        if (!string.IsNullOrEmpty(item.wNewEndDt)) {
+                            item.wNewEndDate = Convert.ToDateTime(item.wNewEndDt);
+                        }
+                    }
 
                     string _pXMLStr = ToXMLForHotelChange(pRt).InnerXml;
 
