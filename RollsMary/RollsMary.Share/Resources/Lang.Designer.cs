@@ -21889,6 +21889,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額轉碼倍數.
+        /// </summary>
+        public static string txtCreditRollingMulti {
+            get {
+                return ResourceManager.GetString("txtCreditRollingMulti", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額轉碼倍數 (本月).
         /// </summary>
         public static string txtCreditRollingRatio {

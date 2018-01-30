@@ -25519,4 +25519,7 @@
   <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
     <value>需求及投訴個案</value>
   </data>
+  <data name="txtCreditRollingMulti" xml:space="preserve">
+    <value>批額轉碼倍數</value>
+  </data>
 </root>

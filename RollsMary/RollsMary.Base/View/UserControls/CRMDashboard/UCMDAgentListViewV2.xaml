@@ -52,7 +52,7 @@
             x:Key="DataGridRow_MD_Local"
             BasedOn="{StaticResource DataGridRow_MD}"
             TargetType="DataGridRow">
-            <Setter Property="Height" Value="25" />
+            <Setter Property="Height" Value="35" />
 
         </Style>
 
@@ -698,7 +698,7 @@
 
 
 
-                                <DataGridTextColumn Binding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditRollingRatio}">
+                                <DataGridTextColumn Binding="{Binding wCreditRollingRatio, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditRollingMulti}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
