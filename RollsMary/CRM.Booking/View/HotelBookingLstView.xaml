@@ -14,6 +14,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -94,14 +95,14 @@
                             <!--  狀態  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='HOTEL_BOOKING_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                             <!--  建立日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryCrtDt}" />
                             <!--  經手人  -->
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

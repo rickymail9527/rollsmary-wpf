@@ -1014,7 +1014,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = pGetBookingVisaResult.wExpAmt;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wTotalAmt = pGetBookingVisaResult.wTotalAmt;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wUpdBy = pGetBookingVisaResult.wUpdBy;
-                ActionBookingVisaDtlResultData.pBookingVisaResult.wUpdDt = DateTime.Now;
+                ActionBookingVisaDtlResultData.pBookingVisaResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard = 'N';
 
                 ActionBookingVisaDtlResultData.pBookingResult = new SetBookingResult();

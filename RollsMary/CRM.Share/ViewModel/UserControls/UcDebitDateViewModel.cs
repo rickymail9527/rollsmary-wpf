@@ -29,7 +29,7 @@ namespace CRM.Share.ViewModel.UserControls {
             FunctionCd = ViewModelCode.UCDEBITDATE;
             ModuleTitle = "Uc Debit Date";
             IsEnable = true;
-            wDebitDate = RollsMary.Share.Utils.Now;
+            wDebitDate = DateTime.Now.Date;
             wExpenseDateTime = RollsMary.Share.Utils.Now;
             LoadCancelReasonDropDown(true);
         }

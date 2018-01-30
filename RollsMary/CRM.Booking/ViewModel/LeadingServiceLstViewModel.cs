@@ -664,11 +664,11 @@ namespace CRM.Booking.ViewModel {
                 wStatus = 'A',
                 wSeqNo = 1,
                 wBookingStatus = pResult.wBookingStatus,
-                wCrtDt = DateTime.Now,
+                wCrtDt = RollsMary.Share.Utils.Now,
                 wCrtBy = base.UpdateUserRid ?? 0,
                 //wUpdBy = (long)LoginInfo.wUserRid,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.Now
+                wUpdDt = RollsMary.Share.Utils.Now
             };
             return result;
         }
@@ -867,11 +867,11 @@ namespace CRM.Booking.ViewModel {
                     wStatus = 'A',
                     wUseBlackCard = 'N',
                     wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

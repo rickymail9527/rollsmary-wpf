@@ -225,7 +225,7 @@ namespace CRM.Booking.ViewModel {
                     new SetTravelAgencyInvoiceResult {
                         RowID = result.RowID,
                         wStatus = 'T',
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                         wUpdBy = base.UpdateUserRid ?? 0,
                     }
                 }

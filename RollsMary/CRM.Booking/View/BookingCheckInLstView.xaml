@@ -15,6 +15,7 @@
                 <ResourceDictionary.MergedDictionaries />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -97,11 +98,11 @@
                             <!--  付款方式  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                             <!--  出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryDepartDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryDepartDt}" />
                             <!--  航班  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wFlightNo}" Header="{x:Static lang:Lang.txtQueryFlightNo}" />
                             <!--  到達G15/G16時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalTimeToG15nG16, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryArrivalTimeToG15nG16}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalTimeToG15nG16, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryArrivalTimeToG15nG16}" />
                             <!--  數量  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wQuantity, StringFormat='{}{0:#,#.}'}" Header="{x:Static lang:Lang.txtQueryQuantity}" />
                             <!--  要求場館  -->
@@ -136,7 +137,7 @@
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                             <!--  活動代碼  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                         </GridView>

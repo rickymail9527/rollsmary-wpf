@@ -791,7 +791,7 @@ namespace CRM.Booking.ViewModel {
                     if (!RoomBookingDetailsResultData.wCancelDt.HasValue)
                         RoomBookingDetailsResultData.wCancelDt = RollsMary.Share.Utils.Now;
                     if (Status == "RF") {
-                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                         UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                     }
                     UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
@@ -2144,6 +2144,16 @@ namespace CRM.Booking.ViewModel {
                         item.wRoomRid = _rt.pSetRoomBookingDetailsResult.wHotelRoomRid;
                     }
                 }
+
+                //datime 转string 转到WCF 解决时区
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.Date.ToString() ?? null;
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.Date.ToString() ?? null;
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.Date.ToString() ?? null;
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.Date.ToString() ?? null;
+                _rt.pSetRoomBookingDetailsResult.wStartDt = _rt.pSetRoomBookingDetailsResult.wStartDate.Date.ToString() ?? null;
+                _rt.pSetRoomBookingDetailsResult.wEndDt = _rt.pSetRoomBookingDetailsResult.wEndtDate.Date.ToString() ?? null;
+
+
 
                 ActionRoomBookingDetailsRp _rp = await Task.Factory.StartNew(() => __repository.ActionRoomBookingDetails(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -3703,7 +3713,7 @@ namespace CRM.Booking.ViewModel {
             if (Status == "CL" || Status == "RF") {
                 UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
                 if (Status == "RF") {
-                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                     UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                 }
             }

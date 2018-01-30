@@ -1218,12 +1218,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                     _rt.wTicketType = "ADDITIONALEXPENSES";
                     _rt.wSeqNo = 1;
                     _rt.wStatus = "I";
-                    _rt.wCrtDt = DateTime.Now;
+                    _rt.wCrtDt = RollsMary.Share.Utils.Now;
                     _rt.wCrtBy = base.UpdateUserRid ?? 0;
                     //_rt.wUpdBy = (long)LoginInfo.wUserRid;
                     //_rt.wUpdBy = (long)base.UpdateUserRid;
                     _rt.wUpdBy = base.UpdateUserRid ?? 0;
-                    _rt.wUpdDt = DateTime.Now;
+                    _rt.wUpdDt = RollsMary.Share.Utils.Now;
 
                     if (_rt.wLineGrp == null)
                         _rt.wLineGrp = string.Empty;
@@ -1266,8 +1266,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                    additionalExpensesModel.pAdditionalExpensesServiceCounter.wAsstBookerEmail, additionalExpensesModel.pAdditionalExpensesServiceCounter.wDeptFollwedCd, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffFollwedRid, additionalExpensesModel.pAdditionalExpensesServiceCounter.wStaffTelephone, additionalExpensesModel.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone);
 
                 UcStrCounterAndAccountVM.IsEditMode = true;
-                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
-                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? DateTime.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
+                UcDebitDateVM.wDebitDate = additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate == null ? RollsMary.Share.Utils.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wDebitDate;
+                UcDebitDateVM.wExpenseDateTime = additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt == null ? RollsMary.Share.Utils.Now : additionalExpensesModel.pAdditionalExpensesServiceCounter.wExpDt;
 
                 UcDebitDateVM.wCancelDate = additionalExpensesModel.pAdditionalExpensesDetails.wCancelDt;
                 UcDebitDateVM.wCancelReason = additionalExpensesModel.pAdditionalExpensesDetails.wCancelReason;
@@ -1773,9 +1773,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 AdditionalExpensesModel.pAdditionalExpensesDetails.wSpaRid = -1;
                 AdditionalExpensesModel.pAdditionalExpensesDetails.wRestaurantRid = -1;
             }
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = DateTime.Now;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtDt = RollsMary.Share.Utils.Now;
             AdditionalExpensesModel.pAdditionalExpensesDetails.wCrtBy = base.UpdateUserRid ?? 0;
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = DateTime.Now;
+            AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdDt = RollsMary.Share.Utils.Now;
             //AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)LoginInfo.wUserRid;
             AdditionalExpensesModel.pAdditionalExpensesDetails.wUpdBy = (long)base.UpdateUserRid;
 
