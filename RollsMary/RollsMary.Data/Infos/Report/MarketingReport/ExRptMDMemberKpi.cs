@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using System;
 using System.Collections.Specialized;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report.MarketingReport {
     public class ExRptMDMemberKpi : BaseExcelReport, IExcelReport {
@@ -23,7 +24,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
             try {
                 ReportInfo _info = new ReportInfo();
-                var _memKpiLst = _info.GetMDMemberKpi(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID);
+                var _memKpiLst = _info.GetRptMDKPI(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMemberKpi.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAgentInfo.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
@@ -32,9 +33,9 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
                 int _rowNum = 2;
 
-                foreach (var item in _memKpiLst) {
-                    _ws.Cells["A" + _rowNum].Value = item.wUsrName;//組員
-                    _ws.Cells["B" + _rowNum].Value = item.wTeamName;//小組
+                foreach (var item in _memKpiLst.OrderBy(x => x.wTeamName)) {
+                    _ws.Cells["A" + _rowNum].Value = item.wTeamName;//小組
+                    _ws.Cells["B" + _rowNum].Value = item.wUsrName;//組員
                     _ws.Cells["C" + _rowNum].Value = item.wKPI_FINAL_TOTAL;//結算總分
 
                     _ws.Cells["D" + _rowNum].Value = item.wKPI_BOUNS;//BONUS(+/-)總分
