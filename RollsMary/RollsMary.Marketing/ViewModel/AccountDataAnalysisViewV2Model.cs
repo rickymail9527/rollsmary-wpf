@@ -992,7 +992,7 @@ namespace RollsMary.Marketing.ViewModel {
                 Role = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault();
                 IsMember = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wRole).FirstOrDefault() == "MEMBER";
                 if (IsMember) {
-                    TeamRID = TeamList.Where(q => q.wYearMth == _spvm.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
+                    TeamRID = TeamList.Where(q => q.wYearMth == UcMDChartTopInfoVM.UcDateVM.wYearMth).Select(s => s.wTeamRID).FirstOrDefault();
                 }
             }
         }
