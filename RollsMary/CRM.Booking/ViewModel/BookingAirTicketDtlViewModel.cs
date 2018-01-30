@@ -2309,17 +2309,16 @@ namespace CRM.Booking.ViewModel {
                             _smsTemplateType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING;
                         } else if (__originalBookingStatus != ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus && ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus == "RF") {
                             _smsTemplateType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_CANCEL;
-                        } else if (ParamIn.bActionType == ActionType.UPDATE) {
-                            _smsTemplateType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_UPDATE;
                         }
 
                         try {
-                            CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                                bPageActionType = _smsTemplateType,
-                                bRowID = pBookingRid,
-                                bRefNo = "SMS_CRM_AIRTICKETBOOKING",
-                                bGuid = __chargeGuid
-                            }, true);
+                            if (ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus == "C" || ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus == "RF")
+                                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                                    bPageActionType = _smsTemplateType,
+                                    bRowID = pBookingRid,
+                                    bRefNo = "SMS_CRM_AIRTICKETBOOKING",
+                                    bGuid = __chargeGuid
+                                }, true);
 
                             __chargeGuid = "";
                             __originalBookingStatus = ActionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus;

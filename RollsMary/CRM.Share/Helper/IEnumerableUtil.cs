@@ -23,7 +23,7 @@ namespace CRM {
             return source;
         }
 
-        public static IEnumerable<TSource> Remove<TSource>(this Collection<TSource> source, Func<TSource, bool> predicate) {
+        public static IEnumerable<TSource> Remove<TSource>(this ICollection<TSource> source, Func<TSource, bool> predicate) {
             if (source != null && predicate != null) {
                 foreach (var item in source.Where(predicate).ToArray())
                     source.Remove(item);

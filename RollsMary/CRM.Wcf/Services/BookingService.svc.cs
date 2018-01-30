@@ -3435,6 +3435,22 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region 部門酒店訂房管理
+        public GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt) {
+            var _rp = new GetDeptRoomRequestHotelLstRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRoomRequestHotelLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt) {
             GetDeptRoomRequestSummaryLstRp _rp = new GetDeptRoomRequestSummaryLstRp();
             string _msg = String.Empty;
