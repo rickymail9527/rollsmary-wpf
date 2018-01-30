@@ -30,7 +30,7 @@
                 </StackPanel>
 
                 <StackPanel Margin="35,0,0,0" Visibility="{Binding VisPie, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.Control="{StaticResource PieBusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsPieBusy}">
-                       <ucChart:UcChartPieView DataContext="{Binding UcChartPieVM}" />
+                    <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieVM}" />
                 </StackPanel>
                 
             </StackPanel>

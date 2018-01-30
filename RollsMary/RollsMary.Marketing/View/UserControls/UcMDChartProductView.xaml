@@ -20,11 +20,11 @@
                 
 
                 <StackPanel>
-                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieProductVM}" />
+                    <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieProductVM}" />
 
                 </StackPanel>
                 <StackPanel Visibility="{Binding VisDetail, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <ucChart:UcChartPieView DataContext="{Binding UcChartPieProductDtlVM}" />
+                    <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieProductDtlVM}" />
                 </StackPanel>
 
             </DockPanel>

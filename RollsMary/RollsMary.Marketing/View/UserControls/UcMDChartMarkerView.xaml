@@ -19,24 +19,24 @@
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaCreditVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaCreditVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaOverdueVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaOverdueVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaDayPassVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaDayPassVM}" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieAreaRollingRatioVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieAreaRollingRatioVM}" />
                     </StackPanel>
                     <StackPanel>
                         <ucChart:UcChartXYStackedBarView DataContext="{Binding UcChartXYBarNewCreditAgentCntVM}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieNewCreditAgentUsageVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieNewCreditAgentUsageVM}" />
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

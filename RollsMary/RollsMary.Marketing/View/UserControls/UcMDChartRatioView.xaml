@@ -19,11 +19,11 @@
             <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartPieWorkingStatusVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieWorkingStatusVM}" />
                         
                     </StackPanel>
                     <StackPanel Visibility="{Binding VisDetail, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <ucChart:UcChartPieView DataContext="{Binding UcChartWorkingStatusDetailVM}" />
+                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartWorkingStatusDetailVM}" />
                     </StackPanel>
                 </StackPanel>
             </DockPanel>
