@@ -492,6 +492,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     __UcDateVM.IsShowYear = false;
                     __UcDateVM.IsShowYearMth = true;
                     __UcDateVM.IsShowDateText = false;
+                    __UcDateVM.wYearMth = LoginInfo.wPlaceDate.Value.ToString("yyyyMM");
                 }
                 return __UcDateVM;
             }
