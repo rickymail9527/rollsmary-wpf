@@ -402,6 +402,11 @@
                                                         </ControlTemplate>
                                                     </Setter.Value>
                                                 </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="DataContext" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
                                             </Style>
                                         </ControlTemplate.Resources>
                                         <Border
@@ -620,28 +625,14 @@
                                                         x:Name="RequestRoomLabel"
                                                         Content="{x:Static lang:Lang.txtRequest}"
                                                         Style="{StaticResource EventLabelStyle}"
-                                                        Tag="{Binding RequestRoomAmt}">
+                                                        Tag="{Binding RequestRoomAmt}"
+                                                        Background="{StaticResource Faded_Orange}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Loaded">
                                                                 <i:Interaction.Behaviors>
                                                                     <ei:ConditionBehavior>
                                                                         <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding RequestRoomAmt}"
-                                                                                Operator="LessThanOrEqual"
-                                                                                RightOperand="{Binding AllotmentRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    TargetObject="{Binding ElementName=RequestRoomLabel}"
-                                                                    PropertyName="Background"
-                                                                    Value="{StaticResource Faded_Orange}" />
-                                                            </i:EventTrigger>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
+                                                                            <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
                                                                             <ei:ComparisonCondition
                                                                                 LeftOperand="{Binding RequestRoomAmt}"
                                                                                 Operator="GreaterThan"
@@ -678,31 +669,17 @@
                                                         x:Name="CompletedRoomLabel"
                                                         Content="{x:Static lang:Lang.txtCompleted}"
                                                         Style="{StaticResource EventLabelStyle}"
-                                                        Tag="{Binding CompletedRoomAmt}">
+                                                        Tag="{Binding CompletedRoomAmt}"
+                                                        Background="{StaticResource Faded_Blue}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Loaded">
                                                                 <i:Interaction.Behaviors>
                                                                     <ei:ConditionBehavior>
                                                                         <ei:ConditionalExpression>
+                                                                            <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
                                                                             <ei:ComparisonCondition
                                                                                 LeftOperand="{Binding CompletedRoomAmt}"
-                                                                                Operator="LessThan"
-                                                                                RightOperand="{Binding RequestRoomAmt}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <ei:ChangePropertyAction
-                                                                    TargetObject="{Binding ElementName=CompletedRoomLabel}"
-                                                                    PropertyName="Background"
-                                                                    Value="{StaticResource Faded_Blue}" />
-                                                            </i:EventTrigger>
-                                                            <i:EventTrigger EventName="Loaded">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition
-                                                                                LeftOperand="{Binding CompletedRoomAmt}"
-                                                                                Operator="Equal"
+                                                                                Operator="GreaterThanOrEqual"
                                                                                 RightOperand="{Binding RequestRoomAmt}" />
                                                                         </ei:ConditionalExpression>
                                                                     </ei:ConditionBehavior>
@@ -723,7 +700,7 @@
                                                             </ei:DataTrigger>
                                                             <ei:DataTrigger
                                                                 Binding="{Binding CompletedRoomAmt}"
-                                                                Comparison="Equal"
+                                                                Comparison="GreaterThanOrEqual"
                                                                 Value="{Binding RequestRoomAmt}">
                                                                 <ei:ChangePropertyAction
                                                                     TargetObject="{Binding ElementName=CompletedRoomLabel}"
