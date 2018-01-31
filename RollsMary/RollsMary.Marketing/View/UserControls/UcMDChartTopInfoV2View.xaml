@@ -812,7 +812,32 @@
                             Grid.Column="2"
                             Width="150"
                             Margin="1"
-                            Visibility="{Binding IsShowBookingBtn}"
+                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                            >
+                            <Border.Style>
+                                <Style  TargetType="Border">
+                                    <Setter Property="Width" Value="127" />
+                                    <Setter Property="Height" Value="53" />
+                                    <Setter Property="MinWidth" Value="20" />
+                                    <Setter Property="BorderThickness" Value="0,0,0,0" />
+                                    <Setter Property="BorderBrush" Value="Black" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_rating_bg.png" />
+                                        </Setter.Value>
+                                    </Setter>            
+                                </Style>
+                            </Border.Style>
+                        </Border>
+
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Width="150"
+                            Margin="1"
+                            Visibility="{Binding IsShowBookingBtn, Converter={StaticResource BoolToVisibilityConverter}}"
                             Style="{StaticResource BorderStyle_MDChart_Rating}">
                             <StackPanel
                                 HorizontalAlignment="Center"
