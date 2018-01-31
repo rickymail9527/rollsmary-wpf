@@ -25963,4 +25963,76 @@
   <data name="txtCurMthWinLossNRollingRank" xml:space="preserve">
     <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局</value>
   </data>
+  <data name="txtCreditOver20M_N" xml:space="preserve">
+    <value>戶口列表 - 超過2000萬批額從沒飯局 - 沒有飯局</value>
+  </data>
+  <data name="txtCreditOver20M_Y" xml:space="preserve">
+    <value>戶口列表 - 超過2000萬批額從沒飯局 - 有飯局</value>
+  </data>
+  <data name="txtCurMthWinLossNRollingRank_N" xml:space="preserve">
+    <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 沒有飯局</value>
+  </data>
+  <data name="txtCurMthWinLossNRollingRank_Y" xml:space="preserve">
+    <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 有飯局</value>
+  </data>
+  <data name="txtDatingCredit3MthsLt5_N" xml:space="preserve">
+    <value>戶口列表 - 批額戶口連續三個月不達5倍約見 - 沒有約見</value>
+  </data>
+  <data name="txtDatingCredit3MthsLt5_Y" xml:space="preserve">
+    <value>戶口列表 - 批額戶口連續三個月不達5倍約見 - 有約見</value>
+  </data>
+  <data name="txtDatingCredit500M_N" xml:space="preserve">
+    <value>戶口列表 - 批額500以上12個月內或從沒約見 - 沒有約見</value>
+  </data>
+  <data name="txtDatingCredit500M_Y" xml:space="preserve">
+    <value>戶口列表 - 批額500以上12個月內或從沒約見 - 有約見</value>
+  </data>
+  <data name="txtDatingCredit60DaysNoRolling_N" xml:space="preserve">
+    <value>戶口列表 - 批額戶口60天無轉碼約見 - 沒有約見</value>
+  </data>
+  <data name="txtDatingCredit60DaysNoRolling_Y" xml:space="preserve">
+    <value>戶口列表 - 批額戶口60天無轉碼約見 - 有約見</value>
+  </data>
+  <data name="txtDatingCurMthNewCreditNComms_N" xml:space="preserve">
+    <value>戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 沒有約見</value>
+  </data>
+  <data name="txtDatingCurMthNewCreditNComms_Y" xml:space="preserve">
+    <value>戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 有約見</value>
+  </data>
+  <data name="txtDatingRolling12Mths_N" xml:space="preserve">
+    <value>戶口列表 - 有轉碼超過12個月從沒約見 - 沒有約見</value>
+  </data>
+  <data name="txtDatingRolling12Mths_Y" xml:space="preserve">
+    <value>戶口列表 - 有轉碼超過12個月從沒約見 - 有約見</value>
+  </data>
+  <data name="txtFallRolling3Mths_N" xml:space="preserve">
+    <value>戶口列表 - 連續三個月轉碼下跌約見 - 沒有約見</value>
+  </data>
+  <data name="txtFallRolling3Mths_Y" xml:space="preserve">
+    <value>戶口列表 - 連續三個月轉碼下跌約見 - 有約見</value>
+  </data>
+  <data name="txtNewCredit3MthsLt5_N" xml:space="preserve">
+    <value>戶口列表 - 新批額後三個月從未達5倍約見 - 沒有約見</value>
+  </data>
+  <data name="txtNewCredit3MthsLt5_Y" xml:space="preserve">
+    <value>戶口列表 - 新批額後三個月從未達5倍約見 - 有約見</value>
+  </data>
+  <data name="txtRiseRolling200M_N" xml:space="preserve">
+    <value>戶口列表 - 過2億轉碼連升三個月飯局 - 沒有飯局</value>
+  </data>
+  <data name="txtRiseRolling200M_Y" xml:space="preserve">
+    <value>戶口列表 - 過2億轉碼連升三個月飯局 - 有飯局</value>
+  </data>
+  <data name="txtRiseWinLoss10M_N" xml:space="preserve">
+    <value>戶口列表 - 過千萬殺數連升三個月飯局 - 沒有飯局</value>
+  </data>
+  <data name="txtRiseWinLoss10M_Y" xml:space="preserve">
+    <value>戶口列表 - 過千萬殺數連升三個月飯局 - 有飯局</value>
+  </data>
+  <data name="txtRolling100M_N" xml:space="preserve">
+    <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 沒有飯局</value>
+  </data>
+  <data name="txtRolling100M_Y" xml:space="preserve">
+    <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 有飯局</value>
+  </data>
 </root>
