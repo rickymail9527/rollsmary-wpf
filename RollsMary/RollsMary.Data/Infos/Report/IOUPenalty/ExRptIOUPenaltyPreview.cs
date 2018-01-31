@@ -18,7 +18,7 @@ namespace RollsMary.Data.Infos.Report {
     /// </summary>
     public class ExRptIOUPenaltyPreview : BaseExcelReport, IExcelReport {
 
-        public ExRptIOUPenaltyPreview(NameValueCollection valCollect) {           
+        public ExRptIOUPenaltyPreview(NameValueCollection valCollect) {
             __valCollect = valCollect;
             InitParam();
         }
@@ -70,7 +70,7 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var _header in _tmplst.GroupBy(p => new { p.wCompLocation }).Select(g => g.First()).ToList()) {
                         _lst = _tmplst.Where(q => q.wCompLocation == _header.wCompLocation).ToList();
                         _lst = (from e in _lst
-                                orderby e.wAgentCode, e.wRefNo, ((e.wRtnDate_Dtl.HasValue) ? __localDateTimeNow : e.wRtnDate_Dtl)
+                                orderby e.wAgentCode, e.wRefNo, e.wPenaltyRID, ((e.wRtnDate_Dtl.HasValue) ? __localDateTimeNow : e.wRtnDate_Dtl)
                                 select e).ToList();
                         if (_excelSheet + 1 != _excelSheetCount) {
                             __excel.Worksheets.AddCopy(_header.wCompLocation, __excel.Worksheets[_excelSheet]);
@@ -166,8 +166,7 @@ namespace RollsMary.Data.Infos.Report {
                             crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         }
                     }
-                }
-                else {
+                } else {
                     ExcelWorksheet _ws = __excel.Worksheets[0];
 
                     _ws.Cells["A1"].Value = __compGroupName + (pPenaltyType == "F" ? Lang.global_txtForeign : (pPenaltyType == "IOU" ? Lang.global_txtSpecialIOULoan : Lang.txtOperating)) + Lang.txtRptIOUPenaltyPreview;
@@ -181,8 +180,7 @@ namespace RollsMary.Data.Infos.Report {
                 }
                 return ExportExcelStream(__excel);
                 //end wcf*/
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 //  Response.Write(ex.Message);
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
