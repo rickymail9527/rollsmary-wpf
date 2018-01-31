@@ -174,8 +174,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void SetRequestDepartment(string deptCd) {
             if (deptCd != this.__deptCd) {
                 this.__deptCd = deptCd;
-                if (!this.__isInitial)
+                if (!this.__isInitial) {
                     this.PageVM.PageNum = 1;
+                    this.LoadHotelData();
+                }
             }
         }
 
@@ -189,7 +191,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             GetDeptRoomRequestSummaryLstRp _roomReqSummaryRp = null;
 
             this.IsBusy = true;
-
+            this.RoomRequestSummaryLst.Foreach(item => item = null);
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
@@ -257,10 +259,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (hotelLstRp?.msg != "OK")
                 ShowMessage(DialogType.Error, hotelLstRp?.msg);
 
-            var hotelLst = new ObservableCollection<Option>();
+            var hotelLst = new ObservableCollection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle } };
             if (hotelLstRp?.wLst?.Length > 0) {
                 hotelLst.AddRange(hotelLstRp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
-                hotelLst.Insert(0, new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle });
             }
 
             this.HotelLst = hotelLst;
