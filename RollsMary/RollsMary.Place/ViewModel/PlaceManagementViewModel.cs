@@ -2311,7 +2311,14 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-
+        private bool _wCustWinLossDesc = true;
+        public bool wCustWinLossDesc {
+            get { return _wCustWinLossDesc; }
+            set {
+                _wCustWinLossDesc = value;
+                OnPropertyChanged("wCustWinLossDesc");
+            }
+        }
 
 
         public event PropertyChangedEventHandler PropertyChanged;

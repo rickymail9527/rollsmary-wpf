@@ -200,7 +200,7 @@ namespace RollsMary.Place.ViewModel {
         public bool ShowCRMBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMBar == true; } }
 
         private bool __showCRMRightBar = (LoginInfo.wLineGrp == "" ? true : false);
-        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2000; } }
+        public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); wMaxWidth = ShowCRMRightBar ? 1550 : 2500; } }
 
         private ObservableCollection<Option> _PlaceManagementTypeLst;
 
@@ -264,7 +264,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private decimal _wMaxWidth = 2000;
+        private decimal _wMaxWidth = 2500;
         public decimal wMaxWidth {
             get {
                 return _wMaxWidth;
@@ -1864,11 +1864,19 @@ namespace RollsMary.Place.ViewModel {
                     }
                     break;
 
+                case "wCustWinLoss":
+
+                    _CustomerListItem.SortingList.wCustWinLossDesc = !_CustomerListItem.SortingList.wCustWinLossDesc;
+                    if (_CustomerListItem.SortingList.wCustWinLossDesc) {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderByDescending(x => x.wCustWinLoss).ToList();
+                    } else {
+                        _CustomerListItem.GetRollTranInForPlaceByCageV2Lst = _CustomerListItem.GetRollTranInForPlaceByCageV2Lst.OrderBy(x => x.wCustWinLoss).ToList();
+                    }
+                    break;
+
             }
 
             IsBusy = false;
-
-
         }
 
 
@@ -1884,6 +1892,7 @@ namespace RollsMary.Place.ViewModel {
             if (pOrderStr != "wProductRefNo") pSortList.wProductRefNoDesc = true;
             if (pOrderStr != "wMDBossNickName") pSortList.wMDBossNickNameDesc = true;
             if (pOrderStr != "wMDBossCName") pSortList.wMDBossCNameDesc = true;
+            if (pOrderStr != "wCustWinLoss") pSortList.wCustWinLossDesc = true;
 
 
         }
