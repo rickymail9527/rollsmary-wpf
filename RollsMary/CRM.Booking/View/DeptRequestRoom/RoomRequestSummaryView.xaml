@@ -26,6 +26,32 @@
                 <ResourceDictionary Source="/CRM.Booking;component/View/DeptRequestRoom/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+            <DataTemplate x:Key="OptionDataTemplate">
+                <TextBlock>
+                    <Run Text="{Binding Key, Mode=OneTime, IsAsync=True}" /><Run>
+                        <Run.Style>
+                            <Style TargetType="{x:Type Run}">
+                                <Setter Property="Text" Value=" - " />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Key}" Value="">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Key}" Value="{x:Null}">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Title}" Value="">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Title}" Value="{x:Null}">
+                                        <Setter Property="Text" Value="{x:Null}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Run.Style>
+                    </Run><Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
+                </TextBlock>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -43,77 +69,78 @@
                 Style="{StaticResource DropDownToggleButtonStyle}">
                 <Path Style="{StaticResource DropdownPathStyle}" />
             </ToggleButton>
-            <editors:AutoCompleteTextBox
-                x:Name="HotelLst"
-                Width="150"
-                Height="35"
-                Margin="0,0,10,0"
-                Background="White"
+            <StackPanel
                 DockPanel.Dock="Right"
-                DisplayMember="Title"
-                Provider="{Binding HotelProvider, Mode=OneWay}"
-                SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="LostKeyboardFocus">
-                        <i:CallMethodAction MethodName="SelectedHotelChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=HotelLst, Path=Text}"/>
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-                <editors:AutoCompleteTextBox.Resources>
-                    <Style TargetType="{x:Type editors:AutoCompleteTextBox}" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}">
-                        <Setter Property="ItemTemplate">
-                            <Setter.Value>
-                                <DataTemplate>
-                                    <TextBlock>
-                                        <TextBlock.Text>
-                                            <MultiBinding StringFormat="{}{0} - {1}">
-                                                <Binding Path="Key" Mode="OneTime" IsAsync="True"/>
-                                                <Binding Path="Title" Mode="OneTime" IsAsync="True"/>
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
-                                </DataTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Resources>
-                            <Style TargetType="{x:Type Button}">
-                                <Setter Property="Background" Value="Transparent" />
-                                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-                                <Setter Property="BorderThickness" Value="0" />
-                                <Setter Property="RenderTransformOrigin" Value=".5,.5" />
-                                <Setter Property="HorizontalContentAlignment" Value="Left" />
-                                <Setter Property="VerticalContentAlignment" Value="Center" />
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Button}">
-                                            <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                                                <Path Style="{StaticResource FilterPathStyle}" />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </Style.Resources>
-                    </Style>
-                </editors:AutoCompleteTextBox.Resources>
-            </editors:AutoCompleteTextBox>
-            <ComboBox
-                DockPanel.Dock="Right"
-                Width="150"
-                Height="35"
-                Margin="0,0,10,0"
-                DisplayMemberPath="Title"
-                ItemsSource="{Binding HotelTypeLst, Mode=OneWay, IsAsync=True}"
-                SelectedItem="{Binding SelectedHotelType, Mode=TwoWay}"
-                Style="{StaticResource {x:Type ComboBox}}" />
-            <ComboBox
-                DockPanel.Dock="Right"
-                Width="150"
-                Height="35"
-                Margin="0,0,10,0"
-                DisplayMemberPath="Title"
-                ItemsSource="{Binding RegionLst, Mode=OneWay, IsAsync=True}"
-                SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
-                Style="{StaticResource {x:Type ComboBox}}" />
+                Orientation="Horizontal"
+                Height="35">
+                <editors:AutoCompleteTextBox
+                    x:Name="RegionLst"
+                    Width="150"
+                    Margin="0,0,10,0"
+                    Background="White"
+                    DisplayMember="Title"
+                    ItemTemplate="{StaticResource OptionDataTemplate}"
+                    Provider="{Binding RegionProvider, Mode=OneWay}"
+                    SelectedItem="{Binding SelectedRegion, Mode=TwoWay}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="LostKeyboardFocus">
+                            <i:CallMethodAction
+                                MethodName="SelectedRegionChanged"
+                                TargetObject="{Binding}"
+                                Parameter="{Binding ElementName=RegionLst, Path=Text}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </editors:AutoCompleteTextBox>
+                <ComboBox
+                    DockPanel.Dock="Right"
+                    Width="150"
+                    Margin="0,0,10,0"
+                    DisplayMemberPath="Title"
+                    ItemsSource="{Binding HotelTypeLst, Mode=OneWay, IsAsync=True}"
+                    SelectedItem="{Binding SelectedHotelType, Mode=TwoWay}"
+                    Style="{StaticResource {x:Type ComboBox}}" />
+                <editors:AutoCompleteTextBox
+                    x:Name="HotelLst"
+                    Width="150"
+                    Margin="0,0,10,0"
+                    Background="White"
+                    DisplayMember="Title"
+                    ItemTemplate="{StaticResource OptionDataTemplate}"
+                    Provider="{Binding HotelProvider, Mode=OneWay}"
+                    SelectedItem="{Binding SelectedHotel, Mode=TwoWay}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="LostKeyboardFocus">
+                            <i:CallMethodAction
+                                MethodName="SelectedHotelChanged"
+                                TargetObject="{Binding}"
+                                Parameter="{Binding ElementName=HotelLst, Path=Text}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <editors:AutoCompleteTextBox.Resources>
+                        <Style TargetType="{x:Type editors:AutoCompleteTextBox}" BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}">
+                            <Style.Resources>
+                                <Style TargetType="{x:Type Button}">
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="BorderBrush" Value="#FFE0E0E0" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type Button}">
+                                                <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                    <Path Style="{StaticResource FilterPathStyle}" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+                    </editors:AutoCompleteTextBox.Resources>
+                </editors:AutoCompleteTextBox>
+            </StackPanel>
             <TextBlock
                 VerticalAlignment="Center"
                 FontSize="16"
@@ -142,10 +169,10 @@
                             </DataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding IsBusy}" Value="True"/>
-                                    <Condition Binding="{Binding CanShowBusyCtrl}" Value="True"/>
+                                    <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    <Condition Binding="{Binding CanShowBusyCtrl}" Value="True" />
                                 </MultiDataTrigger.Conditions>
-                                <Setter Property="b:AdornerBehaviour.ShowAdorner" Value="True"/>
+                                <Setter Property="b:AdornerBehaviour.ShowAdorner" Value="True" />
                             </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -164,7 +191,10 @@
                     <TreeListView Name="RoomRequestSummaryLst" ItemsSource="{Binding RoomRequestSummaryLst, Mode=OneWay, IsAsync=True}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="SelectedItemChanged">
-                                <i:CallMethodAction MethodName="RoomRequestSummaryLst_SelectedItemChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=RoomRequestSummaryLst, Path=SelectedItem}"/>
+                                <i:CallMethodAction
+                                    MethodName="RoomRequestSummaryLst_SelectedItemChanged"
+                                    TargetObject="{Binding}"
+                                    Parameter="{Binding ElementName=RoomRequestSummaryLst, Path=SelectedItem}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <TreeListView.Resources>
@@ -228,7 +258,7 @@
                                 <Setter Property="BorderBrush" Value="{x:Null}" />
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="SnapsToDevicePixels" Value="True" />
-                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
+                                <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
                                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                                 <Setter Property="Template">
                                     <Setter.Value>
@@ -395,7 +425,10 @@
                                                     <i:Interaction.Behaviors>
                                                         <ei:ConditionBehavior>
                                                             <ei:ConditionalExpression>
-                                                                <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                <ei:ComparisonCondition
+                                                                    LeftOperand="{Binding}"
+                                                                    Operator="NotEqual"
+                                                                    RightOperand="{x:Null}" />
                                                                 <ei:ComparisonCondition
                                                                     LeftOperand="{Binding RoomRequestAmt}"
                                                                     Operator="GreaterThan"
@@ -490,7 +523,10 @@
                                                         <i:Interaction.Behaviors>
                                                             <ei:ConditionBehavior>
                                                                 <ei:ConditionalExpression>
-                                                                    <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                    <ei:ComparisonCondition
+                                                                        LeftOperand="{Binding}"
+                                                                        Operator="NotEqual"
+                                                                        RightOperand="{x:Null}" />
                                                                     <ei:ComparisonCondition
                                                                         LeftOperand="{Binding RoomRequestAmt}"
                                                                         Operator="GreaterThan"

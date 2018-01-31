@@ -3,6 +3,7 @@ using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Provider;
 using CRM.Booking.Service;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -15,7 +16,7 @@ using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public class RoomRequestSummaryViewModel : RollsMary.Base.ViewModel.MvvmObserver {
+    public class RoomRequestSummaryViewModel : MvvmObserver {
         private string __deptCd;
         private bool __isInitial = true;
         private bool __isSelectedManual = true;
@@ -63,14 +64,24 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private ObservableCollection<Option> __regionLst;
         public ObservableCollection<Option> RegionLst {
             get { return __regionLst; }
-            private set { this.SetValue(ref __regionLst, value); }
+            private set {
+                if (this.SetValue(ref __regionLst, value)) {
+                    this.RegionProvider = new DeptRequestRoomOptionProvider(value);
+                }
+            }
+        }
+
+        private DeptRequestRoomOptionProvider __regionProvider;
+        public DeptRequestRoomOptionProvider RegionProvider {
+            get { return __regionProvider; }
+            private set { this.SetValue(ref __regionProvider, value); }
         }
 
         private Option __selectedRegion;
         public Option SelectedRegion {
             get { return __selectedRegion; }
             set {
-                if (this.SetValue(ref __selectedRegion, value) && !this.__isInitial) {
+                if (this.SetValue(ref __selectedRegion, value) && value != null && !this.__isInitial) {
                     this.SelectedRoomReqSummary = null;
                     this.LoadHotelData();
                 }
@@ -127,6 +138,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             set {
                 if (this.SetValue(ref __selectedDate, value)) {
                     this.PageVM.PageNum = 1;
+                    this.LoadHotelData();
                 }
             }
         }
@@ -152,6 +164,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (this.SelectedHotel == null) {
                 var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
                 this.SelectedHotel = hotel == null ? this.HotelProvider?.ItemsSource?.FirstOrDefault() : hotel;
+            }
+        }
+
+        public void SelectedRegionChanged(string text) {
+            if (this.SelectedRegion == null) {
+                var region = string.IsNullOrWhiteSpace(text) ? null : this.RegionProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedRegion = region == null ? (this.RegionLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRegionCd) ?? this.RegionLst?.FirstOrDefault()) : region;
             }
         }
 
@@ -259,7 +278,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (hotelLstRp?.msg != "OK")
                 ShowMessage(DialogType.Error, hotelLstRp?.msg);
 
-            var hotelLst = new ObservableCollection<Option> { new Option { Key = "ALL Hotel", KeyID = null, Title = Lang.txtAllHotelRoomTitle } };
+            var hotelLst = new ObservableCollection<Option> { new Option { Key = string.Empty, KeyID = null, Title = Lang.txtAllHotelRoomTitle } };
             if (hotelLstRp?.wLst?.Length > 0) {
                 hotelLst.AddRange(hotelLstRp?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
             }
@@ -275,7 +294,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private void LoadRegionDataCallback(ObservableCollection<Option> regionLst, bool shouldUpdateLst = false) {
             if (shouldUpdateLst) {
                 this.RegionLst = regionLst;
-                this.SelectedRegion = RegionLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRegionCd);
+                this.SelectedRegion = this.RegionLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRegionCd) ?? this.RegionLst?.FirstOrDefault();
             }
         }
 
