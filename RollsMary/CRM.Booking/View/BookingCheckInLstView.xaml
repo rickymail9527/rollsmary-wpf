@@ -76,7 +76,7 @@
                             <!--  預訂編號  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
                             <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
                             <!--  扣數服務櫃台  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounterName}" Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" />
                             <!--  單號  -->

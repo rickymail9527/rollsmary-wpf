@@ -1226,6 +1226,7 @@ namespace CRM.Booking.ViewModel {
                 if (string.IsNullOrEmpty(PaymentMethod)) {
                     PaymentMethod = "DA";
                 }
+                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
                 UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                 // Set the Currency of the Logged In User's service counter's currency code.
                 //ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCurrCode = SysInfo.mServiceCounter.Where(x => x.RowID == LoginInfo.wServiceCounterRid).Select(y => y.wCurrCode).FirstOrDefault();
@@ -3753,7 +3754,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionCheckInServiceDtlResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDebitDt = (DateTime)UCDebitDateVM.wDebitDate;
-                ActionCheckInServiceDtlResultData.pBookingResult.wDebitDate = UCDebitDateVM.wDebitDate.ToString();
+                ActionCheckInServiceDtlResultData.pBookingResult.wDebitDate = UCDebitDateVM.wDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 ActionCheckInServiceDtlResultData.pBookingResult.wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime;
                 ActionCheckInServiceDtlResultData.pBookingResult.wOtherReason = string.Empty;
                 ActionCheckInServiceDtlResultData.pBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
@@ -3765,9 +3766,9 @@ namespace CRM.Booking.ViewModel {
                     ActionCheckInServiceDtlResultData.pBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
                     ActionCheckInServiceDtlResultData.pBookingResult.wCancelBy = (long)LoginInfo.wUserRid;
                     ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt = UCDebitDateVM.wCancelDate;
-                    ActionCheckInServiceDtlResultData.pBookingResult.wCancelDate = UCDebitDateVM.wCancelDate.ToString();
+                    ActionCheckInServiceDtlResultData.pBookingResult.wCancelDate = UCDebitDateVM.wCancelDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                     ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDt = UCDebitDateVM.wCancelDebitDate;
-                    ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDate = UCDebitDateVM.wCancelDebitDate.ToString();
+                    ActionCheckInServiceDtlResultData.pBookingResult.wCancelDebitDate = UCDebitDateVM.wCancelDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 }
                 ActionCheckInServiceDtlResultData.pTicketCollectionResult.wCrtBy = base.UpdateUserRid ?? 0;
                 //ActionCheckInServiceDtlResultData.pTicketCollectionResult.wUpdBy = (long)LoginInfo.wUserRid;
@@ -3784,7 +3785,7 @@ namespace CRM.Booking.ViewModel {
                 ActionCheckInServiceDtlResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
                 ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
-                ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() ?? DateTime.Today.ToString();
+                ActionCheckInServiceDtlResultData.pBookingResult.wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? DateTime.Today.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 ActionCheckInServiceDtlResultData.pBookingResult.wBookingStatus = Status;
 
                 return ActionCheckInServiceDtlResultData.pBookingResult;

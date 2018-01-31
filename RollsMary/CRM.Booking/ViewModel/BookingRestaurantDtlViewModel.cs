@@ -1207,10 +1207,10 @@ namespace CRM.Booking.ViewModel {
                 SetDefualtValue(_rt);
 
                 //datime 转string 转到WCF 解决时区
-                _rt.pResult.pBookingResult.wCancelDate = _rt.pResult.pBookingResult.wCancelDt?.ToString() ?? null;
-                _rt.pResult.pBookingResult.wDepositDebitDate = _rt.pResult.pBookingResult.wDepositDebitDt.ToString() ?? null;
-                _rt.pResult.pBookingResult.wCancelDebitDate = _rt.pResult.pBookingResult.wCancelDebitDt?.ToString() ?? null;
-                _rt.pResult.pBookingResult.wDebitDate = _rt.pResult.pBookingResult.wDebitDt.ToString() ?? null;
+                _rt.pResult.pBookingResult.wCancelDate = _rt.pResult.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
+                _rt.pResult.pBookingResult.wDepositDebitDate = _rt.pResult.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pResult.pBookingResult.wCancelDebitDate = _rt.pResult.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pResult.pBookingResult.wDebitDate = _rt.pResult.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
 
                 ActionBookingRestaurantRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingRestaurant(_rt, ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {

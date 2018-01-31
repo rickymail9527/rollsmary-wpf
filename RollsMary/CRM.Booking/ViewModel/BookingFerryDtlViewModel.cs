@@ -2009,10 +2009,10 @@ namespace CRM.Booking.ViewModel {
                     actionBooking.pEVoucherResult = VoucherLstData.ToArray();
 
                 //datime 转string 转到WCF 解决时区
-                actionBooking.pBookingResult.wCancelDate = actionBooking.pBookingResult.wCancelDt?.ToString() ?? null;
-                actionBooking.pBookingResult.wDepositDebitDate = actionBooking.pBookingResult.wDepositDebitDt.ToString() ?? null;
-                actionBooking.pBookingResult.wCancelDebitDate = actionBooking.pBookingResult.wCancelDebitDt?.ToString() ?? null;
-                actionBooking.pBookingResult.wDebitDate = actionBooking.pBookingResult.wDebitDt.ToString() ?? null;
+                actionBooking.pBookingResult.wCancelDate = actionBooking.pBookingResult.wCancelDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME) ?? null;
+                actionBooking.pBookingResult.wDepositDebitDate = actionBooking.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
+                actionBooking.pBookingResult.wCancelDebitDate = actionBooking.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
+                actionBooking.pBookingResult.wDebitDate = actionBooking.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
 
                 //Additional Expenses
                 actionBooking.pAdditionalExpenses = GetUpdatedAdditionalExpensesList();

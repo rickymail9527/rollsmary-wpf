@@ -233,7 +233,7 @@
                                                 HorizontalAlignment="Left"
                                                 AcceptsReturn="True"
                                                 Style="{StaticResource TextBoxMultiple}"
-                                                Text="{Binding StockMovementResultData.wRemarks, Mode=TwoWay}"
+                                                Text="{Binding StockMovementResultData.wRemarks, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                                                 TextWrapping="Wrap"
                                                 VerticalScrollBarVisibility="Visible" />
                                         </StackPanel>
