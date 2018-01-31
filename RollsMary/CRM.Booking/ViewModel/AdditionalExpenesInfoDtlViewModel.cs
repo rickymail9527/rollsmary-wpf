@@ -453,10 +453,10 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 //datime 转string 转到WCF 解决时区
-                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.Date.ToString() ?? null;
-                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.Date.ToString() ?? null;
-                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.Date.ToString() ?? null;
-                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.Date.ToString() ?? null;
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
 
                 ActionBookingAdditionalExpensesRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingRefRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
