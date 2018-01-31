@@ -4901,12 +4901,12 @@ namespace CRM.Booking.ViewModel {
 
                 if ((wStartDate != null) && (!(wStartDate.Equals(DateTime.MinValue)))) {
                     ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wStartDt = (DateTime)wStartDate;
-                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wStartDate = wStartDate.ToString();
+                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wStartDate = wStartDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 }
 
                 if ((wEndDate != null) && (!(wEndDate.Equals(DateTime.MinValue)))) {
                     ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wEndDt = (DateTime)wEndDate;
-                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wEndDate = wEndDate.ToString();
+                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wEndDate = wEndDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 }
 
                 if (BookingTravelPackageResultData.wRemark == null) {
