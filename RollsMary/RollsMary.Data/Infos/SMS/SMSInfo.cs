@@ -1822,8 +1822,15 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP;
                                 _smsRecipientType = RecipientType.MANAGEMENT;
                                 _dataHeader.wAgentWrittenLang = __Lang.HKG;//_agent.wWrittenLang;
-                                if (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS") {
-                                    ManageSMSTypeList.Add(_smsType);
+                                if (_dataHeader.wPotentialSMS == 'Y' || _dataHeader.wPotentialSMS == 'P') {
+                                    if (_dataLatest.wAgentType == "AGENT" || _dataLatest.wCRMAgentIdentity == "SEC_GAMBLERS" || _dataLatest.wCRMAgentIdentity == "SEC_AGENT") {
+
+                                    } else {
+                                        ManageSMSTypeList.Add(_smsType);//2018-01-31 跟集團玩家數據及形成追蹤（GROUPid: =bw59E的發送條件）
+                                    }
+                                } else if ((_dataHeader.wPotentialSMS == 'F' || _dataHeader.wPotentialSMS == 'G') &&
+                                    _dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS") {
+                                    ManageSMSTypeList.Add(_smsType);//2018-01-31 跟集團玩家數據及形成追蹤（GROUPid: =bw59E的發送條件）
                                 }
 
                                 ////OP#12728 馬尼拉現場出碼不需要只限300萬才發

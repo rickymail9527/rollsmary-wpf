@@ -26035,4 +26035,7 @@
   <data name="txtRolling100M_Y" xml:space="preserve">
     <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 有飯局</value>
   </data>
+  <data name="txtGamblersTripSMS" xml:space="preserve">
+    <value>玩家行程訊息</value>
+  </data>
 </root>

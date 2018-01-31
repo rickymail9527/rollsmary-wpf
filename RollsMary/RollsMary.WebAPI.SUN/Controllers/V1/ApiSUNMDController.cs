@@ -1074,8 +1074,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
                     XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
+                    if (pRt.wAgentCodeInLst != null) {
+                        string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                    }
+
                     _result = _dc.SUNMD_GetHasActivityAgentCountByDate(pXML, pRt.wFmDate, pRt.wToDate).ToList();
                 }
 
@@ -1106,11 +1109,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         private List<AgentCodeInModel> GetSubHasActivityAgent(List<SUNMD_GetHasActivityAgentCountByDateResult> pList, DateTime pDate) {
             List<AgentCodeInModel> _rtnList = new List<AgentCodeInModel>();
-            _rtnList = (from o in pList
-                        where o.wDataType == "AgentList" && o.wDate != null && o.wDate.Value == Convert.ToDateTime(pDate)
-                        select new AgentCodeInModel {
-                            wAgentCodeIn = o.wAgentCodeIn
-                        }).ToList();
+            if (pList != null) {
+                _rtnList = (from o in pList
+                            where o.wDataType == "AgentList" && o.wDate != null && o.wDate.Value == Convert.ToDateTime(pDate)
+                            select new AgentCodeInModel {
+                                wAgentCodeIn = o.wAgentCodeIn
+                            }).ToList();
+            }
+
             return _rtnList;
         }
 
