@@ -1971,7 +1971,7 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingAirTicketResultData.pBookingResult.wDepositDebitDate = ActionBookingAirTicketResultData.pBookingResult.wDepositDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
                 ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
                 ActionBookingAirTicketResultData.pBookingResult.wDebitDate = ActionBookingAirTicketResultData.pBookingResult.wDebitDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
-
+                ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpiryDate = ActionBookingAirTicketResultData.pBookingAirTicketResult.wExpiryDt.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? null;
                 var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(ActionBookingAirTicketResultData, ParamIn.bActionType));
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingAirTicket, ParamIn.bActionType.ToString(), _rp.msg));

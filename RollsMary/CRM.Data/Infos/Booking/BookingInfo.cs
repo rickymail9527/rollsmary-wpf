@@ -905,6 +905,9 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
+                    if (!string.IsNullOrEmpty(pRt.pBookingAirTicketResult?.wExpiryDate)) {
+                        pRt.pBookingAirTicketResult.wExpiryDt = Convert.ToDateTime(pRt.pBookingAirTicketResult.wExpiryDate);
+                    }
 
                     string _pXMLStr = Transform.ToXML<GetAirTicketRouteLstResult>(pRt.pAirTicketRoutessResult).InnerXml.Replace("<Record ", "<GetAirTicketRouteLstResult ");
                     pXMLAirTicketRouteDtl = XElement.Parse(_pXMLStr);
@@ -4105,6 +4108,18 @@ namespace CRM.Data.Infos.Booking {
                 using (BookingDataContext _dc = new BookingDataContext(crmConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
+
+                    if (pRt.pLst != null) {
+                        foreach (var item in pRt.pLst) {
+                            if (!string.IsNullOrEmpty(item.wStartDt)) {
+                                item.wStartDate = Convert.ToDateTime(item.wStartDt);
+                            }
+                            if (!string.IsNullOrEmpty(item.wEndDt)) {
+                                item.wEndDate = Convert.ToDateTime(item.wEndDt);
+                            }
+                        }
+                    }
+
                     string _pXMLStr = Transform.ToXML<SetTravelAgencyInvoiceResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetTravelAgencyInvoice(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, 'N', ref pTravelAgencyRid, ref pErrCode, ref pMsg).ToList();
