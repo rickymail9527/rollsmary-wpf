@@ -1,12 +1,12 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -70,11 +70,11 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["A1"].Value = __compGroupName + Lang.txtRptAccTypeLst;
                 _ws.Cells["B2"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
                 _ws.Cells["B3"].Value = pFAgentCode + " - " + pTAgentCode;
-                _ws.Cells["B4"].Value = (pStatus == "U") ? Lang.txtAccTypeUp : (pStatus == "E") ? Lang.AccTypeExtend : (pStatus == "D") ? Lang.txtAccTypeDn : Lang.global_txtAll;
+                _ws.Cells["B4"].Value = (pStatus == "U") ? Lang.txtAccTypeUp : (pStatus == "E") ? Lang.AccTypeExtend : (pStatus == "D") ? Lang.txtAccTypeDn : (pStatus == "-") ? Lang.txtChangeLevel : Lang.global_txtAll;
                 _ws.Cells["D3"].Value = Lang.txtPrintDate + ": ";//+ __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
                 _ws.Cells["E3"].Value = __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
                 _ws.Cells["D4"].Value = Lang.txtPrintLocation + ": ";//+ __compMainName;
-                _ws.Cells["E4"].Value =  __compMainName;
+                _ws.Cells["E4"].Value = __compMainName;
                 int _startRow = 6;
 
                 if (_AccTypeUpDnLst.Count() > 0) {
@@ -84,7 +84,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentName;
-                        _ws.Cells["D" + _rowNumStr].Value = (item.wStatus == 'U') ? Lang.txtAccTypeUpDn_U : (item.wStatus == 'E') ? Lang.AccTypeExtend : (item.wStatus == 'D') ? Lang.txtAccTypeUpDn_D : "";
+                        _ws.Cells["D" + _rowNumStr].Value = (item.wStatus == 'U') ? Lang.txtAccTypeUpDn_U : (item.wStatus == 'E') ? Lang.AccTypeExtend : (item.wStatus == 'D') ? Lang.txtAccTypeUpDn_D : (item.wStatus == '-') ? Lang.txtChangeLevel : "";
                         _ws.Cells["E" + _rowNumStr].Value = item.wFmTypeDesc;
                         _ws.Cells["F" + _rowNumStr].Value = item.wToTypeDesc;
 

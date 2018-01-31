@@ -137,6 +137,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetSpaDetailRt rt = new SetSpaDetailRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -223,7 +224,8 @@ namespace CRM.Master.ViewModel {
                     pwStatus = __statusKey,
                     pwLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = UcPagerVM.PageNum,
-                    bPageSize = UcPagerVM.PageSize
+                    bPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetSpaDetailRp _u = await __repository.GetSpaDetailAsync(_rt);
 
@@ -282,7 +284,7 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
 
-                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
+                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     foreach (GetHotel_MasterResult _result in _u.wLst) {

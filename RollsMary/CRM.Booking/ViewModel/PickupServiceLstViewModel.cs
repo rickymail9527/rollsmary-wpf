@@ -576,7 +576,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -659,6 +660,7 @@ namespace CRM.Booking.ViewModel {
             __followUpDeptCodeKey = null;
             __fromDebitDtKey = null;
             __orderNoKey = null;
+            __serviceTypeKey = null;
             __paymentMethodKey = null;
             __refNoKey = null;
             __reqAgentCodeInKey = null;
@@ -673,6 +675,7 @@ namespace CRM.Booking.ViewModel {
                 __debitAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM2.wAgentCodeIn;
                 __travelAgencyRidKey = long.Parse(__spvm.UcList4VM.Key);
+                __serviceTypeKey = __spvm.UcList5VM.Key;
                 __paymentMethodKey = __spvm.UcList6VM.Key;
                 __orderNoKey = __spvm.wText2;
 
@@ -754,7 +757,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst)
@@ -784,7 +787,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -811,8 +814,8 @@ namespace CRM.Booking.ViewModel {
 
                 ActionPickUpBookingResultData.pBookingPickUpResult.wStatus = 'A';
                 ActionPickUpBookingResultData.pBookingPickUpResult.wUseBlackCard = 'N';
-                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = DateTime.Now;
-                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = DateTime.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = RollsMary.Share.Utils.Now;
 
                 ActionPickUpBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
 
@@ -833,6 +836,7 @@ namespace CRM.Booking.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingPickUpRp _rp = __repository.ActionBookingPickUp(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
@@ -897,11 +901,11 @@ namespace CRM.Booking.ViewModel {
                     wTotalCost = result.wTotalCost,
                     wRemark = result.wRemark,
                     wStatus = 'A',
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

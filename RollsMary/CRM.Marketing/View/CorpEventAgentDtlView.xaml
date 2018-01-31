@@ -74,10 +74,7 @@
                                             Text="{Binding CorpEventName, Mode=TwoWay}" />
                                     </StackPanel>
                                     <StackPanel>
-                                        <uc:UcAgentView
-                                            Margin="-20,0,0,0"
-                                            DataContext="{Binding UcAgentVM}"
-                                            IsEnabled="{Binding IsEnable_Agent}" />
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" IsEnabled="{Binding IsEnable_Agent}" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wResponseType}" />
@@ -107,7 +104,7 @@
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding tbGuestAttend, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                         <TextBox
                                             HorizontalAlignment="Left"

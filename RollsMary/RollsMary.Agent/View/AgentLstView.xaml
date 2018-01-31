@@ -45,7 +45,7 @@
                     <b:ListViewEx.View>
                         <GridView>
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />-->
-                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCageCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -166,7 +166,7 @@
                                                     Header="{x:Static lang:Lang.wTel}" Width="180"/>
                             <GridViewColumn DisplayMemberBinding="{Binding wType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtAgentType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}" 
+                            <GridViewColumn DisplayMemberBinding="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" 
                                                     Header="{x:Static lang:Lang.wAccountType}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAgentLevel}" 
                                                     Header="{x:Static lang:Lang.wAgentLevel}" />

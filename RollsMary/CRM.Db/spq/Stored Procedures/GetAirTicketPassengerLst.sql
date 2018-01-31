@@ -80,19 +80,19 @@ AS
         IF @pTakeOffDt IS NOT NULL
             BEGIN
                 SET @vFromTakeOffDt = @pTakeOffDt;                                    
-                SET @vToTakeOffDt = DATEADD(dd, 1, @pTakeOffDt);                                  
+                SET @vToTakeOffDt = DATEADD(ss,-1,DATEADD(dd, 1, @pTakeOffDt));                                  
             END;
         SET @pArrivalnDepartAirportRid = ISNULL(@pArrivalnDepartAirportRid, 0);
         IF @pArrivalnTakeOffDt IS NOT NULL
             BEGIN
                 SET @vFromArrivalnTakeOffDt = @pArrivalnTakeOffDt;                                    
-                SET @vToArrivalnTakeOffDt = DATEADD(dd, 1, @pArrivalnTakeOffDt);                                  
+                SET @vToArrivalnTakeOffDt = DATEADD(ss,-1,DATEADD(dd, 1, @pArrivalnTakeOffDt));                                  
             END;
         SET @pArrivalAirportRid = ISNULL(@pArrivalAirportRid, 0);
         IF @pArrivalDt IS NOT NULL
             BEGIN
                 SET @vFromArrivalDt = @pArrivalDt;                                    
-                SET @vToArrivalDt = DATEADD(dd, 1, @pArrivalDt);                                  
+                SET @vToArrivalDt = DATEADD(ss,-1,DATEADD(dd, 1, @pArrivalDt));                                  
             END;
         SET @pDepartFlightNo = NULLIF(@pDepartFlightNo, '');
         SET @pClassCd = NULLIF(@pClassCd, '');
@@ -276,7 +276,9 @@ AS
                                 eb.wExpDt ,
                                 CASE WHEN ai.wAgentCodeIn IS NOT NULL THEN 'Y'
                                      ELSE 'N'
-                                END AS wIsCompAcc
+                                END AS wIsCompAcc,
+                                wAgentCodeByName = CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName ELSE daAgent.wCName END,
+                                wReqAgentCodeByName = CASE WHEN @pLangCd = 'en-gb' THEN rqAgent.wEName ELSE rqAgent.wCName END
                        FROM     dbo.ePassengerDetails psd
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = psd.wBookingRid
                                 INNER JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = eb.RowID
@@ -322,23 +324,17 @@ AS
                                       OR @pDepartureAirportRid = pfrd.wDepartureAirportRid
                                       OR @pDepartureAirportRid = afrd.wDepartureAirportRid
                                     )
-                                AND ( ( @vFromTakeOffDt <= pfrd.wTakeOffDt
-                                        AND @vToTakeOffDt >= pfrd.wTakeOffDt
+                                AND (( @vFromTakeOffDt <= COALESCE(pfrd.wTakeOffDt, afrd.wTakeOffDt, '')
+                                        AND @vToTakeOffDt >= COALESCE(pfrd.wTakeOffDt, afrd.wTakeOffDt, '')
                                       )
-                                      OR ( @vFromTakeOffDt <= afrd.wTakeOffDt
-                                           AND @vToTakeOffDt >= afrd.wTakeOffDt
-                                         )
                                     )
                                 AND ( @pArrivalAirportRid = 0
                                       OR @pArrivalAirportRid = pfrd.wArrivalAirportRid
                                       OR @pDepartureAirportRid = afrd.wArrivalAirportRid
                                     )
-                                AND ( ( @vFromArrivalDt <= pfrd.wArrivalDt
-                                        AND @vToArrivalDt >= pfrd.wArrivalDt
+                                AND ( ( @vFromArrivalDt <= COALESCE(pfrd.wArrivalDt, afrd.wArrivalDt, '')
+                                        AND @vToArrivalDt >=  COALESCE(pfrd.wArrivalDt, afrd.wArrivalDt, '')
                                       )
-                                      OR ( @vFromArrivalDt <= afrd.wArrivalDt
-                                           AND @vToArrivalDt >= afrd.wArrivalDt
-                                         )
                                     )
                                 AND ( @pDepartFlightNo IS NULL
                                       OR @pDepartFlightNo = pfrd.wDepartFlightNo
@@ -354,26 +350,10 @@ AS
                                       OR @pArrivalnDepartAirportRid = ardf.wDepartureAirportRid
                                       OR @pArrivalnDepartAirportRid = ardf.wArrivalAirportRid
                                     )
-                                AND ( ( prdf.wTakeOffDt IS NULL
-                                        OR ( @vFromArrivalnTakeOffDt <= prdf.wTakeOffDt
-                                             AND @vToArrivalnTakeOffDt >= prdf.wTakeOffDt
+                                AND ( (( @vFromArrivalnTakeOffDt <= COALESCE(prrd.wTakeOffDt, plrd.wTakeOffDt, arrd.wTakeOffDt, alrd.wTakeOffDt, '')
+                                             AND @vToArrivalnTakeOffDt >= COALESCE(prrd.wTakeOffDt, plrd.wTakeOffDt, arrd.wTakeOffDt, alrd.wTakeOffDt, '')
                                            )
                                       )
-                                      OR ( prdf.wArrivalDt IS NULL
-                                           OR ( @vFromArrivalnTakeOffDt <= prdf.wArrivalDt
-                                                AND @vToArrivalnTakeOffDt >= prdf.wArrivalDt
-                                              )
-                                         )
-                                      OR ( ardf.wTakeOffDt IS NULL
-                                           OR ( @vFromArrivalnTakeOffDt <= ardf.wTakeOffDt
-                                                AND @vToArrivalnTakeOffDt >= ardf.wTakeOffDt
-                                              )
-                                         )
-                                      OR ( ardf.wArrivalDt IS NULL
-                                           OR ( @vFromArrivalnTakeOffDt <= ardf.wArrivalDt
-                                                AND @vToArrivalnTakeOffDt >= ardf.wArrivalDt
-                                              )
-                                         )
                                     )
                                 AND ( @pIsCompAcc IS NULL
                                       OR ( @pIsCompAcc = 'Y'

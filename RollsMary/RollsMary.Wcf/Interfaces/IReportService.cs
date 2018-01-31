@@ -49,10 +49,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/OPDB_GetReportOperateCompOptLst_REPORT")]
         OPDB_GetReportOperateCompOptLst_REPORTRp OPDB_GetReportOperateCompOptLst_REPORT();
-        
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCompNameList_ByCompNoList")]
         GetCompNameList_ByCompNoListRp GetCompNameList_ByCompNoList(GetCompNameList_ByCompNoListRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_Marketing")]
+        GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamListByUsrId")]
+        GetTeamListByUsrIdRp GetTeamListByUsrId(GetTeamListByUsrIdRt pRt);
     }
 }

@@ -130,7 +130,7 @@
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="BorderBrush" Value="Transparent"/>
 
-        <!--<Setter Property="IsEnabled" Value="{Binding IsEnabled}" />-->
+        <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
 
         <Style.Triggers>
             <MultiTrigger>

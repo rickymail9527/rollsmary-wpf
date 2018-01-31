@@ -20,16 +20,17 @@ AS
                 wType ,
                 wChannel ,
                 wReceivedBy ,
-				wReceivedDeptCd ,
+                wReceivedDeptCd ,
                 wReceivedLocation ,
                 wComplainBy ,
-				wComplainDeptCd ,
+                wComplainDeptCd ,
                 wComplainLocation ,
                 wComplainCompNo ,
                 wContent ,
                 wComplaintStatus ,
                 wCancelRemark ,
-				wUpdBy
+                wUpdBy ,
+                c.wRefNo
         FROM    dbo.eComplaint c
         WHERE   c.RowID = @pRowID
                 AND c.wStatus = 'A'; 

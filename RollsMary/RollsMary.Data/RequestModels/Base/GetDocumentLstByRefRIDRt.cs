@@ -15,5 +15,8 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public string pType { get; set; }
+
+        [DataMember]
+        public string pSizeType { get; set; }
     }
 }

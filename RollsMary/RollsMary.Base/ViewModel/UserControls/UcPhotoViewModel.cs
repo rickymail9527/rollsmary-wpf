@@ -80,6 +80,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private char __wStatus;
         public char wStatus {
+
             get { return __wStatus; }
             set {
                 Set(() => wStatus, ref __wStatus, value);
@@ -93,6 +94,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wFileType;
         private BitmapImage _wPhoto;
         private byte[] _wBytePhoto;
+        private string _wPhotoGuid;
         private string _wFileName;
         private string _wFileExt;
         private DateTime _wUpdDt;
@@ -205,6 +207,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _wBytePhoto; }
             set {
                 Set(() => wBytePhoto, ref _wBytePhoto, value);
+            }
+        }
+
+        public string wPhotoGuid {
+            get { return _wPhotoGuid; }
+            set {
+                Set(() => wPhotoGuid, ref _wPhotoGuid, value);
             }
         }
 
@@ -386,6 +395,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wRefTable = __docResult.wRefTable,
                     wCategory = __docResult.wCategory,
                     wByteFile = wBytePhoto,
+                    pPhotoGuid = wPhotoGuid,
                     wFileExt = __docResult.wDocExt,
                     wFileName = __docResult.wDocName,
                     pAllByteFiles = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" ? wBytePhotoLst : null,
@@ -450,7 +460,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             NewPhoto = false;
             wPhoto = null;
             GetDocumentByCategoryTypeRp rp = new GetDocumentByCategoryTypeRp();
-            rp = await __repository.GetDocumentByCategoryTypeAsync(new GetDocumentByCategoryTypeRt() { pRefRID = wRefRID, pCategory = wCategory, pType = wFileType });
+            rp = await __repository.GetDocumentByCategoryTypeAsync(new GetDocumentByCategoryTypeRt() { pRefRID = wRefRID, pCategory = wCategory, pType = wFileType, pSizeType = "M" });
             try {
                 if (rp.wByteFileLst != null && rp.wByteFileLst.Length > 0) {
                     wBytePhoto = rp.wByteFileLst[0];
@@ -500,6 +510,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wStatus = __docResult.wStatus;
                     wFileName = __docResult.wDocName;
                     wFileExt = __docResult.wDocExt;
+                    wPhotoGuid = __docResult.wGuid;
                     DocImageErrorMsg = "";
                 } else {
                     __docResult = null;

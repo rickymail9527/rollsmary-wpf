@@ -607,7 +607,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -824,7 +825,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst.Where(obj => obj.wIsTravelPac == 'Y'))
@@ -842,7 +843,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingTravelPackageLstResult result = pRecord;
                 ActionBookingTravelPackageRt _rt = new ActionBookingTravelPackageRt();
-                ActionBookingTravelPackageResultData = new ActionBookingTravelPackageRt();
+                ActionBookingTravelPackageResultData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp };
 
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult = new GetBookingTravelPackageResult();
 
@@ -853,6 +854,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingTravelPackageRp _rp = __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE);
             } catch (Exception ex) {

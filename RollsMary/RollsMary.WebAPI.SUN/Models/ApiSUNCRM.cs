@@ -45,6 +45,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "is_responsible_agent")]
+        public char wIsResponsibleAgent { get; set; }
     }
 
     #region GetAgentProfile
@@ -329,6 +332,18 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wbg_color { get; set; }
 
         [JsonProperty(PropertyName = "txt_color")]
+        public string wtxt_color { get; set; }
+
+    }
+
+    public class commission_condition_tags_v2 {
+        [JsonProperty(PropertyName = "name")]
+        public string wCommCondition { get; set; }
+
+        [JsonProperty(PropertyName = "bgColor")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txtColor")]
         public string wtxt_color { get; set; }
 
     }
@@ -1032,7 +1047,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wCrtDt { get; set; }
 
         [JsonProperty(PropertyName = "create_by")]
-        public long wCrtBy { get; set; }
+        public string wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
         public DateTime? wUpdDt { get; set; }
@@ -1457,6 +1472,71 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wFollowUsr { get; set; }
     }
 
+
+    public class AgentListForSMS_CREDITCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "直接授信")]
+        public string wIsDirectCreditAcc { get; set; }
+
+
+        [JsonProperty(PropertyName = "信貸額")]
+        public string wCreditTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "已簽額")]
+        public string wMarkerTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "信貸餘額")]
+        public string wCreditRemaininHKD { get; set; }
+
+        [JsonProperty(PropertyName = "過期額")]
+        public string wMarkerOverdueinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "未結算")]
+        public string wMarkerNonSettleinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "暫存/未取")]
+        public string wTempStoreinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "股本已簽")]
+        public string wMarkerCreditShareinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "U已簽")]
+        public string wMarkerUinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "個人已簽")]
+        public string wMarkerPersonalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "營運已簽")]
+        public string wMarkerOperationinHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "海外已簽")]
+        public string wMarkerOverseainHKD { get; set; }
+
+    }
+
+    public class AgentListForSMS_SAVINGCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "結餘")]
+        public string wTotalSavingAmount { get; set; }
+    }
+
     #region "AgentPerformanceV2Model"
     public class AgentPerformanceV2Model : SUNApiResponseBase {
         [JsonProperty(PropertyName = "thisMonthWinLossRatio")]
@@ -1566,8 +1646,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "checkInCount")]
         public int wCheckInCount { get; set; }
 
-        [JsonProperty(PropertyName = "avgCheckInAmountHKD")]
-        public decimal wAvgCheckInAmountHKD { get; set; }
+        [JsonProperty(PropertyName = "checkInAmountHKD")]
+        public decimal wTotalCheckInAmountHKD { get; set; }
 
         [JsonProperty(PropertyName = "highestCheckInAmountHKD")]
         public decimal wHighestCheckInAmountHKD { get; set; }
@@ -1589,14 +1669,14 @@ namespace RollsMary.WebAPI.SUN.Models {
     #endregion
 
     public class AgentCreditV2Model : SUNApiResponseBase {
-        [JsonProperty(PropertyName = "agent_codein")]
+        [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "iouContractNo")]
         public string wIOUContractNo { get; set; }
 
-        [JsonProperty(PropertyName = "commission_condition_tags")]
-        public commission_condition_tags wCommission_condition_tags { get; set; }
+        [JsonProperty(PropertyName = "commissionConditionTags")]
+        public commission_condition_tags_v2 wCommission_condition_tags { get; set; }
 
         [JsonProperty(PropertyName = "lastMonthTotalRollingAmountHKD")]
         public decimal wLastMonthTotalRollingAmountHKD { get; set; }
@@ -1668,11 +1748,67 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "returnMarkerAmountHKD")]
         public decimal wReturnMarkerAmountHKD { get; set; }
 
+        [JsonProperty(PropertyName = "cashReturnMarkerAmountHKD")]
+        public decimal wCashReturnMarkerAmountHKD { get; set; }
+
         [JsonProperty(PropertyName = "expiredCount")]
         public decimal wExpiredCount { get; set; }
 
         [JsonProperty(PropertyName = "rollingAndCreditRatio")]
         public decimal wRollingAndCreditRatio { get; set; }
     }
+    public class AgentSavingHistoryModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        public AgentSavingHistoryModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentSavingHistoryList {
+        [JsonProperty(PropertyName = "rownum")]
+        public int? wRowNum { get; set; }
+
+        [JsonProperty(PropertyName = "datetime")]
+        public DateTime? wDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+        [JsonProperty(PropertyName = "relateAccount")]
+        public string wRelateAccount { get; set; }
+
+        [JsonProperty(PropertyName = "balanceDetail")]
+        public List<BalanceDetailModel> wBalanceDetailList { get; set; }
+    }
+    public class BalanceDetailModel {
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+    }
+
 }
 

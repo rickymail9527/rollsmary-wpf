@@ -27,7 +27,10 @@ AS
                 p_t.wCrtBy ,
                 p_t.wUpdDt ,
                 p_t.wUpdBy ,
-                'N' AS RecordState
+                'N' AS RecordState,
+                p_t.wNoticeRecord ,
+                p_t.wStoreLocation ,
+                p_t.wMaturityDate 
         FROM    dbo.ePurchase p_t
         WHERE   @pRowID = p_t.RowID;                                                 
     END;

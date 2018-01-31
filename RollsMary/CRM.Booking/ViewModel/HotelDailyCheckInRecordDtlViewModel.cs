@@ -133,6 +133,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetHotelDailyCheckInRecordRp _rp = await Task.Factory.StartNew(() => __repository.SetHotelDailyCheckInRecord(_rt, ParamIn.bActionType));
 
@@ -240,7 +241,8 @@ namespace CRM.Booking.ViewModel {
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 20
+                bPageSize = 20,
+                bIp = LoginInfo.wCurrentIp
             };
             try {
                 var response = await __repository.GetRoomBookingLstAsync(request);

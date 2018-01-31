@@ -2,7 +2,7 @@
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
-    public class GetRoomNoRt {
+    public class GetRoomNoRt : BaseListRt {
         [DataMember]
         public DateTime? pFromDt { get; set; }
 

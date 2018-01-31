@@ -220,6 +220,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionAllotmentHotelRt _rt = new ActionAllotmentHotelRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -368,8 +369,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pwLangCd = LoginInfo.wUsrSysLang
-
+                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAllotmentHotelRp _u = await __repository.GetAllotmentHotelAsync(_rt);
 
@@ -448,7 +449,7 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
                 _hotelLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
+                GetHotelRp _u = __repository.GetHotel(new GetHotelRt { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
                     _u.wLst = _u.wLst.OrderBy(s => s.wHotelCode).ToArray();
@@ -470,7 +471,7 @@ namespace CRM.Master.ViewModel {
                 _roomLst.Add(new Option() { Title = string.Empty, Key = "0" });
 
                 if (__hotelRidKey != 0) {
-                    GetHotelRoomRp _u = __repository.GetHotelRoom(new GetHotelRoomRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = Int32.MaxValue });
+                    GetHotelRoomRp _u = __repository.GetHotelRoom(new GetHotelRoomRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = Int32.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                     if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                         foreach (GetHotelRoom_MasterResult _result in _u.wLst.Where(q => q.wHotelRid == __hotelRidKey).ToList()) {
@@ -489,7 +490,7 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _allotmentGroupLst = new DataList<Option>();
                 _allotmentGroupLst.Add(new Option() { Title = string.Empty, Key = "0" });
-                GetRoomAllotmentRp _u = __repository.GetRoomAllotment(new GetRoomAllotmentRt() { pStatus = 'A', pwServiceCounterRid = LoginInfo.wServiceCounterRid, bPageNum = 1, bPageSize = 999 });
+                GetRoomAllotmentRp _u = __repository.GetRoomAllotment(new GetRoomAllotmentRt() { pStatus = 'A', pwServiceCounterRid = LoginInfo.wServiceCounterRid, bPageNum = 1, bPageSize = 999, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetRoomAllotment_MasterResult _result in _u.wLst) {

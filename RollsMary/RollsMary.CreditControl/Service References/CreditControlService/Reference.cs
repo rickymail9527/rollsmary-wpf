@@ -3423,6 +3423,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Guid wFileDataStreamIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3430,6 +3433,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -3600,6 +3606,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRecordCount {
             get {
                 return this.wRecordCountField;
@@ -3634,6 +3653,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wRefTableField, value) != true)) {
                     this.wRefTableField = value;
                     this.RaisePropertyChanged("wRefTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
                 }
             }
         }
@@ -12179,6 +12211,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<decimal> wPenaltyHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlaceCustCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12550,6 +12585,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wPenaltyHKDField.Equals(value) != true)) {
                     this.wPenaltyHKDField = value;
                     this.RaisePropertyChanged("wPenaltyHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlaceCustCName {
+            get {
+                return this.wPlaceCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlaceCustCNameField, value) != true)) {
+                    this.wPlaceCustCNameField = value;
+                    this.RaisePropertyChanged("wPlaceCustCName");
                 }
             }
         }
@@ -24983,6 +25031,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wIsVoidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPlaceCustCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -25265,6 +25316,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wIsVoidField, value) != true)) {
                     this.wIsVoidField = value;
                     this.RaisePropertyChanged("wIsVoid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPlaceCustCName {
+            get {
+                return this.wPlaceCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPlaceCustCNameField, value) != true)) {
+                    this.wPlaceCustCNameField = value;
+                    this.RaisePropertyChanged("wPlaceCustCName");
                 }
             }
         }
@@ -36765,10 +36829,16 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Guid wFileDataStreamIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wRefRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wSizeTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -36916,6 +36986,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wRefRID {
             get {
                 return this.wRefRIDField;
@@ -36937,6 +37020,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wRefTableField, value) != true)) {
                     this.wRefTableField = value;
                     this.RaisePropertyChanged("wRefTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wSizeType {
+            get {
+                return this.wSizeTypeField;
+            }
+            set {
+                if ((this.wSizeTypeField.Equals(value) != true)) {
+                    this.wSizeTypeField = value;
+                    this.RaisePropertyChanged("wSizeType");
                 }
             }
         }

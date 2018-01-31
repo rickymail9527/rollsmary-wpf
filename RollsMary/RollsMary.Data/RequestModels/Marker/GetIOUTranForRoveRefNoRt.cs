@@ -26,5 +26,13 @@ namespace RollsMary.Data.RequestModels.Marker {
 
         [DataMember]
         public string pCageCodeIn { get; set; }
+
+        [DataMember]
+        public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public string pBorrower { get; set; }
+
+
+
     }
 }

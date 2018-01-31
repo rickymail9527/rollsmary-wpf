@@ -9,10 +9,10 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -32,58 +32,36 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private IShareRepository __repository;
 
-        public UcDocumentLstViewModel(IShareRepository pRepository) {
-            __repository = pRepository;
-        }
-
-        #region private properties
+        #region PUBLIC PROPERTIES
 
         private GetDocumentByRefTable_ShareRt __getDocumentByRefTableRt;
-
         public GetDocumentByRefTable_ShareRt GetDocumentByRefTableRt {
             get {
                 if (__getDocumentByRefTableRt == null) {
-                    __getDocumentByRefTableRt = new GetDocumentByRefTable_ShareRt();
+                    __getDocumentByRefTableRt = new GetDocumentByRefTable_ShareRt() { bIp = LoginInfo.wCurrentIp };
                     __getDocumentByRefTableRt.PropertyChanged += __getDocumentByRefTable_ShareRt_PropertyChanged;
                 }
                 return __getDocumentByRefTableRt;
             }
         }
 
-        private void __getDocumentByRefTable_ShareRt_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "pRefRID":
-                case "pRefTable":
-                    if (GetDocumentByRefTableRt.pRefRID > 0 && !string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable))
-                        LoadDocumentData();
-                    break;
-            }
-        }
-
         private ObservableCollection<GetDocumentByRefTable_ShareResult> __DocumentLstResultData;
-
         public ObservableCollection<GetDocumentByRefTable_ShareResult> DocumentLstResultData {
-            get { return this.__DocumentLstResultData; }
+            get { return __DocumentLstResultData; }
             set { Set(() => DocumentLstResultData, ref __DocumentLstResultData, value); }
         }
 
         #endregion private properties
 
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.CRM_UCTASKSHEETLST;
-            base.TitleName = Lang.typeCRM_UCTASKSHEETLST_Core;
-            //@@ModuleTitle = this.TitleName;
-            base.Set_ViewModel();
+        #region CONTRUCTOR
+        public UcDocumentLstViewModel() {
+            __repository = new ShareRepository();
         }
+        #endregion
 
-        public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            //Set_CommandEnable(CommandLst.AddCommand, false);
-            //Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, false);
-            base.Preload();
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.CRM_UCTASKSHEETLST;
+            TitleName = Lang.typeCRM_UCTASKSHEETLST_Core;
         }
 
         #region Command
@@ -91,56 +69,36 @@ namespace CRM.Share.ViewModel.UserControls {
         #region New Document
 
         private ICommand __newDocumentCmd;
-
         public ICommand AddDocumentCmd {
-            get {
-                if (__newDocumentCmd == null) {
-                    __newDocumentCmd = new RelayCommand(() => NewDocumentDtl());
-                }
-                return __newDocumentCmd;
-            }
+            get { return __newDocumentCmd ?? (__newDocumentCmd = new RelayCommand(() => NewDocumentDtl())); }
         }
 
         private void NewDocumentDtl() {
-            //ModelBase _param = new ModelBase() { bData = new PopupUploadFileView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            //_param.bPageActionType = "PopupUploadFile";
-            //_param.bData = ContactTranResultData;
-            //_param.bRowID = ContactTranResultData.RowID;
-            //_param.bRefNo = ContactTranResultData.wRefNo;
-            //CreatePopup(typeof(PopupUploadFileView), "", _param, true, ActionType.INSERT);
             if (GetDocumentByRefTableRt.pRefRID < 1) {
                 ShowMessage(DialogType.Information, Lang.global_SaveBookingDetailsFirst);
-                return;
+            } else {
+                CreatePopup("CRM.Share.dll",
+                            "CRM.Share.View.Popup.PopupUploadFileView",
+                            "",
+                            new UploadFileModel() {
+                                wRefRID = GetDocumentByRefTableRt.pRefRID.ToString(),
+                                wRefTable = string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable) ? "eBooking" : GetDocumentByRefTableRt.pRefTable,
+                                wType = "PHOTO",
+                                wCategory = "Customer",
+                                pShowType = FileType.PHOTO | FileType.PASSPORT | FileType.ID | FileType.VISA | FileType.APPLICATION | FileType.APPLICATION | FileType.SIGNATURE | FileType.DOC | FileType.ASSET | FileType.OTHER
+                            },
+                            true,
+                            ActionType.INSERT);
+                LoadDocumentData();
             }
-            CreatePopup("CRM.Share.dll",
-                                  "CRM.Share.View.Popup.PopupUploadFileView",
-                                  "",
-                                  new UploadFileModel() {
-                                      wRefRID = GetDocumentByRefTableRt.pRefRID.ToString()//ContactTranResultData.RowID.ToString()
-                                      ,
-                                      wRefTable = string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable) ? "eBooking" : GetDocumentByRefTableRt.pRefTable,
-                                      wType = "PHOTO",
-                                      wCategory = "Customer",
-                                      pShowType = FileType.PHOTO | FileType.PASSPORT | FileType.ID | FileType.VISA | FileType.APPLICATION | FileType.APPLICATION | FileType.SIGNATURE | FileType.DOC | FileType.ASSET | FileType.OTHER
-                                  },
-                                  true,
-                                  ActionType.INSERT);
-            LoadDocumentData();
         }
-
         #endregion New Document
 
         #region Edit Document
 
         private ICommand __editDocumentCmd;
-
         public ICommand EditDocumentCmd {
-            get {
-                if (__editDocumentCmd == null) {
-                    __editDocumentCmd = new RelayCommand<object>((param) => EditDocumentData(param));
-                }
-                return __editDocumentCmd;
-            }
+            get { return __editDocumentCmd ?? (__editDocumentCmd = new RelayCommand<object>((param) => EditDocumentData(param))); }
         }
 
         private void EditDocumentData(object pRecord) {
@@ -160,7 +118,6 @@ namespace CRM.Share.ViewModel.UserControls {
             model.wRefTable = _rec.wRefTable;
             model.pShowType = FileType.PHOTO | FileType.PASSPORT | FileType.ID | FileType.VISA | FileType.APPLICATION | FileType.APPLICATION | FileType.SIGNATURE | FileType.DOC | FileType.ASSET | FileType.OTHER;
             CreatePopup("CRM.Share.dll", "CRM.Share.View.Popup.PopupUploadFileView", "", model, true, ActionType.EDIT);
-            //CreatePopup(typeof(PopupUploadFileView), "", _param, true, _param.bActionType);
             LoadDocumentData();
         }
 
@@ -169,14 +126,8 @@ namespace CRM.Share.ViewModel.UserControls {
         #region Delete Document
 
         private ICommand __deleteDocumentCmd;
-
         public ICommand DeleteDocumentCmd {
-            get {
-                if (__deleteDocumentCmd == null) {
-                    __deleteDocumentCmd = new RelayCommand<object>((param) => DeleteDocumentData(param));
-                }
-                return __deleteDocumentCmd;
-            }
+            get { return __deleteDocumentCmd ?? (__deleteDocumentCmd = new RelayCommand<object>((param) => DeleteDocumentData(param))); }
         }
 
         private void DeleteDocumentData(object pRecord) {
@@ -195,10 +146,11 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private async void OnDeleteData(long pRowID) {
-            IsBusy = true;
             try {
-                List<GetDocumentByRowID_ShareResult> agentDocLst = new List<GetDocumentByRowID_ShareResult>();
-                agentDocLst.Add(new GetDocumentByRowID_ShareResult() {
+                IsBusy = true;
+
+                var agentDocLst = new[] {
+                    new GetDocumentByRowID_ShareResult() {
                     RowID = pRowID,
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wCompNo = LoginInfo.wCompNo,
@@ -213,20 +165,21 @@ namespace CRM.Share.ViewModel.UserControls {
                     wDocName = "",
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wSysRemark = LoginInfo.wCompNo.ToString()
-                });
-                SetDocument_ShareRp _rtn = new SetDocument_ShareRp();
-                SetDocument_ShareRt rt = new SetDocument_ShareRt() {
-                    bActionType = 'D',
-                    pDocumentModel = agentDocLst.ToArray(),
-                    bMainCompNo = LoginInfo.wCompMainNo
-                };
-                _rtn = await __repository.SetDocumentAsync(rt);
+                }};
 
-                if (_rtn.ErrCode == 0) {
+                var rt = new SetDocument_ShareRt() {
+                    bActionType = 'D',
+                    pDocumentModel = agentDocLst,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
+                if (_rp.ErrCode == 0) {
                     ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
                     LoadDocumentData();
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rp.msg);
                 }
             } finally {
                 IsBusy = false;
@@ -238,14 +191,8 @@ namespace CRM.Share.ViewModel.UserControls {
         #region Download Document
 
         private ICommand _downloadDocumentCmd;
-
         public ICommand DownloadDocumentCmd {
-            get {
-                if (_downloadDocumentCmd == null) {
-                    _downloadDocumentCmd = new RelayCommand<object>((param) => OnDownloadDocumentCmd(param));
-                }
-                return _downloadDocumentCmd;
-            }
+            get { return _downloadDocumentCmd ?? (_downloadDocumentCmd = new RelayCommand<object>((param) => OnDownloadDocumentCmd(param))); }
         }
 
         private void OnDownloadDocumentCmd(object pRecord) {
@@ -268,37 +215,42 @@ namespace CRM.Share.ViewModel.UserControls {
                 }
             }
         }
-
         #endregion Download Document
 
         #endregion Command
 
         #region function
+        private void __getDocumentByRefTable_ShareRt_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "pRefRID":
+                case "pRefTable":
+                    if (GetDocumentByRefTableRt.pRefRID > 0 && !string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable))
+                        LoadDocumentData();
+                    break;
+            }
+        }
 
-        private void LoadDocumentData() {
-            try {
-                GetDocumentByRefTable_ShareRt _rt = new GetDocumentByRefTable_ShareRt() {
-                    pRefRID = GetDocumentByRefTableRt.pRefRID,//(ParamIn.bData as GetContactTranLstResult).RowID,
-                    pRefTable = string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable) ? "eBooking" : GetDocumentByRefTableRt.pRefTable,//"eBooking",
-                    pType = "",
-                    bPageSize = 99999,
-                    bPageNum = 1
-                };
-                GetDocumentByRefTable_ShareRp _u = __repository.GetDocumentByRefTable(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetDocumentByRefTable_ShareResult[] _lst = _u.pLst;
-                        DocumentLstResultData = new ObservableCollection<GetDocumentByRefTable_ShareResult>(_lst);
-                    } else {
-                        if (DocumentLstResultData != null)
-                            DocumentLstResultData.Clear();
-                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+        private async void LoadDocumentData() {
+            if (GetDocumentByRefTableRt.pRefRID > 0) {
+                try {
+                    var _rt = new GetDocumentByRefTable_ShareRt() {
+                        pRefRID = GetDocumentByRefTableRt.pRefRID,
+                        pRefTable = string.IsNullOrEmpty(GetDocumentByRefTableRt.pRefTable) ? "eBooking" : GetDocumentByRefTableRt.pRefTable,//"eBooking",
+                        pType = "",
+                        bPageSize = int.MaxValue,
+                        bPageNum = 1,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    var _rp = await Task.Factory.StartNew(() => __repository.GetDocumentByRefTable(_rt));
+                    if (_rp.msg == "OK") {
+                        DocumentLstResultData?.Clear();
+                        if (_rp.pLst?.Length > 0)
+                            DocumentLstResultData = new ObservableCollection<GetDocumentByRefTable_ShareResult>(_rp.pLst);
                     }
-                } else {
-                    //ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
         }
 

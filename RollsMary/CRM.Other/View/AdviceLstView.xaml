@@ -95,6 +95,16 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtContent}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wContent}"
+                                            TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn DisplayMemberBinding="{Binding wReceivedDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wCollectDeptCd}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReceivedByCName}" Header="{x:Static lang:Lang.wCollectBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wLatestFollowUpDt}" />

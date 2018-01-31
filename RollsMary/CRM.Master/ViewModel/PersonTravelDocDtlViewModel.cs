@@ -192,7 +192,7 @@ namespace CRM.Master.ViewModel {
                 PersonTravelResultData.wEName = _personTravelDocResult.wEName;
                 _oldPersonTravelDocResult.wCName = _personTravelDocResult.wCName;
                 _oldPersonTravelDocResult.wEName = _personTravelDocResult.wEName;
-
+                PersonTravelResultData.wRefRID = _personTravelDocResult.wRefRID;
             }
             IsImageAvailable = false;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -354,6 +354,7 @@ namespace CRM.Master.ViewModel {
                     rt.pLst = list.ToArray();
                     rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
                     _repository.SetPersonTravelDoc(rt, ParamIn.bActionType);
                     Run_CloseCommand();
                 }
@@ -451,7 +452,8 @@ namespace CRM.Master.ViewModel {
                 pCName = null,
                 pRole = null,
                 pStatus = null,
-                pLangCd = LoginInfo.wUsrSysLang
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonRp personLst = await _repository.GetPersonAsync(temp);
@@ -626,6 +628,7 @@ namespace CRM.Master.ViewModel {
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     _repository.SetDocument(rt);
                 }
             } catch (Exception ex) {
@@ -634,10 +637,10 @@ namespace CRM.Master.ViewModel {
         }
 
         private void AddFileData() {
-            if (PersonTravelResultData.RowID <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.wPersonTravelDocFirstSave, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
-                return;
-            }
+            //if (PersonTravelResultData.RowID <= 0) {
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.wPersonTravelDocFirstSave, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
+            //    return;
+            //}
             FilePath = "";
             __fileData = null;
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -701,12 +704,12 @@ namespace CRM.Master.ViewModel {
                     ImageHeight = 100;
                     ImageWidth = 100;
                 }
-                PersonTravelResultData.wRefRID = 0;
+                //PersonTravelResultData.wRefRID = 0;
                 IsDirty = true;
                 string[] _exts = FilePath.Split('.');
                 if (_exts != null)
                     PersonTravelResultData.wDocExt = _exts[_exts.Length - 1];
-                SelectedImageList.Add(new ImageExtension(0, PersonTravelResultData.RowID, Image, _exts[_exts.Length - 1], __fileData, wDocName));
+                SelectedImageList.Add(new ImageExtension(0, PersonTravelResultData.RowID, Image, _exts[_exts.Length - 1], __fileData, wDocName, PersonTravelResultData.wRefRID));
             }
         }
         #endregion
@@ -717,7 +720,8 @@ namespace CRM.Master.ViewModel {
         public void LoadImage(long RowID) {
             GetDocumentByRowIDRt _rt = new GetDocumentByRowIDRt() {
                 pRowID = RowID,
-                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn
+                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
             GetDocumentByRowIDRp _u = _repository.GetDocumentByRowID(_rt);
             if (_u.msg == "OK") {
@@ -805,6 +809,7 @@ namespace CRM.Master.ViewModel {
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     var rp = _repository.SetDocument(rt);
                     if (rp.msg.Equals("OK"))
                         SelectedImageList.Remove(param);

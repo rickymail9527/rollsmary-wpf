@@ -21,7 +21,8 @@ namespace CRM.Booking.Provider {
                 pStatus = 'A',
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bPageSize = int.MaxValue
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = repository.GetHotel(request);

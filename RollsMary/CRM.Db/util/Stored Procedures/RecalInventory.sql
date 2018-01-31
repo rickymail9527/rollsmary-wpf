@@ -26,7 +26,7 @@ AS
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockInventory' ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sBeginTranCount INT = 0 ,
             @sDocHandle INT ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
@@ -196,7 +196,7 @@ AS
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
                                                                               AND (ds.wOutWarehouseRid = sm.wInWarehouseRid
                                                                                   OR ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                       AND  ds.wOutWarehouseRid = sm.wOutWarehouseRid                                                                                    
+                                                                                       AND (ds.wOutWarehouseRid = 0 OR ds.wOutWarehouseRid = sm.wOutWarehouseRid )                                                                                  
                                                                                       )
                                                                                   )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
@@ -404,6 +404,17 @@ AS
                                                 XML RAW('Record') ,
                                                     ROOT('DataSet')
                                               );
+
+                    --DECLARE @vTmp NVARCHAR(MAX);
+                    ----SET @vTmp = (SELECT * FROM #sDataSet_SetHotelChange FOR XML RAW('Record'), ROOT ('DataSet'));
+                    --SET @vTmp = CONVERT(NVARCHAR(MAX), @pXML);
+
+                    --EXEC spa.WriteErrorLog @pMainCompNo = 0, -- int
+                    --    @pCompNo = @pMainCompNo, -- int
+                    --    @pLogCode = N'recal_xml', -- nvarchar(50)
+                    --    @pLogInfo = @vTmp, -- nvarchar(max)
+                    --    @pRtnCode = 0, -- int
+                    --    @pErrMsg = '' -- nvarchar(2000)
 
                     EXEC spa.SetStockInventory @pXML = @sRecalInventoryXML, -- xml
                         @pMainCompNo = @pMainCompNo, -- int

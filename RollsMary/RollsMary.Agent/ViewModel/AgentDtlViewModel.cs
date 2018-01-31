@@ -215,6 +215,11 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (string.IsNullOrEmpty(AgentDtlResult.wAccountType)) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
+                return false;
+            }
+
             // Check wAuthIdentity
             if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
@@ -1246,6 +1251,28 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private List<Option> __agentAccountTypeLst;
+        public List<Option> AgentAccountTypeLst {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return __agentAccountTypeLst; }
+            //set {
+            //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
+            //}
+            get {
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+            }
+        }
+
+        private string __wAccountType_Org;
+
+        public string wAccountType_Org {
+            get { return __wAccountType_Org; }
+            set {
+                Set(() => wAccountType_Org, ref __wAccountType_Org, value);
+            }
+        }
+
         //OverseasTimesOthers
         private string _overseasTimesOthers = null;
 
@@ -1666,6 +1693,21 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private bool _isShareAgent = false;
+        public bool IsShareAgent {
+            get { return _isShareAgent; }
+            set {
+                Set(() => IsShareAgent, ref _isShareAgent, value);
+            }
+        }
+
+        public bool IsEnableAccountType {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
+            get { return true; }
+        }
+
         #region ICommand
 
         private RelayCommand _deleteCommand = null;
@@ -1870,6 +1912,18 @@ namespace RollsMary.Agent.ViewModel {
                        () => this.OnPopUpAgentManagerCommand());
                 }
                 return _popUpAgentManagerCommand;
+            }
+        }
+
+        public RelayCommand _agentType_Agent_SelectionChangedCommand = null;
+
+        public RelayCommand AgentType_Agent_SelectionChangedCommand {
+            get {
+                if (_agentType_Agent_SelectionChangedCommand == null) {
+                    _agentType_Agent_SelectionChangedCommand = new RelayCommand(
+                       () => this.OnAgentType_Agent_SelectionChangedCommand());
+                }
+                return _agentType_Agent_SelectionChangedCommand;
             }
         }
 
@@ -2769,6 +2823,7 @@ namespace RollsMary.Agent.ViewModel {
                     wAgentLevel = __thisLv,
                     wRelateAgentCodeIn = "",
                     wAccountType = "1",
+                    //wAccountType = "G01",
                     wStoreLock = 'N',
                     wStoreNegative = 'N',
                     wStoreNoInt = "N",
@@ -2844,6 +2899,9 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 AgentDtlResult.wEliteMember = "";
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
                 LoadLookup();
 
                 IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mSysTableModel>(SysInfo.mSysTable.Where(x => x.wItemCode == "CHK_AGENTCODE_V" && x.wValue == "Y"));
@@ -2894,6 +2952,8 @@ namespace RollsMary.Agent.ViewModel {
                 //load agent
                 LoadAgent(param.RowId, param.UpLvlAgentCodeIn);
             }
+
+
         }
 
         private void AgentDtlResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -3100,6 +3160,7 @@ namespace RollsMary.Agent.ViewModel {
                         __isModified = false;
                         AgentDtlResult = _rp.wResult;
                         __orgStatus = _rp.wResult.wStatus;
+                        __wAccountType_Org = _rp.wResult.wAccountType;
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent);
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent2);
                         this.CheckAgentAppForm(AgentDtlResult.wAgentCodeIn);
@@ -3138,6 +3199,7 @@ namespace RollsMary.Agent.ViewModel {
                             LoadAgentRemarkHis(AgentDtlResult.wAgentCodeIn);
                             LoadAgentJunket(AgentDtlResult.wAgentCodeIn);
                             LoadAgentJunketSales(AgentDtlResult.wAgentCodeIn);
+                            LoadAgentCapital(AgentDtlResult.wAgentCodeIn);
                         }
 
                         // up level agent;
@@ -3161,6 +3223,7 @@ namespace RollsMary.Agent.ViewModel {
                         LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
                         LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
                         LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
+                        LoadAgentAccountTypeLst();
 
                         LoadLookup();
                         RaisePropertyChanged("btnGenWebPWContent");
@@ -3243,8 +3306,21 @@ namespace RollsMary.Agent.ViewModel {
                     VisAgentRelate = Visibility.Visible;
                 }
             }
+        }
 
-
+        private void LoadAgentCapital(string wAgentCodeIn) {
+            if (wAgentCodeIn != string.Empty) {
+                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetByAgentCodeIn {
+                    pAgentCodeIn = wAgentCodeIn
+                });
+                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtHKD) > 0) {
+                    IsShareAgent = true;
+                } else {
+                    IsShareAgent = false;
+                }
+            } else {
+                IsShareAgent = false;
+            }
         }
 
 
@@ -3734,11 +3810,28 @@ namespace RollsMary.Agent.ViewModel {
                         //    AgentDtlResult.wTelOther = _othersTelStr;
                     }
 
+                    GetAgentAccountTypeTranV2LstResult _agentAccountType = new GetAgentAccountTypeTranV2LstResult {
+                        RowID = 0,
+                        wDate = DateTime.UtcNow.AddHours(8),
+                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                        wAccountTypeFm = __wAccountType_Org == null ? string.Empty : __wAccountType_Org,
+                        wAccountTypeTo = AgentDtlResult.wAccountType,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wKeyAmt = 0,
+                        wStatus = '-',
+                        wCheckInCount = 0,
+                        wRollingAmt = 0,
+                        wCapitalAmt = 0,
+                        wIsManual = 'Y'
+                    };
+
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                          //new List<GetUsrSMSTel_ByUserResult>(UsrSMSTel_ByUser.GetChange()),
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
+                         new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
                          ((EditAgentMessage)ParamIn).pActionType);
                     if (_rtn.msg == "OK") {
                         //if (AgentDtlResult.wType == "AGENT") {
@@ -4655,6 +4748,28 @@ namespace RollsMary.Agent.ViewModel {
                     _rec.wStatus = UcTelVM.SetCheckAll ? "A" : "T";
                 }
             }
+        }
+
+        private void OnAgentType_Agent_SelectionChangedCommand() {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
+            //    LoadAgentAccountTypeLst();
+            //}
+        }
+
+        private void LoadAgentAccountTypeLst() {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (IsShareAgent) {
+            //    AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
+            //} else {
+            //    AgentAccountTypeLst = AgentDtlResult.wAgentType == "AGENT" ? Share.Global.OptionLst.AgentAccountTypeLst.AgentOptions : Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
+            //}
+
+            //if (!AgentAccountTypeLst.Any(x => x.Key == AgentDtlResult.wAccountType)) {
+            //    AgentDtlResult.wAccountType = string.Empty;
+            //}
         }
 
         #endregion Function

@@ -72,13 +72,6 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSOperateShareTelLst")]
-		public ISingleResult<GetSMSOperateShareTelLstResult> GetSMSOperateShareTelLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSectionNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDelCompRIDLst)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pSectionNo, pXMLDelCompRIDLst);
-			return ((ISingleResult<GetSMSOperateShareTelLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.WriteErrorLog")]
 		public int WriteErrorLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pLogCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pLogInfo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMsg)
 		{
@@ -107,6 +100,13 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pCurrentSectionNo, pIsUpdateRatio);
 			return ((ISingleResult<GetOpSMSShareTotalAmtResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSOperateShareTelLst")]
+		public ISingleResult<GetSMSOperateShareTelLstResult> GetSMSOperateShareTelLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSectionNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDelCompRIDLst)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pSectionNo, pXMLDelCompRIDLst);
+			return ((ISingleResult<GetSMSOperateShareTelLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -167,302 +167,6 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetSMSOperateShareTelLstResult
-	{
-		
-		private System.Nullable<long> _rowID;
-		
-		private System.Nullable<long> _wOperateCompRID;
-		
-		private string _wCompCName;
-		
-		private string _wType;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wShareCName;
-		
-		private string _wTelSMS;
-		
-		private string _wSMSLanguage;
-		
-		private string _wIsSMSShowAllRatio;
-		
-		private string _wIsSMSShowAgent;
-		
-		private string _wIsManagement;
-		
-		private string _wCompPortionStr;
-		
-		private string _wRemark;
-		
-		private string _wOperateAgent;
-		
-		private string _wCustomerCName;
-		
-		private string _wIsNewOpen;
-		
-		public GetSMSOperateShareTelLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rowID", DbType="BigInt")]
-		public System.Nullable<long> rowID
-		{
-			get
-			{
-				return this._rowID;
-			}
-			set
-			{
-				if ((this._rowID != value))
-				{
-					this._rowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateCompRID", DbType="BigInt")]
-		public System.Nullable<long> wOperateCompRID
-		{
-			get
-			{
-				return this._wOperateCompRID;
-			}
-			set
-			{
-				if ((this._wOperateCompRID != value))
-				{
-					this._wOperateCompRID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(50)")]
-		public string wCompCName
-		{
-			get
-			{
-				return this._wCompCName;
-			}
-			set
-			{
-				if ((this._wCompCName != value))
-				{
-					this._wCompCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareCName", DbType="NVarChar(50)")]
-		public string wShareCName
-		{
-			get
-			{
-				return this._wShareCName;
-			}
-			set
-			{
-				if ((this._wShareCName != value))
-				{
-					this._wShareCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS", DbType="NVarChar(200)")]
-		public string wTelSMS
-		{
-			get
-			{
-				return this._wTelSMS;
-			}
-			set
-			{
-				if ((this._wTelSMS != value))
-				{
-					this._wTelSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSLanguage", DbType="VarChar(50)")]
-		public string wSMSLanguage
-		{
-			get
-			{
-				return this._wSMSLanguage;
-			}
-			set
-			{
-				if ((this._wSMSLanguage != value))
-				{
-					this._wSMSLanguage = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSMSShowAllRatio", DbType="VarChar(1)")]
-		public string wIsSMSShowAllRatio
-		{
-			get
-			{
-				return this._wIsSMSShowAllRatio;
-			}
-			set
-			{
-				if ((this._wIsSMSShowAllRatio != value))
-				{
-					this._wIsSMSShowAllRatio = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSMSShowAgent", DbType="VarChar(1)")]
-		public string wIsSMSShowAgent
-		{
-			get
-			{
-				return this._wIsSMSShowAgent;
-			}
-			set
-			{
-				if ((this._wIsSMSShowAgent != value))
-				{
-					this._wIsSMSShowAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsManagement", DbType="VarChar(1)")]
-		public string wIsManagement
-		{
-			get
-			{
-				return this._wIsManagement;
-			}
-			set
-			{
-				if ((this._wIsManagement != value))
-				{
-					this._wIsManagement = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompPortionStr", DbType="NVarChar(1000)")]
-		public string wCompPortionStr
-		{
-			get
-			{
-				return this._wCompPortionStr;
-			}
-			set
-			{
-				if ((this._wCompPortionStr != value))
-				{
-					this._wCompPortionStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(1000)")]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateAgent", DbType="NVarChar(100)")]
-		public string wOperateAgent
-		{
-			get
-			{
-				return this._wOperateAgent;
-			}
-			set
-			{
-				if ((this._wOperateAgent != value))
-				{
-					this._wOperateAgent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerCName", DbType="NVarChar(30)")]
-		public string wCustomerCName
-		{
-			get
-			{
-				return this._wCustomerCName;
-			}
-			set
-			{
-				if ((this._wCustomerCName != value))
-				{
-					this._wCustomerCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNewOpen", DbType="VarChar(1)")]
-		public string wIsNewOpen
-		{
-			get
-			{
-				return this._wIsNewOpen;
-			}
-			set
-			{
-				if ((this._wIsNewOpen != value))
-				{
-					this._wIsNewOpen = value;
 				}
 			}
 		}
@@ -3313,6 +3017,320 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 				if ((this._wTotalWinLossHKD_Comp != value))
 				{
 					this._wTotalWinLossHKD_Comp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSOperateShareTelLstResult
+	{
+		
+		private System.Nullable<long> _rowID;
+		
+		private System.Nullable<long> _wOperateCompRID;
+		
+		private string _wCompCName;
+		
+		private string _wType;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wShareCName;
+		
+		private string _wTelSMS;
+		
+		private string _wSMSLanguage;
+		
+		private string _wIsSMSShowAllRatio;
+		
+		private string _wIsSMSShowAgent;
+		
+		private string _wIsManagement;
+		
+		private string _wCompPortionStr;
+		
+		private string _wRemark;
+		
+		private string _wOperateAgent;
+		
+		private string _wCustomerCName;
+		
+		private string _wIsNewOpen;
+		
+		private System.Nullable<int> _wNewSeqNo;
+		
+		public GetSMSOperateShareTelLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rowID", DbType="BigInt")]
+		public System.Nullable<long> rowID
+		{
+			get
+			{
+				return this._rowID;
+			}
+			set
+			{
+				if ((this._rowID != value))
+				{
+					this._rowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateCompRID", DbType="BigInt")]
+		public System.Nullable<long> wOperateCompRID
+		{
+			get
+			{
+				return this._wOperateCompRID;
+			}
+			set
+			{
+				if ((this._wOperateCompRID != value))
+				{
+					this._wOperateCompRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(50)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareCName", DbType="NVarChar(50)")]
+		public string wShareCName
+		{
+			get
+			{
+				return this._wShareCName;
+			}
+			set
+			{
+				if ((this._wShareCName != value))
+				{
+					this._wShareCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS", DbType="NVarChar(200)")]
+		public string wTelSMS
+		{
+			get
+			{
+				return this._wTelSMS;
+			}
+			set
+			{
+				if ((this._wTelSMS != value))
+				{
+					this._wTelSMS = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSLanguage", DbType="VarChar(50)")]
+		public string wSMSLanguage
+		{
+			get
+			{
+				return this._wSMSLanguage;
+			}
+			set
+			{
+				if ((this._wSMSLanguage != value))
+				{
+					this._wSMSLanguage = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSMSShowAllRatio", DbType="VarChar(1)")]
+		public string wIsSMSShowAllRatio
+		{
+			get
+			{
+				return this._wIsSMSShowAllRatio;
+			}
+			set
+			{
+				if ((this._wIsSMSShowAllRatio != value))
+				{
+					this._wIsSMSShowAllRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSMSShowAgent", DbType="VarChar(1)")]
+		public string wIsSMSShowAgent
+		{
+			get
+			{
+				return this._wIsSMSShowAgent;
+			}
+			set
+			{
+				if ((this._wIsSMSShowAgent != value))
+				{
+					this._wIsSMSShowAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsManagement", DbType="VarChar(1)")]
+		public string wIsManagement
+		{
+			get
+			{
+				return this._wIsManagement;
+			}
+			set
+			{
+				if ((this._wIsManagement != value))
+				{
+					this._wIsManagement = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompPortionStr", DbType="NVarChar(1000)")]
+		public string wCompPortionStr
+		{
+			get
+			{
+				return this._wCompPortionStr;
+			}
+			set
+			{
+				if ((this._wCompPortionStr != value))
+				{
+					this._wCompPortionStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(1000)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateAgent", DbType="NVarChar(100)")]
+		public string wOperateAgent
+		{
+			get
+			{
+				return this._wOperateAgent;
+			}
+			set
+			{
+				if ((this._wOperateAgent != value))
+				{
+					this._wOperateAgent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustomerCName", DbType="NVarChar(30)")]
+		public string wCustomerCName
+		{
+			get
+			{
+				return this._wCustomerCName;
+			}
+			set
+			{
+				if ((this._wCustomerCName != value))
+				{
+					this._wCustomerCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNewOpen", DbType="VarChar(1)")]
+		public string wIsNewOpen
+		{
+			get
+			{
+				return this._wIsNewOpen;
+			}
+			set
+			{
+				if ((this._wIsNewOpen != value))
+				{
+					this._wIsNewOpen = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNewSeqNo", DbType="Int")]
+		public System.Nullable<int> wNewSeqNo
+		{
+			get
+			{
+				return this._wNewSeqNo;
+			}
+			set
+			{
+				if ((this._wNewSeqNo != value))
+				{
+					this._wNewSeqNo = value;
 				}
 			}
 		}

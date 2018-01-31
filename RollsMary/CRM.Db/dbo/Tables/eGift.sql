@@ -27,8 +27,11 @@
     [wUpdBy]                BIGINT          NOT NULL,
     [wReasonCd]             VARCHAR (30)    CONSTRAINT [DF_eGift_wReasonCd] DEFAULT ('') NOT NULL,
     [wDebitCounterRid]      BIGINT          NOT NULL,
+    [wCost]                 NUMERIC (18, 4) NULL,
     CONSTRAINT [PK_eGift] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

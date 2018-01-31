@@ -50,6 +50,8 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCode}" 
                                                     Header="{x:Static lang:Lang.wDeptCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wDeptCode_CRM}" 
+                                                    Header="{x:Static lang:Lang.wCRMDeptCode}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" 
                                                     Header="{x:Static lang:Lang.wCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wEName}" 

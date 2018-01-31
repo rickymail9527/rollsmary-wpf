@@ -210,7 +210,8 @@ namespace CRM.Booking.ViewModel {
                     pCashTransferStatus = __statusKey,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCashTransferLstRp _u = await __repository.GetCashTransferLstAsync(_rt);
                 CashTransferLstData = new DataList<GetCashTransferLstResult>();
@@ -297,7 +298,7 @@ namespace CRM.Booking.ViewModel {
                 bool _rtnResult = false;
                 GetCashTransferLstResult _result = pRecord;
                 BaseRepository _repository = new BaseRepository();
-                GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID });
+                GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp.wRecordCount > 0) {
                     _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rp.wLst), bGuid = _result.wTransferGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
@@ -321,6 +322,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pType = "CENTRE";
                         _rt.pRemark = _rollbackRemark;
                         _rt.bNonceToken = __nonceGuid;
+                        _rt.bIp = LoginInfo.wCurrentIp;
 
                         SetCashTransferRp _u = await __repository.SetCashTransferAsync(_rt);
 

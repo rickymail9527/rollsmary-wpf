@@ -26,6 +26,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
+                <providers:DepartureSuggestionProvider x:Key="DepartmentSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />

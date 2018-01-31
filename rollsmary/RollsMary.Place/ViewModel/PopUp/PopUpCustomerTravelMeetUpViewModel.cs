@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -119,6 +120,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
+        private List<GetAgentFollowMD_ByAgentCodeInResult> _GetAgentFollowMD_ByAgentCodeInLst;
+        public List<GetAgentFollowMD_ByAgentCodeInResult> GetAgentFollowMD_ByAgentCodeInLst {
+            get { return _GetAgentFollowMD_ByAgentCodeInLst; }
+            set {
+                Set(() => GetAgentFollowMD_ByAgentCodeInLst, ref _GetAgentFollowMD_ByAgentCodeInLst, value);
+            }
+        }
 
 
 
@@ -673,6 +681,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 Load_AgentTypeRatio(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
 
+                LoadMDFollowList(curGetRollTranInForPlaceByCageV2.wAgentCodeIn);
+
                 FunctionCd = ViewModelCode.PLACEV2MEETUP;
 
             } else if (ParamIn.bData is GetCustWinLossTranByCompV2Result) {
@@ -978,7 +988,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        private async void SaveMDContact() {
+        private async void SaveMDContact(char? pIsValid) {
 
 
 
@@ -993,6 +1003,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wContactRemark = MDContactNotesData.wContactRemark ?? string.Empty;
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
+                _model.wIsValid = pIsValid;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
                 // MD 原跟進接觸 同一樣
                 // 用SAVE 資料的經手人 密碼 去UPDATE
@@ -1172,10 +1183,16 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
                 } else {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
-                        SaveMDContact();
 
-                        if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
-                            SaveAgentData();
+                        if (IsVaildSaveContact()) {
+                            SaveMDContact((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > 30)) ? 'N' : 'Y');
+
+
+                            if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
+                                SaveAgentData();
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
+                        }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
                     }
@@ -1188,6 +1205,35 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
 
         }
+
+        private bool IsVaildSaveContact() {
+            bool _rtn = false;
+            //base.UpdateUserRid
+            if (SelectedMDType == "A")
+                _rtn = true;
+            else if (this.GetAgentFollowMD_ByAgentCodeInLst.Where(x => x.wUsrRid == base.UpdateUserRid).Any())
+                _rtn = true;
+
+            return _rtn;
+
+        }
+
+        private async Task LoadMDFollowList(string pAgentCodeIn) {
+            try {
+                GetAgentFollowMD_ByAgentCodeInRp _u = await __repository.GetAgentFollowMD_ByAgentCodeInAsync(new GetAgentFollowMD_ByAgentCodeInRt { pAgentCodeIn = pAgentCodeIn });
+
+                if (_u.msg == "OK" && _u.wLst != null) {
+                    GetAgentFollowMD_ByAgentCodeInLst = _u.wLst.ToList();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+
+
+        }
+
 
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
             GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
