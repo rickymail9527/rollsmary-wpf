@@ -155,6 +155,7 @@
     <Compile Include="Extend\Booking\GetRoomBookingDetailsResult.cs" />
     <Compile Include="Extend\Booking\GetBookingAirTicketLstResult.cs" />
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
+    <Compile Include="Extend\Booking\SetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
@@ -738,7 +739,9 @@
     <Compile Include="RequestModels\Share\SetTaskSheet_ShareRt.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.Config" />
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\Agent.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Agent.designer.cs</LastGenOutput>

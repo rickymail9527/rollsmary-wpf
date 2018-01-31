@@ -3459,6 +3459,14 @@ namespace CRM.Data.Infos.Booking {
                     XElement pXMLHotelBookingRequest = null;
                     XElement pXMLHotelBookingRequestDtl = null;
 
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pSetHotelBookingRequestResult?.wStartDt)) {
+                        pRt.pResult.pSetHotelBookingRequestResult.wStartDate = Convert.ToDateTime(pRt.pResult.pSetHotelBookingRequestResult.wStartDt);
+                    }
+
+                    if (!string.IsNullOrEmpty(pRt?.pResult?.pSetHotelBookingRequestResult?.wEndDt)) {
+                        pRt.pResult.pSetHotelBookingRequestResult.wEndDate = Convert.ToDateTime(pRt.pResult.pSetHotelBookingRequestResult.wEndDt);
+                    }
+
                     var propertyList = from ps in pRt.pResult.GetType().GetProperties()
                                        where ps.CanWrite
                                        select ps;
@@ -4183,22 +4191,23 @@ namespace CRM.Data.Infos.Booking {
                     if (!string.IsNullOrEmpty(pRt?.pBookingResult?.wDepositDebitDate)) {
                         pRt.pBookingResult.wDepositDebitDt = Convert.ToDateTime(pRt.pBookingResult.wDepositDebitDate);
                     }
-
-                    foreach (var item in pRt.pHotelChangeLst) {
-                        if (!string.IsNullOrEmpty(item.wDebitDate)) {
-                            item.wDebitDt = Convert.ToDateTime(item.wDebitDate);
-                        }
-                        if (!string.IsNullOrEmpty(item.wOriStartDt)) {
-                            item.wOriStartDate = Convert.ToDateTime(item.wOriStartDt);
-                        }
-                        if (!string.IsNullOrEmpty(item.wOriEndDt)) {
-                            item.wOriEndDate = Convert.ToDateTime(item.wOriEndDt);
-                        }
-                        if (!string.IsNullOrEmpty(item.wNewStartDt)) {
-                            item.wNewStartDate = Convert.ToDateTime(item.wNewStartDt);
-                        }
-                        if (!string.IsNullOrEmpty(item.wNewEndDt)) {
-                            item.wNewEndDate = Convert.ToDateTime(item.wNewEndDt);
+                    if (pRt.pHotelChangeLst != null) {
+                        foreach (var item in pRt.pHotelChangeLst) {
+                            if (!string.IsNullOrEmpty(item.wDebitDate)) {
+                                item.wDebitDt = Convert.ToDateTime(item.wDebitDate);
+                            }
+                            if (!string.IsNullOrEmpty(item.wOriStartDt)) {
+                                item.wOriStartDate = Convert.ToDateTime(item.wOriStartDt);
+                            }
+                            if (!string.IsNullOrEmpty(item.wOriEndDt)) {
+                                item.wOriEndDate = Convert.ToDateTime(item.wOriEndDt);
+                            }
+                            if (!string.IsNullOrEmpty(item.wNewStartDt)) {
+                                item.wNewStartDate = Convert.ToDateTime(item.wNewStartDt);
+                            }
+                            if (!string.IsNullOrEmpty(item.wNewEndDt)) {
+                                item.wNewEndDate = Convert.ToDateTime(item.wNewEndDt);
+                            }
                         }
                     }
 
