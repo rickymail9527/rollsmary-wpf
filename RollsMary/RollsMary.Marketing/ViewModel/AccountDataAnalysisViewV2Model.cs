@@ -107,7 +107,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool _IsMeetingOrDinner = true;
         public bool IsMeetingOrDinner {
-            get { return IsMember || VisAccountStructure || VisDating || VisDining; }
+            get { return IsMember || VisAccountStructure || VisDating || VisDining || VisAchieve == Visibility.Visible || VisMarker == Visibility.Visible || VisPlaceIn || VisContact == Visibility.Visible; }
             set {
                 Set(() => IsMeetingOrDinner, ref _IsMeetingOrDinner, value);
             }
