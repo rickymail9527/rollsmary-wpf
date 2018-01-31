@@ -141,6 +141,7 @@
     </Compile>
     <Compile Include="Extend\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingAirTicketResult.cs" />
     <Compile Include="Extend\Booking\GetBookingHotelResult.cs" />
     <Compile Include="Extend\Booking\GetBookingRoomResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
@@ -156,6 +157,7 @@
     <Compile Include="Extend\Booking\GetBookingAirTicketLstResult.cs" />
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\SetHotelBookingRequestResult.cs" />
+    <Compile Include="Extend\Booking\SetTravelAgencyInvoiceResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
