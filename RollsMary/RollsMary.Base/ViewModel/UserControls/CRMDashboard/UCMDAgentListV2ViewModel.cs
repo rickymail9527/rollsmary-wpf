@@ -52,7 +52,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             set { Set(() => LoadDateTime, ref __loadDateTime, value); }
         }
 
-        private string _Title = Lang.txtMDAgentList;
+        private string _Title = Lang.txtAgentLst;
         public string Title { get { return _Title; } set { Set(() => Title, ref _Title, value); } }
 
         private string _usrID = "";
@@ -449,7 +449,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 } else {
                     DataSet_AgentLst = new ObservableCollection<GetMDAgentList_MDD_V2Result>(DataSet_AgentLst.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
                 }
-                                
+
                 SelectedDataSetAgent = DataSet_AgentLst.FirstOrDefault();
             }
         }

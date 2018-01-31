@@ -13,5 +13,27 @@ namespace RollsMary.Base.BaseService {
 
             }
         }
+
+        public string wHasMDBoss {
+            get {
+                string _rtn = "N";
+                if (!string.IsNullOrEmpty(wMDBossCName)) {
+                    _rtn = "Y";
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        public string wMDFontColor {
+            get {
+                string _rtn = "#c4c4c4";
+                if (!string.IsNullOrEmpty(wMDBossCName)) {
+                    _rtn = "#682626";
+                }
+                return _rtn;
+            }
+            set { }
+        }
     }
 }
