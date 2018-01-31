@@ -107,7 +107,7 @@
                     Command="{Binding RightBarClickCommand}"
                     DockPanel.Dock="Right"
                     Style="{StaticResource ButtonStyle_PlaceShowCRM}"
-                    Visibility="{Binding IsMember, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}" />
             </StackPanel>
         </DockPanel>
 
@@ -137,7 +137,10 @@
             <ScrollViewer
                 DockPanel.Dock="Left"
                 HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto">
+                VerticalScrollBarVisibility="Auto"
+                
+                >
+                
                 <StackPanel>
 
                     <!--  Main Chart & Tracking  -->
