@@ -4650,19 +4650,19 @@ namespace CRM.Booking.ViewModel {
             ActionBookingTravelPackageResultData.pBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
 
             ActionBookingTravelPackageResultData.pBookingResult.wDebitDt = (DateTime)UcDebitDateVM.wDebitDate;
-            ActionBookingTravelPackageResultData.pBookingResult.wDebitDate = UcDebitDateVM.wDebitDate.ToString();
+            ActionBookingTravelPackageResultData.pBookingResult.wDebitDate = UcDebitDateVM.wDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
             ActionBookingTravelPackageResultData.pBookingResult.wExpDt = (DateTime)UcDebitDateVM.wExpenseDateTime;
 
             ActionBookingTravelPackageResultData.pBookingResult.wOtherReason = string.Empty;
             if (new string[] { "RF", "CL" }.Contains(ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus)) {
                 ActionBookingTravelPackageResultData.pBookingResult.wCancelDt = UcDebitDateVM.wCancelDate;
-                ActionBookingTravelPackageResultData.pBookingResult.wCancelDate = UcDebitDateVM.wCancelDate.ToString();
+                ActionBookingTravelPackageResultData.pBookingResult.wCancelDate = UcDebitDateVM.wCancelDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 ActionBookingTravelPackageResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid;
                 ActionBookingTravelPackageResultData.pBookingResult.wCancelReasonCd = UcDebitDateVM.wCancelReason;
                 ActionBookingTravelPackageResultData.pBookingResult.wOtherReason = UcDebitDateVM.wOtherReason == null ? string.Empty : UcDebitDateVM.wOtherReason;
                 if (ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus == "RF") {
                     ActionBookingTravelPackageResultData.pBookingResult.wCancelDebitDt = UcDebitDateVM.wCancelDebitDate;
-                    ActionBookingTravelPackageResultData.pBookingResult.wCancelDebitDate = UcDebitDateVM.wCancelDebitDate.ToString();
+                    ActionBookingTravelPackageResultData.pBookingResult.wCancelDebitDate = UcDebitDateVM.wCancelDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
                 }
             }
 
@@ -4676,7 +4676,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionBookingTravelPackageResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
             ActionBookingTravelPackageResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
-            ActionBookingTravelPackageResultData.pBookingResult.wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() ?? DateTime.Today.ToString();
+            ActionBookingTravelPackageResultData.pBookingResult.wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? DateTime.Today.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
             ActionBookingTravelPackageResultData.pBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
             ActionBookingTravelPackageResultData.pBookingResult.wBookingStatus = BookingTravelPackageResultData.wBookingStatus;
 
