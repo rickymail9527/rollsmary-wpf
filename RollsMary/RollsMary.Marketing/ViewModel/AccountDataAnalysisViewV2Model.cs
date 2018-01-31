@@ -1589,10 +1589,10 @@ namespace RollsMary.Marketing.ViewModel {
                 case "DatingCredit500M":
                     _rtn = Lang.txtDatingCredit500M;
                     break;
-                case "DatingNewCredit3MthsLt5":
+                case "NewCredit3MthsLt5":
                     _rtn = Lang.txtNewCredit3MthsLt5;
                     break;
-                case "DatingFallRolling3Mths":
+                case "FallRolling3Mths":
                     _rtn = Lang.txtFallRolling3Mths;
                     break;
                 case "DinnerRolling100M":
@@ -1609,78 +1609,6 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "DinnerCurMthWinLossNRollingRank":
                     _rtn = Lang.txtCurMthWinLossNRollingRank;
-                    break;
-                case "DatingRolling12Mths_Y":
-                    _rtn = Lang.txtDatingRolling12Mths_Y;
-                    break;
-                case "DatingCurMthNewCreditNComms_Y":
-                    _rtn = Lang.txtDatingCurMthNewCreditNComms_Y;
-                    break;
-                case "DatingCredit60DaysNoRolling_Y":
-                    _rtn = Lang.txtDatingCredit60DaysNoRolling_Y;
-                    break;
-                case "DatingCredit3MthsLt5_Y":
-                    _rtn = Lang.txtDatingCredit3MthsLt5_Y;
-                    break;
-                case "DatingCredit500M_Y":
-                    _rtn = Lang.txtDatingCredit500M_Y;
-                    break;
-                case "DatingNewCredit3MthsLt5_Y":
-                    _rtn = Lang.txtNewCredit3MthsLt5_Y;
-                    break;
-                case "DatingFallRolling3Mths_Y":
-                    _rtn = Lang.txtFallRolling3Mths_Y;
-                    break;
-                case "DatingRolling12Mths_N":
-                    _rtn = Lang.txtDatingRolling12Mths_N;
-                    break;
-                case "DatingCurMthNewCreditNComms_N":
-                    _rtn = Lang.txtDatingCurMthNewCreditNComms_N;
-                    break;
-                case "DatingCredit60DaysNoRolling_N":
-                    _rtn = Lang.txtDatingCredit60DaysNoRolling_N;
-                    break;
-                case "DatingCredit3MthsLt5_N":
-                    _rtn = Lang.txtDatingCredit3MthsLt5_N;
-                    break;
-                case "DatingCredit500M_N":
-                    _rtn = Lang.txtDatingCredit500M_N;
-                    break;
-                case "DatingNewCredit3MthsLt5_N":
-                    _rtn = Lang.txtNewCredit3MthsLt5_N;
-                    break;
-                case "DatingFallRolling3Mths_N":
-                    _rtn = Lang.txtFallRolling3Mths_N;
-                    break;
-                case "DinnerRolling100M_Y":
-                    _rtn = Lang.txtRolling100M_Y;
-                    break;
-                case "DinnerCreditOver20M_Y":
-                    _rtn = Lang.txtCreditOver20M_Y;
-                    break;
-                case "DinnerRiseRolling200M_Y":
-                    _rtn = Lang.txtRiseRolling200M_Y;
-                    break;
-                case "DinnerRiseWinLoss10M_Y":
-                    _rtn = Lang.txtRiseWinLoss10M_Y;
-                    break;
-                case "DinnerCurMthWinLossNRollingRank_Y":
-                    _rtn = Lang.txtCurMthWinLossNRollingRank_Y;
-                    break;
-                case "DinnerRolling100M_N":
-                    _rtn = Lang.txtRolling100M_N;
-                    break;
-                case "DinnerCreditOver20M_N":
-                    _rtn = Lang.txtCreditOver20M_N;
-                    break;
-                case "DinnerRiseRolling200M_N":
-                    _rtn = Lang.txtRiseRolling200M_N;
-                    break;
-                case "DinnerRiseWinLoss10M_N":
-                    _rtn = Lang.txtRiseWinLoss10M_N;
-                    break;
-                case "DinnerCurMthWinLossNRollingRank_N":
-                    _rtn = Lang.txtCurMthWinLossNRollingRank_N;
                     break;
 
                 default:

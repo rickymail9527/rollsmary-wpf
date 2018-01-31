@@ -21871,24 +21871,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 超過2000萬批額從沒飯局 - 沒有飯局.
-        /// </summary>
-        public static string txtCreditOver20M_N {
-            get {
-                return ResourceManager.GetString("txtCreditOver20M_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 超過2000萬批額從沒飯局 - 有飯局.
-        /// </summary>
-        public static string txtCreditOver20M_Y {
-            get {
-                return ResourceManager.GetString("txtCreditOver20M_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 批額玩家.
         /// </summary>
         public static string txtCreditPlayer {
@@ -23050,24 +23032,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 沒有飯局.
-        /// </summary>
-        public static string txtCurMthWinLossNRollingRank_N {
-            get {
-                return ResourceManager.GetString("txtCurMthWinLossNRollingRank_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 有飯局.
-        /// </summary>
-        public static string txtCurMthWinLossNRollingRank_Y {
-            get {
-                return ResourceManager.GetString("txtCurMthWinLossNRollingRank_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 現有.
         /// </summary>
         public static string txtCurrAmt {
@@ -23771,47 +23735,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額戶口連續三個月不達5倍約見 - 沒有約見.
-        /// </summary>
-        public static string txtDatingCredit3MthsLt5_N {
-            get {
-                return ResourceManager.GetString("txtDatingCredit3MthsLt5_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額戶口連續三個月不達5倍約見 - 有約見.
-        /// </summary>
-        public static string txtDatingCredit3MthsLt5_Y {
-            get {
-                return ResourceManager.GetString("txtDatingCredit3MthsLt5_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 戶口列表 - 批額500以上12個月內或從沒約見.
         /// </summary>
         public static string txtDatingCredit500M {
             get {
                 return ResourceManager.GetString("txtDatingCredit500M", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額500以上12個月內或從沒約見 - 沒有約見.
-        /// </summary>
-        public static string txtDatingCredit500M_N {
-            get {
-                return ResourceManager.GetString("txtDatingCredit500M_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額500以上12個月內或從沒約見 - 有約見.
-        /// </summary>
-        public static string txtDatingCredit500M_Y {
-            get {
-                return ResourceManager.GetString("txtDatingCredit500M_Y", resourceCulture);
             }
         }
         
@@ -23825,24 +23753,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額戶口60天無轉碼約見 - 沒有約見.
-        /// </summary>
-        public static string txtDatingCredit60DaysNoRolling_N {
-            get {
-                return ResourceManager.GetString("txtDatingCredit60DaysNoRolling_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 批額戶口60天無轉碼約見 - 有約見.
-        /// </summary>
-        public static string txtDatingCredit60DaysNoRolling_Y {
-            get {
-                return ResourceManager.GetString("txtDatingCredit60DaysNoRolling_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼.
         /// </summary>
         public static string txtDatingCurMthNewCreditNComms {
@@ -23852,47 +23762,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 沒有約見.
-        /// </summary>
-        public static string txtDatingCurMthNewCreditNComms_N {
-            get {
-                return ResourceManager.GetString("txtDatingCurMthNewCreditNComms_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 有約見.
-        /// </summary>
-        public static string txtDatingCurMthNewCreditNComms_Y {
-            get {
-                return ResourceManager.GetString("txtDatingCurMthNewCreditNComms_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 戶口列表 - 有轉碼超過12個月從沒約見.
         /// </summary>
         public static string txtDatingRolling12Mths {
             get {
                 return ResourceManager.GetString("txtDatingRolling12Mths", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 有轉碼超過12個月從沒約見 - 沒有約見.
-        /// </summary>
-        public static string txtDatingRolling12Mths_N {
-            get {
-                return ResourceManager.GetString("txtDatingRolling12Mths_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 有轉碼超過12個月從沒約見 - 有約見.
-        /// </summary>
-        public static string txtDatingRolling12Mths_Y {
-            get {
-                return ResourceManager.GetString("txtDatingRolling12Mths_Y", resourceCulture);
             }
         }
         
@@ -25720,24 +25594,6 @@ namespace RollsMary.Share.Resources {
         public static string txtFallRolling3Mths {
             get {
                 return ResourceManager.GetString("txtFallRolling3Mths", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 連續三個月轉碼下跌約見 - 沒有約見.
-        /// </summary>
-        public static string txtFallRolling3Mths_N {
-            get {
-                return ResourceManager.GetString("txtFallRolling3Mths_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 連續三個月轉碼下跌約見 - 有約見.
-        /// </summary>
-        public static string txtFallRolling3Mths_Y {
-            get {
-                return ResourceManager.GetString("txtFallRolling3Mths_Y", resourceCulture);
             }
         }
         
@@ -33898,24 +33754,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 新批額後三個月從未達5倍約見 - 沒有約見.
-        /// </summary>
-        public static string txtNewCredit3MthsLt5_N {
-            get {
-                return ResourceManager.GetString("txtNewCredit3MthsLt5_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 新批額後三個月從未達5倍約見 - 有約見.
-        /// </summary>
-        public static string txtNewCredit3MthsLt5_Y {
-            get {
-                return ResourceManager.GetString("txtNewCredit3MthsLt5_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 本月新增批額戶.
         /// </summary>
         public static string txtNewCreditAgent {
@@ -40182,47 +40020,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 過2億轉碼連升三個月飯局 - 沒有飯局.
-        /// </summary>
-        public static string txtRiseRolling200M_N {
-            get {
-                return ResourceManager.GetString("txtRiseRolling200M_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 過2億轉碼連升三個月飯局 - 有飯局.
-        /// </summary>
-        public static string txtRiseRolling200M_Y {
-            get {
-                return ResourceManager.GetString("txtRiseRolling200M_Y", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 戶口列表 - 過千萬殺數連升三個月飯局.
         /// </summary>
         public static string txtRiseWinLoss10M {
             get {
                 return ResourceManager.GetString("txtRiseWinLoss10M", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 過千萬殺數連升三個月飯局 - 沒有飯局.
-        /// </summary>
-        public static string txtRiseWinLoss10M_N {
-            get {
-                return ResourceManager.GetString("txtRiseWinLoss10M_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 過千萬殺數連升三個月飯局 - 有飯局.
-        /// </summary>
-        public static string txtRiseWinLoss10M_Y {
-            get {
-                return ResourceManager.GetString("txtRiseWinLoss10M_Y", resourceCulture);
             }
         }
         
@@ -40493,24 +40295,6 @@ namespace RollsMary.Share.Resources {
         public static string txtRolling100M {
             get {
                 return ResourceManager.GetString("txtRolling100M", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 超過6個月轉碼過從沒飯局 - 沒有飯局.
-        /// </summary>
-        public static string txtRolling100M_N {
-            get {
-                return ResourceManager.GetString("txtRolling100M_N", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 戶口列表 - 超過6個月轉碼過從沒飯局 - 有飯局.
-        /// </summary>
-        public static string txtRolling100M_Y {
-            get {
-                return ResourceManager.GetString("txtRolling100M_Y", resourceCulture);
             }
         }
         

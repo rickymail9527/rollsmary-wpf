@@ -157,7 +157,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             try {
                 //ChartXYBarDisplayModel _barDisplay = JsonConvert.DeserializeObject<ChartXYBarDisplayModel>(pParam.ToString());
                 ChartXYBarDisplayModel _barDisplay = pParam as ChartXYBarDisplayModel;
-                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _barDisplay.wGroupTypeCode2, wGroupAgentList = _barDisplay.wGroupAgentList };
+                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _barDisplay.wGroupTypeCode, wGroupAgentList = _barDisplay.wGroupAgentList };
                 GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
             } catch (System.Exception _ex) {
             }

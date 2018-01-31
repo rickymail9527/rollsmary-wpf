@@ -5845,7 +5845,7 @@
     <value>人民幣</value>
   </data>
   <data name="txtCNYRolling" xml:space="preserve">
-    <value>人民幣轉碼</value>
+    <value>CNY轉碼</value>
   </data>
   <data name="txtCNYToHKD" xml:space="preserve">
     <value>人民幣兌港幣</value>
@@ -22660,6 +22660,9 @@
   <data name="txtMRolling" xml:space="preserve">
     <value>M轉碼</value>
   </data>
+  <data name="txtCNYRolling" xml:space="preserve">
+    <value>人民幣轉碼</value>
+  </data>
   <data name="txtOPRolling" xml:space="preserve">
     <value>營運轉碼</value>
   </data>
@@ -25334,13 +25337,13 @@
     <value>Senior Manager 2</value>
   </data>
   <data name="txtInValid" xml:space="preserve">
-    <value>無效預約</value>
+  <value>無效預約</value>
   </data>
   <data name="txtCompare" xml:space="preserve">
-    <value>比較</value>
+  <value>比較</value>
   </data>
   <data name="txtGroupType" xml:space="preserve">
-    <value>組別類型</value>
+  <value>組別類型</value>
   </data>
   <data name="txtRMBRolling_100M" xml:space="preserve">
     <value>人民幣轉碼(億)</value>
@@ -25361,52 +25364,52 @@
     <value>有開工戶口數</value>
   </data>
   <data name="txtNewCompare" xml:space="preserve">
-    <value>新增比較</value>
+  <value>新增比較</value>
   </data>
   <data name="txtManagerCount" xml:space="preserve">
-    <value>經理數</value>
+  <value>經理數</value>
   </data>
   <data name="txtTotalTeamCount" xml:space="preserve">
-    <value>總組別數</value>
+  <value>總組別數</value>
   </data>
   <data name="txtPlayerTeam" xml:space="preserve">
-    <value>玩家組</value>
+  <value>玩家組</value>
   </data>
   <data name="txtAgentTeam" xml:space="preserve">
-    <value>代理組</value>
+  <value>代理組</value>
   </data>
   <data name="txtAgentInTeamCount" xml:space="preserve">
-    <value>戶口/組</value>
+  <value>戶口/組</value>
   </data>
   <data name="txtMemberInTeamCount" xml:space="preserve">
-    <value>組員/組</value>
+  <value>組員/組</value>
   </data>
   <data name="txtReturnMRatio" xml:space="preserve">
-    <value>收帳率</value>
+  <value>收帳率</value>
   </data>
   <data name="txtLost" xml:space="preserve">
-    <value>流失</value>
+  <value>流失</value>
   </data>
   <data name="txtInComplete" xml:space="preserve">
-    <value>未完成</value>
+  <value>未完成</value>
   </data>
   <data name="txtNewCreditAmt" xml:space="preserve">
-    <value>新批額</value>
+  <value>新批額</value>
   </data>
   <data name="txtExpireRatio" xml:space="preserve">
-    <value>過期率</value>
+  <value>過期率</value>
   </data>
   <data name="txtNewCreditM" xml:space="preserve">
-    <value>新批M</value>
+  <value>新批M</value>
   </data>
   <data name="txtcurMthRtnM" xml:space="preserve">
-    <value>本月回M</value>
+  <value>本月回M</value>
   </data>
   <data name="txtIOURtnRatio" xml:space="preserve">
-    <value>收帳率週期</value>
+  <value>收帳率週期</value>
   </data>
   <data name="txtMsgChooseAgentOnList" xml:space="preserve">
-    <value>請先在列表選擇戶口</value>
+  <value>請先在列表選擇戶口</value>
   </data>
   <data name="txtTeamPlayerDistribute" xml:space="preserve">
     <value>玩家組分佈</value>
@@ -25435,32 +25438,35 @@
   <data name="txtDiningTypeOverview" xml:space="preserve">
     <value>飯局類型概況</value>
   </data>
+  <data name="txtCNYRolling" xml:space="preserve">
+  <value>人民幣轉碼</value>
+</data>
   <data name="txtTeamStructure" xml:space="preserve">
-    <value>組別結構</value>
-  </data>
+  <value>組別結構</value>
+</data>
   <data name="txtAvg" xml:space="preserve">
-    <value>平均</value>
-  </data>
+  <value>平均</value>
+</data>
   <data name="txtMemberAccountSpread" xml:space="preserve">
-    <value>組員戶口分佈</value>
-  </data>
+  <value>組員戶口分佈</value>
+</data>
   <data name="txtMemberAccountStructureSpread" xml:space="preserve">
-    <value>戶口主結構分佈</value>
-  </data>
+  <value>戶口主結構分佈</value>
+</data>
   <data name="txtMemberSpread" xml:space="preserve">
-    <value>組員分佈</value>
-  </data>
+  <value>組員分佈</value>
+</data>
   <data name="txtMsgChooseTeamOnList" xml:space="preserve">
-    <value>請先在列表選擇組別</value>
+  <value>請先在列表選擇組別</value>
   </data>
   <data name="txtTeamList" xml:space="preserve">
-    <value>組別列表</value>
+  <value>組別列表</value>
   </data>
   <data name="txtNotPlaceIn" xml:space="preserve">
-    <value>未入場</value>
+  <value>未入場</value>
   </data>
   <data name="txtYesPlaceIn" xml:space="preserve">
-    <value>已入場</value>
+  <value>已入場</value>
   </data>
   <data name="txtMDChartGroupType_CurrMthAgentMeetUp_NoPlaceIn_NoContact" xml:space="preserve">
     <value>本月戶口接觸 - 未入場, 沒接觸</value>
@@ -25509,6 +25515,9 @@
   </data>
   <data name="txtMDChartGroupType_ContactTypeCnt_MEETING" xml:space="preserve">
     <value>本月接觸類型 - 約見</value>
+  </data> 
+  <data name="txtMDChartGroupType_AgentComplaintCnt" xml:space="preserve">
+    <value>需求及投訴個案</value>
   </data>
   <data name="txtCreditRollingMulti" xml:space="preserve">
     <value>批額轉碼倍數</value>
@@ -25548,77 +25557,5 @@
   </data>
   <data name="txtCurMthWinLossNRollingRank" xml:space="preserve">
     <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局</value>
-  </data>
-  <data name="txtCreditOver20M_N" xml:space="preserve">
-    <value>戶口列表 - 超過2000萬批額從沒飯局 - 沒有飯局</value>
-  </data>
-  <data name="txtCreditOver20M_Y" xml:space="preserve">
-    <value>戶口列表 - 超過2000萬批額從沒飯局 - 有飯局</value>
-  </data>
-  <data name="txtCurMthWinLossNRollingRank_N" xml:space="preserve">
-    <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 沒有飯局</value>
-  </data>
-  <data name="txtCurMthWinLossNRollingRank_Y" xml:space="preserve">
-    <value>戶口列表 - 當月殺數及轉碼排名股東/代理/玩家飯局 - 有飯局</value>
-  </data>
-  <data name="txtDatingCredit3MthsLt5_N" xml:space="preserve">
-    <value>戶口列表 - 批額戶口連續三個月不達5倍約見 - 沒有約見</value>
-  </data>
-  <data name="txtDatingCredit3MthsLt5_Y" xml:space="preserve">
-    <value>戶口列表 - 批額戶口連續三個月不達5倍約見 - 有約見</value>
-  </data>
-  <data name="txtDatingCredit500M_N" xml:space="preserve">
-    <value>戶口列表 - 批額500以上12個月內或從沒約見 - 沒有約見</value>
-  </data>
-  <data name="txtDatingCredit500M_Y" xml:space="preserve">
-    <value>戶口列表 - 批額500以上12個月內或從沒約見 - 有約見</value>
-  </data>
-  <data name="txtDatingCredit60DaysNoRolling_N" xml:space="preserve">
-    <value>戶口列表 - 批額戶口60天無轉碼約見 - 沒有約見</value>
-  </data>
-  <data name="txtDatingCredit60DaysNoRolling_Y" xml:space="preserve">
-    <value>戶口列表 - 批額戶口60天無轉碼約見 - 有約見</value>
-  </data>
-  <data name="txtDatingCurMthNewCreditNComms_N" xml:space="preserve">
-    <value>戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 沒有約見</value>
-  </data>
-  <data name="txtDatingCurMthNewCreditNComms_Y" xml:space="preserve">
-    <value>戶口列表 - 當月新增批額及佣金條件反映業績下跌或不轉碼 - 有約見</value>
-  </data>
-  <data name="txtDatingRolling12Mths_N" xml:space="preserve">
-    <value>戶口列表 - 有轉碼超過12個月從沒約見 - 沒有約見</value>
-  </data>
-  <data name="txtDatingRolling12Mths_Y" xml:space="preserve">
-    <value>戶口列表 - 有轉碼超過12個月從沒約見 - 有約見</value>
-  </data>
-  <data name="txtFallRolling3Mths_N" xml:space="preserve">
-    <value>戶口列表 - 連續三個月轉碼下跌約見 - 沒有約見</value>
-  </data>
-  <data name="txtFallRolling3Mths_Y" xml:space="preserve">
-    <value>戶口列表 - 連續三個月轉碼下跌約見 - 有約見</value>
-  </data>
-  <data name="txtNewCredit3MthsLt5_N" xml:space="preserve">
-    <value>戶口列表 - 新批額後三個月從未達5倍約見 - 沒有約見</value>
-  </data>
-  <data name="txtNewCredit3MthsLt5_Y" xml:space="preserve">
-    <value>戶口列表 - 新批額後三個月從未達5倍約見 - 有約見</value>
-  </data>
-  <data name="txtRiseRolling200M_N" xml:space="preserve">
-    <value>戶口列表 - 過2億轉碼連升三個月飯局 - 沒有飯局</value>
-  </data>
-  <data name="txtRiseRolling200M_Y" xml:space="preserve">
-    <value>戶口列表 - 過2億轉碼連升三個月飯局 - 有飯局</value>
-  </data>
-  <data name="txtRiseWinLoss10M_N" xml:space="preserve">
-    <value>戶口列表 - 過千萬殺數連升三個月飯局 - 沒有飯局</value>
-  </data>
-  <data name="txtRiseWinLoss10M_Y" xml:space="preserve">
-    <value>戶口列表 - 過千萬殺數連升三個月飯局 - 有飯局</value>
-  </data>
-  <data name="txtRolling100M_N" xml:space="preserve">
-    <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 沒有飯局</value>
-  </data>
-  <data name="txtRolling100M_Y" xml:space="preserve">
-    <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 有飯局</value>
   </data>
 </root>
