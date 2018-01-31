@@ -26274,6 +26274,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 玩家行程訊息.
+        /// </summary>
+        public static string txtGamblersTripSMS {
+            get {
+                return ResourceManager.GetString("txtGamblersTripSMS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭枱要求.
         /// </summary>
         public static string txtGambleTableRequirement {

@@ -25174,4 +25174,7 @@
   <data name="txtMDContactNotesRecord" xml:space="preserve">
     <value>MD戶口接觸綜合記錄</value>
   </data>
+  <data name="txtGamblersTripSMS" xml:space="preserve">
+    <value>玩家行程訊息</value>
+  </data>
 </root>
