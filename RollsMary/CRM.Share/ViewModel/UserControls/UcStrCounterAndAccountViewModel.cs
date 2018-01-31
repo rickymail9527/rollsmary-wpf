@@ -275,7 +275,7 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => wDepositAmt, ref __wDepositAmt, value); }
         }
 
-        private DateTime? __wDepositDebitDate = RollsMary.Share.Utils.Now;
+        private DateTime? __wDepositDebitDate = DateTime.Now.Date;
         public DateTime? wDepositDebitDate {
             get { return __wDepositDebitDate; }
             set { Set(() => wDepositDebitDate, ref __wDepositDebitDate, value); }
