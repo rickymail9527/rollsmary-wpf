@@ -71,6 +71,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtAgentCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCode", Lang.txtAgentCode, "rMarkerLstReport"));           //戶號
                 AddLangDict("txtAgentCName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCName", Lang.txtAgentCName, "rMarkerLstReport"));        //戶口名稱
                 AddLangDict("txtBorrower", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBorrower", Lang.wBorrower, "rMarkerLstReport"));                //借款人
+                AddLangDict("txtRealCustName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRealCustName", Lang.txtHasRealCustName, "rMarkerLstReport")); //有實名登記客人名稱
                 AddLangDict("txtCurDateTime", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCurDateTime", Lang.txtMarkTime, "rMarkerLstReport"));        //貸款時間
                 AddLangDict("txtRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRefNo", Lang.wVoucherNo, "rMarkerLstReport"));                     //單編號
                 AddLangDict("txtOutstanding", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtOutstanding", Lang.txtOutstandingAmt, "rMarkerLstReport"));  //尚欠金額
@@ -133,18 +134,19 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["C" + headerRowStr].Value = langDict["txtAgentCode"];
                 _tempWS.Cells["D" + headerRowStr].Value = langDict["txtAgentCName"];
                 _tempWS.Cells["E" + headerRowStr].Value = langDict["txtBorrower"];
-                _tempWS.Cells["F" + headerRowStr].Value = langDict["txtCurDateTime"];
-                _tempWS.Cells["G" + headerRowStr].Value = langDict["txtRefNo"];
-                _tempWS.Cells["H" + headerRowStr].Value = langDict["txtOutstanding"];
-                _tempWS.Cells["I" + headerRowStr].Value = langDict["txtFreezeAmt"];
-                _tempWS.Cells["J" + headerRowStr].Value = langDict["txtFreezeOutstanding"];
-                _tempWS.Cells["K" + headerRowStr].Value = langDict["txtUplvlAgent"];
-                _tempWS.Cells["L" + headerRowStr].Value = langDict["txtType"];
-                _tempWS.Cells["M" + headerRowStr].Value = langDict["txtIOUSource"];
-                _tempWS.Cells["N" + headerRowStr].Value = langDict["txtRemark"];
-                _tempWS.Cells["O" + headerRowStr].Value = langDict["txtDays"];
-                _tempWS.Cells["P" + headerRowStr].Value = langDict["txtDeadline"];
-                _tempWS.Cells["Q" + headerRowStr].Value = langDict["txtOverdue"];
+                _tempWS.Cells["F" + headerRowStr].Value = langDict["txtRealCustName"];
+                _tempWS.Cells["G" + headerRowStr].Value = langDict["txtCurDateTime"];
+                _tempWS.Cells["H" + headerRowStr].Value = langDict["txtRefNo"];
+                _tempWS.Cells["I" + headerRowStr].Value = langDict["txtOutstanding"];
+                _tempWS.Cells["J" + headerRowStr].Value = langDict["txtFreezeAmt"];
+                _tempWS.Cells["K" + headerRowStr].Value = langDict["txtFreezeOutstanding"];
+                _tempWS.Cells["L" + headerRowStr].Value = langDict["txtUplvlAgent"];
+                _tempWS.Cells["M" + headerRowStr].Value = langDict["txtType"];
+                _tempWS.Cells["N" + headerRowStr].Value = langDict["txtIOUSource"];
+                _tempWS.Cells["O" + headerRowStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["P" + headerRowStr].Value = langDict["txtDays"];
+                _tempWS.Cells["Q" + headerRowStr].Value = langDict["txtDeadline"];
+                _tempWS.Cells["R" + headerRowStr].Value = langDict["txtOverdue"];
 
                 _tempWS.Cells["A1"].Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"];
                 //_tempWS.Cells["E2"].Value = __wcf.GetCurrCode(pLocation);
@@ -174,20 +176,21 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["C" + _rowId].Value = item.wAgentCode_Display;
                             _ws.Cells["D" + _rowId].Value = item.wAgentCName;
                             _ws.Cells["E" + _rowId].Value = item.wBorrower;
-                            _ws.Cells["F" + _rowId].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
-                            _ws.Cells["G" + _rowId].Value = item.wRefNo;
-                            _ws.Cells["H" + _rowId].Value = item.wOutstanding / 10000;
-                            _ws.Cells["I" + _rowId].Value = item.wFreezeAmt / 10000;
-                            _ws.Cells["J" + _rowId].Value = (item.wOutstanding - item.wFreezeAmt) / 10000;
-                            _ws.Cells["K" + _rowId].Value = item.wParentAgent;
-                            _ws.Cells["L" + _rowId].Value = item.wTranTypeDesc;
-                            _ws.Cells["M" + _rowId].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
-                            _ws.Cells["N" + _rowId].Value = item.wRemark;
-                            _ws.Cells["O" + _rowId].Value = item.wPassDays;
-                            _ws.Cells["P" + _rowId].Value = item.wCreditDay;
-                            _ws.Cells["Q" + _rowId].Value = item.wOverDueDays;
-                            _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 17, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                            for (int i = 0; i < 17; i++) {
+                            _ws.Cells["F" + _rowId].Value = item.wRealCustName;
+                            _ws.Cells["G" + _rowId].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
+                            _ws.Cells["H" + _rowId].Value = item.wRefNo;
+                            _ws.Cells["I" + _rowId].Value = item.wOutstanding / 10000;
+                            _ws.Cells["J" + _rowId].Value = item.wFreezeAmt / 10000;
+                            _ws.Cells["K" + _rowId].Value = (item.wOutstanding - item.wFreezeAmt) / 10000;
+                            _ws.Cells["L" + _rowId].Value = item.wParentAgent;
+                            _ws.Cells["M" + _rowId].Value = item.wTranTypeDesc;
+                            _ws.Cells["N" + _rowId].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
+                            _ws.Cells["O" + _rowId].Value = item.wRemark;
+                            _ws.Cells["P" + _rowId].Value = item.wPassDays;
+                            _ws.Cells["Q" + _rowId].Value = item.wCreditDay;
+                            _ws.Cells["R" + _rowId].Value = item.wOverDueDays;
+                            _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            for (int i = 0; i < 18; i++) {
                                 ExcelCell _cell = _ws.Cells[startRow - 1, i];
                                 _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             }
@@ -196,8 +199,8 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         // Total of each agent
-                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 17, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        for (int i = 0; i < 17; i++) {
+                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        for (int i = 0; i < 18; i++) {
                             ExcelCell _cell = _ws.Cells[startRow - 1, i];
                             _cell.Style.FillPattern.SetSolid(Color.LightGray);
                             _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -207,10 +210,10 @@ namespace RollsMary.Data.Infos.Report {
                         var FreezeTotal = items.Sum(p => p.wFreezeAmt) / 10000;
                         var FreezeOutStanding = agentTotal - FreezeTotal;
 
-                        _ws.Cells["G" + startRow.ToString()].Value = langDict["txtSubTotal"];
-                        _ws.Cells["H" + startRow.ToString()].Value = ((int)agentTotal).ToString() + langDict["txt10K"];
-                        _ws.Cells["I" + startRow.ToString()].Value = ((int)FreezeTotal).ToString() + langDict["txt10K"];
-                        _ws.Cells["J" + startRow.ToString()].Value = ((int)FreezeOutStanding).ToString() + langDict["txt10K"];
+                        _ws.Cells["H" + startRow.ToString()].Value = langDict["txtSubTotal"];
+                        _ws.Cells["I" + startRow.ToString()].Value = ((int)agentTotal).ToString() + langDict["txt10K"];
+                        _ws.Cells["J" + startRow.ToString()].Value = ((int)FreezeTotal).ToString() + langDict["txt10K"];
+                        _ws.Cells["K" + startRow.ToString()].Value = ((int)FreezeOutStanding).ToString() + langDict["txt10K"];
                         startRow++;
 
                         // IOU Penalty (10 厘)
@@ -243,10 +246,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["D" + startRow.ToString()].Value = paddingStr;
                     _ws.Cells["E" + startRow.ToString()].Value = paddingStr;
                     _ws.Cells["F" + startRow.ToString()].Value = paddingStr;
-                    _ws.Cells["G" + startRow.ToString()].Value = langDict["txtGrandTotal"];
-                    _ws.Cells["H" + startRow.ToString()].Value = Lang.txtAltogether + ((int)Total).ToString() + langDict["txt10K"];
-                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 17, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    for (int i = 0; i < 17; i++) {
+                    _ws.Cells["G" + startRow.ToString()].Value = paddingStr;
+                    _ws.Cells["H" + startRow.ToString()].Value = langDict["txtGrandTotal"];
+                    _ws.Cells["I" + startRow.ToString()].Value = Lang.txtAltogether + ((int)Total).ToString() + langDict["txt10K"];
+                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                    for (int i = 0; i < 18; i++) {
                         ExcelCell _cell = _ws.Cells[startRow - 1, i];
                         _cell.Style.FillPattern.SetSolid(Color.LightGray);
                         _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
