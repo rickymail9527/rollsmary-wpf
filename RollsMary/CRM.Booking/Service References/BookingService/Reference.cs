@@ -16387,6 +16387,9 @@ namespace CRM.Booking.BookingService {
         private System.DateTime wEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wEndDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wEventCodeRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16442,6 +16445,9 @@ namespace CRM.Booking.BookingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStartDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
@@ -16703,6 +16709,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wEndDt {
+            get {
+                return this.wEndDtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wEndDtField, value) != true)) {
+                    this.wEndDtField = value;
+                    this.RaisePropertyChanged("wEndDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wEventCodeRid {
             get {
                 return this.wEventCodeRidField;
@@ -16945,6 +16964,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wStartDateField.Equals(value) != true)) {
                     this.wStartDateField = value;
                     this.RaisePropertyChanged("wStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStartDt {
+            get {
+                return this.wStartDtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStartDtField, value) != true)) {
+                    this.wStartDtField = value;
+                    this.RaisePropertyChanged("wStartDt");
                 }
             }
         }

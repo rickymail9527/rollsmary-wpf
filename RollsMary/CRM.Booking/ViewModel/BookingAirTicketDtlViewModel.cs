@@ -917,9 +917,9 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingAirTicketResultData.pBookingAirTicketResult.wQuantity = 0;
                     StatusName = "P";
                     PassengerInfoListData = null;
-                    UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                    UCDebitDateVM.wDebitDate = DateTime.Now.Date;
                     UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
-                    UCDebitDateVM.wCancelDate = DateTime.Now.Date;
+                    UCDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
                     //UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
                     UCDebitDateVM.wCancelReason = null;
                     UCDebitDateVM.wOtherReason = null;
@@ -4112,7 +4112,7 @@ namespace CRM.Booking.ViewModel {
                     wReqUserRid = !string.IsNullOrEmpty(pAdditionalExpensesServiceCounter.wStaffRequested) ? Convert.ToInt64(pAdditionalExpensesServiceCounter.wStaffRequested) : -1,
                     wAsstBooker = pAdditionalExpensesServiceCounter.wAssistantBooker,
                     wAssBookerTel = pAdditionalExpensesServiceCounter.wAssistantBookerPhn,
-                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : RollsMary.Share.Utils.Now,
+                    wDebitDt = pAdditionalExpensesServiceCounter.wDebitDate != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wDebitDate) : DateTime.Now.Date,
                     wExpDt = pAdditionalExpensesServiceCounter.wExpDt != null ? Convert.ToDateTime(pAdditionalExpensesServiceCounter.wExpDt) : RollsMary.Share.Utils.Now,
                     wEventCodeRid = pAdditionalExpensesServiceCounter.wEventCodeRid,
                     wTravePkgRid = pAdditionalExpensesServiceCounter.wTravePkgRid,
@@ -4649,7 +4649,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.Status = "RF";
 
             ActionBookingAirTicketResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
-            ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt = RollsMary.Share.Utils.Now;
+            ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt = DateTime.Now.Date;
             UCDebitDateVM.wCancelDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDt;
             UCDebitDateVM.wCancelDebitDate = ActionBookingAirTicketResultData.pBookingResult.wCancelDebitDt.GetValueOrDefault(DateTime.Now.Date);
             ActionBookingAirTicketResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
