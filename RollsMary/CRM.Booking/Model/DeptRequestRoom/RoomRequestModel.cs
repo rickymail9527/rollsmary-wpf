@@ -119,6 +119,7 @@ namespace CRM.Booking.Model {
                     __oldSelectedHotel = value != null ? value : __oldSelectedHotel;
                     __selectedHotel = value;
                     this.HotelRid = value?.KeyID;
+                    this.HotelName = value?.Title;
 
                     this.NotifyPropertyChanged(nameof(SelectedHotel));
                 }
@@ -145,6 +146,12 @@ namespace CRM.Booking.Model {
             }
         }
 
+        private string __hotelName;
+        public string HotelName {
+            get { return __hotelName; }
+            private set { this.SetValue(ref __hotelName, value); }
+        }
+
         private DeptRequestRoomOptionProvider __hotelRoomProvider;
         public DeptRequestRoomOptionProvider HotelRoomProvider {
             get { return __hotelRoomProvider; }
@@ -160,6 +167,7 @@ namespace CRM.Booking.Model {
                     __oldSelectedHotelRoom = value != null ? value : __oldSelectedHotelRoom;
                     __selectedHotelRoom = value;
                     this.RoomTypeRid = value?.KeyID;
+                    this.HotelRoomName = value?.Title;
 
                     this.NotifyPropertyChanged(nameof(SelectedHotelRoom));
                 }
@@ -178,6 +186,12 @@ namespace CRM.Booking.Model {
                     this.UpdateRoomResponse("RoomTypeRid", value);
                 }
             }
+        }
+
+        private string __hotelRoomName;
+        public string HotelRoomName {
+            get { return __hotelRoomName; }
+            private set { this.SetValue(ref __hotelRoomName, value); }
         }
 
         private int __bigBedRoomAmt;
@@ -277,6 +291,7 @@ namespace CRM.Booking.Model {
                     __oldStaffFollowed = value != null ? value : __oldStaffFollowed;
                     this.SetValue(ref __staffFollowed, value);
                     this.StaffFollowedRid = value?.KeyID;
+                    this.FollowedStaffName = value?.Title;
                 }
             }
         }
@@ -296,6 +311,12 @@ namespace CRM.Booking.Model {
                     }
                 }
             }
+        }
+
+        private string __followedStaffName;
+        public string FollowedStaffName {
+            get { return __followedStaffName; }
+            private set { this.SetValue(ref __followedStaffName, value); }
         }
 
         private string __requestStatus;
