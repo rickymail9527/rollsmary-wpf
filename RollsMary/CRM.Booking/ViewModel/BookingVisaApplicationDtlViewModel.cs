@@ -1131,7 +1131,7 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_CancelCommand() {
             StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "CL");
-            UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wCancelDate = DateTime.Now.Date;
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "CL";
             UcStrCounterAndAccountVM.wDepositAmt = 0;
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
@@ -1212,7 +1212,7 @@ namespace CRM.Booking.ViewModel {
             UcBookingDateVM.IsCancelDebitVisible = true;
             UcBookingDateVM.IsCancelReasonEnable = true;
             UcBookingDateVM.wCancelDebitDate = DateTime.Now.Date;
-            UcBookingDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            UcBookingDateVM.wCancelDate = DateTime.Now.Date;
             StatusCoOrdination(ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus, "RF");
             ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingStatus = VisaBookingStatus = "RF";
             StatusText = GetStatusTextFromCode(VisaBookingStatus);
@@ -1534,7 +1534,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wRefNo = result.wRefNo;
                     addExpInfo.wBookingRefRid = result.wBookingRefRid;
                     addExpInfo.pAdditionalExpensesServiceCounter = await this.LoadAdditionalExpenseServiceCounterData(result.wBookingRefRid);
-                    addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
+                    addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter?.Title;
                     addExpInfo.pVoucherList = Utils.GetVoucherLst(await Task.Factory.StartNew(() => this.LoadVoucherData(addExpInfo.wBookingRefRid)));
                     addExpLst.Add(addExpInfo);
                 }
