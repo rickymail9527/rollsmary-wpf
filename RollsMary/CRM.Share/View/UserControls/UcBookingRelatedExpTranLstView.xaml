@@ -10,6 +10,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <converter:InputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
 
     <DockPanel Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -36,7 +37,7 @@
                 <GridView>
                     <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.txtAgentCode_Display}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtDebitDate}" />
-                    <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtCurDateTime}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.global_txtCurDateTime}" />
                     <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
                     <GridViewColumn Header="{x:Static lang:Lang.txtIsDeposit}">
@@ -59,7 +60,7 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdByName}" />
                 </GridView>
             </b:ListViewEx.View>

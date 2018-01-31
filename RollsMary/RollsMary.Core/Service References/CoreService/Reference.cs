@@ -7119,6 +7119,9 @@ namespace RollsMary.Core.CoreService {
         private string wActionCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7406,6 +7409,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wActionCodeField, value) != true)) {
                     this.wActionCodeField = value;
                     this.RaisePropertyChanged("wActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
                 }
             }
         }

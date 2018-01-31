@@ -158,13 +158,46 @@ AS
                     wDate			DATE,
                     wShift			CHAR(1);
 
+                    --- gen period start -navin 2018-01-19
+                    DECLARE @zRecCount INT = 0,
+                            @zRuningIndex INT = 1,
+                            @zCompNo INT,
+                            @zDate DATE;
+                    SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY tmp.RowID ) ,
+                           sc.wRollexCompNo AS wCompNo, (CASE tmp.wBookingStatus
+                                            WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                            ELSE b.wDebitDt
+                                        END) AS wDate
+                        INTO #s_Period
+                        FROM #sDataSet_SetBookingVisa tmp 
+                             INNER JOIN dbo.eBooking b ON tmp.wBookingRid = b.RowID
+                             LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
+                             LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
+                                                                        AND CASE tmp.wBookingStatus
+                                                                              WHEN 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
+                                                                              ELSE b.wDebitDt
+                                                                            END BETWEEN sp.wStartDateTime
+                                                                                AND     sp.wEndDateTime
+                            WHERE sp.wPeriodCodeIn IS NULL;
+
+                    
+                    SELECT @zRecCount = COUNT(1) FROM #s_Period
+
+                    WHILE @zRuningIndex <= @zRecCount BEGIN
+                         SELECT @zCompNo =  wCompNo, @zDate = CAST(wDate AS date) FROM #s_Period WHERE wRowNum = @zRuningIndex;
+                         IF ISNULL(@zCompNo,0) > 0 AND @zDate IS NOT NULL
+                            BEGIN
+                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+                            END
+                        SET @zCompNo = 0;
+                        SET @zDate = NULL;
+                        SET @zRuningIndex = @zRuningIndex + 1;
+                    END	
+
+                    -- end gen period
                     UPDATE  tmp
-                    SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                                                               ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_001')) ,
-                            wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                                ELSE b.wDebitDt
-                                                                           END, 'yyyyMM')) ,
+                    SET     wPeriodCodeIn = sp.wPeriodCodeIn,
+                            wYearMth = sp.wYear + sp.wMonth,
                             wDate = ISNULL(cs.wDate, CAST(CASE WHEN tmp.wBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
                                                                ELSE b.wDebitDt
                                                           END AS DATE)) ,
@@ -366,7 +399,8 @@ AS
                                                 ELSE 'U'
                                                 END AS RecordState ,
                                                 b.wGiftReasonCd AS wReasonCd ,
-                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                wIsReceived = CASE WHEN g.RowID IS NULL THEN 'Y' ELSE g.wIsReceived END, -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                tmp.wCost
                                      FROM #sDataSet_SetBookingVisa tmp
                                      INNER JOIN dbo.eBookingVisa bv ON tmp.wBookingRid = bv.wBookingRid AND bv.wStatus = 'A' AND tmp.wPaymentMethod = 'GC'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
@@ -588,5 +622,7 @@ AS
         EXEC sp_xml_removedocument @sDocHandle;  
        
         IF OBJECT_ID('tempdb..#sDataSet_SetBookingVisa') IS NOT NULL
-            DROP TABLE #sDataSet_SetBookingVisa;                     
+            DROP TABLE #sDataSet_SetBookingVisa;
+        IF OBJECT_ID('tempdb..#s_Period') IS NOT NULL
+            DROP TABLE #s_Period;
     END;

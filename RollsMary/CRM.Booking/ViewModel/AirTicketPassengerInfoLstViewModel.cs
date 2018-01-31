@@ -416,13 +416,13 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
-                __arrivalAirportRidKey = long.Parse(SearchPanelVM.UcList5VM.Key);
-                __arrivalnDepartAirportRidKey = long.Parse(SearchPanelVM.UcList4VM.Key);
+                __arrivalAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB1?.Key ?? "0");
+                __arrivalnDepartAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB3?.Key ?? "0");
                 __classCdKey = SearchPanelVM.UcList6VM.Key;
                 __cNameKey = SearchPanelVM.wText2;
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
                 __departFlightNoKey = SearchPanelVM.wText7;
-                __departureAirportRidKey = long.Parse(SearchPanelVM.UcList3VM.Key);
+                __departureAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB2?.Key ?? "0");
                 __eNameKey = SearchPanelVM.wText3;
                 __englishPinyinKey = SearchPanelVM.wText4;
                 __flightTypeKey = SearchPanelVM.UcList1VM.Key;
@@ -905,18 +905,29 @@ namespace CRM.Booking.ViewModel {
                     pText_Text = Lang.txtQueryIDNo
                 });
 
+            //_spvm.SearchPanelModel.Add(
+            //    new SearchPanelModel {
+            //        pName = "pDepartureAirportRid",
+            //        pControl = SearchControl.UcList3,
+            //        pSeq = 12,
+            //        pVisibility = true,
+            //        pParentPanel = ParentPanel.NormalPanel,
+            //        pUcList_ItemList = DepartureAirportLst.ToList(),
+            //        pUcList_ItemListName = Lang.txtQueryDepartureAirport,
+            //        pUcList_SelectionMode = SelectionMode.Single,
+            //        pUcList_ShowType = UcListShowType.ComboBox
+            //    });
+
             _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pDepartureAirportRid",
-                    pControl = SearchControl.UcList3,
-                    pSeq = 12,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = DepartureAirportLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryDepartureAirport,
-                    pUcList_SelectionMode = SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
+               new SearchPanelModel {
+                   pName = "pDepartureAirportRid",
+                   pControl = SearchControl.AutoCompleteTextBox2,
+                   pSeq = 12,
+                   pVisibility = true,
+                   pAutoCompleteProvider = DepartureAirportLst.ToList(),
+                   pParentPanel = ParentPanel.NormalPanel,
+                   pAutoComplete_Text = Lang.txtQueryDepartureAirport,
+               });
 
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
@@ -929,48 +940,70 @@ namespace CRM.Booking.ViewModel {
                     pDateIsShowDate = true
                 });
 
+            //_spvm.SearchPanelModel.Add(
+            //    new SearchPanelModel {
+            //        pName = "pArrivalnDepartAirportRid",
+            //        pControl = SearchControl.UcList4,
+            //        pSeq = 14,
+            //        pVisibility = true,
+            //        pParentPanel = ParentPanel.NormalPanel,
+            //        pUcList_ItemList = ArrivalnDepartAirportLst.ToList(),
+            //        pUcList_ItemListName = Lang.txtQueryArrivalnDepartAirport,
+            //        pUcList_SelectionMode = SelectionMode.Single,
+            //        pUcList_ShowType = UcListShowType.ComboBox
+            //    });
+
             _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pArrivalnDepartAirportRid",
-                    pControl = SearchControl.UcList4,
-                    pSeq = 14,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ArrivalnDepartAirportLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryArrivalnDepartAirport,
-                    pUcList_SelectionMode = SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
+              new SearchPanelModel {
+                  pName = "pArrivalnDepartAirportRid",
+                  pControl = SearchControl.AutoCompleteTextBox3,
+                  pSeq = 14,
+                  pVisibility = true,
+                  pAutoCompleteProvider = ArrivalnDepartAirportLst.ToList(),
+                  pParentPanel = ParentPanel.NormalPanel,
+                  pAutoComplete_Text = Lang.txtQueryArrivalnDepartAirport,
+              });
 
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
                     pName = "pArrivalnTakeOffDt",
                     pControl = SearchControl.Date3,
-                    pSeq = 15,
+                    pSeq = 17,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pDate_DateText = Lang.txtQueryArrivalnTakeOffDt,
+                    pDate_DateText = Lang.txtLastTakeOffDt,
                     pDateIsShowDate = true
                 });
+
+            //_spvm.SearchPanelModel.Add(
+            //    new SearchPanelModel {
+            //        pName = "pArrivalAirportRid",
+            //        pControl = SearchControl.UcList5,
+            //        pSeq = 16,
+            //        pVisibility = true,
+            //        pParentPanel = ParentPanel.NormalPanel,
+            //        pUcList_ItemList = ArrivalAirportLst.ToList(),
+            //        pUcList_ItemListName = Lang.txtQueryArrivalAirport,
+            //        pUcList_SelectionMode = SelectionMode.Single,
+            //        pUcList_ShowType = UcListShowType.ComboBox
+            //    });
 
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
                     pName = "pArrivalAirportRid",
-                    pControl = SearchControl.UcList5,
+                    pControl = SearchControl.AutoCompleteTextBox1,
                     pSeq = 16,
                     pVisibility = true,
+                    pAutoCompleteProvider = ArrivalAirportLst.ToList(),
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ArrivalAirportLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryArrivalAirport,
-                    pUcList_SelectionMode = SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
+                    pAutoComplete_Text = Lang.txtQueryArrivalAirport,
                 });
 
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
                     pName = "pArrivalDt",
                     pControl = SearchControl.Date4,
-                    pSeq = 17,
+                    pSeq = 15,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
                     pDate_DateText = Lang.txtQueryArrivalDt,

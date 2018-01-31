@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,6 +15,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstAll = __lst;
             __lstAll.Insert(0, new Option { Title = string.Empty, Key = "0" });
+            __lst.Add(new Option { Key = "PROGRESS|UNTREATED", Title = Lang.txtProgressOrUntreated });
         }
 
         public static List<Option> Options { get { return __lst; } }

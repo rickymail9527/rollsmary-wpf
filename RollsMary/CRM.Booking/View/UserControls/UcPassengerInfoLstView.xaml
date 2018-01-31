@@ -23,6 +23,7 @@
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ListView_Template.xaml" />
                 </ResourceDictionary.MergedDictionaries>
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
             </ResourceDictionary>
         </DockPanel.Resources>
@@ -125,12 +126,12 @@
 
                             <!--<GridViewColumn Header="{x:Static lang:Lang.wStatus}" DisplayMemberBinding="{Binding wStatusCode,Converter={StaticResource CRMLookupConverterKey},ConverterParameter='AIR_TICKET_STATUS'}" />-->
 
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.wUpdBy}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

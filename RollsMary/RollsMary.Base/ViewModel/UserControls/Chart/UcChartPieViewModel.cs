@@ -148,7 +148,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             try {
                 ChartPieDisplayModel _pieDisplay = JsonConvert.DeserializeObject<ChartPieDisplayModel>(Obj.ToString());
 
-                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _pieDisplay.wGroupTypeCode };
+                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _pieDisplay.wGroupTypeCode, wGroupAgentList = _pieDisplay.wGroupAgentList };
                 GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
 
                 // Pop_Page(_pieDisplay);

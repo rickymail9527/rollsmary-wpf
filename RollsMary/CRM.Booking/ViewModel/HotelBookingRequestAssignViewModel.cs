@@ -713,7 +713,7 @@ namespace CRM.Booking.ViewModel {
                         GetRoomBookingDetailsResult[] _lst = _u.wLst;
                         RoomBookingDetailsResult = new ObservableCollection<GetRoomBookingDetailsResult>(_lst)[0];
                         if ((RoomBookingDetailsResult != null)) {
-                            ModelBase _param = new ModelBase() { bRowID = HotelRequestId, bData = RoomBookingDetailsResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
+                            ModelBase _param = new ModelBase() { bRowID = pRoomBookingRID, bData = RoomBookingDetailsResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
                             CreatePopup(typeof(RoomBookingDtlView), "", _param, true, ActionType.UPDATE);
                         }
                     }

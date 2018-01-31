@@ -394,6 +394,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentFollowMD_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetAgentTripDtlByTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

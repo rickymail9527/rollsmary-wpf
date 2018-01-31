@@ -82,6 +82,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\OptionLst\RoomAllotmentNameDeptLst.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\Messages\EditTaskSheetTypeMessage.cs" />
     <Compile Include="Model\TeamMemberTransaction.cs" />

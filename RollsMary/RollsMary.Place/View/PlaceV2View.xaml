@@ -808,7 +808,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.mAgentCode}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.mAgentCode}" Width="180">
                                                             
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
@@ -840,7 +840,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}" Width="180">
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
@@ -875,7 +875,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wNickName}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wNickName}" Width="150">
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"/>
@@ -910,7 +910,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.txtIdentityLevel}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.txtIdentityLevel}" Width="80">
                                                             <DataGridTemplateColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <WrapPanel Grid.Column="12" Grid.Row="0">
@@ -1076,7 +1076,7 @@
                                                         </DataGridTemplateColumn>
 
                                                         <DataGridTextColumn Header="{x:Static lang:Lang.txtB_Hold}" Binding="{Binding wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" />
-                                                        <DataGridTextColumn Header="{x:Static lang:Lang.txtCheckInInfo}" Binding="{Binding wCheckInInfo}" />
+                                                        <DataGridTextColumn Header="{x:Static lang:Lang.txtCheckInInfo}" Binding="{Binding wCheckInInfo}" Width="180"/>
                                                         <DataGridTextColumn Header="{x:Static lang:Lang.txtLeaveCage}" Binding="{Binding wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" />
 
                                                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtWinLoss}">
@@ -1092,7 +1092,7 @@
 
                                                         <DataGridTextColumn Header="{x:Static lang:Lang.global_txtRollTran}" Binding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wStatus}">
+                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wStatus}" Width="80">
 
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">

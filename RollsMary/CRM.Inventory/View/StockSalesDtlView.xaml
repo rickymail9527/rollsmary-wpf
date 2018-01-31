@@ -435,6 +435,11 @@
                                                     ItemsSource="{Binding CurrencyLst}"
                                                     SelectedValue="{Binding StockSalesResultData.wCurrCode, Mode=TwoWay}"
                                                     SelectedValuePath="Key" />
+                                                <StackPanel IsEnabled="False" Orientation="Horizontal">
+                                                    <!-- <uc:UcAmountView DataContext="{Binding UcAmountVM}" />                                         -->
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalPrice}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wSalesTotalPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                </StackPanel>
                                             </StackPanel>
                                             <StackPanel
                                                 Margin="20,0,0,5"
@@ -448,7 +453,7 @@
                                                     <Run Text="{x:Static lang:Lang.txtStaffForSales}" />
                                                 </TextBlock>
                                                 <ComboBox
-                                                    Width="220"
+                                                    Width="195"
                                                     DisplayMemberPath="wCName"
                                                     IsEditable="True"
                                                     IsTextSearchEnabled="True"
@@ -463,20 +468,24 @@
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                 </ComboBox>
+                                                <StackPanel Orientation="Horizontal" Margin="20,0,0,5" IsEnabled="False">
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                </StackPanel>
+                                                <!--  消費額  -->
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
-                                                    <!-- <uc:UcAmountView DataContext="{Binding UcAmountVM}" />                                         -->
-                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalPrice}" />
-                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wSalesTotalPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wExpenseAmount}" />
+                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wExpenseAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                                 </StackPanel>
                                             </StackPanel>
-                                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable_SetB}">
-                                                <!--  消費額  -->
+                                            <!--<StackPanel Margin="0,0,0,5" Orientation="Horizontal" IsEnabled="{Binding IsEnable_SetB}">
+                                                --><!--  消費額  --><!--
                                                 <StackPanel IsEnabled="False" Orientation="Horizontal">
                                                     <TextBlock Width="340" Style="{StaticResource LabelStyle}" />
                                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wExpenseAmount}" />
                                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResultData.wExpenseAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                                 </StackPanel>
-                                            </StackPanel>
+                                            </StackPanel>-->
                                             <StackPanel
                                                 Margin="20,0,0,5"
                                                 Orientation="Horizontal"
@@ -778,6 +787,7 @@
                                                             Width="80"
                                                             DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                             Header="{x:Static lang:Lang.wUnitPrice}" />
+                                                        <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
                                                         <GridViewColumn
                                                             Width="80"
                                                             DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"

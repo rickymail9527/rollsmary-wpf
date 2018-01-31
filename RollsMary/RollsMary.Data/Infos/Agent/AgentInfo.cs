@@ -549,6 +549,13 @@ namespace RollsMary.Data.Infos.Agent {
                 agentCodeIn = (obj == null) ? string.Empty : obj.wAgentCodeIn;
 
                 var row = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+
+                //Add Account Type Log
+                pRt.pAgentAccountTypeLogData[0].wAgentCodeIn = agentCodeIn;
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //SetAgentAccountTypeTranV2Lst(pRt);
+
                 /* Cancel CRM2011 Old API 20160323
                 //Sync to CRM
                 if (row.wStatus == 'A') {
@@ -750,6 +757,13 @@ namespace RollsMary.Data.Infos.Agent {
                     _dc.WriteErrorLog(pRt.bMainCompNo, pRt.bMainCompNo, "MAgentUpdate", __errMsg, ref _ErrorLogCode, ref _ErrorMsg);
                     //throw new DomainException("SP No Return");
                 }
+
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //Add Account Type Log
+                //if (pRt.pAgentAccountTypeLogData[0].wAccountTypeFm != pRt.pAgentAccountTypeLogData[0].wAccountTypeTo) {
+                //    SetAgentAccountTypeTranV2Lst(pRt);
+                //}
 
                 /* Cancel CRM2011 Old API 20160323
                 _dc.WriteApiLog(pRt.bMainCompNo, "updateMAgent", "", "", "O", "RollsMary", "", 0, currentmAgent.RowID, "O", null, "", ref __errorCode, ref __errMsg);
@@ -1998,42 +2012,32 @@ namespace RollsMary.Data.Infos.Agent {
 
         public List<SetDocumentResult> SetDocument(SetDocument_AgentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
-            bool _result = true;
+            List<SetDocumentWithThumbnailResult> _rtnLst2 = null;
             var _guid = string.IsNullOrEmpty(pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ?
                 Share.Global.Func.GenGuid("DOC") :
                 pRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+
             pRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+
             try {
-                using (var tx = new TransactionScope()) {
-                    using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                        XElement pXML = null;
-                        string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                    if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I' && pRt.pDocumentModel.All(m => m.wSizeType == 'O' || m.wSizeType == null)) {
+                        _rtnLst2 = _dc.SetDocumentWithThumbnail(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.pByteFile, Utils.ResampleJPG(pRt.pByteFile, 750), Utils.ResampleJPG(pRt.pByteFile, 75), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                        if (_rtnLst2 != null && _rtnLst2.Count > 0)
+                            _rtnLst = _rtnLst2.Select(s => s.CastWithPropertyNames<SetDocumentResult>()).ToList();
+                    } else {
                         _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                        _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
+                    }
 
-                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
-                        if (_fileExt.Contains(pRt.pDocumentModel.FirstOrDefault().wDocExt.ToUpper()) && pRt.bActionType == 'I') {
-                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 750);
-                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'M');
-                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
-
-                            pRt.pByteFile = Utils.ResampleJPG(pRt.pByteFile, 75);
-                            pRt.pDocumentModel.ForEach(m => m.wSizeType = 'S');
-                            _pXMLStr = Transform.ToXML<GetDocumentResult>(pRt.pDocumentModel).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), 'N', pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                            _result = _result && AcsUtils.IsOutputMessageOK(pMsg, pErrCode);
-                        }
-
-                        if (_result) {
-                            pMsg = "OK";
-                            tx.Complete();
-                        }
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
                     }
                 }
                 return _rtnLst;
@@ -4313,6 +4317,56 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetAgentSummary_ExpTran_ByExpCategoryResult> GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt) {
+            List<GetAgentSummary_ExpTran_ByExpCategoryResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentSummary_ExpTran_ByExpCategory(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pExpCategory, pRt.pTopNum).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentSummary_ExpTran_ByExpCategory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public List<GetAgentAccountTypeTranV2LstResult> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt) {
+            List<GetAgentAccountTypeTranV2LstResult> _result = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetAgentAccountTypeTranV2Lst(pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentAccountTypeTranV2Lst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public void SetAgentAccountTypeTranV2Lst(SetAgentRt pRt) {
+            int? _errCode = 0;
+            string _msg = string.Empty;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pAgentAccountTypeLogData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAgentAccountTypeTranV2(pXML, 'I', pRt.bMainCompNo, "", ref _errCode, ref _msg).FirstOrDefault();
+                    if (AcsUtils.IsOutputMessageOK(_msg, _errCode)) {
+                        _msg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                _msg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetCRMAgentSMSPreference", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

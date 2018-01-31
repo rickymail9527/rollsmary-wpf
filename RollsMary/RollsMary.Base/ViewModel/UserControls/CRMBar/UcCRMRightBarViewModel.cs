@@ -187,7 +187,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             if (_crmBarV2_On == "N")
                 return;
+            //if (__pAuthorized == null && pAgentCodeIn != "") {
+            //    string _crmBarFunctionCd = "CRMBAR_SCHEDULE";
+            //    Check_ActionCodeProcess("VIEW", null, _crmBarFunctionCd, null);
 
+            //    UpdateAuthorized(Authorized);
+            //    if (Authorized == null)
+            //        pAgentCodeIn = "";
+            //}
 
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentLastActivityViewModel.GetAgentType(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentCheckinActivitiesViewModel.LoadAgentCheckInActivities(pAgentCodeIn); });

@@ -510,6 +510,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wStatus = __docResult.wStatus;
                     wFileName = __docResult.wDocName;
                     wFileExt = __docResult.wDocExt;
+                    wPhotoGuid = __docResult.wGuid;
                     DocImageErrorMsg = "";
                 } else {
                     __docResult = null;

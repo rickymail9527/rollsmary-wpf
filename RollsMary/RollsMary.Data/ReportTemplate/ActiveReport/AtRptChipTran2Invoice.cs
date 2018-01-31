@@ -1,10 +1,9 @@
+using DataDynamics.ActiveReports.Document;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DataDynamics.ActiveReports.Document;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -25,8 +24,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.Margins = new Margins((float)0.05, (float)0.05, (float)0.05, (float)0.05);
         }
 
-        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst,Dictionary<string,string> _LangLst)
-        {
+        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _LangLst) {
             __SubDataList = _SubDatalst;
             __langDict = _LangLst;
 
@@ -48,12 +46,12 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             hBalance.Text = __langDict["txtBalance"];
             hCustomer.Text = __langDict["txtCustomer"];
             hUpdBy.Text = __langDict["txtUpdBy"];
-            hRemark.Text = __langDict["txtRemark"];
+            // hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, ´æ´a¼š”µ±íPDFÒÆ×ß‚äÔ]™Ú  (Branch: GZ-LittleTasks) 20180119
 
             tbChipTotal.Text = __langDict["txtChipTotal"] + ":";
         }
 
-        private void detail_Format(object sender, EventArgs e) {           
+        private void detail_Format(object sender, EventArgs e) {
         }
 
         private void pageFooter_Format(object sender, EventArgs e) {
@@ -68,8 +66,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 GetRptChipTranDtlResult _bRow = __SubDataList.Where(w => w.wRptType == "B").First();
                 _sumValue += (_bRow != null) ? (double)_bRow.wBalAmt : 0;
             }
-            foreach (GetRptChipTranDtlResult _r in _sumLst)
-            {
+            foreach (GetRptChipTranDtlResult _r in _sumLst) {
                 _sumValue += ((_r.wCSAmt == null) ? (double)0 : (double)_r.wCSAmt);
                 _sumValue -= ((_r.wCRAmt == null) ? (double)0 : (double)_r.wCRAmt);
             }

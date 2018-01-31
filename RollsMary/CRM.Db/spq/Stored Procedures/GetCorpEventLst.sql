@@ -52,7 +52,7 @@ EXEC spq.GetCorpEventLst ' ', NULL, NULL, ' ', ' ', 'en-GB', 20, 1
                  ON     crusr.RowID = ce.wCrtBy
                  LEFT JOIN dbo.mLookUp lu
                  ON     ce.wCategory = wCode
-                        AND lu.wType = 'CORP_EVENT_TYPE'
+                        AND lu.wType = 'PROGRAMME_TYPE'
                         AND lu.wLangCd = @pLangCd
                  WHERE  ( @pEventName = ''
                           OR ce.wName LIKE @pEventName + '%' )

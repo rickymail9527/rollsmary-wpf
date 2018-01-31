@@ -5,6 +5,8 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetEventCalendarSummaryRt : BaseListRt {
         [DataMember]
+        public string pDeptCd { get; set; }
+        [DataMember]
         public DateTime? pStartDate { get; set; }
         [DataMember]
         public DateTime? pEndDate { get; set; }

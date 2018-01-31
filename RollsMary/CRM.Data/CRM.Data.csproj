@@ -141,6 +141,11 @@
     </Compile>
     <Compile Include="Extend\Agent\ActionAccountRelationshipsAnalysisResult.cs" />
     <Compile Include="Extend\Booking\AdditionalExpensesResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingHotelResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingRoomResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
+    <Compile Include="Extend\Booking\GetHotelChangeResult.cs" />
+    <Compile Include="Extend\Booking\SetBookingResult.cs" />
     <Compile Include="Extend\Booking\GetAirTicketPassengerLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingPickUpLstResult.cs" />
@@ -263,13 +268,13 @@
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomRequestHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetEventCalendarSummaryRt.cs" />
-    <Compile Include="RequestModels\Booking\GetEventLstForCalendarRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseSubtypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetExpenseTypeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelChangeRt.cs" />
     <Compile Include="RequestModels\Booking\GetHotelCheckInLstByHotelChangeRidRt.cs" />
-    <Compile Include="RequestModels\Booking\GetRoomRequestSummaryLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRoomRequestSummaryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetRollingAndWinLossForThreeMonthRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstByHotelRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstRt.cs" />

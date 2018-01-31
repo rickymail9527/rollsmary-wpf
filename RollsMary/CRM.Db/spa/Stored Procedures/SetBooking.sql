@@ -848,6 +848,12 @@ AS
                                         @pReturnResultSet = 'N', -- char(1)
                                         @pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
                                         @pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
+
+                                    IF @vErrCodeVoidDeposit != 0
+                                    BEGIN
+                                        SET @pErrMsg = @vErrMsgVoidDeposit;
+                                        THROW 50001, @vErrMsgVoidDeposit, 1;
+                                    END;
                            END
                                 
                 -- INSERT NEW Deposit Amt
@@ -864,6 +870,13 @@ AS
                                                          ELSE @vwDepositDebitDt END;
 
                                     SET @vRemark = CONCAT(N'<預訂按金>', dbo.fnGetBookingTypeName(@vwBookingType), N', 編號: ', @vwRefNo);
+
+                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                    BEGIN
+                                        DECLARE @zTmpDate DATE;
+                                        SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
+                                        EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @zTmpDate, 'Y', 'N';
+                                    END
 
                                     SET @vXMLInsertExp = (
                                         SELECT RowID = 0 ,

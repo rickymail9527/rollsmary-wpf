@@ -8943,6 +8943,12 @@ namespace RollsMary.Marker.MarkerService {
     public partial class GetIOUTranForRoveRefNoRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBorrowerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8962,6 +8968,26 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBorrower {
+            get {
+                return this.pBorrowerField;
+            }
+            set {
+                this.pBorrowerField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pCageCodeIn {

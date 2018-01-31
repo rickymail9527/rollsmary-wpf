@@ -594,7 +594,7 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 PaymentMethod = "DA";
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                 if (__statusList == null)
                     __statusList = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false);
                 if (string.IsNullOrEmpty(Status)) { DisplayStatus("P"); }
@@ -607,7 +607,7 @@ namespace CRM.Booking.ViewModel {
                 } else {
                     HotelRequestID = ParamIn.bRowID;
                     UCDebitDateVM.IsEnable = true;
-                    UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                    UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                     IsUseTravelAgency = IsUseAgentHotel = (ParamIn.bData as GetHotelBookingRequestResult).wIsAgentHotel == 'Y' ? true : false;
 
                     IsBusy = true;
@@ -755,8 +755,8 @@ namespace CRM.Booking.ViewModel {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 UCDebitDateVM.IsEnable = true;
-                UCDebitDateVM.wDebitDate = DateTime.Now;
-                UCDebitDateVM.wExpenseDateTime = DateTime.Now;
+                UCDebitDateVM.wDebitDate = RollsMary.Share.Utils.Now;
+                UCDebitDateVM.wExpenseDateTime = RollsMary.Share.Utils.Now;
                 if (__statusList == null)
                     __statusList = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false);
                 if (string.IsNullOrEmpty(Status)) { DisplayStatus("P"); }
@@ -907,6 +907,14 @@ namespace CRM.Booking.ViewModel {
             //输入经手人之后再取值
             _rt.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
             _rt.pBookingHotelResult.wUpdBy = base.UpdateUserRid ?? 0;
+
+            //datime 转string 转到WCF 解决时区
+            _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
+            _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.ToString(ConstantString.STR_DATE) ?? null;
 
             //SetDefualtValue(_rt);
             ActionBookingHotelRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));
@@ -1188,7 +1196,7 @@ namespace CRM.Booking.ViewModel {
         private SetBookingResult GetBookingResultRecord() {
             SetBookingResult _setBookingResult = new SetBookingResult();
 
-            _setBookingResult.wDebitDt = UCDebitDateVM.wDebitDate == null ? DateTime.Now : (DateTime)UCDebitDateVM.wDebitDate;
+            _setBookingResult.wDebitDt = UCDebitDateVM.wDebitDate == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wDebitDate;
             _setBookingResult.wExpDt = (DateTime)UCDebitDateVM.wExpenseDateTime;
 
             _setBookingResult.RowID = BookingHotelResult.wBookingRid;
@@ -1264,7 +1272,7 @@ namespace CRM.Booking.ViewModel {
                 wSeqNo = BookingHotelResult.wSeqNo,
                 //wUpdBy = (long)LoginInfo.wUserRid,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.Now,
+                wUpdDt = RollsMary.Share.Utils.Now,
                 wCounterRid = LoginInfo.wServiceCounterRid
             };
         }
@@ -1621,7 +1629,7 @@ namespace CRM.Booking.ViewModel {
                      new SetTravelAgencyInvoiceResult {
                          RowID = result.RowID,
                          wStatus = 'T',
-                         wUpdDt = DateTime.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                          //wUpdBy = LoginInfo.wUserRid.GetValueOrDefault(),
                          wUpdBy = base.UpdateUserRid ?? 0,
                      });
@@ -1695,8 +1703,8 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wAsstBooker = UcStrCounterAndAccountVM.ComboText;
             BookingResultData.wAssBookerTel = UcStrCounterAndAccountVM.wAssistantBookerPhn;
 
-            BookingResultData.wDebitDt = UCDebitDateVM.wDebitDate == null ? DateTime.Now : (DateTime)UCDebitDateVM.wDebitDate;
-            BookingResultData.wExpDt = UCDebitDateVM.wExpenseDateTime == null ? DateTime.Now : (DateTime)UCDebitDateVM.wExpenseDateTime;
+            BookingResultData.wDebitDt = UCDebitDateVM.wDebitDate == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wDebitDate;
+            BookingResultData.wExpDt = UCDebitDateVM.wExpenseDateTime == null ? RollsMary.Share.Utils.Now : (DateTime)UCDebitDateVM.wExpenseDateTime;
         }
 
         private void TravelAgencyInvoiceCommand() {

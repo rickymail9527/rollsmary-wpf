@@ -38,11 +38,11 @@ AS
 
             IF @pActionType != 'D'
                 BEGIN
-				    -- Validate Status Management Update Booking field Start		
+                    -- Validate Status Management Update Booking field Start		
                     EXEC @errorMsg= [dbo].[fnValidateBookingTourByStatus] @pXml = @pXMLBooking, @pActionType = @pActionType;
                     IF @errorMsg <> ''
                         THROW 50001, @errorMsg, 1;	
-					-- Validate Status Management Update Booking field End
+                    -- Validate Status Management Update Booking field End
 
                     IF @pXMLBooking IS NOT NULL
                         EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
@@ -54,7 +54,7 @@ AS
                         EXEC [spa].[SetPassengerTravelDocCheckInServices] @pXMLPassengerTravelDoc, 'I', @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;   					
                     IF @pXMLVoucher IS NOT NULL
                         EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-					
+                    
                 END;
             IF @pActionType = 'D'
                 BEGIN
@@ -64,10 +64,10 @@ AS
                         EXEC [spa].[SetBookingTour] @pXMLBookingTour, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingTourRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
                 END;
 
-			-- 【Calendar】-->【Mary】
-			IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
-				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'TOUR';
-			END;
+            -- 【Calendar】-->【Mary】
+            IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'TOUR';
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -101,7 +101,7 @@ AS
                       OR @xstate = -1
                     )
                 BEGIN  
-				 -- transaction created within this sp  
+                 -- transaction created within this sp  
                     ROLLBACK;  
                 END;  
            

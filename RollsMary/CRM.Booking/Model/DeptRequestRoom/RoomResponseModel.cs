@@ -1,7 +1,9 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using CRM.Booking.Provider;
+using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Models;
 using System;
-using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace CRM.Booking.Model {
     public class RoomResponseModel : MvvmObserver {
@@ -27,14 +29,56 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
+        private DeptRequestRoomOptionProvider __hotelProvider;
+        public DeptRequestRoomOptionProvider HotelProvider {
+            get { return __hotelProvider ?? (__hotelProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelLst.Get(includeAllHotel: false))); }
+        }
+
+        private Option __oldSelectedHotel;
+        private Option __selectedHotel;
+        public Option SelectedHotel {
+            get { return __selectedHotel; }
+            set {
+                if (__selectedHotel != value) {
+                    __oldSelectedHotel = value != null ? value : __oldSelectedHotel;
+                    this.SetValue(ref __selectedHotel, value);
+                    this.HotelRid = value?.KeyID;
+                }
+            }
+        }
+
         private long? __hotelRid;
+        [Required(ErrorMessage = "txtHotelNameTitle")]
+        [Range(1, long.MaxValue, ErrorMessage = "txtHotelNameTitle")]
         public long? HotelRid {
             get { return __hotelRid; }
             set {
                 if (__hotelRid != value) {
                     this.SetValue(ref __hotelRid, value);
-                    this.HotelRoomLst.Clear();
-                    this.HotelRoomLst.AddRange(BaseRoomRequestModel.GetHotelRoomLst(value ?? 0));
+
+                    this.SelectedHotel = this.HotelProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                    this.HotelRoomProvider = new DeptRequestRoomOptionProvider(Helper.OptionLst.HotelRoomLst.Get(value ?? 0));
+                    this.SelectedHotelRoom = null;
+                    this.__oldSelectedHotelRoom = null;
+                }
+            }
+        }
+
+        private DeptRequestRoomOptionProvider __hotelRoomProvider;
+        public DeptRequestRoomOptionProvider HotelRoomProvider {
+            get { return __hotelRoomProvider; }
+            private set { this.SetValue(ref __hotelRoomProvider, value); }
+        }
+
+        private Option __oldSelectedHotelRoom;
+        private Option __selectedHotelRoom;
+        public Option SelectedHotelRoom {
+            get { return __selectedHotelRoom; }
+            set {
+                if (__selectedHotelRoom != value) {
+                    __oldSelectedHotelRoom = value != null ? value : __oldSelectedHotelRoom;
+                    this.SetValue(ref __selectedHotelRoom, value);
+                    this.RoomTypeRid = value?.KeyID;
                 }
             }
         }
@@ -42,12 +86,12 @@ namespace CRM.Booking.Model {
         private long? __roomTypeRid;
         public long? RoomTypeRid {
             get { return __roomTypeRid; }
-            set { this.SetValue(ref __roomTypeRid, value); }
-        }
-
-        private ObservableCollection<Option> __hotelRoomLst;
-        public ObservableCollection<Option> HotelRoomLst {
-            get { return __hotelRoomLst ?? (__hotelRoomLst = new ObservableCollection<Option>()); }
+            set {
+                if (__roomTypeRid != value) {
+                    this.SetValue(ref __roomTypeRid, value);
+                    this.SelectedHotelRoom = this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => item.KeyID == value);
+                }
+            }
         }
 
         private int __bigBedRoomAmt;
@@ -77,27 +121,30 @@ namespace CRM.Booking.Model {
             }
         }
 
+        [Range(1, int.MaxValue, ErrorMessage = "txtTotalRoomAmtTitle")]
         public int TotalRoomAmt => this.BigBedRoomAmt + this.DoubleBedRoomAmt + this.SuiteRoomAmt;
 
-        public int DateOffset => (int)this.CheckOutDate.Date.Subtract(this.CheckInDate.Date).TotalDays;
+        public int DateOffset => this.CheckInDate == null || this.CheckOutDate == null ? 0 : (int)this.CheckOutDate?.Subtract(this.CheckInDate.GetValueOrDefault()).TotalDays;
 
         // 入住日期
-        private DateTime __checkInDate = DateTime.Now.Date;
-        public DateTime CheckInDate {
-            get { return __checkInDate.Date; }
+        private DateTime? __checkInDate = DateTime.Now.Date;
+        [Required(ErrorMessage = "txtCheckInDateTitle")]
+        public DateTime? CheckInDate {
+            get { return __checkInDate?.Date; }
             set {
-                if (this.SetValue(ref __checkInDate, value.Date)) {
+                if (this.SetValue(ref __checkInDate, value?.Date)) {
                     this.NotifyPropertyChanged(nameof(DateOffset));
                 }
             }
         }
 
         // 退房日期
-        private DateTime __checkOutDate = DateTime.Now.Date.AddDays(1);
-        public DateTime CheckOutDate {
-            get { return __checkOutDate.Date; }
+        private DateTime? __checkOutDate;
+        [Required(ErrorMessage = "txtCheckOutDateTitle")]
+        public DateTime? CheckOutDate {
+            get { return __checkOutDate?.Date; }
             set {
-                if (this.SetValue(ref __checkOutDate, value.Date)) {
+                if (this.SetValue(ref __checkOutDate, value?.Date)) {
                     this.NotifyPropertyChanged(nameof(DateOffset));
                 }
             }
@@ -109,7 +156,7 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __remark, value); }
         }
 
-        private string __responseStatus;
+        private string __responseStatus = "P";
         public string ResponseStatus {
             get { return __responseStatus; }
             set {
@@ -154,5 +201,21 @@ namespace CRM.Booking.Model {
         public RoomResponseModel(long pDeptRequestRoomRid) {
             this.DeptRequestRoomRid = pDeptRequestRoomRid;
         }
+
+        #region Events
+        public void SelectedHotelChanged(string text) {
+            if (this.SelectedHotel == null) {
+                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.HotelProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotel = hotel == null ? this.__oldSelectedHotel : hotel;
+            }
+        }
+
+        public void SelectedHotelRoomChanged(string text) {
+            if (this.SelectedHotelRoom == null) {
+                var hotelRoom = string.IsNullOrWhiteSpace(text) ? null : this.HotelRoomProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedHotelRoom = hotelRoom == null ? this.__oldSelectedHotelRoom : hotelRoom;
+            }
+        }
+        #endregion
     }
 }

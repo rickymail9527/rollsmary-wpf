@@ -660,6 +660,7 @@ namespace CRM.Booking.ViewModel {
             __followUpDeptCodeKey = null;
             __fromDebitDtKey = null;
             __orderNoKey = null;
+            __serviceTypeKey = null;
             __paymentMethodKey = null;
             __refNoKey = null;
             __reqAgentCodeInKey = null;
@@ -674,6 +675,7 @@ namespace CRM.Booking.ViewModel {
                 __debitAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __reqAgentCodeInKey = __spvm.UcAgentCodeVM2.wAgentCodeIn;
                 __travelAgencyRidKey = long.Parse(__spvm.UcList4VM.Key);
+                __serviceTypeKey = __spvm.UcList5VM.Key;
                 __paymentMethodKey = __spvm.UcList6VM.Key;
                 __orderNoKey = __spvm.wText2;
 
@@ -812,8 +814,8 @@ namespace CRM.Booking.ViewModel {
 
                 ActionPickUpBookingResultData.pBookingPickUpResult.wStatus = 'A';
                 ActionPickUpBookingResultData.pBookingPickUpResult.wUseBlackCard = 'N';
-                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = DateTime.Now;
-                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = DateTime.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = RollsMary.Share.Utils.Now;
 
                 ActionPickUpBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
 
@@ -899,11 +901,11 @@ namespace CRM.Booking.ViewModel {
                     wTotalCost = result.wTotalCost,
                     wRemark = result.wRemark,
                     wStatus = 'A',
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

@@ -764,8 +764,9 @@ namespace CRM.Booking.Service {
 
         #endregion
 
-        #region 部門酒店訂房管理     
-        GetRoomRequestSummaryLstRp GetRoomRequestSummaryLst(GetRoomRequestSummaryLstRt pRt);
+        #region 部門酒店訂房管理    
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
+        GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
 
         SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
 
@@ -784,8 +785,6 @@ namespace CRM.Booking.Service {
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
-
-        GetEventLstForCalendarRp GetEventLstForCalendar(GetEventLstForCalendarRt pRt);
         #endregion
     }
 }

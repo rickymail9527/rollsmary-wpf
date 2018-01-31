@@ -136,8 +136,8 @@
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetEventCalendarSummaryRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetEventLstForCalendarRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelBookingsByRequestRidRp.cs" />
@@ -149,7 +149,7 @@
     <Compile Include="ResponseModels\Booking\GetHotelCheckInLstByHotelChangeRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRequestDtlLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRequestPriorityHotelsRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetRoomRequestSummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomRequestSummaryLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\GetHotelRp.cs" />
     <Compile Include="ResponseModels\Booking\GeTicketCollectionPointRp.cs" />

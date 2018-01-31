@@ -272,6 +272,8 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (ServiceCounterResultData.wHandlingFee != __oldServiceCounterResult.wHandlingFee)
                 return true;
+            else if (ServiceCounterResultData.wSMSName != __oldServiceCounterResult.wSMSName)
+                return true;
 
             return false;
         }
@@ -587,6 +589,7 @@ namespace CRM.Master.ViewModel {
                     //}
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
                     ServiceCounterResultData.wAddress = _serviceCounterResult.wAddress;
+                    ServiceCounterResultData.wSMSName = _serviceCounterResult.wSMSName;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
                     UcAgentVM.IncludeTerminate = "Y";
@@ -711,7 +714,8 @@ namespace CRM.Master.ViewModel {
                     wStatus = ServiceCounterResultData.wStatus,
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
-                    wAddress = ServiceCounterResultData.wAddress
+                    wAddress = ServiceCounterResultData.wAddress,
+                    wSMSName = ServiceCounterResultData.wSMSName
                 };
 
                 if (ServiceCounterContactData != null)
