@@ -122,6 +122,22 @@ namespace RollsMary.TeleBet.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrTelSMSFormatInvalid);
                 return false;
             }
+
+            List<int> _dialCodeLst = SysInfo.CountryCode.Select(q => q.wDialCode).ToList<int>();
+            Regex _regex = new Regex(@"\+(" + string.Join("|", _dialCodeLst.ToArray()) + ")");
+            List<string> _telList = _pTelSMS.Split(',').ToList<string>();
+            foreach (string _tel in _telList) {
+                if (!_regex.IsMatch(_tel)) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgErrTelSMSFormatInvalid);
+                    return false;
+                }
+            }
+
+            if (TelbOneTimeResult.pRolling == null || TelbOneTimeResult.pRolling <= 0) {
+                ShowMessage(DialogType.Caution, Lang.txtBuyChip + Lang.global_msgErrCannotBeNegativeOrZero);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
