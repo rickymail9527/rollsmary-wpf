@@ -317,16 +317,16 @@
                                     </Grid>
                                     <Border BorderBrush="Black" BorderThickness="0,2,0,0">
                                         <b:ListViewEx
-                                        x:Name="lvPersonTravelDoc"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                                        b:GridViewSort.DataSort="True"
-                                        ItemsSource="{Binding TaskSheetUsrLst}"
-                                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                        SelectionMode="Single"
-                                        Tag="PersonTravelDocData">
+                                            x:Name="lvPersonTravelDoc"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                            b:GridViewSort.DataSort="True"
+                                            ItemsSource="{Binding TaskSheetUsrLst}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                            SelectionMode="Single"
+                                            Tag="PersonTravelDocData">
                                             <b:ListViewEx.View>
                                                 <GridView>
                                                     <GridViewColumn Header="">
@@ -335,7 +335,7 @@
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <Button
                                                                         Command="{Binding Path=DataContext.EditFollowStaff, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                                        CommandParameter="{Binding}"                                                                   
+                                                                        CommandParameter="{Binding}"
                                                                         Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                                     <Button
                                                                         Command="{Binding Path=DataContext.RemoveFollowStaff, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
@@ -348,9 +348,12 @@
                                                     </GridViewColumn>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.txtCRMDept}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wUsrName}" Header="{x:Static lang:Lang.txtStaff}" />
-                                                    <GridViewColumn Width="400" DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                                                    <GridViewColumn
+                                                        Width="400"
+                                                        DisplayMemberBinding="{Binding wRemark}"
+                                                        Header="{x:Static lang:Lang.wRemark}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wCrtByName}" Header="{x:Static lang:Lang.wCreatedBy}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreatedDateTime}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCreatedDateTime}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

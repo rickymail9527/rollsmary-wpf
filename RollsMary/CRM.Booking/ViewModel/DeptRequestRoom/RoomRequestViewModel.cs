@@ -4,6 +4,7 @@ using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Share.Global;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
@@ -153,6 +154,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         public ICommand RoomRequestDeleteCommand {
             get { return this.Binding_RelayCommand(CommandLst.DelCommand); }
+        }
+
+        private ICommand __sortCommand;
+        public ICommand SortCommand {
+            get { return __sortCommand ?? (__sortCommand = new RelayCommand<object>(param => this.Sort(param))); }
         }
 
         public override void Set_ViewModel() {
@@ -444,6 +450,30 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         break;
                     default:
                         break;
+                }
+            }
+        }
+
+        private void Sort(object param) {
+            if (param != null) {
+                var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
+                var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
+                this.Sort(propertyName, direction);
+            }
+        }
+
+        private void Sort(string propertyName, ListSortDirection direction) {
+            if (!string.IsNullOrWhiteSpace(propertyName)) {
+                if (direction == ListSortDirection.Ascending) {
+                    var sortLst = this.RoomRequestLst.Where(item => item.RowId > 0).OrderBy(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
+
+                    this.RoomRequestLst.Remove(item => item.RowId > 0);
+                    this.RoomRequestLst.AddRange(sortLst);
+                } else {
+                    var sortLst = this.RoomRequestLst.Where(item => item.RowId > 0).OrderByDescending(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
+
+                    this.RoomRequestLst.Remove(item => item.RowId > 0);
+                    this.RoomRequestLst.AddRange(sortLst);
                 }
             }
         }

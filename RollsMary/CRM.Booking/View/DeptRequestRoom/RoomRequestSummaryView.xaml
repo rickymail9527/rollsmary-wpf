@@ -395,6 +395,7 @@
                                                     <i:Interaction.Behaviors>
                                                         <ei:ConditionBehavior>
                                                             <ei:ConditionalExpression>
+                                                                <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
                                                                 <ei:ComparisonCondition
                                                                     LeftOperand="{Binding RoomRequestAmt}"
                                                                     Operator="GreaterThan"
@@ -489,6 +490,7 @@
                                                         <i:Interaction.Behaviors>
                                                             <ei:ConditionBehavior>
                                                                 <ei:ConditionalExpression>
+                                                                    <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
                                                                     <ei:ComparisonCondition
                                                                         LeftOperand="{Binding RoomRequestAmt}"
                                                                         Operator="GreaterThan"

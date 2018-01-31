@@ -14,6 +14,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:sortBehavior="clr-namespace:CRM.Share.Behavior;assembly=CRM.Share"
     xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="1920"
@@ -36,7 +37,6 @@
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-            <BindingProxy x:Key="SelectedListViewProxy" />
 
             <CollectionViewSource x:Key="FilterLst" Source="{Binding FilterLst, Mode=OneWay}">
                 <CollectionViewSource.SortDescriptions>
@@ -988,7 +988,23 @@
                                                             Foreground="{StaticResource TitleForeground}"
                                                             Text="{x:Static lang:Lang.txtLastSunChatTitle}" />
                                                     </Border>
-                                                    <ToggleButton Width="56" DockPanel.Dock="Left">
+                                                    <StackPanel
+                                                        Orientation="Horizontal"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center">
+                                                        <Image
+                                                            Width="20"
+                                                            Height="20"
+                                                            Stretch="Uniform"
+                                                            VerticalAlignment="Center"
+                                                            Source="{StaticResource SunChat_icon}" />
+                                                        <TextBlock
+                                                            VerticalAlignment="Center"
+                                                            Padding="8,0,0,0"
+                                                            Text="Coming soon" />
+                                                    </StackPanel>
+                                                    <!--  暫時屏蔽Chat Function  -->
+                                                    <!--<ToggleButton Width="56" DockPanel.Dock="Left" IsEnabled="False">
                                                         <ToggleButton.Style>
                                                             <Style BasedOn="{StaticResource StandardToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
                                                                 <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
@@ -1016,7 +1032,7 @@
                                                             Text="  CS  " />
                                                         <Run Text="張三：" />
                                                         <Run Text="我在儘量安排" />
-                                                    </TextBlock>
+                                                    </TextBlock>-->
                                                 </DockPanel>
                                             </Border>
 
@@ -1046,7 +1062,10 @@
                                                                             Height="1"
                                                                             Fill="{StaticResource BorderBrush}" />
                                                                         <Grid>
-                                                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
+                                                                            <RadioButton
+                                                                                Visibility="Collapsed"
+                                                                                GroupName="DeptRoomRequest"
+                                                                                IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                                                             <Rectangle
                                                                                 x:Name="PART_SelectedDisplay"
                                                                                 Fill="{TemplateBinding Background}"
@@ -1523,7 +1542,10 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                                         <Grid>
-                                            <RadioButton Visibility="Collapsed" GroupName="DeptRoomRequest" IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
+                                            <RadioButton
+                                                Visibility="Collapsed"
+                                                GroupName="DeptRoomRequest"
+                                                IsChecked="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected, Mode=TwoWay}" />
                                             <DockPanel>
                                                 <!--  分割線  -->
                                                 <Rectangle
@@ -1778,7 +1800,14 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  需求編號  -->
-                            <GridViewColumn Width="75" Header="{x:Static lang:Lang.txtRequestNoTitle}">
+                            <GridViewColumn Width="75">
+                                <GridViewColumnHeader
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="RequestNo"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtRequestNoTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
@@ -1789,7 +1818,14 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  酒店  -->
-                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtHotelNameTitle}">
+                            <GridViewColumn Width="100">
+                                <GridViewColumnHeader
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="HotelName"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtHotelNameTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <editors:AutoCompleteTextBox
@@ -1825,7 +1861,14 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  房間類型  -->
-                            <GridViewColumn Width="100" Header="{x:Static lang:Lang.txtRoomTypeTitle}">
+                            <GridViewColumn Width="100">
+                                <GridViewColumnHeader
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="HotelRoomName"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtRoomTypeTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <editors:AutoCompleteTextBox
@@ -1964,7 +2007,14 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  跟進部門  -->
-                            <GridViewColumn Width="90" Header="{x:Static lang:Lang.txtFollowByDeptTitle}">
+                            <GridViewColumn Width="90">
+                                <GridViewColumnHeader
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="DeptFollowedCd"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtFollowByDeptTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1978,7 +2028,14 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  跟進人  -->
-                            <GridViewColumn Width="90" Header="{x:Static lang:Lang.txtFollowByTitle}">
+                            <GridViewColumn Width="90">
+                                <GridViewColumnHeader
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="FollowedStaffName"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtFollowByTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <editors:AutoCompleteTextBox
@@ -2019,7 +2076,14 @@
                             </GridViewColumn>
                             <!--  狀態  -->
                             <GridViewColumn Width="72">
-                                <GridViewColumnHeader util:ItemsControlUtils.CanResizeColumn="False" Content="{x:Static lang:Lang.txtStatusTitle}" />
+                                <GridViewColumnHeader
+                                    util:ItemsControlUtils.CanResizeColumn="False"
+                                    sortBehavior:SortBehavior.SortHeader="True"
+                                    sortBehavior:SortBehavior.SortProperty="RequestStatus"
+                                    sortBehavior:SortBehavior.SortMethod="Manual"
+                                    sortBehavior:SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtStatusTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel>

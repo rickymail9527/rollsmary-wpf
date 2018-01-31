@@ -1933,8 +1933,8 @@ namespace CRM.Booking.ViewModel {
                 IsEnable = true;
                 IsBookingSectionEnable = true;
                 BookingTravelPackageResultData.wBookingStatus = "P";
-                wStartDate = RollsMary.Share.Utils.Now;
-                wEndDate = RollsMary.Share.Utils.Now;
+                wStartDate = DateTime.Now.Date;
+                wEndDate = DateTime.Now.Date;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
                 IsShowCopy = Visibility.Visible;
@@ -2192,7 +2192,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.wDepositAmt = 0;
             UcStrCounterAndAccountVM.IsEnableDepositAmt = false;
             SetPassangerStatus();
-            UcDebitDateVM.wCancelDate = RollsMary.Share.Utils.Now;
+            UcDebitDateVM.wCancelDate = DateTime.Now.Date;
             UcDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
             //if (ActionBookingTravelPackageResultData != null && ActionBookingTravelPackageResultData.pBookingTravelPackageResult != null)
             //    LockUnLockFields(ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus);
