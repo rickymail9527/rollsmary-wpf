@@ -283,7 +283,8 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UcMDChartTopInfoVM == null) {
                     _UcMDChartTopInfoVM = new UcMDChartTopInfoV2ViewModel() { };
-                    _UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+                    //_UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+                    _UcMDChartTopInfoVM.UcDateVM.wYearMth = DateTime.Today.ToString("yyyyMM");
                     _UcMDChartTopInfoVM.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
                 }
                 return _UcMDChartTopInfoVM;
