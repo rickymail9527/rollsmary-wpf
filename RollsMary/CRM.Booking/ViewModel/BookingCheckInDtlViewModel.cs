@@ -732,7 +732,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => Status, ref __status, value);
                 if (Status == "CL" || Status == "RF" || Status == "UQ") {
                     if (!ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt.HasValue) {
-                        ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt = RollsMary.Share.Utils.Now;
+                        ActionCheckInServiceDtlResultData.pBookingResult.wCancelDt = DateTime.Now.Date;
                         UCDebitDateVM.wCancelDate = DateTime.Now.Date;
                         if (Status == "RF")
                             UCDebitDateVM.wCancelDebitDate = DateTime.Now.Date;
@@ -2829,7 +2829,7 @@ namespace CRM.Booking.ViewModel {
                 UCDebitDateVM.UcUpdatedbyVM.wCreateDate = (ParamIn.bData as GetCheckInServiceResult).wCrtDt;
                 UCDebitDateVM.UcUpdatedbyVM.wCreatedByCName = (ParamIn.bData as GetCheckInServiceResult).wCreatedByCName;
                 UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
-                UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt == null ? RollsMary.Share.Utils.Now : BookingResultData.wCancelDt;
+                UCDebitDateVM.wCancelDate = BookingResultData.wCancelDt == null ? DateTime.Now.Date : BookingResultData.wCancelDt;
                 UCDebitDateVM.wCancelDebitDate = BookingResultData.wCancelDebitDt == null ? DateTime.Now.Date : BookingResultData.wCancelDebitDt;
                 UCDebitDateVM.wCancelReason = BookingResultData.wCancelReasonCd;
             }
