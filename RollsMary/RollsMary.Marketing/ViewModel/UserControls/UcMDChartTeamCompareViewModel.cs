@@ -259,7 +259,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             CNYRollingChart.ChartVM.ConstantLineValue = CNYRollingChart.ChartVM.isShowConstantLine ? pList.Where(x => x.wGroupID == "PLAYER").FirstOrDefault().wCNY_ROLLING_RATIO_TARGET / 100000000 ?? 0 : 0;
             CNYRollingChart.ChartVM.ConstantLine2Value = CNYRollingChart.ChartVM.isShowConstant2Line ? pList.Where(x => x.wGroupID == "AGENT").FirstOrDefault().wCNY_ROLLING_RATIO_TARGET / 100000000 ?? 0 : 0;
             CNYRollingChart.ChartVM.ConstantLineText = Lang.txtTeamTargetType_Player_Team + Lang.txtTarget + CNYRollingChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M;
-            CNYRollingChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + CNYRollingChart.ChartVM.ConstantLineValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M;
+            CNYRollingChart.ChartVM.ConstantLine2Text = Lang.txtTeamTargetType_Agent_Team + Lang.txtTarget + CNYRollingChart.ChartVM.ConstantLine2Value.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.txt10M;
             CNYRollingChart.ChartVM.BarDataList = ChartDbUtil.GetXYBarDataList(_CNYRollingLst, MDChartGroupType.TeamCompare);
 
             OverSeaRollingChart.ChartVM = new UcChartXYStackedBarV2ViewModel();
