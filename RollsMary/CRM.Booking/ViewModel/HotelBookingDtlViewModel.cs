@@ -909,12 +909,12 @@ namespace CRM.Booking.ViewModel {
             _rt.pBookingHotelResult.wUpdBy = base.UpdateUserRid ?? 0;
 
             //datime 转string 转到WCF 解决时区
-            _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.Date.ToString() ?? null;
-            _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.Date.ToString() ?? null;
-            _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.Date.ToString() ?? null;
-            _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.Date.ToString() ?? null;
-            _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.Date.ToString() ?? null;
-            _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.Date.ToString() ?? null;
+            _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
+            _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
+            _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.ToString(ConstantString.STR_DATE) ?? null;
 
             //SetDefualtValue(_rt);
             ActionBookingHotelRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));
