@@ -1027,7 +1027,7 @@ namespace CRM.Booking.ViewModel {
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wApplyDt = RollsMary.Share.Utils.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     if (ParamIn.bMsg != null && ParamIn.bMsg.ToLower() == "voucher") {
                         ParamIn.bData = BookingVisaResultData;
                     }

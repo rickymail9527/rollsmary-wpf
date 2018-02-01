@@ -1312,7 +1312,7 @@ namespace CRM.Booking.ViewModel {
                     __IsCheckAvailability = true;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     UCDebitDateVM.Status = RoomBookingDetailsResultData.wBookingStatus;
                     UcStrCounterAndAccountVM.IsEditMode = true;
                     Status = RoomBookingDetailsResultData.wBookingStatus.Trim();

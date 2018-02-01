@@ -931,7 +931,7 @@ namespace CRM.Booking.ViewModel {
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
                 //暂时隐藏
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 PaymentMethod = BookingAirTicketResultData.wPaymentMethod;
                 ExpiryDate = BookingAirTicketResultData.wExpiryDt;
                 __expiryDateOrig = BookingAirTicketResultData.wExpiryDt;

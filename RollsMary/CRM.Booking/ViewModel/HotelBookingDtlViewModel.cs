@@ -642,7 +642,7 @@ namespace CRM.Booking.ViewModel {
                 KeepOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 UcStrCounterAndAccountVM.IsEnable = true;
                 HotelBookingRId = ParamIn.bRowID;
                 HotelRequestID = (ParamIn.bData as GetHotelBookingRequestResult).RowID;
