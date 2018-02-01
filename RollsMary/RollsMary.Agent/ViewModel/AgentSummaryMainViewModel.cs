@@ -219,7 +219,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (_isCorrectParam) {
-                __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                AgentSummaryViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                 Run_Base_Command(CommandLst.SearchCommand);
             }
             base.Preload();
