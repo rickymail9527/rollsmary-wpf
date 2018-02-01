@@ -604,6 +604,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => OriginalUsrRID, ref __originalUsrRID, value); }
         }
 
+        private bool __isSetOriginalInfo = true;
+        public bool IsSetOriginalInfo {
+            get { return __isSetOriginalInfo; }
+            set { Set(() => IsSetOriginalInfo, ref __isSetOriginalInfo, value); }
+        }
+
         #endregion "getter and setter"
 
         #region Commands
@@ -1260,11 +1266,17 @@ namespace RollsMary.Marketing.ViewModel {
                 case "NoOfDays_YESINPLACE":
                     _rtn = Lang.txtYesPlaceIn;
                     break;
-                case "Area_AREA_MACAU":
+                case "Area_MACAU":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtMacau;
                     break;
-                case "Area_AREA_FOREIGN":
+                case "Area_FOREIGN":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtForeign;
+                    break;
+                case "Area_PHILIPINES":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtPhilippines;
+                    break;
+                case "Area_MANILA":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtManila;
                     break;
                 case "Product_PRODUCT_ROLLING_A":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtChipTypeA;
@@ -1277,6 +1289,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "Product_PRODUCT_ROLLING_B":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtBRolling;
+                    break;
+                case "Product_PRODUCT_ROLLING_OP":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.txtOperate;
                     break;
                 case "RollingCashAndMarker_ROLLINGCASHANDMARKER_CASH":
                     _rtn = Lang.txtMDChartGroupType_RollingCash + "-" + Lang.txtCash;
@@ -1296,12 +1311,16 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtBRolling;
                     break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_OPERATE":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtOperate;
+                    break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_A":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtChipTypeA;
                     break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtBRolling;
                     break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
                     break;
@@ -1338,31 +1357,31 @@ namespace RollsMary.Marketing.ViewModel {
                 case "FOREIGNTOURCNT":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt;
                     break;
-                case "FOREIGNTOURCNT_1":
+                case "FOREIGNTOURCNT_01":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJanuary;
                     break;
-                case "FOREIGNTOURCNT_2":
+                case "FOREIGNTOURCNT_02":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtFebruary;
                     break;
-                case "FOREIGNTOURCNT_3":
+                case "FOREIGNTOURCNT_03":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMarch;
                     break;
-                case "FOREIGNTOURCNT_4":
+                case "FOREIGNTOURCNT_04":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtApril;
                     break;
-                case "FOREIGNTOURCNT_5":
+                case "FOREIGNTOURCNT_05":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMay;
                     break;
-                case "FOREIGNTOURCNT_6":
+                case "FOREIGNTOURCNT_06":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJune;
                     break;
-                case "FOREIGNTOURCNT_7":
+                case "FOREIGNTOURCNT_07":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJuly;
                     break;
-                case "FOREIGNTOURCNT_8":
+                case "FOREIGNTOURCNT_08":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtAugust;
                     break;
-                case "FOREIGNTOURCNT_9":
+                case "FOREIGNTOURCNT_09":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtSeptember;
                     break;
                 case "FOREIGNTOURCNT_10":
@@ -1377,13 +1396,13 @@ namespace RollsMary.Marketing.ViewModel {
                 case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_YESPLACEIN":
                     _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_YesPlaceIn;
                     break;
-                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_NOTPLACEIN":
+                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_NOPLACEIN":
                     _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_NoPlaceIn;
                     break;
                 case "CreditPlaceIn_CREDITPLACEIN_YESPLACEIN":
                     _rtn = Lang.txtMDFilter_CreditPlaceIn_YesPlaceIn;
                     break;
-                case "CreditPlaceIn_CREDITPLACEIN_NOTPLACEIN":
+                case "CreditPlaceIn_CREDITPLACEIN_NOPLACEIN":
                     _rtn = Lang.txtMDFilter_CreditPlaceIn_NoPlaceIn;
                     break;
                 case "CashAndMarkerPlaceIn_CASHANDMARKERPLACEIN_MARKER":
@@ -1422,7 +1441,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "Credit_CREDIT_YESCREDIT_NOUSE":
                     _rtn = Lang.txtMDFilter_Credit_YesCredit_NoUse;
                     break;
-                case "Credit_CREDIT_YESCREDIT_NOCREDIT":
+                case "Credit_CREDIT_NOCREDIT":
                     _rtn = Lang.txtMDFilter_Credit_NoCredit;
                     break;
                 case "Overdue_OVERDUE_YESOVERDUE":
@@ -1430,6 +1449,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "Overdue_OVERDUE_NOOVERDUE":
                     _rtn = Lang.txtMDFilter_Overdue_NoOverdue;
+                    break;
+                case "DayPass_DAYPASS_NOOVERDUE":
+                    _rtn = Lang.txtMDFilter_DayPass_NoOverdue;
                     break;
                 case "DayPass_DAYPASS_MOREHUNDRED":
                     _rtn = Lang.txtMDFilter_DayPass_MoreHundred;
@@ -1521,22 +1543,22 @@ namespace RollsMary.Marketing.ViewModel {
                 case "ContactTypeCnt_BreakRecord":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord;
                     break;
-                case "ContactTypeAgentCnt_DINNER":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_DINNER":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DINNER;
                     break;
-                case "ContactTypeAgentCnt_DITIGITAL":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_DIGITAL":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DIGITAL;
                     break;
-                case "ContactTypeAgentCnt_ENTERTAIN":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_ENTERTAIN":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTERTAIN;
                     break;
-                case "ContactTypeAgentCnt_ENTRY":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_ENTRY":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTRY;
                     break;
-                case "ContactTypeAgentCnt_MEETING":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_MEETING":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_MEETING;
                     break;
-                case "ContactTypeAgentCnt_PHONE":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_PHONE":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_PHONE;
                     break;
                 case "AGENTCOMPLAINTCNT_01":
@@ -1682,6 +1704,12 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "DinnerCurMthWinLossNRollingRank_N":
                     _rtn = Lang.txtCurMthWinLossNRollingRank_N;
+                    break;
+                case "NewCreditAgentUsage_NEWCREDITAGENT_NOTUSED":
+                    _rtn = Lang.txtNewCreditAgentUsage_NotUsed;
+                    break;
+                case "NewCreditAgentUsage_NEWCREDITAGENT_USED":
+                    _rtn = Lang.txtNewCreditAgentUsage_Used;
                     break;
 
                 default:
@@ -1842,17 +1870,20 @@ namespace RollsMary.Marketing.ViewModel {
             ResetUI();
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
-
+            //Clear Agent List Filter
+            UCMDAgentListVM.AgentListStr = string.Empty;
             switch (pParam.ToString()) {
                 case "MAINCHART":
                     UsrRID = OriginalUsrRID;
                     TeamRID = OriginalTeamRID;
                     Role = OriginalRole;
                     FirstPageTitle = "(" + LoginInfo.wCName + ")";
+                    IsMember = Role == "MEMBER";
 
                     LoadData();
+                    IsSetOriginalInfo = true;
                     ShowCRMRightBar = false;
-                    IsMeetingOrDinner = true;
+                    IsMeetingOrDinner = IsMember;
 
                     break;
                 case "FIRSTPAGE":
@@ -2137,6 +2168,13 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnKPI_Command(object param, object p) {
             string _name = string.Empty;
             if (param != null) {
+                //Save the latest info before clicking KPI Change because Role and Team will be changed according to YearMth 
+                //Only re-set until re-click the KPI header
+                if (IsSetOriginalInfo) {
+                    SetOriginalInfo();
+                    IsSetOriginalInfo = false;
+                }
+
                 var _values = (object[])param;
                 UsrRID = (long)_values[0];
                 TeamRID = (long)_values[1];

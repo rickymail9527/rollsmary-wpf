@@ -83,8 +83,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartWidth = 520,
                         HorizontalBar = false,
                         IsShowLegend = false,
-                        ConstantLineValue = 98,
-                        ConstantLineText = "98%"
+                        // ConstantLineValue = 98,
+                        ConstantLineText = Lang.txtAvg
 
 
                     };
@@ -196,7 +196,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             UcChartXYBarAccountStructureVM.BarDataList = ChartDbUtil.GetXYBarDataList(_rtn, MDChartGroupType.MemberSpread);
             UcChartXYBarAccountStructureVM.HorizontalBar = false;
             UcChartXYBarAccountStructureVM.ConstantLineValue = (_TotalAgentCnt / _TotaTeamCnt);
-
+            UcChartXYBarAccountStructureVM.ConstantLineText = Lang.txtAvg + "(" + UcChartXYBarAccountStructureVM.ConstantLineValue.ToString() + ")";
 
 
 

@@ -25439,7 +25439,7 @@
     <value>未開工</value>
   </data>
   <data name="typeRMDKPIRPT_Report" xml:space="preserve">
-    <value>MD KPI報表</value>
+    <value>MD KPI組員報表</value>
   </data>
   <data name="txtPlaceInDayTrend" xml:space="preserve">
     <value>戶口入場天數走勢</value>
@@ -26037,5 +26037,14 @@
   </data>
   <data name="txtGamblersTripSMS" xml:space="preserve">
     <value>玩家行程訊息</value>
+  </data>
+  <data name="typeRMDMANAGEKPIRPT_Report" xml:space="preserve">
+    <value>MD KPI管理報表</value>
+  </data>
+  <data name="txtNewCreditAgentUsage_NotUsed" xml:space="preserve">
+    <value>新增批額使用狀況 - 未使用</value>
+  </data>
+  <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
+    <value>新增批額使用狀況 - 已用</value>
   </data>
 </root>

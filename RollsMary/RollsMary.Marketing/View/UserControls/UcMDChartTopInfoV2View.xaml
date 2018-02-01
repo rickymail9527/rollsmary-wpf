@@ -123,7 +123,11 @@
                                 </StackPanel>
                                 <StackPanel Grid.Row="1" VerticalAlignment="Center" Orientation="Horizontal">
                                     <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/Marketing/MD_STAR.png" Margin="10,0,0,0"/>
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopUserName}" Text="{Binding LeaderName}" />
+
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopUserName}">
+                                        <Run Text="{Binding TeamName}" /><Run Text=" | " /><Run Text="{Binding LeaderName}" />
+                                    </TextBlock>
+                                    <!--<TextBlock Style="{StaticResource TextStyle_MDChart_TopUserName}" Text="{Binding LeaderName}" />-->
                                 </StackPanel>
                             </Grid>
                             <Border.InputBindings>
