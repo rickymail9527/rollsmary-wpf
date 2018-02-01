@@ -106,7 +106,7 @@
                                                     Text="{Binding PointsTradingResultData.wAmtDone, Mode=TwoWay,
                                                     StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" IsEnabled="False"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" IsEnabled="False">
                                         <TextBlock   Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOutstandAmt}"></TextBlock>
                                         <TextBox Style="{StaticResource TextBoxStyle}" 
                                                     Text="{Binding PointsTradingResultData.wOutstandAmt, Mode=TwoWay,
