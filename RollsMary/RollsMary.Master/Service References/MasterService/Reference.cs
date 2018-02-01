@@ -5798,6 +5798,9 @@ namespace RollsMary.Master.MasterService {
         private System.DateTime wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5892,6 +5895,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wCreateDateField.Equals(value) != true)) {
                     this.wCreateDateField = value;
                     this.RaisePropertyChanged("wCreateDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
                 }
             }
         }
@@ -6365,6 +6381,9 @@ namespace RollsMary.Master.MasterService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wPointField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6478,6 +6497,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wPoint {
+            get {
+                return this.wPointField;
+            }
+            set {
+                if ((this.wPointField.Equals(value) != true)) {
+                    this.wPointField = value;
+                    this.RaisePropertyChanged("wPoint");
                 }
             }
         }
@@ -16223,10 +16255,19 @@ namespace RollsMary.Master.MasterService {
         private System.DateTime wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wENameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsForAgentRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsRealDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
@@ -16322,6 +16363,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wDescr {
             get {
                 return this.wDescrField;
@@ -16343,6 +16397,32 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wENameField, value) != true)) {
                     this.wENameField = value;
                     this.RaisePropertyChanged("wEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsForAgentRemark {
+            get {
+                return this.wIsForAgentRemarkField;
+            }
+            set {
+                if ((this.wIsForAgentRemarkField.Equals(value) != true)) {
+                    this.wIsForAgentRemarkField = value;
+                    this.RaisePropertyChanged("wIsForAgentRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsRealDept {
+            get {
+                return this.wIsRealDeptField;
+            }
+            set {
+                if ((this.wIsRealDeptField.Equals(value) != true)) {
+                    this.wIsRealDeptField = value;
+                    this.RaisePropertyChanged("wIsRealDept");
                 }
             }
         }
@@ -16806,6 +16886,9 @@ namespace RollsMary.Master.MasterService {
         private System.DateTime wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16881,6 +16964,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wCreateDateField.Equals(value) != true)) {
                     this.wCreateDateField = value;
                     this.RaisePropertyChanged("wCreateDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
                 }
             }
         }

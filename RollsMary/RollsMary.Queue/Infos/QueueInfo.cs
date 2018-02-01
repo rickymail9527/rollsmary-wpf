@@ -11,6 +11,7 @@ using SMSEngine;
 using SMSEngine.Models;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -319,7 +320,7 @@ namespace RollsMary.Queue.Infos {
             List<GetDocumentByRefRid_QueueResult> _rtnList = null;
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_Queue(pRefRid, pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
@@ -2371,6 +2372,57 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetDocumentByGuidResult> ProcessThumbnailPhoto(string pGuid, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+            int? pErrCode = 0;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetDocumentByGuid(pGuid, 'O').ToList();
+
+                    foreach (GetDocumentByGuidResult data in _rtnList) {
+                        string[] _fileExt = { "JPG", "JPEG", "PNG" };
+                        if (_fileExt.Contains(data.wDocExt.ToUpper())) {
+                            GetDocumentByGuidResult dataM = new GetDocumentByGuidResult();
+                            GetDocumentByGuidResult dataS = new GetDocumentByGuidResult();
+                            List<GetDocumentByGuidResult> dataMList = new List<GetDocumentByGuidResult>();
+                            List<GetDocumentByGuidResult> dataSList = new List<GetDocumentByGuidResult>();
+
+                            dataM = data;
+                            dataM.wSizeType = 'M';
+                            dataM.RowID = 0;
+                            dataMList.Add(dataM);
+                            Binary binM = dataM.wFileData;
+
+                            dataS = data;
+                            dataS.wSizeType = 'S';
+                            dataS.RowID = 0;
+                            dataSList.Add(dataS);
+                            Binary binS = dataS.wFileData;
+
+                            XElement pXML_M = null;
+                            string _pXMLStr_M = Transform.ToXML<GetDocumentByGuidResult>(dataMList).InnerXml;
+                            pXML_M = XElement.Parse(_pXMLStr_M);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 750), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                            XElement pXML_S = null;
+                            string _pXMLStr_S = Transform.ToXML<GetDocumentByGuidResult>(dataSList).InnerXml;
+                            pXML_S = XElement.Parse(_pXMLStr_S);
+
+                            _dc.SetDocument(pXML_M, 'I', data.wCompNo, Utils.ResampleJPG(binM.ToArray(), 75), 'N', "", ref pErrCode, ref pMsg).ToList();
+
+                        }
+                    }
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
     }

@@ -187,5 +187,181 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentSpecialIdentityDataAnalysis")]
         GetMD_AgentSpecialIdentityDataAnalysisRp GetMD_AgentSpecialIdentityDataAnalysis();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_Agent")]
+        GetMD_AgentDataAnalysis_V2_Top_AgentRp GetMD_AgentDataAnalysis_V2_Top_Agent(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_UserInfo")]
+        GetMD_AgentDataAnalysis_V2_Top_UserInfoRp GetMD_AgentDataAnalysis_V2_Top_UserInfo(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Marker")]
+        GetMD_AgentDataAnalysis_V2_MarkerRp GetMD_AgentDataAnalysis_V2_Marker(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_Marker")]
+        GetMD_AgentDataAnalysis_V2_Top_MarkerRp GetMD_AgentDataAnalysis_V2_Top_Marker(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_PlaceIn")]
+        GetMD_AgentDataAnalysis_V2_Top_PlaceInRp GetMD_AgentDataAnalysis_V2_Top_PlaceIn(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_PlaceIn")]
+        GetMD_AgentDataAnalysis_V2_PlaceInRp GetMD_AgentDataAnalysis_V2_PlaceIn(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_Achieve")]
+        GetMD_AgentDataAnalysis_V2_Top_AchieveRp GetMD_AgentDataAnalysis_V2_Top_Achieve(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Achieve")]
+        GetMD_AgentDataAnalysis_V2_AchieveRp GetMD_AgentDataAnalysis_V2_Achieve(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_Contact")]
+        GetMD_AgentDataAnalysis_V2_Top_ContactRp GetMD_AgentDataAnalysis_V2_Top_Contact(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_AccountStructure")]
+        GetMD_AgentDataAnalysis_V2_AccountStructureRp GetMD_AgentDataAnalysis_V2_AccountStructure(GetMD_AgentDataAnalysis_V2_AccountStructureRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_AgentChange")]
+        GetMD_AgentDataAnalysis_V2_AgentChangeRp GetMD_AgentDataAnalysis_V2_AgentChange(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Location")]
+        GetMD_AgentDataAnalysis_V2_LocationRp GetMD_AgentDataAnalysis_V2_Location(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Contact")]
+        GetMD_AgentDataAnalysis_V2_ContactRp GetMD_AgentDataAnalysis_V2_Contact(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_KPI")]
+        GetMD_AgentDataAnalysis_V2_Top_KPIRp GetMD_AgentDataAnalysis_V2_Top_KPI(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_KPI_V2")]
+        GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp GetMD_AgentDataAnalysis_V2_Top_KPI_V2(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_NoOfDays")]
+        GetMD_AgentDataAnalysis_V2_NoOfDaysRp GetMD_AgentDataAnalysis_V2_NoOfDays(GetMD_AgentDataAnalysis_V2Rt rt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Product")]
+        GetMD_AgentDataAnalysis_V2_ProductRp GetMD_AgentDataAnalysis_V2_Product(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Credit")]
+        GetMD_AgentDataAnalysis_V2_CreditRp GetMD_AgentDataAnalysis_V2_Credit(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Appointment")]
+        GetMD_AgentDataAnalysis_V2_AppointmentRp GetMD_AgentDataAnalysis_V2_Appointment(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamList_MDD_V2")]
+        GetMDTeamList_MDD_V2Rp GetMDTeamList_MDD_V2(GetMDTeamList_MDD_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_TeamGroup")]
+        GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp GetMD_AgentDataAnalysis_V2_Manage_TeamGroup(GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio")]
+        GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatio(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo")]
+        GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfo(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamMemberList_MDD_V2")]
+        GetMDTeamMemberList_MDD_V2Rp GetMDTeamMemberList_MDD_V2(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Meeting")]
+        GetMD_AgentDataAnalysis_V2_Manage_MeetingRp GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_TeamCompare")]
+        GetMD_AgentDataAnalysis_V2_TeamCompareRp GetMD_AgentDataAnalysis_V2_TeamCompare(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Dinner")]
+        GetMD_AgentDataAnalysis_V2_Manage_DinnerRp GetMD_AgentDataAnalysis_V2_Manage_Dinner(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberList_MDD")]
+        GetTeamMemberList_MDDRp GetTeamMemberList_MDD(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Top_KPI")]
+        GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp GetMD_AgentDataAnalysis_V2_Manage_Top_KPI(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_AccountStructure")]
+        GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp GetMD_AgentDataAnalysis_V2_Manage_AccountStructure(GetMD_AgentDataAnalysis_V2Rt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_AgentChange")]
+        GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp GetMD_AgentDataAnalysis_V2_Manage_AgentChange(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamContact")]
+        GetMDTeamContactRp GetMDTeamContact(GetMDTeamContactRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamContactByTeam")]
+        GetMDTeamContactByTeamRp GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt);
+
+
+
+
+
+
     }
 }

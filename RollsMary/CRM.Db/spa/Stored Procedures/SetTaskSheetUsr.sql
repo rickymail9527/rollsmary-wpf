@@ -160,5 +160,5 @@ AS
         EXEC sp_xml_removedocument @sDocHandle;
 
         IF OBJECT_ID('tempdb..#sDataSet_TaskSheetUsr') IS NOT NULL
-            DROP TABLE sDataSet_SetCounterLog;
+            DROP TABLE #sDataSet_TaskSheetUsr;
     END;

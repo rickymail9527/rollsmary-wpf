@@ -9,6 +9,7 @@ using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Report;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
@@ -215,6 +216,36 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "GetCompNameList_ByCompNoList", _ex, string.Empty);
                 throw _ex;
+            }
+            return _rp;
+        }
+
+        public GetTeamMemberList_MarketingRp GetTeamMemberList_Marketing(GetTeamMemberList_MarketingRt pRt) {
+            GetTeamMemberList_MarketingRp _rp = new GetTeamMemberList_MarketingRp();
+            string _msg = string.Empty;
+            try {
+                ReportInfo _info = new ReportInfo();
+                _rp.wLst = _info.GetTeamMemberList_Marketing(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetTeamListByUsrIdRp GetTeamListByUsrId(GetTeamListByUsrIdRt pRt) {
+            GetTeamListByUsrIdRp _rp = new GetTeamListByUsrIdRp();
+            string _msg = string.Empty;
+            try {
+                ReportInfo _info = new ReportInfo();
+                _rp.wLst = _info.GetTeamListByUsrId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
             return _rp;
         }

@@ -2,7 +2,7 @@
  BEGIN TRAN
 
 	 INSERT INTO dbo.mFunction (wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
-		VALUES  ('AGENTEXT','AGENT','RollsMaryAgentViewAgentExtViewxaml','CONTACT','A','RollsMaryAgentdll','1','N','N','N','N','N','N','N','NULL' )
+		VALUES  ('AGENTEXT','AGENT','RollsMary.Agent.View.AgentExtView.xaml','CONTACT','A','RollsMary.Agent.dll','1','N','N','N','N','N','N','N','NULL' )
 	
 	 INSERT INTO dbo.mSMSLexL3
 			 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)

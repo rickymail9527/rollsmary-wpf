@@ -196,7 +196,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pLangcd = LoginInfo.wUsrSysLang
+                    pLangcd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetShowRp _u = await __repository.GetShowAsync(_rt);
                 if (_u.msg == "OK") {
@@ -489,6 +490,7 @@ namespace CRM.Master.ViewModel {
                         wUpdDt = DateTime.Now
                     });
                 SetShowDetailsRt rt = new SetShowDetailsRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

@@ -1067,5 +1067,39 @@ namespace RollsMary.Wcf.Services {
 
             return _v2RespModel;
         }
+
+        public GetEasyBetGameHistBySessionIDRp GetEasyBetGameHistBySessionID(GetEasyBetGameHistBySessionIDRt pRt) {
+            GetEasyBetGameHistBySessionIDRp _rp = new GetEasyBetGameHistBySessionIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetEasyBetGameHistBySessionID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetEasyBetGameRollingHistBySessionIDRp GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt) {
+            GetEasyBetGameRollingHistBySessionIDRp _rp = new GetEasyBetGameRollingHistBySessionIDRp();
+
+            string _msg = String.Empty;
+
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetEasyBetGameRollingHistBySessionID(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

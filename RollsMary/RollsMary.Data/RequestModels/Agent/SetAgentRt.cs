@@ -17,5 +17,7 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData { get; set; }
 
+        [DataMember]
+        public List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData { get; set; }
     }
 }

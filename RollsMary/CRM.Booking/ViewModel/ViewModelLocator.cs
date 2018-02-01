@@ -745,7 +745,6 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<UcAirTicketRouteDtlViewModel>();
             SimpleIoc.Default.Unregister<UcPassengerInfoViewModel>();
             SimpleIoc.Default.Unregister<PersonTravelDocDtlViewModel>();
-            SimpleIoc.Default.Unregister<UcPassengerInfoLstViewModel>();
             SimpleIoc.Default.Unregister<CashTransferLstViewModel>();
             SimpleIoc.Default.Unregister<CashTransferDtlViewModel>();
             SimpleIoc.Default.Unregister<UcCashTransferViewModel>();

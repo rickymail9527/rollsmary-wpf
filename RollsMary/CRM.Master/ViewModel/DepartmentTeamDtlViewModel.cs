@@ -165,6 +165,7 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetDepartmentTeamRt rt = new SetDepartmentTeamRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -186,7 +187,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> regionList = new ObservableCollection<Option>();
-                GetLookupByLangCdRp _u = _repository.GetLookupByLangCd(new GetCounterRt());
+                GetLookupByLangCdRp _u = _repository.GetLookupByLangCd(new GetCounterRt() { bIp = LoginInfo.wCurrentIp });
 
                 regionList.Add(new Option { Title = string.Empty, Key = " " });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {

@@ -16,7 +16,7 @@ namespace CRM.Master.ViewModel {
     /// CRM > 基本管理 > 證件簽發地管理
     /// </summary>
     public class PreferenceTypeDtlViewModel : ViewModelBase {
-        public override void Cleanup() {          
+        public override void Cleanup() {
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PreferenceTypeDtlViewModel>(TypeKey);
@@ -227,7 +227,7 @@ namespace CRM.Master.ViewModel {
 
                 //Load Preference types
                 ObservableCollection<Option> preferenceTypeLst = new ObservableCollection<Option>();
-                GetPreferenceTypeRp getPreferenceTypeRp = _repository.GetPreferenceType(new GetPreferenceTypeRt { bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
+                GetPreferenceTypeRp getPreferenceTypeRp = _repository.GetPreferenceType(new GetPreferenceTypeRt { bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
                 preferenceTypeLst.Add(new Option { Title = string.Empty, Key = "" });
                 if (getPreferenceTypeRp.msg.Equals("OK") && getPreferenceTypeRp.wRecordCount > 0) {
                     foreach (GetPreferenceTypeResult result in getPreferenceTypeRp.wLst)
@@ -250,7 +250,7 @@ namespace CRM.Master.ViewModel {
                 //Load Preference types
                 if (!string.IsNullOrEmpty(preferenceTypeId)) {
                     ObservableCollection<Option> preferenceSubTypeLst = new ObservableCollection<Option>();
-                    GetPreferenceSubtypeRp getPreferenceSubtypeRp = _repository.GetPreferenceSubtype(new GetPreferenceSubtypeRt { pwPreferenceTypeId = Convert.ToInt64(preferenceTypeId), bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
+                    GetPreferenceSubtypeRp getPreferenceSubtypeRp = _repository.GetPreferenceSubtype(new GetPreferenceSubtypeRt { pwPreferenceTypeId = Convert.ToInt64(preferenceTypeId), bLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
                     preferenceSubTypeLst.Add(new Option { Title = string.Empty, Key = "" });
                     if (getPreferenceSubtypeRp.msg.Equals("OK") && getPreferenceSubtypeRp.wRecordCount > 0) {
                         foreach (GetPreferenceSubtypeResult result in getPreferenceSubtypeRp.wLst)

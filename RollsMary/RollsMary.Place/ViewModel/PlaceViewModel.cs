@@ -1093,7 +1093,7 @@ namespace RollsMary.Place.ViewModel {
 
                 GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
                 GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
-                GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options } };
+                GridViewColumn _Col_wAccountType = new GridViewColumn { Header = Lang.global_txtAgentLevelAndType, DisplayMemberBinding = new Binding("wAccountType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.AgentAccountTypeLst.Options_All } };
                 GridViewColumn _Col_wDealCName = new GridViewColumn { Header = Lang.global_txtAgentStaffName, DisplayMemberBinding = new Binding("wDealCName") };
                 GridViewColumn _Col_wPlayRatio = new GridViewColumn { Header = Lang.global_txtPercentageSign, DisplayMemberBinding = new Binding("wPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
                 GridViewColumn _Col_wCustName = new GridViewColumn { Header = Lang.wCustName, DisplayMemberBinding = new Binding("wCustName") };
@@ -1490,7 +1490,7 @@ namespace RollsMary.Place.ViewModel {
 
             if (((GetCustWinLossTranByCompResult)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetCustWinLossTranByCompResult)pData).wAgentCodeIn, pSizeType = 'O' });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetCustWinLossTranByCompResult)pData).wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
                     ((GetCustWinLossTranByCompResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {

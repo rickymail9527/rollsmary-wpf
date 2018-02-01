@@ -85,6 +85,7 @@
     <Compile Include="Model\Extend\GetOperateCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtlPhotoLstResult.cs" />
+    <Compile Include="Model\Extend\GetCustomerMappingByCustRIDResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerListResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtlResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerRIDResult.cs" />
@@ -437,6 +438,12 @@
     <None Include="Service References\OperateDbService\OperateDbService15.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\OperateDbService\OperateDbService16.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService17.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\OperateDbService\OperateDbService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -498,6 +505,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingByCustRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerRp.datasource">

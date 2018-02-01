@@ -520,7 +520,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -663,11 +664,11 @@ namespace CRM.Booking.ViewModel {
                 wStatus = 'A',
                 wSeqNo = 1,
                 wBookingStatus = pResult.wBookingStatus,
-                wCrtDt = DateTime.Now,
+                wCrtDt = RollsMary.Share.Utils.Now,
                 wCrtBy = base.UpdateUserRid ?? 0,
                 //wUpdBy = (long)LoginInfo.wUserRid,
                 wUpdBy = base.UpdateUserRid ?? 0,
-                wUpdDt = DateTime.Now
+                wUpdDt = RollsMary.Share.Utils.Now
             };
             return result;
         }
@@ -727,7 +728,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst)
@@ -757,7 +758,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -770,7 +771,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingLeadingResult result = pRecord;
                 ActionBookingLeadingRt _rt = new ActionBookingLeadingRt();
-                ActionLeadingBookingResultData = new ActionBookingLeadingRt();
+                ActionLeadingBookingResultData = new ActionBookingLeadingRt() { bIp = LoginInfo.wCurrentIp };
                 ActionLeadingBookingResultData.pBookingLeadingResult = new GetBookingLeadingResult();
                 ActionLeadingBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
                 ActionLeadingBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
@@ -793,6 +794,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingLeadingRp _rp = __repository.ActionBookingLeading(_rt, ActionType.DELETE);
             } catch (Exception ex) {
@@ -865,11 +867,11 @@ namespace CRM.Booking.ViewModel {
                     wStatus = 'A',
                     wUseBlackCard = 'N',
                     wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
-                    wCrtDt = DateTime.Now,
+                    wCrtDt = RollsMary.Share.Utils.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     //wUpdBy = (long)LoginInfo.wUserRid,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now
+                    wUpdDt = RollsMary.Share.Utils.Now
                 };
             }
         }

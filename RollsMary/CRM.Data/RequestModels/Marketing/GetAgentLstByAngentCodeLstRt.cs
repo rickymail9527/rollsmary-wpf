@@ -2,7 +2,7 @@
 
 namespace CRM.Data.RequestModels.Marketing {
     [DataContract]
-    public class GetAgentLstByAngentCodeLstRt {
+    public class GetAgentLstByAngentCodeLstRt : BaseListRt {
         [DataMember]
         public string pAgentCode { get; set; }
 

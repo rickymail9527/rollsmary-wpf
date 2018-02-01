@@ -93,7 +93,7 @@ namespace CRM.Marketing.ViewModel {
         }
 
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
-            get { return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository())); }
+            get { return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel()); }
         }
 
         public string WParentCd {
@@ -167,7 +167,8 @@ namespace CRM.Marketing.ViewModel {
                     pPreferenceCd = "",
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    pPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPreferenceOptionsLstRp _u = __repository.GetPreferenceOptionsLst(_rt);
 
@@ -191,7 +192,8 @@ namespace CRM.Marketing.ViewModel {
         private void LoadPreferenceOptions(long pRowID) {
             try {
                 GetPreferenceOptionsRt _rt = new GetPreferenceOptionsRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPreferenceOptionsRp _u = __repository.GetPreferenceOptions(_rt);
 
@@ -286,7 +288,7 @@ namespace CRM.Marketing.ViewModel {
                 PreferenceOptionsData.wCrtBy = (long)LoginInfo.wUserRid;
                 PreferenceOptionsData.wCrtDt = Utils.Now;
 
-                SetPreferenceOptionsRt _rt = new SetPreferenceOptionsRt();
+                SetPreferenceOptionsRt _rt = new SetPreferenceOptionsRt() { bIp = LoginInfo.wCurrentIp };
                 GetPreferenceOptionsResult[] _lst = new GetPreferenceOptionsResult[1];
                 _lst[0] = PreferenceOptionsData;
                 _rt.pLst = _lst;

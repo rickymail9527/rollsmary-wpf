@@ -93,6 +93,7 @@ namespace CRM.Marketing.ViewModel {
             SearchStr = __spvm.GetSearchStr();
             __contactCategoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }
@@ -187,7 +188,8 @@ namespace CRM.Marketing.ViewModel {
                     pContactStatus = __statusKey,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = __UcPagerVM.PageSize,
-                    bPageNum = __UcPagerVM.PageNum
+                    bPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetContactTranLstRp _u = await __repository.GetContactTranLstAsync(_rt);

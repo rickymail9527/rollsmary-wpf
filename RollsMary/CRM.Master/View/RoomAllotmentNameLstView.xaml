@@ -79,6 +79,10 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn
+                                b:GridViewSort.PropertyName="wDept"
+                                DisplayMemberBinding="{Binding wDept, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}"
+                                Header="{x:Static lang:Lang.wDepartment}" />
+                            <GridViewColumn
                                 b:GridViewSort.PropertyName="wName"
                                 DisplayMemberBinding="{Binding wName}"
                                 Header="{x:Static lang:Lang.wName}" />

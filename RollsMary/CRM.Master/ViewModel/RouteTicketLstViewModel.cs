@@ -200,6 +200,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetRouteTicketRt rt = new SetRouteTicketRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetRouteTicket(rt, ActionType.DELETE);
@@ -253,7 +254,8 @@ namespace CRM.Master.ViewModel {
                     pwStatus = string.IsNullOrEmpty(__statusKey2) ? "" : __statusKey2,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetRouteTicketRp _u = await _repository.GetRouteTicketAsync(_rt);
                 if (_u.msg == "OK") {
@@ -313,7 +315,7 @@ namespace CRM.Master.ViewModel {
 
         private void LoadRouteLst() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            GetRouteRp _u = _repository.GetRoute(new GetRouteRt { pwLangCd = LoginInfo.wUsrSysLang });
+            GetRouteRp _u = _repository.GetRoute(new GetRouteRt { pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = "0" });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetRoute_MasterResult result in _u.wLst)

@@ -695,6 +695,7 @@ namespace CRM.Booking.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -868,7 +869,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void loadAllotment(GetBookingFerryLstResult pResult) {
-            GetAllotmentTicketRp _allotmentTicketLst = __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = pResult.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang });
+            GetAllotmentTicketRp _allotmentTicketLst = __repository.GetAllotmentTicket(new GetAllotmentTicketRt() { pwBookingRid = pResult.wBookingRid, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             if (_allotmentTicketLst.wRecordCount > 0) {
                 TicketAllotmentLstData = new ObservableCollection<SetAllotmentTicketResult>();
                 SetAllotmentTicketResult _rt;
@@ -916,7 +917,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _routeLst = new DataList<Option>();
                 _routeLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetRoute_BookingResult result in _u.wLst) {
@@ -962,7 +963,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadTicketCollectionCd() {
             try {
                 DataList<Option> _ticketCollectionCdLst = new DataList<Option>();
-                GetTicketCollectionPointRp _u = __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY" });
+                GetTicketCollectionPointRp _u = __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "FERRY", bIp = LoginInfo.wCurrentIp });
 
                 //Note : Pls note that Key is Service Counter Rid but not Ticket Collection Point Rid so that conversion of default value in custom query can be performed with LoginInfo.wServiceCounterRid
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
@@ -991,7 +992,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _travelAgencyLst = new DataList<Option>();
                 _travelAgencyLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+                GetTravelAgencyListRp _u = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetTravelAgencyList_BookingResult _result in _u.wLst)
@@ -1021,7 +1022,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -1055,7 +1056,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingFerryLstResult result = pRecord;
                 ActionBookingFerryRt _rt = new ActionBookingFerryRt();
-                ActionBookingFerryResultData = new ActionBookingFerryRt();
+                ActionBookingFerryResultData = new ActionBookingFerryRt() { bIp = LoginInfo.wCurrentIp };
                 ActionBookingFerryResultData.pBookingFerryResult = new GetBookingFerryResult();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
                 SetFerryBookingDetails(result);
@@ -1072,6 +1073,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingFerryRp _rp = __repository.ActionBookingFerry(_rt, ActionType.DELETE);
             } catch (Exception ex) {

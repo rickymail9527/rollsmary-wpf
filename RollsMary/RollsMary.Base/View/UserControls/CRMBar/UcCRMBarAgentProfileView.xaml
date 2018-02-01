@@ -40,10 +40,10 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
 
-                        <ColumnDefinition Width="35" />
-                        <ColumnDefinition Width="60" />
-                        <ColumnDefinition Width="50" />
                         <ColumnDefinition Width="30" />
+                        <ColumnDefinition Width="55" />
+                        <ColumnDefinition Width="45" />
+                        <ColumnDefinition Width="45" />
 
                     </Grid.ColumnDefinitions>
 
@@ -51,12 +51,12 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.global_txtAgent}" Style="{StaticResource TextStyle_CRMBarNormalLabel}"/>
+                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static lang:Lang.global_txtAgent}" Style="{StaticResource TextStyle_CRMBarNormalLabel}" Margin="0,2"/>
                     <StackPanel  Grid.Column="1" Grid.Row="0" Orientation="Horizontal">
-                        <TextBlock Text="{x:Static lang:Lang.txtRelationAc}" Foreground="#436a93" FontSize="10" Margin="0,1,0,0"/>
-                        <TextBlock Text="{Binding wRelationAcCount}" Foreground="#436a93" FontSize="10" Margin="2,1,0,0"/>
+                        <TextBlock Text="{x:Static lang:Lang.txtRelationAc}" Foreground="#436a93" FontSize="9" Margin="0,1,0,0"/>
+                        <TextBlock Text="{Binding wRelationAcCount}" Foreground="#436a93" FontSize="9" Margin="1,1,0,0"/>
                     </StackPanel>
-                    <StackPanel HorizontalAlignment="Right" Grid.Column="2" Grid.Row="0">
+                    <StackPanel HorizontalAlignment="Left" Grid.Column="2" Grid.Row="0">
                         <!--<Border Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='Y'}" >-->
                         <Border>
                             <Border.Background>
@@ -65,22 +65,22 @@
                                     <!--<GradientStop Color="#848484" Offset="0.5" />-->
                                 </LinearGradientBrush>
                             </Border.Background>
-                            <TextBlock Text="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.OptionsV2}}" FontSize="12"
+                            <TextBlock Text="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.OptionsV2}}" FontSize="10"
                                        Foreground="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}"
                                        />
                         </Border>
                     </StackPanel>
 
-                    <StackPanel HorizontalAlignment="Right" Grid.Column="3" Grid.Row="0">
+                    <StackPanel HorizontalAlignment="Left" Grid.Column="3" Grid.Row="0">
                         <Border >
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                    <GradientStop Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}" Offset="0" />
+                                    <GradientStop Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAllColor}}" Offset="0" />
                                     <!--<GradientStop Color="#848484" Offset="0.5" />-->
                                 </LinearGradientBrush>
                             </Border.Background>
-                            <TextBlock Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.Options}}" FontSize="12"
-                                       Foreground="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsColor}}"
+                            <TextBlock Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAll}}" FontSize="10"
+                                       Foreground="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAllColor}}"
                                        />
                             <!--<TextBlock Text="{x:Static lang:Lang.txtIsDirectCreditAcc}" FontSize="11"/>-->
                         </Border>

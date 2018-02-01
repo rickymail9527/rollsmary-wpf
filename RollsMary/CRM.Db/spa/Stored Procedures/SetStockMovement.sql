@@ -14,12 +14,12 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		-- dbml
-		--declare @sRtnList table (
-		--	RowID bigint not null
-		--)
-		--Select * from @sRtnList
-		--return
+        -- dbml
+        --declare @sRtnList table (
+        --	RowID bigint not null
+        --)
+        --Select * from @sRtnList
+        --return
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockMovement' ,
             @sBeginTranCount INT = 0 ,
@@ -27,7 +27,7 @@ AS
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
         
         SET @sBeginTranCount = @@trancount;
@@ -40,10 +40,10 @@ AS
                 *
         INTO    #sDataSet_SetStockMovement
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
+        WITH (
          RowID BIGINT, wOutWarehouseRid BIGINT, wOutUsrRid BIGINT, wOutDt DATETIME2, wInWarehouseRid BIGINT, wInUsrRid BIGINT, wInDt DATETIME2, wRemarks NVARCHAR(500), wMovementStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	  
-			-- check next step valid or not
+            -- check next step valid or not
             IF ( SELECT COUNT(*)
                  FROM   #sDataSet_SetStockMovement ds
                         INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
@@ -72,17 +72,17 @@ AS
                     ;
                     THROW 70002, 'process not allowed', 1;
                 END;          
-				    
+                    
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
-        		
+                
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockMovement
                         WHERE   RecordState = 'I' )
                 BEGIN
-					-- Set RowID by Sequence
+                    -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetStockMovement
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
@@ -96,8 +96,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockMovement
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -138,7 +137,7 @@ AS
                             FROM    #sDataSet_SetStockMovement
                             WHERE   RecordState = 'I';
                 END;
-			
+            
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockMovement
                         WHERE   RecordState = 'U' )
@@ -171,8 +170,8 @@ AS
                             INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'D';
                 END;       
-				
-			-- Recal Inventory
+                
+            -- Recal Inventory
             SET @sRecalInventoryXML = ( SELECT DISTINCT
                                                 smd.wItemRid ,
                                                 tmp.wInWarehouseRid ,
@@ -206,7 +205,7 @@ AS
                         COMMIT;
                 END;
 
-			-- Return RowID List            
+            -- Return RowID List            
             SELECT  RowID
             FROM    #sDataSet_SetStockMovement;	
         END TRY
@@ -223,7 +222,7 @@ AS
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
+        
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;
@@ -237,9 +236,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			

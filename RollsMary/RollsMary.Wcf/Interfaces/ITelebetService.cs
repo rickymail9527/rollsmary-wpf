@@ -269,5 +269,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/PreFundOutComplete")]
         SCMv2APIRespModel PreFundOutComplete(PreFundOutCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEasyBetGameHistBySessionID")]
+        GetEasyBetGameHistBySessionIDRp GetEasyBetGameHistBySessionID(GetEasyBetGameHistBySessionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEasyBetGameRollingHistBySessionID")]
+        GetEasyBetGameRollingHistBySessionIDRp GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt);
     }
 }

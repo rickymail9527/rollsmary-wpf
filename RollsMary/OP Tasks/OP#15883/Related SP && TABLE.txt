@@ -1,0 +1,339 @@
+1.sp: [RollsMary].[spq].[GetSMSCustWinLoss_Gamblers_Trip]
+
+2.插入数据到mSysTable
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_CUSTWINLOSS_GAMBLERS_TRIP')
+	BEGIN
+		INSERT INTO dbo.mSysTable
+			( wItemCode ,
+			  wDesc ,
+			  wValue ,
+			  wType ,
+			  wCompNo ,
+			  wIsEditByUser ,
+			  wLocationGrp
+			)
+	VALUES  ( 'IS_ENABLE_CUSTWINLOSS_GAMBLERS_TRIP' , -- wItemCode - varchar(50)
+			  N'場面玩家行程訊息 On/Off' , -- wDesc - nvarchar(100)
+			  N'Y' , -- wValue - nvarchar(3000)
+			  'SYS' , -- wType - varchar(10)
+			  0 , -- wCompNo - int
+			  0 , -- wIsEditByUser - smallint
+			  ''  -- wLocationGrp - varchar(15)
+			)
+END
+
+
+3.插入數據到mUsrSMSGroup, eUsrSMSGroupSet, eUsrSMSTel(注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 'bw5IV')
+
+DECLARE @sThisTableName	VARCHAR(50),
+		@sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_CUSTWINLOSS_GAMBLERS_TRIP')
+BEGIN
+	INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+	VALUES  (0 ,'SMS_GRP_CUSTWINLOSS_GAMBLERS_TRIP' , 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'MANAGE' ,N'玩家行程訊息' ,1)
+END
+
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP')
+BEGIN
+	SET @sThisTableName = 'eUsrSMSGroupSet'
+	EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+	INSERT INTO dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+	VALUES  ( @sRowID, 'SMS_GRP_CUSTWINLOSS_GAMBLERS_TRIP',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP')
+BEGIN
+	SET @sThisTableName = 'eUsrSMSTel'
+	EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+	--注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 'bw5IV'
+	INSERT INTO dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+	VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_CUSTWINLOSS_GAMBLERS_TRIP',NULL,0,NULL)
+END
+
+
+4.插入數據到mSMSLexL1,mSMSLexL2,mSMSLexL3
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP')
+BEGIN
+	INSERT INTO dbo.mSMSLexL1
+			( wSMSLex1Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateDesc ,
+			  wTemplateValue
+			)
+	VALUES  ( NULL , -- wSMSLex1Id - int
+			  'SMS_CUSTWINLOSS_GAMBLERS_TRIP' , -- wTemplateType - varchar(50)
+			  'zh-TW' , -- wLang - varchar(10)
+			  5 , -- wRecipientType - int
+			  N'SMS Template - Place Customer Checkin For Gamblers' , -- wTemplateDesc - nvarchar(100)
+			  N'<w2IsUpdate><w2IsNewAccount><w2TripType><w2TripDateTimeFrame><w2TripUpdate>
+
+<w2WinLossStatus>：<wCompName>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>) <wAgentCName><w2BPlayRefNo><wAuthBoss><wStayArea>
+<w2SysIdentity>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+客人名稱：<wCustCName><w2CustRemark><w2LikeRemark>
+<w2AgentComment>
+
+<wtxtPlaceInfo>
+投注方法：<wPlayType>
+開始時間：<wStartDateTime>
+本金：<wClientDetail><w2SMSRemark><w2EndDateTime><wStayTimeStr><w2WinLoss><w2Rolling>
+<wBookingTripInfo><wPreTripMsg><wCurTripMsg><wMDAgentFollow>'  -- wTemplateValue - nvarchar(4000)
+			)
+
+
+	INSERT INTO dbo.mSMSLexL2
+			( wSMSLex2Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wPreCondition ,
+			  wIfCondition ,
+			  wIfTrueTemplateValue ,
+			  wIfFalseTemplateValue ,
+			  wL2FunctionCall ,
+			  wL3FormatCode ,
+			  wPostPrependText ,
+			  wPostAppendText ,
+			  wRemarks ,
+			  wIfTrueTemplateFunctionCall ,
+			  wIfFalseTemplateFunctionCall ,
+			  wFinalTemplateFunctionCall
+			)
+	VALUES   (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2IsUpdate', N'' ,N'WinLossHeader.wPrevStatus == ''C''' ,N'[更正]' ,NULL ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'w2IsNewAccount', NULL, N'WinLossHeader.wDaysAfterAgentCreated <= 45',N'\r\n[<wtxtNewAccount>]',NULL,N'',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'w2TripType', N'', N'1 == 1',N'<wtxtTripType> : <wTripType>',N'',N'',NULL, N'\r\n\r\n', NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'wTripType', N'', N'',N'',N'',N'TripHeader.wTripTypeStr',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'w2TripDateTimeFrame', N'', N'TripHeader.wTripRid > 0',N'\r\n<wTripDateTimeFrame>',N'',N'',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'wTripDateTimeFrame', N'', N'',N'',N'',N'TripHeader.wTripDateTimeFrameStr',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'w2TripUpdate', N'', N'1 == 1',N'\r\n<wtxtTripUpdate> : <wTripUpdate>',N'',N'',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW', 5, 'wTripUpdate', N'', N'',N'',N'',N'TripHeader.wTripUpdateStr',NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2WinLossStatus', N'' ,N'WinLossHeader.wPrevStatus == ''C''' ,N'<w2WinLossStatusTrue>' ,'<wtxtCheckOut>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2WinLossStatusTrue', N'' ,N'WinLossLatest.wActionType == ''I''' ,N'<wtxtCheckIn>' ,'<w2WinLossStatusTrueFalse>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2WinLossStatusTrueFalse', N'' ,N'WinLossHeader.wIsAddCapital == true' ,N'<wtxtAddCapital>' ,'<w2IsPreStatusCapital>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2IsPreStatusCapital', N'' ,N'WinLossHeader.wIsPreStatusAddCap == true' ,N'[更正]\r\n<wtxtAddCapital>' ,'[更正]\r\n入場' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCompName', N'' ,N'' ,N'' ,'' ,N'Global.wLineGrpCompCName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAgentCode_Display', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wAgentCode_Display' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAgentCodeIn', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wAgentCodeIn' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAgentCName', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wAgentName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2BPlayRefNo', N'' ,N'WinLossHeader.wBPlayAgentPortionStr != ""' ,N'\r\n<wtxtBPlayRefNo>: <wBPlayRefNo>' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wBPlayRefNo', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wBPlayRefNo' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAuthBoss', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wSMSAgentAuthStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wStayArea', N'' ,N'' ,N'' ,'' ,N'WinLossLatest.wStayArea' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2SysIdentity', N'' ,N'1 == 1' ,N'<wtxtSysIdentity>|<wtxtLevelType> : <wSysIdentity> | <wAccountType><w2LevelType>' ,'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wSysIdentity', N'' ,N'' ,N'' ,'' ,N'"<wtxtCRMAgentIdentity_"+WinLossHeader.wCRMAgentIdentity+">"' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAccountType', N'' ,N'' ,N'' ,'' ,N'"<wtxtAccountType"+WinLossHeader.wAccountType+">"' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2LevelType', N'' ,N'WinLossHeader.wLevelType == ""' ,N'' ,' (<wLevelType>) ' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wLevelType', N'' ,N'' ,N'' ,'' ,N'WinLossHeader.wLevelType' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2PlaceStatusNew', N'' ,N'WinLossHeader.wIsGrpFirst == "Y"' ,N'<wtxtFirstTimeCompanyGroup>','<w2PlaceStatusNewFalse>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2PlaceStatusNewFalse', N'' ,N'WinLossHeader.wThisMonthGrpCount >= 1' ,N'本月入場第<wRollCount>場 ','' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wRollCount', N'' ,N'' ,N'',N'' ,'WinLossHeader.wRollCount' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2DaysAfterLastCheckIn', N'' ,N'WinLossHeader.wDaysAfterLastCheckIn != null && WinLossHeader.wDaysAfterLastCheckIn > 30' ,N'上次入場 <wDaysAfterLastCheckIn> 天前到訪',N'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wDaysAfterLastCheckIn', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wDaysAfterLastCheckInStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2PlaceCageStatusNew', N'' ,N'WinLossHeader.wIsCageFirst == "Y"' ,N'<wtxtFirstTimeThisCage>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCustCName', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wCustName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2CustRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'\r\n特徵：<wCustRemark>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCustRemark', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wCustRemark' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2LikeRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'\r\n喜好：<wLikeRemark>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wLikeRemark', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wLikeRemark' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2AgentComment', N'' ,N'1 == 1' ,N'<wtxtAgentComment> :\r\n<wAgentComment>',N'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAgentComment', N'' ,N'' ,N'',N'' ,N'TripHeader.wAgentCommentStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wPlayType', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wPlayTypeStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wStartDateTime', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wStartTimeStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wClientDetail', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wClientDetail' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2SMSRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'',N'\r\n備註 : <wSMSRemark>' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wSMSRemark', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wSMSRemark' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2EndDateTime', N'' ,N'WinLossLatest.wStatus == "O"' ,N'',N'\r\n<wtxtExitTime>： <wEndTimeStr>' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wEndTimeStr', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wEndTimeStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wStayTimeStr', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wStayTimeStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2WinLoss', N'' ,N'WinLossLatest.wStatus == "O" || WinLossHeader.wDataListCount == 1' ,N'',N'\r\n<wtxtTotExitTable>：<wWinLossStr> <wCurrCode>' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wWinLossStr', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wWinLossStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCurrCode', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wCurrCode' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2Rolling', N'' ,N'WinLossLatest.wStatus == "O"' ,N'',N'\r\n<wtxtRolling>：<wRollingStr>' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wRollingStr', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wRollingStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wBookingTripInfo', N'' ,N'' ,N'',N'' ,N'TripHeader.wBookingTripInfo' ,NULL ,N'\r\n' ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wPreTripMsg', N'' ,N'' ,N'',N'' ,N'TripHeader.wPreTripMsg' ,NULL ,N'\r\n\r\n' ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCurTripMsg', N'' ,N'' ,N'',N'' ,N'TripHeader.wCurTripMsg' ,NULL ,N'\r\n\r\n' ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wMDAgentFollow', N'' ,N'' ,N'',N'' ,N'TripHeader.wMDAgentFollowStr' ,NULL ,N'\r\n\r\n' ,NULL ,NULL ,NULL ,NULL ,NULL)
+
+	INSERT INTO dbo.mSMSLexL3
+			( wSMSLex3Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wTemplateDesc ,
+			  wValue
+			)
+	VALUES   (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtNewAccount', N'新開戶 - 繁體中文',N'新開戶'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtTripType', N'行程 - 繁體中文',N'行程'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtTripUpdate', N'更正 - 繁體中文',N'更正'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCheckOut', N'離場 - 繁體中文',N'離場'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCheckIn', N'入場 - 繁體中文',N'入場'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAddCapital', N'加彩 - 繁體中文',N'加彩'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtBPlayRefNo', N'佔成編號 - 繁體中文',N'佔成編號'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtSysIdentity', N'系統身份 - 繁體中文',N'系統身份'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtLevelType', N'級別 - 繁體中文',N'級別'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType1', N'太陽戶口 - 繁體中文',N'太陽戶口'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType2', N'金太陽 - 繁體中文',N'金太陽'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType3', N'卓越 - 繁體中文',N'卓越'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType4', N'非凡 - 繁體中文',N'非凡'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType5', N'奇蹟 - 繁體中文',N'奇蹟'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType6', N'傳奇 - 繁體中文',N'傳奇'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAccountType7', N'至尊 - 繁體中文',N'至尊'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtFirstTimeCompanyGroup', N'首次集團 - 繁體中文',N'首次集團'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtFirstTimeThisCage', N'首次本廳 - 繁體中文',N'首次本廳'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtAgentComment', N'意見/投訴 - 繁體中文',N'意見/投訴'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtExitTime', N'離檯時間 - 繁體中文',N'離檯時間'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtTotExitTable', N'離檯 - 繁體中文',N'離檯時間'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRolling', N'轉碼數 - 繁體中文',N'轉碼數'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_', N'繁體中文',N''),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_AGENT', N'代理 - 繁體中文',N'代理'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_CREDIT_AGENT', N'批額代理 - 繁體中文',N'批額代理'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_CREDIT_GAMBLERS', N'批額玩家 - 繁體中文',N'批額玩家'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_GAMBLERS', N'玩家 - 繁體中文',N'玩家'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SHARE', N'股東 - 繁體中文',N'股東'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SEC_AGENT', N'二線代理 - 繁體中文',N'二線代理'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SEC_CREDIT_AGENT', N'二線批額代理 - 繁體中文',N'二線批額代理'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SEC_CREDIT_GAMBLERS', N'二線批額玩家 - 繁體中文',N'二線批額玩家'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SEC_GAMBLERS', N'二線玩家 - 繁體中文',N'二線玩家'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCRMAgentIdentity_SEC_SHARE', N'二線股東 - 繁體中文',N'二線股東'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtPlaceInfo', N'場面資訊 - 繁體中文',N'<場面資訊>'),
+			 
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCustAgentType_AGENT', N'代理 - 繁體中文',N'代理'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCustAgentType_GAMBLERS', N'玩家 - 繁體中文',N'玩家'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtWin', N'上 - 繁體中文',N'上'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtSeqE', N'',N'場'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtCapital', N'本金 - 繁體中文',N'本金'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtDraw', N'和 - 繁體中文',N'和'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtLoss', N'下 - 繁體中文',N'下'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtExitTable', N'離檯 - 繁體中文',N'離檯'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtWinLoss', N'上下數 - 繁體中文',N'上下數'),
+
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_MM', N'MM',N'上下數'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_M', N'M',N'M'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_CMM', N'公司MM',N'公司MM'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_SM', N'存M',N'存M'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_C', N'C',N'C'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_WC', N'WC',N'WC'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_CC', N'卡C',N'卡C'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_CA', N'現',N'現'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_CH', N'泥',N'泥'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_CCRD', N'碌卡',N'碌卡'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_WKC', N'工作碼(卡C)',N'工作碼(卡C)'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_WKM', N'工作碼(M)',N'工作碼(M)'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_OM', N'舊M',N'舊M'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtRemark_NIL', N'空白',N'空白'),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtStayArea', N'常駐地區 - 繁體中文',N'常駐地區')
+
+
+--2018-01-30 fixed bug和新修改
+UPDATE RollsMary.dbo.mSMSLexL2
+SET wIfCondition = 'WinLossLatest.wStatus == "O"'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2WinLossStatus'
+
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue=N'<w2IsUpdate><w2IsNewAccount><w2TripType><w2TripDateTimeFrame><w2TripUpdate>
+
+<w2WinLossStatus>：<wCompName>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>) <wAgentCName><w2BPlayRefNo><wAuthBoss><wStayArea>
+<w2SysIdentity>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+客人名稱：<wCustCName><w2CustRemark><w2LikeRemark>
+<w2AgentComment>
+
+<wtxtPlaceInfo>
+投注方法：<wPlayType>
+開始時間：<wStartDateTime>
+本金：<wClientDetail><w2SMSRemark><w2EndDateTime><wStayTimeStr><w2WinLoss><w2Rolling><w2CustWinLossDiffStr>
+<wBookingTripInfo><wPreTripMsg><wCurTripMsg><wMDAgentFollow>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP'
+
+UPDATE RollsMary.dbo.mSMSLexL2
+SET wIfCondition = '!string.IsNullOrEmpty(TripHeader.wTripUpdateStr)'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2TripUpdate'
+
+UPDATE RollsMary.dbo.mSMSLexL2
+SET wIfTrueTemplateValue = '\r\n\r\n<wtxtTripType> : <wTripType>',wIfFalseTemplateValue = '<wtxtTripType> : <wTripType>', wPostPrependText = NULL, wIfCondition = '(WinLossHeader.wPrevStatus == ''C'' || WinLossHeader.wDaysAfterAgentCreated <= 45)'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2TripType'
+
+INSERT INTO dbo.mSMSLexL2
+			( wSMSLex2Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wPreCondition ,
+			  wIfCondition ,
+			  wIfTrueTemplateValue ,
+			  wIfFalseTemplateValue ,
+			  wL2FunctionCall ,
+			  wL3FormatCode ,
+			  wPostPrependText ,
+			  wPostAppendText ,
+			  wRemarks ,
+			  wIfTrueTemplateFunctionCall ,
+			  wIfFalseTemplateFunctionCall ,
+			  wFinalTemplateFunctionCall
+			)
+	VALUES   (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2CustWinLossDiffStr', N'' ,N'!string.IsNullOrEmpty(WinLossHeader.wCustWinLossDiffStr)' ,N'\r\n<wCustWinLossDiffStr>' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCustWinLossDiffStr', N'' ,N'' ,N'' ,NULL ,N'WinLossHeader.wCustWinLossDiffStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL)
+
+INSERT INTO dbo.mSMSLexL3
+			( wSMSLex3Id ,
+			  wTemplateType ,
+			  wLang ,
+			  wRecipientType ,
+			  wTemplateName ,
+			  wTemplateDesc ,
+			  wValue
+			)
+VALUES (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP', 'zh-TW',1,N'txtStayTime', N'留檯時間 - 繁體中文',N'留檯時間')
+
+
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue=N'<w2IsUpdate><w2IsNewAccount><w2TripType><w2TripDateTimeFrame><w2TripUpdate>
+
+<w2WinLossStatus>：<wCompName>
+[<wAgentCode_Display>](rollsmary://<wAgentCodeIn>) <wAgentCName><w2BPlayRefNo><wAuthBoss><wStayArea>
+<w2SysIdentity>
+入場資訊：<w2PlaceStatusNew><w2DaysAfterLastCheckIn> <w2PlaceCageStatusNew>
+客人名稱：<wCustCName><w2CustRemark><w2LikeRemark>
+<w2AgentComment>
+
+<wtxtPlaceInfo>
+投注方法：<wPlayType>
+開始時間：<wStartDateTime>
+本金：<wClientDetail><w2SMSRemark><w2EndDateTime><wStayTimeStr><w2WinLoss><w2Rolling>
+<wBookingTripInfo><wPreTripMsg><wCurTripMsg><wMDAgentFollow><w2CustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP'
+
+UPDATE RollsMary.dbo.mSMSLexL2
+SET wIfTrueTemplateValue = '\r\n\r\n<wCustWinLossDiffStr>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2CustWinLossDiffStr'
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'\r\n喜好：<wLikeRemark>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2LikeRemark'
+END
+
+
+
+
+
