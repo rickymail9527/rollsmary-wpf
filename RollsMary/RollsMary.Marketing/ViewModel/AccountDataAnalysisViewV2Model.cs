@@ -604,6 +604,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => OriginalUsrRID, ref __originalUsrRID, value); }
         }
 
+        private bool __isSetOriginalInfo = true;
+        public bool IsSetOriginalInfo {
+            get { return __isSetOriginalInfo; }
+            set { Set(() => IsSetOriginalInfo, ref __isSetOriginalInfo, value); }
+        }
+
         #endregion "getter and setter"
 
         #region Commands
@@ -1849,10 +1855,12 @@ namespace RollsMary.Marketing.ViewModel {
                     TeamRID = OriginalTeamRID;
                     Role = OriginalRole;
                     FirstPageTitle = "(" + LoginInfo.wCName + ")";
+                    IsMember = Role == "MEMBER";
 
                     LoadData();
+                    IsSetOriginalInfo = true;
                     ShowCRMRightBar = false;
-                    IsMeetingOrDinner = true;
+                    IsMeetingOrDinner = IsMember;
 
                     break;
                 case "FIRSTPAGE":
@@ -2137,6 +2145,13 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnKPI_Command(object param, object p) {
             string _name = string.Empty;
             if (param != null) {
+                //Save the latest info before clicking KPI Change because Role and Team will be changed according to YearMth 
+                //Only re-set until re-click the KPI header
+                if (IsSetOriginalInfo) {
+                    SetOriginalInfo();
+                    IsSetOriginalInfo = false;
+                }
+
                 var _values = (object[])param;
                 UsrRID = (long)_values[0];
                 TeamRID = (long)_values[1];
