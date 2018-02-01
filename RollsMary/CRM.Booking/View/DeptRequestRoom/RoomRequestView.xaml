@@ -938,8 +938,10 @@
                                                                                 <TextBlock
                                                                                     Padding="4,0,0,0"
                                                                                     Foreground="#FF347BCC"
-                                                                                    VerticalAlignment="Center"
-                                                                                    Text="{Binding RollingSummary, StringFormat={}{0:N2}}" />
+                                                                                    VerticalAlignment="Center">
+                                                                                    <Run Text="{Binding RollingSummary, StringFormat={}{0:N2}}"/>
+                                                                                    <Run Text="{x:Static lang:Lang.global_txt10k}"/>
+                                                                                </TextBlock>
                                                                             </StackPanel>
                                                                             <StackPanel Margin="0,2" Orientation="Horizontal">
                                                                                 <Border
