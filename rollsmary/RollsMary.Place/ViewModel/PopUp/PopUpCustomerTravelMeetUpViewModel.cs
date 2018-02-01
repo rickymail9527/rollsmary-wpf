@@ -1185,7 +1185,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
 
                         if (IsVaildSaveContact()) {
-                            SaveMDContact((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > 30)) ? 'N' : 'Y');
+                            SaveMDContact(
+                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > 30))
+                                || SelectedMDType == "A") ? 'N' : 'Y');
 
 
                             if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
