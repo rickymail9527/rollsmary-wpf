@@ -1266,11 +1266,17 @@ namespace RollsMary.Marketing.ViewModel {
                 case "NoOfDays_YESINPLACE":
                     _rtn = Lang.txtYesPlaceIn;
                     break;
-                case "Area_AREA_MACAU":
+                case "Area_MACAU":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtMacau;
                     break;
-                case "Area_AREA_FOREIGN":
+                case "Area_FOREIGN":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtForeign;
+                    break;
+                case "Area_PHILIPINES":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtPhilippines;
+                    break;
+                case "Area_MANILA":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtManila;
                     break;
                 case "Product_PRODUCT_ROLLING_A":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtChipTypeA;
@@ -1283,6 +1289,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "Product_PRODUCT_ROLLING_B":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtBRolling;
+                    break;
+                case "Product_PRODUCT_ROLLING_OP":
+                    _rtn = Lang.txtProductSpread + "-" + Lang.txtOperate;
                     break;
                 case "RollingCashAndMarker_ROLLINGCASHANDMARKER_CASH":
                     _rtn = Lang.txtMDChartGroupType_RollingCash + "-" + Lang.txtCash;
@@ -1302,12 +1311,16 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtBRolling;
                     break;
+                case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_OPERATE":
+                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtOperate;
+                    break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_A":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtChipTypeA;
                     break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtBRolling;
                     break;
+                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
                     break;
@@ -1344,31 +1357,31 @@ namespace RollsMary.Marketing.ViewModel {
                 case "FOREIGNTOURCNT":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt;
                     break;
-                case "FOREIGNTOURCNT_1":
+                case "FOREIGNTOURCNT_01":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJanuary;
                     break;
-                case "FOREIGNTOURCNT_2":
+                case "FOREIGNTOURCNT_02":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtFebruary;
                     break;
-                case "FOREIGNTOURCNT_3":
+                case "FOREIGNTOURCNT_03":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMarch;
                     break;
-                case "FOREIGNTOURCNT_4":
+                case "FOREIGNTOURCNT_04":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtApril;
                     break;
-                case "FOREIGNTOURCNT_5":
+                case "FOREIGNTOURCNT_05":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtMay;
                     break;
-                case "FOREIGNTOURCNT_6":
+                case "FOREIGNTOURCNT_06":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJune;
                     break;
-                case "FOREIGNTOURCNT_7":
+                case "FOREIGNTOURCNT_07":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtJuly;
                     break;
-                case "FOREIGNTOURCNT_8":
+                case "FOREIGNTOURCNT_08":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtAugust;
                     break;
-                case "FOREIGNTOURCNT_9":
+                case "FOREIGNTOURCNT_09":
                     _rtn = Lang.txtMDChartGroupType_ForeignTourCnt + "-" + Lang.txtSeptember;
                     break;
                 case "FOREIGNTOURCNT_10":
@@ -1436,6 +1449,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "Overdue_OVERDUE_NOOVERDUE":
                     _rtn = Lang.txtMDFilter_Overdue_NoOverdue;
+                    break;
+                case "DayPass_DAYPASS_NOOVERDUE":
+                    _rtn = Lang.txtMDFilter_DayPass_NoOverdue;
                     break;
                 case "DayPass_DAYPASS_MOREHUNDRED":
                     _rtn = Lang.txtMDFilter_DayPass_MoreHundred;
