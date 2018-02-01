@@ -11180,4 +11180,141 @@
       <Column Name="wRetention" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDKPI" Method="GetRptMDKPI">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRptMDKPIResult">
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wKPI_FINAL_TOTAL" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_AREA" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_PRODUCT" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_ONDUTY" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_INPLACE" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_BOOKING_AGENT_RATIO" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_TOTAL" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_NEW_MARKER_AGENT" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNEW_MARKER_AGENT_CNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wKPI_ROLLIG_RATIO" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wROLLIG_RATIO" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_MARKER_RTN_RATIO" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMARKER_RTN_RATIO" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_BOUNS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalAgent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wActiveAgent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wActiveNoBookingAgent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCreditNoContactAgent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStarNoContactAgent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTeamListByUsrId" Method="GetTeamListByUsrId">
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetTeamListByUsrIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetTeamMemberList_Marketing" Method="GetTeamMemberList_Marketing">
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetTeamMemberList_MarketingResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDKPI_ByTarget" Method="GetRptMDKPI_ByTarget">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptMDKPI_ByTargetResult">
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wGroupID" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCashRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCNYRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCreditRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wForeignRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupTTLRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerReturn" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOperateRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOverseaRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRetention" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDKPI_ByTeam" Method="GetRptMDKPI_ByTeam">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptMDKPI_ByTeamResult">
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD_OS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnRatio" Type="System.Decimal" DbType="Decimal(13,4)" CanBeNull="true" />
+      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlIOU" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlRTN" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBookingCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDKPI_Manage" Method="GetRptMDKPI_Manage">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptMDKPI_ManageResult">
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamNames" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD_OS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnRatio" Type="System.Decimal" DbType="Decimal(13,4)" CanBeNull="true" />
+      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlIOU" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTtlRTN" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOURtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBookingCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingOperate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingCNY" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingHKD_OS" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_RtnRatio" Type="System.Decimal" DbType="Decimal(13,4)" CanBeNull="true" />
+      <Column Name="wKPI_RollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_IOURtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_BookingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPI_Total" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wNumOfCommission" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
