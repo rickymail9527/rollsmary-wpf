@@ -25127,7 +25127,7 @@
     <value>未開工</value>
   </data>
   <data name="typeRMDKPIRPT_Report" xml:space="preserve">
-    <value>MD KPI報表</value>
+    <value>MD KPI組員報表</value>
   </data>
   <data name="txtPlaceInDayTrend" xml:space="preserve">
     <value>戶口入場天數走勢</value>
@@ -25630,4 +25630,7 @@
   <data name="txtRolling100M_Y" xml:space="preserve">
     <value>戶口列表 - 超過6個月轉碼過從沒飯局 - 有飯局</value>
   </data>
+  <data name="typeRMDMANAGEKPIRPT_Report" xml:space="preserve">
+    <value>MD KPI管理報表</value>
+  </data>  
 </root>
