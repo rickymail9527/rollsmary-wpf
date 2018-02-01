@@ -2048,6 +2048,9 @@ namespace CRM.Inventory.InventoryService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wValidDateField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wValidDtField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2253,6 +2256,19 @@ namespace CRM.Inventory.InventoryService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wValidDt {
+            get {
+                return this.wValidDtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wValidDtField, value) != true)) {
+                    this.wValidDtField = value;
+                    this.RaisePropertyChanged("wValidDt");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -2308,6 +2324,9 @@ namespace CRM.Inventory.InventoryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wMaturityDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMaturityDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNoticeRecordField;
@@ -2507,6 +2526,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wMaturityDateField.Equals(value) != true)) {
                     this.wMaturityDateField = value;
                     this.RaisePropertyChanged("wMaturityDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMaturityDt {
+            get {
+                return this.wMaturityDtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMaturityDtField, value) != true)) {
+                    this.wMaturityDtField = value;
+                    this.RaisePropertyChanged("wMaturityDt");
                 }
             }
         }
