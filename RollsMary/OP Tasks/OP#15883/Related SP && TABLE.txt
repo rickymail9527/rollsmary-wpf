@@ -145,7 +145,7 @@ BEGIN
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCustCName', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wCustName' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2CustRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'\r\n特徵：<wCustRemark>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wCustRemark', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wCustRemark' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
-			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2LikeRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'\\r\n喜好：<wLikeRemark>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
+			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2LikeRemark', N'' ,N'WinLossLatest.wStatus == "O"' ,N'\r\n喜好：<wLikeRemark>',N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wLikeRemark', N'' ,N'' ,N'',N'' ,N'WinLossHeader.wLikeRemark' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'w2AgentComment', N'' ,N'1 == 1' ,N'<wtxtAgentComment> :\r\n<wAgentComment>',N'' ,N'' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
 			 (NULL ,'SMS_CUSTWINLOSS_GAMBLERS_TRIP' ,'zh-TW' ,5 , 'wAgentComment', N'' ,N'' ,N'',N'' ,N'TripHeader.wAgentCommentStr' ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL ,NULL),
@@ -326,6 +326,11 @@ UPDATE RollsMary.dbo.mSMSLexL2
 SET wIfTrueTemplateValue = '\r\n\r\n<wCustWinLossDiffStr>'
 WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
 	  wTemplateName = 'w2CustWinLossDiffStr'
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'\r\n喜好：<wLikeRemark>'
+WHERE wTemplateType = 'SMS_CUSTWINLOSS_GAMBLERS_TRIP' AND
+	  wTemplateName = 'w2LikeRemark'
 END
 
 
