@@ -1829,7 +1829,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         ManageSMSTypeList.Add(_smsType);//2018-01-31 跟集團玩家數據及形成追蹤（GROUPid: =bw59E的發送條件）
                                     }
                                 } else if ((_dataHeader.wPotentialSMS == 'F' || _dataHeader.wPotentialSMS == 'G') &&
-                                    _dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS") {
+                                    (_dataLatest.wCRMAgentIdentity == "GAMBLERS" || _dataLatest.wCRMAgentIdentity == "CREDIT_GAMBLERS")) {
                                     ManageSMSTypeList.Add(_smsType);//2018-01-31 跟集團玩家數據及形成追蹤（GROUPid: =bw59E的發送條件）
                                 }
 
