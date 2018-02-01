@@ -182,6 +182,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_01",
                 wGroupName = "1",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -193,6 +194,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_02",
                 wGroupName = "2",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -204,6 +206,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_03",
                 wGroupName = "3",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 1,
@@ -215,6 +218,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_04",
                 wGroupName = "4",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -226,6 +230,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_05",
                 wGroupName = "5",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -237,6 +242,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_06",
                 wGroupName = "6",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -249,6 +255,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_07",
                 wGroupName = "7",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 3,
@@ -261,6 +268,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_08",
                 wGroupName = "8",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -272,6 +280,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_09",
                 wGroupName = "9",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -284,6 +293,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_10",
                 wGroupName = "10",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -295,6 +305,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_11",
                 wGroupName = "11",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -306,6 +317,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Achieve",
                 wGroupType = "ForeignTourCnt",
+                wGroupCode = "ForeignTourCnt_12",
                 wGroupName = "12",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 29,
@@ -542,6 +554,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "PlaceIn",
                 wGroupType = "CurYearMthPlaceIn",
                 wGroupName = "未入場",
+                wGroupCode = "CurYearMthPlaceIn_NoPlaceIn",
                 wGroupPercent = (decimal)0.40,
                 wGroupAgentCnt = 35,
                 wGroupOtherCnt = 0,
@@ -552,6 +565,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "CurYearMthPlaceIn",
+                wGroupCode = "CurYearMthPlaceIn_YesPlaceIn",
                 wGroupName = "已入場",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 53,
@@ -566,6 +580,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "CreditPlaceIn",
+                wGroupCode = "CreditPlaceIn_NoPlaceIn",
                 wGroupName = "未入場",
                 wGroupPercent = (decimal)0.20,
                 wGroupAgentCnt = 5,
@@ -577,6 +592,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "CreditPlaceIn",
+                wGroupCode = "CreditPlaceIn_YesPlaceIn",
                 wGroupName = "已入場",
                 wGroupPercent = (decimal)0.80,
                 wGroupAgentCnt = 33,
@@ -591,6 +607,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "CashAndMarkerPlaceIn",
+                wGroupCode = "CashAndMarkerPlaceIn_Cash",
                 wGroupName = "現金",
                 wGroupPercent = (decimal)0.40,
                 wGroupAgentCnt = 16,
@@ -602,6 +619,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "CashAndMarkerPlaceIn",
+                wGroupCode = "CashAndMarkerPlaceIn_Marker",
                 wGroupName = "批額",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 23,
@@ -616,6 +634,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "TripType",
+                wGroupCode = "TripType_Walkin",
                 wGroupName = "Walkin",
                 wGroupPercent = (decimal)0.50,
                 wGroupAgentCnt = 16,
@@ -627,7 +646,8 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "TripType",
-                wGroupName = "预约",
+                wGroupCode = "TripType_Booking",
+                wGroupName = "預约",
                 wGroupPercent = (decimal)0.50,
                 wGroupAgentCnt = 16,
                 wGroupOtherCnt = 0,
@@ -641,6 +661,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInGift",
+                wGroupCode = "PlaceInGift_NoGift",
                 wGroupName = "未禮遇",
                 wGroupPercent = (decimal)0.40,
                 wGroupAgentCnt = 16,
@@ -652,6 +673,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInGift",
+                wGroupCode = "PlaceInGift_YesGift",
                 wGroupName = "已禮遇",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 23,
@@ -666,6 +688,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInRecord",
+                wGroupCode = "PlaceInRecord_MoreSixtyOne_LessNinety",
                 wGroupName = "61-90天前",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 20,
@@ -677,6 +700,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInRecord",
+                wGroupCode = "PlaceInRecord_Flow",
                 wGroupName = "流失",
                 wGroupPercent = (decimal)0.60,
                 wGroupAgentCnt = 5,
@@ -689,6 +713,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInRecord",
+                wGroupCode = "PlaceInRecord_CurMth",
                 wGroupName = "本月",
                 wGroupPercent = (decimal)0.45,
                 wGroupAgentCnt = 39,
@@ -701,6 +726,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "PlaceIn",
                 wGroupType = "PlaceInRecord",
+                wGroupCode = "PlaceInRecord_MoreThirtyOne_LessSixty",
                 wGroupName = "31-60天前",
                 wGroupPercent = (decimal)0.20,
                 wGroupAgentCnt = 17,
@@ -717,6 +743,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "Credit",
+                wGroupCode = "Credit_NoCredit",
                 wGroupName = "無批額",
                 wGroupPercent = (decimal)0.35,
                 wGroupAgentCnt = 19,
@@ -728,6 +755,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "Credit",
+                wGroupCode = "Credit_YesCredit_YesUse",
                 wGroupName = "有批額,已使用",
                 wGroupPercent = (decimal)0.35,
                 wGroupAgentCnt = 19,
@@ -740,6 +768,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "Credit",
+                wGroupCode = "Credit_YesCredit_NoUse",
                 wGroupName = "有批額,未使用",
                 wGroupPercent = (decimal)0.3,
                 wGroupAgentCnt = 15,
@@ -754,6 +783,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "Overdue",
+                wGroupCode = "Overdue_NoOverdue",
                 wGroupName = "未過期",
                 wGroupPercent = (decimal)0.1,
                 wGroupAgentCnt = 5,
@@ -765,6 +795,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "Overdue",
+                wGroupCode = "Overdue_YesOverdue",
                 wGroupName = "已過期",
                 wGroupPercent = (decimal)0.9,
                 wGroupAgentCnt = 48,
@@ -779,6 +810,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "DayPass",
+                wGroupCode = "DayPass_NoOverdue",
                 wGroupName = "無過期",
                 wGroupPercent = (decimal)0.7,
                 wGroupAgentCnt = 2,
@@ -790,6 +822,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "DayPass",
+                wGroupCode = "DayPass_MoreOne_LessThirty",
                 wGroupName = "1-30天",
                 wGroupPercent = (decimal)0.29,
                 wGroupAgentCnt = 12,
@@ -801,6 +834,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "DayPass",
+                wGroupCode = "DayPass_MoreThirtyOne_LessSixty",
                 wGroupName = "31-60天",
                 wGroupPercent = (decimal)0.14,
                 wGroupAgentCnt = 5,
@@ -812,6 +846,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "DayPass",
+                wGroupCode = "DayPass_MoreSixtyOne_LessHundred",
                 wGroupName = "61-100天",
                 wGroupPercent = (decimal)0.2,
                 wGroupAgentCnt = 8,
@@ -823,6 +858,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "DayPass",
+                wGroupCode = "DayPass_MoreHundred",
                 wGroupName = "100天+",
                 wGroupPercent = (decimal)0.3,
                 wGroupAgentCnt = 13,
@@ -839,6 +875,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "RollingRatio",
+                wGroupCode = "RollingRatio_MoreZero_LessThree",
                 wGroupName = "0-3倍",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 10,
@@ -850,6 +887,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "RollingRatio",
+                wGroupCode = "RollingRatio_MoreThree_LessSix",
                 wGroupName = "3-6倍",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 7,
@@ -861,6 +899,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "RollingRatio",
+                wGroupCode = "RollingRatio_MoreSix_LessTen",
                 wGroupName = "6-10倍",
                 wGroupPercent = (decimal)0.16,
                 wGroupAgentCnt = 6,
@@ -872,6 +911,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "RollingRatio",
+                wGroupCode = "RollingRatio_MoreTen",
                 wGroupName = "10倍+",
                 wGroupPercent = (decimal)0.34,
                 wGroupAgentCnt = 15,
@@ -887,6 +927,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt01",
                 wGroupName = "1月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 4,
@@ -898,6 +939,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt02",
                 wGroupName = "2月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -909,6 +951,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt03",
                 wGroupName = "3月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -920,6 +963,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt04",
                 wGroupName = "4月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -931,6 +975,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt05",
                 wGroupName = "5月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -942,6 +987,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt06",
                 wGroupName = "6月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -954,6 +1000,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt07",
                 wGroupName = "7月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -966,6 +1013,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt08",
                 wGroupName = "8月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -977,6 +1025,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt09",
                 wGroupName = "9月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -989,6 +1038,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt10",
                 wGroupName = "10月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1000,6 +1050,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt11",
                 wGroupName = "11月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 3,
@@ -1011,6 +1062,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Marker",
                 wGroupType = "NewCreditAgentCnt",
+                wGroupCode = "NewCreditAgentCnt12",
                 wGroupName = "12月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -1029,6 +1081,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactAgentCnt",
+                wGroupCode = "ContactAgentCnt_NoPlaceIn_NoContact",
                 wGroupName = "未入場,沒接觸",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 23,
@@ -1040,6 +1093,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactAgentCnt",
+                wGroupCode = "ContactAgentCnt_YesContact",
                 wGroupName = "已接觸",
                 wGroupPercent = (decimal)0.34,
                 wGroupAgentCnt = 31,
@@ -1052,6 +1106,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactAgentCnt",
+                wGroupCode = "ContactAgentCnt_OverdueThirty_NoContact",
                 wGroupName = "過期30天,沒接觸",
                 wGroupPercent = (decimal)0.16,
                 wGroupAgentCnt = 14,
@@ -1064,6 +1119,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactAgentCnt",
+                wGroupCode = "ContactAgentCnt_YesPlaceIn_NoContact",
                 wGroupName = "已入場,沒接觸",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 20,
@@ -1078,6 +1134,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_ENTRY",
                 wGroupName = "入場接觸",
                 wGroupPercent = (decimal)0.27,
                 wGroupAgentCnt = 8,
@@ -1089,6 +1146,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_DIGITAL",
                 wGroupName = "數碼通訊",
                 wGroupPercent = (decimal)0.6,
                 wGroupAgentCnt = 3,
@@ -1101,6 +1159,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_DINNER",
                 wGroupName = "飯局",
                 wGroupPercent = (decimal)0.5,
                 wGroupAgentCnt = 2,
@@ -1113,6 +1172,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_PHONE",
                 wGroupName = "致電",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 7,
@@ -1126,6 +1186,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_ENTERTAIN",
                 wGroupName = "應酬",
                 wGroupPercent = (decimal)0.16,
                 wGroupAgentCnt = 5,
@@ -1138,6 +1199,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeAgentCnt",
+                wGroupCode = "ContactTypeAgentCnt_MEETING",
                 wGroupName = "約見",
                 wGroupPercent = (decimal)0.23,
                 wGroupAgentCnt = 7,
@@ -1152,6 +1214,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_Advice",
                 wGroupName = "需求",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 4,
@@ -1163,6 +1226,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_Complaint",
                 wGroupName = "投訴",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1174,6 +1238,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_Participant",
                 wGroupName = "約見",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 5,
@@ -1185,6 +1250,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_DinnerParty",
                 wGroupName = "飯局",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 1,
@@ -1196,6 +1262,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_Overdue_Marker",
                 wGroupName = "過期M",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 6,
@@ -1207,6 +1274,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "ContactTypeCnt",
+                wGroupCode = "ContactTypeCnt_BreakRecord",
                 wGroupName = "突破記錄",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1222,6 +1290,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_01",
                 wGroupName = "1月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 4,
@@ -1233,6 +1302,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_02",
                 wGroupName = "2月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 3,
@@ -1244,6 +1314,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_03",
                 wGroupName = "3月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1255,6 +1326,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_04",
                 wGroupName = "4月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1266,6 +1338,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_05",
                 wGroupName = "5月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 3,
@@ -1277,6 +1350,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_06",
                 wGroupName = "6月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 5,
@@ -1289,6 +1363,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_07",
                 wGroupName = "7月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 6,
@@ -1301,6 +1376,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_08",
                 wGroupName = "8月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 5,
@@ -1312,6 +1388,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_09",
                 wGroupName = "9月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 6,
@@ -1324,6 +1401,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_10",
                 wGroupName = "10月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1335,6 +1413,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_11",
                 wGroupName = "11月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 2,
@@ -1346,6 +1425,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "Contact",
                 wGroupType = "AgentComplaintCnt",
+                wGroupCode = "AgentComplaintCnt_12",
                 wGroupName = "12月",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 7,

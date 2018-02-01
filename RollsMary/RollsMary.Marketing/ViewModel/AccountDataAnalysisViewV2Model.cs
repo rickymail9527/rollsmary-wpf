@@ -1383,13 +1383,13 @@ namespace RollsMary.Marketing.ViewModel {
                 case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_YESPLACEIN":
                     _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_YesPlaceIn;
                     break;
-                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_NOTPLACEIN":
+                case "CurYearMthPlaceIn_CURYEARMTHPLACEIN_NOPLACEIN":
                     _rtn = Lang.txtMDFilter_CurYearMthPlaceIn_NoPlaceIn;
                     break;
                 case "CreditPlaceIn_CREDITPLACEIN_YESPLACEIN":
                     _rtn = Lang.txtMDFilter_CreditPlaceIn_YesPlaceIn;
                     break;
-                case "CreditPlaceIn_CREDITPLACEIN_NOTPLACEIN":
+                case "CreditPlaceIn_CREDITPLACEIN_NOPLACEIN":
                     _rtn = Lang.txtMDFilter_CreditPlaceIn_NoPlaceIn;
                     break;
                 case "CashAndMarkerPlaceIn_CASHANDMARKERPLACEIN_MARKER":
@@ -1428,7 +1428,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "Credit_CREDIT_YESCREDIT_NOUSE":
                     _rtn = Lang.txtMDFilter_Credit_YesCredit_NoUse;
                     break;
-                case "Credit_CREDIT_YESCREDIT_NOCREDIT":
+                case "Credit_CREDIT_NOCREDIT":
                     _rtn = Lang.txtMDFilter_Credit_NoCredit;
                     break;
                 case "Overdue_OVERDUE_YESOVERDUE":
@@ -1527,22 +1527,22 @@ namespace RollsMary.Marketing.ViewModel {
                 case "ContactTypeCnt_BreakRecord":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeAgentCnt_ContactTypeCnt_BreakRecord;
                     break;
-                case "ContactTypeAgentCnt_DINNER":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_DINNER":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DINNER;
                     break;
-                case "ContactTypeAgentCnt_DITIGITAL":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_DIGITAL":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_DIGITAL;
                     break;
-                case "ContactTypeAgentCnt_ENTERTAIN":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_ENTERTAIN":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTERTAIN;
                     break;
-                case "ContactTypeAgentCnt_ENTRY":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_ENTRY":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_ENTRY;
                     break;
-                case "ContactTypeAgentCnt_MEETING":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_MEETING":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_MEETING;
                     break;
-                case "ContactTypeAgentCnt_PHONE":
+                case "ContactTypeAgentCnt_CONTACTTYPEAGENTCNT_PHONE":
                     _rtn = Lang.txtMDChartGroupType_ContactTypeCnt_PHONE;
                     break;
                 case "AGENTCOMPLAINTCNT_01":
@@ -1688,6 +1688,12 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "DinnerCurMthWinLossNRollingRank_N":
                     _rtn = Lang.txtCurMthWinLossNRollingRank_N;
+                    break;
+                case "NewCreditAgentUsage_NEWCREDITAGENT_NOTUSED":
+                    _rtn = Lang.txtNewCreditAgentUsage_NotUsed;
+                    break;
+                case "NewCreditAgentUsage_NEWCREDITAGENT_USED":
+                    _rtn = Lang.txtNewCreditAgentUsage_Used;
                     break;
 
                 default:

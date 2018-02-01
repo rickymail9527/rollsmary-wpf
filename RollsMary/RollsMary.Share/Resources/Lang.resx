@@ -25632,5 +25632,11 @@
   </data>
   <data name="typeRMDMANAGEKPIRPT_Report" xml:space="preserve">
     <value>MD KPI管理報表</value>
-  </data>  
+  </data>
+  <data name="txtNewCreditAgentUsage_NotUsed" xml:space="preserve">
+    <value>新增批額使用狀況 - 未使用</value>
+  </data>
+  <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
+    <value>新增批額使用狀況 - 已用</value>
+  </data>
 </root>
