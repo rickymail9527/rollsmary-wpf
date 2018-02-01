@@ -1210,7 +1210,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             bool _rtn = false;
             //base.UpdateUserRid
 
-            if (this.GetAgentFollowMD_ByAgentCodeInLst.Where(x => x.wUsrRid == base.UpdateUserRid).Any()) _rtn = true;
+            if (this.GetAgentFollowMD_ByAgentCodeInLst.Where(x => x.wUsrRid == base.UpdateUserRid).Any() || SelectedMDType == "A") _rtn = true;
 
             return _rtn;
 
