@@ -1854,7 +1854,8 @@ namespace RollsMary.Marketing.ViewModel {
             ResetUI();
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE")
                 CleanupChart();
-
+            //Clear Agent List Filter
+            UCMDAgentListVM.AgentListStr = string.Empty;
             switch (pParam.ToString()) {
                 case "MAINCHART":
                     UsrRID = OriginalUsrRID;
