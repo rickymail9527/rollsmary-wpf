@@ -55,6 +55,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _LeaderName; }
             set { Set(() => LeaderName, ref _LeaderName, value); }
         }
+
+        private string _TeamName;
+        public string TeamName {
+            get { return _TeamName; }
+            set { Set(() => TeamName, ref _TeamName, value); }
+        }
+
         private int _TotalAgentCnt;
         public int TotalAgentCnt {
             get { return _TotalAgentCnt; }
@@ -924,6 +931,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 var userInfoLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_UserInfoAsync(_rt);
                 UserName = userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.UserName.ToString()).Select(x => x.wGroupName).FirstOrDefault();
                 LeaderName = userInfoLst.wLst.Where(x => x.wGroupType == "LeaderName").Select(x => x.wGroupName).FirstOrDefault();
+                TeamName = userInfoLst.wLst.Where(x => x.wGroupType == "TeamName").Select(x => x.wGroupName).FirstOrDefault();
                 TotalAgentCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
                 ActiveCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ActiveCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
                 BlackListCnt = (int)(userInfoLst.wLst.Where(x => x.wGroupType == MDTopAccountType.BlackListCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
