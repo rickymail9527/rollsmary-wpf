@@ -33,6 +33,7 @@
 
             <sys:Boolean x:Key="Boolean_False">False</sys:Boolean>
             <sys:Boolean x:Key="Boolean_True">True</sys:Boolean>
+            <sys:Decimal x:Key="Decimal_0">0</sys:Decimal>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
@@ -945,9 +946,29 @@
                                                                             </StackPanel>
                                                                             <StackPanel Margin="0,2" Orientation="Horizontal">
                                                                                 <Border
-                                                                                    Background="#FFD74153"
+                                                                                    Name="RollingPercent"
+                                                                                    Background="{StaticResource Faded_Red}"
                                                                                     Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
                                                                                     CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                                                                    <i:Interaction.Triggers>
+                                                                                        <i:EventTrigger EventName="Loaded">
+                                                                                            <i:Interaction.Behaviors>
+                                                                                                <ei:ConditionBehavior>
+                                                                                                    <ei:ConditionalExpression ForwardChaining="And">
+                                                                                                        <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                                                        <ei:ComparisonCondition LeftOperand="{StaticResource Decimal_0}" Operator="GreaterThan" RightOperand="{Binding RollingPercent}"/>
+                                                                                                    </ei:ConditionalExpression>
+                                                                                                </ei:ConditionBehavior>
+                                                                                            </i:Interaction.Behaviors>
+                                                                                            <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Green}"/>
+                                                                                        </i:EventTrigger>
+                                                                                        <ei:DataTrigger Binding="{StaticResource Decimal_0}" Comparison="GreaterThan" Value="{Binding RollingPercent}">
+                                                                                            <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Green}"/>
+                                                                                        </ei:DataTrigger>
+                                                                                        <ei:DataTrigger Binding="{StaticResource Decimal_0}" Comparison="LessThanOrEqual" Value="{Binding RollingPercent}">
+                                                                                            <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Red}"/>
+                                                                                        </ei:DataTrigger>
+                                                                                    </i:Interaction.Triggers>
                                                                                     <TextBlock
                                                                                         Padding="4"
                                                                                         Foreground="White"
@@ -957,8 +978,8 @@
                                                                                 </Border>
                                                                                 <TextBlock
                                                                                     Padding="4,0,0,0"
-                                                                                    Foreground="#FFD74153"
                                                                                     VerticalAlignment="Center"
+                                                                                    Foreground="{Binding ElementName=RollingPercent, Path=Background}"
                                                                                     Text="{Binding RollingPercent, StringFormat={}{0:0.##%}}" />
                                                                             </StackPanel>
                                                                         </StackPanel>
