@@ -1310,11 +1310,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pDate) {
+        public List<GetIOUNewCreditDayUpdateHistoryResult> GetIOUNewCreditDayUpdateHistory(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pDirectCreditAcc, string pChangedPromoDay) {
             try {
                 List<GetIOUNewCreditDayUpdateHistoryResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pDate).ToList();
+                    _return = _db.GetIOUNewCreditDayUpdateHistory(pAgentCodeIn, pFDate, pTDate, pDirectCreditAcc, pChangedPromoDay).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
