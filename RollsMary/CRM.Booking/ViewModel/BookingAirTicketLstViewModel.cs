@@ -377,6 +377,8 @@ namespace CRM.Booking.ViewModel {
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            // 此處要先設置為空再Update，否則更新不了ListView
+            VisibleCustomColumn = null;
             VisibleCustomColumn = sender as Option;
         }
 
