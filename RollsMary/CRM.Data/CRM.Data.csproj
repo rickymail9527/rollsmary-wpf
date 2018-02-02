@@ -158,6 +158,8 @@
     <Compile Include="Extend\Booking\GetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\SetHotelBookingRequestResult.cs" />
     <Compile Include="Extend\Booking\SetTravelAgencyInvoiceResult.cs" />
+    <Compile Include="Extend\Inventory\GetPurchaseDtlResult.cs" />
+    <Compile Include="Extend\Inventory\GetPurchaseResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockAdjustmentItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />

@@ -1045,7 +1045,7 @@ namespace CRM.Booking.ViewModel {
                     __oldBookingResult.wTravePkgRid = ActionBookingTravelPkgResultData.pBookingTravelPackageResult.RowID;
                     //StatusName = "In Progress";
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     EnablePickUpServiceFieldsForTravelPkg();
 
                     BookingPickUpResultData = (ParamIn.bData as GetBookingPickUpResult);
@@ -1097,7 +1097,7 @@ namespace CRM.Booking.ViewModel {
                 //StatusName = "In Progress";
                 KeepPickUpOldValues();
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 GetBookingPickUpRp _rp = __repository.GetBookingPickUp(new GetBookingPickUpRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0) {
                     ParamIn.bData = BookingPickUpResultData = _rp.wLst.FirstOrDefault();

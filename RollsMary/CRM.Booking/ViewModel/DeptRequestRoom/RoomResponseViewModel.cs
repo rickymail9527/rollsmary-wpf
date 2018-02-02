@@ -277,7 +277,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.RollingLst.Foreach(item => {
                         var result = rp.wLst.FirstOrDefault(x => x.wYearMonth == item.Date.ToString("yyyyMM"));
                         if (result != null) {
-                            item.RollingSummary = result.wRollingHKD ?? 0;
+                            item.RollingSummary = (result.wRollingHKD ?? 0) / 10000; // 單位【萬】
                             item.RollingPercent = result.wWinLossRatio ?? 0;
                         }
                     });

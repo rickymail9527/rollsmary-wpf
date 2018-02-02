@@ -3481,7 +3481,7 @@ namespace CRM.Other.OtherService {
         private string wPaymentStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wPaymentTimeField;
+        private System.Nullable<System.DateTime> wPaymentTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
@@ -3641,7 +3641,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wPaymentTime {
+        public System.Nullable<System.DateTime> wPaymentTime {
             get {
                 return this.wPaymentTimeField;
             }
@@ -7468,7 +7468,7 @@ namespace CRM.Other.OtherService {
         private string wPaymentStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wPaymentTimeField;
+        private System.Nullable<System.DateTime> wPaymentTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wPointField;
@@ -7628,7 +7628,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wPaymentTime {
+        public System.Nullable<System.DateTime> wPaymentTime {
             get {
                 return this.wPaymentTimeField;
             }

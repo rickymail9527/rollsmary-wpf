@@ -1208,7 +1208,7 @@ namespace CRM.Booking.ViewModel {
                     KeepOldBookingObj();
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     // Get Booking Visa Object when comes from voucher
                     //Rewrite: The Loading Part is totally rubbish & no hope
                     long _bookingRid = (ParamIn.bData is GetBookingFerryResult) ? (ParamIn.bData as GetBookingFerryResult).wBookingRid : ParamIn.bRowID;

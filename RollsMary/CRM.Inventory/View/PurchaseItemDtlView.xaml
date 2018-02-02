@@ -248,7 +248,7 @@
                                                 Width="160"
                                                 Margin="5,0,0,0"
                                                 Style="{StaticResource TextBoxStyle}"
-                                                Text="{Binding PurchaseDtlResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                                                Text="{Binding PurchaseDtlResultData.wValidDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
                                             <i:Interaction.Behaviors>
                                                 <basebehav:ClickSelectAllBehavior />
                                             </i:Interaction.Behaviors>
@@ -329,8 +329,8 @@
                                                     </GridViewColumn>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wSerialNo}" Header="{x:Static lang:Lang.wSerialNo}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
-                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>

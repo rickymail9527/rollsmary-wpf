@@ -680,7 +680,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     ////暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     var existingData = __repository.GetBookingRestaurant(new GetBookingRestaurantRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }).wLst.FirstOrDefault();
 
                     // Load data from the data featched from the database.

@@ -999,7 +999,7 @@ namespace CRM.Booking.ViewModel {
                 BookingTourResultData.wEndtDt = RollsMary.Share.Utils.Now;
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 //暂时隐藏
-                IsShowCopy = Visibility.Visible;
+                //IsShowCopy = Visibility.Visible;
                 GetBookingTourGuideRp _trp = __repository.GetBookingTourGuide(new GetBookingTourGuideRt() { pBookingRid = ParamIn.bRowID, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_trp.msg.Equals("OK") && _trp.wRecordCount > 0) {
                     ParamIn.bData = _trp.wLst.FirstOrDefault();
