@@ -1088,7 +1088,7 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AccountMainStructureV2_Active_CREDIT_BOSS_SPECIAL_CREDIT_ACTIVE":
                     _rtn = Lang.txtAgentList_Boss_Special_Credit_Active;
                     break;
-                case "AccountMainStructureV2_Active_BOSS_SPECIALCREDIT_INACTIVE":
+                case "AccountMainStructureV2_Active_BOSS_SPECIAL_CREDIT_INACTIVE":
                     _rtn = Lang.txtAgentList_Boss_Special_Credit_InActive;
                     break;
                 case "AccountMainStructureV2_Active_BOSS_SPECIAL_NOCREDIT_ACTIVE":
@@ -1272,11 +1272,20 @@ namespace RollsMary.Marketing.ViewModel {
                 case "Area_FOREIGN":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtForeign;
                     break;
-                case "Area_PHILIPINES":
+                case "Area_PHILIPPINES":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtPhilippines;
                     break;
                 case "Area_MANILA":
                     _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtManila;
+                    break;
+                case "Area_KOREA":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtKorea;
+                    break;
+                case "Area_AUSTRALIA":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtAustralia;
+                    break;
+                case "Area_VIETNAM":
+                    _rtn = Lang.txtMDChartGroupType_Area + "-" + Lang.txtVietnam;
                     break;
                 case "Product_PRODUCT_ROLLING_A":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtChipTypeA;
