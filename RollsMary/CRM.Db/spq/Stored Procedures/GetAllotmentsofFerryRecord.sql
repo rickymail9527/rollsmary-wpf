@@ -105,12 +105,11 @@ AS
                                       OR v.SelectionItem IS NOT NULL
                                     )
                                 AND ( @pInitialsTkt = ''
-                                      OR ( @pInitialsTkt = afr.wInitialsTkt
-                                           AND ( @pTicketType = ''
-                                                 OR @pTicketType = afr.wTicketType
-                                               )
-                                         )
+                                      OR @pInitialsTkt = afr.wInitialsTkt
                                     )
+                                AND ( @pTicketType = ''
+                                      OR @pTicketType = afr.wTicketType
+                                     )
                                 AND ( @pRouteRid = 0
                                       OR @pRouteRid = afr.wRouteRid
                                     )

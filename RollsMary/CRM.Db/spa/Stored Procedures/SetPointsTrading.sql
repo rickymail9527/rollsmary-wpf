@@ -49,7 +49,23 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('ePointsTrading', '', 'Y', '', '', '')			
-			RowID BIGINT, wRequestDt DATETIME2, wTargetExpiryDate DATE, wTargetAmt NUMERIC(18,4), wTargetDiscountRatio NUMERIC(18,4), wAmtDone NUMERIC(18,4), wAgentCodeIn VARCHAR(14), wPointsType VARCHAR(30), wTradingType VARCHAR(30), wTradingStatus VARCHAR(30), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			RowID BIGINT, 
+            wRequestDt DATETIME2, 
+            wTargetExpiryDate DATE, 
+            wTargetAmt NUMERIC(18,4), 
+            wTargetDiscountRatio NUMERIC(18,4), 
+            wAmtDone NUMERIC(18,4), 
+            wAgentCodeIn VARCHAR(14), 
+            wPointsType VARCHAR(30), 
+            wTradingType VARCHAR(30), 
+            wTradingStatus VARCHAR(30), 
+            wStatus CHAR(1), 
+            wCrtDt DATETIME2, 
+            wCrtBy BIGINT, 
+            wUpdDt DATETIME2, 
+            wUpdBy BIGINT,
+            wOutstandAmt NUMERIC(18, 4),
+            wFollowStaffRid BIGINT
 		);
 	    
         BEGIN TRY		    
@@ -92,7 +108,9 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wOutstandAmt,
+                              wFollowStaffRid
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('ePointsTrading', '', 'N', '', 'Y', 's')
@@ -110,7 +128,9 @@ AS
                                     wCrtDt = s.wCrtDt ,
                                     wCrtBy = s.wCrtBy ,
                                     wUpdDt = s.wUpdDt ,
-                                    wUpdBy = s.wUpdBy
+                                    wUpdBy = s.wUpdBy,
+                                    wOutstandAmt=s.wOutstandAmt,
+                                    wFollowStaffRid=s.wFollowStaffRid
                             FROM    #sDataSet_SetPointsTrading s;
                 END;
             ELSE
@@ -131,7 +151,9 @@ AS
                                 wCrtDt = tmp.wCrtDt ,
                                 wCrtBy = tmp.wCrtBy ,
                                 wUpdDt = tmp.wUpdDt ,
-                                wUpdBy = tmp.wUpdBy
+                                wUpdBy = tmp.wUpdBy,
+                                wOutstandAmt=tmp.wOutstandAmt,
+                                wFollowStaffRid=tmp.wFollowStaffRid
                         FROM    dbo.ePointsTrading AS d
                                 INNER JOIN #sDataSet_SetPointsTrading tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;

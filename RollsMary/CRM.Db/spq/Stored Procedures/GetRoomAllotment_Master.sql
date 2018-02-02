@@ -39,7 +39,8 @@ AS
                                         END AS wUpdByCName ,
                                         CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
-                                        END AS wCreatedByCName
+                                        END AS wCreatedByCName,
+                                        mhr.wDept
                                FROM     dbo.mAllotmentGroup mhr
                                         INNER JOIN ( SELECT DISTINCT
                                                             ALT.wHotelRid ,
@@ -94,7 +95,8 @@ AS
                                         END AS wUpdByCName ,
                                         CASE WHEN @pwLangCd = 'en-gb' THEN crusr.wName
                                              ELSE crusr.wCName
-                                        END AS wCreatedByCName
+                                        END AS wCreatedByCName,
+                                        mhr.wDept
                                FROM     dbo.mAllotmentGroup mhr
                                         INNER JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) usr ON usr.RowID = mhr.wUpdBy
                                         INNER JOIN [RollsMary].[dbo].[mUsr] (NOLOCK) crusr ON crusr.RowID = mhr.wCrtBy

@@ -526,7 +526,7 @@ BEGIN
 						INNER JOIN dbo.mLookUp al ON a.wAirline = al.wCode AND al.wType = 'AIRLINES' AND al.wLangCd = 'zh-tw'
 						INNER JOIN dbo.mAirport da ON a.wDepartureAirportRid = da.RowID
 						INNER JOIN dbo.mAirport aa ON a.wArrivalAirportRid = aa.RowID
-				WHERE	a.wTypeRid = @zBookingXXRid AND a.wType = 'AIRTICKET'
+				WHERE	a.wTypeRid = @zBookingXXRid AND a.wType = 'AIRTICKET' 
 				ORDER BY a.wLine FOR READ ONLY;
 			END;
 			ELSE
@@ -538,7 +538,7 @@ BEGIN
 						INNER JOIN dbo.mLookUp al ON a.wAirline = al.wCode AND al.wType = 'AIRLINES' AND al.wLangCd = 'zh-tw'
 						INNER JOIN dbo.mAirport da ON a.wDepartureAirportRid = da.RowID
 						INNER JOIN dbo.mAirport aa ON a.wArrivalAirportRid = aa.RowID
-				WHERE	a.wTypeRid = @sAirPassengerId AND a.wType = 'PASSENGER'
+				WHERE	a.wTypeRid = @sAirPassengerId AND a.wType = 'PASSENGER' AND a.wStatus='A'
 				ORDER BY a.wLine FOR READ ONLY;
 			END;
 

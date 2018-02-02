@@ -28,6 +28,7 @@
     [wCancelReasonCd]       VARCHAR (30)    CONSTRAINT [DF_eStockSales_wCancelReasonCd] DEFAULT ('') NOT NULL,
     [wCancelOtherReason]    NVARCHAR (200)  NOT NULL,
     [wDebitCounterRid]      BIGINT          CONSTRAINT [DF_eStockSales_wDebitCounterRid] DEFAULT ((0)) NOT NULL,
+    [wTotalCost]            NUMERIC (18, 4) DEFAULT ((0.0000)) NOT NULL,
     CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
@@ -38,4 +39,14 @@
 
 
 
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eStockSales', @level2type = N'COLUMN', @level2name = N'RowID';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'總成本', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eStockSales', @level2type = N'COLUMN', @level2name = N'wTotalCost';
 

@@ -381,7 +381,8 @@ AS
                         WHERE   ri_result.wQty < 0 )
                 BEGIN			 
                     ;
-                    THROW 50001, N'倉庫沒有足夠貨品數量', 1;
+                    SET @pErrMsg=dbo.fnGetErroMsg('2007','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 
             IF @pTestMode = 0

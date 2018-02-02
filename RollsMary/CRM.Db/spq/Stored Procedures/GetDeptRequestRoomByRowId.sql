@@ -9,6 +9,32 @@ BEGIN
 
     SET @pRowId = ISNULL(@pRowId, 0);
 
+    DECLARE @tStatusMap AS TABLE(
+        wStatus VARCHAR(20),
+        wMapValue INT
+    );
+    INSERT INTO @tStatusMap(
+        wStatus,
+        wMapValue
+    )
+    VALUES('P', 1), ('C', 2), ('RJ', 3), ('CL', 4);
+
+    WITH tRequestRoom AS (
+        SELECT
+            wDeptReqRoomRid,
+            wRequestRoomAmt = SUM(wBigBedCount + wTwinBedCount + wSetRoomCount)
+        FROM dbo.eDeptRespRoom
+        GROUP BY wDeptReqRoomRid
+    ),
+    tCompleteRoom AS (
+        SELECT
+            wDeptReqRoomRid,
+            wCompleteRoomAmt = SUM(wBigBedCount + wTwinBedCount + wSetRoomCount)
+        FROM dbo.eDeptRespRoom
+        WHERE wRepStatus = 'C'
+        GROUP BY wDeptReqRoomRid
+    )
+
     SELECT 
         dr.RowID,
         dr.wRequestNo,
@@ -38,18 +64,25 @@ BEGIN
         wUpdByName = uu.wCName,
         wAgentIdentity=(SELECT TOP(1) wAgentIdentity FROM RollsMary.dbo.fnGetAgentIdentity(dr.wAgentCodeIn)),
         wUpdByDept=CONVERT(VARCHAR(10),''),
-        wReqStatus = dp.wRepStatus
+        wReqStatus = ISNULL(NULLIF(dp.wRepStatus, 'CL'), 'P'),
+        wRequestRoomAmt = ISNULL(rr.wRequestRoomAmt, 0),
+        wCompleteRoomAmt = ISNULL(cr.wCompleteRoomAmt, 0)
 	FROM dbo.eDeptReqRoom AS dr 
     LEFT JOIN dbo.mHotel AS h ON h.RowID = dr.wHotelRid 
     LEFT JOIN dbo.mHotelRoom AS hr ON hr.RowID = dr.wRoomRid 
     LEFT JOIN RollsMary.dbo.mAgent AS a ON a.wAgentCodeIn  = dr.wAgentCodeIn
     LEFT JOIN RollsMary.dbo.mUsr AS fu ON fu.RowID = dr.wStaffFollowedRid 
     LEFT JOIN RollsMary.dbo.mUsr AS uu ON uu.RowID = dr.wUpdBy
-    LEFT JOIN ( SELECT rr.wDeptReqRoomRid ,wRepStatus,wUpdBy 
-                FROM dbo.eDeptRespRoom rr 
-				WHERE wUpdDt = ( SELECT TOP(1) MAX(wUpdDt) 
-                                    FROM dbo.eDeptRespRoom 
-                                    WHERE wDeptReqRoomRid = rr.RowID
-                                    GROUP BY wDeptReqRoomRid)) AS dp ON dp.wDeptReqRoomRid = dr.RowID
-	WHERE dr.RowID = @pRowId
+    LEFT JOIN (
+        SELECT
+            dr.wDeptReqRoomRid,
+            wRepStatus = ( SELECT TOP(1) wStatus FROM @tStatusMap WHERE wMapValue = MIN(map.wMapValue))
+        FROM dbo.eDeptRespRoom AS dr
+        LEFT JOIN @tStatusMap AS map ON dr.wRepStatus = map.wStatus
+        WHERE dr.wDeptReqRoomRid > 0 AND dr.wStatus = 'A'
+        GROUP BY dr.wDeptReqRoomRid
+    ) AS dp ON dp.wDeptReqRoomRid = dr.RowID
+    LEFT JOIN tRequestRoom AS rr ON rr.wDeptReqRoomRid = dr.RowID
+    LEFT JOIN tCompleteRoom AS cr ON cr.wDeptReqRoomRid = dr.RowID
+	WHERE dr.RowID = @pRowId AND dr.wStatus = 'A'
 END;
