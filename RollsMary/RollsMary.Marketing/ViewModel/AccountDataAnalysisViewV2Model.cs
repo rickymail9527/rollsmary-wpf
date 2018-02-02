@@ -1091,10 +1091,13 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AccountMainStructureV2_Active_BOSS_SPECIAL_CREDIT_INACTIVE":
                     _rtn = Lang.txtAgentList_Boss_Special_Credit_InActive;
                     break;
+                case "AccountMainStructureV2_Active_BOSS_SPECIAL_CREDIT_ACTIVE":
+                    _rtn = Lang.txtAgentList_Boss_Special_Credit_Active;
+                    break;
                 case "AccountMainStructureV2_Active_BOSS_SPECIAL_NOCREDIT_ACTIVE":
                     _rtn = Lang.txtAgentList_Boss_Special_NoCredit_Active;
                     break;
-                case "AccountMainStructureV2_Active_BOSS_SPECIAL_NOCREDIT_INVACTIVE":
+                case "AccountMainStructureV2_Active_BOSS_SPECIAL_NOCREDIT_INACTIVE":
                     _rtn = Lang.txtAgentList_Boss_Special_NoCredit_InActive;
                     break;
                 case "AccountMainStructureV2_Active_BLACKLIST":
