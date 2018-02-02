@@ -279,6 +279,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<GetMD_AgentDataAnalysisV2Result> _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
             int _TotalCnt = 0;
             IsPieBusy = true;
+            string _agentList = string.Empty;
+            int _agentCnt = 0;
             try {
 
                 GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeAsync(new GetMD_AgentDataAnalysis_V2Rt {
@@ -311,7 +313,28 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                     }
 
-                    PieChartList = _rtn;
+                    //All AgentGroup data with team and type
+                    PieChartList = new List<GetMD_AgentDataAnalysisV2Result>(_rtn);
+
+
+                    //Sum up AgentCnt By FirstGroupCode(type)
+                    _rtn = new List<GetMD_AgentDataAnalysisV2Result>();
+                    _u.wLst.ToList().Where(x => x.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup")).Select(x => new { x.wFirstGroupCode, x.wFirstGroupName }).Distinct().ToList().ForEach(x => {
+                        //Since AgentCnt will be duplicated by teams, so correct agent cnt should be distinct  by agent list
+                        _agentList = _u.wLst.ToList().Where(q => q.wGroupType == (this.Type == "Agent" ? "AgentGroup" : "PlayerGroup") && q.wFirstGroupCode == x.wFirstGroupCode).Select(q => q.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                        _agentCnt = _agentList.Split(',').Distinct().Count();
+                        _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                        //Group by FirstGroupCode(type)
+                        _rtn.Add(new GetMD_AgentDataAnalysisV2Result() {
+                            wGroupType = "AgentChange",
+                            wGroupCode = x.wFirstGroupCode,
+                            wGroupName = x.wFirstGroupName,
+                            wGroupAgentCnt = _agentCnt,
+                            wGroupAgentList = _agentList
+                        });
+                    });
+
                     List<ChartPieModel> _DataList = ChartDbUtil.GetChartPieDataList(_rtn, MDChartGroupType.AgentChange, MDChartGroupPercentBy.GroupAgentCnt, true);
                     UcChartPieVM.PieDataList = _DataList;
 

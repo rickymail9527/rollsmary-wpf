@@ -262,7 +262,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             get { return __agentListStr; }
             set {
                 Set(() => AgentListStr, ref __agentListStr, value);
-                UcPagerVM.PageNum = 1;
+                if(AgentListStr == "")
+                    DataSetFilter(DataSet_AgentLst_FULL, false);
+                else
+                    UcPagerVM.PageNum = 1;
+                
             }
         }
 
@@ -289,7 +293,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    DataSetFilter(DataSet_AgentLst_FULL);
+                    DataSetFilter(DataSet_AgentLst_FULL,true);
                     break;
             }
         }
@@ -402,7 +406,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 this.Sort = pData.ToString();
             }
 
-            DataSetFilter(DataSet_AgentLst_FULL);
+            DataSetFilter(DataSet_AgentLst_FULL, true);
         }
 
         private void OnDialCommand(object pRecord) {
