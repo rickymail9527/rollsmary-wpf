@@ -1758,7 +1758,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetQuickTranRequestByStaffResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _rtnList = _dc.GetQuickTranRequestByStaff(pFollowStaffId, pCompNo, pDeviceUID).ToList();
                 }
 
