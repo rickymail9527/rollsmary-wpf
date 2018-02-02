@@ -2696,6 +2696,304 @@ namespace RollsMary.Accounting.AccountingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAccountingMiscRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class SetAccountingMiscRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Accounting.AccountingService.GetAccountingMiscResult[] pLstField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscResult[] pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
+                    this.pLstField = value;
+                    this.RaisePropertyChanged("pLst");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wAccountingMiscItemRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCompNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wSortSeqField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdbyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wAccountingMiscItemRid {
+            get {
+                return this.wAccountingMiscItemRidField;
+            }
+            set {
+                if ((this.wAccountingMiscItemRidField.Equals(value) != true)) {
+                    this.wAccountingMiscItemRidField = value;
+                    this.RaisePropertyChanged("wAccountingMiscItemRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAmt {
+            get {
+                return this.wAmtField;
+            }
+            set {
+                if ((this.wAmtField.Equals(value) != true)) {
+                    this.wAmtField = value;
+                    this.RaisePropertyChanged("wAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCompName {
+            get {
+                return this.wCompNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCompNameField, value) != true)) {
+                    this.wCompNameField = value;
+                    this.RaisePropertyChanged("wCompName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wSortSeq {
+            get {
+                return this.wSortSeqField;
+            }
+            set {
+                if ((this.wSortSeqField.Equals(value) != true)) {
+                    this.wSortSeqField = value;
+                    this.RaisePropertyChanged("wSortSeq");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdby {
+            get {
+                return this.wUpdbyField;
+            }
+            set {
+                if ((this.wUpdbyField.Equals(value) != true)) {
+                    this.wUpdbyField = value;
+                    this.RaisePropertyChanged("wUpdby");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYearMth {
+            get {
+                return this.wYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
+                    this.wYearMthField = value;
+                    this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetGlCoaLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
     [System.SerializableAttribute()]
     public partial class GetGlCoaLstRt : RollsMary.Base.BaseService.BaseListRt {
@@ -2943,6 +3241,170 @@ namespace RollsMary.Accounting.AccountingService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCompExpShareListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
     [System.SerializableAttribute()]
     public partial class GetCompExpShareListRt : RollsMary.Base.BaseService.BaseListRt {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscItemRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscItemRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocationGrp {
+            get {
+                return this.pLocationGrpField;
+            }
+            set {
+                this.pLocationGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscLstRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pPageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocationGrp {
+            get {
+                return this.pLocationGrpField;
+            }
+            set {
+                this.pLocationGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageNum {
+            get {
+                return this.pPageNumField;
+            }
+            set {
+                this.pPageNumField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pPageSize {
+            get {
+                return this.pPageSizeField;
+            }
+            set {
+                this.pPageSizeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocationGrp {
+            get {
+                return this.pLocationGrpField;
+            }
+            set {
+                this.pLocationGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5949,6 +6411,493 @@ namespace RollsMary.Accounting.AccountingService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscItemRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscItemRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Accounting.AccountingService.GetAccountingMiscItemResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscItemResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscItemResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscItemResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wItemCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wItemCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wSeqNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wItemCName {
+            get {
+                return this.wItemCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wItemCNameField, value) != true)) {
+                    this.wItemCNameField = value;
+                    this.RaisePropertyChanged("wItemCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wItemCd {
+            get {
+                return this.wItemCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wItemCdField, value) != true)) {
+                    this.wItemCdField = value;
+                    this.RaisePropertyChanged("wItemCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationName {
+            get {
+                return this.wLocationNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationNameField, value) != true)) {
+                    this.wLocationNameField = value;
+                    this.RaisePropertyChanged("wLocationName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wSeqNo {
+            get {
+                return this.wSeqNoField;
+            }
+            set {
+                if ((this.wSeqNoField.Equals(value) != true)) {
+                    this.wSeqNoField = value;
+                    this.RaisePropertyChanged("wSeqNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Accounting.AccountingService.GetAccountingMiscLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCrtByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCrtDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdbyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCrtBy {
+            get {
+                return this.wCrtByField;
+            }
+            set {
+                if ((this.wCrtByField.Equals(value) != true)) {
+                    this.wCrtByField = value;
+                    this.RaisePropertyChanged("wCrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCrtByCName {
+            get {
+                return this.wCrtByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCrtByCNameField, value) != true)) {
+                    this.wCrtByCNameField = value;
+                    this.RaisePropertyChanged("wCrtByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCrtDt {
+            get {
+                return this.wCrtDtField;
+            }
+            set {
+                if ((this.wCrtDtField.Equals(value) != true)) {
+                    this.wCrtDtField = value;
+                    this.RaisePropertyChanged("wCrtDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationName {
+            get {
+                return this.wLocationNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationNameField, value) != true)) {
+                    this.wLocationNameField = value;
+                    this.RaisePropertyChanged("wLocationName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((this.wStatusField.Equals(value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdby {
+            get {
+                return this.wUpdbyField;
+            }
+            set {
+                if ((this.wUpdbyField.Equals(value) != true)) {
+                    this.wUpdbyField = value;
+                    this.RaisePropertyChanged("wUpdby");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYearMth {
+            get {
+                return this.wYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
+                    this.wYearMthField = value;
+                    this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAccountingMiscRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class GetAccountingMiscRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Accounting.AccountingService.GetAccountingMiscResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAccountingMiscRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Accounting")]
+    [System.SerializableAttribute()]
+    public partial class SetAccountingMiscRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Accounting.AccountingService.SetAccountingMiscResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Accounting.AccountingService.SetAccountingMiscResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAccountingMiscResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext")]
+    [System.SerializableAttribute()]
+    public partial class SetAccountingMiscResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="AccountingService.IAccountingService")]
     public interface IAccountingService {
@@ -6144,6 +7093,30 @@ namespace RollsMary.Accounting.AccountingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/SetCompExpShare", ReplyAction="http://tempuri.org/IAccountingService/SetCompExpShareResponse")]
         System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.OnlyMsgRp> SetCompExpShareAsync(RollsMary.Accounting.AccountingService.SetCompExpShareRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMiscItem", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscItemResponse")]
+        RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp GetAccountingMiscItem(RollsMary.Accounting.AccountingService.GetAccountingMiscItemRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMiscItem", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscItemResponse")]
+        System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp> GetAccountingMiscItemAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscItemRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMiscLst", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscLstResponse")]
+        RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp GetAccountingMiscLst(RollsMary.Accounting.AccountingService.GetAccountingMiscLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMiscLst", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp> GetAccountingMiscLstAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMisc", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscResponse")]
+        RollsMary.Accounting.AccountingService.GetAccountingMiscRp GetAccountingMisc(RollsMary.Accounting.AccountingService.GetAccountingMiscRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/GetAccountingMisc", ReplyAction="http://tempuri.org/IAccountingService/GetAccountingMiscResponse")]
+        System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscRp> GetAccountingMiscAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/SetAccountingMisc", ReplyAction="http://tempuri.org/IAccountingService/SetAccountingMiscResponse")]
+        RollsMary.Accounting.AccountingService.SetAccountingMiscRp SetAccountingMisc(RollsMary.Accounting.AccountingService.SetAccountingMiscRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountingService/SetAccountingMisc", ReplyAction="http://tempuri.org/IAccountingService/SetAccountingMiscResponse")]
+        System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.SetAccountingMiscRp> SetAccountingMiscAsync(RollsMary.Accounting.AccountingService.SetAccountingMiscRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6427,6 +7400,38 @@ namespace RollsMary.Accounting.AccountingService {
         
         public System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.OnlyMsgRp> SetCompExpShareAsync(RollsMary.Accounting.AccountingService.SetCompExpShareRt rt) {
             return base.Channel.SetCompExpShareAsync(rt);
+        }
+        
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp GetAccountingMiscItem(RollsMary.Accounting.AccountingService.GetAccountingMiscItemRt pRt) {
+            return base.Channel.GetAccountingMiscItem(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp> GetAccountingMiscItemAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscItemRt pRt) {
+            return base.Channel.GetAccountingMiscItemAsync(pRt);
+        }
+        
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp GetAccountingMiscLst(RollsMary.Accounting.AccountingService.GetAccountingMiscLstRt pRt) {
+            return base.Channel.GetAccountingMiscLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp> GetAccountingMiscLstAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscLstRt pRt) {
+            return base.Channel.GetAccountingMiscLstAsync(pRt);
+        }
+        
+        public RollsMary.Accounting.AccountingService.GetAccountingMiscRp GetAccountingMisc(RollsMary.Accounting.AccountingService.GetAccountingMiscRt pRt) {
+            return base.Channel.GetAccountingMisc(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.GetAccountingMiscRp> GetAccountingMiscAsync(RollsMary.Accounting.AccountingService.GetAccountingMiscRt pRt) {
+            return base.Channel.GetAccountingMiscAsync(pRt);
+        }
+        
+        public RollsMary.Accounting.AccountingService.SetAccountingMiscRp SetAccountingMisc(RollsMary.Accounting.AccountingService.SetAccountingMiscRt pRt) {
+            return base.Channel.SetAccountingMisc(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Accounting.AccountingService.SetAccountingMiscRp> SetAccountingMiscAsync(RollsMary.Accounting.AccountingService.SetAccountingMiscRt pRt) {
+            return base.Channel.SetAccountingMiscAsync(pRt);
         }
     }
 }

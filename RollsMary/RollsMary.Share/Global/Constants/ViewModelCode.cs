@@ -678,6 +678,9 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        public const string MISCLST = "MISCLST";
+        public const string MISCDTL = "MISCDTL";
+
         //目標轉碼數
         public const string TARGETROLLINGLST = "TARGETROLLINGLST";
         public const string TARGETROLLINGDTL = "TARGETROLLINGDTL";

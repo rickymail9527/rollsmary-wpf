@@ -359,7 +359,7 @@ namespace RollsMary.Accounting.Service {
                 }
             }
             return _rtn;
-        } 
+        }
 
         public async Task<SetBaseRp> SetGlDept(SetGlDeptRt pRt) {
             SetBaseRp _rtn = new SetBaseRp();
@@ -431,6 +431,89 @@ namespace RollsMary.Accounting.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetVouDtlListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingMiscItemRp> GetAccountingMiscItemAsync(GetAccountingMiscItemRt pRt) {
+            GetAccountingMiscItemRp _rtn = new GetAccountingMiscItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt) {
+            GetAccountingMiscItemRp _rtn = new GetAccountingMiscItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscItem(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingMiscLstRp> GetAccountingMiscLstAsync(GetAccountingMiscLstRt pRt) {
+            GetAccountingMiscLstRp _rtn = new GetAccountingMiscLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt) {
+            GetAccountingMiscLstRp _rtn = new GetAccountingMiscLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt) {
+            GetAccountingMiscRp _rtn = new GetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMisc(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingMiscRp> GetAccountingMiscAsync(GetAccountingMiscRt pRt) {
+            GetAccountingMiscRp _rtn = new GetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt SetAccountingMiscRt) {
+            SetAccountingMiscRp _rtn = new SetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingMisc(SetAccountingMiscRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

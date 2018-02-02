@@ -56384,6 +56384,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會計什項記錄.
+        /// </summary>
+        public static string typeMISCDTL_Core {
+            get {
+                return ResourceManager.GetString("typeMISCDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會計什項管理.
+        /// </summary>
+        public static string typeMISCLST_Core {
+            get {
+                return ResourceManager.GetString("typeMISCLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 帳房櫃檯廣告圖片管理.
         /// </summary>
         public static string typeMONITORPHOTODTL_Core {

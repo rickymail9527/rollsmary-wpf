@@ -1,0 +1,292 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Accounting.AccountingService;
+using RollsMary.Accounting.Service;
+using RollsMary.Accounting.View;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
+
+namespace RollsMary.Accounting.ViewModel {
+    public class MiscLstViewModel : ViewModelBase {
+        public override void Cleanup() {
+            if (_spvm != null) {
+                _spvm.Cleanup();
+            }
+
+            if (_UcPagerVM != null) {
+                _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                _UcPagerVM.Cleanup();
+            }
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MiscLstViewModel>(TypeKey);
+        }
+
+        #region properties
+
+        private IAccountingRepository __repository = new AccountingRepository();
+
+        #endregion
+
+        #region public function
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.MISCLST;
+            TitleName = Lang.typeMISCLST_Core;
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            //LoadData();
+
+            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+            } else {
+                _spvm.UcList1VM.SelectedValue = "";
+            }
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Preload();
+        }
+
+        public override bool Before_SearchCommand() {
+            SearchStr = _spvm.GetSearchStr();
+            return base.Before_SearchCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            UcPagerVM.PageNum = 1;
+            LoadData();
+            base.Run_SearchCommand();
+        }
+
+        public override void Run_ResetCommand() {
+            if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
+                _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
+            } else {
+                _spvm.UcList1VM.SelectedValue = "";
+            }
+            _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Run_ResetCommand();
+        }
+        public override bool Before_AddCommand() {
+            if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
+                return false;
+            }
+            return base.Before_AddCommand();
+        }
+        public override void Run_AddCommand() {
+            GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
+            _result.wLocationGrp = _spvm.UcList1VM.SelectedValue;
+            _result.wYearMth = _spvm.UcDateVM.wYearMth;
+
+            // CreatePopup(typeof(MiscDtlView), "", new ModelBase() { bActionType = ActionType.INSERT, bData = _result }, true, ActionType.INSERT);
+            ModelBase _param = new ModelBase();
+            _param.bActionType = ActionType.INSERT;
+            _param.bData = _result;
+            CreatePageMiscDtl(_param);
+            base.Run_AddCommand();
+        }
+
+        private void CreatePageMiscDtl(ModelBase pParam) {
+            CreatePage(typeof(MiscDtlView).Module.Name, typeof(MiscDtlView).FullName, "MISCDTL", pParam, pParam.bActionType);
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            ActionType _actionType = (ActionType)Enum.Parse(typeof(ActionType), pActionType);
+            switch (_actionType) {
+                case ActionType.EDIT:
+                    //CreatePopup(typeof(MiscDtlView), "", pParam, true, ActionType.INSERT);
+                    GetAccountingMiscLstResult _result = new GetAccountingMiscLstResult();
+                    _result = (GetAccountingMiscLstResult)pParam.bData;
+
+                    ModelBase _param = new ModelBase();
+                    _param.bActionType = ActionType.EDIT;
+                    _param.bData = _result;
+                    CreatePageMiscDtl(_param);
+
+                    break;
+                default:
+                    break;
+            }
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        #endregion public function
+
+        #region getter and setter
+
+        private SearchPanelViewModel _spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (_spvm == null) {
+                    _spvm = new SearchPanelViewModel(this.FunctionCd);
+                    _spvm.SearchPanelModel = new List<SearchPanelModel>();
+
+                    LoadLocation();
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pUcList_ItemListName = Lang.wLocation, pVisibility = true, pSeq = 1, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = LocationLst.ToList(), pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single, pUcList_ShowType = UcListShowType.ComboBox });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pDateIsShowYearMth = true, pDateIsShowDate = false, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                }
+                return _spvm;
+            }
+        }
+
+        private UcPagerViewModel _UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+
+
+        private ObservableCollection<GetAccountingMiscLstResult> _MiscLst;
+        public ObservableCollection<GetAccountingMiscLstResult> MiscLst {
+            get {
+                return _MiscLst;
+            }
+            set {
+                Set(() => MiscLst, ref _MiscLst, value);
+            }
+        }
+
+        private ObservableCollection<GetAccountingMiscItemResult> _MiscItemLst;
+        public ObservableCollection<GetAccountingMiscItemResult> MiscItemLst {
+            get {
+                return _MiscItemLst;
+            }
+            set {
+                Set(() => MiscItemLst, ref _MiscItemLst, value);
+            }
+        }
+
+        private ObservableCollection<Option> __locationLst;
+        public ObservableCollection<Option> LocationLst {
+            get { return this.__locationLst; }
+            set {
+                Set(() => LocationLst, ref __locationLst, value);
+                RaisePropertyChanged("LocationLst");
+            }
+        }
+        #endregion
+
+        #region icommand
+
+        private ICommand _EditCommand;
+        public ICommand EditCommand {
+            get {
+                if (_EditCommand == null) {
+                    _EditCommand = new RelayCommand<GetAccountingMiscLstResult>(OnEditData);
+                }
+                return _EditCommand;
+            }
+        }
+
+        #endregion icommand
+
+        #region private function
+
+        private async void LoadData() {
+            IsBusy = true;
+            try {
+                GetAccountingMiscLstRt _rt = new GetAccountingMiscLstRt {
+                    pLocationGrp = _spvm.UcList1VM.SelectedValue,
+                    pYearMth = _spvm.UcDateVM.wYearMth,
+                    pStatus = 'A',
+                    pPageNum = _UcPagerVM.PageNum,
+                    pPageSize = _UcPagerVM.PageSize
+                };
+
+                GetAccountingMiscLstRp _u = await __repository.GetAccountingMiscLstAsync(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        MiscLst = new ObservableCollection<GetAccountingMiscLstResult>(_u.wLst);
+                        _UcPagerVM.RecordCount = _u.wLst.Select(x => x.wRecordCount).FirstOrDefault() ?? 0;
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        if (MiscLst != null) {
+                            MiscLst.Clear();
+                        }
+                        _UcPagerVM.RecordCount = 0;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    if (MiscLst != null) {
+                        MiscLst.Clear();
+                    }
+                    _UcPagerVM.RecordCount = 0;
+                }
+
+            } finally {
+                IsBusy = false;
+            }
+        }
+        private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    LoadData();
+                    break;
+            }
+        }
+
+        private void OnEditData(GetAccountingMiscLstResult obj) {
+            Check_ActionCodeProcess(ActionType.EDIT.ToString(), new ModelBase { bData = obj });
+        }
+
+        private void LoadLocation() {
+            IsBusy = true;
+            try {
+                LocationLst = new ObservableCollection<Option>();
+                LocationLst.Add(new Option { Title = Lang.txtAll, Key = "" });
+
+                MiscItemLst = new ObservableCollection<GetAccountingMiscItemResult>();
+
+                GetAccountingMiscItemRp _u = __repository.GetAccountingMiscItem(new GetAccountingMiscItemRt { pLocationGrp = "", pYearMth = "", pStatus = 'A' });
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        MiscItemLst = new ObservableCollection<GetAccountingMiscItemResult>(_u.wLst);
+
+                        var _grpLst = MiscItemLst.GroupBy(x => new { x.wLocationName, x.wLocationGrp })
+                                .Select(cl => new {
+                                    wLocationName = cl.First().wLocationName,
+                                    wLocationGrp = cl.First().wLocationGrp
+                                }).ToList();
+
+                        foreach (var _rec in _grpLst) {
+                            LocationLst.Add(new Option { Title = _rec.wLocationName, Key = _rec.wLocationGrp });
+                        }
+
+                    }
+                }
+
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+        #endregion
+    }
+}

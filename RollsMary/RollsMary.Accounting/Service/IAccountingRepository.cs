@@ -38,6 +38,13 @@ namespace RollsMary.Accounting.Service {
         Task<GetCompExpShare_ByRowIDRp> GetCompExpShare_ByRowIDAsync(GetByRowIdRt pRt);
         Task<GetCompExpGrpRp> GetCompExpGrp();
         Task<OnlyMsgRp> SetCompExpShare(System.Collections.Generic.List<GetCompExpShare_ByRowIDResult> pGlCoaData, char? pActionType);
+        GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt);
+        Task<GetAccountingMiscItemRp> GetAccountingMiscItemAsync(GetAccountingMiscItemRt pRt);
+        Task<GetAccountingMiscLstRp> GetAccountingMiscLstAsync(GetAccountingMiscLstRt pRt);
+        GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt);
+        GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt);
+        Task<GetAccountingMiscRp> GetAccountingMiscAsync(GetAccountingMiscRt pRt);
+        SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt pRt);
     }
 }
 

@@ -333,8 +333,8 @@
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
-<Content Include="ExcelTemplate\RptAgentType.xlsx" />
-<Content Include="ExcelTemplate\RptManageKpi.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentType.xlsx" />
+    <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
     <Content Include="ExcelTemplate\RptMDContactNotes.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
@@ -357,6 +357,9 @@
     <Compile Include="Interfaces\IMarketingService.cs" />
     <Compile Include="Interfaces\IOperateDbService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscItemRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscLstRp.cs" />
+    <Compile Include="ResponseModels\Accounting\GetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCOAOptionsRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCompExpGrpRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetCompExpShareListRp.cs" />
@@ -384,6 +387,7 @@
     <Compile Include="ResponseModels\Accounting\GetGlCoaLstRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouListRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetVouPrefixListRp.cs" />
+    <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />

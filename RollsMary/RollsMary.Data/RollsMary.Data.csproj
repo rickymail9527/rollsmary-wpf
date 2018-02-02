@@ -129,6 +129,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Accounting.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\AccountingDepartment.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AccountingDepartment.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Agent.cs">
       <DependentUpon>Agent.dbml</DependentUpon>
     </Compile>
@@ -1444,6 +1449,9 @@
     <Compile Include="ReportTemplate\ActiveReport\RptRollingPrintCard.designer.cs">
       <DependentUpon>RptRollingPrintCard.cs</DependentUpon>
     </Compile>
+    <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingMiscRt.cs" />
     <Compile Include="RequestModels\Accounting\GetCOAOptionsRt.cs" />
     <Compile Include="RequestModels\Accounting\GetCompExpShareListRt.cs" />
     <Compile Include="RequestModels\Accounting\GetFxRateListRt.cs" />
@@ -1458,6 +1466,7 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlListRt.cs" />
     <Compile Include="RequestModels\Accounting\GetVouListRt.cs" />
     <Compile Include="RequestModels\Accounting\GlVouCUDRt.cs" />
+    <Compile Include="RequestModels\Accounting\SetAccountingMiscRt.cs" />
     <Compile Include="RequestModels\Accounting\SetCompExpShareRt.cs" />
     <Compile Include="RequestModels\Accounting\SetFxRateRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlDeptRt.cs" />
@@ -3134,6 +3143,11 @@
       <LastGenOutput>Accounting.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\AccountingDepartment.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>AccountingDepartment.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\Agent.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <SubType>Designer</SubType>
@@ -3922,6 +3936,9 @@
     </None>
     <None Include="DataContext\CRMWebApi.dbml.layout">
       <DependentUpon>CRMWebApi.dbml</DependentUpon>
+    </None>
+    <None Include="DataContext\AccountingDepartment.dbml.layout">
+      <DependentUpon>AccountingDepartment.dbml</DependentUpon>
     </None>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptAccAppForm.resx">
       <DependentUpon>AtRptAccAppForm.cs</DependentUpon>

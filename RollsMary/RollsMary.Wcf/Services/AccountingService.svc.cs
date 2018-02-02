@@ -510,5 +510,66 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt) {
+            GetAccountingMiscItemRp _rp = new GetAccountingMiscItemRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingMiscItem(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt) {
+            GetAccountingMiscLstRp _rp = new GetAccountingMiscLstRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingMiscLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt) {
+            GetAccountingMiscRp _rp = new GetAccountingMiscRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingMisc(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt pRt) {
+            SetAccountingMiscRp _rp = new SetAccountingMiscRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.SetAccountingMisc(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

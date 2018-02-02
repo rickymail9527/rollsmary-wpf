@@ -46,6 +46,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ProfitAndLossViewModel>();
                 SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
+                SimpleIoc.Default.Register<MiscLstViewModel>();
+                SimpleIoc.Default.Register<MiscDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -65,6 +67,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ProfitAndLossViewModel>();
                 SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
+                SimpleIoc.Default.Register<MiscLstViewModel>();
+                SimpleIoc.Default.Register<MiscDtlViewModel>();
             }
         }
 
@@ -180,6 +184,20 @@ namespace RollsMary.Accounting.ViewModel {
             return _vm;
         }
 
+        public static MiscLstViewModel MiscLst(string pKey) {
+            string _key = Func.Get_RealKey<MiscLstViewModel>(pKey);
+            MiscLstViewModel _vm = ServiceLocator.Current.GetInstance<MiscLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MiscDtlViewModel MiscDtl(string pKey) {
+            string _key = Func.Get_RealKey<MiscDtlViewModel>(pKey);
+            MiscDtlViewModel _vm = ServiceLocator.Current.GetInstance<MiscDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -202,6 +220,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<ProfitAndLossViewModel>();
             SimpleIoc.Default.Unregister<ProfitAndLossStandardViewModel>();
             SimpleIoc.Default.Unregister<ActionVouDtlViewModel>();
+            SimpleIoc.Default.Unregister<MiscLstViewModel>();
+            SimpleIoc.Default.Unregister<MiscDtlViewModel>();
         }
     }
 }

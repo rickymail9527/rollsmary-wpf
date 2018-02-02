@@ -89,6 +89,8 @@
     <Compile Include="Model\Extend\GetSysPeriodListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlListResult.cs" />
     <Compile Include="Model\Extend\GetVouDtlResult.cs" />
+    <Compile Include="Model\MiscColumnItemModel.cs" />
+    <Compile Include="Model\MiscRowItemModel.cs" />
     <Compile Include="Model\GrpValuesModel.cs" />
     <Compile Include="Model\IDataService.cs" />
     <Compile Include="Model\LevelModel.cs" />
@@ -105,6 +107,8 @@
     <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccDtlViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccViewModel.cs" />
+    <Compile Include="ViewModel\MiscDtlViewModel.cs" />
+    <Compile Include="ViewModel\MiscLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\ActionVouDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareDtlViewModel.cs" />
     <Compile Include="ViewModel\CompExpShareLstViewModel.cs" />
@@ -137,6 +141,12 @@
     </Compile>
     <Compile Include="View\DepartmentLstView.xaml.cs">
       <DependentUpon>DepartmentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscDtlView.xaml.cs">
+      <DependentUpon>MiscDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MiscLstView.xaml.cs">
+      <DependentUpon>MiscLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\FxRateLstView.xaml.cs">
       <DependentUpon>FxRateLstView.xaml</DependentUpon>
@@ -207,6 +217,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\MiscDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MiscLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\FxRateLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -270,6 +288,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GenAccessTokenRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.GetExcelExportRp.datasource" />
     <None Include="Properties\Settings.settings">
@@ -285,6 +304,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\AccountingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountingService\AccountingService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\AccountingService2.xsd">
@@ -312,6 +334,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingMiscRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetCOAOptionsRp.datasource">
@@ -389,12 +420,12 @@
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.OnlyMsgRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetAccountingMiscRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">

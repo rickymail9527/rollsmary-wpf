@@ -167,5 +167,25 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCompExpShare")]
         ResponseModels.OnlyMsgRp SetCompExpShare(SetCompExpShareRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMiscItem")]
+        GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMiscLst")]
+        GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMisc")]
+        GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAccountingMisc")]
+        SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt pRt);
     }
 }
