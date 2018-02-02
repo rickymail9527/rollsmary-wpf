@@ -1113,6 +1113,8 @@ namespace CRM.Share.ViewModel.UserControls {
 
         public void LoadData(bool isUpdate) {
             try {
+                // 每次只能有一個線程在LoadData，否則可能會產生線程衝突
+                this.__loadTask?.Wait();
                 this.__loadTask = Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => this.LoadServiceCounter(),
