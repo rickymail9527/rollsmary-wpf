@@ -107,16 +107,16 @@
                                 Header="{x:Static lang:Lang.wPriceOfBreakfast}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wStatus"
-                                DisplayMemberBinding="{Binding wAllotmentStatus, Converter={StaticResource CRMLookupConverterKey},ConverterParameter='ROOM_BOOKING_STATUS'}"
+                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}"
                                 Header="{x:Static lang:Lang.wStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdByCName"
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.wUpdBy}" />
                             <GridViewColumn
                                 b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}"
+                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}"
                                 Header="{x:Static lang:Lang.wUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>

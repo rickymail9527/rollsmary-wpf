@@ -1406,7 +1406,7 @@ namespace CRM.Booking.ViewModel {
 
             ActionAdditionalExpensesResultData.pBookingResult.wAsstBooker = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText == null ? "" : UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText;
             ActionAdditionalExpensesResultData.pBookingResult.wAssBookerTel = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn == null ? "" : UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn;
-            ActionAdditionalExpensesResultData.pBookingResult.wDepositAmt = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt;
+            ActionAdditionalExpensesResultData.pBookingResult.wDepositAmt = new[] { "C", "CL", "UQ", "RF" }.Contains(UcAdditionalExpensesDtlVM.ExpenseStatusId) ? 0 : UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositAmt;
             ActionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
             ActionAdditionalExpensesResultData.pBookingResult.wBookingStatus = UcAdditionalExpensesDtlVM.ExpenseStatusId;
 

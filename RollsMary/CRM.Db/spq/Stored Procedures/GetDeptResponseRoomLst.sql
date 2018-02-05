@@ -1,7 +1,7 @@
 ﻿	
 CREATE PROCEDURE [spq].[GetDeptResponseRoomLst]
 (
-	@pDeptReqRoomRid bigint
+    @pDeptReqRoomRid BIGINT
 )
 AS
 BEGIN
@@ -19,14 +19,14 @@ BEGIN
         dr.wStartDate ,
         dr.wEndDate,
         dr.wStatus,
-        wRepStatus,
+        dr.wRepStatus,
         dr.wRemark,
         dr.wCrtDt,
         dr.wCrtBy,
         dr.wUpdDt,
         dr.wUpdBy,
-        h.wName AS wHotelName,
-        r.wName AS wRoomName
+        wHotelName = h.wName,
+        wRoomName = r.wName
     FROM dbo.eDeptRespRoom AS dr 
     LEFT JOIN dbo.mHotel AS h ON dr.wHotelRid = h.RowID 
     LEFT JOIN dbo.mHotelRoom AS r ON dr.wRoomRid = r.RowID

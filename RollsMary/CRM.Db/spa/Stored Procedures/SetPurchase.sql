@@ -100,22 +100,24 @@ AS /*
                            )
                 BEGIN			                    
                     ;
-                    THROW 70002, 'process not allowed', 1;
+                    SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
+                    THROW 70002, @pErrMsg, 1;
                 END;
 
-            IF EXISTS ( SELECT  1
-                        FROM    dbo.ePurchase p
-                                INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo,
-                                                              LEN(p.wLotNo)
-                                                              - 7) = RIGHT(ds.wLotNo,
-                                                              LEN(ds.wLotNo)
-                                                              - 7)
-                                                              AND p.wBatchNo = ds.wBatchNo
-                                                              AND ds.RecordState = 'I' )
-                BEGIN				 
-                    ;
-                    THROW 50001, 'Lot No already exists', 1;
-                END;
+            --IF EXISTS ( SELECT  1
+            --            FROM    dbo.ePurchase p
+            --                    INNER JOIN #sDataSet_SetPurchase ds ON RIGHT(p.wLotNo,
+            --                                                  LEN(p.wLotNo)
+            --                                                  - 7) = RIGHT(ds.wLotNo,
+            --                                                  LEN(ds.wLotNo)
+            --                                                  - 7)
+            --                                                  AND p.wBatchNo = ds.wBatchNo
+            --                                                  AND ds.RecordState = 'I' )
+            --    BEGIN				 
+            --        ;
+            --        SET @pErrMsg=dbo.fnGetErroMsg('2003','zh-TW');
+            --        THROW 50001,  @pErrMsg, 1;
+            --    END;
 			
             -- 如果是刪除,check 這條記錄是否做過 貨存調整,轉倉,銷售 中任何一個操作 
             IF EXISTS ( SELECT 1
@@ -141,7 +143,8 @@ AS /*
                          INNER JOIN #sDataSet_SetPurchase tmp ON movementitem.wPurchaseRid=tmp.RowID AND movementitem.wStatus='A'
                        )>0                      
                        BEGIN;
-                            THROW 50001, 'This Lot No already Used ', 1;
+                            SET @pErrMsg=dbo.fnGetErroMsg('2004','zh-TW');
+                            THROW 50001, @pErrMsg, 1;
                        END;
                END;
             	        

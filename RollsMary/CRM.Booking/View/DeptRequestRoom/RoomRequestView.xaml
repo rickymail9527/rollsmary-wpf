@@ -962,12 +962,28 @@
                                                                                             </i:Interaction.Behaviors>
                                                                                             <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Green}"/>
                                                                                         </i:EventTrigger>
-                                                                                        <ei:DataTrigger Binding="{StaticResource Decimal_0}" Comparison="GreaterThan" Value="{Binding RollingPercent}">
+                                                                                        <ei:PropertyChangedTrigger Binding="{Binding RollingPercent}">
+                                                                                            <i:Interaction.Behaviors>
+                                                                                                <ei:ConditionBehavior>
+                                                                                                    <ei:ConditionalExpression ForwardChaining="And">
+                                                                                                        <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                                                        <ei:ComparisonCondition LeftOperand="{StaticResource Decimal_0}" Operator="GreaterThan" RightOperand="{Binding RollingPercent}"/>
+                                                                                                    </ei:ConditionalExpression>
+                                                                                                </ei:ConditionBehavior>
+                                                                                            </i:Interaction.Behaviors>
                                                                                             <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Green}"/>
-                                                                                        </ei:DataTrigger>
-                                                                                        <ei:DataTrigger Binding="{StaticResource Decimal_0}" Comparison="LessThanOrEqual" Value="{Binding RollingPercent}">
+                                                                                        </ei:PropertyChangedTrigger>
+                                                                                        <ei:PropertyChangedTrigger Binding="{Binding RollingPercent}">
+                                                                                            <i:Interaction.Behaviors>
+                                                                                                <ei:ConditionBehavior>
+                                                                                                    <ei:ConditionalExpression ForwardChaining="And">
+                                                                                                        <ei:ComparisonCondition LeftOperand="{Binding}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                                                        <ei:ComparisonCondition LeftOperand="{StaticResource Decimal_0}" Operator="LessThanOrEqual" RightOperand="{Binding RollingPercent}"/>
+                                                                                                    </ei:ConditionalExpression>
+                                                                                                </ei:ConditionBehavior>
+                                                                                            </i:Interaction.Behaviors>
                                                                                             <ei:ChangePropertyAction TargetObject="{Binding ElementName=RollingPercent}" PropertyName="Background" Value="{StaticResource Faded_Red}"/>
-                                                                                        </ei:DataTrigger>
+                                                                                        </ei:PropertyChangedTrigger>
                                                                                     </i:Interaction.Triggers>
                                                                                     <TextBlock
                                                                                         Padding="4"

@@ -50,49 +50,49 @@ BEGIN
 					WHERE eb.RowID = @pBookingRid;
 		END
 
-
-		IF ([RollsMary].[dbo].[fnIsMDAgent](@sAgentCodeIn) = 1)
-		BEGIN
-			EXEC [RollsMary].spa.GetRowID 10, 'eApiLog', @sRowID OUTPUT
-			INSERT INTO [RollsMary_Sync].[dbo].[eApiLog](
-							[RowID]
-							,[wCurDateTime]
-							,[wApiName]
-							,[wQueryStr]
-							,[wPostData]
-							,[wTranType]
-							,[wSrc]
-							,[wResponse]
-							,[wFailCnt]
-							,[wReferRID]
-							,[wStatus]
-							,[wUpdDt]
-							,[wActionDt]
-							,[wType]
-							,[wQueueType]
-							,[wPriority])
-					VALUES(@sRowID,
-							@sSysDateTime,
-							'CRM_TO_MARY_AGENT_ACTIVITE',
-							@pBookingType,
-							@sDataStr,
-								'O',
-								'CRM',
-								'',
-								0,
-								@pBookingRid,
-								'O',
-								NULL,
-								NULL,
-								'',
-								'CRM_TRIP',
-								'5'
-							);
-		END
-		ELSE
-		BEGIN
-			PRINT('[fnIsMDAgent]=false')
-		END
+		--OP#16169 生成activity/生成, sunpeople 的行程/旅程 的MD Agent 限制拿掉  2018-01-29
+		--IF ([RollsMary].[dbo].[fnIsMDAgent](@sAgentCodeIn) = 1)
+		--BEGIN
+		EXEC [RollsMary].spa.GetRowID 10, 'eApiLog', @sRowID OUTPUT
+		INSERT INTO [RollsMary_Sync].[dbo].[eApiLog](
+						[RowID]
+						,[wCurDateTime]
+						,[wApiName]
+						,[wQueryStr]
+						,[wPostData]
+						,[wTranType]
+						,[wSrc]
+						,[wResponse]
+						,[wFailCnt]
+						,[wReferRID]
+						,[wStatus]
+						,[wUpdDt]
+						,[wActionDt]
+						,[wType]
+						,[wQueueType]
+						,[wPriority])
+				VALUES(@sRowID,
+						@sSysDateTime,
+						'CRM_TO_MARY_AGENT_ACTIVITE',
+						@pBookingType,
+						@sDataStr,
+							'O',
+							'CRM',
+							'',
+							0,
+							@pBookingRid,
+							'O',
+							NULL,
+							NULL,
+							'',
+							'CRM_TRIP',
+							'5'
+						);
+		--END
+		--ELSE
+		--BEGIN
+		--	PRINT('[fnIsMDAgent]=false')
+		--END
 
 		IF @sBeginTranCount = 0  AND @@trancount > 0
         BEGIN
