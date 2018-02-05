@@ -394,7 +394,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -636,7 +637,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 GetBookingRestaurantLstResult result = pRecord;
                 ActionBookingRestaurantRt _rt = new ActionBookingRestaurantRt();
-                ActionBookingRestaurantData = new ActionBookingRestaurantSubRt();
+                ActionBookingRestaurantData = new ActionBookingRestaurantSubRt() { bIp = LoginInfo.wCurrentIp };
                 ActionBookingRestaurantData.pBookingResult = new SetBookingResult();
                 ActionBookingRestaurantData.pSetBookingRestaurantResult = new GetBookingRestaurantResult();
 
@@ -647,6 +648,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingRestaurantRp _rp = __repository.ActionBookingRestaurant(_rt, result.wBookingRid, ActionType.DELETE);
 

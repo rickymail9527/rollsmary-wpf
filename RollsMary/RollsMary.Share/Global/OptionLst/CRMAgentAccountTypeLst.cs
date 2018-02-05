@@ -8,7 +8,8 @@ namespace RollsMary.Share.Global.OptionLst {
     public class CRMAgentAccountTypeLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstColor = new List<Option>();
-
+        private static List<Option> __lstAll = new List<Option>();
+        private static List<Option> __lstAllColor = new List<Option>();
 
         static CRMAgentAccountTypeLst() {
             __lst.Add(new Option() { Key = "1", Title = Lang.global_txtAgentAccountType1Desc, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#C3CCD4")) });
@@ -27,9 +28,38 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstColor.Add(new Option() { Key = "5", Title = "#e6b856", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")), wDescr = "#fefefe" });
             __lstColor.Add(new Option() { Key = "6", Title = "#d55c5c", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")), wDescr = "#fefefe" });
             __lstColor.Add(new Option() { Key = "7", Title = "#fefefe", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#b9a46d")), wDescr = "#b9a46d" });
+
+            //__lstAll.Add(new Option() { Key = "G01", Title = Lang.global_txtAgentAccountType_G01, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "G02", Title = Lang.global_txtAgentAccountType_G02, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "G03", Title = Lang.global_txtAgentAccountType_G03, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "G04", Title = Lang.global_txtAgentAccountType_G04, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            //__lstAll.Add(new Option() { Key = "A01", Title = Lang.global_txtAgentAccountType_A01, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "A02", Title = Lang.global_txtAgentAccountType_A02, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "A03", Title = Lang.global_txtAgentAccountType_A03, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            //__lstAll.Add(new Option() { Key = "S01", Title = Lang.global_txtAgentAccountType_S01, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAll.Add(new Option() { Key = "S02", Title = Lang.global_txtAgentAccountType_S02, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            //__lstAllColor.Add(new Option() { Key = "G01", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "G02", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "G03", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "G04", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            //__lstAllColor.Add(new Option() { Key = "A01", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "A02", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "A03", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            //__lstAllColor.Add(new Option() { Key = "S01", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+            //__lstAllColor.Add(new Option() { Key = "S02", Title = "#E51400", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#fefefe")) });
+
+            __lstAll.AddRange(__lst);
+            __lstAllColor.AddRange(__lstColor);
         }
 
         public static List<Option> Options { get { return __lst; } }
         public static List<Option> OptionsColor { get { return __lstColor; } }
+        public static List<Option> OptionsAll { get { return __lstAll; } }
+        public static List<Option> OptionsAllColor { get { return __lstAllColor; } }
     }
 }

@@ -100,7 +100,7 @@ namespace CRM.Marketing.ViewModel {
 
             foreach (PromotionSMSAgentLstResultHolder _item in PromotionSMSAgentDataHolder) {
                 if (_item.wSMSTel != "") {
-                    _eSMSTelDtlLst.Add(new eSMSTelDtl() { wTelNo = _item.wSMSTel, wAgentCodeIn = _item.wAgentCodeIn, wLang = _langStr });
+                    _eSMSTelDtlLst.Add(new eSMSTelDtl() { wTelNo = _item.wSMSTel, wAgentCodeIn = _item.wSMSTel, wLang = _langStr });
                 }
 
                 _eSMSLst.Add(new eSMSExten() {

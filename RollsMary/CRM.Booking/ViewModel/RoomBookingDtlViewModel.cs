@@ -791,7 +791,7 @@ namespace CRM.Booking.ViewModel {
                     if (!RoomBookingDetailsResultData.wCancelDt.HasValue)
                         RoomBookingDetailsResultData.wCancelDt = RollsMary.Share.Utils.Now;
                     if (Status == "RF") {
-                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                        RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                         UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                     }
                     UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
@@ -853,11 +853,11 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ucAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
-        public ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
+        private UcAdditionalExpensesLstViewModel __ucAdditionalExpensesLstVM;
+        public UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM {
             get {
                 if (__ucAdditionalExpensesLstVM == null) {
-                    __ucAdditionalExpensesLstVM = new ucAdditionalExpensesLstViewModel();
+                    __ucAdditionalExpensesLstVM = new UcAdditionalExpensesLstViewModel();
                     __ucAdditionalExpensesLstVM.PropertyChanged += __ucAdditionalExpensesLstVM_PropertyChanged;
 
                     __ucAdditionalExpensesLstVM.wOtherExpText = Lang.wRoomExp;
@@ -934,7 +934,7 @@ namespace CRM.Booking.ViewModel {
         public UcDocumentLstViewModel UcDocumentLstViewModel {
             get {
                 if (__ucDocumentLstViewModel == null) {
-                    __ucDocumentLstViewModel = new UcDocumentLstViewModel(new Share.Service.ShareRepository());
+                    __ucDocumentLstViewModel = new UcDocumentLstViewModel();
                     __ucDocumentLstViewModel.PropertyChanged += __ucDocumentLstViewModel_PropertyChanged;
                 }
 
@@ -961,7 +961,7 @@ namespace CRM.Booking.ViewModel {
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
                 if (__ucTaskSheetLstViewModel == null) {
-                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository());
+                    __ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel();
                     __ucTaskSheetLstViewModel.PropertyChanged += __ucTaskSheetLstViewModel_PropertyChanged;
                 }
 
@@ -1223,7 +1223,7 @@ namespace CRM.Booking.ViewModel {
                     if (tempRoomBookingDetailsResultData != null)  //在此必須要用房間的值替換 hotel 中的值，否則會令房間類型變沒
                         RoomBookingHotelResult.wUseTravelAgency = tempRoomBookingDetailsResultData.wUseAgencyAllotment;
                 }
-                LoadBookingData();
+                await LoadBookingData();
                 if (string.IsNullOrEmpty(RoomBookingDetailsResultData.wBedType) || string.IsNullOrWhiteSpace(RoomBookingDetailsResultData.wBedType))
                     RoomBookingDetailsResultData.wBedType = RoomBookingHotelResult.wBedType;
                 BookingNumber = RoomBookingHotelResult.wRefNo;
@@ -1312,7 +1312,7 @@ namespace CRM.Booking.ViewModel {
                     __IsCheckAvailability = true;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //暂时隐藏
-                    IsShowCopy = Visibility.Visible;
+                    //IsShowCopy = Visibility.Visible;
                     UCDebitDateVM.Status = RoomBookingDetailsResultData.wBookingStatus;
                     UcStrCounterAndAccountVM.IsEditMode = true;
                     Status = RoomBookingDetailsResultData.wBookingStatus.Trim();
@@ -1393,7 +1393,7 @@ namespace CRM.Booking.ViewModel {
                     ActionRoomBookingDetailsRt tempActionRoomBookingData = (ParamIn.bData as ActionRoomBookingDetailsRt);
                     if (tempActionRoomBookingData != null) {
                         //Load 场馆及户口
-                        LoadBookingDataCopy(tempActionRoomBookingData);
+                        await LoadBookingDataCopy(tempActionRoomBookingData);
                         if (tempActionRoomBookingData.pSetRoomBookingDetailsResult != null) {
                             //Load 旅游套票
                             RoomBookingDetailsResultData.wTravelAgencyRid = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wTravelAgencyRid;
@@ -2146,10 +2146,14 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 //datime 转string 转到WCF 解决时区
-                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString() ?? null;
-                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString() ?? null;
-                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString() ?? null;
-                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString() ?? null;
+                _rt.pBookingResult.wCancelDate = _rt.pBookingResult.wCancelDt?.ToString(ConstantString.STR_DATETIME) ?? null;
+                _rt.pBookingResult.wDepositDebitDate = _rt.pBookingResult.wDepositDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pBookingResult.wCancelDebitDate = _rt.pBookingResult.wCancelDebitDt?.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pBookingResult.wDebitDate = _rt.pBookingResult.wDebitDt.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pSetRoomBookingDetailsResult.wStartDt = _rt.pSetRoomBookingDetailsResult.wStartDate.ToString(ConstantString.STR_DATE) ?? null;
+                _rt.pSetRoomBookingDetailsResult.wEndDt = _rt.pSetRoomBookingDetailsResult.wEndtDate.ToString(ConstantString.STR_DATE) ?? null;
+
+
 
                 ActionRoomBookingDetailsRp _rp = await Task.Factory.StartNew(() => __repository.ActionRoomBookingDetails(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
@@ -2430,12 +2434,13 @@ namespace CRM.Booking.ViewModel {
         private async void AddCashTransfer() {
             if (__roomBookingDetailsOldData.wPaymentMethod == SelectedPaymentMethod &&
                 UcStrCounterAndAccountVM != null &&
-                !UcStrCounterAndAccountVM.CheckChange() &&
-                RoomBookingDetailsResultData.wBookingRid > 0) {
+                RoomBookingDetailsResultData.wBookingRid > 0 &&
+                BookingResultData?.wDebitAgentCodeIn == UcStrCounterAndAccountVM.wDebitAccount &&
+                BookingResultData?.wDebitCounterRid == UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()) {
                 GetBookingByCashTransferResult _item = new GetBookingByCashTransferResult() {
                     RowID = RoomBookingDetailsResultData.wBookingRid,
                     wDebitAgentCodeIn = BookingResultData.wDebitAgentCodeIn,
-                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryStrToLong()
+                    wDebitCounterRid = UcStrCounterAndAccountVM.wDebitStrCounter.TryParse<long>()
                 };
                 ModelBase _param = new ModelBase() { bData = _item, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
                 CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
@@ -2451,7 +2456,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void AddChangeCheckInDatePage() {
+        private async void AddChangeCheckInDatePage() {
             //重新設置酒店、配額、房間，否則完成后馬上修改入住日期，入住記錄會沒有值
             RoomBookingDetailsResultData.wHotelRid = this.__selectedHotelRid;
             RoomBookingDetailsResultData.wHotelName = this.SelectedHotel?.Title.Split('-').Last().Trim();
@@ -2466,7 +2471,7 @@ namespace CRM.Booking.ViewModel {
             if (_param != null && _param.bData != null && _param.bData as GetRoomBookingDetailsResult != RoomBookingDetailsResultData) {
                 LoadDataAfterChangeCheckIn(_param.bData as GetRoomBookingDetailsResult);
                 __smsType = _param.bRefNo;
-                LoadBookingData(true);
+                await LoadBookingData(true);
             }
             //更改動作: 每次都要做更改作都要生成一個新的取房密碼
             RoomBookingDetailsResultData.wGetKeyPasscode = (_param.bData as GetRoomBookingDetailsResult).wGetKeyPasscode;
@@ -2992,7 +2997,8 @@ namespace CRM.Booking.ViewModel {
                         pToDt = CheckOutDate,
                         pRoomNo = RoomNumber,
                         pHotelRid = Convert.ToInt64(SelectedHotel.Key),
-                        pBookingRoomId = RoomBookingDetailsResultData.RowID
+                        pBookingRoomId = RoomBookingDetailsResultData.RowID,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     GetRoomNoRp _u = __repository.CheckRoomNo(_rt);
                     if (_u.wLst.Count() > 0 && _u.wLst[0].wCount > 0) {
@@ -3304,7 +3310,7 @@ namespace CRM.Booking.ViewModel {
             await UcCashTransferVM.LoadData();
         }
 
-        private void EditChangeCheckInDatePage(object pRecord) {
+        private async void EditChangeCheckInDatePage(object pRecord) {
             GetHotelChangeCheckInListByRoomBookingRIdResult tempParam = pRecord as GetHotelChangeCheckInListByRoomBookingRIdResult;
             GetHotelChangeCheckInListResult result = new GetHotelChangeCheckInListResult {
                 wRoomBookingRid = tempParam.wRoomBookingRid,
@@ -3318,7 +3324,7 @@ namespace CRM.Booking.ViewModel {
                 LoadDataAfterChangeCheckIn(_param.bData as GetRoomBookingDetailsResult);
                 //task:更改日期記錄版面更改場館及戶口資料時,房間訂務內的場館及戶口資料都要跟着變--> 判断是否rowid 的最大的 如果不是 说明edit不是最新的更改记录 也不用重新Load 数据
                 if (HotelChangeCheckInListResultData.Where(x => x.RowID > tempParam.RowID)?.Any() == false)
-                    LoadBookingData(true);
+                    await LoadBookingData(true);
                 __smsType = _param.bRefNo;
             }
         }
@@ -3631,7 +3637,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.SetOldObject();
         }
 
-        private void LoadBookingData(bool isChangeCheckIn = false) {//isChangeCheckIn 标记是否是更改入住日期 是则要 Load更改后的数据
+        private async Task LoadBookingData(bool isChangeCheckIn = false) {//isChangeCheckIn 标记是否是更改入住日期 是则要 Load更改后的数据
             if (RoomBookingDetailsResultData != null) {
                 long _bookingRid = (elderActionType == ActionType.UPDATE ? RoomBookingDetailsResultData.wBookingRid : RoomBookingHotelResult.wBookingRid);
                 GetBookingRp _rp = __repository.GetBooking(new GetBookingRt() { pBookingId = _bookingRid, bIp = LoginInfo.wCurrentIp });
@@ -3658,7 +3664,7 @@ namespace CRM.Booking.ViewModel {
 
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = "Y";
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = "Y";
-                    UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_debitCounterRid, BookingResultData.wReqCounterRid,
+                    await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(_debitCounterRid, BookingResultData.wReqCounterRid,
                             BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                             BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                             BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
@@ -3673,7 +3679,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void LoadBookingDataCopy(ActionRoomBookingDetailsRt tempActionRoomBookingData) {
+        private async Task LoadBookingDataCopy(ActionRoomBookingDetailsRt tempActionRoomBookingData) {
             if (tempActionRoomBookingData.pBookingResult != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;
                 BookingResultData.wDebitCounterRid = tempActionRoomBookingData.pBookingResult.wDebitCounterRid;
@@ -3693,7 +3699,7 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffTelephone = tempActionRoomBookingData.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = tempActionRoomBookingData.pBookingResult.wOwnerAuthTelephone;
                 BookingResultData.wDepositAmt = tempActionRoomBookingData.pBookingResult.wDepositAmt;
-                UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
+                await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                         BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                         BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                         BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
@@ -3707,7 +3713,7 @@ namespace CRM.Booking.ViewModel {
             if (Status == "CL" || Status == "RF") {
                 UCDebitDateVM.wCancelDate = RoomBookingDetailsResultData.wCancelDt;
                 if (Status == "RF") {
-                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : RollsMary.Share.Utils.Now;
+                    RoomBookingDetailsResultData.wCancelDebitDt = RoomBookingDetailsResultData.wCancelDebitDt.HasValue ? RoomBookingDetailsResultData.wCancelDebitDt : DateTime.Now.Date;
                     UCDebitDateVM.wCancelDebitDate = RoomBookingDetailsResultData.wCancelDebitDt;
                 }
             }

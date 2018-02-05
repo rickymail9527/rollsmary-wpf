@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -158,7 +159,8 @@ namespace CRM.Master.ViewModel {
             GetRoomAllotmentRt _rt = new GetRoomAllotmentRt() {
                 pStatus = 'A',
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetRoomAllotmentRp _rp = await __repository.GetRoomAllotmentAsync(_rt);
 

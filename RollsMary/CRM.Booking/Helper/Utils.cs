@@ -16,7 +16,7 @@ namespace CRM.Booking.Helper {
 
     public static class Utils {
 
-        public static List<string> GeTempUsedVoucherNo(ObservableCollection<SeteVoucherResult> VoucherLstData, ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM) {
+        public static List<string> GeTempUsedVoucherNo(ObservableCollection<SeteVoucherResult> VoucherLstData, UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM) {
             List<string> _usedVoucherNo = new List<string>();
             if (VoucherLstData != null && VoucherLstData.Count > 0) {
                 _usedVoucherNo = VoucherLstData.Where(x => x.RowID == 0).Select(x => x.wVoucherNo).ToList();
@@ -109,7 +109,7 @@ namespace CRM.Booking.Helper {
 
         public static ObservableCollection<SeteVoucherResult> LoadVoucherForDelete(long pBookingRid, IBookingRepository pRepository) {
             ObservableCollection<SeteVoucherResult> _voucherLstData = new ObservableCollection<SeteVoucherResult>();
-            GeteVoucherRp _eVoucherLst = pRepository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = pRepository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 SeteVoucherResult rt;
                 foreach (GeteVoucherResult item in _eVoucherLst.wLst.ToList()) {

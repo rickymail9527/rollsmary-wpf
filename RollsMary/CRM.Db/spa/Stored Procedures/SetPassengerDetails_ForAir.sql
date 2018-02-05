@@ -40,7 +40,7 @@ AS
 
         SET @sBeginTranCount = @@trancount;
 
-		
+        
         SET @sCageCodeIn = ( SELECT TOP 1
                                     c.wCageCodeIn
                              FROM   dbo.eBooking b
@@ -57,48 +57,48 @@ AS
                 *
         INTO    #sDataSet_SetPassengerDetails
         FROM    OPENXML (@sDocHandle, 'DataSet/SetPassengerDetailsResult', 1)                      
-	WITH (                      
-    	RowID BIGINT ,                      
-    	wBookingRid BIGINT,                      
-    	wCheckInServiceBookingRid BIGINT,                      
-    	wAirTicketGroupBookingRid BIGINT,                      
-    	wAirTicketBookingRid BIGINT,                      
-    	wClientTicketNo VARCHAR(50),                      
-    	wAirlineId NVARCHAR(20),                      
-		wDepartFlightNo VARCHAR(20),                      
-		wTakeOffDt DATETIME2(7),                      
-    	wDestination NVARCHAR(200),                      
-    	wPrivatePlaneBookingId BIGINT,                      
-    	wClientBookingId BIGINT,     
-    	wRequesterAcc BIGINT,                      
-    	wPersonRid BIGINT,                      
-    	wPersonTravelDocRid BIGINT,   
-    	wRemark NVARCHAR(500),                      
-    	wStatus VARCHAR(10),                   
-    	wCrtBy BIGINT,                      
-    	wCrtDt DATETIME2,                   
-    	wUpdDt DATETIME2,                          
-		wUpdBy BIGINT,
-		wType VARCHAR(30),
-		wIsValidDateLessThanSixMnth CHAR(1),
-		wRefRid BIGINT,
-		wRoomBookingRid BIGINT,
-		wCasinoCardRid BIGINT,
-		wApplicationType VARCHAR(10),
-		wApplicationStatus VARCHAR(10),      
-		wAmount NUMERIC(18,4),
-		wCost NUMERIC(18,4),
-		wPassengerSeqNo INT,
-		wCancelDebitDt DATETIME2,
+    WITH (                      
+        RowID BIGINT ,                      
+        wBookingRid BIGINT,                      
+        wCheckInServiceBookingRid BIGINT,                      
+        wAirTicketGroupBookingRid BIGINT,                      
+        wAirTicketBookingRid BIGINT,                      
+        wClientTicketNo VARCHAR(50),                      
+        wAirlineId NVARCHAR(20),                      
+        wDepartFlightNo VARCHAR(20),                      
+        wTakeOffDt DATETIME2(7),                      
+        wDestination NVARCHAR(200),                      
+        wPrivatePlaneBookingId BIGINT,                      
+        wClientBookingId BIGINT,     
+        wRequesterAcc BIGINT,                      
+        wPersonRid BIGINT,                      
+        wPersonTravelDocRid BIGINT,   
+        wRemark NVARCHAR(500),                      
+        wStatus VARCHAR(10),                   
+        wCrtBy BIGINT,                      
+        wCrtDt DATETIME2,                   
+        wUpdDt DATETIME2,                          
+        wUpdBy BIGINT,
+        wType VARCHAR(30),
+        wIsValidDateLessThanSixMnth CHAR(1),
+        wRefRid BIGINT,
+        wRoomBookingRid BIGINT,
+        wCasinoCardRid BIGINT,
+        wApplicationType VARCHAR(10),
+        wApplicationStatus VARCHAR(10),      
+        wAmount NUMERIC(18,4),
+        wCost NUMERIC(18,4),
+        wPassengerSeqNo INT,
+        wCancelDebitDt DATETIME2,
         wCancelReasonCd VARCHAR(30),
-		wOtherReason NVARCHAR(200),
+        wOtherReason NVARCHAR(200),
         wCancelBy BIGINT,
         wCancelDt DATETIME2,
-		wPassengerBookingStatus VARCHAR(10),
-		wChangeOrderCount INT,
-		wIsWaiting CHAR(1),
-		wExpiryDt DATETIME2
-	);
+        wPassengerBookingStatus VARCHAR(10),
+        wChangeOrderCount INT,
+        wIsWaiting CHAR(1),
+        wExpiryDt DATETIME2
+    );
 
         BEGIN TRY
 
@@ -119,30 +119,30 @@ AS
             UPDATE  temp
             SET     temp.wCancelDebitDt = FORMAT(temp.wCancelDebitDt, 'yyyy-MM-dd') + ' 12:00:00'
             FROM    #sDataSet_SetPassengerDetails temp
-			WHERE	temp.wCancelDebitDt IS NOT NULL;
-			
-			-- 更新狀態為P的客戶
-			IF EXISTS (SELECT 1 FROM dbo.eBookingAirTicket WHERE wStatus = 'A' AND wBookingRid = @pBookingRid AND wBookingStatus = 'C')
-			AND EXISTS (SELECT 1 FROM #sDataSet_SetPassengerDetails WHERE wStatus = 'A' AND wBookingRid = @pBookingRid AND wPassengerBookingStatus = 'P')
-			BEGIN
-				-- 更新緩存中客戶的狀態
-				UPDATE tmp
-				SET tmp.wPassengerBookingStatus = 'C'
-				FROM #sDataSet_SetPassengerDetails AS tmp
-				WHERE wStatus = 'A'
-			END
+            WHERE	temp.wCancelDebitDt IS NOT NULL;
+            
+            -- 更新狀態為P的客戶
+            IF EXISTS (SELECT 1 FROM dbo.eBookingAirTicket WHERE wStatus = 'A' AND wBookingRid = @pBookingRid AND wBookingStatus = 'C')
+            AND EXISTS (SELECT 1 FROM #sDataSet_SetPassengerDetails WHERE wStatus = 'A' AND wBookingRid = @pBookingRid AND wPassengerBookingStatus = 'P')
+            BEGIN
+                -- 更新緩存中客戶的狀態
+                UPDATE tmp
+                SET tmp.wPassengerBookingStatus = 'C'
+                FROM #sDataSet_SetPassengerDetails AS tmp
+                WHERE wStatus = 'A'
+            END
 
-	-- Try to make the transaction scope as small as possible to reduce locking
+    -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;			
-	
+    
             DECLARE @sTicketNo VARCHAR(40)= '';
 
             IF @pActionType = 'I'
                 BEGIN 
-	
+    
                     SELECT TOP 1
                             @sTicketNo = wClientTicketNo
                     FROM    dbo.ePassengerDetails
@@ -151,12 +151,12 @@ AS
                             AND wClientTicketNo IN ( SELECT wClientTicketNo
                                                      FROM   #sDataSet_SetPassengerDetails );
 
-		--IF @sTicketNo IS NOT NULL AND  @sTicketNo!=''
-		--BEGIN
-		--	SET @sTicketNo= @sTicketNo + ' - Client ticket no already exist.';
-		--	THROW 50001, @sTicketNo, 1;
-		--END
-				
+        --IF @sTicketNo IS NOT NULL AND  @sTicketNo!=''
+        --BEGIN
+        --	SET @sTicketNo= @sTicketNo + ' - Client ticket no already exist.';
+        --	THROW 50001, @sTicketNo, 1;
+        --END
+                
                     UPDATE  #sDataSet_SetPassengerDetails
                     SET     RowID = 0;                      
                     SELECT  @sRecCount = COUNT(1)
@@ -211,7 +211,7 @@ AS
                               [wChangeOrderCount] ,
                               [wIsWaiting] ,
                               [wExpiryDt]
-			                )
+                            )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
                                     ISNULL(s.wCheckInServiceBookingRid, 0) ,
@@ -258,7 +258,7 @@ AS
                                     s.[wExpiryDt]
                             FROM    #sDataSet_SetPassengerDetails s; 
                 END;                
-	
+    
             IF @pActionType = 'U'
                 BEGIN 			
                     SELECT TOP 1
@@ -270,12 +270,12 @@ AS
                                                      FROM   #sDataSet_SetPassengerDetails )
                     GROUP BY wClientTicketNo
                     HAVING  COUNT(1) > 1;
-			
-			--IF @sTicketNo IS NOT NULL AND  @sTicketNo!=''
-			--BEGIN
-			--	SET @sTicketNo= @sTicketNo + ' - Client ticket no already exist.';
-			--	THROW 50001, @sTicketNo, 1;
-			--END
+            
+            --IF @sTicketNo IS NOT NULL AND  @sTicketNo!=''
+            --BEGIN
+            --	SET @sTicketNo= @sTicketNo + ' - Client ticket no already exist.';
+            --	THROW 50001, @sTicketNo, 1;
+            --END
 
                     SELECT TOP 1
                             @sUpdatedBy = wUpdBy
@@ -360,7 +360,7 @@ AS
                                                                         AND wType = 'AIRTICKET' );
                         END;
 
-			--DELETE FROM #sDataSet_SetPassengerDetails WHERE [RowID]>0;
+            --DELETE FROM #sDataSet_SetPassengerDetails WHERE [RowID]>0;
                     UPDATE  temp
                     SET     wCurStatus = 'A'
                     FROM    #sDataSet_SetPassengerDetails temp;  
@@ -377,7 +377,7 @@ AS
                               FROM      #sDataSet_SetPassengerDetails
                               WHERE     wCurStatus = 'A'
                             ) x;
-			
+            
                     UPDATE  #sDataSet_SetPassengerDetailsSecond
                     SET     RowID = 0;
 
@@ -433,7 +433,7 @@ AS
                               wChangeOrderCount ,
                               wIsWaiting ,
                               wExpiryDt
-			                )
+                            )
                             SELECT  RowID ,
                                     wBookingRid ,
                                     wCheckInServiceBookingRid ,
@@ -475,7 +475,7 @@ AS
                                     wIsWaiting ,
                                     wExpiryDt
                             FROM    #sDataSet_SetPassengerDetailsSecond;
-			      
+                  
  
                     SET @pPassengerRid = @sRowID;                      
                     INSERT  INTO dbo.[ePassengerDetails]
@@ -519,7 +519,7 @@ AS
                               [wChangeOrderCount] ,
                               [wIsWaiting] ,
                               [wExpiryDt]
-			                )
+                            )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
                                     ISNULL(s.wCheckInServiceBookingRid, 0) ,
@@ -578,7 +578,7 @@ AS
                                     AND wStatus = 'A'
                                     AND wPassengerBookingStatus IN ( 'P', 'C' );
 
-			----- Update amount and cost in Booking
+            ----- Update amount and cost in Booking
                             UPDATE  ebat
                             SET     ebat.wTotalAmt = ISNULL(@sAmount, 0) ,
                                     ebat.wTotalCost = ISNULL(@sCost, 0) ,
@@ -590,9 +590,9 @@ AS
 
                     IF OBJECT_ID('tempdb..#sDataSet_SetPassengerDetailsSecond') IS NOT NULL
                         DROP TABLE #sDataSet_SetPassengerDetailsSecond;               
-		
+        
                 END;      
-	
+    
             IF @pActionType = 'D'
                 BEGIN
                     UPDATE  PSD
@@ -618,7 +618,7 @@ AS
                     FROM    [dbo].[ePassengerDetails] PSD
                             INNER JOIN #sDataSet_SetPassengerDetails TMP ON TMP.RowID = PSD.RowID
                                                                             AND TMP.wCurStatus = 'A';
-			
+            
                 END;
 
             IF ( @pActionType = 'U'
@@ -645,12 +645,12 @@ AS
                     WHERE   wBookingRid = @pBookingRid
                             AND wPassengerBookingStatus = 'RF'
                             AND wStatus = 'A';
-		
+        
                     SELECT  @sTotalPasssengerCount = COUNT(1)
                     FROM    dbo.[ePassengerDetails]
                     WHERE   wBookingRid = @pBookingRid
                             AND wStatus = 'A';
-		
+        
                     SET @sRefundCount = ISNULL(@sRefundCount, 0);
                     SET @sTotalPasssengerCount = ISNULL(@sTotalPasssengerCount, 0);
 
@@ -671,10 +671,10 @@ AS
 
                 END;
 
-			---------------------------------------------------------------------------------------------
-			-- Sync Expense to rollsmary
-			-- Holly shit, Aloha 只係用呢個 sp 做機票, 所以唔可以響呢度 handle 埋直升機 ....
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Sync Expense to rollsmary
+            -- Holly shit, Aloha 只係用呢個 sp 做機票, 所以唔可以響呢度 handle 埋直升機 ....
+            ---------------------------------------------------------------------------------------------
             SELECT  @vMthEndYearMth = MAX(wYearMth)
             FROM    RollsMary.dbo.eSettleTran (NOLOCK);	
             SET @vDateUsingCRM = ( SELECT TOP 1
@@ -689,15 +689,47 @@ AS
                              FROM   #sDataSet_SetPassengerDetails
                              WHERE  wType = 'AIRTICKET' )
                 BEGIN				
-				-- 以下呢段野係用來 refund 時要用另一個 date
-				-- CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN b.wCancelDebitDt ELSE b.wDebitDt END
+                -- 以下呢段野係用來 refund 時要用另一個 date
+                -- CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN b.wCancelDebitDt ELSE b.wDebitDt END
+
+                    --- gen period start -navin 2018-01-19
+                    DECLARE @zRecCount INT = 0,
+                            @zRuningIndex INT = 1,
+                            @zCompNo INT,
+                            @zDate DATE;
+                    SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY tmp.RowID ) ,
+                           sc.wRollexCompNo AS wCompNo, (CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(tmp.wCancelDebitDt, b.wDebitDt)
+                                             ELSE b.wDebitDt
+                                        END) AS wDate
+                        INTO #s_Period
+                        FROM #sDataSet_SetPassengerDetails tmp
+                            INNER JOIN eBooking b ON tmp.wBookingRid = b.RowID
+                            LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
+                            LEFT JOIN RollsMary.dbo.mSettlePeriod sp ON sp.wCompNo = sc.wRollexCompNo AND sp.wCageCodeIn = @sCageCodeIn
+                                                                        AND CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(tmp.wCancelDebitDt, b.wDebitDt)
+                                                                                 ELSE b.wDebitDt
+                                                                            END BETWEEN sp.wStartDateTime
+                                                                                AND     sp.wEndDateTime
+                            WHERE sp.wPeriodCodeIn IS NULL;
+                                                
+                    SELECT @zRecCount = COUNT(1) FROM #s_Period
+
+                    WHILE @zRuningIndex <= @zRecCount BEGIN
+                         SELECT @zCompNo =  wCompNo, @zDate = CAST(wDate AS date) FROM #s_Period WHERE wRowNum = @zRuningIndex;
+                         IF ISNULL(@zCompNo,0) > 0 AND @zDate IS NOT NULL
+                            BEGIN
+                                EXEC RollsMary.dbo.spqGetCompPeriod @zCompNo, @zCompNo, @zDate, 'Y', 'N';
+                            END
+                        SET @zCompNo = 0;
+                        SET @zDate = NULL;
+                        SET @zRuningIndex = @zRuningIndex + 1;
+                    END	
+
+                    -- end gen period
+
                     UPDATE  tmp
-                    SET     wPeriodCodeIn = ISNULL(sp.wPeriodCodeIn, CONCAT(sc.wRollexCompNo, '_', FORMAT(CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                                                               ELSE b.wDebitDt
-                                                                                                          END, 'yyyyMM'), '_001')) ,
-                            wYearMth = ISNULL(sp.wYear + sp.wMonth, FORMAT(CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(b.wCancelDebitDt, b.wDebitDt)
-                                                                                ELSE b.wDebitDt
-                                                                           END, 'yyyyMM')) ,
+                    SET     wPeriodCodeIn = sp.wPeriodCodeIn,
+                            wYearMth = sp.wYear + sp.wMonth,
                             wDate = ISNULL(cs.wDate, CAST(CASE WHEN tmp.wPassengerBookingStatus = 'RF' THEN ISNULL(tmp.wCancelDebitDt, b.wDebitDt)
                                                                ELSE b.wDebitDt
                                                           END AS DATE)) ,
@@ -718,59 +750,59 @@ AS
                     WHERE   tmp.wType = 'AIRTICKET'
                             AND tmp.RowID > 0
                             AND (
-								(tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C')
-								OR 
-								(tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
-						);
-				
-				-- Check is already Mth end or not	
+                                (tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C')
+                                OR 
+                                (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
+                        );
+                
+                -- Check is already Mth end or not	
                     IF EXISTS ( SELECT  1
                                 FROM    #sDataSet_SetPassengerDetails tmp
-                                WHERE   wYearMth < @vMthEndYearMth )
+                                WHERE   wYearMth <= @vMthEndYearMth )
                         BEGIN
                             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
                             THROW 50001, @pErrMsg, 1;
                         END;
 
 
-				--------test---
-				--SELECT * FROM
-				--		#sDataSet_SetPassengerDetails
+                --------test---
+                --SELECT * FROM
+                --		#sDataSet_SetPassengerDetails
 
-				--SELECT TOP 10 * FROM ePassengerDetails ORDER BY wUpdDt DESC;
+                --SELECT TOP 10 * FROM ePassengerDetails ORDER BY wUpdDt DESC;
 
-				--SELECT 'RESULT', tmp.wPassengerBookingStatus, tmp.wOriPassengerBookingStatus, * FROM
-				--		#sDataSet_SetPassengerDetails tmp
-				--	LEFT JOIN
-				--		dbo.ePassengerDetails pd ON tmp.RowID = pd.RowID OR (tmp.wBookingRid = pd.wBookingRid AND tmp.wPersonRid = pd.wPersonRid AND tmp.wPersonTravelDocRid = pd.wPersonTravelDocRid)
-				--	INNER JOIN
-				--		dbo.mPerson p ON tmp.wPersonRid = p.RowID
-				--	LEFT JOIN
-				--		dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid
-				--	INNER JOIN
-				--		eBooking b ON tmp.wBookingRid = b.RowID
-				--	INNER JOIN
-				--		RollsMary.dbo.mAgent a ON b.wReqAgentCodeIn = a.wAgentCodeIn
-				--	LEFT JOIN
-				--		RollsMary.dbo.mAgent aAuth ON b.wApprovalAgentCodeIn = aAuth.wAgentCodeIn
-				--	LEFT JOIN
-				--		dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
-				--	LEFT JOIN
-				--		RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
-				--	LEFT JOIN
-				--		RollsMary.dbo.mUsr u ON tmp.wUpdBy = u.RowID
-				--	WHERE
-				--		tmp.wType = 'AIRTICKET' AND tmp.RowID > 0
-				--	AND 
-				--		(
-				--			tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C'
-				--		OR
-				--			tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF'
-				--		)
-				--------endtest---
+                --SELECT 'RESULT', tmp.wPassengerBookingStatus, tmp.wOriPassengerBookingStatus, * FROM
+                --		#sDataSet_SetPassengerDetails tmp
+                --	LEFT JOIN
+                --		dbo.ePassengerDetails pd ON tmp.RowID = pd.RowID OR (tmp.wBookingRid = pd.wBookingRid AND tmp.wPersonRid = pd.wPersonRid AND tmp.wPersonTravelDocRid = pd.wPersonTravelDocRid)
+                --	INNER JOIN
+                --		dbo.mPerson p ON tmp.wPersonRid = p.RowID
+                --	LEFT JOIN
+                --		dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid
+                --	INNER JOIN
+                --		eBooking b ON tmp.wBookingRid = b.RowID
+                --	INNER JOIN
+                --		RollsMary.dbo.mAgent a ON b.wReqAgentCodeIn = a.wAgentCodeIn
+                --	LEFT JOIN
+                --		RollsMary.dbo.mAgent aAuth ON b.wApprovalAgentCodeIn = aAuth.wAgentCodeIn
+                --	LEFT JOIN
+                --		dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
+                --	LEFT JOIN
+                --		RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
+                --	LEFT JOIN
+                --		RollsMary.dbo.mUsr u ON tmp.wUpdBy = u.RowID
+                --	WHERE
+                --		tmp.wType = 'AIRTICKET' AND tmp.RowID > 0
+                --	AND 
+                --		(
+                --			tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C'
+                --		OR
+                --			tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF'
+                --		)
+                --------endtest---
 
                     IF @vNow >= @vDateUsingCRM
-				-- ADD expense tran
+                -- ADD expense tran
                         SET @vXMLInsertExp = ( SELECT   RowID = 0 ,
                                                         wCompNo = sc.wRollexCompNo ,
                                                         wCageCodeIn = c.wCageCodeIn ,
@@ -849,10 +881,10 @@ AS
                                                         wIsDepositDone = 'N' ,
                                                         wProductCategory = '' ,
                                                         wProductDetail = '',
-														wBookingRid = tmp.wBookingRid,
-														wBookingStatus = tmp.wPassengerBookingStatus
+                                                        wBookingRid = tmp.wBookingRid,
+                                                        wBookingStatus = tmp.wPassengerBookingStatus
                                                FROM     #sDataSet_SetPassengerDetails tmp --LEFT JOIN
-					--	dbo.ePassengerDetails pd ON tmp.RowID = pd.RowID OR (tmp.wBookingRid = pd.wBookingRid AND tmp.wPersonRid = pd.wPersonRid AND tmp.wPersonTravelDocRid = pd.wPersonTravelDocRid)
+                    --	dbo.ePassengerDetails pd ON tmp.RowID = pd.RowID OR (tmp.wBookingRid = pd.wBookingRid AND tmp.wPersonRid = pd.wPersonRid AND tmp.wPersonTravelDocRid = pd.wPersonTravelDocRid)
                                                         INNER JOIN dbo.mPerson p ON tmp.wPersonRid = p.RowID
                                                         LEFT JOIN dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid
                                                         INNER JOIN eBooking b ON tmp.wBookingRid = b.RowID
@@ -878,8 +910,8 @@ AS
                                              );
 
 
-					/*
-				-- Log for checking
+                    /*
+                -- Log for checking
                     DECLARE @vTmpTableStr AS NVARCHAR(MAX) ,
                         @vTmp AS NVARCHAR(MAX);
                     SET @vTmpTableStr = ( SELECT    b.* ,
@@ -897,15 +929,15 @@ AS
                         @pLogInfo = @vTmp, -- nvarchar(max)
                         @pRtnCode = 0, -- int
                         @pErrMsg = ''; -- nvarchar(2000)
-					*/
+                    */
                     IF @vXMLInsertExp != ''
                         BEGIN
-							EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
-								@pActionType = 'I', -- char(1)
-								@pMainCompNo = @pMainCompNo, -- int
-								@pNonceToken = @pNonceToken, -- varchar(64)
-								@pErrCode = @vErrCode OUTPUT, -- int
-								@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
+                            EXEC spa.SetCrmExpTran @pXML = @vXMLInsertExp, -- xml
+                                @pActionType = 'I', -- char(1)
+                                @pMainCompNo = @pMainCompNo, -- int
+                                @pNonceToken = @pNonceToken, -- varchar(64)
+                                @pErrCode = @vErrCode OUTPUT, -- int
+                                @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)	
                             IF @vErrCode != 0
                                 BEGIN
                                     SET @pErrMsg = @vErrMsg;
@@ -913,20 +945,20 @@ AS
                                 END;
                         END;
                 END;
-			---------------------------------------------------------------------------------------------
-			-- End Sync Expense
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- End Sync Expense
+            ---------------------------------------------------------------------------------------------
 
-			---------------------------------------------------------------------------------------------
-			-- Add eGift record
-			---------------------------------------------------------------------------------------------
+            ---------------------------------------------------------------------------------------------
+            -- Add eGift record
+            ---------------------------------------------------------------------------------------------
             IF EXISTS ( SELECT 1
                         FROM #sDataSet_SetPassengerDetails tmp
                         INNER JOIN dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid AND bat.wStatus = 'A'
                         WHERE ((tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C')
-							   OR (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
+                               OR (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF')
                                OR (tmp.wOriPassengerBookingStatus = 'C' AND tmp.wPassengerBookingStatus = 'C')
-							   OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF'))
+                               OR (tmp.wOriPassengerBookingStatus = 'RF' AND tmp.wPassengerBookingStatus = 'RF'))
                            AND tmp.wType = 'AIRTICKET' AND tmp.RowID > 0 AND bat.wPaymentMethod = 'GC' )
                 BEGIN                    
                     SET @sXMLeGift = ( SELECT   g.RowID AS RowID ,
@@ -957,11 +989,12 @@ AS
                                                 CASE WHEN ((tmp.wPassengerBookingStatus = 'C' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'C')
                                                           OR (tmp.wPassengerBookingStatus = 'RF' AND ISNULL(tmp.wOriPassengerBookingStatus, 'P') != 'RF'))
                                                           --AND ISNULL(g.wRefTableRid, 0) <= 0 
-												THEN 'I'
+                                                THEN 'I'
                                                 ELSE 'U'
                                                 END AS RecordState ,
                                                 b.wGiftReasonCd AS wReasonCd ,
-                                                wIsReceived = 'Y' -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                wIsReceived = 'Y', -- 經由booking 產生的送禮記錄要預設為 "已接收"
+                                                tmp.wCost
                                      FROM #sDataSet_SetPassengerDetails tmp
                                      INNER JOIN dbo.eBookingAirTicket bat ON tmp.wBookingRid = bat.wBookingRid AND bat.wStatus = 'A'
                                      INNER JOIN dbo.eBooking b ON b.RowID = tmp.wBookingRid
@@ -979,16 +1012,16 @@ AS
                         @pErrCode = 0, -- int
                         @pErrMsg = N''; -- nvarchar(200)     
                 END;               
-				---------------------------------------------------------------------------------------------
-				-- End Add eGift record
-				---------------------------------------------------------------------------------------------
+                ---------------------------------------------------------------------------------------------
+                -- End Add eGift record
+                ---------------------------------------------------------------------------------------------
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
                     COMMIT;
                 END;              
-	              
+                  
     -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
@@ -1004,19 +1037,19 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	    
+        
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -1027,9 +1060,11 @@ AS
                 THROW;
 
         END CATCH;
-	
+    
         EXEC sp_xml_removedocument @sDocHandle;
 
         IF OBJECT_ID('tempdb..#sDataSet_SetPassengerDetails') IS NOT NULL
-            DROP TABLE #sDataSet_SetPassengerDetails;	
+            DROP TABLE #sDataSet_SetPassengerDetails;
+        IF OBJECT_ID('tempdb..#s_Period') IS NOT NULL
+            DROP TABLE #s_Period;
     END;

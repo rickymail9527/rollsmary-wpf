@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Resources;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.ServiceModel;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -1383,6 +1384,11 @@ namespace RollsMary.Share {
 
             startDateTime = datetime.AddDays(-Convert.ToInt32(datetime.DayOfWeek));
             endDateTime = startDateTime.AddDays(6 - Convert.ToInt32(startDateTime.DayOfWeek));
+        }
+
+        public static void ConfigureCustomBinding<T>(ClientBase<T> client) where T : class {
+            client.ClientCredentials.UserName.UserName = SysInfo.WCF_USERNAME;
+            client.ClientCredentials.UserName.Password = SysInfo.WCF_PASSWORD;
         }
     }
 }

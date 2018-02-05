@@ -18,6 +18,7 @@
                 <convert:CRMDateConverter x:Key="DateConverterKey" />
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:OptionConverter x:Key="OptionConverter" />
+                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             </ResourceDictionary>
         </DockPanel.Resources>
 
@@ -141,7 +142,7 @@
                                 DisplayMemberBinding="{Binding wUpdByCName}"
                                 Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

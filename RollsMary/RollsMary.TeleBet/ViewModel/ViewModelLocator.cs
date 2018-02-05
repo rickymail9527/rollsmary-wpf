@@ -12,6 +12,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 //will change to design service
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupEasybetGameHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupEasyBetGameRollingHistViewModel>();
                 SimpleIoc.Default.Register<CustChipTranDtlViewModel>();
                 SimpleIoc.Default.Register<CustomerTelbDtlViewModel>();
                 SimpleIoc.Default.Register<CustomerTelbLstViewModel>();
@@ -28,6 +30,8 @@ namespace RollsMary.TeleBet.ViewModel {
             } else {
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupEasybetGameHistViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupEasyBetGameRollingHistViewModel>();
                 SimpleIoc.Default.Register<CustChipTranDtlViewModel>();
                 SimpleIoc.Default.Register<CustomerTelbDtlViewModel>();
                 SimpleIoc.Default.Register<CustomerTelbLstViewModel>();
@@ -142,6 +146,20 @@ namespace RollsMary.TeleBet.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static Popup.PopupEasybetGameHistViewModel PopupEasybetGameHist(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupEasybetGameHistViewModel>(pKey);
+            Popup.PopupEasybetGameHistViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupEasybetGameHistViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupEasyBetGameRollingHistViewModel PopupEasyBetGameRollingHist(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupEasyBetGameRollingHistViewModel>(pKey);
+            Popup.PopupEasyBetGameRollingHistViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupEasyBetGameRollingHistViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -156,6 +174,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<CustomerChipTranBLstViewModel>();
             SimpleIoc.Default.Unregister<CustomerChipTranBDtlViewModel>();
             SimpleIoc.Default.Unregister<TelbTranLstViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupEasybetGameHistViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupEasyBetGameRollingHistViewModel>();
         }
 
     }

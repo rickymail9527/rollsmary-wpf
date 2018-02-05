@@ -54,9 +54,12 @@ AS
                                     INNER JOIN #sDataSet_SetStockAdjustmentDtl ds ON ds.wStockAdjustmentRid = sa.RowID
                                     INNER JOIN dbo.eStockInventory si ON si.wWarehouseRid = sa.wWarehouseRid
                                                                          AND si.wItemRid = ds.wItemRid )
+            AND EXISTS(SELECT 1
+                           FROM #sDataSet_SetStockAdjustmentDtl ds WHERE RecordState='I' OR RecordState ='U')--状态在OPEN 可以改变仓库，仓库改变,需要T旧仓库的记录， 如果新的仓库没有I\U货存调整产品记录则不需要check 
                 BEGIN
 			  ;
-                    THROW 50001, 'No Item purchased to this Warehouse', 1;
+                    SET @pErrMsg=dbo.fnGetErroMsg('2001','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 			     
             IF @sBeginTranCount = 0

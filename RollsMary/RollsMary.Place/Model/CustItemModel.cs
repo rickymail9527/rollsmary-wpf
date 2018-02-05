@@ -501,7 +501,7 @@ namespace RollsMary.Place.Model {
         }
 
         public string wAgentTypeStr {
-            get { return AgentAccountTypeLst.Options.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
+            get { return AgentAccountTypeLst.Options_All.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
         }
 
         private char __wStoreLock = '\0';

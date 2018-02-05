@@ -14,9 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
-using System.Windows.Controls;
 using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
     class ItemCategoryLstViewModel : ViewModelBase {
@@ -106,6 +106,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key;
+            __UcPagerVM.PageNum = 1;
             LoadData();
             base.Run_SearchCommand();
         }

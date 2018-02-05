@@ -11,8 +11,11 @@
     [wCrtBy]         BIGINT        NOT NULL,
     [wUpdDt]         DATETIME2 (7) NOT NULL,
     [wUpdBy]         BIGINT        NOT NULL,
+    [wDepartment]    VARCHAR (30)  CONSTRAINT [DF__eAllotmen__wDepa__26081B33] DEFAULT (' ') NOT NULL,
     CONSTRAINT [PK_eAllotmentHotel] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

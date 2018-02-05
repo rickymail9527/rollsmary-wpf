@@ -192,7 +192,8 @@ namespace CRM.Booking.ViewModel {
                     pTicketType = pTicketType,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = 1,
-                    pPageSize = 9999
+                    pPageSize = 9999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetBookingFerryTicketsAllotmentLstRp _u = await __repository.GetBookingFerryTicketsAllotmentLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -252,7 +253,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             DataList<Option> _routeList = new DataList<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A" });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
             _routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (var result in _u.wLst.Where(obj => obj.wVehicle.ToLower().Equals("ferry"))) {

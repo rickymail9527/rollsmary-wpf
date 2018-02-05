@@ -21,6 +21,7 @@
     <DockPanel>
         <DockPanel.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:RoleFunctionToBoolConverter x:Key="RoleFunctionToBoolConverter" />
             <!--  授權人 List  -->
             <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem">
                 <Setter Property="Margin" Value="0,3,3,3" />
@@ -66,6 +67,15 @@
                                     Text="{Binding AgentSummaryData.wNickName}" />
                             </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <!--OP#12731 - 代理,玩家及股東級別
+                                20180130 - 將不會上Live因此Comment
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAccountType}" />
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding AccountTypeLst}"
+                                    SelectedValue="{Binding AgentSummaryData.wAccountType}"
+                                    SelectedValuePath="Key"
+                                    IsEnabled="{Binding IsEnableAccountType}"/>-->
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtMarketLevel}" />
                                 <ComboBox
                                     DisplayMemberPath="Title"

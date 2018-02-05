@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -18,7 +19,8 @@ namespace CRM.Master.Provider {
                 @pDefaultHotelCode = "",
                 @pName = "",
                 @pStatus = ' ',
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetServiceCounterResult result in _u.wLst.Where(x => x.wStatus.Equals('A')))

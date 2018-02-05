@@ -182,6 +182,12 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
 
+        private Visibility __VisDetailButton = Visibility.Collapsed;
+        public Visibility VisDetailButton { get { return __VisDetailButton; } set { Set(() => VisDetailButton, ref __VisDetailButton, value); } }
+
+        private Visibility __VisSearchButton = Visibility.Collapsed;
+        public Visibility VisSearchButton { get { return __VisSearchButton; } set { Set(() => VisSearchButton, ref __VisSearchButton, value); } }
+
         private ObservableCollection<GetMDAgentList_MDDResult> __DataSet_AgentLst_FULL;
         public ObservableCollection<GetMDAgentList_MDDResult> DataSet_AgentLst_FULL { get { return __DataSet_AgentLst_FULL; } set { Set(() => DataSet_AgentLst_FULL, ref __DataSet_AgentLst_FULL, value); } }
 
@@ -348,7 +354,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
             if (((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentList_MDDResult)pData).wAgentCodeIn, pSizeType = 'O' });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((GetMDAgentList_MDDResult)pData).wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
                     ((GetMDAgentList_MDDResult)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {
@@ -425,20 +431,21 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             };
             string _guid = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoGuid;
 
-            //if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null) {
-            //    GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
-            //        pSizeType = 'M',
-            //        pGuid = _guid
+            if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null && !string.IsNullOrEmpty(_guid)) {
+                GetDocumentByGuidRp _PhotoRp = await __repository.GetDocumentByGuidAsync(new GetDocumentByGuidRt {
+                    pSizeType = 'M',
+                    pGuid = _guid
 
-            //    });
-            //    if (_PhotoRp.wRecordCount > 0) {
+                });
+                if (_PhotoRp.wRecordCount > 0) {
 
-            //        ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
+                    ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = LoadImage(_PhotoRp.wLst.FirstOrDefault().wFileData);
 
-            //    }
+                }
 
-            //}
-            ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImage;
+            } else if (((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM == null && string.IsNullOrEmpty(_guid)) {
+                ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImageSizeM = ((RollsMary.Base.BaseService.GetMDAgentList_MDDResult)pData).wPhotoImage;
+            }
         }
     }
 }

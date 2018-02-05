@@ -42,7 +42,8 @@ AS
 				wSeqNo INT ,
 				wStatus CHAR(1) ,
 				wUpdBy BIGINT ,
-				wUpdDt DATETIME2(7)
+				wUpdDt DATETIME2(7),
+                wDept NVARCHAR(20)
 			);
 
 		IF @pActionType = 'U' 
@@ -86,8 +87,8 @@ AS
                               [wCrtDt] ,
                               [wCrtBy] ,
                               [wUpdDt] ,
-                              [wUpdBy]
-							    
+                              [wUpdBy],
+                              [wDept]
 							)
                             SELECT  s.RowID ,
                                     s.wCode ,
@@ -98,7 +99,8 @@ AS
                                     dbo.fnUTC8Now() ,
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now() ,
-                                    s.wUpdBy
+                                    s.wUpdBy,
+                                    s.wDept
                             FROM    #sDataSet_SetRoomAllotment s;
 
 
@@ -115,7 +117,8 @@ AS
                                 met.wStatus = tmp.wStatus ,
                                 met.wUpdBy = tmp.wUpdBy ,
                                 met.wUpdDt = dbo.fnUTC8Now() ,
-                                @pRoomAllotmentNameRid = tmp.RowID
+                                @pRoomAllotmentNameRid = tmp.RowID,
+                                met.wDept=tmp.wDept
                         FROM    dbo.mAllotmentGroup AS met
                                 INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
                         WHERE   met.RowID = tmp.RowID;

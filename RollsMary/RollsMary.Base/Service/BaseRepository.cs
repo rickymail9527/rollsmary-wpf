@@ -1885,6 +1885,16 @@ namespace RollsMary.Base.Service {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetAgentSummaryPhotoAsync(pRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetAgentSummaryPhotoResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -2179,6 +2189,28 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt) {
+            GetMDAgentList_MDD_V2Rp _rp = new GetMDAgentList_MDD_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentList_MDD_V2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
+        public async Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt) {
+            GetFollowTeamMember_ByAgentCodeInRp _rtn = new GetFollowTeamMember_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetFollowTeamMember_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

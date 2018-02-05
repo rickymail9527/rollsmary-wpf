@@ -223,6 +223,7 @@ AS
                                 LEFT JOIN CRM.dbo.eAirTicketRouteDtl atrd_pax ON atrd_pax.wType = 'PASSENGER'
                                                                                  AND atrd_pax.wLine = atrd.wLine
                                                                                  AND atrd_pax.wTypeRid = pd.RowID
+                                                                                 AND atrd_pax.wStatus='A'
                                 LEFT JOIN mAirport a_dep ON a_dep.RowID = atrd.wDepartureAirportRid
                                 LEFT JOIN mAirport a_arr ON a_arr.RowID = atrd.wArrivalAirportRid
                                 LEFT JOIN mAirport a_dep_pax ON a_dep_pax.RowID = atrd_pax.wDepartureAirportRid

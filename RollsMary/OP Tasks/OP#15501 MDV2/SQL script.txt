@@ -1,0 +1,98 @@
+USE [RollsMary]
+GO
+begin transaction
+delete from mFunction where wFunctionCd = 'RMDKPIRPT'
+INSERT INTO [dbo].[mFunction]
+           ([wFunctionCd]
+           ,[wParentCd]
+           ,[wNamespace]
+           ,[wActionType]
+           ,[wStatus]
+           ,[wDllName]
+           ,[wSort]
+           ,[wChkStaffCard]
+           ,[wChkActionCode]
+           ,[wChkAuthStaffCard]
+           ,[wChkAuthActionCode]
+           ,[wChkIVR]
+           ,[wIsKeepLog]
+           ,[wReqAgentLock]
+           ,[wDesc])
+     VALUES
+           ('RMDKPIRPT'
+           ,'MDWINLOSSRPT'
+           ,'RollsMary.Report.View.ReportSummaryView'
+           ,'EXPORT'
+           ,'A'
+           ,'RollsMary.Report.dll'
+           ,6
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,null)
+
+INSERT INTO [dbo].[mFunction]
+           ([wFunctionCd]
+           ,[wParentCd]
+           ,[wNamespace]
+           ,[wActionType]
+           ,[wStatus]
+           ,[wDllName]
+           ,[wSort]
+           ,[wChkStaffCard]
+           ,[wChkActionCode]
+           ,[wChkAuthStaffCard]
+           ,[wChkAuthActionCode]
+           ,[wChkIVR]
+           ,[wIsKeepLog]
+           ,[wReqAgentLock]
+           ,[wDesc])
+     VALUES
+           ('RMDKPIRPT'
+           ,'MDWINLOSSRPT'
+           ,'RollsMary.Report.View.ReportSummaryView'
+           ,'REPORT'
+           ,'A'
+           ,'RollsMary.Report.dll'
+           ,6
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,'N'
+           ,null)
+		   
+DELETE FROM mParam where wFunctionCd = 'RMDKPIRPT'
+INSERT INTO [dbo].[mParam]
+           ([wFunctionCd]
+           ,[wParamName]
+           ,[wLabelName]
+           ,[wParamType]
+           ,[wDesc]
+           ,[wSourceType]
+           ,[wSource]
+           ,[wInputValidation]
+           ,[wIsNull]
+           ,[wInternalRemark]
+           ,[wHasAllOption]
+           ,[wSort])
+     VALUES
+           ('RMDKPIRPT'
+           ,'pUsrRid={0}&pYearMth={1}&pRole={2}&pTeamRID={3}'
+           ,''
+           ,'UC_SEARCH'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,'N'
+           ,'N'
+           ,''
+           ,'N'
+           ,1)
+commit

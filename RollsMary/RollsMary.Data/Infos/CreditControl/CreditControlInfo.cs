@@ -198,7 +198,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             List<GetCreditControlAgentDocumentResult> _rtnList = null;
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetCreditControlAgentDocument(pRt.pAgentCodeIn, pRt.pIncludeSubsidiary, pRt.pStatus, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetCreditControlAgentDocument(pRt.pAgentCodeIn, pRt.pIncludeSubsidiary, pRt.pStatus, "O", pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1412,7 +1412,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             List<GetDocumentByRefRid_CreditResult> _rtnList = null;
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
-                    _rtnList = _dc.GetDocumentByRefRid_Credit(pRt.pRefRID, pRt.pCategory).ToList();
+                    _rtnList = _dc.GetDocumentByRefRid_Credit(pRt.pRefRID, pRt.pCategory, "O").ToList();
                 }
             } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("GetDocumentByRefRid_Credit", _ex);

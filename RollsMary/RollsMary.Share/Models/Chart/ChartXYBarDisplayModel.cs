@@ -17,5 +17,13 @@
         /// =wGroupType + wGroupCode,用于Click傳參數
         /// </summary>
         public string wGroupTypeCode { get; set; }
+        /// <summary>
+        /// 與wGroupTypeCode 同樣用途, 只有在使用UcChartXYStackedVerticalView, 為了區分顏色才使用
+        /// </summary>
+        public string wGroupTypeCode2 { get; set; }
+        /// <summary>
+        /// Agent List string
+        /// </summary>
+        public string wGroupAgentList { get; set; }
     }
 }

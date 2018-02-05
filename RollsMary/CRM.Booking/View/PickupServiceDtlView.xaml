@@ -128,7 +128,7 @@
                                             Margin="5,0,0,0"
                                             DisplayMemberPath="Title"
                                             IsEditable="True"
-                                            IsEnabled="{Binding IsFieldDisable}"
+                                            IsEnabled="{Binding IsPaymentMethod_DC}"
                                             IsTextSearchEnabled="True"
                                             ItemsSource="{Binding PaymentMethodLst}"
                                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
@@ -469,7 +469,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocTypeName}" Header="{x:Static lang:Lang.wTravDocType}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wDocumentNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMCommonStatusOptLst.PassengerBookingOptions}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDateAt}" />
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
@@ -480,7 +480,7 @@
                         Margin="0,10,0,0"
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:ucAdditionalExpensesLstView
+                        <ucShare:UcAdditionalExpensesLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
                             DataContext="{Binding ucAdditionalExpensesLstVM, Mode=TwoWay}"

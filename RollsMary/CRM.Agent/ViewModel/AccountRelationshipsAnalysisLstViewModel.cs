@@ -5,6 +5,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -232,6 +233,8 @@ namespace CRM.Agent.ViewModel {
                 GetAccountRelationshipAnalysisLstRt _rt = new GetAccountRelationshipAnalysisLstRt() {
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
+
                 };
 
                 if (__spvm.UcAgentCodeVM.AgentData != null) {

@@ -157,6 +157,13 @@ namespace RollsMary.Share.Models {
         public char wSkipSpecialIOU { get { return _wSkipSpecialIOU; } set { _wSkipSpecialIOU = value; } }
 
         /// <summary>
+        /// Skip IVR with CRM Call
+        /// </summary>
+        private char _wCRMSkipIVR = 'N';
+        public char wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
+
+
+        /// <summary>
         /// Transfer Detail
         /// </summary>
         public List<TransferModelDtl> TransferDtl { get; set; }

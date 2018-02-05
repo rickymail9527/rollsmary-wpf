@@ -455,14 +455,14 @@ namespace CRM.Inventory.ViewModel {
                     IsEnable_GridDel = true;
                     IsVisAgent_Recipient = Visibility.Collapsed;
                     IsEnable_Pickup = false;
-                    HideColumns = "3,4";
+                    HideColumns = "4,5";
                 } else {
                     IsVisNormal = Visibility.Collapsed;
                     IsVisPickup = Visibility.Visible;
                     IsEnable_GridDel = true;
                     IsVisAgent_Recipient = Visibility.Visible;
                     IsEnable_Pickup = true;
-                    HideColumns = "0,5";
+                    HideColumns = "0,6";
                     UcAgentVM_Recipient.wIsEnabled = true;
 
                     SelectedCategory_PickupId = "";
@@ -816,6 +816,23 @@ namespace CRM.Inventory.ViewModel {
                                             wUnitCostHKD = _rc.wCost ?? 0,
                                             wStatus = 'A'
                                         };
+
+                                        //获取单价
+                                        decimal _unitCost = 0;
+                                        GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
+                                            pWarehouseRid = 0,
+                                            pPurchaseRid = _rc.wPurchaseRid,
+                                            pItemRid = _rec.wItemRid,
+                                            pLang = "zh-TW",
+                                            pPageNum = 1,
+                                            pPageSize = int.MaxValue,
+                                            bIp = LoginInfo.wCurrentIp
+                                        });
+                                        if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
+                                            _unitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
+                                        }
+                                        _itemRec.wUnitCostHKD = _unitCost;
+
                                         StockSalesItemLstData.Add(_itemRec);
                                         StockSalesItemLstTmpData.Add(_itemRec);
                                     } else {
@@ -832,6 +849,22 @@ namespace CRM.Inventory.ViewModel {
                                             wUnitCostHKD = _rc.wCost ?? 0,
                                             wStatus = 'A'
                                         };
+                                        //获取单价
+                                        decimal _unitCost = 0;
+                                        GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
+                                            pWarehouseRid = 0,
+                                            pPurchaseRid = _rc.wPurchaseRid,
+                                            pItemRid = _rec.wItemRid,
+                                            pLang = "zh-TW",
+                                            pPageNum = 1,
+                                            pPageSize = int.MaxValue,
+                                            bIp = LoginInfo.wCurrentIp
+                                        });
+                                        if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
+                                            _unitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
+                                        }
+                                        _itemRec.wUnitCostHKD = _unitCost;
+
                                         StockSalesItemLstData.Add(_itemRec);
                                         StockSalesItemLstTmpData.Add(_itemRec);
                                     }
@@ -862,6 +895,9 @@ namespace CRM.Inventory.ViewModel {
 
                             _isUpdateGrid = false;
                             StockSalesDtlLstResult = StockSalesDtlLstData.FirstOrDefault();
+
+                            //Update TotalCost,Cost
+                            StockSalesResultData.wTotalCost = StockSalesDtlLstData.Sum(s => s.wTotalCostHKD);
                         }
                     }
                     break;
@@ -1363,6 +1399,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedCancelReasonCd = string.Empty;
                 SelectedPaymentMethod = StockSalesResultData.wPaymentMethod;
 
+                SelectedDepartment = DepartmentLst.Where(q => q.Key == "FRONT").FirstOrDefault();
 
 
                 /*
@@ -1691,7 +1728,7 @@ namespace CRM.Inventory.ViewModel {
                                 wStockSalesRid = 0,
                                 wItemName = ItemList.Where(s => s.RowID == _record.ItemRid).Select(q => LoginInfo.wUsrSysLang == "zh-TW" ? q.wCName : q.wEName).FirstOrDefault(),
                                 wItemRid = _record.ItemRid,
-                                wTotalCostHKD = _record.Cost ?? 0,
+                                wTotalCostHKD = 0,
                                 wTotalPriceHKD = 0,
                                 wUnitPriceHKD = ItemList.Where(s => s.RowID == _record.ItemRid).Select(q => q.wPrice).FirstOrDefault(),
                                 wQty = 0,
@@ -1873,7 +1910,7 @@ namespace CRM.Inventory.ViewModel {
                                 wLotNo = _item.wLotNo.Substring(7),
                                 wBatchNo = _item.wBatchNo,
                                 wQty = _item.wQty,
-                                wUnitCostHKD = _item.wCost * _item.wCurrRate,
+                                wUnitCostHKD = _item.wUnitCost * _item.wCurrRate,
                                 wStatus = 'A'
                             };
                             _ttCostHKD += _record.wUnitCostHKD * _record.wQty;
@@ -1890,6 +1927,9 @@ namespace CRM.Inventory.ViewModel {
             // Total Sales Amount
             StockSalesResultData.wSalesTotalPrice = StockSalesDtlLstData.Sum(s => s.wTotalPriceHKD);
             StockSalesResultData.wExpenseAmount = StockSalesResultData.wSalesTotalPrice;
+
+            //Update wTotalCost
+            StockSalesResultData.wTotalCost = StockSalesDtlLstData.Sum(s => s.wTotalCostHKD);
 
             if (StockSalesDtlLstData.Count > 0) {
                 IsEnable_Warehouse = string.IsNullOrEmpty(SelectedSalesStatus) || SelectedSalesStatus == "OPEN" ? true : false;
@@ -2123,7 +2163,7 @@ namespace CRM.Inventory.ViewModel {
                             IsEnable_DebitDate = true;
                             IsVisAgent_Recipient = SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
 
-                            HideColumns = SelectedSalesType == "PICKUP" ? "0,5" : "3,4";
+                            HideColumns = SelectedSalesType == "PICKUP" ? "0,6" : "4,5";
 
                         } else if (SelectedSalesStatus == "COMPLETE") {
                             var uriSourceRF = new Uri(@"/RollsMary.Share;Component/Resources/images/refund.png", UriKind.Relative);
@@ -2141,7 +2181,7 @@ namespace CRM.Inventory.ViewModel {
                             IsVisCancelDebitStatus = Visibility.Collapsed;
                             IsVisAgent_Recipient = SelectedSalesType == "PICKUP" ? Visibility.Visible : Visibility.Collapsed;
 
-                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3,4";
+                            HideColumns = SelectedSalesType == "PICKUP" ? "0,5" : "0,4,5";
 
                         } else if (SelectedSalesStatus == "VOID" || SelectedSalesStatus == "REFUND") {
                             IsVisNormal = Visibility.Collapsed;
@@ -2159,7 +2199,7 @@ namespace CRM.Inventory.ViewModel {
                                 IsVisCancelStatus = Visibility.Visible;
                                 IsVisCancelDebitStatus = Visibility.Visible;
                             }
-                            HideColumns = SelectedSalesType == "PICKUP" ? "0,4" : "0,3,4";
+                            HideColumns = SelectedSalesType == "PICKUP" ? "0,5" : "0,4,5";
                         }
                     }
                     //LoadUsers();
@@ -2576,6 +2616,16 @@ namespace CRM.Inventory.ViewModel {
                         ShowMessage(DialogType.Warning, Lang.msgInvalidData_NoSalesDtl_CompleteStatus);
                         return;
                     }
+                    //fixed bug --特殊操作：客户新增dtl数据后，没有按save 直接按完成，这样 付款方式为 公司送客 就会没有在送礼/特批哪里产生一条数据                   
+                    if (SelectedPaymentMethod == "GC") {
+                        foreach (var item in StockSalesDtlLstData) {
+                            if (item.wStockSalesRid == 0) {
+                                ShowMessage(DialogType.Caution, Lang.msg_saveAirBookingFirst);
+                                return;
+                            }
+                        }
+                    }
+
                     _isClickComplete = true;
                     SelectedSalesStatus = "COMPLETE";
                     Set_CommandEnable(CommandLst.Ext1Command, false);

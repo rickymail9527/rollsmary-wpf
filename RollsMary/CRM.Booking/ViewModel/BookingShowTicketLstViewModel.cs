@@ -576,7 +576,8 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
@@ -788,7 +789,8 @@ namespace CRM.Booking.ViewModel {
                 pwStatus = "",
                 bPageNum = 1,
                 bPageSize = 99,
-                pLangcd = LoginInfo.wUsrSysLang
+                pLangcd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             GetShowRp _u = __repository.GetShow(_rt);
 
@@ -834,7 +836,7 @@ namespace CRM.Booking.ViewModel {
         private void LoadTicketCollectionCd() {
             try {
                 DataList<Option> _ticketCollectionCdLst = new DataList<Option>();
-                GetTicketCollectionPointRp _u = __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "SHOWTICKET" });
+                GetTicketCollectionPointRp _u = __repository.GetTicketCollectionPoint(new GetTicketCollectionPointRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pBookingType = "SHOWTICKET" , bIp = LoginInfo.wCurrentIp });
 
                 //Note : Pls note that Key is Service Counter Rid but not Ticket Collection Point Rid so that conversion of default value in custom query can be performed with LoginInfo.wServiceCounterRid
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
@@ -868,7 +870,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
@@ -879,7 +881,7 @@ namespace CRM.Booking.ViewModel {
         private void OnDeleteData(GetBookingShowTicketLstResult pRecord) {
             IsBusy = true;
             try {
-                ActionBookingShowTicketResultData = new ActionBookingShowTicketRt();
+                ActionBookingShowTicketResultData = new ActionBookingShowTicketRt() { bIp = LoginInfo.wCurrentIp };
                 GetBookingShowTicketLstResult result = pRecord;
                 ActionBookingShowTicketRt _rt = new ActionBookingShowTicketRt();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
@@ -926,6 +928,7 @@ namespace CRM.Booking.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bNonceToken = __nonceGuid;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 ActionBookingShowTicketRp _rp = __repository.ActionBookingShowTicket(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {

@@ -15,7 +15,8 @@ namespace RollsMary.Share.Models.Chart {
                     wPointSecondName = this.wPointSecondName,
                     wSubDesc = this.wSubDesc,
                     wLastDesc = this.wLastDesc,
-                    wGroupTypeCode = this.wGroupTypeCode
+                    wGroupTypeCode = this.wGroupTypeCode,
+                    wGroupAgentList = this.wGroupAgentList
                 };
                 return JsonConvert.SerializeObject(_display);
             }
@@ -25,6 +26,6 @@ namespace RollsMary.Share.Models.Chart {
         /// 百分比
         /// </summary>
         public decimal wPercent { get; set; }
-       
+
     }
 }

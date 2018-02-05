@@ -119,7 +119,7 @@
 
 
     <Style x:Key="BorderStyle_MDChart_TopAgent" TargetType="Border">
-        <Setter Property="Width" Value="127" />
+        <Setter Property="Width" Value="254" />
         <Setter Property="MinWidth" Value="20" />
         <Setter Property="BorderThickness" Value="0,0,0,0" />
         <Setter Property="BorderBrush" Value="Black" />
@@ -188,7 +188,6 @@
                 <Setter Property="Cursor" Value="Hand" />
             </Trigger>
         </Style.Triggers>
-
     </Style>
     <!--  md_chart_top_newcnt.png  -->
     <Style x:Key="BorderStyle_MDChart_TopNewCnt" TargetType="Border">
@@ -240,6 +239,87 @@
         </Style.Triggers>
 
     </Style>
+
+    <Style x:Key="BorderStyle_MDChart_LostCnt" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg.png" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostcnt_bg_hover.png" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Cursor" Value="Hand" />
+            </Trigger>
+        </Style.Triggers>        
+
+    </Style>
+
+    <Style x:Key="BorderStyle_MDChart_TopNewCnt_LEADER" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_top_newcnt_bg.png" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="BorderStyle_MDChart_LostCnt_LEADER" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_lostCnt_bg.png" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BorderStyle_MDChart_Rating" TargetType="Border">
+        <Setter Property="Width" Value="127" />
+        <Setter Property="Height" Value="53" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="BorderThickness" Value="0,0,0,0" />
+        <Setter Property="BorderBrush" Value="Black" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_rating_bg.png" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" >
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_rating_bg_hover.png" />
+                    </Setter.Value>
+                </Setter>
+
+
+                <Setter Property="Cursor" Value="Hand" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  bg #2ca4de (border:#2690c3)  -->
     <Style x:Key="BorderStyle_MDChart_TopLeft" TargetType="Border">
         <Setter Property="BorderBrush" Value="#2690c3" />
@@ -257,7 +337,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_main_achieve.png" />
             </Setter.Value>
         </Setter>
-        <Setter Property="Margin" Value="0,0,7,0" />
+        <Setter Property="Margin" Value="2" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="460" />
         <Setter Property="Height" Value="171" />
@@ -269,7 +349,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_main_placein.png" />
             </Setter.Value>
         </Setter>
-        <Setter Property="Margin" Value="7,0,7,0" />
+        <Setter Property="Margin" Value="2" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="460" />
         <Setter Property="Height" Value="171" />
@@ -281,7 +361,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_main_contact.png" />
             </Setter.Value>
         </Setter>
-        <Setter Property="Margin" Value="7,0,7,0" />
+        <Setter Property="Margin" Value="2" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="460" />
         <Setter Property="Height" Value="171" />
@@ -293,7 +373,7 @@
                 <ImageBrush ImageSource="/RollsMary.Share;Component/Resources/images/marketing/md_chart_main_marker.png" />
             </Setter.Value>
         </Setter>
-        <Setter Property="Margin" Value="7,0,0,0" />
+        <Setter Property="Margin" Value="2" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="460" />
         <Setter Property="Height" Value="171" />
@@ -309,8 +389,17 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
+    <Style x:Key="TextStyle_MDChart_TopRankFieldName" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Margin" Value="0,5" />
+        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+    </Style>
     <Style x:Key="TextStyle_MDChart_TopFieldValue" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="TextAlignment" Value="Center" />
@@ -318,12 +407,21 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
         <Setter Property="ToolTipService.ShowDuration" Value="9999999" />
-
+    </Style>
+    <Style x:Key="TextStyle_MDChart_TopFieldValue_Small" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="0,5" />
+        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+        <Setter Property="ToolTipService.ShowDuration" Value="9999999" />
     </Style>
     <Style x:Key="TextStyle_MDChart_TopUserName" TargetType="TextBlock">
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Width" Value="77" />
-        <Setter Property="Margin" Value="50,0,0,0" />
+        <Setter Property="Width" Value="150" />
+        <Setter Property="Margin" Value="15,0,0,0" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -341,7 +439,7 @@
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
     <Style x:Key="TextStyle_MDChart_TopFieldValue_Max" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="Margin" Value="0,5" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="TextAlignment" Value="Left" />
@@ -359,6 +457,15 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
+    <Style x:Key="TextStyle_MDChart_TopFieldName_Main_Small" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="0,5,0,5" />
+        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+    </Style>
     <Style x:Key="TextStyle_MDChart_TopFieldValue_Main" TargetType="TextBlock">
         <Setter Property="FontSize" Value="21" />
         <Setter Property="Margin" Value="0,15,0,5" />
@@ -368,5 +475,56 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
     </Style>
+
+
+    <DataTemplate x:Key="Template_ChartPieText_V2">
+        <StackPanel Margin="10" Width="115">
+            <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Left">
+                <Ellipse
+                    Canvas.Left="0"
+                    Canvas.Top="0"
+                    Width="12"
+                    Height="12">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="{Binding Path=Color}" />
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Label
+                    Padding="0"
+                    Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointName'}"
+                    FontSize="12" >
+                </Label>
+                <StackPanel Margin="0" Orientation="Vertical">
+                    <Label
+                        Padding="0"
+                        Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointFirstName'}"
+                        FontSize="12" />
+                    <Label
+                        Padding="0"
+                        Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wPointSecondName'}"
+                        FontSize="12" />
+                </StackPanel>
+                
+            </StackPanel>
+            
+            <!--2-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Label
+                    Padding="0"
+                    Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wSubDesc'}"
+                    FontSize="12" />
+
+
+            </StackPanel>
+            
+            <!--3-->
+            <Label
+                Padding="0"
+                Content="{Binding Path=Text, Converter={StaticResource ChartDisplayConverter}, ConverterParameter='ChartPie_wLastDesc'}"
+                FontSize="12" HorizontalAlignment="Left"/>
+
+        </StackPanel>
+    </DataTemplate>
+
 
 </ResourceDictionary>

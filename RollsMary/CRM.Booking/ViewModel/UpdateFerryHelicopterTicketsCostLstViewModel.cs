@@ -227,6 +227,7 @@ namespace CRM.Booking.ViewModel {
                     rt.pLst = list.ToArray();
                     rt.bActionType = 'D';
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
                     SetUpdateFerryHelicopterTicketsCostRp _rp = __repository.SetUpdateFerryHelicopterTicketsCost(rt, ActionType.DELETE);
                     if (!_rp.msg.Equals("OK")) {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost Details", ActionType.DELETE.ToString(), _rp.msg));
@@ -293,7 +294,8 @@ namespace CRM.Booking.ViewModel {
                 pStatus = __statusKey,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {

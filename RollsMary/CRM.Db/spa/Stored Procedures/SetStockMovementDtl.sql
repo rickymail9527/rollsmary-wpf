@@ -53,7 +53,8 @@ AS
                              WHERE  sm.wMovementStatus IN ( 'STOCK_IN', 'STOCK_OUT' ) )
                 BEGIN
 			  ;
-                    THROW 50001, 'No inventory of this item in this Warehouse', 1;
+                    SET @pErrMsg=dbo.fnGetErroMsg('2005','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 				   
             IF @sBeginTranCount = 0

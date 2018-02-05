@@ -55,6 +55,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryColumn_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryFilterLst_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt))]
@@ -2010,6 +2011,61 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.pLstField, value) != true)) {
                     this.pLstField = value;
                     this.RaisePropertyChanged("pLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomQueryLstByTargetGroup_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetCustomQueryLstByTargetGroup_ShareRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pQueryCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTargetGroupTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pTargetGroupTableRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pQueryCategory {
+            get {
+                return this.pQueryCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pQueryCategoryField, value) != true)) {
+                    this.pQueryCategoryField = value;
+                    this.RaisePropertyChanged("pQueryCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTargetGroupTable {
+            get {
+                return this.pTargetGroupTableField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTargetGroupTableField, value) != true)) {
+                    this.pTargetGroupTableField = value;
+                    this.RaisePropertyChanged("pTargetGroupTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pTargetGroupTableRid {
+            get {
+                return this.pTargetGroupTableRidField;
+            }
+            set {
+                if ((this.pTargetGroupTableRidField.Equals(value) != true)) {
+                    this.pTargetGroupTableRidField = value;
+                    this.RaisePropertyChanged("pTargetGroupTableRid");
                 }
             }
         }
@@ -19240,83 +19296,6 @@ namespace CRM.Share.ShareService {
                 if ((this.pRowIDField.Equals(value) != true)) {
                     this.pRowIDField = value;
                     this.RaisePropertyChanged("pRowID");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomQueryLstByTargetGroup_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
-    [System.SerializableAttribute()]
-    public partial class GetCustomQueryLstByTargetGroup_ShareRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pQueryCategoryField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTargetGroupTableField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pTargetGroupTableRidField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pQueryCategory {
-            get {
-                return this.pQueryCategoryField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pQueryCategoryField, value) != true)) {
-                    this.pQueryCategoryField = value;
-                    this.RaisePropertyChanged("pQueryCategory");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pTargetGroupTable {
-            get {
-                return this.pTargetGroupTableField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTargetGroupTableField, value) != true)) {
-                    this.pTargetGroupTableField = value;
-                    this.RaisePropertyChanged("pTargetGroupTable");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pTargetGroupTableRid {
-            get {
-                return this.pTargetGroupTableRidField;
-            }
-            set {
-                if ((this.pTargetGroupTableRidField.Equals(value) != true)) {
-                    this.pTargetGroupTableRidField = value;
-                    this.RaisePropertyChanged("pTargetGroupTableRid");
                 }
             }
         }

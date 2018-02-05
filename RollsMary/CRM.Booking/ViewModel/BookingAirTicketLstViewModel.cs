@@ -32,7 +32,7 @@ namespace CRM.Booking.ViewModel {
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (UcPagerVM != null) {
-                UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                UcPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
                 UcPagerVM.Cleanup();
             }
 
@@ -91,7 +91,7 @@ namespace CRM.Booking.ViewModel {
                         PageSize = 100,
                         PageNum = 1
                     };
-                    __ucPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return __ucPagerVM;
             }
@@ -247,11 +247,12 @@ namespace CRM.Booking.ViewModel {
 
         private async void OnLoaded() {
             this.IsBusy = true;
+
             await this.LoadSearchPanelData();
-            //Custom Query
             this.SetCustomQuery();
+            this.SearchPanelVM.ShowShortSearchPanel();
             await this.LoadData();
-            base.Preload();
+
             this.IsBusy = false;
         }
 
@@ -297,7 +298,7 @@ namespace CRM.Booking.ViewModel {
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingAirTicketLstResult>(pListView as ListView, list);
             } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.typeTRAVELAGENCYINVOICEDTL_Core, e.Message));
+                ShowMessage(DialogType.Error, e.Message);
             } finally {
                 this.IsBusy = false;
             }
@@ -309,7 +310,94 @@ namespace CRM.Booking.ViewModel {
         #endregion OVERRIDE FUNCTIONS
 
         #region PRIVATE FUNCTIONS
-        private async void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        #region Custom Query
+        private void SetCustomQuery() {
+            CustomQueryData.VisibleColumn = new Option();
+            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList12VMItemPropertyChanged;
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult));
+
+            //Avoid repeating property change after StartLoadingCustomQueryView
+            SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
+            SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
+
+            if (SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) != null)
+                AddPropertyChangedForColumnCheckBox();
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        /// <summary>
+        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
+        /// </summary>
+        private void AddPropertyChangedForColumnCheckBox() {
+            if (SearchPanelVM.UcList12VM?.ItemList != null) {
+                foreach (var item in SearchPanelVM.UcList12VM.ItemList) {
+                    item.PropertyChanged -= OnUcList12VMItemPropertyChanged;
+                    item.PropertyChanged += OnUcList12VMItemPropertyChanged;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
+        /// However, reset will also trigger this method
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private async void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            try {
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult), "", 0, (sender as Option).Key);
+                if ((sender as Option).Key != "")
+                    AddPropertyChangedForColumnCheckBox();
+
+                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+                GetFilterResult(false);
+
+                this.IsBusy = true;
+                await this.LoadData();
+                this.IsBusy = false;
+
+                SearchPanelVM.RefreshLayout();
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Event OnUcList12VMItemPropertyChanged will listen to all column check boxes
+        /// It will also be useful when initialize the column check boxes list
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            // 此處要先設置為空再Update，否則更新不了ListView
+            VisibleCustomColumn = null;
+            VisibleCustomColumn = sender as Option;
+        }
+
+        /// <summary>
+        /// Event SPVM_PropertyChanged will handle spvm property notification
+        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var item = sender as SearchPanelViewModel;
+            if (item.SelectedItem != null && e.PropertyName == "SelectedItem") {
+                item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
+                item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
+            }
+        }
+        #endregion Custom Query
+
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -318,59 +406,6 @@ namespace CRM.Booking.ViewModel {
                     await this.LoadData();
                     this.IsBusy = false;
                     break;
-            }
-        }
-
-        private async void EditData(object pRecord) {
-            GetBookingAirTicketLstResult _rec = pRecord as GetBookingAirTicketLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST, bRowID = _rec.wBookingRid };
-            CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, _param.bActionType);
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
-        }
-
-        private void RemoveBookingAirTicket(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-
-        // removeBookingAirTicket -> RemoveBookingAirTicket --> px_ProcessAction
-        private async void OnDeleteData(GetBookingAirTicketLstResult pResult) {
-            try {
-                this.IsBusy = true;
-
-                ActionBookingAirTicketResultData = new ActionBookingAirTicketRt();
-                SetBooking(pResult);
-                SetAirBookingDetails(pResult);
-                await SetAirTicketRoutess(pResult);
-                ActionBookingAirTicketResultData.bActionType = 'D';
-                ActionBookingAirTicketResultData.bMainCompNo = LoginInfo.wCompMainNo;
-                ActionBookingAirTicketResultData.bNonceToken = __nonceGuid;
-
-                await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(ActionBookingAirTicketResultData, ActionType.DELETE));
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Air Booking  Delete", e.Message));
-            } finally {
-                await this.LoadData();
-                this.IsBusy = true;
-            }
-        }
-
-        private void SendSMS(object pRecord) {
-            try {
-                var rsult = pRecord as GetBookingAirTicketLstResult;
-                // Send SMS
-                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING,
-                    bRowID = rsult.wBookingRid,
-                    bRefNo = "SMS_CRM_AIRTICKETBOOKING"
-                }, true);
-                //-----------------------------------------------------------------
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Air Ticket Booking", ex.Message));
             }
         }
 
@@ -439,6 +474,60 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private async void EditData(object pRecord) {
+            GetBookingAirTicketLstResult _rec = pRecord as GetBookingAirTicketLstResult;
+            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGAIRTICKETLST, bRowID = _rec.wBookingRid };
+            CreatePopup(typeof(BookingAirTicketDtlView), string.Empty, _param, true, _param.bActionType);
+
+            this.IsBusy = true;
+            await this.LoadData();
+            this.IsBusy = false;
+        }
+
+        private void RemoveBookingAirTicket(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+            }
+        }
+
+        // removeBookingAirTicket -> RemoveBookingAirTicket --> px_ProcessAction
+        private async void OnDeleteData(GetBookingAirTicketLstResult pResult) {
+            try {
+                this.IsBusy = true;
+
+                ActionBookingAirTicketResultData = new ActionBookingAirTicketRt();
+                SetBooking(pResult);
+                SetAirBookingDetails(pResult);
+                await SetAirTicketRoutess(pResult);
+                ActionBookingAirTicketResultData.bActionType = 'D';
+                ActionBookingAirTicketResultData.bMainCompNo = LoginInfo.wCompMainNo;
+                ActionBookingAirTicketResultData.bIp = LoginInfo.wCurrentIp;
+                ActionBookingAirTicketResultData.bNonceToken = __nonceGuid;
+
+                await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(ActionBookingAirTicketResultData, ActionType.DELETE));
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Air Booking  Delete", e.Message));
+            } finally {
+                await this.LoadData();
+                this.IsBusy = true;
+            }
+        }
+
+        private void SendSMS(object pRecord) {
+            try {
+                var rsult = pRecord as GetBookingAirTicketLstResult;
+                // Send SMS
+                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING,
+                    bRowID = rsult.wBookingRid,
+                    bRefNo = "SMS_CRM_AIRTICKETBOOKING"
+                }, true);
+                //-----------------------------------------------------------------
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Air Ticket Booking", ex.Message));
+            }
+        }
+
         private void SetAirBookingDetails(GetBookingAirTicketLstResult _result) {
             if (_result != null) {
                 ActionBookingAirTicketResultData.pBookingAirTicketResult = new GetBookingAirTicketResult();
@@ -459,76 +548,11 @@ namespace CRM.Booking.ViewModel {
             ActionBookingAirTicketResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
         }
 
-        #region Custom Query
-        /// <summary>
-        /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
-        /// </summary>
-        private void AddPropertyChangedForColumnCheckBox() {
-            if (SearchPanelVM.UcList12VM?.ItemList != null) {
-                foreach (var item in SearchPanelVM.UcList12VM.ItemList) {
-                    item.PropertyChanged -= OnUcList12VMItemPropertyChanged;
-                    item.PropertyChanged += OnUcList12VMItemPropertyChanged;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Event OnSPVMSelectedItemPropertyChanged will handle category selection
-        /// However, reset will also trigger this method
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private async void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult), "", 0, (sender as Option).Key);
-                if ((sender as Option).Key != "")
-                    AddPropertyChangedForColumnCheckBox();
-
-                SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-                SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-                SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-                GetFilterResult(false);
-
-                this.IsBusy = true;
-                await this.LoadData();
-                this.IsBusy = false;
-
-                SearchPanelVM.RefreshLayout();
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-        }
-
-        /// <summary>
-        /// Event OnUcList12VMItemPropertyChanged will listen to all column check boxes
-        /// It will also be useful when initialize the column check boxes list
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void OnUcList12VMItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            VisibleCustomColumn = sender as Option;
-        }
-
-        /// <summary>
-        /// Event SPVM_PropertyChanged will handle spvm property notification
-        /// This must be created before event OnSPVMSelectedItemPropertyChanged so that category notification can be received
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void SPVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            var item = sender as SearchPanelViewModel;
-            if (item.SelectedItem != null && e.PropertyName == "SelectedItem") {
-                item.SelectedItem.PropertyChanged -= OnSPVMSelectedItemPropertyChanged;
-                item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
-            }
-        }
-        #endregion Custom Query
-
         private async Task SetAirTicketRoutess(GetBookingAirTicketLstResult _result) {
             var _rt = new GetAirTicketRouteLstRt() {
                 pType = "AIRTICKET",
-                pBookingRid = _result.wBookingRid
+                pBookingRid = _result.wBookingRid,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var _rp = await Task.Factory.StartNew(() => __repository.GetAirTicketRouteLst(_rt));
@@ -574,14 +598,14 @@ namespace CRM.Booking.ViewModel {
                 TicketCollectionCdLst = _ticketCollectionCdLst;
                 TravelAgencyLst = _travelAgencyLst;
 
-                this.SearchPanelVM = this.SetSearchPanelVM();
+                this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
         private DataList<Option> LoadAirport() {
-            var rp = __repository.GetAirportList(new GetAirportListForBookingRt());
+            var rp = __repository.GetAirportList(new GetAirportListForBookingRt() { bIp = LoginInfo.wCurrentIp });
             var _airportLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
             if (rp.msg == "OK" && rp.wLst?.Length > 0) {
                 foreach (var item in rp.wLst.Where(item => item.wLangCd.ToLower() == LoginInfo.wUsrSysLang.ToLower() && item.wStatus != 'T'))
@@ -637,7 +661,8 @@ namespace CRM.Booking.ViewModel {
             var _rt = new GetTicketCollectionPointRt() {
                 pBookingType = "AIRTICKET",
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetTicketCollectionPoint(_rt);
             var _ticketCollectionCdLst = new DataList<Option>();
@@ -653,7 +678,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
+            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
             if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                 foreach (var item in _rp.wLst.Where(item => item.wIsAirTic == 'Y'))
@@ -664,13 +689,14 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task LoadData() {
-            SearchPanelVM.ShowShortSearchPanel();
             try {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingAirTicketData = new ObservableCollection<GetBookingAirTicketLstResult>(list);
-                    UcPagerVM.RecordCount = BookingAirTicketData.FirstOrDefault()?.wRecordCount ?? 0;
+                    UcPagerVM.RecordCount = list.FirstOrDefault()?.wRecordCount ?? 0;
+
+                    SearchPanelVM.ShowShortSearchPanel();
                 } else {
                     BookingAirTicketData?.Clear();
                     UcPagerVM.RecordCount = 0;
@@ -704,19 +730,20 @@ namespace CRM.Booking.ViewModel {
                 pSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             return __repository.GetBookingAirTicketLst(request);
         }
 
-        private GetBookingAirTicketLstResult[] LoadDataCallback(GetBookingAirTicketLstRp response) {
+        private GetBookingAirTicketLstResult[] LoadDataCallback(GetBookingAirTicketLstRp rp) {
             GetBookingAirTicketLstResult[] list = null;
 
-            if (response.msg == "OK") {
-                if (response.wRecordCount > 0) {
+            if (rp.msg == "OK") {
+                if (rp.wLst?.Length > 0) {
                     var _cityLst = Helper.Utils.GetLookupList("CITY", true, false);
-                    list = response.wLst;
+                    list = rp.wLst;
                     list.Foreach(x => {
                         x.wFirstDepartureAirportAndCity = x.wFirstDepartureAirport + _cityLst.FirstOrDefault(m => m.Key == x.wFirstDepartAirportCityCd)?.Title;
                         x.wSecondArrivalAirportAndCity = x.wSecondArrivalAirport + _cityLst.FirstOrDefault(m => m.Key == x.wSecondArrivalAirportCityCd)?.Title;
@@ -750,13 +777,13 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + response.msg);
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + rp.msg);
             }
 
             return list;
         }
 
-        private SearchPanelViewModel SetSearchPanelVM() {
+        private SearchPanelViewModel GetSearchPanelVM() {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 ItemList = new DataList<Option>(),
                 SelectedItem = new Option(),
@@ -999,25 +1026,6 @@ namespace CRM.Booking.ViewModel {
             _spvm.UcAgentCodeVM2.IsShowAgentRemark = false;
 
             return _spvm;
-        }
-
-        private void SetCustomQuery() {
-            CustomQueryData.VisibleColumn = new Option();
-            CustomQueryData.VisibleColumn.PropertyChanged += OnUcList12VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingAirTicketLstResult));
-
-            //Avoid repeating property change after StartLoadingCustomQueryView
-            SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
-            SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
-
-            if (SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) != null)
-                AddPropertyChangedForColumnCheckBox();
-
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
-
-            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
         }
         #endregion PRIVATE FUNCTIONS
     }

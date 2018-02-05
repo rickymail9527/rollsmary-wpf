@@ -1,5 +1,5 @@
 ﻿<local:BaseCore
-    x:Class="CRM.Share.View.UserControls.ucAdditionalExpensesLstView"
+    x:Class="CRM.Share.View.UserControls.UcAdditionalExpensesLstView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -8,85 +8,72 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <AdornerDecorator>
-            <DockPanel IsEnabled="{Binding IsEnable}">
-                <DockPanel.Resources>
-                    <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                    <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                </DockPanel.Resources>
-                <DockPanel DockPanel.Dock="Top">
-                    <Button
-                        Margin="15,0"
-                        Command="{Binding AddAdditonalExpensesCmd}"
-                        DockPanel.Dock="Right"
-                        Style="{StaticResource GridAddButton}"
-                        Visibility="{Binding IsVisibleAddAdditionalExpBtn, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}" />
-                    <TextBlock
-                        FontWeight="Bold"
-                        Style="{StaticResource TextStyle_Data}"
-                        Text="{Binding wOtherExpText}" />
-                </DockPanel>
-                <Border
-                    Margin="0,4,0,4"
-                    BorderBrush="Black"
-                    BorderThickness="1"
-                    DockPanel.Dock="Top" />
-                <b:ListViewEx
-                    x:Name="lvAdditionalExp"
-                    HorizontalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    ItemsSource="{Binding AdditionalExpensesList}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="AdditionalExpDataList">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleEditAdditionalExpBtn}" Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.EditAdditionalExpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding IsEnableEditAdditionalExpBtn}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.DeleteAdditionalExpCmd, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.wDebitSerAccount}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}" />
+    <local:BaseCore.Resources>
+        <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+    </local:BaseCore.Resources>
+
+    <DockPanel IsEnabled="{Binding IsEnable}">
+        <DockPanel DockPanel.Dock="Top">
+            <Button
+                Margin="15,0"
+                Command="{Binding AddAdditonalExpensesCmd}"
+                DockPanel.Dock="Right"
+                Style="{StaticResource GridAddButton}"
+                Visibility="{Binding IsVisibleAddAdditionalExpBtn, Mode=TwoWay, Converter={StaticResource VisiblityConverter}}" />
+            <TextBlock
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wOtherExpText}" />
+        </DockPanel>
+        <Rectangle
+            Height="2"
+            Margin="0,4"
+            DockPanel.Dock="Top"
+            Fill="Black" />
+        <b:ListViewEx
+            x:Name="lvAdditionalExp"
+            ItemsSource="{Binding AdditionalExpensesList, Mode=OneWay, IsAsync=True}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectionMode="Single"
+            Tag="AdditionalExpDataList">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleEditAdditionalExpBtn}" Header="">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button
+                                        Command="{Binding Path=DataContext.EditAdditionalExpCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding IsEnableEditAdditionalExpBtn}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    <Button
+                                        Command="{Binding Path=DataContext.DeleteAdditionalExpCmd, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding wBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
+                                        Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wDebitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
+                    <!--<GridViewColumn Header="{x:Static lang:Lang.wDebitSerAccount}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDebitClient}" DisplayMemberBinding="{Binding wDebitClient }" />-->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.wDebitSerAccount}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wDebitClient}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE', Mode=TwoWay}" Header="{x:Static lang:Lang.wPaymentMethod}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY', Mode=TwoWay}" Header="{x:Static lang:Lang.wCurrency}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wExpOrderNumber}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wExpenseTypeName}" Header="{x:Static lang:Lang.wExpenseType}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wExpenseSubtypeName}" Header="{x:Static lang:Lang.wExpenseSubtype}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
+                    <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.wDebitSerAccount}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wDebitClient}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE', Mode=TwoWay}" Header="{x:Static lang:Lang.wPaymentMethod}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY', Mode=TwoWay}" Header="{x:Static lang:Lang.wCurrency}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wExpOrderNumber}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wExpenseTypeName}" Header="{x:Static lang:Lang.wExpenseType}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wExpenseSubtypeName}" Header="{x:Static lang:Lang.wExpenseSubtype}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.wStatus}" />
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
     </DockPanel>
 </local:BaseCore>

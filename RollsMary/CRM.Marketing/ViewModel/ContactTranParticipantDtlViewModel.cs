@@ -144,7 +144,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetContactTranParticipantRt _rt = new GetContactTranParticipantRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetContactTranParticipantRp _u = await __repository.GetContactTranParticipantAsync(_rt);
                 if (_u.msg == "OK") {
@@ -184,6 +185,7 @@ namespace CRM.Marketing.ViewModel {
 
                 SetContactTranParticipantRt _rt = new SetContactTranParticipantRt();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 GetContactTranParticipantResult[] _lst = new GetContactTranParticipantResult[1];
 
                 _lst[0] = ContactTranParticipantResultData;

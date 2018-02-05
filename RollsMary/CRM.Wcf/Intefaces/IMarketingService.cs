@@ -203,6 +203,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLstByAngentCodeLst")]
         GetAgentLstByAngentCodeLstRp GetAgentLstByAngentCodeLst(GetAgentLstByAngentCodeLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCorpEventImport")]
+        SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt);
         #endregion
 
         #region "送禮/特批"
@@ -307,6 +312,13 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsers_ByDept")]
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
+        #endregion
+
+        #region 活動代碼
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEventCodeList")]
+        GetEventCodeListRp GetEventCodeList(GetEventCodeListRt pRt);
         #endregion
     }
 }

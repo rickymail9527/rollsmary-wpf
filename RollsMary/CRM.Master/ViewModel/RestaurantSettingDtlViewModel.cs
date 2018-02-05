@@ -336,6 +336,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(_restaurantSettingResult);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -397,6 +398,7 @@ namespace CRM.Master.ViewModel {
                 list.Add(SetRestaurantSettingResultData);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -497,7 +499,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 99999
+                bPageSize = 99999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = __repository.GetHotel(_rt);
 

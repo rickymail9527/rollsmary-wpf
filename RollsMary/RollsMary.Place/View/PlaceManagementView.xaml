@@ -1008,12 +1008,12 @@
                                                                             </Ellipse.Stroke>
                                                                             <Ellipse.Fill>
 
-                                                                                <ImageBrush ImageSource="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImageSizeS}"/>
+                                                                                <ImageBrush ImageSource="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}"/>
 
                                                                             </Ellipse.Fill>
                                                                             <Ellipse.ToolTip>
                                                                                 <StackPanel Orientation="Horizontal">
-                                                                                    <Image Source="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImageSizeS}" VerticalAlignment="Center"/>
+                                                                                    <Image Source="{Binding GetRollTranInForPlaceByCageV2Data.wPhotoImage}" VerticalAlignment="Center"/>
 
                                                                                     <b:ListViewEx ItemsSource="{Binding GetRollTranInForPlaceByCageV2Data.GetFollowTeamMember_ByAgentCodeInLst}"  ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Margin="5,0,0,0">
 
