@@ -7,7 +7,8 @@
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base">
+    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
+    xmlns:ucMkt="clr-namespace:RollsMary.Marketing.View.UserControls">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -21,7 +22,8 @@
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
 
                     <StackPanel HorizontalAlignment="Center">
-                        <ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />
+                        <!--<ucChart:UcChartPieV2View DataContext="{Binding UcChartPieIOURtnRatioVM}" />-->
+                        <ucMkt:PieChartTestingView DataContext="{Binding TestVM}" />
 
                     </StackPanel>
 

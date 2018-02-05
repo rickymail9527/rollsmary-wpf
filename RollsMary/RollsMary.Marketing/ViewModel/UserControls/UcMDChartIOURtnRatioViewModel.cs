@@ -8,6 +8,7 @@ using RollsMary.Marketing.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Media;
@@ -56,6 +57,21 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
         //LoadedLst
         //FilterLst
+        private PieChartTestingViewModel _TestVM;
+        public PieChartTestingViewModel TestVM {
+            get {
+                if (_TestVM == null) {
+                    _TestVM = new PieChartTestingViewModel() {
+                        ChartTitle = Lang.txtIOURtnRatio,
+                        ColorOptList = MDCharIOURtnRatioColorOptLst.OptionsColor,
+                        ChartWidth = 400,
+                        ChartHeight = 250,
+                        ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
+                    };
+                }
+                return _TestVM;
+            }
+        }
 
 
         private UcChartXYStackedBarV2ViewModel _UcChartXYBarIOURtnRatioVM;
@@ -116,6 +132,41 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
         public void LoadData() {
+            List<PieData> PieLst = new List<PieData>();
+            PieLst.Add(new PieData {
+                wValue = 75,
+                wColor = "#2ca4de",
+                wDesc = string.Format("{0}, {1:P0}" + Environment.NewLine + "{2}{3}", "55,000" + Lang.txt10K, 75, 560, Lang.wGroupAgentCnt),
+                wPointTitle = "過期M"
+
+            });
+
+            PieLst.Add(new PieData {
+                wValue = 11,
+                wColor = "#601986",
+                wDesc = string.Format("{0}, {1:P0}" + Environment.NewLine + "{2}{3}", "6,000" + Lang.txt10K, 11, 60, Lang.wGroupAgentCnt),
+                wPointTitle = "本月回M"
+
+            });
+
+            PieLst.Add(new PieData {
+                wValue = 7,
+                wColor = "#7266ba",
+                wDesc = string.Format("{0}, {1:P0}" + Environment.NewLine + "{2}{3}", "3,800" + Lang.txt10K, 7, 10, Lang.wGroupAgentCnt),
+                wPointTitle = "未過期M"
+
+            });
+
+            PieLst.Add(new PieData {
+                wValue = 7,
+                wColor = "#1264c1",
+                wDesc = string.Format("{0}, {1:P0}" + Environment.NewLine + "{2}{3}", "3,800" + Lang.txt10K, 7, 2, Lang.wGroupAgentCnt),
+                wPointTitle = "新批M"
+
+            });
+            TestVM.PieDataList = PieLst;
+            TestVM.wTitle = "收帳率週期";
+
             LoadIOURatio();
         }
 
