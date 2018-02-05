@@ -28,10 +28,22 @@ namespace RollsMary.Accounting.Model {
             set { Set(() => wItemCName, ref _wItemCName, value); }
         }
 
+        private string _wCurrCode;
+        public string wCurrCode {
+            get { return _wCurrCode; }
+            set { Set(() => wCurrCode, ref _wCurrCode, value); }
+        }
+
         private decimal _wAmt;
         public decimal wAmt {
             get { return _wAmt; }
             set { Set(() => wAmt, ref _wAmt, value); }
         }
+        /*
+        private string _wStringFormat;
+        public string wStringFormat {
+            get { return _wStringFormat; }
+            set { Set(() => wStringFormat, ref _wStringFormat, value); }
+        }*/
     }
 }

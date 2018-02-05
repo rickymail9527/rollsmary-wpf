@@ -494,6 +494,8 @@ namespace RollsMary.Data.DataContext
 		
 		private long _wAccountingMiscItemRid;
 		
+		private string _wCurrCode;
+		
 		private decimal _wAmt;
 		
 		private char _wStatus;
@@ -620,6 +622,22 @@ namespace RollsMary.Data.DataContext
 				if ((this._wAccountingMiscItemRid != value))
 				{
 					this._wAccountingMiscItemRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
 				}
 			}
 		}

@@ -7,6 +7,7 @@ namespace RollsMary.Accounting.Model {
     public class MiscRowItemModel : ObservableObject {
 
         public int wCompNo { get; set; }
+        public string wCurrCode { get; set; }
 
         public string wCompName { get; set; }      
 

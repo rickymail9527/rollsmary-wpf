@@ -24,7 +24,7 @@
             </StackPanel>
             <DockPanel x:Name="spHorizontalScroll">
                 <ScrollViewer x:Name="spVerticalScroll"  Width="{Binding ActualWidth, ElementName=spHorizontalScroll}" 
-                                  Height="500"
+                                  Height="800"
                                   HorizontalScrollBarVisibility="Auto"
                                   VerticalScrollBarVisibility="Hidden">
                     <StackPanel Orientation="Vertical">
@@ -36,7 +36,7 @@
                                         <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                             <!--Company title-->
                                             <Border  BorderThickness="1">
-                                                <TextBlock Width="250" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                <TextBlock Width="120" TextAlignment="Center" VerticalAlignment="Center"  Text="{x:Static lang:Lang.txtCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                             </Border>
 
                                             <!--固定Actions(Auto Create) title-->
@@ -85,7 +85,7 @@
                                             <StackPanel Orientation="Horizontal"  VerticalAlignment="Center">
                                                 <!--Company title-->
                                                 <Border  BorderThickness="1">
-                                                    <TextBlock Width="250" TextAlignment="Center" VerticalAlignment="Center"  Text="{Binding wCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
+                                                    <TextBlock Padding="0,0,0,0" Width="120" FontSize="14" TextAlignment="Center" VerticalAlignment="Top"  Text="{Binding wCompName}" Foreground="{StaticResource Brush_Foreground_ListView}" />
                                                 </Border>
                                                 <!--<Thumb  HorizontalAlignment="Right" Margin="1,1,1,1" Style="{StaticResource GridViewColumnHeaderGripper}"/>-->
 
@@ -93,20 +93,23 @@
                                                 <ItemsControl ItemsSource="{Binding ItemList}"  >
                                                     <ItemsControl.ItemsPanel>
                                                         <ItemsPanelTemplate>
-                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Bottom"/>
+                                                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Left"  VerticalAlignment="Top"/>
                                                         </ItemsPanelTemplate>
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0">
                                                                 <TextBox 
+                                                            Padding="0,0,0,0"                                                           
                                                             Width="80"
                                                             HorizontalAlignment="Center"
-                                                            VerticalContentAlignment="Center"
-                                                            FontSize="16"
+                                                            VerticalContentAlignment="Top"
+                                                            FontSize="14"
                                                             Foreground="{StaticResource Brush_Data_Text}"                                                       
-                                                            TextAlignment="Right"
-                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}"/>
+                                                            TextAlignment="Right"                                                          
+                                                            Text="{Binding wAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
+                                                                <!-- Text="{Binding wAmt, Mode=TwoWay, StringFormat={Binding wStringFormat}}"/>-->
+                                                                
                                                                 <!--<Thumb  HorizontalAlignment="Right"  VerticalAlignment="Center" Margin="0,10,0,0"/>-->
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -132,6 +135,7 @@
                         </ScrollViewer>
                     </StackPanel>
                 </ScrollViewer>
+
             </DockPanel>
         </StackPanel>
     </DockPanel>
