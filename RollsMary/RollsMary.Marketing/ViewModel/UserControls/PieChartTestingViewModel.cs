@@ -13,7 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
-using Telerik.Windows.Controls.Charting;
+using Telerik.Windows.Controls.ChartView;
 
 namespace RollsMary.Base.ViewModel.UserControls.Chart {
     public class PieChartTestingViewModel : ViewModelBase {
@@ -76,7 +76,7 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
             set { Set(() => SelectedPointOffset, ref _SelectedPointOffset, value); }
         }
 
-        
+
 
 
 
