@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Accounting.ViewModel {
@@ -46,7 +47,7 @@ namespace RollsMary.Accounting.ViewModel {
         }
 
         public override void Preload() {
-            //LoadData();
+            Set_CommandEnable(CommandLst.DelCommand, false);
 
             if (LocationLst != null && LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Any()) {
                 _spvm.UcList1VM.SelectedValue = LocationLst.Where(q => q.Title == LoginInfo.wLocationName).Select(s => s.Key).FirstOrDefault();
@@ -84,6 +85,15 @@ namespace RollsMary.Accounting.ViewModel {
             if (string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLocation));
                 return false;
+            } else if (string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wYearMth));
+                return false;
+            }
+
+            GetAccountingMiscLstRp _rp = __repository.GetAccountingMiscLst(new GetAccountingMiscLstRt() { pYearMth = _spvm.UcDateVM.wYearMth, pLocationGrp = _spvm.UcList1VM.SelectedValue, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue });
+            if (_rp != null && _rp.wLst.Count() > 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgRecordExist);
+                return false;
             }
             return base.Before_AddCommand();
         }
@@ -116,8 +126,12 @@ namespace RollsMary.Accounting.ViewModel {
                     _param.bActionType = ActionType.EDIT;
                     _param.bData = _result;
                     CreatePageMiscDtl(_param);
-
                     break;
+
+                case ActionType.DELETE:
+                    DeleteRec(pParam);
+                    break;
+
                 default:
                     break;
             }
@@ -143,6 +157,7 @@ namespace RollsMary.Accounting.ViewModel {
                     LoadLocation();
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pUcList_ItemListName = Lang.wLocation, pVisibility = true, pSeq = 1, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = LocationLst.ToList(), pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single, pUcList_ShowType = UcListShowType.ComboBox });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pDateIsShowYearMth = true, pDateIsShowDate = false, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
                 }
                 return _spvm;
             }
@@ -202,6 +217,16 @@ namespace RollsMary.Accounting.ViewModel {
             }
         }
 
+        private ICommand _delGrid;
+        public ICommand delGrid {
+            get {
+                if (_delGrid == null) {
+                    _delGrid = new RelayCommand<object>((param) => DelData(param));
+                }
+                return _delGrid;
+            }
+        }
+
         #endregion icommand
 
         #region private function
@@ -255,6 +280,11 @@ namespace RollsMary.Accounting.ViewModel {
             Check_ActionCodeProcess(ActionType.EDIT.ToString(), new ModelBase { bData = obj });
         }
 
+        private void DelData(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord, bActionType = ActionType.DELETE });
+            }
+        }
         private void LoadLocation() {
             IsBusy = true;
             try {
@@ -268,7 +298,7 @@ namespace RollsMary.Accounting.ViewModel {
                     if (_u.wRecordCount > 0) {
                         MiscItemLst = new ObservableCollection<GetAccountingMiscItemResult>(_u.wLst);
 
-                        var _grpLst = MiscItemLst.GroupBy(x => new { x.wLocationName, x.wLocationGrp })
+                        var _grpLst = MiscItemLst.Where(q => q.wLocationGrp != "").ToList().GroupBy(x => new { x.wLocationName, x.wLocationGrp })
                                 .Select(cl => new {
                                     wLocationName = cl.First().wLocationName,
                                     wLocationGrp = cl.First().wLocationGrp
@@ -285,6 +315,34 @@ namespace RollsMary.Accounting.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+        private void DeleteRec(ModelBase pParam) {
+            if (pParam is ModelBase) {
+                GetAccountingMiscLstResult _rec = (GetAccountingMiscLstResult)pParam.bData;
+                GetAccountingMiscRp _rp = __repository.GetAccountingMisc(new GetAccountingMiscRt() { pYearMth = _rec.wYearMth, pLocationGrp = _rec.wLocationGrp, pStatus = 'A' });
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    List<GetAccountingMiscResult> _lst = new List<GetAccountingMiscResult>();
+                    foreach (GetAccountingMiscResult _rc in _rp.wLst.Where(q => q.RowID > 0).ToList()) {
+                        _rc.RecordState = "D";
+                        _rc.wUpdby = (long)base.UpdateUserRid;
+                        _rc.wUpdDt = DateTime.UtcNow.AddHours(8);
+                        _lst.Add(_rc);
+                    }
+                    SetAccountingMiscRt _rt = new SetAccountingMiscRt();
+                    _rt.pLst = _lst.ToArray();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bIp = LoginInfo.wCurrentIp;
+
+                    SetAccountingMiscRp _rtn = __repository.SetAccountingMisc(_rt);
+                    if (_rtn.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgDelSuccess);
+                        LoadData();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgDelFail + "\n" + _rtn.msg);
+                    }
+                }
+                //LoadData();
             }
         }
         #endregion

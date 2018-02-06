@@ -34,6 +34,14 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource GridDelButton}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.wLocation}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.wYearMth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtByCName}" Header="{x:Static lang:Lang.wCreatedBy}" />

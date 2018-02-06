@@ -126,6 +126,7 @@ namespace RollsMary.Accounting.ViewModel {
                     if (PageActionType == ActionType.INSERT) {
                         PageActionType = ActionType.EDIT;
                     }
+                    LoadData();
                     //else {
                     //    Run_CloseCommand();
                     //}                    
@@ -318,7 +319,7 @@ namespace RollsMary.Accounting.ViewModel {
                                }).ToList();
 
                     //string _strFormat = "";
-                    foreach (var _row in _grpLst.OrderBy(s => s.wSortSeq)) {
+                    foreach (var _row in _grpLst.OrderBy(s => s.wSortSeq).ThenBy(t=>t.wCurrCode)) {
                         ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
                         foreach (var item in MiscItemLst.Where(q => q.wType == "MISC").OrderBy(s => s.wSeqNo)) {
                             decimal _value = 0;
@@ -348,7 +349,21 @@ namespace RollsMary.Accounting.ViewModel {
                         long _rid = 0;
                         if (_u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Any()) {
                             _value = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wAmt).FirstOrDefault();
-                            _rid = item.RowID;
+                            _rid = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.RowID).FirstOrDefault();
+                            //  _strFormat = Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
+                            _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wAmt = _value });
+                        }
+                        AccountingMiscList.Add(new MiscRowItemModel() { wCompNo = 0, wCurrCode = "HKD", wCompName = item.wItemCName, ItemList = _titleColumns });
+                    }
+
+                    // 已扣過期M(歸股東) / 扣過期M(歸公司)                           
+                    foreach (var item in MiscItemLst.Where(q => q.wType == "IOU").OrderBy(s => s.wSeqNo)) {
+                        ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
+                        decimal _value = 0;
+                        long _rid = 0;
+                        if (_u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Any()) {
+                            _value = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wAmt).FirstOrDefault();
+                            _rid = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.RowID).FirstOrDefault();
                             //  _strFormat = Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
                             _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wAmt = _value });
                         }
@@ -389,7 +404,7 @@ namespace RollsMary.Accounting.ViewModel {
                 foreach (MiscRowItemModel _rec in AccountingMiscList.ToList()) {
                     foreach (MiscColumnItemModel _itemLst in _rec.ItemList.ToList()) {
                         _rc = new GetAccountingMiscResult();
-                        _rc.RecordState = _actionType == ActionType.INSERT ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
+                        _rc.RecordState = (_actionType == ActionType.INSERT || _itemLst.wRid == 0) ? "I" : (_actionType == ActionType.EDIT ? "U" : "D");
                         _rc.RowID = _itemLst.wRid;
                         _rc.wAccountingMiscItemRid = _itemLst.wAccountingMiscItemRid;
                         _rc.wCompNo = _rec.wCompNo;
