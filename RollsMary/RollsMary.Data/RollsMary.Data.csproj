@@ -377,6 +377,7 @@
     <Compile Include="Extend\Marketing\GetMDAgentFollowMovement_ImportResult.cs" />
     <Compile Include="Extend\Marketing\GetAgentMDResult.cs" />
     <Compile Include="Extend\Marketing\GetMDTeamList_MDD_V2Result.cs" />
+    <Compile Include="Extend\Marketing\GetMDTeamMemberList_MDD_V2Result.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />

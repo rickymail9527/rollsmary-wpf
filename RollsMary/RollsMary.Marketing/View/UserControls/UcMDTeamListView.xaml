@@ -48,7 +48,7 @@
 
         </Style>
 
-        
+
 
         <Style
             x:Key="DataGridCell_MD_Local"
@@ -123,10 +123,10 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />-->
                 <Button
-                    Margin="10,0,10,0"
+                    Margin="10,1,10,0"
                     Command="{Binding Compare_Command}"
                     DockPanel.Dock="Right"
-                    Style="{StaticResource ButtonStyle_Compare_CRM}" />
+                    Style="{StaticResource ButtonStyle_Compare_CRM}" VerticalAlignment="Top" />
             </DockPanel>
         </Border>
 
@@ -186,7 +186,7 @@
                     SelectedItem="{Binding Path=DataContext.SelectedDataSetTeam, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                     SelectionMode="Single"
                     SelectionUnit="FullRow">
-                    
+
 
                     <DataGrid.Columns>
                         <DataGridTemplateColumn>

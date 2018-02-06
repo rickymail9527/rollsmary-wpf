@@ -329,6 +329,7 @@ namespace RollsMary.Marketing.ViewModel {
             get {
                 if (_UcMDTeamMemberListVM == null) {
                     _UcMDTeamMemberListVM = new UcMDTeamMemberListViewModel() { };
+                    _UcMDTeamMemberListVM.OnCompareButtonClick += OnMemberSpreadCompare;
                     _UcMDTeamMemberListVM.KPICommand = new RelayCommand<object>((param) => OnKPI_Command(param, null));
                 }
                 return _UcMDTeamMemberListVM;
@@ -752,7 +753,7 @@ namespace RollsMary.Marketing.ViewModel {
             UcMDTeamMemberListVM.UsrID = UsrRID.ToString();
             UcMDTeamMemberListVM.YearMth = UcMDChartTopInfoVM.UcDateVM.wYearMth;
             UcMDTeamMemberListVM.Role = Role;
-            UcMDTeamMemberListVM.TeamId = TeamRID;
+            UcMDTeamMemberListVM.TeamId = UcMDChartTeamGroupStructureVM.SelectedTeamID;
             UcMDTeamMemberListVM.Sort = _sort;
             UcMDTeamMemberListVM.SearchLstCommand.Execute(null);
         }
@@ -2207,6 +2208,13 @@ namespace RollsMary.Marketing.ViewModel {
                 LoadData();
                 ShowCRMRightBar = false;
                 IsMeetingOrDinner = IsMember = UcMDChartTopInfoVM.IsMember;
+            }
+        }
+
+        private void OnMemberSpreadCompare(object pParam, EventArgs e) {
+            if (((List<string>)pParam).Count() > 0) {
+                UcMDChartMemberSpreadVM.LoadBarCharList(UcMDChartMemberSpreadVM.ManageAccountLst.Where(x => ((List<string>)pParam).Contains(x.wSecondGroupCode)).ToList());
+                UcMDChartMemberSpreadVM.LoadPieCharList((List<string>)pParam);
             }
         }
         #endregion "private function"
