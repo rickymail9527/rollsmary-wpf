@@ -3011,12 +3011,12 @@ namespace RollsMary.Web.Api_For_SunCity {
 
         private void GetAgentDetails() {
             try {
-                GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
+                GetAgentByAgentCode_WebApiResult _agent = new GetAgentByAgentCode_WebApiResult();
                 if (string.IsNullOrEmpty(__agentLoginID)) {
                     __resultCode = "1000";
                     __errMsg = "Invalid Input.";
                 } else {
-                    _agent = _webApiInfo.GetAgentByAgentCode(
+                    _agent = _webApiInfo.GetAgentByAgentCode_WebApi(
                                             new GetAgentByAgentCodeRt {
                                                 pLineGrp = "",
                                                 pAgentCode = __agentLoginID,
@@ -3052,6 +3052,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wAgentCode_Old", _agent.wAgentCode_Old),
                                     new XElement("wCName", _agent.wCName),
                                     new XElement("wEName", _agent.wEName),
+                                    new XElement("nationality", _agent.wNationality),
                                     new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                     );
 
