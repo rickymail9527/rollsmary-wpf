@@ -358,10 +358,19 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetMDTeamContactByTeam")]
         GetMDTeamContactByTeamRp GetMDTeamContactByTeam(GetMDTeamContactByTeamRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoleTargetLst_ByHeader")]
+        GetRoleTargetLst_ByHeaderRp GetRoleTargetLst_ByHeader(GetRoleTargetRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoleTargetDtl")]
+        GetRoleTargetDtlRp GetRoleTargetDtl(GetRoleTargetRt pRt);
 
-
-
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRoleTargetSet")]
+        SetRoleTargetSetRp SetRoleTargetSet(SetRoleTargetSetRt pRt);
     }
 }

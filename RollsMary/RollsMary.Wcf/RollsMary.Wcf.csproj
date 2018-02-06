@@ -845,6 +845,8 @@
     <Compile Include="ResponseModels\Marker\SetIOUTranRoveRefNoRp.cs" />
     <Compile Include="ResponseModels\Marker\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Marker\SetCreditTranPresetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoleTargetLst_ByHeaderRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetCalendarInfoList_ByTripRidRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentCredit_AgentCodeInRp.cs" />
@@ -902,6 +904,7 @@
     <Compile Include="ResponseModels\Marketing\GetTeamList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTrip_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />

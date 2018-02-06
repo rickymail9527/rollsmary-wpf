@@ -872,5 +872,41 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
+
+        public async Task<GetRoleTargetLst_ByHeaderRp> GetRoleTargetLst_ByHeaderAsync(GetRoleTargetRt pRt) {
+            GetRoleTargetLst_ByHeaderRp _rp = new GetRoleTargetLst_ByHeaderRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetRoleTargetLst_ByHeaderAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt) {
+            GetRoleTargetDtlRp _rp = new GetRoleTargetDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetRoleTargetDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt) {
+            SetRoleTargetSetRp _rp = new SetRoleTargetSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetRoleTargetSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

@@ -21439,6 +21439,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 複製上月.
+        /// </summary>
+        public static string txtCopyLastMth {
+            get {
+                return ResourceManager.GetString("txtCopyLastMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 複製權限.
         /// </summary>
         public static string txtCopyRoleFunction {
@@ -41586,6 +41595,87 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 有效預約率.
+        /// </summary>
+        public static string txtRTBOOKING_AGENT_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTBOOKING_AGENT_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 現金轉碼.
+        /// </summary>
+        public static string txtRTCASH_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTCASH_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 人民幣轉碼.
+        /// </summary>
+        public static string txtRTCNY_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTCNY_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼倍數.
+        /// </summary>
+        public static string txtRTCREDIT_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTCREDIT_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 海外點轉碼.
+        /// </summary>
+        public static string txtRTFOREIGN_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTFOREIGN_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 集團總轉碼.
+        /// </summary>
+        public static string txtRTGROUP_TTL_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTGROUP_TTL_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI 項目分佈.
+        /// </summary>
+        public static string txtRTKPI_ITEM_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTKPI_ITEM_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI 目標.
+        /// </summary>
+        public static string txtRTKPI_TARGET {
+            get {
+                return ResourceManager.GetString("txtRTKPI_TARGET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 收帳率.
+        /// </summary>
+        public static string txtRTMARKER_RTN_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTMARKER_RTN_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歸還.
         /// </summary>
         public static string txtRtnAmt_S {
@@ -41609,6 +41699,33 @@ namespace RollsMary.Share.Resources {
         public static string txtRtnInfo {
             get {
                 return ResourceManager.GetString("txtRtnInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 營運轉碼.
+        /// </summary>
+        public static string txtRTOPERATE_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTOPERATE_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 海外廳轉碼.
+        /// </summary>
+        public static string txtRTOVERSEA_ROLLING_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTOVERSEA_ROLLING_RATIO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 回頭率.
+        /// </summary>
+        public static string txtRTRETENTION_RATIO {
+            get {
+                return ResourceManager.GetString("txtRTRETENTION_RATIO", resourceCulture);
             }
         }
         
@@ -57757,6 +57874,24 @@ namespace RollsMary.Share.Resources {
         public static string typeROLEPROGCLONE_Core {
             get {
                 return ResourceManager.GetString("typeROLEPROGCLONE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 管理層目標設定詳細.
+        /// </summary>
+        public static string typeROLETARGETDTL_Core {
+            get {
+                return ResourceManager.GetString("typeROLETARGETDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 管理層目標設定.
+        /// </summary>
+        public static string typeROLETARGETLST_Core {
+            get {
+                return ResourceManager.GetString("typeROLETARGETLST_Core", resourceCulture);
             }
         }
         

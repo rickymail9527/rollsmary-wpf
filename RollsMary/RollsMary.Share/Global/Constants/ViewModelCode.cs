@@ -1053,5 +1053,9 @@
         //CRM旅遊套票類型
         public const string TRAVELPACKAGETYPEDTL = "TRAVELPACKAGETYPEDTL";
         public const string TRAVELPACKAGETYPELST = "TRAVELPACKAGETYPELST";
+
+        //MD Role Target Setting
+        public const string ROLETARGETLST = "ROLETARGETLST";
+        public const string ROLETARGETDTL = "ROLETARGETDTL";
     }
 }

@@ -2417,5 +2417,19 @@ namespace RollsMary.Share.Global.Constants {
         Valid,
         InValid
     }
+    public enum MDRoleTargetCategory {
+        KPI_ITEM_RATIO,
+        KPI_TARGET,
+        BOOKING_AGENT_RATIO,
+        CASH_ROLLING_RATIO,
+        CNY_ROLLING_RATIO,
+        CREDIT_ROLLING_RATIO,
+        FOREIGN_ROLLING_RATIO,
+        GROUP_TTL_ROLLING_RATIO,
+        MARKER_RTN_RATIO,
+        OPERATE_ROLLING_RATIO,
+        OVERSEA_ROLLING_RATIO,
+        RETENTION_RATIO
+    }
     #endregion "Marketing"
 }
