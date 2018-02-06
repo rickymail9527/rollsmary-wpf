@@ -1714,28 +1714,7 @@
     </None>
     <None Include="Service References\BaseService\BaseService15.xsd">
       <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService151.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService152.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService153.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService154.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService155.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService156.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService157.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    </None>   
     <None Include="Service References\BaseService\BaseService16.xsd">
       <SubType>Designer</SubType>
     </None>
