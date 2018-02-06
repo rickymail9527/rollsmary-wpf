@@ -48140,6 +48140,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 用戶.
+        /// </summary>
+        public static string txtUser {
+            get {
+                return ResourceManager.GetString("txtUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 用戶類型.
         /// </summary>
         public static string txtUserType {

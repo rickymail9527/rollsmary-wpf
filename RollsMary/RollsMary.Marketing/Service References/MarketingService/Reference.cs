@@ -12129,6 +12129,9 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<int> wActiveAgentCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsCheckedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wKPIAreaField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12189,6 +12192,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wActiveAgentCntField.Equals(value) != true)) {
                     this.wActiveAgentCntField = value;
                     this.RaisePropertyChanged("wActiveAgentCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsChecked {
+            get {
+                return this.wIsCheckedField;
+            }
+            set {
+                if ((this.wIsCheckedField.Equals(value) != true)) {
+                    this.wIsCheckedField = value;
+                    this.RaisePropertyChanged("wIsChecked");
                 }
             }
         }

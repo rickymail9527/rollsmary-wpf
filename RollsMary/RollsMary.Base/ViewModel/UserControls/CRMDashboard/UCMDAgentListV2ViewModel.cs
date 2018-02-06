@@ -213,6 +213,10 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private string __YearMth;
         public string YearMth { get { return __YearMth; } set { Set(() => YearMth, ref __YearMth, value); } }
 
+        private int __GridHeight = 430;
+        public int GridHeight { get { return __GridHeight; } set { Set(() => GridHeight, ref __GridHeight, value); } }
+
+
         private string __agentListForMeetingAndDinner = string.Empty;
         public string AgentListForMeetingAndDinner { get { return __agentListForMeetingAndDinner; } set { Set(() => AgentListForMeetingAndDinner, ref __agentListForMeetingAndDinner, value); } }
 
@@ -262,7 +266,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             get { return __agentListStr; }
             set {
                 Set(() => AgentListStr, ref __agentListStr, value);
-                UcPagerVM.PageNum = 1;
+                if (AgentListStr == "")
+                    DataSetFilter(DataSet_AgentLst_FULL, false);
+                else
+                    UcPagerVM.PageNum = 1;
+
             }
         }
 
@@ -289,7 +297,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    DataSetFilter(DataSet_AgentLst_FULL);
+                    DataSetFilter(DataSet_AgentLst_FULL, true);
                     break;
             }
         }
@@ -402,7 +410,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 this.Sort = pData.ToString();
             }
 
-            DataSetFilter(DataSet_AgentLst_FULL);
+            DataSetFilter(DataSet_AgentLst_FULL, true);
         }
 
         private void OnDialCommand(object pRecord) {
@@ -423,6 +431,21 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
             // CreatePopup(typeof(PopupAgentContactListView), "", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true);
             CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
+        }
+
+        public void SetViewSize(bool pIsShowChart) {
+
+            if (pIsShowChart) {
+                GridHeight = 340;
+                UcPagerVM.PageSize = 10;
+
+            } else {
+
+                GridHeight = 545;
+                UcPagerVM.PageSize = 17;
+            }
+            
+            UcPagerVM.PageNum = 1;
         }
 
         private void DataSetFilter(ObservableCollection<GetMDAgentList_MDD_V2Result> pDataSet_AgentLst_FULL, bool pIsReload = false) {

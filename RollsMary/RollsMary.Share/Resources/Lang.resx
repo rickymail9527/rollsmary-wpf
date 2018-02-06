@@ -25639,6 +25639,9 @@
   <data name="txtNewCreditAgentUsage_Used" xml:space="preserve">
     <value>新增批額使用狀況 - 已用</value>
   </data>
+  <data name="txtUser" xml:space="preserve">
+    <value>用戶</value>
+  </data>  
   <data name="typeROLETARGETLST_Core" xml:space="preserve">
     <value>管理層目標設定</value>
   </data>
