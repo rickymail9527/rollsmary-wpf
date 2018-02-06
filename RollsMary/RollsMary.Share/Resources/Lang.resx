@@ -25984,4 +25984,7 @@
   <data name="typeMISCLST_Core" xml:space="preserve">
     <value>會計什項管理</value>
   </data>
+  <data name="msg_DataChanged_IsDiscard" xml:space="preserve">
+    <value>資料已更改, 是否放棄</value>
+  </data>
 </root>

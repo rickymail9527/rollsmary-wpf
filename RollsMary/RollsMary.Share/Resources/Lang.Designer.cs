@@ -10915,6 +10915,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資料已更改, 是否放棄.
+        /// </summary>
+        public static string msg_DataChanged_IsDiscard {
+            get {
+                return ResourceManager.GetString("msg_DataChanged_IsDiscard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出生日期不能大於今天.
         /// </summary>
         public static string msg_DateOfBirth {

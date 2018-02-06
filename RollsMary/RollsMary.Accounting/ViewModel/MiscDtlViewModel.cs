@@ -15,6 +15,7 @@ using System.Linq;
 using System;
 using RollsMary.Share.Models;
 using System.Windows.Controls;
+using System.Collections.Specialized;
 
 namespace RollsMary.Accounting.ViewModel {
     public class MiscDtlViewModel : ViewModelBase {
@@ -57,6 +58,7 @@ namespace RollsMary.Accounting.ViewModel {
                 LoadSearchPanelData();
                 LoadData();
             }
+            IsInitState = false;
             base.Preload();
         }
 
@@ -85,6 +87,34 @@ namespace RollsMary.Accounting.ViewModel {
 
             }
         }
+        public override bool Before_SearchCommand() {
+            if (AccountingMiscList_Old != null && AccountingMiscList != null) {
+                bool _changed = false;
+                int _row = 0;
+                int _col = 0;
+                _changed = false;
+                foreach (MiscRowItemModel _rc in AccountingMiscList_Old.ToList()) {
+                    _col = 0;
+                    foreach (MiscColumnItemModel _rcDtl in AccountingMiscList[_row].ItemList.ToList()) {
+                        if (_rcDtl.wAmt != AccountingMiscList_Old[_row].ItemList[_col].wAmt) {
+                            _changed = true;
+                            break;
+                        }
+                        _col++;
+                    }
+                    if (_changed)
+                        break;
+                    _row++;
+                }
+
+                if (_changed) {
+                    if (!ShowDialogMessage(Lang.msg_DataChanged_IsDiscard, DialogType.Confirm)) {
+                        return false;
+                    }
+                }
+            }
+            return base.Before_SearchCommand();
+        }
         public override bool Before_SaveCommand() {
             return base.Before_SaveCommand();
         }
@@ -98,7 +128,7 @@ namespace RollsMary.Accounting.ViewModel {
                     }
                     //else {
                     //    Run_CloseCommand();
-                    //}
+                    //}                    
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Accounting Misc. Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -198,6 +228,16 @@ namespace RollsMary.Accounting.ViewModel {
             get { return _AccountingMiscList; }
             set {
                 Set(() => AccountingMiscList, ref _AccountingMiscList, value);
+                RaisePropertyChanged("AccountingMiscList");
+            }
+        }
+
+        private ObservableCollection<MiscRowItemModel> _AccountingMiscList_Old;
+        public ObservableCollection<MiscRowItemModel> AccountingMiscList_Old {
+            get { return _AccountingMiscList_Old; }
+            set {
+                Set(() => AccountingMiscList_Old, ref _AccountingMiscList_Old, value);
+                RaisePropertyChanged("AccountingMiscList_Old");
             }
         }
 
@@ -255,7 +295,10 @@ namespace RollsMary.Accounting.ViewModel {
 
                 GetAccountingMiscRp _u = __repository.GetAccountingMisc(new GetAccountingMiscRt { pLocationGrp = __curLocationGrp, pYearMth = __curYearMth, pStatus = 'A' });
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
+
                     AccountingMiscList = new ObservableCollection<MiscRowItemModel>();
+
+
                     List<GetAccountingMiscResult> _miscLst = new List<GetAccountingMiscResult>();
                     if (__CompNoXMLKeys != null && __CompNoXMLKeys.Count > 0) {
                         foreach (GetAccountingMiscResult _rc in _u.wLst.Where(q => q.wCompNo > 0).ToList()) {
@@ -274,7 +317,7 @@ namespace RollsMary.Accounting.ViewModel {
                                    wSortSeq = cl.First().wSortSeq
                                }).ToList();
 
-                    string _strFormat = "";
+                    //string _strFormat = "";
                     foreach (var _row in _grpLst.OrderBy(s => s.wSortSeq)) {
                         ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
                         foreach (var item in MiscItemLst.Where(q => q.wType == "MISC").OrderBy(s => s.wSeqNo)) {
@@ -318,6 +361,20 @@ namespace RollsMary.Accounting.ViewModel {
                 IsBusy = false;
             } finally {
                 IsBusy = false;
+                AccountingMiscList_Old = new ObservableCollection<MiscRowItemModel>();
+
+                foreach (var _rc in AccountingMiscList) {
+                    MiscRowItemModel _rec = new MiscRowItemModel();
+                    MiscColumnItemModel _recDtl = new MiscColumnItemModel();
+                    _rec = (MiscRowItemModel)Utils.CloneObject(_rc);
+                    ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
+                    foreach (var _dtl in _rc.ItemList) {
+                        _recDtl = (MiscColumnItemModel)Utils.CloneObject(_dtl);
+                        _titleColumns.Add(_recDtl);
+                    }
+                    _rec.ItemList = _titleColumns;
+                    AccountingMiscList_Old.Add(_rec);
+                }
             }
             //UpdateRefNum();
 
@@ -368,6 +425,8 @@ namespace RollsMary.Accounting.ViewModel {
             }
             return true;
         }
+
+
         #endregion
     }
 }
