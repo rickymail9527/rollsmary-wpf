@@ -1878,20 +1878,6 @@
       <Column Name="wHoldIOUOutstandingDiff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentLabel" Method="GetAgentLabel">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetAgentLabelResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgent_ByKey" Method="GetAgent_ByKey">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgent_ByKeyResult">
@@ -3504,6 +3490,21 @@
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wPhotoGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wPhotoSizeType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentLabel" Method="GetAgentLabel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetAgentLabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
