@@ -56,7 +56,6 @@ namespace RollsMary.Web.Api_For_UO {
                         //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
                         ////__wcf.WriteApiLog(99, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
 
-                        _logUtil.LogApi("API_UO_Other", "PrepaidContactUpdate", "PrepaidContactUpdate", __startCallDate, __valCollect, "");
 
                         if (!(string.IsNullOrEmpty(pCardNo) || string.IsNullOrEmpty(pAreaCode) || string.IsNullOrEmpty(pMobilePhone))) {
                             _result = _WebApiInfo.Process_PrepaidContactUpdate(pCardNo, pAreaCode, pMobilePhone);
@@ -67,9 +66,11 @@ namespace RollsMary.Web.Api_For_UO {
                         _result = new ApiUOResult() { wResponseCode = "0", wErrorCode = "0", wMessage = "Not authorize" };
                     }
 
+                    _logUtil.LogApi("API_UO_Other", "PrepaidContactUpdate", "PrepaidContactUpdate", __startCallDate, __valCollect, _result);
+
                     SysUtil.XmlResponse(_result);
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "PrepaidContactUpdate", "PrepaidContactUpdate", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "PrepaidContactUpdate", "PrepaidContactUpdate", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

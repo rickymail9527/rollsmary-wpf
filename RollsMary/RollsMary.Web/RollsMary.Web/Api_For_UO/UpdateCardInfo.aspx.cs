@@ -56,19 +56,20 @@ namespace RollsMary.Web.Api_For_UO {
                         //};
                         //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
 
-                        _logUtil.LogApi("API_UO_Other", "UpdateCardInfo", "UpdateCardInfo", __startCallDate, __valCollect, "");
 
                         if (!(string.IsNullOrEmpty(pCardNo))) {
                             _result = _WebApiInfo.Process_UpdateCardInfo(pCardNo, pPriCardNo, pCardType, pFirstName, pLastName, pEFirstName, pELastName, pBirthday, pIdNo, pTelCountryCode, pTelNum);
                         } else {
                             _result = new ApiUOResult() { wResponseCode = "0", wErrorCode = "1", wMessage = "Required parameter(s) missing" };
                         }
+
+                        _logUtil.LogApi("API_UO_Other", "UpdateCardInfo", "UpdateCardInfo", __startCallDate, __valCollect, _result);
                     } else {
                         _result = new ApiUOResult() { wResponseCode = "0", wErrorCode = "0", wMessage = "Not authorize" };
                     }
                     SysUtil.XmlResponse(_result);
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "UpdateCardInfo", "UpdateCardInfo", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "UpdateCardInfo", "UpdateCardInfo", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

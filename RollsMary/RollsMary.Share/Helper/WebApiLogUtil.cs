@@ -18,11 +18,12 @@ namespace RollsMary.Share.Helper {
                 }
                 LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
                 string apiPath = HttpContext.Current.Request.FilePath;
+                theEvent.Properties["startdatetime"] = pStartCallDate;
                 theEvent.Properties["apiPath"] = apiPath;
                 theEvent.Properties["aspName"] = pAspName;
                 theEvent.Properties["apiName"] = pApiName;
                 theEvent.Properties["type"] = "REQUEST";
-                theEvent.Properties["IP"] = GetIP();
+                theEvent.Properties["IpAddress"] = GetIP();
                 //Input
                 if (pInputValue != null) {
                     string _inputData = string.Empty;
@@ -34,7 +35,7 @@ namespace RollsMary.Share.Helper {
                     } else {
                         _inputData = JsonConvert.SerializeObject(pInputValue);
                     }
-                    theEvent.Properties["InputLength"] = _inputData.Length;
+                    //theEvent.Properties["InputLength"] = _inputData.Length;
                     theEvent.Properties["queryParms"] = _inputData.Length > MAX_LENGTH ? _inputData.Substring(0, MAX_LENGTH) : _inputData;
 
                 }
@@ -54,7 +55,7 @@ namespace RollsMary.Share.Helper {
                     } else {
                         _errStr = JsonConvert.SerializeObject(pErrorException);
                     }
-                    theEvent.Properties["ExceptionLength"] = _errStr.Length;
+                    //theEvent.Properties["ExceptionLength"] = _errStr.Length;
                     theEvent.Properties["ExceptionValue"] = _errStr.Length > MAX_LENGTH ? _errStr.Substring(0, MAX_LENGTH) : _errStr;
                 }
 

@@ -66,12 +66,12 @@ namespace RollsMary.Web.Api_For_UO {
                         //  __wcf.WriteApiLog(99, Path.GetFileName(Request.Path).Replace(".aspx", ""), Util.Decrpt_And_ConvertToString(Request.RawUrl, false),
                         // _postData, "I", "UOCard", _response, null);
 
-                        _logUtil.LogApi("API_UO_Other", "AgentCard_Opreate", "AgentCard_Opreate", __startCallDate, __valCollect, "");
+                        _logUtil.LogApi("API_UO_Other", "AgentCard_Opreate", "AgentCard_Opreate", __startCallDate, __valCollect, _response);
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "AgentCard_Opreate", "AgentCard_Opreate", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "AgentCard_Opreate", "AgentCard_Opreate", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

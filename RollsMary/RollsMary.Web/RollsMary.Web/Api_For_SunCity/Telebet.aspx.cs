@@ -449,7 +449,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, "", ex);
                 }
             }
         }

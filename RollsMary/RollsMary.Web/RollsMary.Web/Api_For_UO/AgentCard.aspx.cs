@@ -100,8 +100,6 @@ namespace RollsMary.Web.Api_For_UO {
                         //string __errMsg = "";
                         //_webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
 
-                        _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "");
-
                         RollsMary.Data.RequestModels.WebApi.Process_AgentCardRt _rt = new Data.RequestModels.WebApi.Process_AgentCardRt() {
                             pTxId = pTxId,
                             bMainCompNo = 99,
@@ -124,11 +122,13 @@ namespace RollsMary.Web.Api_For_UO {
                         };
                         ApiUOResult _result = _webApiInfo.Process_AgentCard(_rt);
                         SysUtil.XmlResponse(_result);
+
+                        _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, SysUtil.XmlResponse(_result));
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "AgentCard", "AgentCard", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

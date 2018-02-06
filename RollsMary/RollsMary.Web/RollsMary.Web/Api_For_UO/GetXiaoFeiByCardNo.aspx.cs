@@ -57,8 +57,6 @@ namespace RollsMary.Web.Api_For_UO {
                         //_webApiInfo.WriteApiLog(_log, ref _errCode, ref _errMsg);
                         ////__wcf.WriteApiLog(99, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
 
-                        _logUtil.LogApi("API_UO_Other", "GetXiaoFeiByCardNo", "GetXiaoFeiByCardNo", __startCallDate, __valCollect, "");
-
                         ApiUOResult _result = new ApiUOResult() { wResponseCode = "1" };
                         if (string.IsNullOrEmpty(pCardNo)) {
                             _result.wResponseCode = "0"; _result.wErrorCode = "1001"; _result.wMessage = "Agent Card Number Not Provided";
@@ -68,11 +66,13 @@ namespace RollsMary.Web.Api_For_UO {
                             _result = _webApiInfo.Process_GetXiaoFeiByCardNo(pCardNo, pStartFrom);
                             SysUtil.XmlResponse(_result);
                         }
+
+                        _logUtil.LogApi("API_UO_Other", "GetXiaoFeiByCardNo", "GetXiaoFeiByCardNo", __startCallDate, __valCollect, SysUtil.XmlResponse(_result));
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "GetXiaoFeiByCardNo", "GetXiaoFeiByCardNo", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "GetXiaoFeiByCardNo", "GetXiaoFeiByCardNo", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

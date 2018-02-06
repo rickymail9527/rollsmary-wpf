@@ -53,15 +53,16 @@ namespace RollsMary.Web.Api_For_UO {
                         //string __errMsg = "";
                         //_webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
 
-                        _logUtil.LogApi("API_UO_Other", "AgentEatValue", "AgentEatValue", __startCallDate, __valCollect, "");
 
                         ApiUOResult _result = _webApiInfo.Process_AgentEatValue(pCardNo, pYearMonth);
                         SysUtil.XmlResponse(_result);
+
+                        _logUtil.LogApi("API_UO_Other", "AgentEatValue", "AgentEatValue", __startCallDate, __valCollect, SysUtil.XmlResponse(_result));
                     } else {
                         SysUtil.XmlResponse(null, false);
                     }
                 } catch (Exception ex) {
-                    _logUtil.LogApi("API_UO_Other", "AgentEatValue", "AgentEatValue", __startCallDate, __valCollect, "");
+                    _logUtil.LogApi("API_UO_Other", "AgentEatValue", "AgentEatValue", __startCallDate, __valCollect, "", ex);
                 }
             }
         }

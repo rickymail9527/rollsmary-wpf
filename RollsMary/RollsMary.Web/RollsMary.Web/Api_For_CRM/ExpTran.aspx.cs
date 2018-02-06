@@ -453,7 +453,7 @@ namespace RollsMary.Web.Api_For_CRM {
                     //_baseInfo.WriteApiLog(_log, ref _errorCode, ref _errMsg);
 
                     //LogApi
-                    _logUtil.LogApi("API_CRM", "ExpTran", "ExpTran", __startCallDate, __valCollect, _ExceptionMsg + _responseXml.ToString());
+                    _logUtil.LogApi("API_CRM", "ExpTran", "ExpTran", __startCallDate, __valCollect, _responseXml.ToString());
 
                     Response.Write(_responseXml.ToString());
                 } catch (Exception ex) {
